@@ -40,7 +40,7 @@ nav ul a{text-decoration:none;opacity:.75}nav ul a:hover{opacity:1;color:var(--c
 .vcap{position:absolute;right:28px;bottom:26px;z-index:3;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--blush);background:rgba(10,10,11,.5);backdrop-filter:blur(6px);padding:8px 14px;border-radius:30px}
 #lines{position:absolute;left:-18%;top:50%;width:min(800px,90vw);height:min(800px,90vw);transform:translateY(-50%);z-index:0;opacity:.35}
 .breath .wrap{position:relative;z-index:1}
-@media(max-width:820px){.hero{display:block;min-height:0;padding:0 0 64px}.hero video,.hero .poster{height:58vh;bottom:auto;object-position:center 75%}.hero:after{top:calc(58vh - 170px);bottom:auto;height:172px;background:linear-gradient(180deg,rgba(10,10,11,0),#0A0A0B)}.hero .wrap{padding-top:calc(58vh - 40px)}.vcap{top:16px;bottom:auto;right:16px}}
+@media(max-width:820px){.hero{display:block;min-height:0;padding:0 0 64px}.hero video,.hero .poster{height:58vh;bottom:auto;object-position:center 75%}.hero:after{top:calc(58vh - 170px);bottom:auto;height:172px;background:linear-gradient(180deg,rgba(10,10,11,0),#0A0A0B)}.hero .wrap{padding-top:calc(58vh - 40px)}.hero .vcap{top:16px;bottom:auto;right:16px}}
 .hero .wrap{position:relative;z-index:2;width:100%}
 .hero h1{font-size:clamp(54px,7.6vw,116px);max-width:760px}
 .hero p.lead{font-size:clamp(18px,2vw,22px);max-width:520px;margin:26px 0 36px;color:#E5DDD2}
@@ -300,6 +300,7 @@ footer{border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;l
 @media(max-width:600px){.snd span.t{display:none}.snd{padding:12px}}
 
 /* ===== v3: galaxy breath, figure, room ===== */
+.arch .acap{top:auto;bottom:18px;left:18px;right:auto;height:auto}
 .breath .btn.fill{color:#1a1206;border:0}
 @media(max-width:600px){.room{margin:6px -18px 0}.orbWrap{max-width:330px}}
 #lines{display:none}
@@ -451,7 +452,7 @@ footer{border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;l
 
 <section class="mam" id="move">
  <div class="wrap">
-  <div class="arch reveal"><video id="v1" muted loop playsinline preload="none" poster="assets/hips.jpg" src="assets/hips.mp4"></video><span class="vcap" style="left:18px;right:auto;bottom:18px">● Living-room practice</span></div>
+  <div class="arch reveal"><video id="v1" muted loop playsinline preload="none" poster="assets/hips.jpg" src="assets/hips.mp4"></video><span class="vcap acap">● Living-room practice</span></div>
   <div class="reveal">
    <div class="eyebrow">Moving as medicine</div>
    <blockquote>“Moving my hips is medicine. The only <i>juicy antidote</i> to a 9-to-5 that keeps me stuck to a chair.”</blockquote>
