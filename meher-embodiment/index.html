@@ -298,6 +298,75 @@ footer{border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;l
 .pal button{width:26px;height:26px;border-radius:50%;border:1px solid rgba(240,212,154,.25);cursor:pointer;padding:0;opacity:.85}
 .pal button.on{outline:2px solid #F0D49A;outline-offset:3px}
 @media(max-width:600px){.snd span.t{display:none}.snd{padding:12px}}
+
+/* ===== v3: galaxy breath, figure, room ===== */
+.breath .btn.fill{color:#1a1206;border:0}
+@media(max-width:600px){.room{margin:6px -18px 0}.orbWrap{max-width:330px}}
+#lines{display:none}
+.breath{background:radial-gradient(90% 80% at 70% 50%,#120f1c 0%,#07070a 70%),#060608;overflow:hidden;cursor:crosshair}
+.breath button,.breath .chip{cursor:pointer}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+.breath .wrap{position:relative;z-index:2;pointer-events:none}
+.breath .wrap button,.breath .wrap a{pointer-events:auto}
+.pats{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 22px}
+.pats .chip{border:1px solid rgba(240,212,154,.3);color:#D9D1C5;background:rgba(10,10,11,.4);backdrop-filter:blur(4px);font:500 12px var(--sans)}
+.pats .chip small{opacity:.6;margin-left:6px;font-family:var(--mono);font-size:10px}
+.pats .chip.on{background:var(--gold);color:#1a1206;border-color:transparent}
+.orbWrap{max-width:480px}
+.orb{width:38%;background:radial-gradient(circle at 34% 28%,#FFF8E6 0%,#F6E3B8 18%,#E4C383 40%,#B8893B 68%,#3d2a0e 100%);box-shadow:0 0 60px rgba(240,212,154,.55),0 0 160px rgba(216,178,110,.28),inset -18px -26px 50px rgba(0,0,0,.5);transition:none;will-change:transform}
+.orbWrap .ring{display:none}
+.orbit{position:absolute;inset:-6%;width:112%;height:112%;overflow:visible;pointer-events:none}
+.cue{bottom:-18px;font-size:32px;color:#F6E3B8;text-shadow:0 0 24px rgba(240,212,154,.5)}
+.timer{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:500 13px var(--mono);letter-spacing:.2em;color:#3d2a0e;z-index:3;pointer-events:none}
+.breath .count{color:#9c93a8}
+.tapnote{margin-top:14px;font:500 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#7d7590}
+/* figure */
+.fig svg{overflow:visible}
+.fig .spot circle.dot{fill:url(#dotG);stroke:#fff;stroke-width:1.5;filter:drop-shadow(0 0 6px rgba(184,137,59,.9))}
+.fig .spot .pulse{fill:none;stroke:#B8893B;stroke-width:1.2}
+.fig .spot circle.halo{fill:#F0D49A;opacity:0}
+.fig .spot.on circle.halo{opacity:.35}
+.fig .spot.on circle.dot{fill:#B8893B}
+.fig .spot:hover circle.dot{filter:drop-shadow(0 0 10px rgba(184,137,59,1))}
+.fig .spot text{font:500 10px var(--mono);letter-spacing:.2em;fill:#6b5d4a}
+.fig .spot.on text{fill:#8E6826}
+.fig .spot line{stroke:#B8893B;opacity:.35}
+.ripple{fill:none;stroke:#B8893B;stroke-width:1.5;pointer-events:none}
+.hint2{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#8E6826}
+.spk{display:inline-flex;align-items:center;gap:2px}
+.spk svg{width:18px;height:18px}
+.spk i{display:block;width:2px;border-radius:2px;background:#B8893B;animation:wv 1.2s ease-in-out infinite}
+.spk i:nth-child(2){height:6px}.spk i:nth-child(3){height:10px;animation-delay:.15s}.spk i:nth-child(4){height:6px;animation-delay:.3s}
+@keyframes wv{0%,100%{transform:scaleY(.5);opacity:.5}50%{transform:scaleY(1.2);opacity:1}}
+/* room / pick your spot */
+.room{position:relative;max-width:540px;margin:6px auto 0;user-select:none}
+.room svg{width:100%;display:block;overflow:visible}
+.seatg{cursor:pointer;outline:none;transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.seatg:hover,.seatg:focus{transform:translateY(-6px)}
+.seatg .cu{fill:url(#cush);stroke:rgba(240,212,154,.45);stroke-width:1;transition:fill .4s,stroke .3s}
+.seatg:hover .cu,.seatg:focus .cu{stroke:#F0D49A}
+.seatg.on .cu{fill:url(#cushOn);stroke:#FFF1CF}
+.seatg .top{fill:rgba(255,255,255,.06);pointer-events:none}
+.seatg text.no{font:500 9px var(--mono);letter-spacing:.1em;fill:#A39A8F;pointer-events:none}
+.seatg.on text.no{fill:#3d2a0e}
+.seatg .av{opacity:0;transform:translateY(6px);transition:.45s;transform-box:fill-box}
+.seatg.on .av{opacity:1;transform:none}
+.seatg .av circle{fill:#0A0A0B;stroke:#F0D49A}
+.seatg .av text{font:500 12px var(--serif);fill:#F0D49A}
+.beam{stroke:url(#beamG);stroke-width:1.4;stroke-dasharray:3 6;fill:none;opacity:0;transition:opacity .5s;animation:dash 1s linear infinite}
+.beam.show{opacity:1}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.mand{transform-box:fill-box;transform-origin:center;animation:spin 120s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 2.4s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(.93,1.07) skewX(3deg)}60%{transform:scale(1.05,.94) skewX(-2deg)}}
+.glowc{transform-box:fill-box;transform-origin:center;animation:gl 4s ease-in-out infinite}
+@keyframes gl{50%{transform:scale(1.18);opacity:.75}}
+.room.lit .glowc{animation-duration:2s}
+.room.lit .flame{animation-duration:1.3s}
+.roomcap{text-align:center;font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#D8B26E;margin-top:6px;min-height:18px;transition:.3s}
+.openc{text-align:center;font-size:13px;color:var(--mut);margin-top:6px}
+@media(prefers-reduced-motion:reduce){.mand,.flame,.glowc,.beam,.spk i{animation:none}}
 </style>
 </head>
 <body>
@@ -317,22 +386,27 @@ footer{border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;l
   <h1 class="reveal" style="margin-top:22px">Get out of your head.<br><i>Come home</i> to your body.</h1>
   <p class="lead reveal">Embodiment circles, Reiki healing and movement-as-medicine with Meher. For anyone who sits at a desk all week, lives in their thoughts, or swears they “can’t dance”.</p>
   <div class="row reveal"><a class="btn fill" href="#circle">Reserve a spot in the next circle</a><a class="btn" href="#breathe">Take one breath first ↓</a></div>
-  <button class="invite reveal" id="invite" type="button"><b>♪</b>Put on headphones · turn on the sound</button>
+  <button class="invite reveal" id="invite" type="button"><b>♪</b>Headphones recommended · soft music plays as you explore</button>
   <div class="meta reveal"><span><b>1.5 hrs</b>per circle</span><span><b>10</b>spots only</span><span><b>Zoom</b>&amp; in person</span><span><b>Wild Womb</b>trained facilitator</span></div>
  </div>
 </header>
 
 <section class="breath" id="breathe">
+ <canvas id="sky" aria-hidden="true"></canvas>
  <svg id="lines" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
  <div class="wrap">
   <div class="reveal">
    <div class="eyebrow">Before anything else</div>
    <h2 style="margin-top:16px">Slow down<br><i>for one breath.</i></h2>
-   <p>Fill your lungs and your belly. Observe the space you are in. Exhale. This is where every session with Meher begins.</p>
-   <button class="btn" id="bBtn">Breathe with me</button>
+   <p>Fill your lungs and your belly. Watch the stars breathe with you. Exhale. This is where every session with Meher begins.</p>
+   <div class="pats" id="pats"><button class="chip on" data-p="calm" type="button">Calm<small>4·6</small></button><button class="chip" data-p="box" type="button">Box<small>4·4·4·4</small></button><button class="chip" data-p="sleep" type="button">Sleep<small>4·7·8</small></button></div>
+   <button class="btn fill" id="bBtn" type="button">Begin breathing</button>
    <div class="count" id="bCount">0 breaths taken</div>
+   <div class="tapnote">✦ Tap anywhere in the sky to make a star sing</div>
   </div>
-  <div class="orbWrap reveal"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="orb" id="orb"></div><div class="cue" id="cue">Tap “Breathe with me”</div></div>
+  <div class="orbWrap reveal">
+   <svg class="orbit" viewBox="-100 -100 200 200" aria-hidden="true"><g transform="rotate(-18)"><ellipse rx="92" ry="26" fill="none" stroke="rgba(240,212,154,.18)"/><circle r="2.4" fill="#F6E3B8"><animateMotion dur="26s" repeatCount="indefinite" path="M92,0 A92,26 0 1,1 -92,0 A92,26 0 1,1 92,0"/></circle></g><g transform="rotate(24)"><ellipse rx="78" ry="18" fill="none" stroke="rgba(180,170,230,.14)"/><circle r="1.8" fill="#cfc8ff"><animateMotion dur="18s" repeatCount="indefinite" path="M-78,0 A78,18 0 1,1 78,0 A78,18 0 1,1 -78,0"/></circle></g></svg>
+   <div class="orb" id="orb"></div><div class="timer" id="btimer"></div><div class="cue" id="cue">Press “Begin breathing”</div></div>
  </div>
 </section>
 
@@ -341,14 +415,21 @@ footer{border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;l
   <div class="head reveal"><div class="eyebrow">A gentle check-in</div><h2 style="margin-top:16px">Where is your body <i>holding</i> today?</h2><p style="color:var(--mut);margin-top:18px;max-width:560px">Tap the place that feels tight, heavy or quiet. You’ll get a 30-second practice to try right now, and the session that fits best.</p></div>
   <div class="grid">
    <div class="fig reveal">
-    <svg viewBox="0 0 300 560" id="figure">
-     <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3024"/><stop offset="1" stop-color="#1c1812"/></linearGradient></defs>
-     <g fill="url(#sk)" opacity=".9">
-      <ellipse cx="150" cy="62" rx="38" ry="44"/>
-      <path d="M134 100h32l4 22c34 6 52 22 56 54l10 110c2 14-14 18-18 4l-18-96-4 76c18 40 24 66 18 100l-14 150c-2 16-24 16-24 0l-6-150-8 0-6 150c0 16-22 16-24 0l-14-150c-6-34 0-60 18-100l-4-76-18 96c-4 14-20 10-18-4l10-110c4-32 22-48 56-54Z"/>
-     </g>
-     <path d="M96 300c30 18 78 18 108 0" stroke="#D8B26E" stroke-width="1.5" fill="none" opacity=".35" stroke-dasharray="3 6"/>
+    <svg viewBox="-40 0 380 560" id="figure">
+     <defs>
+      <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8F0E2"/><stop offset=".55" stop-color="#EBDAC0"/><stop offset="1" stop-color="#E2CCA8"/></linearGradient>
+      <linearGradient id="skS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8B26E"/><stop offset="1" stop-color="#B8893B"/></linearGradient>
+      <radialGradient id="dotG"><stop offset="0" stop-color="#FFF8E6"/><stop offset=".55" stop-color="#F0D49A"/><stop offset="1" stop-color="#C79E55"/></radialGradient>
+      <radialGradient id="aura"><stop offset="0" stop-color="#F0D49A" stop-opacity=".55"/><stop offset="1" stop-color="#F0D49A" stop-opacity="0"/></radialGradient>
+      <filter id="soft" x="-30%" y="-10%" width="160%" height="120%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#8E6826" flood-opacity=".22"/></filter>
+     </defs>
+     <ellipse cx="150" cy="290" rx="150" ry="290" fill="url(#aura)" opacity=".35"/>
+     <circle id="glowAt" cx="150" cy="300" r="70" fill="url(#aura)" opacity="0"/>
+     <g filter="url(#soft)"><path id="silh" fill="url(#sk)" stroke="url(#skS)" stroke-width="1.4"/><ellipse cx="150" cy="54" rx="25" ry="30" fill="url(#sk)" stroke="url(#skS)" stroke-width="1.4"/></g>
+     <line x1="150" y1="40" x2="150" y2="530" stroke="#C79E55" stroke-width="1" stroke-dasharray="1 7" stroke-linecap="round" opacity=".7"/>
+     <g id="rip"></g>
     </svg>
+    <div class="hint2"><span class="spk"><svg viewBox="0 0 24 24" fill="none" stroke="#B8893B" stroke-width="1.6"><path d="M4 9h4l5-4v14l-5-4H4z" fill="rgba(184,137,59,.15)"/></svg><i></i><i></i><i></i></span>Touch a glowing point · each one has its own sound</div>
    </div>
    <div class="card reveal" id="card" aria-live="polite"></div>
   </div>
@@ -427,7 +508,20 @@ footer{border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;l
    <h2 style="margin-top:16px">Ten spots.<br><i>Pick yours.</i></h2>
    <div class="next"><img src="assets/dance-from-within.jpg" alt="Dance from Within poster: Meher dancing on a rooftop"><div><b>Dance from Within</b><span>Sunday, 29 November 2026</span><span>10:00 – 11:30 am IST</span><span>Zoom (online) · join from anywhere</span></div></div>
    <p style="color:var(--mut);margin:18px 0 34px;max-width:460px">Circles stay small on purpose, even online. Choose a spot, tell Meher how you want to feel, and your request goes straight to her inbox. First come, first served.</p>
-   <div class="seats" id="seats"><div class="centre"><div><b id="seatTxt">Choose</b><small>your spot</small></div></div></div>
+   <div class="room" id="seats"><svg viewBox="0 0 440 300" id="roomSvg" role="group" aria-label="Choose your spot in the circle">
+     <defs>
+      <radialGradient id="cush" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#2a241b"/><stop offset="1" stop-color="#121010"/></radialGradient>
+      <radialGradient id="cushOn" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF1CF"/><stop offset=".5" stop-color="#E4C383"/><stop offset="1" stop-color="#9c7430"/></radialGradient>
+      <radialGradient id="candleGlow"><stop offset="0" stop-color="#FFD98A" stop-opacity=".55"/><stop offset=".4" stop-color="#F0B85A" stop-opacity=".18"/><stop offset="1" stop-color="#F0B85A" stop-opacity="0"/></radialGradient>
+      <linearGradient id="flameG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF9A3C"/><stop offset=".5" stop-color="#FFD27A"/><stop offset="1" stop-color="#FFF7E0"/></linearGradient>
+      <linearGradient id="beamG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="440" y2="0"><stop offset="0" stop-color="#F0D49A"/><stop offset="1" stop-color="#FFF1CF"/></linearGradient>
+     </defs>
+     <ellipse cx="220" cy="150" rx="210" ry="128" fill="url(#candleGlow)" opacity=".5"/>
+     <g transform="translate(220 150) scale(1 .56)"><g class="mand"><circle r="150" fill="none" stroke="rgba(240,212,154,.12)" stroke-dasharray="2 8"/><circle r="110" fill="none" stroke="rgba(240,212,154,.1)"/><circle r="62" fill="none" stroke="rgba(240,212,154,.16)" stroke-dasharray="1 5"/><g id="petals"></g></g></g>
+     <g id="beams"></g>
+     <g transform="translate(220 150)"><circle class="glowc" r="46" fill="url(#candleGlow)"/><ellipse cx="0" cy="8" rx="14" ry="4.5" fill="#1a1712" stroke="rgba(240,212,154,.4)"/><rect x="-7" y="-10" width="14" height="18" rx="3" fill="#EFE6D6"/><ellipse cx="0" cy="-10" rx="7" ry="2.2" fill="#d9cdb7"/><path class="flame" d="M0,-36 C6,-26 7,-19 0,-12 C-7,-19 -6,-26 0,-36Z" fill="url(#flameG)"/></g>
+     <g id="cushions"></g>
+    </svg><div class="roomcap" id="seatTxt">Tap a cushion to take your spot</div><div class="openc" id="openc">10 of 10 spots open</div></div>
   </div>
   <div class="form reveal">
    <label for="nm">Your name</label><input id="nm" placeholder="e.g. Ananya" autocomplete="name">
@@ -469,15 +563,7 @@ function vid(id,root){const v=document.getElementById(id);if(!v)return;v.addEven
 if(!RM){vid('v0');vid('v1')}else{const v=document.getElementById('v0');v&&v.removeAttribute('autoplay')}
 if(!RM){let t=0;let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(L);(function loop(){if(vis){t+=.004;draw(L,16,280,t,false)}requestAnimationFrame(loop)})()}
 
-// breath
-const orb=document.getElementById('orb'),cue=document.getElementById('cue'),bBtn=document.getElementById('bBtn'),bCount=document.getElementById('bCount');let breaths=0,busy=false;
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-bBtn.onclick=async()=>{if(busy)return;busy=true;bBtn.textContent='Breathing…';
- for(let k=0;k<3;k++){orb.style.transition='transform 4s cubic-bezier(.45,.05,.35,1)';cue.textContent='Inhale… into your belly';orb.style.transform='scale(1.75)';await wait(4000);
-  cue.textContent='Hold, softly';await wait(1500);
-  orb.style.transition='transform 6s cubic-bezier(.45,.05,.35,1)';cue.textContent='Exhale… let it all go';orb.style.transform='scale(1)';await wait(6000);
-  breaths++;bCount.textContent=breaths+(breaths===1?' breath':' breaths')+' taken'}
- cue.textContent='You are okay. 🌹';bBtn.textContent='Breathe again';busy=false};
+
 
 // body map
 const AREAS=[
@@ -489,21 +575,39 @@ const AREAS=[
  {k:'feet',label:'Feet',x:150,y:520,feel:'Feeling <i>ungrounded</i>',q:'Scattered, floaty, always rushing to the next thing.',p:'Press all ten toes into the floor. Rock gently front to back, then find the middle. Feel the ground hold you.',fit:'Embodiment Circle',why:'Finding safety and strength within.'}
 ];
 const fig=document.getElementById('figure'),card=document.getElementById('card');
-AREAS.forEach((a,i)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','spot');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',a.label);const right=i%2===0;
- g.innerHTML=`<circle class="halo" cx="${a.x}" cy="${a.y}" r="24"/><circle class="dot" cx="${a.x}" cy="${a.y}" r="9"/><line x1="${a.x+(right?12:-12)}" y1="${a.y}" x2="${right?262:38}" y2="${a.y}" stroke="#D8B26E" stroke-width="1" opacity=".5"/><text x="${right?266:34}" y="${a.y+4}" text-anchor="${right?'start':'end'}">${a.label}</text>`;
- g.onclick=()=>pick(i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i)}};fig.appendChild(g)});
-fig.setAttribute('viewBox','-30 0 360 560');
+(function(){const H=[[0,82],[9,83],[12,96],[26,106],[46,113],[57,124],[61,146],[64,180],[69,218],[76,256],[82,288],[86,306],[84,318],[77,314],[72,298],[64,262],[56,222],[49,184],[42,150],[39,178],[33,222],[40,258],[52,292],[55,324],[50,368],[42,418],[39,452],[31,505],[38,528],[31,538],[15,538],[12,510],[15,458],[13,418],[9,374],[0,350]];
+ const pts=H.map(([x,y])=>[150+x,y]).concat(H.slice(1,-1).reverse().map(([x,y])=>[150-x,y]));
+ const n=pts.length;let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=0;i<n;i++){const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];const t=.5;const c1=[p1[0]+(p2[0]-p0[0])*t/3,p1[1]+(p2[1]-p0[1])*t/3],c2=[p2[0]-(p3[0]-p1[0])*t/3,p2[1]-(p3[1]-p1[1])*t/3];d+=`C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0]},${p2[1]}`}
+ document.getElementById("silh").setAttribute("d",d+"Z")})();
+const YS=[54,98,160,228,300,526];
+AREAS.forEach((a,i)=>{a.y=YS[i];const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','spot');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',a.label+' – plays a sound');const right=i%2===0;
+ g.innerHTML=`<circle class="halo" cx="150" cy="${a.y}" r="22"/><circle class="pulse" cx="150" cy="${a.y}" r="7"><animate attributeName="r" values="7;20" dur="2.6s" begin="${i*.43}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="2.6s" begin="${i*.43}s" repeatCount="indefinite"/></circle><circle class="dot" cx="150" cy="${a.y}" r="6.5"/><line x1="${right?160:140}" y1="${a.y}" x2="${right?262:38}" y2="${a.y}" stroke-width="1"/><text x="${right?268:32}" y="${a.y+3.5}" text-anchor="${right?'start':'end'}">${a.label}</text><circle cx="150" cy="${a.y}" r="26" fill="transparent"/>`;
+ g.onclick=()=>{pick(i);ripple(a.y)};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}};fig.appendChild(g)});
+function ripple(y){const rip=document.getElementById('rip'),ns='http://www.w3.org/2000/svg';for(let k=0;k<3;k++){const c=document.createElementNS(ns,'circle');c.setAttribute('class','ripple');c.setAttribute('cx',150);c.setAttribute('cy',y);c.setAttribute('r',8);rip.appendChild(c);const t0=performance.now()+k*220;(function an(t){const p=(t-t0)/1700;if(p<0){requestAnimationFrame(an);return}if(p>=1){c.remove();return}c.setAttribute('r',8+p*110);c.setAttribute('opacity',(1-p)*.6);requestAnimationFrame(an)})(performance.now())}
+ const gl=document.getElementById('glowAt');gl.setAttribute('cy',y);gl.animate([{opacity:.9},{opacity:.35}],{duration:1800,fill:'forwards',easing:'ease-out'})}
 function pick(i){const a=AREAS[i];document.querySelectorAll('.spot').forEach((s,j)=>s.classList.toggle('on',j===i));
  card.innerHTML=`<div class="eyebrow">${a.label}</div><div class="feel" style="margin-top:10px">${a.feel}</div><p class="q">${a.q}</p><div class="prac"><b>Try this · 30 seconds</b>${a.p}</div><div class="fit"><span>Best fit<br><b>${a.fit}</b> · <span style="color:var(--mut)">${a.why}</span></span><a class="btn" href="#circle">Book</a></div><p class="note">Gentle wellbeing practices, not a substitute for medical care.</p>`}
 pick(4);
 
 // seats
 const seats=document.getElementById('seats');let seat=null;const feels=['Grounded','Free','Confident','Safe','Joyful','Soft','Wild'];const chosen=new Set(['Grounded']);
-for(let i=0;i<10;i++){const a=i/10*Math.PI*2-Math.PI/2;const b=document.createElement('button');b.className='seat';b.type='button';b.textContent=i+1;b.style.left=(50+Math.cos(a)*40)+'%';b.style.top=(50+Math.sin(a)*40)+'%';b.setAttribute('aria-label','Spot '+(i+1));b.onclick=()=>{seat=i+1;seats.querySelectorAll('.seat').forEach(s=>s.classList.toggle('on',s===b));document.getElementById('seatTxt').textContent='Spot '+seat;upd()};seats.appendChild(b)}
+(function(){const ns='http://www.w3.org/2000/svg',cu=document.getElementById('cushions'),bm=document.getElementById('beams'),pe=document.getElementById('petals'),cap=document.getElementById('seatTxt'),oc=document.getElementById('openc');
+ for(let k=0;k<20;k++){const p=document.createElementNS(ns,'path');p.setAttribute('d','M0,-60 C8,-72 8,-86 0,-96 C-8,-86 -8,-72 0,-60Z');p.setAttribute('fill','none');p.setAttribute('stroke','rgba(240,212,154,.13)');p.setAttribute('transform',`rotate(${k*18})`);pe.appendChild(p)}
+ const CX=220,CY=150,RX=178,RY=100,list=[];
+ for(let i=0;i<10;i++){const ang=Math.PI/2+i/10*Math.PI*2;const x=CX+Math.cos(ang)*RX,y=CY+Math.sin(ang)*RY;const dep=(Math.sin(ang)+1)/2,sc=.72+.42*dep;list.push({i,x,y,sc})}
+ list.sort((a,b)=>a.y-b.y).forEach(({i,x,y,sc})=>{const g=document.createElementNS(ns,'g');g.setAttribute('class','seatg');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label','Spot '+(i+1));g.dataset.n=i+1;
+  const rx=27*sc,ry=12*sc;
+  g.innerHTML=`<ellipse cx="${x}" cy="${y+6*sc}" rx="${rx*1.05}" ry="${ry*.9}" fill="rgba(0,0,0,.55)"/><ellipse class="cu" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/><ellipse class="top" cx="${x}" cy="${y-ry*.35}" rx="${rx*.62}" ry="${ry*.35}"/><text class="no" x="${x}" y="${y+3}" text-anchor="middle">${String(i+1).padStart(2,'0')}</text><g class="av"><circle cx="${x}" cy="${y-ry-16*sc}" r="${11*sc}"/><text x="${x}" y="${y-ry-16*sc+4*sc}" text-anchor="middle" style="font-size:${13*sc}px">✦</text></g>`;
+  const ln=document.createElementNS(ns,'line');ln.setAttribute('class','beam');ln.setAttribute('x1',x);ln.setAttribute('y1',y);ln.setAttribute('x2',CX);ln.setAttribute('y2',CY-14);ln.dataset.n=i+1;bm.appendChild(ln);
+  const choose=()=>{seat=i+1;cu.querySelectorAll('.seatg').forEach(s=>s.classList.toggle('on',s===g));bm.querySelectorAll('.beam').forEach(l=>l.classList.toggle('show',+l.dataset.n===seat));seats.classList.add('lit');cap.textContent=`You’re in spot ${seat} ✦ the candle is lit for you`;oc.textContent='You + 9 open spots';upd();
+   const P=[261.63,293.66,329.63,392,440,523.25,587.33,659.25,783.99,880];window.__fgBowl&&window.__fgBowl(P[i],.11,6);setTimeout(()=>window.__fgBowl&&window.__fgBowl(P[i]*1.5,.05,5),260)};
+  g.onclick=choose;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}};
+  g.onmouseenter=()=>{if(seat!==i+1)cap.textContent=`Spot ${i+1} · tap to sit here`};g.onmouseleave=()=>{cap.textContent=seat?`You’re in spot ${seat} ✦ the candle is lit for you`:'Tap a cushion to take your spot'};
+  cu.appendChild(g)})})();
 const chips=document.getElementById('chips');feels.forEach(f=>{const c=document.createElement('button');c.type='button';c.className='chip'+(chosen.has(f)?' on':'');c.textContent=f;c.onclick=()=>{chosen.has(f)?chosen.delete(f):chosen.add(f);c.classList.toggle('on');upd()};chips.appendChild(c)});
 const nm=document.getElementById('nm'),msg=document.getElementById('msg');nm.oninput=upd;
 function text(){return `Dance 💃\nHi Meher! I'd love to join Dance from Within on 29 Nov${seat?` (spot ${seat})`:''}.\nI want to feel more ${[...chosen].join(', ').toLowerCase()||'like myself'}.\n— ${nm.value.trim()||'your name'}`}
-function upd(){msg.textContent=text()}upd();
+function upd(){msg.textContent=text();const ini=(nm.value.trim()[0]||'✦').toUpperCase();document.querySelectorAll('.seatg .av text').forEach(t=>t.textContent=ini)}upd();
 document.getElementById('send').onclick=()=>{try{navigator.clipboard.writeText(text())}catch(e){}};
 </script>
 
@@ -533,7 +637,13 @@ function sched(){clearTimeout(timer);if(!on)return;bowl(PENTA[Math.random()*PENT
 const btn=document.getElementById('snd'),bt=document.getElementById('sndT');
 function set(v){init();on=v;const t=ctx.currentTime;if(on){ctx.resume();master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(.55,t+3);bowl(220,.18,9);setTimeout(sched,4000)}else{master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+1.2);clearTimeout(timer)}
  btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);bt.textContent=on?'Sound on':'Sound off';try{localStorage.setItem('meherSound',on?'1':'0')}catch(e){}}
-btn.onclick=()=>set(!on);document.getElementById('invite').onclick=()=>{set(true)};
+let want=true;try{want=localStorage.getItem('meherSound')!=='0'}catch(e){}
+btn.classList.toggle('on',want);bt.textContent=want?'Sound on':'Sound off';btn.setAttribute('aria-pressed',want);
+let started=false;
+btn.onclick=e=>{e.stopPropagation();started=true;want=!(ctx?on:want);set(want)};
+document.getElementById('invite').onclick=()=>{started=true;want=true;set(true)};
+const first=e=>{if(started)return;if(e.target.closest&&e.target.closest('#snd'))return;started=true;if(want)set(true)};
+['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,first,{capture:true,passive:true}));
 window.__fgSound=()=>on;
 document.addEventListener('visibilitychange',()=>{if(!ctx)return;document.hidden?ctx.suspend():on&&ctx.resume()});
 
@@ -541,10 +651,8 @@ document.addEventListener('visibilitychange',()=>{if(!ctx)return;document.hidden
 const hero=document.querySelector('.hero');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')});
 
 /* ---------- hook breath + body + seats into sound ---------- */
-const bB=document.getElementById('bBtn');bB.addEventListener('click',()=>{if(!on)set(true);let k=0;const cyc=()=>{if(k++>=3)return;breathSnd('in',4);setTimeout(()=>breathSnd('out',6),5500);setTimeout(cyc,11500)};setTimeout(cyc,50)},{capture:true});
 const TONES=[523.25,440,392,329.63,261.63,196];
 document.querySelectorAll('.spot').forEach((s,i)=>s.addEventListener('click',()=>bowl(TONES[i],.16,6)));
-document.getElementById('seats').addEventListener('click',e=>{const b=e.target.closest('.seat');if(b)bowl(PENTA[(+b.textContent-1)%PENTA.length]*2,.09,4)});
 document.getElementById('chips').addEventListener('click',e=>{if(e.target.closest('.chip'))bowl(880,.04,2.5)});
 
 /* ---------- journey progress ---------- */
@@ -590,6 +698,51 @@ pad.addEventListener('pointermove',e=>{if(!cur)return;const p=P(e);if(addPt(cur,
 const end=()=>{if(cur){cur.end=performance.now()+2500;cur=null;lastUser=performance.now()}};pad.addEventListener('pointerup',end);pad.addEventListener('pointercancel',end);
 document.getElementById('clr').onclick=()=>{const n=performance.now();strokes.forEach(s=>{if(!s.end||s.end>n)s.end=n-FADE*.6})};
 document.getElementById('savePng').onclick=()=>{const t=document.createElement('canvas');t.width=cv.width;t.height=cv.height;const x=t.getContext('2d');x.fillStyle='#0A0A0B';x.fillRect(0,0,t.width,t.height);x.drawImage(cv,0,0);x.fillStyle='rgba(240,212,154,.7)';x.font=`${14*dpr}px Georgia`;x.fillText('a slow moment with Meher · @meherguliani',20*dpr,t.height-20*dpr);const a=document.createElement('a');a.download='my-breathing-lines.png';a.href=t.toDataURL('image/png');a.click()};
+
+/* ---------- galaxy sky + breath engine ---------- */
+const sec=document.getElementById('breathe'),sky=document.getElementById('sky'),g2=sky.getContext('2d');
+const orb=document.getElementById('orb'),cue=document.getElementById('cue'),bBtn=document.getElementById('bBtn'),bCount=document.getElementById('bCount'),btimer=document.getElementById('btimer');
+let SW=0,SH=0,sd=1,stars=[],neb=null,dust=[],sparks=[],links=[],shoot=null,skyVis=false,px=0,py=0,tpx=0,tpy=0,breathB=0;
+function mkNeb(){neb=document.createElement('canvas');neb.width=SW;neb.height=SH;const c=neb.getContext('2d');
+ [[.72,.45,.42,'rgba(216,178,110,.16)'],[.62,.62,.32,'rgba(124,92,214,.13)'],[.85,.3,.28,'rgba(70,130,180,.10)'],[.2,.75,.35,'rgba(150,80,160,.08)'],[.4,.2,.25,'rgba(216,178,110,.06)']].forEach(([x,y,r,col])=>{const gr=c.createRadialGradient(x*SW,y*SH,0,x*SW,y*SH,r*Math.max(SW,SH));gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gr;c.fillRect(0,0,SW,SH)})}
+function skySize(){const r=sec.getBoundingClientRect();sd=Math.min(2,devicePixelRatio||1);SW=r.width;SH=r.height;sky.width=SW*sd;sky.height=SH*sd;g2.setTransform(sd,0,0,sd,0,0);
+ const N=SW<700?150:300;stars=[];for(let i=0;i<N;i++){const z=Math.random();stars.push({x:Math.random()*SW,y:Math.random()*SH,z,r:.3+z*1.4,tw:Math.random()*6.28,sp:.5+Math.random()*1.5,c:Math.random()<.15?'207,200,255':Math.random()<.35?'246,227,184':'255,255,255'})}mkNeb()}
+skySize();addEventListener('resize',skySize);
+new IntersectionObserver(e=>{skyVis=e[0].isIntersecting},{threshold:0}).observe(sec);
+sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();tpx=(e.clientX-r.left)/SW-.5;tpy=(e.clientY-r.top)/SH-.5});
+function orbC(){const r=orb.getBoundingClientRect(),s=sec.getBoundingClientRect();return{x:r.left-s.left+r.width/2,y:r.top-s.top+r.height/2,R:r.width/2}}
+sec.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;const r=sec.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ for(let k=0;k<26;k++){const a=Math.random()*6.28,v=.4+Math.random()*2.2;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1})}
+ const near=stars.map(s=>({s,d:Math.hypot(s.x-x,s.y-y)})).sort((a,b)=>a.d-b.d).slice(0,4);links.push({x,y,near:near.map(n=>n.s),t:performance.now()});
+ const P=[220,261.63,293.66,329.63,392,440,523.25,587.33,659.25];window.__fgBowl&&window.__fgBowl(P[Math.min(P.length-1,Math.floor(x/SW*P.length))]*(y<SH/2?2:1),.08,7)});
+const PAT={calm:[4,0,6,0],box:[4,4,4,4],sleep:[4,7,8,0]};let pat='calm',run=false,ph=0,phT=0,breaths=0;
+const LBL=['Breathe in…','Hold, softly','Breathe out… let it go','Rest'];
+document.getElementById('pats').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;pat=c.dataset.p;document.querySelectorAll('#pats .chip').forEach(x=>x.classList.toggle('on',x===c));if(run){ph=0;phT=performance.now();enter(0)}});
+function enter(i){const d=PAT[pat][i];cue.textContent=LBL[i];if(i===0)breathSnd('in',d);else if(i===2)breathSnd('out',d);else if(d>0)bowl(i===1?392:261.63,.05,4)}
+function nextPhase(now){let i=ph;do{i=(i+1)%4;if(i===0){breaths++;bCount.textContent=breaths+(breaths===1?' breath':' breaths')+' taken';if(breaths%3===0)bowl(523.25,.07,7)}}while(PAT[pat][i]===0);ph=i;phT=now;enter(i)}
+bBtn.onclick=()=>{run=!run;if(run){ph=0;phT=performance.now();enter(0);bBtn.textContent='Pause'}else{bBtn.textContent='Begin breathing';cue.textContent='You are okay. 🌹';btimer.textContent=''}};
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function skyFrame(now){requestAnimationFrame(skyFrame);
+ // breath value
+ let target;if(run){const d=PAT[pat][ph]*1000,p=Math.min(1,(now-phT)/d);if(p>=1)nextPhase(now);target=ph===0?ease(p):ph===1?1:ph===2?1-ease(p):0;btimer.textContent=Math.max(1,Math.ceil((d-(now-phT))/1000))}else target=.06+.06*Math.sin(now/2200);
+ breathB+=(target-breathB)*.12;orb.style.transform=`scale(${1+.7*breathB})`;
+ if(!skyVis)return;
+ px+=(tpx-px)*.04;py+=(tpy-py)*.04;
+ g2.clearRect(0,0,SW,SH);
+ const o=orbC(),sc=1+.08*breathB;
+ g2.save();g2.globalAlpha=.85+.15*breathB;g2.translate(o.x,o.y);g2.rotate(now/400000);g2.translate(-o.x,-o.y);g2.drawImage(neb,0,0,SW,SH);g2.restore();
+ for(const s of stars){const x=o.x+(s.x-o.x)*sc+px*s.z*-30,y=o.y+(s.y-o.y)*sc+py*s.z*-30;const a=(.35+.65*(.5+.5*Math.sin(now/1000*s.sp+s.tw)))*(.5+.5*s.z);g2.fillStyle=`rgba(${s.c},${a})`;g2.beginPath();g2.arc(x,y,s.r*(1+.25*breathB),0,6.283);g2.fill();if(s.r>1.3){g2.fillStyle=`rgba(${s.c},${a*.12})`;g2.beginPath();g2.arc(x,y,s.r*4,0,6.283);g2.fill()}}
+ // breath dust: in = drawn toward orb, out = released outward
+ if(run&&!RM&&Math.random()<.6){if(ph===0){const a=Math.random()*6.28,R=Math.max(SW,SH)*.55;dust.push({x:o.x+Math.cos(a)*R,y:o.y+Math.sin(a)*R,m:'in',l:1})}else if(ph===2){const a=Math.random()*6.28;dust.push({x:o.x+Math.cos(a)*o.R,y:o.y+Math.sin(a)*o.R,a,m:'out',l:1})}}
+ dust=dust.filter(d=>{if(d.m==='in'){d.x+=(o.x-d.x)*.025;d.y+=(o.y-d.y)*.025;if(Math.hypot(d.x-o.x,d.y-o.y)<o.R)d.l-=.08}else{d.x+=Math.cos(d.a)*1.6;d.y+=Math.sin(d.a)*1.6;d.l-=.006}g2.fillStyle=`rgba(246,227,184,${Math.max(0,d.l)*.7})`;g2.beginPath();g2.arc(d.x,d.y,1.1,0,6.283);g2.fill();return d.l>0});
+ // tap constellations
+ links=links.filter(L=>{const p=(now-L.t)/3500;if(p>=1)return false;g2.strokeStyle=`rgba(240,212,154,${(1-p)*.5})`;g2.lineWidth=.7;g2.beginPath();L.near.forEach(s=>{g2.moveTo(L.x,L.y);g2.lineTo(o.x+(s.x-o.x)*sc+px*s.z*-30,o.y+(s.y-o.y)*sc+py*s.z*-30)});g2.stroke();return true});
+ sparks=sparks.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy*=.97;p.l-=.012;g2.fillStyle=`rgba(255,241,207,${Math.max(0,p.l)})`;g2.beginPath();g2.arc(p.x,p.y,1.3*p.l+.3,0,6.283);g2.fill();return p.l>0});
+ // shooting star
+ if(!shoot&&!RM&&Math.random()<.002){shoot={x:Math.random()*SW*.6,y:Math.random()*SH*.3,l:1}}
+ if(shoot){shoot.x+=9;shoot.y+=3.5;shoot.l-=.02;const gr=g2.createLinearGradient(shoot.x,shoot.y,shoot.x-90,shoot.y-35);gr.addColorStop(0,`rgba(255,248,230,${shoot.l})`);gr.addColorStop(1,'rgba(255,248,230,0)');g2.strokeStyle=gr;g2.lineWidth=1.4;g2.beginPath();g2.moveTo(shoot.x,shoot.y);g2.lineTo(shoot.x-90,shoot.y-35);g2.stroke();if(shoot.l<=0)shoot=null}
+}
+requestAnimationFrame(skyFrame);
 })();
 </script>
 </body></html>
