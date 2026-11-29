@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ivory Dental Studio · Modern dentistry, beautifully done (sample website)</title>
+<meta name="description" content="A sample website for a modern dental clinic, designed by FirstGlance Studio: interactive 3D tooth, implant explainer, smile transformation and WhatsApp booking.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F6F3EC;--paper:#FBFAF6;--ink:#0F1B24;--mut:#5E6B73;--line:rgba(15,27,36,.1);--teal:#1FA59A;--teal2:#0E7C74;--ice:#7FE3FF;--gold:#C7A66B;--night:#060B11;--night2:#0B1520;
+--serif:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}img,svg,canvas{display:block}
+.concept{background:var(--ink);color:#cfe7e4;font:500 12px var(--sans);text-align:center;padding:8px 14px}.concept b{color:var(--ice)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.eyebrow{font:700 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--teal2)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.02}
+h2{font-size:clamp(38px,5.4vw,68px)}h2 em,h1 em{font-style:italic;color:var(--teal2)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink);transition:.25s}
+.btn:hover{background:var(--ink);color:#fff}.btn.fill{background:var(--ink);color:#fff}.btn.fill:hover{background:var(--teal2);border-color:var(--teal2)}
+nav{position:sticky;top:0;z-index:50;background:rgba(246,243,236,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:24px;text-decoration:none}
+.logo svg{width:26px;height:26px}
+nav ul{display:flex;gap:30px;list-style:none;font-size:14px;font-weight:600}nav ul a{text-decoration:none;opacity:.7}nav ul a:hover{opacity:1;color:var(--teal2)}
+@media(max-width:860px){nav ul{display:none}}
+/* HERO */
+.hero{position:relative;overflow:hidden;background:radial-gradient(70% 70% at 70% 45%,#ffffff 0%,var(--ivory) 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:calc(100vh - 110px);gap:20px;padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:clamp(50px,7vw,96px)}
+.hero p.lead{font-size:19px;color:var(--mut);max-width:500px;margin:24px 0 32px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:26px;margin-top:44px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.trust b{display:block;font-family:var(--serif);font-weight:500;font-size:24px;color:var(--ink)}
+.stage{position:relative;height:min(640px,72vh)}
+#hero3d{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.tag{position:absolute;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border:1px solid var(--line);font-size:13px;box-shadow:0 14px 30px -14px rgba(15,27,36,.25);pointer-events:none}
+.tag b{display:block;font-size:14px}.tag i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:6px}
+.dragtip{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;min-height:auto}.stage{height:420px;order:-1}.tag{display:none}}
+/* TECH */
+.tech{background:radial-gradient(60% 70% at 70% 40%,#0d2233,var(--night) 70%);color:#E6F4F8;padding:120px 0;position:relative;overflow:hidden}
+.tech .eyebrow{color:var(--ice)}.tech h2 em{color:var(--ice)}
+.tech .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.tech p.l{color:#9fb7c2;max-width:460px;margin:20px 0 26px}
+.layers{display:flex;flex-direction:column;gap:10px;max-width:420px}
+.layer{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(127,227,255,.18);background:rgba(127,227,255,.04);cursor:pointer;color:#cfe7ef;text-align:left;font:500 15px var(--sans);transition:.25s}
+.layer:hover{border-color:rgba(127,227,255,.5)}
+.layer.on{background:rgba(127,227,255,.12);border-color:var(--ice);color:#fff}
+.layer .dot{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 12px currentColor}
+.layer small{display:block;color:#8aa6b2;font-size:13px}
+.holo{position:relative;height:620px}
+#holo3d{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;pointer-events:none;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#9fe9ff}
+.hud .ring{width:92px;height:92px}
+.hud b{display:block;font:500 22px var(--serif);letter-spacing:0;text-transform:none;color:#fff;margin-top:4px}
+.scanbar{position:absolute;left:8%;right:8%;bottom:18px;height:4px;border-radius:4px;background:rgba(127,227,255,.15);overflow:hidden}
+.scanbar i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--teal),var(--ice));box-shadow:0 0 12px var(--ice)}
+@media(max-width:900px){.tech .grid{grid-template-columns:1fr}.holo{height:440px}.hud.hl{display:none}}
+/* IMPLANT */
+.implant{padding:120px 0;background:var(--paper)}
+.implant .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.ibox{position:relative;height:560px;border-radius:32px;background:radial-gradient(80% 70% at 50% 40%,#fff,#EEF2F1);border:1px solid var(--line);overflow:hidden}
+#imp3d{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.slider{margin:30px 0 10px}
+.slider input{width:100%;accent-color:var(--teal2)}
+.steps{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.steps span.on{color:var(--teal2);font-weight:700}
+.stepnote{margin-top:22px;padding:20px 22px;border-radius:18px;background:var(--ivory);border:1px solid var(--line);min-height:120px}
+.stepnote b{font-family:var(--serif);font-weight:500;font-size:24px;display:block;margin-bottom:6px}
+@media(max-width:900px){.implant .grid{grid-template-columns:1fr}.ibox{height:420px}}
+/* SMILE */
+.smile{padding:120px 0}
+.smile .grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.ba{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/3;background:#f1d9cf;user-select:none;touch-action:none;cursor:ew-resize;box-shadow:0 40px 80px -40px rgba(15,27,36,.4)}
+.ba svg{position:absolute;inset:0;width:100%;height:100%}
+.ba .after{clip-path:inset(0 0 0 50%)}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.25)}
+.ba .handle:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;color:var(--ink);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.ba .lb{position:absolute;top:16px;padding:6px 12px;border-radius:20px;background:rgba(15,27,36,.75);color:#fff;font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.shades{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.shade{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:600 12px var(--sans);color:var(--mut)}
+.shade i{width:44px;height:58px;border-radius:14px 14px 22px 22px;border:2px solid transparent;box-shadow:inset 0 -8px 12px rgba(0,0,0,.06),0 6px 14px -8px rgba(0,0,0,.3)}
+.shade.on i{border-color:var(--teal2)}.shade.on{color:var(--teal2)}
+@media(max-width:900px){.smile .grid{grid-template-columns:1fr}}
+/* SERVICES */
+.services{padding:110px 0;background:var(--ink);color:#EAF2F1}
+.services .eyebrow{color:var(--ice)}.services h2 em{color:var(--ice)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.card{border-radius:24px;padding:26px;background:linear-gradient(160deg,#13242f,#0c1821);border:1px solid rgba(127,227,255,.12);min-height:250px;display:flex;flex-direction:column;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:rgba(127,227,255,.45)}
+.card svg{width:46px;height:46px;margin-bottom:auto}
+.card h3{font-size:28px;margin:22px 0 8px}.card p{font-size:14.5px;color:#9fb5bf}
+@media(max-width:980px){.cards{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cards{grid-template-columns:1fr}}
+/* ESTIMATE + BOOK */
+.plan{padding:120px 0}
+.plan .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:0 30px 60px -40px rgba(15,27,36,.35)}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);margin-top:10px;cursor:pointer;background:#fff;transition:.2s}
+.opt:hover{border-color:var(--teal)}.opt input{accent-color:var(--teal2);width:18px;height:18px}
+.opt span{flex:1}.opt small{color:var(--mut)}
+.total{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.total b{font-family:var(--serif);font-weight:500;font-size:34px}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+.lbl{display:block;font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:20px 0 10px}
+.lbl:first-child{margin-top:0}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font:600 14px var(--sans);color:var(--ink)}
+.slot.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.in{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);font:500 16px var(--sans);background:#fff}
+.msg{margin-top:16px;padding:14px 16px;border-radius:14px;background:#E7F6F3;color:#185a54;font-size:14px;white-space:pre-line}
+.panel .btn{margin-top:18px;width:100%;justify-content:center}
+@media(max-width:900px){.plan .grid{grid-template-columns:1fr}}
+/* FAQ + FOOT */
+.faq{padding:40px 0 110px}
+details{border-bottom:1px solid var(--line);padding:20px 0}summary{cursor:pointer;font:500 22px var(--serif);list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"+";color:var(--teal2)}details[open] summary:after{content:"–"}details p{color:var(--mut);margin-top:10px;max-width:760px}
+footer{background:var(--night);color:#8fa7b1;padding:60px 0 40px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer b{color:#fff;font-family:var(--serif);font-weight:500;font-size:22px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}.reveal.shown{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style></head>
+<body>
+<div class="concept"><b>Sample website</b> · designed by FirstGlance Studio for modern dental clinics</div>
+<nav><div class="wrap">
+ <a class="logo" href="#top"><svg viewBox="0 0 32 32"><path d="M9 4c-4 0-6 3-6 7 0 5 2 7 3 11 1 5 2 8 4 8s2-4 3-7c.5-1.5 1.5-2 3-2s2.5.5 3 2c1 3 1 7 3 7s3-3 4-8c1-4 3-6 3-11 0-4-2-7-6-7-3 0-4 2-7 2S12 4 9 4Z" fill="none" stroke="#0E7C74" stroke-width="2"/></svg>Ivory Dental</a>
+ <ul><li><a href="#tech">Technology</a></li><li><a href="#implant">Implants</a></li><li><a href="#smile">Smile makeover</a></li><li><a href="#services">Services</a></li></ul>
+ <a class="btn fill" href="#book" style="padding:11px 20px;font-size:14px">Book a visit</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div>
+  <div class="eyebrow reveal">Modern dental studio · Est. for your city</div>
+  <h1 class="reveal" style="margin-top:18px">Healthy teeth.<br><em>Unforgettable</em> smiles.</h1>
+  <p class="lead reveal">Gentle check-ups, invisible aligners, same-day crowns and implants, explained in 3D before anyone picks up a tool.</p>
+  <div class="row reveal"><a class="btn fill" href="#book">Book a consultation →</a><a class="btn" href="#tech">See how we work</a></div>
+  <div class="trust reveal"><span><b>3D</b>digital scans</span><span><b>Same-day</b>crowns</span><span><b>Gentle</b>care for anxious patients</span></div>
+ </div>
+ <div class="stage reveal"><canvas id="hero3d" aria-label="3D tooth you can rotate"></canvas>
+  <div class="tag" style="left:2%;top:18%"><b><i></i>Enamel shine</b>polishing & whitening</div>
+  <div class="tag" style="right:0;top:46%"><b><i></i>Root health</b>gentle root canal care</div>
+  <div class="tag" style="left:8%;bottom:16%"><b><i></i>Crown fit</b>3D-scanned, no goo</div>
+  <div class="dragtip">⟲ drag to rotate</div>
+ </div>
+</div></header>
+
+<section class="tech" id="tech"><div class="wrap grid">
+ <div class="reveal">
+  <div class="eyebrow">Precision technology</div>
+  <h2 style="margin-top:16px">See inside your tooth <em>before we treat it.</em></h2>
+  <p class="l">Our 3D scan shows every layer, so you understand exactly what's happening and why. Tap a layer to explore.</p>
+  <div class="layers" id="layers">
+   <button class="layer on" data-l="0"><span class="dot" style="color:#7FE3FF;background:#7FE3FF"></span><span>Enamel<small>The hardest surface in your body. Whitening & bonding live here.</small></span></button>
+   <button class="layer" data-l="1"><span class="dot" style="color:#FFD58A;background:#FFD58A"></span><span>Dentin<small>Sensitive layer beneath. Fillings & crowns protect it.</small></span></button>
+   <button class="layer" data-l="2"><span class="dot" style="color:#FF7A9A;background:#FF7A9A"></span><span>Pulp & nerve<small>The living core. Root canal care keeps it pain-free.</small></span></button>
+   <button class="layer" data-l="3"><span class="dot" style="color:#B49CFF;background:#B49CFF"></span><span>Roots<small>Anchor the tooth in bone. Implants replace these.</small></span></button>
+  </div>
+ </div>
+ <div class="holo reveal"><canvas id="holo3d" aria-label="Holographic 3D scan of a tooth"></canvas>
+  <div class="hud hl" style="left:2%;top:8%"><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(127,227,255,.2)" stroke-width="4"/><circle id="g1" cx="50" cy="50" r="42" fill="none" stroke="#7FE3FF" stroke-width="4" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)"/></svg>Scan<b id="scanpct">0%</b></div>
+  <div class="hud" style="right:2%;top:10%;text-align:right">Layer<b id="layername">Enamel</b></div>
+  <div class="hud" style="right:4%;bottom:46px;text-align:right">Mode<b>3D digital scan</b></div>
+  <div class="scanbar"><i id="scanbar"></i></div>
+ </div>
+</div></section>
+
+<section class="implant" id="implant"><div class="wrap grid">
+ <div class="ibox reveal"><canvas id="imp3d" aria-label="3D dental implant assembling"></canvas></div>
+ <div class="reveal">
+  <div class="eyebrow">Implants, explained</div>
+  <h2 style="margin-top:16px">A new tooth, <em>built in three parts.</em></h2>
+  <p style="color:var(--mut);margin-top:18px">Slide to assemble a dental implant, exactly as we'd show you in the chair.</p>
+  <div class="slider"><input type="range" id="assemble" min="0" max="100" value="0" aria-label="Assemble the implant"><div class="steps"><span data-s="0" class="on">Post</span><span data-s="1">Abutment</span><span data-s="2">Crown</span><span data-s="3">Done</span></div></div>
+  <div class="stepnote" id="stepnote"></div>
+ </div>
+</div></section>
+
+<section class="smile" id="smile"><div class="wrap grid">
+ <div class="reveal">
+  <div class="eyebrow">Smile makeover</div>
+  <h2 style="margin-top:16px">Drag to see your <em>smile transformation.</em></h2>
+  <p style="color:var(--mut);margin-top:18px;max-width:460px">Aligners straighten, whitening brightens. Pick a shade to preview how bright you'd like to go.</p>
+  <div class="shades" id="shades"></div>
+  <p class="note">Illustration only. Your dentist will recommend a natural, healthy shade.</p>
+ </div>
+ <div class="ba reveal" id="ba">
+  <svg viewBox="0 0 400 300" class="before" id="svgB"></svg>
+  <svg viewBox="0 0 400 300" class="after" id="svgA"></svg>
+  <span class="lb" style="left:16px">Before</span><span class="lb" style="right:16px">After</span>
+  <div class="handle" id="handle"></div>
+ </div>
+</div></section>
+
+<section class="services" id="services"><div class="wrap">
+ <div class="reveal"><div class="eyebrow">What we do</div><h2 style="margin-top:16px">Everything your smile needs, <em>under one roof.</em></h2></div>
+ <div class="cards">
+  <div class="card reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#7FE3FF" stroke-width="2"><path d="M14 8c-5 0-8 4-8 9 0 6 3 9 4 14 1 6 3 10 5 10s3-5 4-9c.5-2 2-3 5-3s4.5 1 5 3c1 4 2 9 4 9s4-4 5-10c1-5 4-8 4-14 0-5-3-9-8-9-4 0-6 3-10 3s-6-3-10-3Z"/></svg><h3>Check-ups & cleaning</h3><p>Gentle scale & polish, digital X-rays and a clear plan, every six months.</p></div>
+  <div class="card reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#7FE3FF" stroke-width="2"><rect x="6" y="16" width="36" height="16" rx="8"/><path d="M12 16v16M18 16v16M24 16v16M30 16v16M36 16v16"/></svg><h3>Invisible aligners</h3><p>Clear trays that straighten teeth quietly, planned in 3D from day one.</p></div>
+  <div class="card reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#7FE3FF" stroke-width="2"><path d="M16 6h16l-2 10H18z"/><path d="M20 16v6h8v-6M21 22l-1 4 8 2-1 4 6 2-1 4M24 22v20"/></svg><h3>Implants & crowns</h3><p>Permanent replacements that look, feel and bite like your own teeth.</p></div>
+  <div class="card reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#7FE3FF" stroke-width="2"><circle cx="24" cy="24" r="8"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4"/></svg><h3>Whitening</h3><p>Safe, dentist-led brightening, in the studio or with take-home trays.</p></div>
+ </div>
+</div></section>
+
+<section class="plan" id="book"><div class="wrap">
+ <div class="reveal" style="max-width:700px"><div class="eyebrow">Plan & book</div><h2 style="margin-top:16px">Know the cost. <em>Book in 30 seconds.</em></h2></div>
+ <div class="grid" style="margin-top:46px">
+  <div class="panel reveal">
+   <span class="lbl">Estimate your treatment</span>
+   <div id="opts"></div>
+   <div class="total"><span>Estimated from</span><b id="tot">₹0</b></div>
+   <p class="note">Sample prices for this demo. Your clinic's real prices go here.</p>
+  </div>
+  <div class="panel reveal">
+   <span class="lbl">Pick a day</span><div class="slots" id="days"></div>
+   <span class="lbl">Pick a time</span><div class="slots" id="times"></div>
+   <span class="lbl">Your name</span><input class="in" id="nm" placeholder="e.g. Rohan" autocomplete="name">
+   <div class="msg" id="msg"></div>
+   <a class="btn fill" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+  </div>
+ </div>
+</div></section>
+
+<section class="faq"><div class="wrap">
+ <details class="reveal"><summary>Does it hurt?</summary><p>Most treatments are done with gentle local anaesthesia, and we go at your pace. Nervous patients can ask for extra breaks, music and a stop signal.</p></details>
+ <details class="reveal"><summary>How long do implants take?</summary><p>Usually a few months from post to crown, so the bone can heal around the implant. We'll show you each step in 3D first.</p></details>
+ <details class="reveal"><summary>Are aligners really invisible?</summary><p>They're clear and thin, so most people won't notice them in everyday conversation.</p></details>
+</div></section>
+
+<footer><div class="wrap"><div><b>Ivory Dental Studio</b><br>Sample clinic address · Your city</div><div>Mon–Sat · 10am – 8pm<br>WhatsApp: your number here</div><div>Website concept by <a href="https://firstglancestudio.in" style="color:#7FE3FF">FirstGlance Studio</a></div></div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+/* ---- smile before/after ---- */
+const SH=[['B1','#FBF8F1'],['A1','#F4EEDF'],['A2','#EDE2C8'],['A3','#E4D3AE'],['B3','#DDC99A']];let shade=SH[0][1];
+function smileSVG(after){const teethC=after?shade:'#DCC58F';let t='';const xs=[96,130,163,197,231,264,298];
+ for(let i=0;i<7;i++){const w=i==3?36:i==2||i==4?34:30;let x=xs[i]-w/2+(after?0:(i==2?-6:i==4?8:0));const rot=after?0:(i==2?-9:i==5?7:i==1?4:0);const h=i==3?58:i==2||i==4?54:48;const y=after?128:(i==4?136:i==1?131:128);
+  t+=`<g transform="rotate(${rot} ${x+w/2} ${y})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${teethC}" stroke="${after?'#e8e1d2':'#b89d63'}" stroke-width="1.5"/>${after?`<rect x="${x+5}" y="${y+6}" width="${w*.25}" height="${h*.55}" rx="4" fill="#fff" opacity=".7"/>`:`<path d="M${x+4} ${y+h-12}h${w-8}" stroke="#a98d52" stroke-width="3" opacity=".45"/>`}</g>`}
+ const bottom=[110,140,170,200,230,260,290].map((x,i)=>`<rect x="${x-14+(after?0:(i==3?5:0))}" y="190" width="28" height="34" rx="8" fill="${teethC}" stroke="${after?'#e8e1d2':'#b89d63'}" stroke-width="1.2" ${after?'':(i==3?'transform="rotate(8 200 200)"':'')}/>`).join('');
+ return `<defs><radialGradient id="sk${after?1:0}" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#f3d6c8"/><stop offset="1" stop-color="#d9a891"/></radialGradient></defs><rect width="400" height="300" fill="url(#sk${after?1:0})"/>
+ <path d="M50 150 Q200 70 350 150 Q200 270 50 150Z" fill="#5a1f26"/>${t}${bottom}
+ <path d="M44 150 Q120 96 200 112 Q280 96 356 150 Q280 122 200 126 Q120 122 44 150Z" fill="#c4605f"/><path d="M44 150 Q200 300 356 150 Q280 226 200 230 Q120 226 44 150Z" fill="#cc6a68"/>
+ <path d="M150 248 Q200 262 250 248" stroke="#e79c93" stroke-width="4" fill="none" opacity=".6"/>`}
+function drawSmile(){svgB.innerHTML=smileSVG(false);svgA.innerHTML=smileSVG(true)}
+const shEl=document.getElementById('shades');SH.forEach(([n,c],i)=>{const b=document.createElement('button');b.className='shade'+(i==0?' on':'');b.innerHTML=`<i style="background:${c}"></i>${n}`;b.onclick=()=>{shade=c;shEl.querySelectorAll('.shade').forEach(x=>x.classList.toggle('on',x===b));drawSmile()};shEl.appendChild(b)});drawSmile();
+const ba=document.getElementById('ba'),hd=document.getElementById('handle');let dragBA=false;
+function setBA(p){p=Math.max(.04,Math.min(.96,p));svgA.style.clipPath=`inset(0 0 0 ${p*100}%)`;hd.style.left=p*100+'%'}
+ba.addEventListener('pointerdown',e=>{dragBA=true;ba.setPointerCapture(e.pointerId);const r=ba.getBoundingClientRect();setBA((e.clientX-r.left)/r.width)});
+ba.addEventListener('pointermove',e=>{if(!dragBA)return;const r=ba.getBoundingClientRect();setBA((e.clientX-r.left)/r.width)});ba.addEventListener('pointerup',()=>dragBA=false);
+let baAuto=true;ba.addEventListener('pointerdown',()=>baAuto=false);new IntersectionObserver(e=>{if(e[0].isIntersecting&&baAuto){let t0=performance.now();(function an(t){if(!baAuto)return;const k=(t-t0)/2400;if(k>1)return;setBA(.5+.38*Math.sin(k*Math.PI*2)*Math.exp(-k*.8));requestAnimationFrame(an)})(t0)}},{threshold:.6}).observe(ba);
+/* ---- estimator ---- */
+const TR=[['Check-up & cleaning',1200,'per visit'],['Teeth whitening',6500,'in-studio'],['Invisible aligners',65000,'full course'],['Dental implant + crown',35000,'per tooth'],['Root canal + crown',9000,'per tooth']];
+const opts=document.getElementById('opts');TR.forEach(([n,p,u],i)=>{const l=document.createElement('label');l.className='opt';l.innerHTML=`<input type="checkbox" value="${i}" ${i==0?'checked':''}><span>${n}<br><small>${u}</small></span><b>₹${p.toLocaleString('en-IN')}</b>`;opts.appendChild(l)});
+function tot(){let s=0;const sel=[];opts.querySelectorAll('input:checked').forEach(i=>{s+=TR[i.value][1];sel.push(TR[i.value][0])});document.getElementById('tot').textContent='₹'+s.toLocaleString('en-IN');return sel}
+opts.addEventListener('change',()=>{tot();upd()});
+/* ---- booking ---- */
+const days=document.getElementById('days'),times=document.getElementById('times');let day=null,time=null;
+const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];const now=new Date();
+for(let i=1;i<=5;i++){const d=new Date(now);d.setDate(now.getDate()+i);const b=document.createElement('button');b.className='slot';b.textContent=dn[d.getDay()]+' '+d.getDate();b.onclick=()=>{day=b.textContent;days.querySelectorAll('.slot').forEach(x=>x.classList.toggle('on',x===b));upd()};days.appendChild(b)}
+['10:00','11:30','13:00','16:00','17:30','19:00'].forEach(t=>{const b=document.createElement('button');b.className='slot';b.textContent=t;b.onclick=()=>{time=t;times.querySelectorAll('.slot').forEach(x=>x.classList.toggle('on',x===b));upd()};times.appendChild(b)});
+const nm=document.getElementById('nm'),msg=document.getElementById('msg'),wa=document.getElementById('wa');nm.oninput=upd;
+function upd(){const sel=tot();const t=`Hi Ivory Dental! I'd like to book: ${sel.join(', ')||'a check-up'}.\n${day?'Day: '+day:'Day: any'}${time?' · '+time:''}\nName: ${nm.value.trim()||'—'}`;msg.textContent=t;wa.href='https://wa.me/?text='+encodeURIComponent(t)}upd();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import {THREE,base,shadowDisc,drag,onVisible,reduce} from '../_lib/fg3d.js';
+/* ---------- procedural molar ---------- */
+function shapeTooth(geo,{cusp=.17}={}){
+ const p=geo.attributes.position,v=new THREE.Vector3();const cols=[];
+ const C=[[.42,.36],[-.42,.36],[.42,-.36],[-.42,-.36],[0,.05]];
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);let {x,y,z}=v;
+  let rx=x,rz=z,ny=y;
+  if(y>-.15){ // crown
+    const k=Math.min(1,(y+.15)/1.0);const sq=1+.13*Math.sin(Math.min(1,k*1.4)*Math.PI*.75); rx*=sq; rz*=.93*sq;
+    if(y>.35){ny=.35+(y-.35)*.55;let b=0;C.forEach(([cx,cz],k)=>{const d=(x-cx)**2+(z-cz)**2;b+=(k==4?-.6:1)*Math.exp(-d/.07)});ny+=cusp*b*Math.min(1,(y-.35)/.4)}
+  } else { // neck + roots
+    const t=Math.min(1,(-.15-y)/.85);ny=-.15+(y+.15)*2.7;
+    const taper=1-.55*t;const neck=1-.12*Math.exp(-((y+.2)**2)/.004);
+    rx=x*taper*neck*1.05;rz=z*taper*neck*.9;
+    const side=Math.sign(x)||1;rx+=side*.32*t*t; // split into two roots
+    const cleft=Math.max(0,1-Math.abs(x)/.32)*t;ny+=1.25*cleft*cleft; // lift between roots
+    rz*=1-.3*t;
+  }
+  p.setXYZ(i,rx,ny,rz);
+  const k=Math.min(1,Math.max(0,(-.1-ny)/1.6));cols.push(1,1-.06*k,1-.16*k);
+ }
+ geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));geo.computeVertexNormals();return geo}
+const toothGeo=shapeTooth(new THREE.SphereGeometry(1,180,140));
+/* ---------- HERO ---------- */
+{const cv=document.getElementById('hero3d');const H=base(cv,{cam:[0,.2,7.2],look:[0,-.35,0],env:1.1,exposure:1.05});
+ const g=new THREE.Group();H.s.add(g);
+ const mat=new THREE.MeshPhysicalMaterial({vertexColors:true,color:0xfbf8f1,roughness:.16,clearcoat:1,clearcoatRoughness:.06,sheen:.4,sheenColor:new THREE.Color(0xffffff),transmission:.04,thickness:.6,ior:1.6});
+ const tooth=new THREE.Mesh(toothGeo,mat);g.add(tooth);g.rotation.set(.18,-.5,0);
+ const sh=shadowDisc(3.2,.28);sh.position.y=-2.75;H.s.add(sh);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(1.75,.006,8,160),new THREE.MeshBasicMaterial({color:0x1FA59A,transparent:true,opacity:.5}));ring.rotation.x=Math.PI/2.2;ring.position.y=-.2;H.s.add(ring);
+ const ring2=ring.clone();ring2.scale.setScalar(1.18);ring2.material=ring.material.clone();ring2.material.opacity=.22;H.s.add(ring2);
+ const sp=new THREE.Group();for(let i=0;i<40;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.018,8,6),new THREE.MeshBasicMaterial({color:i%3?0xffffff:0x7FE3FF,transparent:true,opacity:.8}));const a=Math.random()*6.28,r=1.6+Math.random()*1.4;m.userData={a,r,y:(Math.random()-.5)*3.4,s:.1+Math.random()*.3};sp.add(m)}H.s.add(sp);
+ const spin=drag(cv,g,{auto:.0035});const vis=onVisible(cv);let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ const clock=new THREE.Clock();(function loop(){requestAnimationFrame(loop);if(!vis.v)return;const t=clock.getElapsedTime();spin();
+  g.position.y=Math.sin(t*1.1)*.08;g.rotation.x=.18+my*.15;g.rotation.z=-mx*.08;ring.rotation.z=t*.25;ring2.rotation.z=-t*.18;
+  sp.children.forEach(m=>{const u=m.userData;const a=u.a+t*u.s;m.position.set(Math.cos(a)*u.r,u.y+Math.sin(t+u.a)*.15,Math.sin(a)*u.r)});
+  H.r.render(H.s,H.c)})()}
+/* ---------- HOLOGRAM ---------- */
+{const cv=document.getElementById('holo3d');const H=base(cv,{cam:[0,.1,7.4],look:[0,-.4,0],env:0,exposure:1.2});H.s.environment=null;H.s.children.filter(o=>o.isLight).forEach(l=>l.intensity*=.3);
+ const g=new THREE.Group();H.s.add(g);
+ const lo=shapeTooth(new THREE.SphereGeometry(1,46,34),{cusp:.17});
+ const COLS=[0x7FE3FF,0xFFD58A,0xFF7A9A,0xB49CFF];
+ const enamelW=new THREE.Mesh(lo,new THREE.MeshBasicMaterial({color:COLS[0],wireframe:true,transparent:true,opacity:.35}));
+ const enamelS=new THREE.Mesh(toothGeo,new THREE.MeshBasicMaterial({color:COLS[0],transparent:true,opacity:.06,depthWrite:false,blending:THREE.AdditiveBlending}));
+ const dentin=new THREE.Mesh(toothGeo,new THREE.MeshBasicMaterial({color:COLS[1],transparent:true,opacity:.08,depthWrite:false,blending:THREE.AdditiveBlending}));dentin.scale.set(.82,.9,.82);dentin.position.y=-.05;
+ const pulpGeo=shapeTooth(new THREE.SphereGeometry(1,64,48),{cusp:.05});const pulp=new THREE.Mesh(pulpGeo,new THREE.MeshBasicMaterial({color:COLS[2],transparent:true,opacity:.12,depthWrite:false,blending:THREE.AdditiveBlending}));pulp.scale.set(.36,.86,.3);pulp.position.y=-.1;
+ const rootsMask=new THREE.Mesh(toothGeo,new THREE.MeshBasicMaterial({color:COLS[3],transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,clippingPlanes:[new THREE.Plane(new THREE.Vector3(0,-1,0),-.25)]}));H.r.localClippingEnabled=true;rootsMask.scale.setScalar(1.01);
+ // nerve lines
+ const nerve=new THREE.Group();[-1,1].forEach(s=>{const cu=new THREE.CatmullRomCurve3([new THREE.Vector3(0,.3,0),new THREE.Vector3(s*.12,-.3,0),new THREE.Vector3(s*.42,-1.4,0),new THREE.Vector3(s*.6,-2.3,.02)]);nerve.add(new THREE.Mesh(new THREE.TubeGeometry(cu,40,.025,6),new THREE.MeshBasicMaterial({color:COLS[2],transparent:true,opacity:.6})))});
+ g.add(enamelS,enamelW,dentin,pulp,nerve,rootsMask);
+ const pts=new THREE.Points(lo,new THREE.PointsMaterial({color:0xffffff,size:.025,transparent:true,opacity:.7}));g.add(pts);
+ const scan=new THREE.Mesh(new THREE.RingGeometry(1.25,1.32,96),new THREE.MeshBasicMaterial({color:0x7FE3FF,transparent:true,opacity:.9,side:THREE.DoubleSide}));scan.rotation.x=Math.PI/2;g.add(scan);
+ const disc=new THREE.Mesh(new THREE.CircleGeometry(1.3,96),new THREE.MeshBasicMaterial({color:0x7FE3FF,transparent:true,opacity:.07,side:THREE.DoubleSide,depthWrite:false}));disc.rotation.x=Math.PI/2;g.add(disc);
+ const grid=new THREE.GridHelper(8,24,0x1b5a73,0x0f3346);grid.position.y=-2.9;grid.material.transparent=true;grid.material.opacity=.5;H.s.add(grid);
+ g.rotation.set(.12,.4,0);
+ let layer=0,shown=[1,.25,.25,.25];const tgt=[1,.25,.25,.25];
+ const names=['Enamel','Dentin','Pulp & nerve','Roots'];
+ document.getElementById('layers').addEventListener('click',e=>{const b=e.target.closest('.layer');if(!b)return;layer=+b.dataset.l;document.querySelectorAll('.layer').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('layername').textContent=names[layer];for(let i=0;i<4;i++)tgt[i]=i===layer?1:.18});
+ const spin=drag(cv,g,{auto:.004});const vis=onVisible(cv);const g1=document.getElementById('g1'),pct=document.getElementById('scanpct'),bar=document.getElementById('scanbar');let scanP=0;
+ const clock=new THREE.Clock();(function loop(){requestAnimationFrame(loop);if(!vis.v)return;const t=clock.getElapsedTime();spin();
+  for(let i=0;i<4;i++)shown[i]+=(tgt[i]-shown[i])*.08;
+  enamelW.material.opacity=.06+.4*shown[0];enamelS.material.opacity=.02+.08*shown[0];pts.material.opacity=.15+.6*shown[0];
+  dentin.material.opacity=.02+.22*shown[1];pulp.material.opacity=.03+.45*shown[2];nerve.children.forEach(n=>n.material.opacity=.1+.8*shown[2]);
+  rootsMask.material.opacity=.0+.3*shown[3]*(layer===3?1:0);
+  const y=-2.4+((t*.55)%1)*3.6;scan.position.y=y;disc.position.y=y;scan.scale.setScalar(y<-.2?.75+.25*(1-(-.2-y)/2.2):1.05);disc.scale.copy(scan.scale);
+  scanP=Math.min(100,scanP+.35);g1.setAttribute('stroke-dashoffset',264*(1-scanP/100));pct.textContent=Math.round(scanP)+'%';bar.style.width=scanP+'%';if(scanP>=100)scanP=0;
+  g.position.y=Math.sin(t)*.05;H.r.render(H.s,H.c)})()}
+/* ---------- IMPLANT ---------- */
+{const cv=document.getElementById('imp3d');const H=base(cv,{cam:[3.2,1.2,7.6],look:[0,.2,0],env:1,exposure:1.05});
+ const g=new THREE.Group();H.s.add(g);
+ const ti=new THREE.MeshPhysicalMaterial({color:0xb9c2c9,metalness:1,roughness:.28,clearcoat:.4});
+ // gum + bone block
+ const gumG=new THREE.BoxGeometry(4.2,2.2,2.2,40,10,20);{const p=gumG.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);if(y>1.0){const x=p.getX(i),z=p.getZ(i);p.setY(i,y+.25*Math.cos(x*1.1)*Math.cos(z*.9)-.1)}}gumG.computeVertexNormals()}
+ const gum=new THREE.Mesh(gumG,new THREE.MeshPhysicalMaterial({color:0xE58C98,roughness:.45,clearcoat:.6,clearcoatRoughness:.3,sheen:.6,sheenColor:new THREE.Color(0xffc4cc),transparent:true,opacity:.92}));gum.position.y=-1.3;g.add(gum);
+ const bone=new THREE.Mesh(new THREE.BoxGeometry(4.0,1.5,2.0),new THREE.MeshStandardMaterial({color:0xF1E6D0,roughness:.9}));bone.position.y=-1.6;g.add(bone);
+ // neighbour teeth
+ [-1.45,1.45].forEach(x=>{const n=new THREE.Mesh(toothGeo,new THREE.MeshPhysicalMaterial({vertexColors:true,color:0xfbf8f1,roughness:.2,clearcoat:1}));n.scale.setScalar(.62);n.position.set(x,-.15,0);n.rotation.y=x>0?.3:-.3;g.add(n)});
+ // screw post
+ const post=new THREE.Group();const core=new THREE.Mesh(new THREE.CylinderGeometry(.24,.16,1.7,40),ti);post.add(core);
+ const pts=[];for(let i=0;i<=260;i++){const t=i/260;const a=t*Math.PI*2*9;const r=.26-.09*t;pts.push(new THREE.Vector3(Math.cos(a)*r,.8-1.6*t,Math.sin(a)*r))}
+ post.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),520,.045,8),ti));
+ const top=new THREE.Mesh(new THREE.CylinderGeometry(.3,.27,.12,40),ti);top.position.y=.88;post.add(top);g.add(post);
+ const abut=new THREE.Mesh(new THREE.CylinderGeometry(.2,.3,.6,40),new THREE.MeshPhysicalMaterial({color:0xd8c7a0,metalness:.9,roughness:.25}));g.add(abut);
+ const crownGeo=shapeTooth(new THREE.SphereGeometry(1,120,90));const crownM=new THREE.MeshPhysicalMaterial({vertexColors:true,color:0xfbf8f1,roughness:.14,clearcoat:1,clearcoatRoughness:.05,transmission:.05,thickness:.5,clippingPlanes:[new THREE.Plane(new THREE.Vector3(0,1,0),.1)]});H.r.localClippingEnabled=true;
+ const crown=new THREE.Mesh(crownGeo,crownM);crown.scale.setScalar(.62);g.add(crown);
+ const sl=document.getElementById('assemble'),note=document.getElementById('stepnote');
+ const NOTES=[['1 · The post','A small titanium post is placed in the jaw. Over a few weeks the bone heals around it, like a new root.'],['2 · The abutment','A connector clicks onto the post, rising just above the gum line to hold the new tooth.'],['3 · The crown','A custom crown, colour-matched to your smile, is fixed on top.'],['✓ Done','A permanent tooth that looks, feels and bites like your own. Smile away.']];
+ let target=0,cur=0;const st=[...document.querySelectorAll('.steps span')];
+ function setNote(v){const k=v<.3?0:v<.6?1:v<.92?2:3;note.innerHTML=`<b>${NOTES[k][0]}</b>${NOTES[k][1]}`;st.forEach((s,i)=>s.classList.toggle('on',i===k))}
+ sl.addEventListener('input',()=>{target=sl.value/100;auto=false;setNote(target)});setNote(0);
+ const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+ let auto=true;new IntersectionObserver(e=>{if(e[0].isIntersecting&&auto){let t0=performance.now();(function an(t){if(!auto)return;const k=Math.min(1,(t-t0)/4200);target=k;sl.value=k*100;setNote(k);if(k<1)requestAnimationFrame(an)})(t0)}},{threshold:.5}).observe(cv);
+ const spin=drag(cv,g,{auto:.002});const vis=onVisible(cv);g.rotation.y=-.35;
+ (function loop(){requestAnimationFrame(loop);if(!vis.v)return;spin();cur+=(target-cur)*.1;
+  const a=sm(0,.33,cur),b=sm(.3,.62,cur),c=sm(.6,.95,cur);
+  post.position.y=-1.15+2.2*(1-a);post.rotation.y=(1-a)*6;gum.material.opacity=.92-.45*(1-c);
+  abut.position.y=-.05+1.8*(1-b);abut.visible=b>.01;crown.position.y=-.32+2.2*(1-c);crown.visible=c>.01;crown.rotation.y=(1-c)*2;
+  H.r.render(H.s,H.c)})()}
+</script>
+</body></html>
