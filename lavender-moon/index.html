@@ -283,7 +283,7 @@ footer a{color:var(--lilac)}
  <div class="wrap">
   <div class="reveal"><div class="eyebrow">The Shoppe</div><h2 style="margin-top:18px">Bring the <i>magic</i> home.</h2><p class="sub">Our boutique is a little world of its own: a wall of loose-leaf teas, crystals, books and soft things for slow days.</p></div>
   <div class="shelf">
-   <div class="sh reveal"><img src="https://images.unsplash.com/photo-1724618993668-5fe60c7d5166?auto=format&fit=crop&w=1000&q=72" alt="Jars of loose-leaf tea on shelves" loading="lazy"><div class="in"><h3>The tea wall</h3><p>Loose-leaf blends for calm, sleep and slow mornings. Smell before you choose.</p></div></div>
+   <div class="sh reveal"><img src="https://images.unsplash.com/photo-1788622830025-dafadf336b20?auto=format&fit=crop&w=1000&q=72" alt="Jars of loose-leaf tea on shelves" loading="lazy"><div class="in"><h3>The tea wall</h3><p>Loose-leaf blends for calm, sleep and slow mornings. Smell before you choose.</p></div></div>
    <div class="sh reveal"><img src="https://images.unsplash.com/photo-1745192903676-3e8bc796e636?auto=format&fit=crop&w=700&q=72" alt="Crystals and jewellery on display" loading="lazy"><div class="in"><h3>Crystals</h3><p>Amethyst, quartz and stones to hold.</p></div></div>
    <div class="sh reveal"><img src="https://images.unsplash.com/photo-1694144167581-8bc49479f6b7?auto=format&fit=crop&w=700&q=72" alt="Tarot cards beside a candle" loading="lazy"><div class="in"><h3>Books &amp; tarot</h3><p>For curious minds and quiet evenings.</p></div></div>
    <div class="sh reveal"><img src="https://images.unsplash.com/photo-1788963704657-ed5bf1064976?auto=format&fit=crop&w=700&q=72" alt="Dried rose petal tea" loading="lazy"><div class="in"><h3>Rituals to take home</h3><p>Bath soaks, candles and botanicals.</p></div></div>
@@ -414,7 +414,7 @@ function rs(){SW=sky.width=hero.offsetWidth*devicePixelRatio;SH=sky.height=hero.
 rs();addEventListener('resize',rs);
 const bc=document.getElementById('buds'),bx=bc.getContext('2d');let BW,BH,buds=[],mx=-999,my=-999;
 function rb(){BW=bc.width=innerWidth*devicePixelRatio;BH=bc.height=innerHeight*devicePixelRatio;buds=Array.from({length:innerWidth<600?10:18},()=>nb(true))}
-function nb(any){return{x:Math.random()*BW,y:any?Math.random()*BH:-20,vx:(Math.random()-.5)*.3,vy:Math.random()*.5+.35,a:Math.random()*6.28,va:(Math.random()-.5)*.02,s:(Math.random()*.6+.6)*devicePixelRatio,o:Math.random()*.3+.2}}
+function nb(any){return{x:Math.random()*BW,y:any?Math.random()*BH:-20,vx:(Math.random()-.5)*.3,vy:Math.random()*.5+.35,a:Math.random()*6.28,va:(Math.random()-.5)*.02,s:(Math.random()*.6+.6)*devicePixelRatio,o:Math.random()*.25+.15}}
 rb();addEventListener('resize',rb);addEventListener('mousemove',e=>{mx=e.clientX*devicePixelRatio;my=e.clientY*devicePixelRatio});
 function bud(b){bx.save();bx.translate(b.x,b.y);bx.rotate(b.a);bx.globalAlpha=b.o;bx.strokeStyle='#8e7ab8';bx.lineWidth=1.2*b.s;bx.beginPath();bx.moveTo(0,-14*b.s);bx.lineTo(0,14*b.s);bx.stroke();
  for(let k=0;k<5;k++){const yy=-12*b.s+k*5*b.s;bx.fillStyle=k%2?'#b8a2e0':'#9d86cc';bx.beginPath();bx.ellipse(-2.6*b.s,yy,2.4*b.s,3.6*b.s,-.5,0,7);bx.fill();bx.beginPath();bx.ellipse(2.6*b.s,yy+2*b.s,2.4*b.s,3.6*b.s,.5,0,7);bx.fill()}bx.restore()}
