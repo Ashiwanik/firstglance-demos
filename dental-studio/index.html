@@ -119,6 +119,65 @@ summary:after{content:"+";color:var(--teal2)}details[open] summary:after{content
 footer{background:var(--night);color:#8fa7b1;padding:60px 0 40px;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer b{color:#fff;font-family:var(--serif);font-weight:500;font-size:22px}
 
+
+/* ---- FILM: knockout word ---- */
+.film{position:relative;height:280vh;background:var(--ivory)}
+.film .fs{position:sticky;top:0;height:100vh;overflow:hidden}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .knock{position:absolute;inset:0;background:var(--ivory);mix-blend-mode:screen;display:grid;place-items:center;will-change:opacity}
+.film .knock span{font:italic 400 min(31vw,52vh) var(--serif);letter-spacing:-.05em;color:#000;line-height:1;transform-origin:47% 58%;will-change:transform;white-space:nowrap}
+.film .fcap{position:absolute;left:0;right:0;bottom:12vh;text-align:center;color:#fff;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .9s cubic-bezier(.16,1,.3,1);padding:0 24px}
+.film .fcap.on{opacity:1;transform:none}.film .fcap h2{font-size:clamp(40px,6vw,84px);text-shadow:0 4px 40px rgba(0,0,0,.35)}.film .fcap h2 em{color:var(--ice)}.film .fcap p{max-width:520px;margin:14px auto 0;opacity:.9;font-size:18px}
+.film .shade{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(6,11,17,.7));opacity:0}
+.film .hint{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font:700 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+/* ---- STUDIO strip ---- */
+.studio{position:relative;height:420vh;background:var(--paper)}
+.studio .ss{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:70px}
+.studio .head{padding:0 6vw;display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:4vh}
+.studio .count{font:400 15px var(--sans);color:var(--mut)}.studio .count b{font:400 44px var(--serif);color:var(--ink)}
+.track{display:flex;gap:3vw;padding:0 6vw;will-change:transform}
+.frame{flex:none;width:min(46vw,620px);position:relative}
+.frame .ph{height:50vh;border-radius:28px;overflow:hidden;position:relative;box-shadow:0 40px 80px -50px rgba(15,27,36,.5)}
+.frame .ph i{position:absolute;inset:-6% -14%;background-size:cover;background-position:center;will-change:transform}
+.frame .no{position:absolute;top:-.55em;right:18px;font:italic 400 120px var(--serif);color:transparent;-webkit-text-stroke:1.5px var(--teal2);opacity:.55;z-index:2;pointer-events:none}
+.frame h3{font-size:34px;margin:22px 0 6px}.frame p{color:var(--mut);max-width:440px;font-size:16px}
+.frame.cta .ph{background:linear-gradient(150deg,var(--ink),#13313c);display:grid;place-items:center;text-align:center;color:#fff}
+.frame.cta .ph h3{font-size:46px;margin:0 0 20px}.frame.cta .ph h3 em{color:var(--ice)}
+.frame.cta .btn{border-color:#fff;color:#fff}.frame.cta .btn:hover{background:#fff;color:var(--ink)}
+.sbar{margin:5vh 6vw 0;height:2px;background:var(--line);position:relative}.sbar i{position:absolute;left:0;top:0;bottom:0;background:var(--teal2);width:0}
+@media(max-width:900px){.studio{height:auto}.studio .ss{position:relative;height:auto;padding:90px 0}.track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-bottom:10px}.frame{width:82vw;scroll-snap-align:center}.frame .ph{height:52vh}.sbar{display:none}}
+/* ---- service card photos ---- */
+.card .cimg{height:150px;margin:-26px -26px 18px;background-size:cover;background-position:center;position:relative;filter:grayscale(1) contrast(1.05);transition:filter .7s,transform 1.2s cubic-bezier(.16,1,.3,1)}
+.card .cimg:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#0e1d27);}
+.card .cimg:before{content:"";position:absolute;inset:0;background:var(--teal);mix-blend-mode:multiply;opacity:.55;transition:opacity .7s}
+.card:hover .cimg{filter:none}.card:hover .cimg:before{opacity:0}
+.card svg{margin-bottom:0;margin-top:-50px;position:relative;z-index:2;background:#0e1d27;border-radius:14px;padding:8px;width:54px;height:54px;border:1px solid rgba(127,227,255,.25)}
+.card h3{margin-top:16px}
+/* ---- CARE circles ---- */
+.care{background:var(--night);color:#E6F4F8;padding:130px 0;overflow:hidden;position:relative}
+.care .eyebrow{color:var(--ice)}.care h2 em{color:var(--ice)}
+.circles{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-top:70px;align-items:center}
+.circ{position:relative;aspect-ratio:1;max-width:340px;margin:0 auto;width:100%;cursor:pointer}
+.circ:nth-child(2){transform:translateY(60px)}
+.circ .v{position:absolute;inset:14%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(127,227,255,.25),0 30px 80px -20px rgba(127,227,255,.25);transition:inset .8s cubic-bezier(.16,1,.3,1)}
+.circ:hover .v{inset:8%}
+.circ video{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.circ svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}.circ:hover svg{animation-duration:8s}
+.circ text{font:700 11.5px var(--sans);letter-spacing:.32em;fill:#9fe9ff;text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.circ h3{position:absolute;left:0;right:0;bottom:-58px;text-align:center;font-size:26px}
+@media(max-width:860px){.circles{grid-template-columns:1fr;gap:110px}.circ:nth-child(2){transform:none}}
+/* ---- SMILES wall ---- */
+.smiles{padding:130px 0 120px;background:var(--ivory)}
+.wall{columns:4;column-gap:14px;margin-top:50px}
+.wall figure{break-inside:avoid;margin:0 0 14px;border-radius:22px;overflow:hidden;position:relative;cursor:pointer;background:#ddd}
+.wall img{width:100%;display:block;filter:grayscale(1) contrast(1.08) brightness(1.02);transition:filter .9s,transform 1.4s cubic-bezier(.16,1,.3,1)}
+.wall figure:hover img,.wall figure.lit img{filter:none;transform:scale(1.05)}
+.wall figcaption{position:absolute;left:14px;bottom:14px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);font:700 12px var(--sans);letter-spacing:.08em;color:var(--ink);opacity:0;transform:translateY(10px);transition:.5s cubic-bezier(.16,1,.3,1)}
+.wall figure.lit figcaption,.wall figure:hover figcaption{opacity:1;transform:none}
+@media(max-width:900px){.wall{columns:2}}
+.spark{position:fixed;pointer-events:none;z-index:80;font-size:14px;color:var(--gold);text-shadow:0 0 10px rgba(255,255,255,.9);will-change:transform,opacity}
+.credit{font-size:11.5px;opacity:.55;width:100%;margin-top:10px}
 /* ---- motion system ---- */
 .split .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .12em 0;margin:0 -.06em -.12em 0}
 .split .wi{display:inline-block;transform:translate3d(0,108%,0) rotate(5deg);transform-origin:0 100%;transition:transform 1.25s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d)*70ms + .05s)}
@@ -150,7 +209,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div class="concept"><b>Sample website</b> · designed by FirstGlance Studio for modern dental clinics</div>
 <nav><div class="wrap">
  <a class="logo" href="#top"><svg viewBox="0 0 32 32"><path d="M9 4c-4 0-6 3-6 7 0 5 2 7 3 11 1 5 2 8 4 8s2-4 3-7c.5-1.5 1.5-2 3-2s2.5.5 3 2c1 3 1 7 3 7s3-3 4-8c1-4 3-6 3-11 0-4-2-7-6-7-3 0-4 2-7 2S12 4 9 4Z" fill="none" stroke="#0E7C74" stroke-width="2"/></svg>Ivory Dental</a>
- <ul><li><a href="#tech">Technology</a></li><li><a href="#implant">Implants</a></li><li><a href="#smile">Smile makeover</a></li><li><a href="#services">Services</a></li></ul>
+ <ul><li><a href="#studio">The studio</a></li><li><a href="#tech">Technology</a></li><li><a href="#implant">Implants</a></li><li><a href="#smile">Smile makeover</a></li><li><a href="#services">Services</a></li></ul>
  <a class="btn fill" href="#book" style="padding:11px 20px;font-size:14px">Book a visit</a>
 </div></nav>
 
@@ -169,6 +228,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="dragtip">⟲ drag to rotate</div>
  </div>
 </div></header>
+
+<section class="film" id="film"><div class="fs">
+ <video id="filmv" muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=1600&q=78" src="https://videos.pexels.com/video-files/7802994/7802994-hd_1920_1078_30fps.mp4" aria-label="A dentist talking with a relaxed patient"></video>
+ <div class="shade" id="fshade"></div>
+ <div class="knock" id="knock"><span id="kw">smile.</span></div>
+ <div class="hint" id="fhint">scroll</div>
+ <div class="fcap" id="fcap"><h2>Dentistry that feels <em>like care.</em></h2><p>We talk first, explain everything, and go at your pace.</p></div>
+</div></section>
+
+<section class="studio" id="studio"><div class="ss">
+ <div class="head"><div><div class="eyebrow">Step inside</div><h2 class="split" style="margin-top:12px">A studio built <em>around you.</em></h2></div><div class="count"><b id="sn">01</b> / 06</div></div>
+ <div class="track" id="track"><div class="frame"><span class="no">01</span><div class="ph"><i style="background-image:url(https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=78)"></i></div><h3>The studio</h3><p>Bright, calm and spotless, designed to feel nothing like the dentist you remember.</p></div><div class="frame"><span class="no">02</span><div class="ph"><i style="background-image:url(https://images.unsplash.com/photo-1643660526741-094639fbe53a?auto=format&fit=crop&w=1200&q=78)"></i></div><h3>The chair</h3><p>Ergonomic chairs, a ceiling screen and a stop signal that you control.</p></div><div class="frame"><span class="no">03</span><div class="ph"><i style="background-image:url(https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=1200&q=78)"></i></div><h3>The conversation</h3><p>We talk first. Every plan is explained, with prices, before anything begins.</p></div><div class="frame"><span class="no">04</span><div class="ph"><i style="background-image:url(https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?auto=format&fit=crop&w=1200&q=78)"></i></div><h3>The scan</h3><p>Digital 3D scans replace messy impressions and take just minutes.</p></div><div class="frame"><span class="no">05</span><div class="ph"><i style="background-image:url(https://images.unsplash.com/photo-1564420228450-d9a5bc8d6565?auto=format&fit=crop&w=1200&q=78)"></i></div><h3>The aligners</h3><p>Clear, removable trays, planned in 3D from day one.</p></div><div class="frame"><span class="no">06</span><div class="ph"><i style="background-image:url(https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&w=1200&q=78)"></i></div><h3>The implant</h3><p>A permanent tooth that looks, feels and bites like your own.</p></div><div class="frame cta"><div class="ph"><div><h3>Come say <em>hello.</em></h3><a class="btn" href="#book">Book a visit →</a></div></div></div></div>
+ <div class="sbar"><i id="sbar"></i></div>
+</div></section>
 
 <section class="tech" id="tech"><div class="wrap grid">
  <div>
@@ -220,13 +293,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="services" id="services"><div class="wrap">
  <div><div class="eyebrow reveal">What we do</div><h2 class="split" style="margin-top:16px">Everything your smile needs, <em>under one roof.</em></h2></div>
  <div class="cards stag">
-  <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="#7FE3FF" stroke-width="2"><path d="M14 8c-5 0-8 4-8 9 0 6 3 9 4 14 1 6 3 10 5 10s3-5 4-9c.5-2 2-3 5-3s4.5 1 5 3c1 4 2 9 4 9s4-4 5-10c1-5 4-8 4-14 0-5-3-9-8-9-4 0-6 3-10 3s-6-3-10-3Z"/></svg><h3>Check-ups & cleaning</h3><p>Gentle scale & polish, digital X-rays and a clear plan, every six months.</p></div>
-  <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="#7FE3FF" stroke-width="2"><rect x="6" y="16" width="36" height="16" rx="8"/><path d="M12 16v16M18 16v16M24 16v16M30 16v16M36 16v16"/></svg><h3>Invisible aligners</h3><p>Clear trays that straighten teeth quietly, planned in 3D from day one.</p></div>
-  <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="#7FE3FF" stroke-width="2"><path d="M16 6h16l-2 10H18z"/><path d="M20 16v6h8v-6M21 22l-1 4 8 2-1 4 6 2-1 4M24 22v20"/></svg><h3>Implants & crowns</h3><p>Permanent replacements that look, feel and bite like your own teeth.</p></div>
-  <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="#7FE3FF" stroke-width="2"><circle cx="24" cy="24" r="8"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4"/></svg><h3>Whitening</h3><p>Safe, dentist-led brightening, in the studio or with take-home trays.</p></div>
+  <div class="card"><div class="cimg" style="background-image:url(https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=700&q=78)"></div><svg viewBox="0 0 48 48" fill="none" stroke="#7FE3FF" stroke-width="2"><path d="M14 8c-5 0-8 4-8 9 0 6 3 9 4 14 1 6 3 10 5 10s3-5 4-9c.5-2 2-3 5-3s4.5 1 5 3c1 4 2 9 4 9s4-4 5-10c1-5 4-8 4-14 0-5-3-9-8-9-4 0-6 3-10 3s-6-3-10-3Z"/></svg><h3>Check-ups & cleaning</h3><p>Gentle scale & polish, digital X-rays and a clear plan, every six months.</p></div>
+  <div class="card"><div class="cimg" style="background-image:url(https://images.unsplash.com/photo-1564420228450-d9a5bc8d6565?auto=format&fit=crop&w=700&q=78)"></div><svg viewBox="0 0 48 48" fill="none" stroke="#7FE3FF" stroke-width="2"><rect x="6" y="16" width="36" height="16" rx="8"/><path d="M12 16v16M18 16v16M24 16v16M30 16v16M36 16v16"/></svg><h3>Invisible aligners</h3><p>Clear trays that straighten teeth quietly, planned in 3D from day one.</p></div>
+  <div class="card"><div class="cimg" style="background-image:url(https://images.unsplash.com/photo-1593022356769-11f762e25ed9?auto=format&fit=crop&w=700&q=78)"></div><svg viewBox="0 0 48 48" fill="none" stroke="#7FE3FF" stroke-width="2"><path d="M16 6h16l-2 10H18z"/><path d="M20 16v6h8v-6M21 22l-1 4 8 2-1 4 6 2-1 4M24 22v20"/></svg><h3>Implants & crowns</h3><p>Permanent replacements that look, feel and bite like your own teeth.</p></div>
+  <div class="card"><div class="cimg" style="background-image:url(https://images.unsplash.com/photo-1567516364473-233c4b6fcfbe?auto=format&fit=crop&w=700&q=78)"></div><svg viewBox="0 0 48 48" fill="none" stroke="#7FE3FF" stroke-width="2"><circle cx="24" cy="24" r="8"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4"/></svg><h3>Whitening</h3><p>Safe, dentist-led brightening, in the studio or with take-home trays.</p></div>
  </div>
 </div></section>
 
+
+<section class="care" id="care"><div class="wrap">
+ <div style="max-width:720px"><div class="eyebrow reveal">The way we care</div><h2 class="split" style="margin-top:16px">Sterile. Calm. <em>Precise.</em></h2><p class="reveal" style="color:#9fb7c2;margin-top:18px;max-width:520px">Small rituals that make a big difference, every visit, every patient.</p></div>
+ <div class="circles stag">
+  <div class="circ"><svg viewBox="0 0 200 200"><defs><path id="rp6544" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#rp6544">Sterilised · every tool · every time · </textPath></text></svg><div class="v"><video muted loop playsinline autoplay preload="metadata" src="https://videos.pexels.com/video-files/32810119/13986243_720_1280_25fps.mp4"></video></div><h3>Sterile by habit</h3></div>
+  <div class="circ"><svg viewBox="0 0 200 200"><defs><path id="rp6567" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#rp6567">Your shade · your smile · matched by eye · </textPath></text></svg><div class="v"><video muted loop playsinline autoplay preload="metadata" src="https://videos.pexels.com/video-files/6630465/6630465-sd_960_506_25fps.mp4"></video></div><h3>Matched to you</h3></div>
+  <div class="circ"><svg viewBox="0 0 200 200"><defs><path id="rp5488" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#rp5488">Gentle hands · calm room · no rush · </textPath></text></svg><div class="v"><video muted loop playsinline autoplay preload="metadata" src="https://videos.pexels.com/video-files/6763242/6763242-hd_1280_720_25fps.mp4"></video></div><h3>Calm by design</h3></div>
+ </div>
+</div></section>
+
+<section class="smiles" id="smiles"><div class="wrap">
+ <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap"><div><div class="eyebrow reveal">Smiles</div><h2 class="split" style="margin-top:16px">Confidence looks good <em>on everyone.</em></h2></div><p class="reveal" style="color:var(--mut);max-width:340px">Touch a smile to bring it to life ✦</p></div>
+ <div class="wall reveal"><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2?auto=format&fit=crop&w=600&q=78"><figcaption>✦ Radiant</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1603024831285-6c56249e72d7?auto=format&fit=crop&w=600&q=78"><figcaption>✦ Confident</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=78"><figcaption>✦ Natural</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?auto=format&fit=crop&w=600&q=78"><figcaption>✦ Bright</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1570840934347-4dc56c98b8ef?auto=format&fit=crop&w=600&q=78"><figcaption>✦ Joyful</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1592234789031-94bf65f630ed?auto=format&fit=crop&w=600&q=78"><figcaption>✦ Fresh</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1562337404-3044c84ac061?auto=format&fit=crop&w=600&q=78"><figcaption>✦ Healthy</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1567516364473-233c4b6fcfbe?auto=format&fit=crop&w=600&q=78"><figcaption>✦ Yours</figcaption></figure></div>
+</div></section>
 <section class="plan" id="book"><div class="wrap">
  <div style="max-width:700px"><div class="eyebrow reveal">Plan & book</div><h2 class="split" style="margin-top:16px">Know the cost. <em>Book in 30 seconds.</em></h2></div>
  <div class="grid" style="margin-top:46px">
@@ -252,7 +339,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <details class="reveal"><summary>Are aligners really invisible?</summary><p>They're clear and thin, so most people won't notice them in everyday conversation.</p></details>
 </div></section>
 
-<footer><div class="wrap"><div><b>Ivory Dental Studio</b><br>Sample clinic address · Your city</div><div>Mon–Sat · 10am – 8pm<br>WhatsApp: your number here</div><div>Website concept by <a href="https://firstglancestudio.in" style="color:#7FE3FF">FirstGlance Studio</a></div></div></footer>
+<footer><div class="wrap"><div><b>Ivory Dental Studio</b><br>Sample clinic address · Your city</div><div>Mon–Sat · 10am – 8pm<br>WhatsApp: your number here</div><div>Website concept by <a href="https://firstglancestudio.in" style="color:#7FE3FF">FirstGlance Studio</a></div><div class="credit">Sample imagery: free-license photos from Unsplash and videos from Pexels, replaced with your clinic's own photos.</div></div></footer>
 
 <script>
 
@@ -284,6 +371,23 @@ function setBA(p){p=Math.max(.04,Math.min(.96,p));svgA.style.clipPath=`inset(0 0
 ba.addEventListener('pointerdown',e=>{dragBA=true;ba.setPointerCapture(e.pointerId);const r=ba.getBoundingClientRect();setBA((e.clientX-r.left)/r.width)});
 ba.addEventListener('pointermove',e=>{if(!dragBA)return;const r=ba.getBoundingClientRect();setBA((e.clientX-r.left)/r.width)});ba.addEventListener('pointerup',()=>dragBA=false);
 let baAuto=true;ba.addEventListener('pointerdown',()=>baAuto=false);new IntersectionObserver(e=>{if(e[0].isIntersecting&&baAuto){let t0=performance.now();(function an(t){if(!baAuto)return;const k=(t-t0)/2400;if(k>1)return;setBA(.5+.38*Math.sin(k*Math.PI*2)*Math.exp(-k*.8));requestAnimationFrame(an)})(t0)}},{threshold:.6}).observe(ba);
+
+/* ---- FILM knockout ---- */
+const film=document.getElementById('film'),kw=document.getElementById('kw'),knock=document.getElementById('knock'),fcap=document.getElementById('fcap'),fshade=document.getElementById('fshade'),filmv=document.getElementById('filmv'),fhint=document.getElementById('fhint');
+new IntersectionObserver(e=>{e[0].isIntersecting?filmv.play().catch(()=>{}):filmv.pause()}).observe(film);
+function filmTick(){const r=film.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const z=Math.pow(Math.min(1,p/.62),2.6);kw.style.transform=`scale(${1+z*38})`;knock.style.opacity=p<.5?1:Math.max(0,1-(p-.5)/.14);fshade.style.opacity=Math.min(1,Math.max(0,(p-.6)/.15));fcap.classList.toggle('on',p>.68);fhint.style.opacity=1-p*6}
+/* ---- STUDIO horizontal ---- */
+const studio=document.getElementById('studio'),track=document.getElementById('track'),sbar=document.getElementById('sbar'),sn=document.getElementById('sn'),frs=[...track.querySelectorAll('.frame')];
+function studioTick(){if(innerWidth<=900)return;const r=studio.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const max=track.scrollWidth-innerWidth;track.style.transform=`translate3d(${-p*max}px,0,0)`;sbar.style.width=p*100+'%';sn.textContent='0'+Math.min(6,1+Math.floor(p*6.2));
+ frs.forEach(f=>{const b=f.getBoundingClientRect(),c=(b.left+b.width/2)/innerWidth-.5;const i=f.querySelector('.ph i');if(i)i.style.transform=`translate3d(${c*-12}%,0,0) scale(${1.02+Math.abs(c)*.08})`})}
+let tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{filmTick();studioTick();tk=false})},{passive:true});addEventListener('resize',()=>{filmTick();studioTick()});filmTick();studioTick();
+/* ---- care circles: play/pause offscreen ---- */
+document.querySelectorAll('.circ video').forEach(v=>new IntersectionObserver(e=>{e[0].isIntersecting?v.play().catch(()=>{}):v.pause()}).observe(v));
+/* ---- sparkles ---- */
+const SPK=['✦','✧','✦','·'];function spark(x,y,n=1,spread=30){for(let k=0;k<n;k++){const s=document.createElement('span');s.className='spark';s.textContent=SPK[Math.random()*SPK.length|0];s.style.left=x+'px';s.style.top=y+'px';s.style.color=Math.random()<.5?'#C7A66B':'#7FE3FF';s.style.fontSize=(10+Math.random()*14)+'px';document.body.appendChild(s);const a=Math.random()*6.28,d=spread*(.4+Math.random());s.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d-20}px)) scale(1) rotate(${Math.random()*180}deg)`,opacity:0}],{duration:900+Math.random()*700,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>s.remove()}}
+let lastS=0;document.querySelectorAll('.smiles,.hero,#ba').forEach(el=>el.addEventListener('pointermove',e=>{const n=performance.now();if(n-lastS>55&&matchMedia('(hover:hover)').matches){lastS=n;spark(e.clientX,e.clientY,1,26)}}));
+document.querySelectorAll('.wall figure').forEach(f=>f.addEventListener('click',e=>{f.classList.toggle('lit');spark(e.clientX,e.clientY,16,110)}));
+
 /* ---- estimator ---- */
 const TR=[['Check-up & cleaning',1200,'per visit'],['Teeth whitening',6500,'in-studio'],['Invisible aligners',65000,'full course'],['Dental implant + crown',35000,'per tooth'],['Root canal + crown',9000,'per tooth']];
 const opts=document.getElementById('opts');TR.forEach(([n,p,u],i)=>{const l=document.createElement('label');l.className='opt';l.innerHTML=`<input type="checkbox" value="${i}" ${i==0?'checked':''}><span>${n}<br><small>${u}</small></span><b>₹${p.toLocaleString('en-IN')}</b>`;opts.appendChild(l)});
