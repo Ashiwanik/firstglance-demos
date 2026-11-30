@@ -37,9 +37,9 @@ async c=>{let g=c.createRadialGradient(W/2,H*.55,50,W/2,H*.55,900);g.addColorSto
 async c=>{c.fillStyle='#FBF6EF';c.fillRect(0,0,W,H);brand(c,1);pager(c,3,N,1);
  font(c,62,SER,400);c.fillStyle='#2B2420';c.fillText('Scroll through',70,210);mixed(c,[['a day ',false,'#2B2420'],['at the retreat.',true,'#C46A4A']],70,282,62);
  const it=[['1646941785701-892dc6652a3a','7:00','Wake slowly'],['1760774714285-61ff516f86c5','10:00','Circle time'],['1528605248644-14dd04022da1','13:00','Nourish'],['1758599670008-f18f47042e46','21:00','Under the stars']];
- const ims=await Promise.all(it.map(x=>load(U(x[0],800))));const gw=(W-140-24)/2,gh=470;
+ const ims=await Promise.all(it.map(x=>load(U(x[0],800))));const gw=(W-140-24)/2,gh=430;
  ims.forEach((im,i)=>{const x=70+(i%2)*(gw+24),y=350+Math.floor(i/2)*(gh+24);c.save();rr(c,x,y,gw,gh,34);c.clip();cover(c,im,x,y,gw,gh);let g=c.createLinearGradient(0,y+gh*.45,0,y+gh);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(10,15,25,.75)');c.fillStyle=g;c.fillRect(x,y,gw,gh);font(c,22,SAN,700);c.fillStyle='#ffd9a8';c.letterSpacing='3px';c.fillText(it[i][1],x+30,y+gh-80);c.letterSpacing='0px';font(c,40,SER,400);c.fillStyle='#fff';c.fillText(it[i][2],x+30,y+gh-34);c.restore()});
- font(c,28,SAN,500);c.fillStyle='#6E6259';c.fillText('The sky changes from sunrise to stars as you scroll.',70,1325-20)},
+ font(c,28,SAN,500);c.fillStyle='#6E6259';c.fillText('The sky changes from sunrise to stars as you scroll.',70,1300)},
 async c=>{c.fillStyle='#F5EADC';c.fillRect(0,0,W,H);brand(c,1);pager(c,4,N,1);
  font(c,62,SER,400);c.fillStyle='#2B2420';c.fillText('Little moments,',70,210);mixed(c,[['held ',true,'#C46A4A'],['forever.',false,'#2B2420']],70,282,62);
  const ids=['1576696058573-12b47c49559e','1645458460967-f3c626d6eefd','1715331331007-073cd8fa3d40','1685969086206-3cf646abcb92','1671918585220-57e62426f1ed'];const ims=await Promise.all(ids.map(i=>load(U(i,800))));
