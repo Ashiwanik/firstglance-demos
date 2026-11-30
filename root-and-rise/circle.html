@@ -126,7 +126,7 @@ footer{background:#141d17;color:#a99d83;padding:60px 0 40px;font-size:14px}foote
 @media(max-width:900px){.grid>*,.bgrid>*,.sgrid>*{min-width:0}h2{overflow-wrap:break-word}}
 @media(max-width:480px){.logo{font-size:21px;white-space:nowrap;gap:8px}.logo img{width:32px!important;height:32px!important}nav .btn{white-space:nowrap;padding:9px 15px!important;font-size:13px!important}nav .wrap{padding:0 16px;gap:10px}.concept{font-size:11px}}
 </style>
-<link rel="stylesheet" href="art.css"></head>
+<link rel="stylesheet" href="art.css?v=4"></head>
 <body>
 <div class="concept"><b>Website concept</b> for Root &amp; Rise · details in <span style="color:#E2C68A">[brackets]</span> are waiting for Kayleigh's dates &amp; price</div>
 <nav><div class="wrap">
@@ -245,7 +245,7 @@ footer{background:#141d17;color:#a99d83;padding:60px 0 40px;font-size:14px}foote
 <button class="sound" id="snd"><span class="eq"><i></i><i></i><i></i></span><span id="sndt">Play music</span></button>
 <audio id="mus" src="circle-calm.mp3" loop preload="none"></audio>
 
-<script src="altar.js"></script>
+<script src="altar.js?v=4"></script>
 <script>
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,DPR=Math.min(devicePixelRatio,2);
 document.querySelectorAll('.split').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(' ');return}const a=document.createElement('span');a.className='wm';const b=document.createElement('span');b.className='wi';b.style.setProperty('--d',i++);b.textContent=w;a.append(b);f.append(a)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(h)});
@@ -334,5 +334,5 @@ snd.onclick=()=>{playing=!playing;snd.classList.toggle('on',playing);document.ge
 let ac;function chime(f){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;[1,2,3.01].forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07/(i+1),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+2.2);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+2.3)})}catch(e){}}
 if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
 </script>
-<script src="art.js"></script>
+<script src="art.js?v=4"></script>
 </body></html>
