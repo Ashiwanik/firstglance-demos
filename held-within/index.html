@@ -48,6 +48,45 @@ nav ul{display:flex;gap:28px;list-style:none;font-size:14px;font-weight:600}nav 
 .gal .rail>.v:after{display:none}
 @media(max-width:860px){.gal .rail{grid-template-columns:1fr 1fr;grid-auto-rows:170px}}
 .credit{font-size:11.5px;opacity:.6;margin-top:22px;width:100%}
+
+/* ENTRY */
+#gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,#f7dcc0,#efc6a3 40%,#c98a6e);transition:opacity 1.2s,visibility 1.2s;text-align:center;color:#3a2a22}
+#gate.go{opacity:0;visibility:hidden}
+#gate .orb{width:140px;height:140px;border-radius:50%;margin:0 auto 26px;background:radial-gradient(circle at 40% 35%,#fff6e4,#ffcf94 45%,#e8955f);box-shadow:0 0 80px 20px rgba(255,200,140,.6);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12);box-shadow:0 0 120px 40px rgba(255,200,140,.75)}}
+#gate h2{font-size:clamp(34px,5vw,54px)}#gate p{color:#6b5040;margin:10px 0 26px}
+#gate .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}#gate .btn.q{background:transparent;color:#3a2a22;border:1px solid rgba(58,42,34,.35)}
+/* MUSIC */
+.sound{position:fixed!important;z-index:60!important;display:flex;align-items:center;gap:10px;background:rgba(30,58,76,.55)!important}
+.eq{display:flex;gap:2px;align-items:flex-end;height:14px}.eq i{width:3px;background:#ffd9a8;border-radius:2px;height:4px;transition:height .3s}
+.sound.on .eq i{animation:eq 1s ease-in-out infinite}.sound.on .eq i:nth-child(2){animation-delay:-.3s}.sound.on .eq i:nth-child(3){animation-delay:-.6s}.sound.on .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:3px}50%{height:14px}}
+/* CURSOR + RIPPLE */
+#glow{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:55;background:radial-gradient(circle,rgba(255,214,160,.22),rgba(255,214,160,0) 65%);mix-blend-mode:soft-light;transition:width .4s,height .4s,margin .4s}
+#dot{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--clay);pointer-events:none;z-index:99;transition:width .3s,height .3s,margin .3s,background .3s,opacity .3s}
+#dot.big{width:46px;height:46px;margin:-23px 0 0 -23px;background:rgba(196,106,74,.18);border:1px solid var(--clay)}
+@media(hover:none){#glow,#dot{display:none}}
+#rip{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero .tap{position:absolute;right:26px;top:120px;z-index:3;color:#fff;font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.75;animation:fl 3s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-6px)}}
+/* TILT */
+.tilt{transform-style:preserve-3d;will-change:transform}
+.tilt .shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.28),transparent 45%);opacity:0;transition:opacity .4s;z-index:2}.tilt:hover .shine{opacity:1}
+.pcard{position:relative}
+/* LIGHTBOX */
+.gal .rail>*{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(15,20,28,.88);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.5s;backdrop-filter:blur(8px)}
+#lb.on{opacity:1;visibility:visible}#lb img,#lb video{max-width:88vw;max-height:82vh;border-radius:18px;box-shadow:0 40px 100px rgba(0,0,0,.5);transform:scale(.92);transition:transform .6s cubic-bezier(.16,1,.3,1)}#lb.on img,#lb.on video{transform:none}
+#lb .cap{position:absolute;bottom:4vh;color:#f3e7da;font:italic 400 20px var(--serif)}
+#lb button{position:absolute;top:50%;background:rgba(255,255,255,.12);border:0;color:#fff;width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer}#lb .pv{left:3vw}#lb .nx{right:3vw}#lb .x{top:3vh;right:3vw}
+/* BREATHE */
+.breathe{background:radial-gradient(ellipse at 50% 60%,#28495c,#132836 70%);color:#f3e7da;text-align:center;overflow:hidden;position:relative}
+.breathe .eyebrow{color:var(--gold)}.breathe h2 em{color:var(--gold)}
+.bwrap{position:relative;width:min(380px,80vw);aspect-ratio:1;margin:46px auto 0;user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer}
+.bwrap .halo{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(232,164,90,.35)}
+#bcircle{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff2da,#f6c48d 45%,#c46a4a);box-shadow:0 0 70px 10px rgba(232,164,90,.45);transform:scale(.55);display:grid;place-items:center}
+#bcircle span{font:400 20px var(--serif);color:#5a2e1e;text-align:center;padding:10px}
+#bcount{margin-top:26px;font-size:15px;color:#c9b9a8;min-height:48px}
+.bp{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffd9a8;pointer-events:none}
 /* SPLIT */
 section{padding:110px 0}
 .split .head{text-align:center;max-width:760px;margin:0 auto}
@@ -123,6 +162,10 @@ footer{background:var(--deep);color:#c9b9a8;padding:56px 0 40px;font-size:14px}f
 @media(prefers-reduced-motion:reduce){.split2 .wi,.reveal{transform:none!important;opacity:1!important;filter:none!important;transition:none!important}}
 </style></head>
 <body>
+<div id="gate"><div><div class="orb"></div><div class="eyebrow">Held Within · Tenerife</div><h2 style="margin-top:10px">Take a breath. <em>You're here.</em></h2><p>This space is best felt with sound.</p><div class="row"><button class="btn" id="gm">🎵 Enter with music</button><button class="btn q" id="gq">Enter quietly</button></div></div></div>
+<div id="glow"></div><div id="dot"></div>
+<div id="lb"><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">‹</button><div id="lbin"></div><button class="nx" aria-label="Next">›</button><div class="cap" id="lbcap"></div></div>
+<audio id="mus" src="island-calm.mp3" loop preload="auto"></audio>
 <div class="concept"><b>Redesign concept</b> for Held Within Retreats · made by FirstGlance Studio · not the official website</div>
 <nav id="nav"><div class="wrap">
  <a class="logo" href="#top"><svg viewBox="0 0 40 40" fill="none"><path d="M20 6c6 8 9 13 9 18a9 9 0 0 1-18 0c0-5 3-10 9-18Z" stroke="currentColor" stroke-width="1.6"/><path d="M14 27c2 3 4 4 6 4s4-1 6-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="22" r="3" stroke="currentColor" stroke-width="1.6"/></svg>Held Within</a>
@@ -138,7 +181,8 @@ footer{background:var(--deep);color:#c9b9a8;padding:56px 0 40px;font-size:14px}f
   <p class="reveal">A sanctuary for just five mothers and their children, to slow down, reconnect and be truly held.</p>
   <div class="row reveal"><a class="btn" href="#call">Book a connection call →</a><a class="btn ghost" href="#retreat">Explore the retreat</a></div>
  </div></div>
- <button class="sound" id="snd">🌊 Hear the ocean</button>
+ <canvas id="rip"></canvas><div class="tap">✦ touch the water</div>
+ <button class="sound" id="snd"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="sndt">Play music</span></button>
  <div class="scrollhint">scroll</div>
 </header>
 
@@ -187,6 +231,14 @@ footer{background:var(--deep);color:#c9b9a8;padding:56px 0 40px;font-size:14px}f
  </div>
 </div></section>
 
+<section class="breathe" id="breathe"><div class="wrap">
+ <div class="eyebrow reveal">A moment for you</div>
+ <h2 class="split2" style="margin-top:12px">Take one breath <em>with us.</em></h2>
+ <p class="reveal" style="color:#c9b9a8;max-width:520px;margin:16px auto 0">Press and hold the circle to breathe in. Let go to breathe out. Three breaths, that's all.</p>
+ <div class="bwrap reveal" id="bwrap"><div class="halo"></div><div id="bcircle"><span id="btxt">Hold me</span></div></div>
+ <div id="bcount">○ ○ ○</div>
+</div></section>
+
 <section class="founders" id="us"><div class="wrap">
  <div style="max-width:720px"><div class="eyebrow reveal">Who holds the space</div><h2 class="split2" style="margin-top:14px">Two mothers who know <em>the village</em> matters.</h2></div>
  <div class="fgrid">
@@ -216,7 +268,7 @@ footer{background:var(--deep);color:#c9b9a8;padding:56px 0 40px;font-size:14px}f
  <details class="reveal"><summary>What does a day include?</summary><p>Women's circles, yoga, reflection time, nourishing meals and shared adventures exploring Tenerife's nature.</p></details>
 </div></section>
 
-<footer><div class="wrap"><div><b>Held Within</b><br>Mother &amp; Child Retreats · Tenerife</div><div>connect@heldwithinretreats.com<br>@heldwithinretreats</div><div>Redesign concept by <a href="https://firstglancestudio.in" style="color:var(--gold)">FirstGlance Studio</a></div><div class="credit">Concept imagery: free-license photos from Unsplash and videos from Pexels, placeholders until Held Within's own photos are added.</div></div></footer>
+<footer><div class="wrap"><div><b>Held Within</b><br>Mother &amp; Child Retreats · Tenerife</div><div>connect@heldwithinretreats.com<br>@heldwithinretreats</div><div>Redesign concept by <a href="https://firstglancestudio.in" style="color:var(--gold)">FirstGlance Studio</a></div><div class="credit">Concept imagery: free-license photos from Unsplash and videos from Pexels, music composed for this concept, placeholders until Held Within's own photos are added.</div></div></footer>
 
 <script>
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -257,9 +309,6 @@ const hv=document.getElementById('hv');hv.src=innerWidth<760?'https://videos.pex
 let vidOK=false;hv.addEventListener('playing',()=>{vidOK=true;hv.classList.add('ok')});hv.play().catch(()=>{});
 (function loop(t){requestAnimationFrame(loop);if(heroVis&&!vidOK)drawHero(reduce?0:t)})(0);
 
-/* ocean sound (WebAudio, user-started) */
-let ac,on=false,gn;document.getElementById('snd').onclick=e=>{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const len=ac.sampleRate*4,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);let b=0;for(let i=0;i<len;i++){b=.98*b+.02*(Math.random()*2-1);d[i]=b*3}const src=ac.createBufferSource();src.buffer=buf;src.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;gn=ac.createGain();gn.gain.value=0;const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.12;lg.gain.value=.18;lfo.connect(lg);lg.connect(gn.gain);src.connect(lp);lp.connect(gn);gn.connect(ac.destination);src.start();lfo.start()}on=!on;gn.gain.cancelScheduledValues(ac.currentTime);gn.gain.setTargetAtTime(on?.28:0,ac.currentTime,.6);e.target.textContent=on?'🔇 Quiet the ocean':'🌊 Hear the ocean'};
-
 /* ---------- toggle panels ---------- */
 const U=(id,w=900)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
 
@@ -277,7 +326,7 @@ let seats='';for(let i=0;i<5;i++){const a=-Math.PI/2+i*2*Math.PI/5,x=200+Math.co
 ring.innerHTML=`<defs><radialGradient id="fire"><stop offset="0" stop-color="#ffd38a"/><stop offset=".4" stop-color="#e8a45a" stop-opacity=".6"/><stop offset="1" stop-color="#e8a45a" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="150" fill="none" stroke="#e8a45a" stroke-opacity=".15" stroke-dasharray="3 7"/><circle id="glow" cx="200" cy="200" r="70" fill="url(#fire)"/><path id="flame" d="M200 170c14 18 18 28 18 38a18 18 0 0 1-36 0c0-10 5-20 18-38Z" fill="#ffcf7a"/>${seats}`;
 const flame=ring.querySelector('#flame'),glow=ring.querySelector('#glow');(function fl(t){requestAnimationFrame(fl);const s=1+Math.sin(t*.008)*.05+Math.sin(t*.021)*.03;flame.setAttribute('transform',`translate(200 208) scale(${s} ${1+Math.sin(t*.011)*.08}) translate(-200 -208)`);glow.setAttribute('r',66+Math.sin(t*.006)*8)})(0);
 ring.querySelectorAll('.seat')[1].classList.add('taken');
-const info=document.getElementById('seatinfo');ring.addEventListener('click',e=>{const g=e.target.closest('.seat');if(!g)return;if(g.classList.contains('taken')){info.innerHTML='🤍 This seat is already held by another mother.';return}ring.querySelectorAll('.seat').forEach(s=>{s.classList.remove('mine');s.querySelector('.kid').setAttribute('r',0)});g.classList.add('mine');g.querySelector('.kid').setAttribute('r',8);info.innerHTML=`✨ <b>${names[g.dataset.i]}</b> is waiting for you and your little one. <a href="#call" style="color:#e8a45a">Request a connection call →</a>`});
+const info=document.getElementById('seatinfo');ring.addEventListener('click',e=>{const g=e.target.closest('.seat');if(!g)return;if(g.classList.contains('taken')){info.innerHTML='🤍 This seat is already held by another mother.';return}ring.querySelectorAll('.seat').forEach(s=>{s.classList.remove('mine');s.querySelector('.kid').setAttribute('r',0)});g.classList.add('mine');chime(PENTA[g.dataset.i],.1);g.querySelector('.kid').setAttribute('r',8);info.innerHTML=`✨ <b>${names[g.dataset.i]}</b> is waiting for you and your little one. <a href="#call" style="color:#e8a45a">Request a connection call →</a>`});
 
 /* ---------- a day: scroll-driven sky ---------- */
 const M=[['7:00 · Sunrise','Wake slowly','Gentle yoga as the sun rises over the Atlantic, while little ones stretch beside you.',['#f7c59f','#f4a38a','#7aa6c2']],
@@ -312,7 +361,64 @@ PL.forEach(p=>{new Image().src=U(p[5],900)});const ms=document.getElementById('m
 <path d="M350 95 c10-12 30-12 40 0 c-5 14-30 18-40 0Z" fill="#7f9c78"/><path d="M370 120 c10-12 30-12 40 0 c-5 14-30 18-40 0Z" fill="#7f9c78"/>
 <text x="250" y="360" text-anchor="middle" font-family="Fraunces,Georgia" font-size="16" fill="#1e3a4c" opacity=".6">Tenerife · Canary Islands</text>`+PL.map((p,i)=>`<g class="hot" data-i="${i}" transform="translate(${p[3]} ${p[4]})"><circle class="pulse" r="10"/><circle class="p" r="10"/></g>`).join('');
 const place=document.getElementById('place');function setPlace(i){const p=PL[i];place.innerHTML=`<div class="pim" style="background-image:url(${U(p[5],900)})"></div><div class="ptx"><div class="big">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p></div>`;ms.querySelectorAll('.hot').forEach(h=>h.classList.toggle('on',+h.dataset.i===i))}setPlace(0);
-ms.addEventListener('click',e=>{const h=e.target.closest('.hot');if(h)setPlace(+h.dataset.i)});let pi=0,auto=setInterval(()=>{pi=(pi+1)%PL.length;setPlace(pi)},4000);ms.addEventListener('pointerdown',()=>clearInterval(auto));
+ms.addEventListener('click',e=>{const h=e.target.closest('.hot');if(h){setPlace(+h.dataset.i);chime(PENTA[+h.dataset.i+1],.07)}});let pi=0,auto=setInterval(()=>{pi=(pi+1)%PL.length;setPlace(pi)},4000);ms.addEventListener('pointerdown',()=>clearInterval(auto));
+
+
+/* ---------- music + entry gate ---------- */
+const mus=document.getElementById('mus'),snd=document.getElementById('snd'),sndt=document.getElementById('sndt');let playing=false,fadeT;
+function fadeTo(v,ms=1500){clearInterval(fadeT);const st=mus.volume,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);mus.volume=st+(v-st)*k;if(k>=1){clearInterval(fadeT);if(v===0)mus.pause()}},30)}
+function setMusic(on){playing=on;snd.classList.toggle('on',on);sndt.textContent=on?'Music on':'Play music';if(on){mus.volume=0;mus.play().then(()=>fadeTo(.55,2200)).catch(()=>{playing=false;snd.classList.remove('on')})}else fadeTo(0,900)}
+snd.onclick=()=>setMusic(!playing);
+const gate=document.getElementById('gate');document.body.style.overflow='hidden';
+function enter(m){gate.classList.add('go');document.body.style.overflow='';if(m)setMusic(true);hv.play().catch(()=>{})}
+document.getElementById('gm').onclick=()=>enter(true);document.getElementById('gq').onclick=()=>enter(false);
+document.addEventListener('visibilitychange',()=>{if(!playing)return;document.hidden?mus.pause():mus.play().catch(()=>{})});
+/* chime (WebAudio) */
+let actx;function chime(freq=523.25,vol=.12){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;[1,2,3.01].forEach((h,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=freq*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol/(i+1),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+2.4/(i*.6+1));o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+2.6)})}catch(e){}}
+const PENTA=[523.25,587.33,659.25,783.99,880,1046.5];
+
+/* ---------- cursor glow ---------- */
+const cglow=document.getElementById('glow'),dot=document.getElementById('dot');let pcx=innerWidth/2,pcy=innerHeight/2,gx=pcx,gy=pcy;
+addEventListener('pointermove',e=>{pcx=e.clientX;pcy=e.clientY;dot.style.transform=`translate(${pcx}px,${pcy}px)`;dot.classList.toggle('big',!!e.target.closest('a,button,.seat,.hot,.chip,.gal .rail>*,.bwrap,.pcard'))},{passive:true});
+(function gl(){gx+=(pcx-gx)*.08;gy+=(pcy-gy)*.08;cglow.style.transform=`translate(${gx}px,${gy}px)`;requestAnimationFrame(gl)})();
+
+/* ---------- water ripples on hero ---------- */
+const rip=document.getElementById('rip'),rx=rip.getContext('2d'),hero=document.getElementById('top');let rips=[],lastR=0;
+function rsize(){rip.width=rip.clientWidth*DPR;rip.height=rip.clientHeight*DPR;rx.setTransform(DPR,0,0,DPR,0,0)}rsize();addEventListener('resize',rsize);
+function addRip(x,y,big){rips.push({x,y,r:0,a:big?.9:.35,s:big?2.4:1.4,w:big?2:1})}
+hero.addEventListener('pointermove',e=>{const n=performance.now();if(n-lastR>90){lastR=n;const b=hero.getBoundingClientRect();addRip(e.clientX-b.left,e.clientY-b.top,false)}});
+hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;const b=hero.getBoundingClientRect();const x=e.clientX-b.left,y=e.clientY-b.top;addRip(x,y,true);setTimeout(()=>addRip(x,y,true),180);chime(PENTA[Math.floor(x/b.width*PENTA.length)],.08);document.querySelector('.hero .tap').style.opacity=0});
+(function rl(){requestAnimationFrame(rl);if(!heroVis&&!rips.length)return;rx.clearRect(0,0,rip.clientWidth,rip.clientHeight);rips=rips.filter(r=>r.a>.01);rips.forEach(r=>{r.r+=r.s;r.a*=.965;rx.strokeStyle=`rgba(255,240,220,${r.a})`;rx.lineWidth=r.w;rx.beginPath();rx.ellipse(r.x,r.y,r.r,r.r*.42,0,0,7);rx.stroke();rx.strokeStyle=`rgba(255,240,220,${r.a*.4})`;rx.beginPath();rx.ellipse(r.x,r.y,r.r*.7,r.r*.3,0,0,7);rx.stroke()})})();
+/* hero copy parallax */
+addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight){document.querySelector('.hero .copy').style.transform=`translateY(${y*.25}px)`;document.querySelector('.hero .copy').style.opacity=1-y/innerHeight*1.2;hv.style.transform=`scale(${1.04+y/innerHeight*.08})`}},{passive:true});
+
+/* ---------- 3D tilt ---------- */
+function tilt(el,max=8){if(matchMedia('(hover:none)').matches)return;el.classList.add('tilt');if(!el.querySelector(':scope>.shine')){const sh=document.createElement('div');sh.className='shine';el.appendChild(sh)}
+ el.addEventListener('pointermove',e=>{const b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;el.style.transition='transform .1s';el.style.transform=`perspective(900px) rotateY(${(x-.5)*max}deg) rotateX(${(.5-y)*max}deg) translateZ(0)`;el.style.setProperty('--x',x*100+'%');el.style.setProperty('--y',y*100+'%')});
+ el.addEventListener('pointerleave',()=>{el.style.transition='transform .9s cubic-bezier(.16,1,.3,1)';el.style.transform=''})}
+new MutationObserver(()=>panels.querySelectorAll('.pcard').forEach(c=>tilt(c,10))).observe(panels,{childList:true});panels.querySelectorAll('.pcard').forEach(c=>tilt(c,10));
+document.querySelectorAll('.gal .rail>*,.placecard').forEach(c=>tilt(c,6));
+/* magnetic buttons */
+document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+
+/* ---------- lightbox ---------- */
+const tiles=[...document.querySelectorAll('.gal .rail>*')],lb=document.getElementById('lb'),lbin=document.getElementById('lbin'),lbcap=document.getElementById('lbcap');let li=0;
+const caps=['Sea air and slow mornings','Golden hour, together','Footprints in the sand','Wrapped up in each other','Quiet afternoons in the grass','The wild Atlantic coast','Into the laurel forest'];
+function showLB(i){li=(i+tiles.length)%tiles.length;const t=tiles[li],v=t.querySelector('video');lbin.innerHTML=v?`<video src="${v.src}" autoplay muted loop playsinline></video>`:`<img alt="" src="${t.style.backgroundImage.slice(5,-2).replace('w=900','w=1800')}">`;lbcap.textContent=caps[li]||'';lb.classList.add('on')}
+tiles.forEach((t,i)=>t.addEventListener('click',()=>showLB(i)));
+lb.querySelector('.x').onclick=()=>lb.classList.remove('on');lb.querySelector('.pv').onclick=e=>{e.stopPropagation();showLB(li-1)};lb.querySelector('.nx').onclick=e=>{e.stopPropagation();showLB(li+1)};
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')showLB(li+1);if(e.key==='ArrowLeft')showLB(li-1)});
+
+/* ---------- breathe ---------- */
+const bw=document.getElementById('bwrap'),bc=document.getElementById('bcircle'),bt=document.getElementById('btxt'),bcount=document.getElementById('bcount');let bs=.55,btarget=.55,holding=false,breaths=0,holdStart=0;
+function bdown(e){e.preventDefault();holding=true;holdStart=performance.now();btarget=1;bt.textContent='Breathe in…';chime(392,.07);if(playing)fadeTo(.8,3000)}
+function bup(){if(!holding)return;holding=false;btarget=.55;const long=performance.now()-holdStart>1800;bt.textContent='and let go…';if(playing)fadeTo(.55,3000);
+ if(long){breaths=Math.min(3,breaths+1);chime(587.33,.06);for(let i=0;i<14;i++)spark()}
+ bcount.innerHTML=breaths>=3?'✨ That softness you feel? That\'s what five days here feels like.<br><a href="#call" style="color:#e8a45a">Request a connection call →</a>':[0,1,2].map(i=>i<breaths?'●':'○').join(' ')+(long?'':'<br><small>hold a little longer…</small>');
+ setTimeout(()=>{if(!holding)bt.textContent=breaths>=3?'Beautiful 🤍':'Hold me'},2600)}
+bw.addEventListener('pointerdown',bdown);addEventListener('pointerup',bup);addEventListener('pointercancel',bup);
+function spark(){const p=document.createElement('i');p.className='bp';const a=Math.random()*6.28,d=120+Math.random()*120;p.style.left='50%';p.style.top='50%';bw.appendChild(p);p.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`,opacity:0}],{duration:1600+Math.random()*900,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>p.remove()}
+(function bl(t){requestAnimationFrame(bl);bs+=(btarget-bs)*(holding?.012:.02);const w=holding?0:Math.sin(t*.0015)*.015;bc.style.transform=`scale(${bs+w})`;bc.style.boxShadow=`0 0 ${50+bs*90}px ${bs*30}px rgba(232,164,90,${.25+bs*.35})`})(0);
 
 /* ---------- call form ---------- */
 const mk=(id,arr)=>{const el=document.getElementById(id);arr.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.onclick=()=>{if(id==='age')el.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.toggle('on');upd()};el.appendChild(b)})};
