@@ -79,10 +79,6 @@ section{padding:120px 0}
 /* booking */
 .book{background:radial-gradient(80% 60% at 50% 0%,#2f4436,var(--forest) 70%)}
 .bgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start;margin-top:50px}
-.seatwrap{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:0 auto}
-#seats{width:100%;height:100%;overflow:visible}
-.seat{cursor:pointer}.seat circle.s{transition:fill .4s,stroke .4s}.seat:hover circle.s{stroke:var(--gold2)}
-.seat.mine circle.s{fill:#C9A55C}
 .left{text-align:center;margin-top:14px;font:400 22px var(--serif)}.left b{color:var(--gold2)}
 .panel{background:rgba(255,255,255,.04);border:1px solid rgba(201,165,92,.25);border-radius:30px;padding:34px}
 .steps{display:flex;gap:8px;margin-bottom:26px}.steps i{flex:1;height:3px;border-radius:3px;background:rgba(244,236,221,.15);transition:.5s}.steps i.on{background:var(--gold)}
@@ -101,6 +97,27 @@ section{padding:120px 0}
 .done{text-align:center;padding:20px 0}
 .done .candle{width:90px;margin:0 auto 10px}
 @media(max-width:900px){.bgrid{grid-template-columns:1fr}}
+
+.seatwrap{position:relative;aspect-ratio:1;max-width:540px;width:100%;margin:0 auto}
+#altar2{position:absolute;left:19%;top:19%;width:62%;height:62%}
+#seats{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.cush{pointer-events:auto;cursor:pointer;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.cush .lift{transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.cush:hover .lift{transform:scale(1.1) translateY(-3px)}
+.cush.mine .lift{transform:scale(1.16) translateY(-4px)}
+.cush .halo{opacity:0;transition:opacity .5s}.cush.mine .halo{opacity:1}
+.cush .nm{font:500 15px "Cormorant Garamond",serif;fill:#E2C68A;opacity:0;transition:opacity .4s}.cush.mine .nm{opacity:1}
+.cush.host{cursor:default}.cush.host .lift{transform:none!important}
+.cush .num{font:500 11px Jost,sans-serif;fill:rgba(30,43,34,.75)}
+.tip{position:absolute;pointer-events:none;padding:7px 12px;border-radius:12px;background:rgba(17,26,20,.92);border:1px solid rgba(201,165,92,.4);font-size:13px;white-space:nowrap;transform:translate(-50%,-130%);opacity:0;transition:opacity .25s}
+.flowernote{display:none;margin-top:10px;color:#E2C68A;font:italic 400 20px "Cormorant Garamond",serif}
+.proof{margin-top:24px;padding-top:20px;border-top:1px solid rgba(201,165,92,.2)}.proof p{font:italic 400 20px/1.4 "Cormorant Garamond",serif;color:rgba(244,236,221,.85)}.proof cite{display:block;font:500 11px Jost;letter-spacing:.16em;text-transform:uppercase;color:#C9A55C;margin-top:8px;font-style:normal}
+.thatsme{margin-top:16px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .5s,transform .6s cubic-bezier(.16,1,.3,1)}.thatsme.on{opacity:1;transform:none;pointer-events:auto}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(10,15,12,.7);backdrop-filter:blur(6px);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.4s;padding:20px}.modal.on{opacity:1;visibility:visible}
+.mbox{position:relative;max-width:420px;width:100%;text-align:center;padding:34px 30px;border-radius:28px;background:#1E2B22;border:1px solid rgba(201,165,92,.45);transform:translateY(20px) scale(.96);transition:transform .6s cubic-bezier(.16,1,.3,1)}.modal.on .mbox{transform:none}
+.mbox h3{font-size:34px;margin:8px 0}.mbox p{color:rgba(244,236,221,.78);font-size:15.5px}
+.mx{position:absolute;top:14px;right:16px;background:none;border:0;color:#C9A55C;font-size:18px;cursor:pointer}
+input.err{border-color:#E08B7A!important;animation:shake .4s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 /* faq */
 details{border-bottom:1px solid #e4d6bb;padding:20px 0}summary{cursor:pointer;font:500 25px var(--serif);list-style:none;display:flex;justify-content:space-between;color:#2c2b25}summary:after{content:"+";color:#9A7A3C}details[open] summary:after{content:"–"}details p{color:#5f5c52;margin-top:8px;max-width:760px}
 footer{background:#141d17;color:#a99d83;padding:60px 0 40px;font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer b{color:var(--cream);font:500 26px var(--serif)}
@@ -155,6 +172,7 @@ footer{background:#141d17;color:#a99d83;padding:60px 0 40px;font-size:14px}foote
    <div class="li reveal"><span class="tick">✓</span>You want to feel more rooted in yourself, week by week</div>
   </div>
   <div class="whoout" id="whoout">Tap the ones that feel true ✦</div>
+  <a class="btn thatsme" id="thatsme" href="#book" style="background:#1E2B22;color:#F4ECDD;border-color:#1E2B22">That's me, take my seat →</a>
  </div>
  <div class="arch reveal"><img loading="lazy" alt="A woman sitting quietly by the sea at sunset" src="https://images.unsplash.com/photo-1533012562945-b003ce1d3269?auto=format&fit=crop&w=1000&q=78"></div>
 </div></section>
@@ -176,41 +194,38 @@ footer{background:#141d17;color:#a99d83;padding:60px 0 40px;font-size:14px}foote
 </div></section>
 
 <section class="book" id="book"><div class="wrap">
- <div style="text-align:center;max-width:720px;margin:0 auto"><div class="eyebrow reveal">Reserve your place</div><h2 class="split" style="margin-top:16px">Choose your seat <em>in the circle</em></h2><p class="reveal" style="color:rgba(244,236,221,.75);margin-top:14px">Only <span id="capt">12</span> places, so every woman is truly heard.</p></div>
+ <div style="text-align:center;max-width:720px;margin:0 auto"><div class="eyebrow reveal">Reserve your place</div><h2 class="split" style="margin-top:16px">Take your seat <em>in the circle</em></h2><p class="reveal" style="color:rgba(244,236,221,.75);margin-top:14px">Twelve cushions around one altar, so every woman is truly heard. Tap a cushion to make it yours.</p><p class="flowernote" id="flowernote">🌸 Your flower is already in the circle.</p></div>
  <div class="bgrid">
-  <div class="reveal"><div class="seatwrap"><svg id="seats" viewBox="-220 -220 440 440" aria-label="Choose a seat in the circle"></svg></div><div class="left" id="left">Tap a seat to make it yours</div></div>
+  <div class="reveal"><div class="seatwrap" id="seatwrap"><canvas id="altar2" aria-hidden="true"></canvas><svg id="seats" viewBox="-250 -250 500 500" aria-label="Choose a cushion in the circle"></svg><div class="tip" id="tip"></div></div><div class="left" id="left">Tap a cushion to make it yours</div></div>
   <div class="panel reveal" id="panel">
-   <div class="steps"><i class="on"></i><i></i><i></i></div>
+   <div class="steps"><i class="on"></i><i></i></div>
    <div class="step on" data-s="0">
-    <h3>Your seat</h3><p class="sub">Pick any seat around the circle on the left. It's held while you book.</p>
-    <div class="summary" id="seatsum">No seat chosen yet.</div>
-    <div class="nav2"><button class="btn" id="n0" disabled>Continue →</button></div>
+    <h3>Take your seat</h3><p class="sub" id="seatline">Choose any cushion around the circle.</p>
+    <label>Your first name</label><input id="bn" placeholder="e.g. Sophie" autocomplete="given-name">
+    <label>Email</label><input id="be" type="email" placeholder="you@example.com" autocomplete="email">
+    <p class="note" id="tzline"></p>
+    <div class="nav2"><button class="btn" id="n0">Hold my seat →</button></div>
+    <p class="note">Takes about 30 seconds. Nothing is charged until the next step.</p>
    </div>
    <div class="step" data-s="1">
-    <h3>About you</h3><p class="sub">So Kayleigh can welcome you properly.</p>
-    <label>Your name</label><input id="bn" placeholder="e.g. Sophie" autocomplete="name">
-    <label>Email</label><input id="be" type="email" placeholder="you@example.com" autocomplete="email">
-    <label>Where are you joining from?</label><input id="bt" readonly>
-    <label>Right now, you're…</label><div class="chips" id="bs"></div>
-    <div class="nav2"><button class="btn ghost" data-back>← Back</button><button class="btn" id="n1" disabled>Continue →</button></div>
-   </div>
-   <div class="step" data-s="2">
-    <h3>Secure your place</h3><p class="sub">Choose how you'd like to pay.</p>
+    <h3>Secure your place</h3><p class="sub">Your cushion is waiting. Choose how you'd like to pay.</p>
     <div class="pay" id="pay">
      <div class="payopt on" data-p="card"><span class="r"></span><div><b>Card · Apple Pay · Google Pay</b><small>Secure checkout via Stripe</small></div></div>
      <div class="payopt" data-p="paypal"><span class="r"></span><div><b>PayPal</b><small>Pay with your PayPal account</small></div></div>
      <div class="payopt" data-p="later"><span class="r"></span><div><b>Hold my place, I'll pay later</b><small>Kayleigh will email you a payment link</small></div></div>
     </div>
+    <label>Right now, you're… <span style="text-transform:none;letter-spacing:0;color:rgba(244,236,221,.5)">(optional)</span></label><div class="chips" id="bs"></div>
     <div class="summary" id="sum"></div>
     <div class="nav2"><button class="btn ghost" data-back>← Back</button><button class="btn" id="paybtn">Pay <span class="ph" style="color:inherit">[£ price]</span> →</button></div>
-    <p class="note">Concept demo: in the live site this button opens Kayleigh's Stripe or PayPal checkout and sends her a booking email.</p>
+    <p class="note">Concept demo: on the live site this opens Kayleigh's Stripe or PayPal checkout and emails her the booking.</p>
    </div>
-   <div class="step" data-s="3"><div class="done">
+   <div class="step" data-s="2"><div class="done">
     <svg class="candle" viewBox="0 0 60 100"><defs><radialGradient id="cf"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff9d3c" stop-opacity="0"/></radialGradient></defs><circle cx="30" cy="28" r="26" fill="url(#cf)" opacity=".5"/><path id="dflame" d="M30 8c8 10 8 16 0 24-8-8-8-14 0-24Z" fill="url(#cf)"/><rect x="18" y="36" width="24" height="56" rx="5" fill="#F4ECDD" stroke="#C9A55C"/></svg>
-    <h3>Your place is held, <em id="dname" style="font-style:italic;color:#E2C68A"></em></h3>
-    <p class="sub" style="margin-top:8px">A candle has been lit for you in the circle. Kayleigh will be in touch with your welcome details soon. 🤍</p>
-    <a class="btn ghost" href="index.html" style="margin-top:16px">Back to Root &amp; Rise</a>
+    <h3>Welcome to the circle, <em id="dname" style="font-style:italic;color:#E2C68A"></em></h3>
+    <p class="sub" style="margin-top:8px">Your cushion is yours and a candle has been lit for you. Kayleigh will be in touch with your welcome details soon. 🤍</p>
+    <div class="nav2" style="justify-content:center"><a class="btn ghost" id="share" href="#" target="_blank" rel="noopener">Invite a friend to the circle</a></div>
    </div></div>
+   <div class="proof"><p>“[A few words from a woman who has joined one of your circles.]”</p><cite>[Name], women's circle</cite></div>
   </div>
  </div>
 </div></section>
@@ -225,10 +240,12 @@ footer{background:#141d17;color:#a99d83;padding:60px 0 40px;font-size:14px}foote
 
 <footer><div class="wrap"><div><b>Root &amp; Rise</b><br>Women's circles · South Tenerife &amp; online</div><div>@rootandrisetfs</div><div>Website concept by <a href="https://firstglancestudio.in" style="color:var(--gold)">FirstGlance Studio</a></div><div class="credit">Words in [brackets] and the six-week outline are placeholders for Kayleigh. Photos: Unsplash (free licence). Music composed for this concept.</div></div></footer>
 
-<div class="sticky" id="sticky"><span>🌙 <span id="stxt">12 places in the circle</span></span><a class="btn" href="#book">Reserve</a></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="mbox"><button class="mx" id="mx" aria-label="Close">✕</button><div style="font-size:34px">🕯️</div><h3 id="mh">Your cushion is still here</h3><p id="mp">There's a place in the circle for you. Finish in a few seconds, or get the dates by email and decide later.</p><div class="nav2" style="flex-direction:column"><a class="btn" href="#book" id="mfin">Take my seat →</a><a class="btn ghost" id="memail" href="#">Email me the dates</a></div></div></div>
+<div class="sticky" id="sticky"><span>🌙 <span id="stxt">12 cushions in the circle</span></span><a class="btn" href="#book">Reserve</a></div>
 <button class="sound" id="snd"><span class="eq"><i></i><i></i><i></i></span><span id="sndt">Play music</span></button>
 <audio id="mus" src="circle-calm.mp3" loop preload="none"></audio>
 
+<script src="altar.js"></script>
 <script>
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,DPR=Math.min(devicePixelRatio,2);
 document.querySelectorAll('.split').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(' ');return}const a=document.createElement('span');a.className='wm';const b=document.createElement('span');b.className='wi';b.style.setProperty('--d',i++);b.textContent=w;a.append(b);f.append(a)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(h)});
@@ -267,33 +284,55 @@ const WK=[['Week one','Root','Arriving, slowing down and meeting the circle. Fee
 const path=document.getElementById('path');path.innerHTML=WK.map((w,i)=>`<div class="wk"><canvas class="moon" width="168" height="168" data-p="${.04+i*.092}"></canvas><div class="card"><small>${w[0]}</small><h3><em>${w[1]}</em></h3><p>${w[2]}</p><div class="ritual">✦ ${w[3]}</div></div></div>`).join('');
 const wio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const cv=e.target.querySelector('canvas'),x=cv.getContext('2d'),target=+cv.dataset.p;let t0=performance.now();(function a(t){const k=Math.min(1,(t-t0)/1400),e2=1-Math.pow(1-k,3);x.clearRect(0,0,168,168);moon(x,84,84,34,.02+(target-.02)*e2);if(k<1)requestAnimationFrame(a)})(t0);wio.unobserve(e.target)}}),{threshold:.35});document.querySelectorAll('.wk').forEach(w=>wio.observe(w));
 
-/* seats */
-const CAP=12,NS='http://www.w3.org/2000/svg',seatsSvg=document.getElementById('seats');let mine=null;
-let html='<defs><radialGradient id="fire"><stop offset="0" stop-color="#ffe3a3"/><stop offset=".45" stop-color="#E2C68A" stop-opacity=".45"/><stop offset="1" stop-color="#E2C68A" stop-opacity="0"/></radialGradient><radialGradient id="sf"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff9d3c" stop-opacity="0"/></radialGradient></defs><circle r="200" fill="none" stroke="#C9A55C" stroke-opacity=".25" stroke-dasharray="2 8"/><circle id="sglow" r="80" fill="url(#fire)"/><circle r="34" fill="#F4ECDD" stroke="#C9A55C"/><path id="sflame" d="M0 -26c10 12 10 20 0 30-10-10-10-18 0-30Z" fill="url(#sf)"/>';
-for(let i=0;i<CAP;i++){const a=-Math.PI/2+i/CAP*Math.PI*2,x=Math.cos(a)*150,y=Math.sin(a)*150;html+=`<g class="seat" data-i="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle class="s" r="24" fill="#26372C" stroke="#C9A55C" stroke-opacity=".7" stroke-width="1.5"/><g class="who" opacity=".6"><circle cy="-6" r="5" fill="none" stroke="#F4ECDD" stroke-width="1.6"/><path d="M-9 10c0-7 4-10 9-10s9 3 9 10" fill="none" stroke="#F4ECDD" stroke-width="1.6"/></g><path class="lit" d="M0 -14c5 6 5 10 0 15-5-5-5-9 0-15Z" fill="url(#sf)" opacity="0"/></g>`}
-seatsSvg.innerHTML=html;
-const left=document.getElementById('left'),seatsum=document.getElementById('seatsum'),n0=document.getElementById('n0');
-seatsSvg.addEventListener('click',e=>{const g=e.target.closest('.seat');if(!g)return;seatsSvg.querySelectorAll('.seat').forEach(s=>{s.classList.remove('mine');s.querySelector('.lit').setAttribute('opacity',0);s.querySelector('.who').setAttribute('opacity',.6)});g.classList.add('mine');g.querySelector('.lit').setAttribute('opacity',1);g.querySelector('.who').setAttribute('opacity',0);mine=+g.dataset.i;
- left.innerHTML=`Seat <b>${mine+1}</b> is yours. Its candle is lit 🕯️`;seatsum.textContent=`Seat ${mine+1} of ${CAP}, held for you while you book.`;n0.disabled=false;chime([523,587,659,784,880,988][mine%6]);document.getElementById('stxt').textContent=`Seat ${mine+1} held for you`});
-const sfl=document.getElementById('sflame'),sgl=document.getElementById('sglow');(function fl(t){requestAnimationFrame(fl);if(reduce)return;sfl.setAttribute('transform',`scale(${1+Math.sin(t*.02)*.05} ${1+Math.sin(t*.013)*.09})`);sgl.setAttribute('r',76+Math.sin(t*.006)*8);seatsSvg.querySelectorAll('.seat.mine .lit').forEach(l=>l.setAttribute('transform',`scale(1 ${1+Math.sin(t*.02)*.1})`))})(0);
+/* ---- altar + cushions ---- */
+const altar2=new Altar(document.getElementById('altar2'),{seed:5,onFlower:()=>chime(784)});
+let hadFlower=false;try{hadFlower=localStorage.getItem('rr_flower')==='1'}catch(e){}
+if(hadFlower){document.getElementById('flowernote').style.display='block';setTimeout(()=>altar2.addFlower(.32,-.66),400)}
+const CAP=12,seatsSvg=document.getElementById('seats'),COLS=['#D88C8A','#3E7C77','#D9A441','#2C3A66','#C98B7E','#6F8C5C'];
+const NEAR=['by the sunrise','beside the oranges','under the eucalyptus','by the rose quartz','beside the candle','by the cosmos'];
+let mine=null,html='<defs><radialGradient id="ch"><stop offset="0" stop-color="#FFD27A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient><radialGradient id="sf2"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff9d3c" stop-opacity="0"/></radialGradient></defs>';
+const POS=CAP+1;for(let i=0;i<POS;i++){const a=-Math.PI/2+i/POS*Math.PI*2,x=Math.cos(a)*205,y=Math.sin(a)*205,deg=a*180/Math.PI+90,host=i===0,col=host?'#C9A55C':COLS[i%COLS.length];
+ html+=`<g class="cush${host?' host':''}" data-i="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle class="halo" r="46" fill="url(#ch)"/><g class="lift"><g transform="rotate(${deg.toFixed(1)})"><rect x="-27" y="-23" width="54" height="46" rx="14" fill="rgba(0,0,0,.35)" transform="translate(2 4)"/><rect x="-27" y="-23" width="54" height="46" rx="14" fill="${col}"/><rect x="-21" y="-17" width="42" height="34" rx="10" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2" stroke-dasharray="3 3"/><circle r="4" fill="rgba(0,0,0,.18)"/>${[[-24,-20],[24,-20],[-24,20],[24,20]].map(([tx,ty])=>`<circle cx="${tx}" cy="${ty}" r="3.2" fill="#F4ECDD" opacity=".55"/>`).join('')}</g>
+ ${host?'<text y="5" text-anchor="middle" style="font:600 10px Jost;letter-spacing:.1em;fill:#1E2B22">HOST</text>':`<text class="num" y="4" text-anchor="middle">${i}</text>`}
+ <path class="fl" d="M0 -40c6 7 6 12 0 18-6-6-6-11 0-18Z" fill="url(#sf2)" opacity="0"/></g>
+ <text class="nm" y="${y>0?62:-50}" text-anchor="middle">${host?'Kayleigh':''}</text></g>`}
+seatsSvg.innerHTML=html;seatsSvg.querySelector('.cush.host .nm').style.opacity=.8;
+const cush=[...seatsSvg.querySelectorAll('.cush')],tip=document.getElementById('tip'),seatwrap=document.getElementById('seatwrap');
+cush.forEach(c=>{const i=+c.dataset.i;c.addEventListener('pointerenter',e=>{const b=seatwrap.getBoundingClientRect(),r=c.getBoundingClientRect();tip.style.left=(r.left+r.width/2-b.left)+'px';tip.style.top=(r.top-b.top)+'px';tip.textContent=i===0?'Kayleigh · holding the circle':`Cushion ${i} · ${NEAR[i%NEAR.length]}`;tip.style.opacity=1});c.addEventListener('pointerleave',()=>tip.style.opacity=0);if(i)c.addEventListener('click',()=>take(i,true))});
+const left=document.getElementById('left'),seatline=document.getElementById('seatline');
+function take(i,user){cush.forEach(c=>{c.classList.toggle('mine',+c.dataset.i===i);if(+c.dataset.i)c.querySelector('.nm').textContent='';c.querySelector('.fl').setAttribute('opacity',+c.dataset.i===i?1:0)});mine=i;nameOnCushion();
+ left.innerHTML=`Cushion <b>${i}</b>, ${NEAR[i%NEAR.length]}, is yours 🕯️`;seatline.innerHTML=`You're on cushion <b style="color:#E2C68A">${i}</b>, ${NEAR[i%NEAR.length]}. Tap another to change.`;if(user)chime([523,587,659,784,880,988][i%6]);updSticky()}
+function nameOnCushion(){if(mine==null)return;const n=bn.value.trim().split(' ')[0];const c=cush[mine];c.querySelector('.nm').textContent=n||'You'}
+// gently offer a cushion when the circle comes into view
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&mine==null){setTimeout(()=>{if(mine==null)take(4,false)},900);o.disconnect()}},{threshold:.5}).observe(seatwrap);
+(function fl(t){requestAnimationFrame(fl);if(mine==null)return;const f=cush[mine].querySelector('.fl');f.setAttribute('transform',`translate(0 -22) scale(${1+Math.sin(t*.02)*.06} ${1+Math.sin(t*.013)*.1}) translate(0 22)`)})(0);
 
-/* steps */
+/* ---- steps ---- */
 let step=0;const stepsEl=[...document.querySelectorAll('.step')],bars=[...document.querySelectorAll('.steps i')];
-function go(s){step=s;stepsEl.forEach((x,i)=>x.classList.toggle('on',i===s));bars.forEach((b,i)=>b.classList.toggle('on',i<=Math.min(s,2)));if(innerWidth<900)document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'start'})}
-n0.onclick=()=>go(1);document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>go(step-1));
-const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'your time zone';document.getElementById('bt').value=tz.replace(/_/g,' ');
+function go(s){step=s;stepsEl.forEach((x,i)=>x.classList.toggle('on',i===s));bars.forEach((b,i)=>b.classList.toggle('on',i<=s));if(innerWidth<900)document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'start'});updSticky()}
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>go(step-1));
+const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').replace(/_/g,' ');document.getElementById('tzline').textContent=tz?`📍 Joining from ${tz}. Kayleigh will confirm the time in your zone.`:'';
+const bn=document.getElementById('bn'),be=document.getElementById('be');bn.oninput=()=>{nameOnCushion();updSticky();bn.classList.remove('err')};be.oninput=()=>be.classList.remove('err');
+document.getElementById('n0').onclick=()=>{let ok=true;if(!bn.value.trim()){bn.classList.add('err');ok=false}if(!/.+@.+\..+/.test(be.value)){be.classList.add('err');ok=false}if(!ok)return;if(mine==null)take(4,false);summ();go(1);chime(659)};
 const stages=['Pregnant','A new mum','Mum of little ones','Mum of older children','Not a mum','In a new season'];const bs=document.getElementById('bs');let stage='';
-stages.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=s;b.onclick=()=>{bs.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');stage=s;chk()};bs.appendChild(b)});
-const bn=document.getElementById('bn'),be=document.getElementById('be'),n1=document.getElementById('n1');[bn,be].forEach(x=>x.oninput=chk);
-function chk(){n1.disabled=!(bn.value.trim()&&/.+@.+\..+/.test(be.value))}
-n1.onclick=()=>{summ();go(2)};
+stages.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=x;b.onclick=()=>{bs.querySelectorAll('.chip').forEach(y=>y.classList.remove('on'));b.classList.add('on');stage=x;summ()};bs.appendChild(b)});
 let pay='card';document.getElementById('pay').addEventListener('click',e=>{const o=e.target.closest('.payopt');if(!o)return;document.querySelectorAll('.payopt').forEach(x=>x.classList.toggle('on',x===o));pay=o.dataset.p;summ()});
-function summ(){document.getElementById('sum').textContent=`${bn.value.trim()} · ${be.value.trim()}\nSeat ${mine+1} · joining from ${tz.replace(/_/g,' ')}${stage?'\n'+stage:''}\n${pay==='later'?'Pay later by link':pay==='paypal'?'PayPal':'Card / Apple Pay / Google Pay'}`;document.getElementById('paybtn').innerHTML=pay==='later'?'Hold my place →':'Pay <span class="ph" style="color:inherit">[£ price]</span> →'}
-document.getElementById('paybtn').onclick=()=>{document.getElementById('dname').textContent=bn.value.trim().split(' ')[0];go(3);bars.forEach(b=>b.classList.add('on'));chime(659);setTimeout(()=>chime(880),250);setTimeout(()=>chime(1046),500)};
+function summ(){document.getElementById('sum').textContent=`${bn.value.trim()} · ${be.value.trim()}\nCushion ${mine}, ${NEAR[mine%NEAR.length]}${tz?' · joining from '+tz:''}${stage?'\n'+stage:''}\n${pay==='later'?'Pay later by link':pay==='paypal'?'PayPal':'Card / Apple Pay / Google Pay'}`;document.getElementById('paybtn').innerHTML=pay==='later'?'Hold my place →':'Pay <span class="ph" style="color:inherit">[£ price]</span> →'}
+let booked=false;document.getElementById('paybtn').onclick=()=>{booked=true;document.getElementById('dname').textContent=bn.value.trim().split(' ')[0];go(2);chime(659);setTimeout(()=>chime(880),250);setTimeout(()=>chime(1046),500);altar2.addFlower((Math.random()-.5)*.9,(Math.random()-.5)*.9);document.getElementById('share').href='https://wa.me/?text='+encodeURIComponent("I've just taken my seat in Kayleigh's 6-week online circle 🌙 Come and sit with me: "+location.href.split('#')[0])};
 const dfl=document.getElementById('dflame');(function df(t){requestAnimationFrame(df);dfl.setAttribute('transform',`translate(30 20) scale(${1+Math.sin(t*.02)*.05} ${1+Math.sin(t*.013)*.1}) translate(-30 -20)`)})(0);
 
-/* sticky bar */
-const sticky=document.getElementById('sticky'),book=document.getElementById('book');addEventListener('scroll',()=>{const b=book.getBoundingClientRect();sticky.classList.toggle('show',scrollY>innerHeight*1.4&&(b.top>innerHeight||b.bottom<0))},{passive:true});
+/* ---- who → CTA ---- */
+const thatsme=document.getElementById('thatsme');document.getElementById('who').addEventListener('click',()=>setTimeout(()=>thatsme.classList.toggle('on',lis.some(x=>x.classList.contains('on'))),10));
+
+/* ---- sticky bar (honest progress) ---- */
+const sticky=document.getElementById('sticky'),book=document.getElementById('book'),stxt=document.getElementById('stxt');
+function updSticky(){const n=bn.value.trim().split(' ')[0];stxt.textContent=booked?'You\'re in the circle 🤍':mine!=null&&n?`${n}, cushion ${mine} is waiting for you`:mine!=null?`Cushion ${mine} is waiting for you`:'12 cushions in the circle';sticky.querySelector('.btn').textContent=booked?'View':mine!=null?'Finish →':'Reserve'}
+addEventListener('scroll',()=>{const b=book.getBoundingClientRect();sticky.classList.toggle('show',!booked&&scrollY>innerHeight*1.4&&(b.top>innerHeight*.6||b.bottom<0))},{passive:true});
+/* ---- gentle exit prompt (once, desktop, only if not booked) ---- */
+const modal=document.getElementById('modal');let shown=false;try{shown=sessionStorage.getItem('rr_exit')==='1'}catch(e){}
+document.addEventListener('mouseout',e=>{if(shown||booked||e.relatedTarget||e.clientY>8||scrollY<innerHeight*.8)return;shown=true;try{sessionStorage.setItem('rr_exit','1')}catch(x){}document.getElementById('mh').textContent=mine!=null?`Cushion ${mine} is still here`:'There\'s a cushion for you';modal.classList.add('on')});
+const closeM=()=>modal.classList.remove('on');document.getElementById('mx').onclick=closeM;modal.addEventListener('click',e=>{if(e.target===modal)closeM()});document.getElementById('mfin').onclick=closeM;addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+document.getElementById('memail').href='mailto:?subject='+encodeURIComponent('Root & Rise · 6-week online circle details')+'&body='+encodeURIComponent("Hi Kayleigh, I'd love the dates and details for the 6-week online circle 🌙");
 
 /* music + chime */
 const mus=document.getElementById('mus'),snd=document.getElementById('snd');let playing=false,ft;
