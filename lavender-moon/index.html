@@ -210,6 +210,15 @@ footer a{color:var(--lilac)}
 .stick.on{transform:translate(-50%,0)}
 .stick .btn{padding:11px 18px;font-size:12px}
 @media(max-width:520px){.stick span{display:none}.stick{padding:8px}}
+/* sound */
+.snd{position:fixed;left:18px;bottom:18px;z-index:75;display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:30px;background:rgba(29,21,48,.88);backdrop-filter:blur(10px);color:#fff;font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.snd .eq{display:flex;gap:2px;align-items:flex-end;height:14px}
+.snd .eq i{width:3px;background:var(--lilac);border-radius:2px;height:4px}
+.snd.playing .eq i{animation:eq 1s ease-in-out infinite}
+.snd.playing .eq i:nth-child(2){animation-delay:.2s}.snd.playing .eq i:nth-child(3){animation-delay:.4s}.snd.playing .eq i:nth-child(4){animation-delay:.6s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.snd.off .eq i{background:#7a6f86}
+@media(max-width:520px){.snd{bottom:80px}}
 #buds{position:fixed;inset:0;pointer-events:none;z-index:40}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
@@ -327,6 +336,8 @@ footer a{color:var(--lilac)}
 </div></footer>
 
 <div class="stick" id="stick"><span>☾ Lavender Moon · Lakeport</span><a class="btn fill" href="https://lavendermoonspa.glossgenius.com" target="_blank" rel="noopener">Book now</a></div>
+<button class="snd" id="snd" type="button" aria-pressed="true"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="sndT">Sound on</span></button>
+<audio id="bgm" src="moon-calm.mp3" loop preload="auto"></audio>
 <canvas id="buds" aria-hidden="true"></canvas>
 
 <script>
@@ -374,7 +385,7 @@ function drawPhase(cv,i){const c=cv.getContext('2d'),W=192,r=78;c.clearRect(0,0,
  if(i!==2)c.fill();
  if(i===0){c.strokeStyle='rgba(217,204,242,.6)';c.lineWidth=2;c.beginPath();c.arc(0,0,r,0,7);c.stroke()}
  c.restore()}
-let ac;function chime(f){if(RM)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.08,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+2.2);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+2.3)}catch(e){}}
+let ac;function chime(f){if(RM||!window.__snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.08,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+2.2);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+2.3)}catch(e){}}
 function pick(i,user){const r=R[i];[...phases.children].forEach((b,k)=>b.classList.toggle('on',k===i));
  const img=document.getElementById('rImg');img.style.opacity=0;setTimeout(()=>{img.src=U(r.img,1000);img.alt=r.eye;img.onload=()=>img.style.opacity=1},user?250:0);
  document.getElementById('rEye').textContent=r.eye;document.getElementById('rTitle').innerHTML=r.t;document.getElementById('rText').textContent=r.p;
@@ -426,6 +437,16 @@ function loop(){tt+=.016;
   b.vx*=.98;b.vx+=Math.sin(tt+b.y*.002)*.006;b.vy=Math.max(.3,b.vy*.99);b.x+=b.vx;b.y+=b.vy;b.a+=b.va;b.va*=.99;if(b.y>BH+30||b.x<-40||b.x>BW+40)Object.assign(b,nb(false));bud(b)}
  requestAnimationFrame(loop)}
 if(!RM)loop();
+// background music: on by default (starts on first tap/click/key if the browser blocks autoplay)
+const bgm=document.getElementById('bgm'),sb=document.getElementById('snd'),sT=document.getElementById('sndT');let want=true,fadeT;window.__snd=true;
+function fade(to){clearInterval(fadeT);fadeT=setInterval(()=>{const v=bgm.volume+(to>bgm.volume?.02:-.03);bgm.volume=Math.max(0,Math.min(.55,v));if(Math.abs(bgm.volume-to)<.03){bgm.volume=to;clearInterval(fadeT);if(to===0)bgm.pause()}},60)}
+function start(){if(!want)return;bgm.volume=0;const p=bgm.play();if(p)p.then(()=>{sb.classList.add('playing');fade(.5);off()}).catch(()=>{})}
+function ui(){sb.classList.toggle('off',!want);sb.setAttribute('aria-pressed',want);sT.textContent=want?'Sound on':'Sound off';window.__snd=want}
+const kick=()=>start();const evs=['pointerdown','keydown','touchstart'];function off(){evs.forEach(e=>removeEventListener(e,kick,true))}
+evs.forEach(e=>addEventListener(e,kick,{capture:true,passive:true}));
+sb.addEventListener('click',e=>{e.stopPropagation();want=!want;ui();if(want){start()}else{sb.classList.remove('playing');fade(0)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){bgm.pause()}else if(want&&sb.classList.contains('playing')){bgm.play().catch(()=>{})}});
+ui();start();
 // pause video offscreen
 const v=hero.querySelector('video');new IntersectionObserver(es=>{if(es[0].isIntersecting){const p=v.play();p&&p.catch(()=>{})}else v.pause()}).observe(v);
 // touch: tap treatment cards to open text
