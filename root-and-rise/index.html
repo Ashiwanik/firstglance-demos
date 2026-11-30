@@ -28,13 +28,13 @@ nav ul{display:flex;gap:34px;list-style:none;font-size:15px}nav ul a{text-decora
 .nb{padding:11px 22px;font-size:14px}
 @media(max-width:900px){nav ul{display:none}}
 /* hero */
-.hero{position:relative;overflow:hidden;padding:70px 0 90px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:calc(100vh - 190px)}
+.hero{position:relative;overflow:hidden;padding:50px 0 120px}
+.hero .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:center;min-height:calc(100vh - 190px)}
 .hero h1{font-size:clamp(54px,7.4vw,98px)}
 .hero p.lead{font-size:19px;color:rgba(244,236,221,.82);max-width:470px;margin:26px 0 34px}
 .hero .row{display:flex;gap:14px;flex-wrap:wrap}
-.mandala-wrap{position:relative;aspect-ratio:1;max-width:600px;width:100%;margin:0 auto}
-#altar{width:100%;height:100%;display:block}
+.mandala-wrap{position:relative;max-width:720px;width:112%;margin:0 -6% 0 0}
+#altar{width:100%;display:block}
 .ritual{position:absolute;left:50%;bottom:-96px;transform:translate(-50%,16px);width:min(420px,92vw);text-align:center;padding:16px 18px;border-radius:22px;background:rgba(17,26,20,.9);border:1px solid rgba(201,165,92,.45);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .7s,transform .8s cubic-bezier(.16,1,.3,1);z-index:5}
 .ritual.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.ritual p{font-size:15px;color:rgba(244,236,221,.85);margin-bottom:10px}.ritual b{font:500 20px var(--serif);color:var(--gold2);display:block}
 .ritual .btn{padding:11px 22px;font-size:14px}
@@ -43,7 +43,7 @@ nav ul{display:flex;gap:34px;list-style:none;font-size:15px}nav ul a{text-decora
 .hero .hint{transition:opacity .5s;position:absolute;left:50%;bottom:-36px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,236,221,.5);white-space:nowrap}
 .glow{position:absolute;width:70vw;height:70vw;right:-20vw;top:-10vw;border-radius:50%;background:radial-gradient(circle,rgba(201,165,92,.14),transparent 60%);pointer-events:none;animation:drift 16s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(-8vw,6vw) scale(1.1)}}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;min-height:auto}.mandala-wrap{max-width:400px;order:-1;margin-bottom:60px}.ritual{bottom:-90px}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;min-height:auto}.mandala-wrap{max-width:520px;width:100%;margin:0 auto 10px;order:-1}.hero .hint{position:static;transform:none;text-align:center;margin-top:4px}.ritual{position:relative;left:auto;bottom:auto;transform:translateY(10px);margin:12px auto 0;display:none}.ritual.on{display:block;transform:none}}
 /* event banner */
 .event{padding:0 0 30px}
 .ebox{position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(120deg,#2F4436,#22322A);border:1px solid rgba(201,165,92,.3);display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;padding:30px 36px}
@@ -127,7 +127,8 @@ footer{background:#141d17;color:#a99d83;padding:60px 0 40px;font-size:14px}foote
 main,nav,footer,.concept{position:relative;z-index:2}
 @media(prefers-reduced-motion:reduce){.split .wi,.reveal{transform:none!important;opacity:1!important;filter:none!important;transition:none!important}}
 @media(max-width:700px){.sound{bottom:20px!important;padding:0;width:46px;height:46px;justify-content:center}.sound #sndt{display:none}}
-</style></head>
+</style>
+<link rel="stylesheet" href="art.css"></head>
 <body>
 <canvas id="dust" aria-hidden="true"></canvas>
 <div class="concept"><b>Website concept</b> for Root &amp; Rise · made by FirstGlance Studio · your own photos &amp; words go in next</div>
@@ -141,7 +142,7 @@ main,nav,footer,.concept{position:relative;z-index:2}
 <header class="hero" id="top"><div class="glow"></div><div class="wrap">
  <div>
   <div class="eyebrow reveal">Women's &amp; mothers' circles · South Tenerife</div>
-  <h1 class="split" style="margin-top:18px">A circle to root, share <em>and rise</em></h1>
+  <h1 class="split" style="margin-top:18px">A circle to root, share <em class="foil">and rise</em></h1>
   <p class="lead reveal">Women's and mothers' circles in South Tenerife. A calm, safe space to gather, speak freely and feel supported by other women.</p>
   <div class="row reveal"><a class="btn" href="#circles">See the circles</a><a class="btn ghost" href="#contact">Get in touch</a></div>
  </div>
@@ -153,7 +154,8 @@ main,nav,footer,.concept{position:relative;z-index:2}
  </div>
 </div></header>
 
-<section class="event" style="padding-top:0"><div class="wrap">
+<div class="marquee" aria-hidden="true"><div class="tr"><span>share<i>✦</i></span><span>listen<i>✦</i></span><span>rest<i>✦</i></span><span>be held<i>✦</i></span><span>root<i>✦</i></span><span>rise<i>✦</i></span></div></div>
+<section class="event" style="padding-top:60px"><div class="wrap">
  <a class="ebox reveal" href="circle.html" style="text-decoration:none;color:inherit">
   <div class="moons" aria-hidden="true"><i style="--s:16px"></i><i style="--s:10px"></i><i style="--s:4px"></i><i style="--s:0px"></i><i style="--s:-6px"></i><i style="--s:-12px"></i></div>
   <div><span class="new">New · online</span><h3>A 6-week online circle</h3><p>Six weeks, one circle of women, held from wherever you are in the world. Places are limited.</p></div>
@@ -161,7 +163,8 @@ main,nav,footer,.concept{position:relative;z-index:2}
  </a>
 </div></section>
 
-<section class="light what" id="what"><div class="wrap grid">
+<div class="wave" data-top="#1E2B22" data-bottom="#FAF5EC"></div>
+<section class="light what" id="what"><div class="bigword" style="top:30px" data-dir="-1">share</div><svg class="botan" data-col="#B9975A" style="right:-30px;bottom:-20px;width:320px;height:320px;opacity:.7"></svg><div class="wrap grid">
  <div>
   <div class="eyebrow reveal">The circle</div>
   <h2 class="split" style="margin-top:16px">What happens <em>in a circle?</em></h2>
@@ -172,10 +175,11 @@ main,nav,footer,.concept{position:relative;z-index:2}
    <div class="promise reveal"><div class="ic">iii</div><p>No experience needed. Just come as you are.</p></div>
   </div>
  </div>
- <div class="altar reveal"><img loading="lazy" alt="Women sitting together in a circle" src="https://images.unsplash.com/photo-1504194921103-f8b80cadd5e4?auto=format&fit=crop&w=1000&q=78"></div>
+ <div class="altar curtain"><img loading="lazy" alt="Women sitting together in a circle" src="https://images.unsplash.com/photo-1504194921103-f8b80cadd5e4?auto=format&fit=crop&w=1000&q=78"></div>
 </div></section>
 
-<section class="seasons" id="circles"><div class="wrap">
+<div class="wave" data-top="#FAF5EC" data-bottom="#1E2B22"></div>
+<section class="seasons" id="circles"><div class="bigword" style="top:10px">root</div><div class="wrap">
  <div class="eyebrow reveal">Circles</div>
  <h2 class="split" style="margin-top:16px">Circles for every <em>season of life</em></h2>
  <p class="reveal" style="color:rgba(244,236,221,.75);max-width:560px;margin-top:16px">Open gatherings, private circles and rites of passage, each held with the same care.</p>
@@ -186,8 +190,9 @@ main,nav,footer,.concept{position:relative;z-index:2}
  </div>
 </div></section>
 
-<section class="light about" id="about"><div class="wrap grid">
- <div class="portrait reveal">Kayleigh<small>your portrait here</small></div>
+<div class="wave" data-top="#1E2B22" data-bottom="#FAF5EC"></div>
+<section class="light about" id="about"><svg class="botan" data-col="#B9975A" style="left:-40px;top:20px;width:300px;height:300px;opacity:.6;transform:scaleX(-1)"></svg><div class="wrap grid">
+ <div class="portrait curtain">Kayleigh<small>your portrait here</small></div>
  <div>
   <div class="eyebrow reveal">About</div>
   <h2 class="split" style="margin-top:16px">Hello, <em>I'm Kayleigh</em></h2>
@@ -197,19 +202,21 @@ main,nav,footer,.concept{position:relative;z-index:2}
  </div>
 </div></section>
 
+<div class="wave" data-top="#FAF5EC" data-bottom="#1E2B22"></div>
 <section class="gal"><div class="wrap">
  <div class="ghead"><div><div class="eyebrow reveal">From recent circles</div><h2 class="split" style="margin-top:14px">Moments <em>we've shared</em></h2></div><a class="btn ghost reveal" href="https://www.instagram.com/rootandrisetfs/" target="_blank" rel="noopener">Follow @rootandrisetfs</a></div>
  <div class="strip reveal">
-  <figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1758599670008-f18f47042e46?auto=format&fit=crop&w=700&q=75"></figure>
-  <figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1533012562945-b003ce1d3269?auto=format&fit=crop&w=700&q=75"></figure>
-  <figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1760774714285-61ff516f86c5?auto=format&fit=crop&w=700&q=75"></figure>
-  <figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1715331331007-073cd8fa3d40?auto=format&fit=crop&w=700&q=75"></figure>
-  <figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1712213607297-ba028586239f?auto=format&fit=crop&w=700&q=75"></figure>
-  <figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1683772769298-b77177c029d8?auto=format&fit=crop&w=700&q=75"></figure>
+  <figure class="curtain"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1758599670008-f18f47042e46?auto=format&fit=crop&w=700&q=75"></figure>
+  <figure class="curtain"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1533012562945-b003ce1d3269?auto=format&fit=crop&w=700&q=75"></figure>
+  <figure class="curtain"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1760774714285-61ff516f86c5?auto=format&fit=crop&w=700&q=75"></figure>
+  <figure class="curtain"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1715331331007-073cd8fa3d40?auto=format&fit=crop&w=700&q=75"></figure>
+  <figure class="curtain"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1712213607297-ba028586239f?auto=format&fit=crop&w=700&q=75"></figure>
+  <figure class="curtain"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1683772769298-b77177c029d8?auto=format&fit=crop&w=700&q=75"></figure>
  </div>
 </div></section>
 
-<section class="light words"><div class="wrap">
+<div class="wave" data-top="#1E2B22" data-bottom="#FAF5EC"></div>
+<section class="light words"><div class="bigword" style="top:60px" data-dir="-1">heard</div><div class="wrap">
  <div class="eyebrow reveal">In their words</div>
  <div class="quote reveal" id="quote">
   <blockquote class="on">“[A few words from a woman who has joined one of your circles.]”<cite>[Name], women's circle</cite></blockquote>
@@ -219,7 +226,8 @@ main,nav,footer,.concept{position:relative;z-index:2}
  <div class="qdots" id="qdots"><button class="on" aria-label="Quote 1"></button><button aria-label="Quote 2"></button><button aria-label="Quote 3"></button></div>
 </div></section>
 
-<section class="contact" id="contact"><div class="wrap grid">
+<div class="wave" data-top="#FAF5EC" data-bottom="#1E2B22"></div>
+<section class="contact" id="contact"><div class="bigword" style="bottom:10px">rise</div><svg class="botan" style="right:-20px;top:30px;width:280px;height:280px;opacity:.55"></svg><div class="wrap grid">
  <div>
   <div class="eyebrow reveal">Contact</div>
   <h2 class="split" style="margin-top:16px">Come and <em>sit with us</em></h2>
@@ -286,4 +294,5 @@ function upd(){const sel=[...cc.querySelectorAll('.on')].map(b=>b.textContent).j
 /* magnetic buttons */
 if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
 </script>
+<script src="art.js"></script>
 </body></html>

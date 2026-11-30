@@ -1,0 +1,43 @@
+/* Root & Rise · artistic layer (FirstGlance Studio concept) */
+/* film grain */
+.grain{position:fixed;inset:-50%;z-index:95;pointer-events:none;opacity:.075;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+/* ember cursor */
+.ember,.ember-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:96;border-radius:50%}
+.ember{width:8px;height:8px;margin:-4px 0 0 -4px;background:#FFD27A;box-shadow:0 0 12px 4px rgba(255,190,110,.6),0 0 30px 10px rgba(255,170,80,.25)}
+.ember-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(226,198,138,.55);transition:width .35s,height .35s,margin .35s,background .35s,border-color .35s}
+.ember-ring.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(226,198,138,.08);border-color:rgba(226,198,138,.9)}
+@media(hover:none){.ember,.ember-ring{display:none}}
+/* candle intro */
+.intro{position:fixed;inset:0;z-index:100;background:#111a14;display:grid;place-items:center;transition:opacity 1s ease,visibility 1s}
+.intro.out{opacity:0;visibility:hidden}
+.intro svg{width:90px;height:150px}
+.intro .w{position:absolute;bottom:22vh;left:0;right:0;text-align:center;font:italic 400 34px "Cormorant Garamond",serif;color:#E2C68A;opacity:0;transform:translateY(10px);transition:opacity 1s .5s,transform 1.2s .5s cubic-bezier(.16,1,.3,1)}
+.intro.lit .w{opacity:1;transform:none}
+.intro .fl{transform-origin:45px 52px;transform:scale(0);transition:transform .9s cubic-bezier(.34,1.56,.64,1)}
+.intro.lit .fl{transform:scale(1)}
+.intro .gl{opacity:0;transition:opacity 1.2s}.intro.lit .gl{opacity:1}
+/* waves */
+.wave{display:block;width:100%;height:90px;margin:-1px 0;position:relative;z-index:3}
+.wave svg{width:100%;height:100%;display:block}
+/* giant outline words */
+.bigword{position:absolute;left:0;white-space:nowrap;font:italic 400 clamp(140px,22vw,320px)/1 "Cormorant Garamond",serif;color:transparent;-webkit-text-stroke:1px rgba(201,165,92,.22);pointer-events:none;z-index:0;will-change:transform;user-select:none}
+.light .bigword{-webkit-text-stroke:1px rgba(154,122,60,.2)}
+section{position:relative;overflow:hidden}section>.wrap{position:relative;z-index:1}
+/* marquee */
+.marquee{overflow:hidden;border-top:1px solid rgba(201,165,92,.2);border-bottom:1px solid rgba(201,165,92,.2);padding:22px 0;background:#1a2620;position:relative;z-index:2}
+.marquee .tr{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marquee span{font:italic 400 clamp(28px,4vw,52px) "Cormorant Garamond",serif;color:#E2C68A;padding:0 28px;white-space:nowrap}
+.marquee span i{font-style:normal;color:rgba(201,165,92,.5);padding-left:28px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* botanical line art */
+.botan{position:absolute;pointer-events:none;z-index:0;opacity:.9}
+.botan path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* curtain reveal */
+.curtain{clip-path:inset(100% 0 0 0);transition:clip-path 1.6s cubic-bezier(.77,0,.18,1)}
+.curtain img,.curtain>i{transform:scale(1.25);transition:transform 2.2s cubic-bezier(.16,1,.3,1)}
+.curtain.shown{clip-path:inset(0 0 0 0)}.curtain.shown img,.curtain.shown>i{transform:scale(1)}
+/* gold foil text */
+.foil{background:linear-gradient(100deg,#B8893C 0%,#F7E2A8 22%,#C9A55C 40%,#FFF1C9 52%,#B8893C 70%,#E2C68A 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:foil 7s ease-in-out infinite}
+@keyframes foil{50%{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){.grain,.marquee .tr,.foil{animation:none}.curtain{clip-path:none}.curtain img{transform:none}}
