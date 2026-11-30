@@ -47,8 +47,8 @@ scene(3.8,(t)=>{let g=c.createRadialGradient(W/2,H*.5,50,W/2,H*.5,1200);g.addCol
 // 5 care circles
 const CT=[['STERILISED · EVERY TOOL · EVERY TIME · ','Sterile by habit'],['YOUR SHADE · YOUR SMILE · MATCHED · ','Matched to you'],['GENTLE HANDS · CALM ROOM · NO RUSH · ','Calm by design']];
 scene(3.6,(t)=>{c.fillStyle='#060B11';c.fillRect(0,0,W,H);dbrand(0);txt('Sterile. Calm.',W/2,340,t/.5,{sz:96,col:'#E6F4F8',align:'center'});txt('Precise.',W/2,450,(t-.15)/.5,{sz:96,it:true,col:ICE,align:'center'});
- const P=[[330,800],[750,1130],[330,1460]];[M.vC,M.vD,M.vE].forEach((v,i)=>{const u=eb(cl((t-.2-i*.25)/.6));if(u<=0)return;const[x,y]=P[i],r=170*u;c.save();c.shadowColor='rgba(127,227,255,.35)';c.shadowBlur=60;c.fillStyle='#000';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.restore();circ(v,x,y,r);c.globalAlpha=u;ringT(CT[i][0],x,y,r+42,20,'#9fe9ff',t*.5*(i%2?-1:1));c.globalAlpha=1;
-  txt(CT[i][1],i===1?x-240:x+250,y+14,(t-.6-i*.25)/.5,{sz:50,col:'#fff',align:'center'})})});
+ const P=[[280,800],[800,1130],[280,1460]];[M.vC,M.vD,M.vE].forEach((v,i)=>{const u=eb(cl((t-.2-i*.25)/.6));if(u<=0)return;const[x,y]=P[i],r=170*u;c.save();c.shadowColor='rgba(127,227,255,.35)';c.shadowBlur=60;c.fillStyle='#000';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.restore();circ(v,x,y,r);c.globalAlpha=u;ringT(CT[i][0],x,y,r+42,20,'#9fe9ff',t*.5*(i%2?-1:1));c.globalAlpha=1;
+  txt(CT[i][1],i===1?290:790,y+14,(t-.6-i*.25)/.5,{sz:50,col:'#fff',align:'center'})})});
 // 6 smiles wall
 const SL=[[70,420,450,560],[560,420,450,400],[70,1010,450,420],[560,850,450,580],[70,1460,450,330],[560,1460,450,330]];
 scene(3.6,(t)=>{c.fillStyle=IVORY;c.fillRect(0,0,W,H);dbrand(1);mixed([['Confidence looks good',false,INK]],W/2,270,t/.5,70,'center');mixed([['on everyone.',true,TEAL]],W/2,355,(t-.1)/.5,70,'center');
