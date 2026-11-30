@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <link rel="apple-touch-icon" href="img/logo-rr.jpg"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E2B22'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23C9A55C' stroke-width='2.5'/%3E%3Cpath d='M32 18c4 6 4 10 0 14-4-4-4-8 0-14Zm0 28c-4-6-4-10 0-14 4 4 4 8 0 14Z' fill='%23C9A55C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--forest:#1E2B22;--forest2:#26372C;--moss:#33473A;--gold:#C9A55C;--gold2:#E2C68A;--cream:#F4ECDD;--paper:#FAF5EC;--rose:#C98B7E;--ink:#1B231D;--mut:#6D6A5F;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
@@ -231,7 +231,7 @@ details{border-bottom:1px solid #e4d6bb;padding:20px 0}summary{cursor:pointer;fo
 .pol:before{content:"";position:absolute;top:-12px;left:50%;width:74px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(226,198,138,.55);box-shadow:0 2px 6px rgba(0,0,0,.15);border-radius:2px}
 .pol .ph{aspect-ratio:4/5;overflow:hidden;border-radius:3px;background:#2a3a30}
 .pol img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.6s cubic-bezier(.16,1,.3,1),filter .7s;filter:saturate(.92) contrast(1.02)}
-.pol figcaption{font:400 26px/1 'Pinyon Script',cursive;color:#5b4a2c;text-align:center;padding:14px 4px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pol figcaption{font:italic 400 22px/1.1 var(--serif);color:#5b4a2c;text-align:center;padding:14px 4px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pol:hover{transform:rotate(0deg) translateY(-14px) scale(1.06);box-shadow:0 50px 70px -30px rgba(0,0,0,.85);z-index:3}
 .pol:hover img{transform:scale(1.12);filter:saturate(1.08) contrast(1.05)}
 .ghint{text-align:center;color:rgba(244,236,221,.5);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-top:18px}
@@ -239,26 +239,26 @@ details{border-bottom:1px solid #e4d6bb;padding:20px 0}summary{cursor:pointer;fo
 .lb.on{opacity:1;visibility:visible}
 .lb figure{max-width:min(88vw,1100px);text-align:center;transform:scale(.94);transition:transform .6s cubic-bezier(.16,1,.3,1)}.lb.on figure{transform:none}
 .lb img{max-width:100%;max-height:80vh;border-radius:8px;box-shadow:0 40px 90px rgba(0,0,0,.6);display:block;margin:0 auto}
-.lb figcaption{font:400 40px 'Pinyon Script',cursive;color:#E2C68A;margin-top:12px}
+.lb figcaption{font:italic 400 30px var(--serif);color:#E2C68A;margin-top:12px}
 .lbn,.lbx{position:absolute;background:rgba(244,236,221,.08);border:1px solid rgba(201,165,92,.4);color:#E2C68A;border-radius:50%;width:54px;height:54px;font-size:26px;cursor:pointer;display:grid;place-items:center}
 .lbp{left:3vw;top:50%;transform:translateY(-50%)}.lbnx{right:3vw;top:50%;transform:translateY(-50%)}.lbx{top:3vh;right:3vw;font-size:18px}
 @media(max-width:700px){.lbn{top:auto;bottom:4vh;transform:none}.lbp{left:28%}.lbnx{right:28%}}
 
-/* ===== artistic type ===== */
-h1 em,h2 em{font-family:'Pinyon Script',cursive!important;font-style:normal!important;font-weight:400!important;font-size:1.22em;letter-spacing:0;line-height:.9;padding:0 .06em}
-.split em .wm{padding:.2em .2em .38em .08em;margin:-.2em -.2em -.38em -.08em}
-.hero h1 em{display:inline-block;font-size:1.35em;transform:rotate(-4deg) translateY(.06em);margin-left:-.05em}
-.slist h3 em,.wk .card h3 em,.mbox h3 em,.done h3 em{font-family:'Pinyon Script',cursive;font-style:normal;font-size:1.25em}
-.what p.l::first-letter{float:left;font:400 92px/.8 'Pinyon Script',cursive;color:#9A7A3C;padding:10px 12px 0 0}
-.about p.big::first-letter{float:left;font:400 86px/.8 'Pinyon Script',cursive;color:#9A7A3C;padding:8px 10px 0 0}
-.eyebrow{letter-spacing:.34em}
-@keyframes bob{0%,100%{transform:none}40%{transform:translateY(-.12em) rotate(-1.5deg)}}
-@media(hover:hover){.split.shown:hover .wi{animation:bob .9s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--d)*45ms)}}
+/* ===== refined type ===== */
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.hero h1 em{font-weight:300}
+.what p.l::first-letter{float:left;font:500 76px/.82 var(--serif);color:#9A7A3C;padding:6px 12px 0 0}
+.about p.big::first-letter{float:left;font:500 74px/.82 var(--serif);color:#9A7A3C;padding:6px 10px 0 0}
+.eyebrow{letter-spacing:.32em}
+@keyframes bob{0%,100%{transform:none}45%{transform:translateY(-.06em)}}
+@media(hover:hover){.split.shown:hover .wi{animation:bob .8s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--d)*40ms)}}
 .ringtext{position:absolute;inset:0;width:100%;height:auto;pointer-events:none;z-index:1;overflow:visible}
-.ringtext text{font:400 30px 'Pinyon Script',cursive;fill:#E2C68A;letter-spacing:1px}
-.ringtext .dim{fill:rgba(226,198,138,.38)}
+.ringtext text{font:500 17px 'Jost',sans-serif;letter-spacing:7px;text-transform:uppercase;fill:#E2C68A}
+.ringtext .dim{fill:rgba(226,198,138,.35)}
+.pol figcaption{font:italic 400 22px/1.1 var(--serif)!important;color:#5b4a2c}
+.lb figcaption{font:italic 400 30px var(--serif)!important}
 </style>
-<link rel="stylesheet" href="art.css?v=6"></head>
+<link rel="stylesheet" href="art.css?v=7"></head>
 <body>
 <canvas id="dust" aria-hidden="true"></canvas>
 <div class="concept"><b>Website concept</b> for Root &amp; Rise · made by FirstGlance Studio · her own photos, words still to finish</div>
@@ -277,7 +277,7 @@ h1 em,h2 em{font-family:'Pinyon Script',cursive!important;font-style:normal!impo
   <div class="row reveal"><a class="btn" href="#circles">See the circles</a><a class="btn ghost" href="#contact">Get in touch</a></div>
  </div>
  <div class="mandala-wrap reveal" id="mw">
-  <svg class="ringtext" id="ringtext" viewBox="0 0 1000 820" aria-hidden="true"><defs><path id="rpb" d="M 25 443 A 475 300 0 0 1 975 443"/><path id="rpf" d="M 975 443 A 475 300 0 0 1 25 443"/></defs><text class="dim"><textPath id="rtb" href="#rpb" startOffset="0%">share ✦ listen ✦ rest ✦ be held ✦ root ✦ rise ✦ share ✦ listen ✦ rest ✦</textPath></text><text><textPath id="rtf" href="#rpf" startOffset="0%">root ✦ share ✦ rise ✦ be held ✦ listen ✦ rest ✦ root ✦ share ✦ rise ✦</textPath></text></svg>
+  <svg class="ringtext" id="ringtext" viewBox="0 0 1000 820" aria-hidden="true"><defs><path id="rpb" d="M 25 443 A 475 300 0 0 1 975 443"/><path id="rpf" d="M 975 443 A 475 300 0 0 1 25 443"/></defs><text class="dim"><textPath id="rtb" href="#rpb" startOffset="0%">share · listen · rest · be held · root · rise · share · listen · rest ·</textPath></text><text><textPath id="rtf" href="#rpf" startOffset="0%">root · share · rise · be held · listen · rest · root · share · rise ·</textPath></text></svg>
   <canvas id="altar" aria-label="A circle altar of flowers and candles. Tap the cloth to lay your own flower."></canvas>
   <span class="star" style="left:4%;top:6%">✦</span><span class="star" style="right:2%;top:24%;animation-delay:-1s;font-size:14px">✦</span><span class="star" style="left:10%;bottom:6%;animation-delay:-2s;font-size:14px">✦</span><span class="star" style="right:12%;bottom:2%;animation-delay:-.5s">✦</span>
   <div class="hint" id="ahint">🌸 tap the cloth to lay a flower · drag to turn</div>
@@ -481,7 +481,7 @@ h1 em,h2 em{font-family:'Pinyon Script',cursive!important;font-style:normal!impo
 <a class="wa" id="waf" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="#1E2B22"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.5.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
 <audio id="mus" src="circle-calm.mp3" loop preload="none"></audio>
 
-<script src="altar.js?v=6"></script>
+<script src="altar.js?v=7"></script>
 <script>
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* split + reveal */
@@ -637,5 +637,5 @@ let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:tr
 {const b=document.getElementById('rtb'),f=document.getElementById('rtf');let o=0;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function rt(){requestAnimationFrame(rt);if(rm)return;o=(o+.018)%40;b.setAttribute('startOffset',(-o)+'%');f.setAttribute('startOffset',(-o)+'%')})();}
 </script>
-<script src="art.js?v=6"></script>
+<script src="art.js?v=7"></script>
 </body></html>
