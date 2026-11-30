@@ -1,0 +1,92 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance reel · Aria Soma</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#111;color:#fff;font:14px system-ui;display:flex;gap:16px;padding:10px;align-items:flex-start}canvas{height:calc(100vh - 20px);width:auto;background:#000}#ui{display:flex;flex-direction:column;gap:8px}button{font:600 15px system-ui;padding:12px 16px;border-radius:10px;border:0;cursor:pointer}#out{width:220px}</style></head>
+<body><canvas id="cv" width="1080" height="1920"></canvas><div id="ui"><div id="st">Loading media…</div><button id="pv">▶ Preview</button><button id="rec">⏺ Record reel</button><video id="out" controls></video><a id="dl" style="color:#F0D49A"></a></div>
+<script>
+const W=1080,H=1920,SER='Cormorant Garamond',SAN='Hanken Grotesk',cv=document.getElementById('cv'),c=cv.getContext('2d'),st=document.getElementById('st');
+const BG='#0A0A0B',GOLD='#D8B26E',ROSE='#F0D49A',CREAM='#ECE6E0';
+const U=(id,w=1000)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=()=>rej(src);i.src=src});
+const vid=src=>new Promise((res,rej)=>{const v=document.createElement('video');v.crossOrigin='anonymous';v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.oncanplaythrough=()=>res(v);v.onerror=()=>rej(src);v.src=src;v.load()});
+function cover(img,x,y,w,h,fx=.5,fy=.5,z=1){const iw0=img.videoWidth||img.width,ih0=img.videoHeight||img.height;const r=Math.max(w/iw0,h/ih0)*z,iw=iw0*r,ih=ih0*r;c.drawImage(img,x+(w-iw)*fx,y+(h-ih)*fy,iw,ih)}
+function rr(x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=t=>1-Math.pow(1-cl(t),3),eb=t=>{t=cl(t);const s=1.70158;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)},ei=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+function gold(x,w){const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'#F6E3B8');g.addColorStop(.5,GOLD);g.addColorStop(1,'#B8893B');return g}
+function txt(s,x,y,t,{sz=90,fam=SER,w=400,it=false,col=CREAM,align='left',dy=40,ls=0}={}){const k=eo(t);if(k<=0)return;c.save();c.globalAlpha*=k;font(sz,fam,w,it);c.letterSpacing=ls+'px';if(col==='gold'){const m=c.measureText(s).width;c.fillStyle=gold(align==='center'?x-m/2:x,m)}else c.fillStyle=col;c.textAlign=align;c.fillText(s,x,y+(1-k)*dy);c.restore()}
+function eyebrow(s,y,t){txt(s,W/2,y,t,{sz:28,fam:SAN,w:700,col:GOLD,align:'center',ls:7,dy:20})}
+function chip(s,x,y,t){if(t<=0)return;const k=eb(t*1.3);font(36,SAN,600);const w=c.measureText(s).width+60;c.save();c.translate(x+w/2,y+38);c.scale(k,k);c.globalAlpha=cl(t*3);c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=40;c.shadowOffsetY=14;c.fillStyle='rgba(18,16,14,.92)';rr(-w/2,-38,w,76,38);c.fill();c.shadowColor='transparent';c.strokeStyle='rgba(240,212,154,.55)';c.lineWidth=2;rr(-w/2,-38,w,76,38);c.stroke();c.fillStyle=ROSE;c.fillText(s,-w/2+30,13);c.restore()}
+function brand(a=1){c.save();c.globalAlpha*=a;font(26,SAN,700);c.fillStyle='rgba(236,230,224,.85)';c.letterSpacing='7px';c.textAlign='center';c.fillText('FIRSTGLANCE STUDIO',W/2,130);c.restore()}
+function bg(glowY=.3){c.fillStyle=BG;c.fillRect(0,0,W,H);const g=c.createRadialGradient(W*.7,H*glowY,0,W*.7,H*glowY,1100);g.addColorStop(0,'rgba(216,178,110,.22)');g.addColorStop(1,'rgba(216,178,110,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+function rings(cx,cy,R,n,t,a=.3){c.save();c.strokeStyle=GOLD;c.lineWidth=2;for(let i=0;i<n;i++){const p=cl(t*1.4-i*.05);if(p<=0)continue;c.globalAlpha=a*(1-i/n);c.beginPath();const r=R*(1-i/n);const end=Math.round(96*p);for(let s=0;s<=end;s++){const th=s/96*Math.PI*2;const r2=r*(1+.06*Math.sin(th*3+i+t*.6)+.04*Math.cos(th*5-i*.7-t*.4));const x=cx+Math.cos(th)*r2,y=cy+Math.sin(th)*r2;s?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}c.restore()}
+function browser(img,x,y,w,{sy=0,sh=img.height,z=1}={}){const h=w*sh/img.width+56;c.save();c.shadowColor='rgba(0,0,0,.75)';c.shadowBlur=80;c.shadowOffsetY=40;c.fillStyle='#1b1916';rr(x,y,w,h,28);c.fill();c.shadowColor='transparent';c.strokeStyle='rgba(240,212,154,.4)';c.lineWidth=2;rr(x,y,w,h,28);c.stroke();
+ ['#ff5f57','#febc2e','#28c840'].forEach((col,i)=>{c.fillStyle=col;c.beginPath();c.arc(x+32+i*26,y+28,8,0,7);c.fill()});
+ c.save();rr(x,y+56,w,h-56,[0,0,28,28]);c.clip();const sw=img.width/z,sx=(img.width-sw)/2,shh=sh/z;c.drawImage(img,sx,sy+(sh-shh)/2,sw,shh,x,y+56,w,h-56);c.restore();c.restore();return h}
+function arch(img,x,y,w,h,z=1,fx=.5,fy=.5){c.save();c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=70;c.shadowOffsetY=34;c.beginPath();c.roundRect(x,y,w,h,[w/2,w/2,30,30]);c.fillStyle='#000';c.fill();c.shadowColor='transparent';c.clip();cover(img,x,y,w,h,fx,fy,z);c.restore();c.strokeStyle='rgba(240,212,154,.65)';c.lineWidth=2;c.beginPath();c.roundRect(x+14,y+14,w-28,h-28,[w/2-14,w/2-14,18,18]);c.stroke()}
+let M={},STARS=[];for(let i=0;i<140;i++)STARS.push([Math.random()*W,Math.random()*H,Math.random()*2+.6,Math.random()*6]);
+function stars(t,a=1){for(const[x,y,r,p]of STARS){c.globalAlpha=a*(.25+.45*Math.sin(t*1.6+p));c.fillStyle='#f6efe0';c.beginPath();c.arc(x,y,r,0,7);c.fill()}c.globalAlpha=1}
+const SC=[];let T0=0;function scene(d,fn){SC.push({s:T0,d,fn});T0+=d}
+// 1 HOOK
+scene(3.4,t=>{bg(.45);stars(t,.7);rings(W/2,H*.42,520,16,t,.35);brand();
+ txt('Your practice',W/2,760,(t-.15)/.6,{sz:112,align:'center'});txt('deserves more',W/2,890,(t-.4)/.6,{sz:112,align:'center'});txt('than a Linktree.',W/2,1030,(t-.75)/.7,{sz:124,it:true,col:'gold',align:'center'});
+ txt('for circles · breathwork · sound · healing',W/2,1250,(t-1.4)/.6,{sz:40,fam:SAN,w:500,col:'rgba(236,230,224,.8)',align:'center'})});
+// 2 HERO in browser
+scene(4.2,t=>{bg(.25);brand();eyebrow('A WEBSITE CONCEPT',300,t/.5);
+ txt('Websites that feel',W/2,430,(t-.1)/.6,{sz:92,align:'center'});txt('like a deep exhale.',W/2,540,(t-.3)/.6,{sz:92,it:true,col:'gold',align:'center'});
+ const y=700+(1-eo(t/.8))*700;c.save();c.globalAlpha=cl(t*2);browser(M.hero,60,y,W-120,{z:1+.12*ei(t/4.2)});c.restore();
+ chip('♪ Soft music as you explore',90,1420,(t-1.2)/.6);chip('✦ Living gold line-art',380,1540,(t-1.9)/.6);chip('▶ Real video hero',150,1660,(t-2.6)/.6)});
+// 3 BREATHE
+scene(4.2,t=>{bg(.5);stars(t,1);brand();eyebrow('BEFORE THEY BOOK',300,t/.5);
+ txt('They breathe',W/2,430,(t-.1)/.6,{sz:100,align:'center'});txt('with you.',W/2,545,(t-.3)/.6,{sz:100,it:true,col:'gold',align:'center'});
+ const cx=W/2,cy=1060,inh=t<2.4,s=inh?.55+.45*ei((t-.3)/2.1):1-.42*ei((t-2.4)/1.8);
+ c.save();c.strokeStyle='rgba(240,212,154,.25)';c.lineWidth=2;c.translate(cx,cy);c.rotate(-.3);c.beginPath();c.ellipse(0,0,420,120,0,0,7);c.stroke();c.rotate(.6);c.beginPath();c.ellipse(0,0,380,90,0,0,7);c.stroke();
+ const a=t*1.2;c.fillStyle='#F6E3B8';c.beginPath();c.arc(Math.cos(a)*380,Math.sin(a)*90,7,0,7);c.fill();c.restore();
+ c.save();c.shadowColor='rgba(240,212,154,.8)';c.shadowBlur=90+s*120;const og=c.createRadialGradient(cx-70,cy-90,10,cx,cy,260*s);og.addColorStop(0,'#FFF8E6');og.addColorStop(.5,'#F0D49A');og.addColorStop(1,'#B8893B');c.fillStyle=og;c.beginPath();c.arc(cx,cy,260*s,0,7);c.fill();c.restore();
+ font(46,SER,400,true);c.fillStyle='#3a2a12';c.textAlign='center';c.globalAlpha=cl(t*2);c.fillText(inh?'Breathe in…':'and let go…',cx,cy+14);c.globalAlpha=1;c.textAlign='left';
+ txt('A guided breathing orb on the homepage.',W/2,1520,(t-.6)/.6,{sz:42,fam:SAN,w:500,col:'rgba(236,230,224,.82)',align:'center'});txt('Tap the sky and the stars sing ✦',W/2,1590,(t-.9)/.6,{sz:42,fam:SAN,w:500,col:'rgba(236,230,224,.82)',align:'center'})});
+// 4 MOMENTS drifting arches
+scene(3.8,t=>{bg(.6);brand();eyebrow('MOMENTS FROM THE CIRCLE',300,t/.5);
+ txt('Show what it',W/2,430,(t-.1)/.6,{sz:100,align:'center'});txt('feels like.',W/2,545,(t-.3)/.6,{sz:100,it:true,col:'gold',align:'center'});
+ const w=380,h=540,gap=34,off=-t*170;M.mom.forEach((im,i)=>{const x=60+i*(w+gap)+off+120,y=760+(i%2?70:0);if(x>W||x+w<0)return;const u=cl((t-.2-i*.12)/.6);c.save();c.globalAlpha=u;if(i%2){c.save();c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=60;c.beginPath();c.roundRect(x,y,w,h,[30,30,w/2,w/2]);c.fillStyle='#000';c.fill();c.shadowColor='transparent';c.clip();cover(im,x,y,w,h,.5,.5,1.08);c.restore()}else arch(im,x,y,w,h,1.08);
+  font(40,SER,400,true);c.fillStyle='#fff';c.fillText(M.cap[i],x+28,i%2?y+64:y+h-36);c.restore()});
+ txt('Your photos drift like a slow film.',W/2,1540,(t-.8)/.6,{sz:42,fam:SAN,w:500,col:'rgba(236,230,224,.82)',align:'center'})});
+// 5 MOTION video in arch
+scene(3.8,t=>{bg(.35);brand();
+ arch(M.dance,140,330,800,1080,1.05+.06*ei(t/3.8),.38,.5);
+ eyebrow('YOUR PRACTICE, IN MOTION',1520,(t-.3)/.5);
+ txt('“Movement is the medicine.”',W/2,1640,(t-.5)/.6,{sz:70,it:true,col:'gold',align:'center'});
+ txt('Short clips play softly as people scroll.',W/2,1730,(t-.9)/.6,{sz:40,fam:SAN,w:500,col:'rgba(236,230,224,.8)',align:'center'})});
+// 6 BOOKING
+scene(3.6,t=>{bg(.3);brand();eyebrow('BOOKING AS A RITUAL',300,t/.5);
+ txt('Ten spots.',W/2,430,(t-.1)/.6,{sz:104,align:'center'});txt('Pick yours.',W/2,550,(t-.3)/.6,{sz:104,it:true,col:'gold',align:'center'});
+ const y=680+(1-eo(t/.8))*500;c.save();c.globalAlpha=cl(t*2);browser(M.circle,60,y,W-120,{sy:68,sh:702,z:1+.08*ei(t/3.6)});c.restore();
+ chip('Pick a cushion',110,1500,(t-1)/.6);chip('Choose how you want to feel',300,1610,(t-1.6)/.6);chip('Lands in your DMs ✦',170,1720,(t-2.2)/.6)});
+// 7 PRICE + CTA
+scene(4.6,t=>{bg(.42);stars(t,.8);rings(W/2,H*.42,500,18,t,.3);brand();
+ eyebrow('YOUR PRACTICE, ONLINE',520,t/.5);
+ txt('Want one that',W/2,660,(t-.1)/.6,{sz:110,align:'center'});txt('feels like you?',W/2,790,(t-.3)/.6,{sz:116,it:true,col:'gold',align:'center'});
+ if(t>.7){const k=eb((t-.7)/.5);c.save();c.translate(W/2,1000);c.scale(k,k);c.globalAlpha=cl((t-.7)*4);font(52,SAN,600);c.fillStyle=CREAM;c.textAlign='center';c.fillText('Full website from £99 / $125',0,0);font(36,SAN,500);c.fillStyle='rgba(236,230,224,.7)';c.fillText('one-time · agreement & NDA first · nothing upfront',0,62);c.restore()}
+ if(t>1.3){const k=eb((t-1.3)/.5);c.save();c.translate(W/2,1250);c.scale(k,k);c.fillStyle=gold(-330,660);rr(-330,-62,660,124,62);c.fill();font(50,SAN,700);c.fillStyle=BG;c.textAlign='center';c.fillText('Comment BREATHE 👇',0,17);c.restore()}
+ txt('for a free homepage concept 🌿',W/2,1400,(t-1.7)/.5,{sz:44,fam:SAN,w:500,col:CREAM,align:'center'});
+ txt('Design concept, not client work · Photos: Unsplash · Video: Pexels',W/2,1820,(t-2)/.5,{sz:26,fam:SAN,w:500,col:'rgba(236,230,224,.45)',align:'center'})});
+const TOTAL=T0;
+function frame(T){let i=SC.findIndex(s=>T<s.s+s.d);if(i<0)i=SC.length-1;const S=SC[i],lt=T-S.s,X=.45;
+ if(i>0&&lt<X){SC[i-1].fn(SC[i-1].d+lt);c.save();c.globalAlpha=eo(lt/X);const z=1+.035*(1-eo(lt/X));c.translate(W/2,H/2);c.scale(z,z);c.translate(-W/2,-H/2);S.fn(lt);c.restore()}else S.fn(lt)}
+let AC,dest,musSrc,musGain,musEl;
+function setupAudio(){AC=new AudioContext();dest=AC.createMediaStreamDestination();musEl=new Audio('media/aria/aria-breath.mp3');musEl.crossOrigin='anonymous';musSrc=AC.createMediaElementSource(musEl);musGain=AC.createGain();musSrc.connect(musGain);musGain.connect(dest);musGain.connect(AC.destination)}
+function chime(at,f,v=.07){const t=AC.currentTime+at;[1,2.71,5.15].forEach((h,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v/(i+1.5),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+3/(i*.6+1));o.connect(g);g.connect(dest);g.connect(AC.destination);o.start(t);o.stop(t+3.2)})}
+async function run(record){if(!AC)setupAudio();await AC.resume();M.dance.currentTime=2;M.dance.play();musEl.currentTime=0;musGain.gain.setValueAtTime(0,AC.currentTime);musGain.gain.linearRampToValueAtTime(.95,AC.currentTime+.6);musGain.gain.setValueAtTime(.95,AC.currentTime+TOTAL-1.4);musGain.gain.linearRampToValueAtTime(0,AC.currentTime+TOTAL);await musEl.play();
+ const P=[220,261.63,293.66,329.63,392,440,523.25];SC.forEach((s,i)=>{if(i)chime(s.s,P[i%7],.05)});chime(SC[6].s+1.3,440,.08);
+ let rec,chunks=[];if(record){const stream=new MediaStream([...cv.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);rec=new MediaRecorder(stream,{mimeType:'video/mp4;codecs=avc1.640028,mp4a.40.2',videoBitsPerSecond:14e6,audioBitsPerSecond:192e3});rec.ondataavailable=e=>chunks.push(e.data);rec.start(250)}
+ const t0=performance.now();st.textContent=record?'Recording…':'Previewing…';
+ await new Promise(res=>{(function lp(){const T=(performance.now()-t0)/1000;frame(Math.min(T,TOTAL-.001));if(T<TOTAL)requestAnimationFrame(lp);else res()})()});
+ musEl.pause();if(record){await new Promise(r=>{rec.onstop=r;rec.stop()});const blob=new Blob(chunks,{type:'video/mp4'});window.REEL=blob;const url=URL.createObjectURL(blob);document.getElementById('out').src=url;const dl=document.getElementById('dl');dl.href=url;dl.download='FirstGlance-Reel-AriaSoma.mp4';dl.textContent='⬇ Download MP4';
+  const db=await new Promise((r,j)=>{const q=indexedDB.open('fg',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>r(q.result);q.onerror=j});await new Promise(r=>{const tx=db.transaction('m','readwrite');tx.objectStore('m').put(blob,'reel');tx.oncomplete=r});st.textContent='Recorded '+(blob.size/1e6).toFixed(1)+' MB · saved';window.DONE=true}else st.textContent='Preview done'}
+document.getElementById('pv').onclick=()=>run(false);document.getElementById('rec').onclick=()=>run(true);
+window.seek=T=>frame(T);
+(async()=>{await Promise.all(['400 40px "Cormorant Garamond"','italic 400 40px "Cormorant Garamond"','500 40px "Hanken Grotesk"','600 40px "Hanken Grotesk"','700 40px "Hanken Grotesk"'].map(f=>document.fonts.load(f)));
+ const S=n=>load('media/aria/'+n+'.jpg?v=1');
+ const [dance,hero,circle,...mom]=await Promise.all([vid('https://videos.pexels.com/video-files/10570820/10570820-hd_1366_720_25fps.mp4'),S('hero'),S('circle'),
+  ...['1660119696958-1eb9c14acca2','1478131143081-80f7f84ca84d','1582213782179-e0d53f98f2ca','1787590836358-9f2f0a8483cf','1476900164809-ff19b8ae5968','1570823635306-250abb06d4b3'].map(i=>load(U(i,800)))]);
+ M={dance,hero,circle,mom,cap:['The altar','Fire circle','Ten hands, one breath','The first exhale','Candles we release','A little light']};dance.play();st.textContent='Ready · '+TOTAL.toFixed(1)+'s';window.READY=true;frame(1.5)})().catch(e=>st.textContent='ERR '+e);
+</script></body></html>
