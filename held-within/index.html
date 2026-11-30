@@ -35,6 +35,19 @@ nav ul{display:flex;gap:28px;list-style:none;font-size:14px;font-weight:600}nav 
 .hero .row{display:flex;gap:12px;flex-wrap:wrap}
 .sound{position:absolute;right:22px;bottom:22px;z-index:5;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:9px 15px;font:600 13px var(--sans);cursor:pointer;backdrop-filter:blur(6px)}
 .scrollhint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:#fff;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+#hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s;transform:scale(1.04)}#hv.ok{opacity:1}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,15,25,.35),transparent 30%);pointer-events:none}
+.hero .copy{z-index:2}
+.pcard{padding:0!important;overflow:hidden}.pcard .im{height:210px;background:#e9dccb center/cover;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}.pcard:hover .im{transform:scale(1.06)}.pcard .tx{padding:26px 28px 30px;position:relative}.pcard .ic{margin:-54px 0 14px;position:relative;box-shadow:0 10px 24px -10px rgba(0,0,0,.35);background:#fff}
+.dimg{position:absolute;inset:0;background:#1e3a4c center/cover;opacity:0;transition:opacity 1.1s ease;will-change:opacity,transform}.dimg.on{opacity:1}
+.day .stick:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(10,15,25,.65));pointer-events:none}.day .moment,.day .dots{z-index:3}
+.placecard{padding:0!important;overflow:hidden}.placecard .pim{height:220px;background:#d8c8b0 center/cover;transition:opacity .5s}.placecard .ptx{padding:24px 28px 28px}.placecard .big{font-size:30px}
+.gal{padding:0 0 110px;background:var(--paper)}.gal .rail{display:grid;grid-template-columns:1.2fr .8fr 1fr .8fr 1.2fr;grid-auto-rows:220px;gap:12px;margin-top:40px}
+.gal .rail>*{border-radius:22px;overflow:hidden;background:#e9dccb center/cover;position:relative}.gal .rail .tall{grid-row:span 2}.gal video{width:100%;height:100%;object-fit:cover}
+.gal .rail>*:after{content:"";position:absolute;inset:0;background:inherit;background-size:cover;transform:scale(1);transition:transform 1.4s cubic-bezier(.16,1,.3,1)}.gal .rail>div:hover:after{transform:scale(1.07)}
+.gal .rail>.v:after{display:none}
+@media(max-width:860px){.gal .rail{grid-template-columns:1fr 1fr;grid-auto-rows:170px}}
+.credit{font-size:11.5px;opacity:.6;margin-top:22px;width:100%}
 /* SPLIT */
 section{padding:110px 0}
 .split .head{text-align:center;max-width:760px;margin:0 auto}
@@ -117,7 +130,8 @@ footer{background:var(--deep);color:#c9b9a8;padding:56px 0 40px;font-size:14px}f
 </div></nav>
 
 <header class="hero" id="top">
- <canvas id="sky" aria-label="Animated sunset over the Atlantic in Tenerife"></canvas>
+ <canvas id="sky" aria-hidden="true"></canvas>
+ <video id="hv" autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1514925312285-7a2c94c2c095?auto=format&fit=crop&w=1600&q=70" aria-label="A mother and her daughter playing in the sea"></video>
  <div class="copy"><div class="wrap">
   <div class="eyebrow reveal" style="color:#fff">Mother &amp; Child Retreats · Tenerife · 2027</div>
   <h1 class="split2" style="margin-top:14px">Motherhood was never meant to be done <em>alone.</em></h1>
@@ -145,7 +159,7 @@ footer{background:var(--deep);color:#c9b9a8;padding:56px 0 40px;font-size:14px}f
 </div></section>
 
 <section class="day" id="day"><div class="stick">
- <canvas id="daysky"></canvas>
+ <canvas id="daysky"></canvas><div id="dimgs"></div>
  <div class="moment" id="moment"><div class="t"></div><h3></h3><p></p></div>
  <div class="dots" id="dots"></div>
 </div></section>
@@ -156,6 +170,20 @@ footer{background:var(--deep);color:#c9b9a8;padding:56px 0 40px;font-size:14px}f
   <div class="eyebrow reveal">Our home · Tenerife</div>
   <h2 class="split2" style="margin-top:14px">An island of <em>warm sun</em> and slow days.</h2>
   <div class="placecard reveal" id="place" style="margin-top:26px"></div>
+ </div>
+</div></section>
+
+<section class="gal"><div class="wrap">
+ <div class="eyebrow reveal">Moments</div>
+ <h2 class="split2" style="margin-top:12px">Little moments, <em>held</em> forever.</h2>
+ <div class="rail reveal">
+  <div class="tall" style="background-image:url(https://images.unsplash.com/photo-1531983412531-1f49a365ffed?auto=format&fit=crop&w=900&q=72)"></div>
+  <div style="background-image:url(https://images.unsplash.com/photo-1576696058573-12b47c49559e?auto=format&fit=crop&w=900&q=72)"></div>
+  <div class="tall v"><video autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1514925312285-7a2c94c2c095?auto=format&fit=crop&w=600&q=60" src="https://videos.pexels.com/video-files/32932288/14035431_540_960_50fps.mp4" aria-label="Mother and daughter walking on the beach at sunset"></video></div>
+  <div style="background-image:url(https://images.unsplash.com/photo-1645458460967-f3c626d6eefd?auto=format&fit=crop&w=900&q=72)"></div>
+  <div class="tall" style="background-image:url(https://images.unsplash.com/photo-1715331331007-073cd8fa3d40?auto=format&fit=crop&w=900&q=72)"></div>
+  <div style="background-image:url(https://images.unsplash.com/photo-1685969086206-3cf646abcb92?auto=format&fit=crop&w=900&q=72)"></div>
+  <div style="background-image:url(https://images.unsplash.com/photo-1671918585220-57e62426f1ed?auto=format&fit=crop&w=900&q=72)"></div>
  </div>
 </div></section>
 
@@ -188,7 +216,7 @@ footer{background:var(--deep);color:#c9b9a8;padding:56px 0 40px;font-size:14px}f
  <details class="reveal"><summary>What does a day include?</summary><p>Women's circles, yoga, reflection time, nourishing meals and shared adventures exploring Tenerife's nature.</p></details>
 </div></section>
 
-<footer><div class="wrap"><div><b>Held Within</b><br>Mother &amp; Child Retreats · Tenerife</div><div>connect@heldwithinretreats.com<br>@heldwithinretreats</div><div>Redesign concept by <a href="https://firstglancestudio.in" style="color:var(--gold)">FirstGlance Studio</a></div></div></footer>
+<footer><div class="wrap"><div><b>Held Within</b><br>Mother &amp; Child Retreats · Tenerife</div><div>connect@heldwithinretreats.com<br>@heldwithinretreats</div><div>Redesign concept by <a href="https://firstglancestudio.in" style="color:var(--gold)">FirstGlance Studio</a></div><div class="credit">Concept imagery: free-license photos from Unsplash and videos from Pexels, placeholders until Held Within's own photos are added.</div></div></footer>
 
 <script>
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -225,18 +253,22 @@ function drawHero(t){const hz=H*.66,sunY=hz-H*.06+Math.sin(t*.00012)*H*.015,sunX
  sx.lineWidth=7;sx.strokeStyle='#14232e';sx.lineCap='round';sx.beginPath();sx.moveTo(12,-110);sx.quadraticCurveTo(30,-80,40,-70);sx.stroke();
  sx.beginPath();sx.arc(52,-92,10,0,7);sx.fill();sx.beginPath();sx.moveTo(44,-80);sx.quadraticCurveTo(40,-40,46,0);sx.lineTo(60,0);sx.quadraticCurveTo(64,-40,60,-80);sx.fill();sx.restore()}
 let heroVis=true;new IntersectionObserver(e=>heroVis=e[0].isIntersecting).observe(sky);
-(function loop(t){requestAnimationFrame(loop);if(heroVis)drawHero(reduce?0:t)})(0);
+const hv=document.getElementById('hv');hv.src=innerWidth<760?'https://videos.pexels.com/video-files/32817481/13988775_720_1280_50fps.mp4':'https://videos.pexels.com/video-files/5101656/5101656-hd_1920_1080_30fps.mp4';
+let vidOK=false;hv.addEventListener('playing',()=>{vidOK=true;hv.classList.add('ok')});hv.play().catch(()=>{});
+(function loop(t){requestAnimationFrame(loop);if(heroVis&&!vidOK)drawHero(reduce?0:t)})(0);
 
 /* ocean sound (WebAudio, user-started) */
 let ac,on=false,gn;document.getElementById('snd').onclick=e=>{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const len=ac.sampleRate*4,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);let b=0;for(let i=0;i<len;i++){b=.98*b+.02*(Math.random()*2-1);d[i]=b*3}const src=ac.createBufferSource();src.buffer=buf;src.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;gn=ac.createGain();gn.gain.value=0;const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.12;lg.gain.value=.18;lfo.connect(lg);lg.connect(gn.gain);src.connect(lp);lp.connect(gn);gn.connect(ac.destination);src.start();lfo.start()}on=!on;gn.gain.cancelScheduledValues(ac.currentTime);gn.gain.setTargetAtTime(on?.28:0,ac.currentTime,.6);e.target.textContent=on?'🔇 Quiet the ocean':'🌊 Hear the ocean'};
 
 /* ---------- toggle panels ---------- */
-const P={you:[['🌿','Reconnect with yourself','Women\'s circles, yoga and quiet time to remember who you are beneath the to-do lists.'],['🤍','Be held by women','Build real connection with a small circle of mothers who understand.'],['🍃','Rest & nourishment','Nourishing meals, slow mornings and space to finally receive.']],
-child:[['🌊','Connect with nature','Beaches, forests and island adventures, outdoors every single day.'],['🎨','Create & express','Free play, art and creativity, held by qualified, experienced practitioners.'],['☀️','Confidence through play','Activities adapted to each child, so they feel safe, seen and free.']]};
+const U=(id,w=900)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
+
+const P={you:[['🌿','Reconnect with yourself','Women\'s circles, yoga and quiet time to remember who you are beneath the to-do lists.','1533012562945-b003ce1d3269'],['🤍','Be held by women','Build real connection with a small circle of mothers who understand.','1504194921103-f8b80cadd5e4'],['🍃','Rest & nourishment','Nourishing meals, slow mornings and space to finally receive.','1683772769298-b77177c029d8']],
+child:[['🌊','Connect with nature','Beaches, forests and island adventures, outdoors every single day.','1531983598325-a62c7a407251'],['🎨','Create & express','Free play, art and creativity, held by qualified, experienced practitioners.','1511448962213-2f9bc14ed197'],['☀️','Confidence through play','Activities adapted to each child, so they feel safe, seen and free.','1565964249053-7f30b7cdba09']]};
 const panels=document.getElementById('panels'),pill=document.getElementById('pill'),tg=document.getElementById('tg');
-function renderP(k){panels.innerHTML=P[k].map(([i,h,p])=>`<div class="pcard"><div class="ic">${i}</div><h3>${h}</h3><p>${p}</p></div>`).join('')}
+function renderP(k){panels.innerHTML=P[k].map(([i,h,p,im])=>`<div class="pcard"><div class="im" style="background-image:url(${U(im,700)})"></div><div class="tx"><div class="ic">${i}</div><h3>${h}</h3><p>${p}</p></div></div>`).join('')}
 function setPill(b){pill.style.width=b.offsetWidth+'px';pill.style.transform=`translateX(${b.offsetLeft-6}px)`}
-renderP('you');requestAnimationFrame(()=>setPill(tg.querySelector('.on')));addEventListener('resize',()=>setPill(tg.querySelector('.on')));
+renderP('you');P.child.forEach(x=>{new Image().src=U(x[3],700)});requestAnimationFrame(()=>setPill(tg.querySelector('.on')));addEventListener('resize',()=>setPill(tg.querySelector('.on')));
 tg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('on'))return;tg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));setPill(b);panels.classList.add('swap');setTimeout(()=>{renderP(b.dataset.k);requestAnimationFrame(()=>panels.classList.remove('swap'))},380)});
 
 /* ---------- five seats ---------- */
@@ -253,6 +285,8 @@ const M=[['7:00 · Sunrise','Wake slowly','Gentle yoga as the sun rises over the
 ['13:00 · Midday','Nourish','A shared lunch of fresh island food, made with love, eaten slowly together.',['#79bde0','#bfe3f0','#f3e3c2']],
 ['17:00 · Golden hour','Island adventure','Beaches, rock pools and forest trails. Memories you\'ll both keep forever.',['#f2b36b','#f4c98f','#c9876f']],
 ['21:00 · Night','Under the stars','Children sleep. You rest, reflect, and feel what it\'s like to be held.',['#0f2233','#1e3a4c','#3d4f6e']]];
+const DI=['1646941785701-892dc6652a3a','1760774714285-61ff516f86c5','1528605248644-14dd04022da1','1539920951450-2b2d59cff66d','1758599670008-f18f47042e46'];
+const dimgs=document.getElementById('dimgs');dimgs.innerHTML=DI.map(id=>`<div class="dimg" style="background-image:url(${U(id,1800)})"></div>`).join('');const dEls=[...dimgs.children];
 const ds=document.getElementById('daysky'),dx=ds.getContext('2d'),day=document.getElementById('day'),mom=document.getElementById('moment'),dots=document.getElementById('dots');dots.innerHTML=M.map(()=>'<i></i>').join('');
 const stars=[...Array(120)].map(()=>[Math.random(),Math.random()*.6,Math.random()]);
 function lerpC(a,b,t){const pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);const r=((pa>>16)+(((pb>>16)-(pa>>16))*t))|0,g=(((pa>>8)&255)+((((pb>>8)&255)-((pa>>8)&255))*t))|0,bl=((pa&255)+(((pb&255)-(pa&255))*t))|0;return`rgb(${r},${g},${bl})`}
@@ -266,17 +300,18 @@ function drawDay(t){const w=ds.clientWidth,h=ds.clientHeight;if(ds.width!==w*DPR
  dx.fillStyle=isMoon?'#f3f1e6':'#fff4d6';dx.beginPath();dx.arc(sunX,sunY,isMoon?h*.03:h*.04,0,7);dx.fill();
  const hz=h*.74;teide(dx,w,h*1.3,hz,lerpC('#7d6070','#16222c',Math.min(1,night)));dx.fillStyle=lerpC('#3f6f86','#0c1c27',Math.min(1,night));dx.fillRect(0,hz,w,h-hz);
  dx.strokeStyle='rgba(255,255,255,.12)';for(let i=0;i<10;i++){const yy=hz+((i/10)**1.3)*(h-hz)+5;dx.beginPath();for(let x=0;x<=w;x+=24)dx.lineTo(x,yy+Math.sin(x*.01+t*.0014+i)*(1+i*.35));dx.stroke()}
- const kk=Math.round(f);if(kk!==lastK){lastK=kk;mom.style.opacity=0;setTimeout(()=>{mom.querySelector('.t').textContent=M[kk][0];mom.querySelector('h3').textContent=M[kk][1];mom.querySelector('p').textContent=M[kk][2];mom.style.transition='opacity .6s';mom.style.opacity=1},200);[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===kk))}}
+ const kk=Math.round(f);if(kk!==lastK){lastK=kk;mom.style.opacity=0;setTimeout(()=>{mom.querySelector('.t').textContent=M[kk][0];mom.querySelector('h3').textContent=M[kk][1];mom.querySelector('p').textContent=M[kk][2];mom.style.transition='opacity .6s';mom.style.opacity=1},200);[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===kk));dEls.forEach((d,i)=>d.classList.toggle('on',i===kk))}
+ dEls.forEach((d,i)=>d.style.transform=`scale(${1.12-.08*Math.min(1,Math.max(0,f-i+.5))}) translateY(${(f-i)*-1.5}%)`)}
 (function dl(t){requestAnimationFrame(dl);if(dayVis)drawDay(t)})(0);
 
 /* ---------- island map ---------- */
-const PL=[['🏖️','The beaches','Black volcanic sand and calm bays where children dig, splash and explore while you watch the waves.',130,250],['🌋','Mount Teide','Spain\'s highest peak and a sky full of stars. We\'ll share its magic together on an adventure day.',250,150],['🌲','Anaga forest','Ancient laurel forest trails, misty, green and full of wonder for little explorers.',380,110],['🌅','Atlantic sunsets','Every evening the sun melts into the ocean. A daily reminder to slow down.',90,170]];
-const ms=document.getElementById('mapsvg');ms.innerHTML=`<defs><linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c29c"/><stop offset="1" stop-color="#b99b74"/></linearGradient></defs>
+const PL=[['🏖️','The beaches','Black volcanic sand and calm bays where children dig, splash and explore while you watch the waves.',130,250,'1605182054023-17d71f44aa11'],['🌋','Mount Teide','Spain\'s highest peak and a sky full of stars. We\'ll share its magic together on an adventure day.',250,150,'1602521715918-e50cc83f7326'],['🌲','Anaga forest','Ancient laurel forest trails, misty, green and full of wonder for little explorers.',380,110,'1671918585228-1a24b7502764'],['🌅','Atlantic sunsets','Every evening the sun melts into the ocean. A daily reminder to slow down.',90,170,'1712213607297-ba028586239f']];
+PL.forEach(p=>{new Image().src=U(p[5],900)});const ms=document.getElementById('mapsvg');ms.innerHTML=`<defs><linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c29c"/><stop offset="1" stop-color="#b99b74"/></linearGradient></defs>
 <path d="M60 220 C 60 160 120 120 180 110 C 230 100 260 80 320 70 C 380 62 440 70 455 95 C 470 120 430 140 400 150 C 360 165 330 200 300 240 C 270 280 230 320 180 320 C 120 320 60 280 60 220Z" fill="url(#land)" stroke="#fff" stroke-width="3"/>
 <path d="M215 175 L250 120 L285 175 Z" fill="#8c6d5a"/><path d="M240 136 L250 120 L260 136 Z" fill="#fff"/>
 <path d="M350 95 c10-12 30-12 40 0 c-5 14-30 18-40 0Z" fill="#7f9c78"/><path d="M370 120 c10-12 30-12 40 0 c-5 14-30 18-40 0Z" fill="#7f9c78"/>
 <text x="250" y="360" text-anchor="middle" font-family="Fraunces,Georgia" font-size="16" fill="#1e3a4c" opacity=".6">Tenerife · Canary Islands</text>`+PL.map((p,i)=>`<g class="hot" data-i="${i}" transform="translate(${p[3]} ${p[4]})"><circle class="pulse" r="10"/><circle class="p" r="10"/></g>`).join('');
-const place=document.getElementById('place');function setPlace(i){const p=PL[i];place.innerHTML=`<div class="big">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p>`;ms.querySelectorAll('.hot').forEach(h=>h.classList.toggle('on',+h.dataset.i===i))}setPlace(0);
+const place=document.getElementById('place');function setPlace(i){const p=PL[i];place.innerHTML=`<div class="pim" style="background-image:url(${U(p[5],900)})"></div><div class="ptx"><div class="big">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p></div>`;ms.querySelectorAll('.hot').forEach(h=>h.classList.toggle('on',+h.dataset.i===i))}setPlace(0);
 ms.addEventListener('click',e=>{const h=e.target.closest('.hot');if(h)setPlace(+h.dataset.i)});let pi=0,auto=setInterval(()=>{pi=(pi+1)%PL.length;setPlace(pi)},4000);ms.addEventListener('pointerdown',()=>clearInterval(auto));
 
 /* ---------- call form ---------- */
