@@ -23,7 +23,9 @@ document.querySelectorAll('.botan').forEach(s=>{s.setAttribute('viewBox','0 0 30
  const ps=[...s.querySelectorAll('path')];ps.forEach((p,i)=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.style.transition=`stroke-dashoffset ${i?1.2:2.4}s cubic-bezier(.65,0,.35,1) ${i?0.5+i*.12:0}s`});
  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){ps.forEach(p=>p.style.strokeDashoffset=0);o.disconnect()}},{threshold:.2}).observe(s)});
 // curtain reveal
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');cio.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.curtain').forEach(c=>cio.observe(c));
+// (observe the parent: a fully clipped element never counts as intersecting)
+const cmap=new Map();const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){(cmap.get(e.target)||[]).forEach(c=>c.classList.add('shown'));cio.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.curtain').forEach(c=>{const p=c.parentElement;if(!cmap.has(p)){cmap.set(p,[]);cio.observe(p)}cmap.get(p).push(c)});
 // giant words parallax
 const words=[...document.querySelectorAll('.bigword')];if(words.length&&!reduce){const tick=()=>{words.forEach(w=>{const s=w.parentElement.getBoundingClientRect(),p=(innerHeight-s.top)/(innerHeight+s.height);w.style.transform=`translate3d(${(-.2+p*.4)*(+w.dataset.dir||1)*innerWidth*.35}px,0,0)`})};addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});tick()}
 })();
