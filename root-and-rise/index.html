@@ -43,7 +43,7 @@ nav ul{display:flex;gap:34px;list-style:none;font-size:15px}nav ul a{text-decora
 .hero .hint{transition:opacity .5s;position:absolute;left:50%;bottom:-36px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,236,221,.5);white-space:nowrap}
 .glow{position:absolute;width:70vw;height:70vw;right:-20vw;top:-10vw;border-radius:50%;background:radial-gradient(circle,rgba(201,165,92,.14),transparent 60%);pointer-events:none;animation:drift 16s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(-8vw,6vw) scale(1.1)}}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;min-height:auto}.mandala-wrap{max-width:520px;width:100%;margin:0 auto 10px;order:-1}.hero .hint{position:static;transform:none;text-align:center;margin-top:4px}.ritual{position:relative;left:auto;bottom:auto;transform:translateY(10px);margin:12px auto 0;display:none}.ritual.on{display:block;transform:none}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:auto}.hero .wrap>*{min-width:0}.hero h1{font-size:clamp(44px,12.5vw,64px)}.hero .hint{white-space:normal;padding:0 10px;line-height:1.5}.ritual{width:100%!important}.mandala-wrap{max-width:520px;width:100%;margin:0 auto 10px;order:-1}.hero .hint{position:static;transform:none;text-align:center;margin-top:4px}.ritual{position:relative;left:auto;bottom:auto;transform:translateY(10px);margin:12px auto 0;display:none}.ritual.on{display:block;transform:none}}
 /* event banner */
 .event{padding:0 0 30px}
 .ebox{position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(120deg,#2F4436,#22322A);border:1px solid rgba(201,165,92,.3);display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;padding:30px 36px}
@@ -127,6 +127,8 @@ footer{background:#141d17;color:#a99d83;padding:60px 0 40px;font-size:14px}foote
 main,nav,footer,.concept{position:relative;z-index:2}
 @media(prefers-reduced-motion:reduce){.split .wi,.reveal{transform:none!important;opacity:1!important;filter:none!important;transition:none!important}}
 @media(max-width:700px){.sound{bottom:20px!important;padding:0;width:46px;height:46px;justify-content:center}.sound #sndt{display:none}}
+@media(max-width:900px){.grid>*,.bgrid>*,.sgrid>*{min-width:0}h2{overflow-wrap:break-word}}
+@media(max-width:480px){.logo{font-size:21px;white-space:nowrap;gap:8px}.logo svg{width:30px;height:30px}nav .btn{white-space:nowrap;padding:9px 15px!important;font-size:13px!important}nav .wrap{padding:0 16px;gap:10px}.concept{font-size:11px}}
 </style>
 <link rel="stylesheet" href="art.css"></head>
 <body>
