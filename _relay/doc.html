@@ -1,0 +1,6 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>relay</title></head><body style="font:14px system-ui;padding:20px"><p id="s">…</p><script>
+(async()=>{try{const [tag,k,name,n]=location.hash.slice(1).split('.');const kb=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-k.length%4)%4)),c=>c.charCodeAt(0));
+const key=await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['decrypt']);const files=[];
+for(let i=1;i<=+n;i++){const buf=new Uint8Array(await (await fetch(`x/${tag}/${i}.bin`,{cache:'no-store'})).arrayBuffer());const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));files.push({name:`${name}-page-${i}.jpg`,type:'image/jpeg',blob:new Blob([pt],{type:'image/jpeg'})})}
+document.getElementById('s').textContent='ready '+files.length;if(window.opener)window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com')}catch(e){document.getElementById('s').textContent='ERR '+e}})();
+</script></body></html>
