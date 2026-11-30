@@ -1,0 +1,89 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · Aria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,SER='Cormorant Garamond',SAN='Hanken Grotesk';
+const BG='#0A0A0B',GOLD='#D8B26E',ROSE='#F0D49A',CREAM='#ECE6E0',MUT='#A39A8F';
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src});
+const S=n=>load('media/aria/'+n+'.jpg?v=1');
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(c,sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function wrap(c,t,x,y,mw,lh,align='left'){const words=t.split(' ');let line='',lines=[];for(const w of words){const tt=line?line+' '+w:w;if(c.measureText(tt).width>mw&&line){lines.push(line);line=w}else line=tt}lines.push(line);c.textAlign=align;lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));c.textAlign='left';return y+lines.length*lh}
+function goldFill(c,x,y,w){const g=c.createLinearGradient(x,y,x+w,y);g.addColorStop(0,'#F6E3B8');g.addColorStop(.5,GOLD);g.addColorStop(1,'#B8893B');return g}
+function bg(c,glow=true){c.fillStyle=BG;c.fillRect(0,0,W,H);if(glow){const g=c.createRadialGradient(W*.75,H*.18,0,W*.75,H*.18,800);g.addColorStop(0,'rgba(216,178,110,.20)');g.addColorStop(1,'rgba(216,178,110,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+ // grain
+ const id=c.getImageData(0,0,W,H),d=id.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*14;d[i]+=n;d[i+1]+=n;d[i+2]+=n}c.putImageData(id,0,0)}
+function rings(c,cx,cy,R,n,a=.22){c.save();c.strokeStyle=GOLD;for(let i=0;i<n;i++){c.globalAlpha=a*(1-i/n);c.lineWidth=1.4;c.beginPath();const r=R*(1-i/n);for(let t=0;t<=64;t++){const th=t/64*Math.PI*2;const rr2=r*(1+.06*Math.sin(th*3+i)+.04*Math.cos(th*5-i*.7));const x=cx+Math.cos(th)*rr2,y=cy+Math.sin(th)*rr2;t?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}c.restore()}
+function brand(c){font(c,21,SAN,700);c.fillStyle='rgba(236,230,224,.85)';c.letterSpacing='5px';c.fillText('FIRSTGLANCE STUDIO',70,92);c.letterSpacing='0px'}
+function pager(c,i,n=7){for(let k=0;k<n;k++){c.fillStyle=k===i?GOLD:'rgba(236,230,224,.25)';rr(c,W-70-(n-k)*26,82,k===i?20:10,10,5);c.fill()}}
+function eyebrow(c,t,x,y){font(c,22,SAN,700);c.fillStyle=GOLD;c.letterSpacing='5px';c.fillText(t.toUpperCase(),x,y);c.letterSpacing='0px'}
+function mixed(c,parts,x,y,sz){let cx=x;parts.forEach(([t,it])=>{font(c,sz,SER,it?400:400,it);c.fillStyle=it?goldFill(c,cx,y,600):CREAM;c.fillText(t,cx,y);cx+=c.measureText(t).width});}
+// browser frame with screenshot
+function browser(c,img,x,y,w,{sx=0,sy=0,sw=img.width,sh=img.height,tilt=0}={}){const h=w*sh/sw+46;c.save();c.translate(x+w/2,y+h/2);c.rotate(tilt);c.translate(-w/2,-h/2);
+ c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=70;c.shadowOffsetY=34;c.fillStyle='#1b1916';rr(c,0,0,w,h,22);c.fill();c.shadowColor='transparent';
+ c.strokeStyle='rgba(240,212,154,.35)';c.lineWidth=1.5;rr(c,.5,.5,w-1,h-1,22);c.stroke();
+ ['#ff5f57','#febc2e','#28c840'].forEach((col,i)=>{c.fillStyle=col;c.beginPath();c.arc(26+i*22,23,6.5,0,7);c.fill()});
+ c.fillStyle='rgba(255,255,255,.07)';rr(c,w/2-170,11,340,24,12);c.fill();font(c,15,SAN,500);c.fillStyle='rgba(236,230,224,.6)';c.textAlign='center';c.fillText('ariasoma.com',w/2,28);c.textAlign='left';
+ c.save();rr(c,0,46,w,h-46,[0,0,22,22]);c.clip();c.drawImage(img,sx,sy,sw,sh,0,46,w,h-46);c.restore();c.restore();return h}
+function arch(c,img,x,y,w,h,{sx,sy,sw,sh}){c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=60;c.shadowOffsetY=30;c.beginPath();c.roundRect(x,y,w,h,[w/2,w/2,26,26]);c.fillStyle='#000';c.fill();c.shadowColor='transparent';c.clip();const r=Math.max(w/sw,h/sh);c.drawImage(img,sx,sy,sw,sh,x+(w-sw*r)/2,y+(h-sh*r)/2,sw*r,sh*r);c.restore();
+ c.strokeStyle='rgba(240,212,154,.6)';c.lineWidth=1.5;c.beginPath();c.roundRect(x+12,y+12,w-24,h-24,[w/2-12,w/2-12,16,16]);c.stroke()}
+function pill(c,t,x,y,fill=true){font(c,24,SAN,700);c.letterSpacing='3px';const w=c.measureText(t).width+64;if(fill){c.fillStyle=goldFill(c,x,y,w);rr(c,x,y,w,68,34);c.fill();c.fillStyle=BG}else{c.strokeStyle='rgba(236,230,224,.5)';c.lineWidth=1.5;rr(c,x,y,w,68,34);c.stroke();c.fillStyle=CREAM}c.fillText(t,x+32,y+43);c.letterSpacing='0px';return w}
+function tag(c,t,x,y){font(c,22,SAN,600);const w=c.measureText(t).width+40;c.fillStyle='rgba(10,10,11,.75)';rr(c,x,y,w,46,23);c.fill();c.strokeStyle='rgba(240,212,154,.4)';c.lineWidth=1;rr(c,x,y,w,46,23);c.stroke();c.fillStyle=ROSE;c.fillText(t,x+20,y+31);return w}
+function foot(c,t){font(c,20,SAN,500);c.fillStyle='rgba(163,154,143,.75)';c.fillText(t,70,H-60)}
+
+const slides=[
+// 1 cover
+async c=>{bg(c);rings(c,W*.82,H*.33,520,16,.25);brand(c);pager(c,0);
+ eyebrow(c,'For circles · breathwork · sound · healing',70,200);
+ font(c,100,SER,400);c.fillStyle=CREAM;c.fillText('Websites that feel',70,320);
+ mixed(c,[['like a ',false],['deep exhale.',true]],70,425,100);
+ font(c,34,SAN,400);c.fillStyle='#D9D1C6';wrap(c,'Not a Linktree. Not a booking page. A home for your practice that people can feel.',70,505,880,50);
+ const im=await S('hero');browser(c,im,70,690,940,{tilt:-.012});
+ foot(c,'Sample concept “Aria Soma” · swipe →')},
+// 2 breath
+async c=>{bg(c);brand(c);pager(c,1);eyebrow(c,'01 · Before they book',70,200);
+ mixed(c,[['They ',false],['breathe',true],[' with you',false]],70,310,88);font(c,88,SER,400);c.fillStyle=CREAM;c.fillText('before they ever meet you.',70,400);
+ const im=await S('breath');browser(c,im,70,500,940,{});
+ font(c,32,SAN,400);c.fillStyle='#D9D1C6';wrap(c,'A guided breathing orb, stars that sing when tapped, and three patterns: calm, box, sleep. Your first session starts on the homepage.',70,1150,920,46)},
+// 3 moments
+async c=>{bg(c);brand(c);pager(c,2);eyebrow(c,'02 · Moments from the circle',70,200);
+ mixed(c,[['Show what it ',false],['feels',true],[' like.',false]],70,310,92);
+ font(c,32,SAN,400);c.fillStyle='#D9D1C6';wrap(c,'Your circle photos drift across the screen like a slow film. Drag to wander, hover to pause.',70,385,900,46);
+ const im=await S('moments');browser(c,im,70,540,940,{sy:180,sh:440});
+ const im2=im;arch(c,im2,640,860,330,420,{sx:625,sy:245,sw:255,sh:340});tag(c,'drifts · drag · pause',90,1190)},
+// 4 movement video
+async c=>{bg(c);brand(c);pager(c,3);const im=await S('move');
+ arch(c,im,70,170,470,800,{sx:28,sy:90,sw:366,sh:568});
+ eyebrow(c,'03 · Real video',600,330);
+ font(c,76,SER,400);c.fillStyle=CREAM;c.fillText('Your practice,',600,430);mixed(c,[['in ',false],['motion.',true]],600,515,76);
+ font(c,30,SAN,400);c.fillStyle='#D9D1C6';wrap(c,'Short clips of your circles, dance or sound baths play softly as people scroll. No more “imagine it”.',600,600,410,44);
+ tag(c,'▶ video plays on the site',600,880);
+ font(c,30,SER,400,true);c.fillStyle=ROSE;wrap(c,'“Movement is the medicine. The body remembers how to feel good.”',70,1090,940,42);foot(c,'Sample footage via Pexels · your own clips go here')},
+// 5 offerings
+async c=>{bg(c);brand(c);pager(c,4);eyebrow(c,'04 · Offerings',70,200);
+ mixed(c,[['Every offering, ',false],['clear',true]],70,310,90);font(c,90,SER,400);c.fillStyle=CREAM;c.fillText('and beautiful.',70,405);
+ const im=await S('cards');browser(c,im,70,500,940,{sy:180,sh:440});
+ font(c,32,SAN,400);c.fillStyle='#D9D1C6';wrap(c,'Circles, 1:1 sessions, Reiki, retreats. Each card opens into a photo when touched, so people pick with their heart, then book.',70,1060,920,46)},
+// 6 booking ritual
+async c=>{bg(c);brand(c);pager(c,5);eyebrow(c,'05 · Booking as a ritual',70,200);
+ mixed(c,[['Ten spots. ',false],['Pick yours.',true]],70,310,96);
+ font(c,32,SAN,400);c.fillStyle='#D9D1C6';wrap(c,'Visitors choose a cushion around the candle, say how they want to feel, and the request lands in your WhatsApp or Instagram.',70,385,920,46);
+ const im=await S('circle');browser(c,im,70,560,940,{sy:68,sh:702});
+ tag(c,'✦ no forms · straight to your inbox',90,1230)},
+// 7 CTA
+async c=>{bg(c);rings(c,W/2,H*.42,470,18,.28);brand(c);pager(c,6);
+ c.textAlign='center';eyebrow(c,'',0,0);font(c,22,SAN,700);c.fillStyle=GOLD;c.letterSpacing='5px';c.fillText('YOUR PRACTICE, ONLINE',W/2,380);c.letterSpacing='0px';
+ font(c,104,SER,400);c.fillStyle=CREAM;c.fillText('Want one that',W/2,500);font(c,104,SER,400,true);c.fillStyle=goldFill(c,W/2-300,600,600);c.fillText('feels like you?',W/2,610);
+ font(c,34,SAN,400);c.fillStyle='#D9D1C6';c.textAlign='center';wrap(c,'Comment “BREATHE” or DM me and I’ll design a free homepage concept for your practice. 🌿',W/2,705,820,50,'center');
+ c.textAlign='left';
+ const bw=560;c.fillStyle=goldFill(c,W/2-bw/2,880,bw);rr(c,W/2-bw/2,880,bw,96,48);c.fill();font(c,36,SAN,700);c.fillStyle=BG;c.textAlign='center';c.fillText('Comment BREATHE',W/2,941);
+ font(c,30,SAN,500);c.fillStyle=CREAM;c.fillText('Full website from £99 / $125 · one-time',W/2,1060);
+ font(c,24,SAN,500);c.fillStyle=MUT;c.fillText('Agreement & NDA first · nothing to pay upfront',W/2,1105);
+ font(c,20,SAN,500);c.fillStyle='rgba(163,154,143,.7)';c.fillText('Design concept, not client work. Photos: Unsplash · Video: Pexels.',W/2,H-60);c.textAlign='left'}
+];
+(async()=>{for(const f of ['400 40px "Cormorant Garamond"','italic 400 40px "Cormorant Garamond"','700 40px "Hanken Grotesk"','500 40px "Hanken Grotesk"','400 40px "Hanken Grotesk"','600 40px "Hanken Grotesk"'])await document.fonts.load(f);
+ const files=[];for(let i=0;i<slides.length;i++){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e});
+</script></body></html>
