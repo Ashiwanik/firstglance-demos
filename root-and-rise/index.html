@@ -4,7 +4,7 @@
 <title>Women's Circles in South Tenerife | Root & Rise (concept)</title>
 <meta name="description" content="Women's and mothers' circles in South Tenerife. A calm, safe space to gather, speak freely and feel supported by other women.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E2B22'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23C9A55C' stroke-width='2.5'/%3E%3Cpath d='M32 18c4 6 4 10 0 14-4-4-4-8 0-14Zm0 28c-4-6-4-10 0-14 4 4 4 8 0 14Z' fill='%23C9A55C'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/logo-rr.jpg"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E2B22'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23C9A55C' stroke-width='2.5'/%3E%3Cpath d='M32 18c4 6 4 10 0 14-4-4-4-8 0-14Zm0 28c-4-6-4-10 0-14 4 4 4 8 0 14Z' fill='%23C9A55C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -113,6 +113,8 @@ section{padding:120px 0}
 @media(max-width:900px){.contact .grid{grid-template-columns:1fr}}
 footer{background:#141d17;color:#a99d83;padding:60px 0 40px;font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer b{color:var(--cream);font:500 26px var(--serif)}
 .credit{width:100%;font-size:12px;opacity:.6;margin-top:16px}
+.handmoon{width:min(320px,80%);aspect-ratio:1;object-fit:cover;border-radius:50%;margin-top:36px;box-shadow:0 0 0 1px rgba(201,165,92,.45),0 0 0 12px rgba(201,165,92,.06),0 30px 60px -30px rgba(0,0,0,.6)}
+.portrait{background:#2a3a30}
 /* sound + whatsapp */
 .sound{position:fixed;left:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;border:1px solid rgba(201,165,92,.45);background:rgba(30,43,34,.8);backdrop-filter:blur(8px);color:var(--cream);font:400 13px var(--sans);cursor:pointer}
 .eq{display:flex;gap:2px;align-items:flex-end;height:13px}.eq i{width:3px;height:3px;border-radius:2px;background:var(--gold)}
@@ -128,14 +130,14 @@ main,nav,footer,.concept{position:relative;z-index:2}
 @media(prefers-reduced-motion:reduce){.split .wi,.reveal{transform:none!important;opacity:1!important;filter:none!important;transition:none!important}}
 @media(max-width:700px){.sound{bottom:20px!important;padding:0;width:46px;height:46px;justify-content:center}.sound #sndt{display:none}}
 @media(max-width:900px){.grid>*,.bgrid>*,.sgrid>*{min-width:0}h2{overflow-wrap:break-word}}
-@media(max-width:480px){.logo{font-size:21px;white-space:nowrap;gap:8px}.logo svg{width:30px;height:30px}nav .btn{white-space:nowrap;padding:9px 15px!important;font-size:13px!important}nav .wrap{padding:0 16px;gap:10px}.concept{font-size:11px}}
+@media(max-width:480px){.logo{font-size:21px;white-space:nowrap;gap:8px}.logo img{width:32px!important;height:32px!important}nav .btn{white-space:nowrap;padding:9px 15px!important;font-size:13px!important}nav .wrap{padding:0 16px;gap:10px}.concept{font-size:11px}}
 </style>
 <link rel="stylesheet" href="art.css"></head>
 <body>
 <canvas id="dust" aria-hidden="true"></canvas>
-<div class="concept"><b>Website concept</b> for Root &amp; Rise · made by FirstGlance Studio · your own photos &amp; words go in next</div>
+<div class="concept"><b>Website concept</b> for Root &amp; Rise · made by FirstGlance Studio · her own photos, words still to finish</div>
 <nav><div class="wrap">
- <a class="logo" href="#top"><svg viewBox="0 0 40 40" fill="none" stroke="#C9A55C" stroke-width="1.4"><circle cx="20" cy="20" r="17"/><path d="M20 6c3 5 3 9 0 13-3-4-3-8 0-13ZM20 34c-3-5-3-9 0-13 3 4 3 8 0 13ZM6 20c5-3 9-3 13 0-4 3-8 3-13 0ZM34 20c-5 3-9 3-13 0 4-3 8-3 13 0Z"/><circle cx="20" cy="20" r="2.2" fill="#C9A55C"/></svg>Root &amp; Rise</a>
+ <a class="logo" href="#top"><img src="img/logo-rr.jpg" alt="" width="40" height="40" style="width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px rgba(201,165,92,.5)">Root &amp; Rise</a>
  <ul><li><a href="#top" class="on">Home</a></li><li><a href="#about">About</a></li><li><a href="#circles">Circles</a></li><li><a href="circle.html">Online circle</a></li><li><a href="#contact">Contact</a></li></ul>
  <a class="btn nb" href="#contact">Get in touch</a>
 </div></nav>
@@ -177,7 +179,7 @@ main,nav,footer,.concept{position:relative;z-index:2}
    <div class="promise reveal"><div class="ic">iii</div><p>No experience needed. Just come as you are.</p></div>
   </div>
  </div>
- <div class="altar curtain"><img loading="lazy" alt="Women sitting together in a circle" src="https://images.unsplash.com/photo-1504194921103-f8b80cadd5e4?auto=format&fit=crop&w=1000&q=78"></div>
+ <div class="altar curtain"><img loading="lazy" alt="Kayleigh's circle set up outdoors on the grass in South Tenerife" src="img/outdoor-circle.jpg"></div>
 </div></section>
 
 <div class="wave" data-top="#FAF5EC" data-bottom="#1E2B22"></div>
@@ -194,7 +196,7 @@ main,nav,footer,.concept{position:relative;z-index:2}
 
 <div class="wave" data-top="#1E2B22" data-bottom="#FAF5EC"></div>
 <section class="light about" id="about"><svg class="botan" data-col="#B9975A" style="left:-40px;top:20px;width:300px;height:300px;opacity:.6;transform:scaleX(-1)"></svg><div class="wrap grid">
- <div class="portrait curtain">Kayleigh<small>your portrait here</small></div>
+ <div class="portrait curtain"><img src="img/kayleigh.jpg" alt="Kayleigh sitting at her circle altar under the trees" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%"></div>
  <div>
   <div class="eyebrow reveal">About</div>
   <h2 class="split" style="margin-top:16px">Hello, <em>I'm Kayleigh</em></h2>
@@ -208,12 +210,13 @@ main,nav,footer,.concept{position:relative;z-index:2}
 <section class="gal"><div class="wrap">
  <div class="ghead"><div><div class="eyebrow reveal">From recent circles</div><h2 class="split" style="margin-top:14px">Moments <em>we've shared</em></h2></div><a class="btn ghost reveal" href="https://www.instagram.com/rootandrisetfs/" target="_blank" rel="noopener">Follow @rootandrisetfs</a></div>
  <div class="strip reveal">
-  <figure class="curtain"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1758599670008-f18f47042e46?auto=format&fit=crop&w=700&q=75"></figure>
-  <figure class="curtain"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1533012562945-b003ce1d3269?auto=format&fit=crop&w=700&q=75"></figure>
-  <figure class="curtain"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1760774714285-61ff516f86c5?auto=format&fit=crop&w=700&q=75"></figure>
-  <figure class="curtain"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1715331331007-073cd8fa3d40?auto=format&fit=crop&w=700&q=75"></figure>
-  <figure class="curtain"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1712213607297-ba028586239f?auto=format&fit=crop&w=700&q=75"></figure>
-  <figure class="curtain"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1683772769298-b77177c029d8?auto=format&fit=crop&w=700&q=75"></figure>
+  <figure class="curtain"><img loading="lazy" alt="A circle altar of cards, candles and petals" src="img/altar-cards.jpg"></figure>
+  <figure class="curtain"><img loading="lazy" alt="Women gathered around the altar at a recent circle" src="img/circle-women.jpg"></figure>
+  <figure class="curtain"><img loading="lazy" alt="A peony altar with candles and butterfly cards" src="img/altar-peonies.jpg"></figure>
+  <figure class="curtain"><img loading="lazy" alt="A cosy cushion corner set for a circle" src="img/cushion-corner.jpg"></figure>
+  <figure class="curtain"><img loading="lazy" alt="A jute altar with candles, crystals and a gerbera" src="img/altar-jute.jpg"></figure>
+  <figure class="curtain"><img loading="lazy" alt="A white rose on the circle cloth" src="img/white-rose.jpg"></figure>
+  <figure class="curtain"><img loading="lazy" alt="An altar tray surrounded by candles" src="img/altar-tray.jpg"></figure>
  </div>
 </div></section>
 
@@ -234,6 +237,7 @@ main,nav,footer,.concept{position:relative;z-index:2}
   <div class="eyebrow reveal">Contact</div>
   <h2 class="split" style="margin-top:16px">Come and <em>sit with us</em></h2>
   <p class="reveal" style="color:rgba(244,236,221,.78);margin-top:18px;max-width:440px">Tell me which circle you're interested in, or just ask a question. I'll get back to you personally.</p>
+  <img class="handmoon curtain" src="img/hand-moons.jpg" alt="A golden hand holding the moon" loading="lazy">
  </div>
  <form class="form reveal" id="cf" onsubmit="return false">
   <label>Your name</label><input id="cn" placeholder="e.g. Sophie" autocomplete="name">
@@ -244,7 +248,7 @@ main,nav,footer,.concept{position:relative;z-index:2}
 </div></section>
 </main>
 
-<footer><div class="wrap"><div><b>Root &amp; Rise</b><br>Women's circles · South Tenerife</div><div>@rootandrisetfs</div><div>Website concept by <a href="https://firstglancestudio.in" style="color:var(--gold)">FirstGlance Studio</a></div><div class="credit">Words from Kayleigh's draft site. Photos are free-licence placeholders from Unsplash until Kayleigh's own are added. Music composed for this concept.</div></div></footer>
+<footer><div class="wrap"><div><b>Root &amp; Rise</b><br>Women's circles · South Tenerife</div><div>@rootandrisetfs</div><div>Website concept by <a href="https://firstglancestudio.in" style="color:var(--gold)">FirstGlance Studio</a></div><div class="credit">Photos and artwork: Root &amp; Rise (from Kayleigh's own site). Music composed for this concept.</div></div></footer>
 
 <button class="sound" id="snd"><span class="eq"><i></i><i></i><i></i></span><span id="sndt">Play music</span></button>
 <a class="wa" id="waf" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="#1E2B22"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.5.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
@@ -274,11 +278,11 @@ snd.onclick=()=>{playing=!playing;snd.classList.toggle('on',playing);document.ge
 let ac;function chime(f){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;[1,2,3.01].forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.08/(i+1),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+2.2);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+2.3)})}catch(e){}}
 
 /* ---- seasons ---- */
-const S=[{t:'Sisterhood',e:'for every woman',img:'1504194921103-f8b80cadd5e4',c:["Women's circles","Sisterhood circles","Moon circles"]},
-{t:'Motherhood',e:'from bump to beyond',img:'1531983412531-1f49a365ffed',c:["Pregnancy circles","Birth circles","Postpartum circles","Motherhood circles","Family circles"]},
-{t:'Rites & celebrations',e:'marking the thresholds',img:'1758599670008-f18f47042e46',c:["First bleed circles","Hen party circles"]}];
+const S=[{t:'Sisterhood',e:'for every woman',img:'sisterhood',c:["Women's circles","Sisterhood circles","Moon circles"]},
+{t:'Motherhood',e:'from bump to beyond',img:'lily',c:["Pregnancy circles","Birth circles","Postpartum circles","Motherhood circles","Family circles"]},
+{t:'Rites & celebrations',e:'marking the thresholds',img:'hen-party-altar',c:["First bleed circles","Hen party circles"]}];
 const sphoto=document.getElementById('sphoto'),slist=document.getElementById('slist');
-sphoto.innerHTML=S.map((s,i)=>`<i style="background-image:url(https://images.unsplash.com/photo-${s.img}?auto=format&fit=crop&w=1100&q=75)" class="${i?'':'on'}"></i>`).join('');
+sphoto.innerHTML=S.map((s,i)=>`<i style="background-image:url(img/${s.img}.jpg)" class="${i?'':'on'}"></i>`).join('');
 function setS(k){const s=S[k];[...sphoto.children].forEach((x,i)=>x.classList.toggle('on',i===k));slist.innerHTML=`<h3>${s.t.replace(/&/,'&amp;')} <em>${s.e}</em></h3><p class="sub">${s.c.length} circle${s.c.length>1?'s':''} · open, private or online</p>`+s.c.map(n=>`<a class="cir" href="#contact" data-c="${n}">${n}<span>Explore →</span></a>`).join('');[...slist.querySelectorAll('.cir')].forEach((a,i)=>{setTimeout(()=>a.classList.add('in'),80+i*90);a.onclick=()=>{pick(n=>n===a.dataset.c)}})}
 setS(0);document.getElementById('stabs').addEventListener('click',e=>{const b=e.target.closest('.stab');if(!b)return;document.querySelectorAll('.stab').forEach(x=>x.classList.toggle('on',x===b));setS(+b.dataset.k)});
 
@@ -291,7 +295,7 @@ const ALL=["Women's circle","Moon circle","Pregnancy / birth","Postpartum","Moth
 const cc=document.getElementById('cc');ALL.forEach(n=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=n;b.onclick=()=>{b.classList.toggle('on');upd()};cc.appendChild(b)});
 function pick(fn){const map={"Women's circles":"Women's circle","Sisterhood circles":"Women's circle","Moon circles":"Moon circle","Pregnancy circles":"Pregnancy / birth","Birth circles":"Pregnancy / birth","Postpartum circles":"Postpartum","Motherhood circles":"Motherhood","Family circles":"Motherhood","First bleed circles":"First bleed","Hen party circles":"Hen party"};const want=Object.keys(map).find(fn);[...cc.children].forEach(b=>{if(b.textContent===map[want])b.classList.add('on')});upd()}
 const cn=document.getElementById('cn'),cm=document.getElementById('cm'),cs=document.getElementById('cs'),cw=document.getElementById('cw'),waf=document.getElementById('waf');[cn,cm].forEach(x=>x.oninput=upd);
-const WA=''; // Kayleigh's WhatsApp number goes here, e.g. '34600000000'
+const WA='34603211132'; // from Kayleigh's own site
 function upd(){const sel=[...cc.querySelectorAll('.on')].map(b=>b.textContent).join(', ');const body=`Hi Kayleigh,\n\nName: ${cn.value||'—'}\nInterested in: ${sel||'—'}\n\n${cm.value}`;cs.href='mailto:?subject='+encodeURIComponent('Root & Rise enquiry')+'&body='+encodeURIComponent(body);const w='https://wa.me/'+WA+'?text='+encodeURIComponent(body);cw.href=w;waf.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Kayleigh, I have a question about your circles 🌿')}upd();
 /* magnetic buttons */
 if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
