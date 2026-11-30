@@ -1,0 +1,65 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,SER='Fraunces',SAN='Hanken Grotesk';
+const U=(id,w=1400)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=82`;
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src});
+function cover(c,img,x,y,w,h,fx=.5,fy=.5){const r=Math.max(w/img.width,h/img.height),iw=img.width*r,ih=img.height*r;c.drawImage(img,x+(w-iw)*fx,y+(h-ih)*fy,iw,ih)}
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function wrap(c,t,x,y,mw,lh,align='left'){const words=t.split(' ');let line='',lines=[];for(const w of words){const tt=line?line+' '+w:w;if(c.measureText(tt).width>mw&&line){lines.push(line);line=w}else line=tt}lines.push(line);c.textAlign=align;lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));c.textAlign='left';return y+lines.length*lh}
+function font(c,sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function brand(c,dark){font(c,22,SAN,700);c.fillStyle=dark?'#2B2420':'rgba(255,255,255,.92)';c.letterSpacing='4px';c.fillText('FIRSTGLANCE STUDIO',70,92);c.letterSpacing='0px'}
+function pager(c,i,n,dark){for(let k=0;k<n;k++){c.fillStyle=k===i?(dark?'#C46A4A':'#fff'):(dark?'rgba(43,36,32,.2)':'rgba(255,255,255,.35)');rr(c,W-70-(n-k)*26,80,k===i?20:10,10,5);c.fill()}}
+function chip(c,t,x,y,bg='#fff',fg='#2B2420'){font(c,30,SAN,600);const w=c.measureText(t).width+56;c.save();c.shadowColor='rgba(60,30,20,.25)';c.shadowBlur=30;c.shadowOffsetY=12;c.fillStyle=bg;rr(c,x,y,w,70,35);c.fill();c.restore();c.fillStyle=fg;c.fillText(t,x+28,y+46);return w}
+function mixed(c,parts,x,y,sz){let cx=x;parts.forEach(([t,it,col])=>{font(c,sz,SER,400,it);c.fillStyle=col;c.fillText(t,cx,y);cx+=c.measureText(t).width});}
+
+const N=7,TEAL='#0E7C74',ICE='#7FE3FF',INK='#0F1B24',IVORY='#F6F3EC';
+function ringText(c,t,cx,cy,r,sz,col){font(c,sz,SAN,700);c.fillStyle=col;const n=t.length,step=2*Math.PI/n;for(let i=0;i<n;i++){c.save();c.translate(cx,cy);c.rotate(-Math.PI/2+i*step);c.translate(0,-r);c.textAlign='center';c.fillText(t[i],0,0);c.restore()}c.textAlign='left'}
+function circImg(c,img,cx,cy,r,gray){c.save();c.beginPath();c.arc(cx,cy,r,0,7);c.clip();if(gray)c.filter='grayscale(1)';cover(c,img,cx-r,cy-r,2*r,2*r);c.restore();c.filter='none'}
+function dbrand(c,dark){font(c,22,SAN,700);c.fillStyle=dark?INK:'rgba(255,255,255,.92)';c.letterSpacing='4px';c.fillText('FIRSTGLANCE STUDIO',70,92);c.letterSpacing='0px'}
+function dpager(c,i,dark){for(let k=0;k<N;k++){c.fillStyle=k===i?(dark?TEAL:'#fff'):(dark?'rgba(15,27,36,.18)':'rgba(255,255,255,.35)');rr(c,W-70-(N-k)*26,80,k===i?20:10,10,5);c.fill()}}
+const slides=[
+async c=>{c.fillStyle='#fff';c.fillRect(0,0,W,H);dbrand(c,1);dpager(c,0,1);
+ const im=await load(U('1777331903190-341a3dd0441b',1600));const tc=document.createElement('canvas');tc.width=W;tc.height=H;const t=tc.getContext('2d');cover(t,im,0,300,W,700,.5,.4);t.globalCompositeOperation='destination-in';font(t,330,SER,400,true);t.textAlign='center';t.letterSpacing='-10px';t.fillText('smile.',W/2,820);c.drawImage(tc,0,0);
+ font(c,26,SAN,700);c.fillStyle=TEAL;c.letterSpacing='5px';c.textAlign='center';c.fillText('WEBSITE CONCEPT FOR DENTISTS',W/2,1000);c.letterSpacing='0px';
+ font(c,64,SER,400);c.fillStyle=INK;c.fillText('A dental website patients',W/2,1110);font(c,64,SER,400,true);c.fillStyle=TEAL;c.fillText('actually remember.',W/2,1190);c.textAlign='left';font(c,26,SAN,700);c.fillStyle=INK;c.fillText('swipe →',W-190,H-80)},
+async c=>{c.fillStyle='#FBFAF6';c.fillRect(0,0,W,H);dbrand(c,1);dpager(c,1,1);
+ font(c,24,SAN,700);c.fillStyle=TEAL;c.letterSpacing='4px';c.fillText('STEP INSIDE',70,200);c.letterSpacing='0px';font(c,72,SER,400);c.fillStyle=INK;c.fillText('A studio built',70,285);font(c,72,SER,400,true);c.fillStyle=TEAL;c.fillText('around your patients.',70,370);
+ const it=[['1629909613654-28e377c37b09','The studio'],['1643660526741-094639fbe53a','The chair'],['1600170311833-c2cf5280ce49','The 3D scan']];const ims=await Promise.all(it.map(x=>load(U(x[0],900))));
+ const xs=[70,390,710],w=300,h=640,y=470;ims.forEach((im,i)=>{const yy=y+(i===1?70:0);c.save();c.shadowColor='rgba(15,27,36,.3)';c.shadowBlur=40;c.shadowOffsetY=20;c.fillStyle='#fff';rr(c,xs[i],yy,w,h,30);c.fill();c.restore();c.save();rr(c,xs[i],yy,w,h,30);c.clip();cover(c,im,xs[i],yy,w,h);c.restore();
+  font(c,110,SER,400,true);c.strokeStyle=TEAL;c.lineWidth=2;c.globalAlpha=.8;c.strokeText('0'+(i+1),xs[i]+w-130,yy+30);c.globalAlpha=1;font(c,38,SER,400);c.fillStyle=INK;c.fillText(it[i][1],xs[i]+6,yy+h+60)});
+ font(c,28,SAN,500);c.fillStyle='#5E6B73';c.fillText('Scroll sideways through your clinic, one room at a time.',70,1300)},
+async c=>{let g=c.createRadialGradient(W*.6,H*.45,50,W*.6,H*.45,1100);g.addColorStop(0,'#0d2233');g.addColorStop(1,'#060B11');c.fillStyle=g;c.fillRect(0,0,W,H);dbrand(c);dpager(c,2);
+ font(c,24,SAN,700);c.fillStyle=ICE;c.letterSpacing='4px';c.fillText('INTERACTIVE 3D',70,200);c.letterSpacing='0px';font(c,72,SER,400);c.fillStyle='#E6F4F8';c.fillText('Patients see inside',70,285);font(c,72,SER,400,true);c.fillStyle=ICE;c.fillText('before you treat.',70,370);
+ const im=await load(U('1600170311833-c2cf5280ce49',1200));c.save();c.shadowColor='rgba(127,227,255,.45)';c.shadowBlur=80;c.fillStyle='#000';c.beginPath();c.arc(W/2,800,330,0,7);c.fill();c.restore();circImg(c,im,W/2,800,330);c.strokeStyle='rgba(127,227,255,.5)';c.lineWidth=2;c.setLineDash([6,10]);c.beginPath();c.arc(W/2,800,370,0,7);c.stroke();c.setLineDash([]);
+ chip(c,'🦷 Rotate a 3D tooth',60,520);chip(c,'🔩 Build an implant, step by step',300,1080);chip(c,'✨ Drag the smile slider',90,1210);
+ font(c,26,SAN,500);c.fillStyle='#9fb7c2';c.textAlign='center';c.fillText('Fewer nervous questions. More "yes, let\'s book".',W/2,1310);c.textAlign='left'},
+async c=>{c.fillStyle='#060B11';c.fillRect(0,0,W,H);dbrand(c);dpager(c,3);
+ font(c,24,SAN,700);c.fillStyle=ICE;c.letterSpacing='4px';c.fillText('THE WAY YOU CARE',70,200);c.letterSpacing='0px';font(c,80,SER,400);c.fillStyle='#E6F4F8';c.fillText('Sterile. Calm.',70,295);font(c,80,SER,400,true);c.fillStyle=ICE;c.fillText('Precise.',70,385);
+ const ids=[['1606811856475-5e6fcdc6e509','STERILISED · EVERY TOOL · EVERY TIME · ','Sterile by habit'],['1588776814546-1ffcf47267a5','YOUR SCAN · YOUR PLAN · EXPLAINED · ','Explained clearly'],['1728342057953-94bfad8f0e7e','GENTLE HANDS · CALM ROOM · NO RUSH · ','Calm by design']];const ims=await Promise.all(ids.map(x=>load(U(x[0],700))));
+ const P=[[290,640],[790,800],[330,1070]];ims.forEach((im,i)=>{const[x,y]=P[i];c.save();c.shadowColor='rgba(127,227,255,.3)';c.shadowBlur=50;c.fillStyle='#000';c.beginPath();c.arc(x,y,165,0,7);c.fill();c.restore();circImg(c,im,x,y,165);ringText(c,ids[i][1],x,y,205,19,'#9fe9ff');font(c,34,SER,400);c.fillStyle='#fff';c.textAlign='center';c.fillText(ids[i][2],x,y+275);c.textAlign='left'})},
+async c=>{c.fillStyle=IVORY;c.fillRect(0,0,W,H);dbrand(c,1);dpager(c,4,1);
+ font(c,70,SER,400);c.fillStyle=INK;c.fillText('Confidence looks good',70,220);font(c,70,SER,400,true);c.fillStyle=TEAL;c.fillText('on everyone.',70,300);
+ const ids=['1489278353717-f64c6ee8a4d2','1603024831285-6c56249e72d7','1580489944761-15a19d654956','1570840934347-4dc56c98b8ef','1592234789031-94bf65f630ed','1562337404-3044c84ac061'];const ims=await Promise.all(ids.map(i=>load(U(i,700))));
+ const L=[[70,370,300,400],[390,370,300,300],[710,370,300,460],[70,790,300,420],[390,690,300,520],[710,850,300,360]];ims.forEach((im,i)=>{const[x,y,w,h]=L[i];c.save();rr(c,x,y,w,h,28);c.clip();if(i!==4)c.filter='grayscale(1) contrast(1.05)';cover(c,im,x,y,w,h);c.restore();c.filter='none'});
+ chip(c,'✦ Confident',410,1110,'#fff',INK);font(c,28,SAN,500);c.fillStyle='#5E6B73';c.fillText('Touch a smile → it blooms into colour, with sparkles ✦',70,1300)},
+async c=>{c.fillStyle='#FBFAF6';c.fillRect(0,0,W,H);dbrand(c,1);dpager(c,5,1);
+ font(c,24,SAN,700);c.fillStyle=TEAL;c.letterSpacing='4px';c.fillText('PLAN & BOOK',70,200);c.letterSpacing='0px';font(c,72,SER,400);c.fillStyle=INK;c.fillText('Know the cost.',70,285);font(c,72,SER,400,true);c.fillStyle=TEAL;c.fillText('Book in 30 seconds.',70,370);
+ c.save();c.shadowColor='rgba(15,27,36,.25)';c.shadowBlur=60;c.shadowOffsetY=24;c.fillStyle='#fff';rr(c,70,450,W-140,800,40);c.fill();c.restore();
+ const rows=[['Check-up & cleaning',1],['Teeth whitening',1],['Invisible aligners',0]];rows.forEach(([t,on],i)=>{const y=520+i*110;c.strokeStyle='rgba(15,27,36,.12)';c.lineWidth=2;rr(c,120,y,W-240,86,20);c.stroke();c.fillStyle=on?TEAL:'#fff';c.strokeStyle=TEAL;rr(c,150,y+25,36,36,8);c.fill();c.stroke();if(on){font(c,28,SAN,700);c.fillStyle='#fff';c.fillText('✓',157,y+54)}font(c,34,SAN,500);c.fillStyle=INK;c.fillText(t,210,y+55)});
+ font(c,26,SAN,700);c.fillStyle='#5E6B73';c.letterSpacing='3px';c.fillText('PICK A TIME',120,900);c.letterSpacing='0px';['Mon 10:00','Tue 16:00','Wed 19:00'].forEach((t,i)=>{const x=120+i*270;c.fillStyle=i===1?INK:'#fff';c.strokeStyle='rgba(15,27,36,.15)';rr(c,x,930,240,74,16);c.fill();c.stroke();font(c,30,SAN,600);c.fillStyle=i===1?'#fff':INK;c.fillText(t,x+40,978)});
+ c.fillStyle='#25D366';rr(c,120,1070,W-240,110,55);c.fill();font(c,40,SAN,700);c.fillStyle='#fff';c.textAlign='center';c.fillText('Send on WhatsApp',W/2,1140);c.textAlign='left';
+ font(c,28,SAN,500);c.fillStyle='#5E6B73';c.fillText('No forms, no waiting. Bookings land straight in your chat.',70,1310)},
+async c=>{c.fillStyle=INK;c.fillRect(0,0,W,H);const im=await load(U('1629909613654-28e377c37b09',1400));c.globalAlpha=.3;cover(c,im,0,0,W,H);c.globalAlpha=1;let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(15,27,36,.4)');g.addColorStop(1,'rgba(15,27,36,.96)');c.fillStyle=g;c.fillRect(0,0,W,H);dbrand(c);dpager(c,6);
+ font(c,84,SER,400);c.fillStyle='#fff';c.fillText('Want a website',70,520);c.fillText('patients',70,620);font(c,84,SER,400,true);c.fillStyle=ICE;c.fillText('remember?',70+c.measureText('patients ').width*1.02,620);
+ font(c,38,SAN,500);c.fillStyle='rgba(255,255,255,.88)';wrap(c,'Comment “SMILE” or DM me and I’ll sketch a free homepage concept for your clinic. 🦷✨',70,730,900,56);
+ c.fillStyle=ICE;rr(c,70,940,470,90,45);c.fill();font(c,34,SAN,700);c.fillStyle=INK;c.fillText('firstglancestudio.in',108,998);
+ font(c,22,SAN,500);c.fillStyle='rgba(255,255,255,.55)';c.fillText('Design concept, not client work. Photos: Unsplash · Videos: Pexels.',70,1270)}
+];
+(async()=>{await document.fonts.load('400 40px "Fraunces"');await document.fonts.load('italic 400 40px "Fraunces"');await document.fonts.load('600 40px "Hanken Grotesk"');await document.fonts.load('700 40px "Hanken Grotesk"');await document.fonts.load('500 40px "Hanken Grotesk"');
+ const files=[];for(let i=0;i<slides.length;i++){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e});
+</script></body></html>
