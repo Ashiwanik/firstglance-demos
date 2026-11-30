@@ -9,7 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1d1530">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--night:#1d1530;--plum:#2b2040;--plum2:#3a2b55;--lav:#b8a2e0;--lilac:#d9ccf2;--mist:#efe9f7;--cream:#f8f4ec;--ink:#2a2236;--mut:#7a6f86;--gold:#d8b26e;--sage:#8e9a7c;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;--line:rgba(184,162,224,.28)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -220,6 +220,7 @@ footer a{color:var(--lilac)}
 .snd.off .eq i{background:#7a6f86}
 @media(max-width:520px){.snd{bottom:80px}}
 #buds{position:fixed;inset:0;pointer-events:none;z-index:40}
+@media(max-width:820px){nav.solid,.stick,.snd{backdrop-filter:none;-webkit-backdrop-filter:none}nav.solid{background:rgba(29,21,48,.96)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -233,7 +234,7 @@ footer a{color:var(--lilac)}
 </div></nav>
 
 <header class="hero" id="top">
- <video autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1784105992783-a48345381a78?auto=format&fit=crop&w=1600&q=70"><source src="https://videos.pexels.com/video-files/10148844/10148844-hd_1920_1080_30fps.mp4" type="video/mp4"></video>
+ <video id="hv" muted loop playsinline preload="none" poster="https://images.unsplash.com/photo-1784105992783-a48345381a78?auto=format&fit=crop&w=900&q=60"></video>
  <canvas id="sky" aria-hidden="true"></canvas>
  <div class="moon" id="moon" aria-hidden="true"><div class="shade"></div></div>
  <div class="wrap">
@@ -263,10 +264,10 @@ footer a{color:var(--lilac)}
  <div class="wrap">
   <div class="head reveal"><div><div class="eyebrow">Signature treatments</div><h2 style="margin-top:18px">Made for <i>slowing down.</i></h2></div><p>Every treatment begins with a pause: warm lavender, low light and nowhere else to be. Hover to read more.</p></div>
   <div class="tgrid">
-   <a class="tc reveal" href="https://lavendermoonspa.glossgenius.com" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1696841212541-449ca29397cc?auto=format&fit=crop&w=700&q=72" alt="Warm stones resting on a back during massage" loading="lazy"><span class="frame"></span><div class="in"><div class="pr">From $65 · 30 min +</div><h3>Serenity Massage</h3><p>A slow, soothing full-body massage to quiet the nervous system and melt the week away.</p></div></a>
-   <a class="tc reveal" href="https://lavendermoonspa.glossgenius.com" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1597010804526-2fcb8a09865b?auto=format&fit=crop&w=700&q=72" alt="Massage stones and a candle on lavender fabric" loading="lazy"><span class="frame"></span><div class="in"><div class="pr">From $65 · 30 min +</div><h3>Therapeutic Fusion</h3><p>Deeper, focused work blended with relaxation, for the shoulders, back and places that hold on.</p></div></a>
-   <a class="tc reveal" href="https://lavendermoonspa.glossgenius.com" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1563865436914-44ee14a35e4b?auto=format&fit=crop&w=700&q=72" alt="Bundles of dried lavender" loading="lazy"><span class="frame"></span><div class="in"><div class="pr">From $55 · 30 min +</div><h3>Anoint: Scalp Ritual</h3><p>A soothing scalp ritual with warm oils and slow hands. The quietest half hour of your week.</p></div></a>
-   <a class="tc reveal" href="https://lavendermoonspa.glossgenius.com" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1745192903224-908038389015?auto=format&fit=crop&w=700&q=72" alt="Crystals hanging in a sunny boutique" loading="lazy"><span class="frame"></span><div class="in"><div class="pr">From $55 · 30 min +</div><h3>Harmony: Reflexology &amp; Crystals</h3><p>Reflexology for the feet, with crystals placed to ground and balance you.</p></div></a>
+   <a class="tc reveal" href="https://lavendermoonspa.glossgenius.com" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1696841212541-449ca29397cc?auto=format&fit=crop&q=60&w=600" srcset="https://images.unsplash.com/photo-1696841212541-449ca29397cc?auto=format&fit=crop&q=60&w=400 400w, https://images.unsplash.com/photo-1696841212541-449ca29397cc?auto=format&fit=crop&q=60&w=700 700w, https://images.unsplash.com/photo-1696841212541-449ca29397cc?auto=format&fit=crop&q=60&w=1000 1000w" sizes="(max-width:600px) 50vw, 30vw" alt="Warm stones resting on a back during massage" loading="lazy"><span class="frame"></span><div class="in"><div class="pr">From $65 · 30 min +</div><h3>Serenity Massage</h3><p>A slow, soothing full-body massage to quiet the nervous system and melt the week away.</p></div></a>
+   <a class="tc reveal" href="https://lavendermoonspa.glossgenius.com" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1597010804526-2fcb8a09865b?auto=format&fit=crop&q=60&w=600" srcset="https://images.unsplash.com/photo-1597010804526-2fcb8a09865b?auto=format&fit=crop&q=60&w=400 400w, https://images.unsplash.com/photo-1597010804526-2fcb8a09865b?auto=format&fit=crop&q=60&w=700 700w, https://images.unsplash.com/photo-1597010804526-2fcb8a09865b?auto=format&fit=crop&q=60&w=1000 1000w" sizes="(max-width:600px) 50vw, 30vw" alt="Massage stones and a candle on lavender fabric" loading="lazy"><span class="frame"></span><div class="in"><div class="pr">From $65 · 30 min +</div><h3>Therapeutic Fusion</h3><p>Deeper, focused work blended with relaxation, for the shoulders, back and places that hold on.</p></div></a>
+   <a class="tc reveal" href="https://lavendermoonspa.glossgenius.com" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1563865436914-44ee14a35e4b?auto=format&fit=crop&q=60&w=600" srcset="https://images.unsplash.com/photo-1563865436914-44ee14a35e4b?auto=format&fit=crop&q=60&w=400 400w, https://images.unsplash.com/photo-1563865436914-44ee14a35e4b?auto=format&fit=crop&q=60&w=700 700w, https://images.unsplash.com/photo-1563865436914-44ee14a35e4b?auto=format&fit=crop&q=60&w=1000 1000w" sizes="(max-width:600px) 50vw, 30vw" alt="Bundles of dried lavender" loading="lazy"><span class="frame"></span><div class="in"><div class="pr">From $55 · 30 min +</div><h3>Anoint: Scalp Ritual</h3><p>A soothing scalp ritual with warm oils and slow hands. The quietest half hour of your week.</p></div></a>
+   <a class="tc reveal" href="https://lavendermoonspa.glossgenius.com" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1745192903224-908038389015?auto=format&fit=crop&q=60&w=600" srcset="https://images.unsplash.com/photo-1745192903224-908038389015?auto=format&fit=crop&q=60&w=400 400w, https://images.unsplash.com/photo-1745192903224-908038389015?auto=format&fit=crop&q=60&w=700 700w, https://images.unsplash.com/photo-1745192903224-908038389015?auto=format&fit=crop&q=60&w=1000 1000w" sizes="(max-width:600px) 50vw, 30vw" alt="Crystals hanging in a sunny boutique" loading="lazy"><span class="frame"></span><div class="in"><div class="pr">From $55 · 30 min +</div><h3>Harmony: Reflexology &amp; Crystals</h3><p>Reflexology for the feet, with crystals placed to ground and balance you.</p></div></a>
   </div>
   <div class="days reveal">
    <div><div class="eyebrow">Spa days &amp; more</div><h3 style="margin-top:14px">Make it a <i>whole day.</i></h3></div>
@@ -292,11 +293,11 @@ footer a{color:var(--lilac)}
  <div class="wrap">
   <div class="reveal"><div class="eyebrow">The Shoppe</div><h2 style="margin-top:18px">Bring the <i>magic</i> home.</h2><p class="sub">Our boutique is a little world of its own: a wall of loose-leaf teas, crystals, books and soft things for slow days.</p></div>
   <div class="shelf">
-   <div class="sh reveal"><img src="https://images.unsplash.com/photo-1788622830025-dafadf336b20?auto=format&fit=crop&w=1000&q=72" alt="Jars of loose-leaf tea on shelves" loading="lazy"><div class="in"><h3>The tea wall</h3><p>Loose-leaf blends for calm, sleep and slow mornings. Smell before you choose.</p></div></div>
-   <div class="sh reveal"><img src="https://images.unsplash.com/photo-1745192903676-3e8bc796e636?auto=format&fit=crop&w=700&q=72" alt="Crystals and jewellery on display" loading="lazy"><div class="in"><h3>Crystals</h3><p>Amethyst, quartz and stones to hold.</p></div></div>
-   <div class="sh reveal"><img src="https://images.unsplash.com/photo-1694144167581-8bc49479f6b7?auto=format&fit=crop&w=700&q=72" alt="Tarot cards beside a candle" loading="lazy"><div class="in"><h3>Books &amp; tarot</h3><p>For curious minds and quiet evenings.</p></div></div>
-   <div class="sh reveal"><img src="https://images.unsplash.com/photo-1788963704657-ed5bf1064976?auto=format&fit=crop&w=700&q=72" alt="Dried rose petal tea" loading="lazy"><div class="in"><h3>Rituals to take home</h3><p>Bath soaks, candles and botanicals.</p></div></div>
-   <div class="sh reveal"><img src="https://images.unsplash.com/photo-1767210557310-db193f9e3a81?auto=format&fit=crop&w=700&q=72" alt="Crystal pendulums" loading="lazy"><div class="in"><h3>Clothing &amp; gifts</h3><p>Something soft, something mystical.</p></div></div>
+   <div class="sh reveal"><img src="https://images.unsplash.com/photo-1788622830025-dafadf336b20?auto=format&fit=crop&q=60&w=600" srcset="https://images.unsplash.com/photo-1788622830025-dafadf336b20?auto=format&fit=crop&q=60&w=400 400w, https://images.unsplash.com/photo-1788622830025-dafadf336b20?auto=format&fit=crop&q=60&w=700 700w, https://images.unsplash.com/photo-1788622830025-dafadf336b20?auto=format&fit=crop&q=60&w=1000 1000w" sizes="(max-width:900px) 100vw, 45vw" alt="Jars of loose-leaf tea on shelves" loading="lazy"><div class="in"><h3>The tea wall</h3><p>Loose-leaf blends for calm, sleep and slow mornings. Smell before you choose.</p></div></div>
+   <div class="sh reveal"><img src="https://images.unsplash.com/photo-1745192903676-3e8bc796e636?auto=format&fit=crop&q=60&w=600" srcset="https://images.unsplash.com/photo-1745192903676-3e8bc796e636?auto=format&fit=crop&q=60&w=400 400w, https://images.unsplash.com/photo-1745192903676-3e8bc796e636?auto=format&fit=crop&q=60&w=700 700w, https://images.unsplash.com/photo-1745192903676-3e8bc796e636?auto=format&fit=crop&q=60&w=1000 1000w" sizes="(max-width:600px) 50vw, 30vw" alt="Crystals and jewellery on display" loading="lazy"><div class="in"><h3>Crystals</h3><p>Amethyst, quartz and stones to hold.</p></div></div>
+   <div class="sh reveal"><img src="https://images.unsplash.com/photo-1694144167581-8bc49479f6b7?auto=format&fit=crop&q=60&w=600" srcset="https://images.unsplash.com/photo-1694144167581-8bc49479f6b7?auto=format&fit=crop&q=60&w=400 400w, https://images.unsplash.com/photo-1694144167581-8bc49479f6b7?auto=format&fit=crop&q=60&w=700 700w, https://images.unsplash.com/photo-1694144167581-8bc49479f6b7?auto=format&fit=crop&q=60&w=1000 1000w" sizes="(max-width:600px) 50vw, 30vw" alt="Tarot cards beside a candle" loading="lazy"><div class="in"><h3>Books &amp; tarot</h3><p>For curious minds and quiet evenings.</p></div></div>
+   <div class="sh reveal"><img src="https://images.unsplash.com/photo-1788963704657-ed5bf1064976?auto=format&fit=crop&q=60&w=600" srcset="https://images.unsplash.com/photo-1788963704657-ed5bf1064976?auto=format&fit=crop&q=60&w=400 400w, https://images.unsplash.com/photo-1788963704657-ed5bf1064976?auto=format&fit=crop&q=60&w=700 700w, https://images.unsplash.com/photo-1788963704657-ed5bf1064976?auto=format&fit=crop&q=60&w=1000 1000w" sizes="(max-width:600px) 50vw, 30vw" alt="Dried rose petal tea" loading="lazy"><div class="in"><h3>Rituals to take home</h3><p>Bath soaks, candles and botanicals.</p></div></div>
+   <div class="sh reveal"><img src="https://images.unsplash.com/photo-1767210557310-db193f9e3a81?auto=format&fit=crop&q=60&w=600" srcset="https://images.unsplash.com/photo-1767210557310-db193f9e3a81?auto=format&fit=crop&q=60&w=400 400w, https://images.unsplash.com/photo-1767210557310-db193f9e3a81?auto=format&fit=crop&q=60&w=700 700w, https://images.unsplash.com/photo-1767210557310-db193f9e3a81?auto=format&fit=crop&q=60&w=1000 1000w" sizes="(max-width:600px) 50vw, 30vw" alt="Crystal pendulums" loading="lazy"><div class="in"><h3>Clothing &amp; gifts</h3><p>Something soft, something mystical.</p></div></div>
   </div>
   <div class="gift reveal"><div><h3>Give the gift of <i>exhale.</i></h3><p>A treatment, a spa day or a Shoppe treat, wrapped for someone you love.</p></div><a class="btn fill" href="https://lavendermoonspa.glossgenius.com" target="_blank" rel="noopener">Gift a treatment</a></div>
  </div>
@@ -337,12 +338,12 @@ footer a{color:var(--lilac)}
 
 <div class="stick" id="stick"><span>☾ Lavender Moon · Lakeport</span><a class="btn fill" href="https://lavendermoonspa.glossgenius.com" target="_blank" rel="noopener">Book now</a></div>
 <button class="snd" id="snd" type="button" aria-pressed="true"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="sndT">Sound on</span></button>
-<audio id="bgm" src="moon-calm.mp3" loop preload="auto"></audio>
+<audio id="bgm" loop preload="none"></audio>
 <canvas id="buds" aria-hidden="true"></canvas>
 
 <script>
 (()=>{
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const DPR=Math.min(devicePixelRatio||1,innerWidth<820?1:1.5),PHONE=innerWidth<820;
 const U=(id,w=1000)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
@@ -387,7 +388,7 @@ function drawPhase(cv,i){const c=cv.getContext('2d'),W=192,r=78;c.clearRect(0,0,
  c.restore()}
 let ac;function chime(f){if(RM||!window.__snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.08,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+2.2);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+2.3)}catch(e){}}
 function pick(i,user){const r=R[i];[...phases.children].forEach((b,k)=>b.classList.toggle('on',k===i));
- const img=document.getElementById('rImg');img.style.opacity=0;setTimeout(()=>{img.src=U(r.img,1000);img.alt=r.eye;img.onload=()=>img.style.opacity=1},user?250:0);
+ const img=document.getElementById('rImg');img.style.opacity=0;setTimeout(()=>{img.src=U(r.img,PHONE?600:900);img.alt=r.eye;img.onload=()=>img.style.opacity=1},user?250:0);
  document.getElementById('rEye').textContent=r.eye;document.getElementById('rTitle').innerHTML=r.t;document.getElementById('rText').textContent=r.p;
  document.getElementById('rList').innerHTML=r.l.map(([a,b])=>`<li><span>${a}</span><span>${b==='book'?'book online':b}</span></li>`).join('');
  if(user)chime([392,440,523.25,587.33][i])}
@@ -421,34 +422,37 @@ show(12);
 
 // HERO sky: stars + drifting lavender buds
 const sky=document.getElementById('sky'),sc=sky.getContext('2d');let SW,SH,stars=[];
-function rs(){SW=sky.width=hero.offsetWidth*devicePixelRatio;SH=sky.height=hero.offsetHeight*devicePixelRatio;stars=Array.from({length:Math.round(SW*SH/9000)},()=>({x:Math.random()*SW,y:Math.random()*SH*.75,r:Math.random()*1.4+.3,p:Math.random()*6}))}
+function rs(){SW=sky.width=hero.offsetWidth*DPR;SH=sky.height=hero.offsetHeight*DPR;stars=Array.from({length:Math.round(SW*SH/(PHONE?14000:9000))},()=>({x:Math.random()*SW,y:Math.random()*SH*.75,r:Math.random()*1.4+.3,p:Math.random()*6}))}
 rs();addEventListener('resize',rs);
 const bc=document.getElementById('buds'),bx=bc.getContext('2d');let BW,BH,buds=[],mx=-999,my=-999;
-function rb(){BW=bc.width=innerWidth*devicePixelRatio;BH=bc.height=innerHeight*devicePixelRatio;buds=Array.from({length:innerWidth<600?10:18},()=>nb(true))}
-function nb(any){return{x:Math.random()*BW,y:any?Math.random()*BH:-20,vx:(Math.random()-.5)*.3,vy:Math.random()*.5+.35,a:Math.random()*6.28,va:(Math.random()-.5)*.02,s:(Math.random()*.6+.6)*devicePixelRatio,o:Math.random()*.25+.15}}
-rb();addEventListener('resize',rb);addEventListener('mousemove',e=>{mx=e.clientX*devicePixelRatio;my=e.clientY*devicePixelRatio});
+function rb(){BW=bc.width=innerWidth*DPR;BH=bc.height=innerHeight*DPR;buds=Array.from({length:PHONE?6:16},()=>nb(true))}
+function nb(any){return{x:Math.random()*BW,y:any?Math.random()*BH:-20,vx:(Math.random()-.5)*.3,vy:Math.random()*.5+.35,a:Math.random()*6.28,va:(Math.random()-.5)*.02,s:(Math.random()*.6+.6)*DPR,o:Math.random()*.25+.15}}
+rb();addEventListener('resize',rb);addEventListener('mousemove',e=>{mx=e.clientX*DPR;my=e.clientY*DPR});
 function bud(b){bx.save();bx.translate(b.x,b.y);bx.rotate(b.a);bx.globalAlpha=b.o;bx.strokeStyle='#8e7ab8';bx.lineWidth=1.2*b.s;bx.beginPath();bx.moveTo(0,-14*b.s);bx.lineTo(0,14*b.s);bx.stroke();
  for(let k=0;k<5;k++){const yy=-12*b.s+k*5*b.s;bx.fillStyle=k%2?'#b8a2e0':'#9d86cc';bx.beginPath();bx.ellipse(-2.6*b.s,yy,2.4*b.s,3.6*b.s,-.5,0,7);bx.fill();bx.beginPath();bx.ellipse(2.6*b.s,yy+2*b.s,2.4*b.s,3.6*b.s,.5,0,7);bx.fill()}bx.restore()}
 let tt=0,heroVis=true;new IntersectionObserver(es=>heroVis=es[0].isIntersecting).observe(hero);
-function loop(){tt+=.016;
- if(heroVis){sc.clearRect(0,0,SW,SH);for(const s of stars){sc.globalAlpha=.35+.45*Math.sin(tt*1.3+s.p);sc.fillStyle='#f3edff';sc.beginPath();sc.arc(s.x,s.y,s.r*devicePixelRatio,0,7);sc.fill()}sc.globalAlpha=1}
+let lastF=0;function loop(ts){if(PHONE&&ts-lastF<33){requestAnimationFrame(loop);return}lastF=ts;tt+=PHONE?.032:.016;
+ if(heroVis){sc.clearRect(0,0,SW,SH);for(const s of stars){sc.globalAlpha=.35+.45*Math.sin(tt*1.3+s.p);sc.fillStyle='#f3edff';sc.beginPath();sc.arc(s.x,s.y,s.r*DPR,0,7);sc.fill()}sc.globalAlpha=1}
  bx.clearRect(0,0,BW,BH);
- for(const b of buds){const dx=b.x-mx,dy=b.y-my,dd=dx*dx+dy*dy;if(dd<(140*devicePixelRatio)**2){const f=1-Math.sqrt(dd)/(140*devicePixelRatio);b.vx+=dx/Math.sqrt(dd+1)*f*.4;b.vy+=dy/Math.sqrt(dd+1)*f*.2;b.va+=f*.01}
+ for(const b of buds){const dx=b.x-mx,dy=b.y-my,dd=dx*dx+dy*dy;if(dd<(140*DPR)**2){const f=1-Math.sqrt(dd)/(140*DPR);b.vx+=dx/Math.sqrt(dd+1)*f*.4;b.vy+=dy/Math.sqrt(dd+1)*f*.2;b.va+=f*.01}
   b.vx*=.98;b.vx+=Math.sin(tt+b.y*.002)*.006;b.vy=Math.max(.3,b.vy*.99);b.x+=b.vx;b.y+=b.vy;b.a+=b.va;b.va*=.99;if(b.y>BH+30||b.x<-40||b.x>BW+40)Object.assign(b,nb(false));bud(b)}
  requestAnimationFrame(loop)}
-if(!RM)loop();
+if(!RM)requestAnimationFrame(loop);
 // background music: on by default (starts on first tap/click/key if the browser blocks autoplay)
 const bgm=document.getElementById('bgm'),sb=document.getElementById('snd'),sT=document.getElementById('sndT');let want=true,fadeT;window.__snd=true;
 function fade(to){clearInterval(fadeT);fadeT=setInterval(()=>{const v=bgm.volume+(to>bgm.volume?.02:-.03);bgm.volume=Math.max(0,Math.min(.55,v));if(Math.abs(bgm.volume-to)<.03){bgm.volume=to;clearInterval(fadeT);if(to===0)bgm.pause()}},60)}
-function start(){if(!want)return;bgm.volume=0;const p=bgm.play();if(p)p.then(()=>{sb.classList.add('playing');fade(.5);off()}).catch(()=>{})}
+function start(){if(!want)return;if(!bgm.src)bgm.src='moon-calm.mp3';bgm.volume=0;const p=bgm.play();if(p)p.then(()=>{sb.classList.add('playing');fade(.5);off()}).catch(()=>{})}
 function ui(){sb.classList.toggle('off',!want);sb.setAttribute('aria-pressed',want);sT.textContent=want?'Sound on':'Sound off';window.__snd=want}
 const kick=()=>start();const evs=['pointerdown','keydown','touchstart'];function off(){evs.forEach(e=>removeEventListener(e,kick,true))}
 evs.forEach(e=>addEventListener(e,kick,{capture:true,passive:true}));
 sb.addEventListener('click',e=>{e.stopPropagation();want=!want;ui();if(want){start()}else{sb.classList.remove('playing');fade(0)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){bgm.pause()}else if(want&&sb.classList.contains('playing')){bgm.play().catch(()=>{})}});
 ui();start();
-// pause video offscreen
-const v=hero.querySelector('video');new IntersectionObserver(es=>{if(es[0].isIntersecting){const p=v.play();p&&p.catch(()=>{})}else v.pause()}).observe(v);
+// hero video: small file on phones / slow connections, HD-lite on desktop, loaded after the page
+const v=document.getElementById('hv');const slow=navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||''));
+function loadVid(){if(slow||RM)return;v.src=PHONE?'https://videos.pexels.com/video-files/10148844/10148844-sd_640_360_30fps.mp4':'https://videos.pexels.com/video-files/10148844/10148844-hd_1280_720_30fps.mp4';v.preload='auto';const p=v.play();p&&p.catch(()=>{})}
+if(document.readyState==='complete')setTimeout(loadVid,300);else addEventListener('load',()=>setTimeout(loadVid,300));
+// pause video offscreennew IntersectionObserver(es=>{if(es[0].isIntersecting){if(!v.src)return;const p=v.play();p&&p.catch(()=>{})}else v.pause()}).observe(v);
 // touch: tap treatment cards to open text
 if(matchMedia('(hover:none)').matches)document.querySelectorAll('.tc').forEach(c=>c.addEventListener('click',e=>{if(!c.classList.contains('open')){e.preventDefault();c.classList.add('open')}}));
 })();
