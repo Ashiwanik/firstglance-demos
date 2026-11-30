@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Held Within Retreats · Mother & Child Retreats in Tenerife (redesign concept)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#F5EADC;--paper:#FBF6EF;--clay:#C46A4A;--clay2:#A9533A;--ocean:#1E3A4C;--deep:#132836;--sage:#8DA48A;--gold:#E8A45A;--ink:#2B2420;--mut:#6E6259;--serif:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg,canvas{display:block}a{color:inherit}
+.concept{background:var(--deep);color:#f3dcc8;font:500 12px var(--sans);text-align:center;padding:8px 14px}.concept b{color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+.eyebrow{font:700 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--clay)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.05}
+h2{font-size:clamp(36px,5vw,62px)}h2 em,h1 em{font-style:italic;color:var(--clay)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;cursor:pointer;border:0;background:var(--clay);color:#fff;transition:transform .5s cubic-bezier(.16,1,.3,1),background .3s}
+.btn:hover{background:var(--clay2)}.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(6px)}
+nav{position:fixed;left:0;right:0;top:34px;z-index:40;transition:background .4s,top .4s,box-shadow .4s}
+nav.solid{top:0;background:rgba(251,246,239,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:var(--serif);font-size:22px;transition:color .4s}
+nav.solid .logo{color:var(--ink)}
+.logo svg{width:34px;height:34px}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px;font-weight:600}nav ul a{text-decoration:none;color:rgba(255,255,255,.85)}nav.solid ul a{color:var(--mut)}nav ul a:hover{color:var(--gold)}
+@media(max-width:860px){nav ul{display:none}}
+/* HERO */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#f0b27a}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .copy{position:absolute;left:0;right:0;bottom:0;padding:0 0 14vh;color:#fff;background:linear-gradient(transparent,rgba(30,20,30,.35) 45%,rgba(20,15,25,.55))}
+.hero h1 em{color:#ffd9a8}.hero p{text-shadow:0 1px 12px rgba(0,0,0,.25)}
+.hero h1{font-size:clamp(46px,7.4vw,104px);max-width:900px}
+.hero p{font-size:19px;max-width:560px;margin:18px 0 28px;opacity:.95}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.sound{position:absolute;right:22px;bottom:22px;z-index:5;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:9px 15px;font:600 13px var(--sans);cursor:pointer;backdrop-filter:blur(6px)}
+.scrollhint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:#fff;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+/* SPLIT */
+section{padding:110px 0}
+.split .head{text-align:center;max-width:760px;margin:0 auto}
+.toggle{display:inline-flex;margin:34px auto 0;background:#efe1d1;border-radius:999px;padding:6px;position:relative}
+.toggle button{position:relative;z-index:1;border:0;background:none;padding:13px 26px;font:600 15px var(--sans);color:var(--mut);cursor:pointer;border-radius:999px;transition:color .4s}
+.toggle button.on{color:#fff}
+.toggle .pill{position:absolute;top:6px;bottom:6px;left:6px;border-radius:999px;background:var(--clay);transition:transform .6s cubic-bezier(.16,1,.3,1),width .6s cubic-bezier(.16,1,.3,1)}
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.pcard{border-radius:26px;padding:30px;background:#fff;border:1px solid rgba(0,0,0,.06);min-height:250px;box-shadow:0 24px 50px -36px rgba(80,40,20,.35);transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .5s}
+.pcard .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--sand);font-size:26px;margin-bottom:20px}
+.pcard h3{font-size:26px;margin-bottom:8px}.pcard p{color:var(--mut);font-size:15.5px}
+.panels.swap .pcard{opacity:0;transform:translateY(18px) scale(.98)}
+@media(max-width:860px){.panels{grid-template-columns:1fr}}
+/* FIVE SEATS */
+.five{background:var(--deep);color:#f3e7da;position:relative;overflow:hidden}
+.five .grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.five .eyebrow{color:var(--gold)}.five h2 em{color:var(--gold)}
+.five p.l{color:#c9b9a8;margin:18px 0 24px;max-width:470px}
+.circle{position:relative;aspect-ratio:1;max-width:520px;margin:0 auto;width:100%}
+.circle svg{width:100%;height:100%}
+.seat{cursor:pointer}.seat circle.ring{transition:all .4s}
+.seat:hover circle.ring{stroke:var(--gold);stroke-width:3}
+.seat.taken circle.ring{fill:#2f4c5e}
+.seat.mine circle.ring{fill:var(--clay);stroke:var(--gold)}
+.seatinfo{margin-top:18px;min-height:56px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:15px}
+@media(max-width:860px){.five .grid{grid-template-columns:1fr}}
+/* DAY */
+.day{position:relative;height:340vh;background:var(--paper)}
+.day .stick{position:sticky;top:0;height:100vh;overflow:hidden}
+#daysky{position:absolute;inset:0;width:100%;height:100%}
+.day .moment{position:absolute;left:0;right:0;bottom:12vh;text-align:center;color:#fff;padding:0 24px;text-shadow:0 2px 24px rgba(0,0,0,.3)}
+.day .moment .t{font:700 13px var(--sans);letter-spacing:.24em;text-transform:uppercase;opacity:.9}
+.day .moment h3{font-size:clamp(34px,5vw,60px);margin:10px 0}
+.day .moment p{max-width:560px;margin:0 auto;font-size:18px;opacity:.95}
+.day .dots{position:absolute;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.day .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4);transition:.3s}.day .dots i.on{background:#fff;transform:scale(1.4)}
+/* ISLAND */
+.island .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.map{position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(#cfe5ea,#a9d0d9);aspect-ratio:1.25;box-shadow:0 40px 80px -50px rgba(20,40,60,.5)}
+.map svg{width:100%;height:100%}
+.hot{cursor:pointer}.hot circle.p{fill:var(--clay);stroke:#fff;stroke-width:3;transition:r .3s}
+.hot .pulse{fill:none;stroke:var(--clay);stroke-width:2;animation:pulse 2.4s infinite}
+@keyframes pulse{from{r:10;opacity:.9}to{r:28;opacity:0}}
+.hot.on circle.p{fill:var(--ocean)}
+.placecard{border-radius:24px;background:#fff;padding:30px;border:1px solid rgba(0,0,0,.06);min-height:260px;box-shadow:0 24px 50px -36px rgba(80,40,20,.35)}
+.placecard .big{font-size:44px}.placecard h3{font-size:32px;margin:10px 0}.placecard p{color:var(--mut)}
+@media(max-width:860px){.island .grid{grid-template-columns:1fr}}
+/* FOUNDERS */
+.founders{background:var(--sand)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px}
+.f{background:var(--paper);border-radius:28px;padding:30px;display:flex;gap:22px;align-items:center}
+.f .ph{width:120px;height:150px;border-radius:70px 70px 20px 20px;flex:none;display:grid;place-items:center;font:500 44px var(--serif);color:#fff;position:relative;overflow:hidden}
+.f .ph small{position:absolute;bottom:8px;font:600 10px var(--sans);letter-spacing:.1em;opacity:.8}
+.f h3{font-size:28px}.f p{color:var(--mut);font-size:15.5px;margin-top:6px}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr}.f{flex-direction:column;text-align:center}}
+/* CALL */
+.call{background:linear-gradient(160deg,#f3d2b3,#e9a882 60%,#c46a4a);color:#fff}
+.call .grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.call .eyebrow{color:#fff}.call h2 em{color:#fff;opacity:.9}
+.form{background:rgba(255,255,255,.95);color:var(--ink);border-radius:28px;padding:30px;box-shadow:0 40px 80px -40px rgba(80,30,10,.6)}
+.form label{display:block;font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:16px 0 8px}.form label:first-child{margin-top:0}
+.form input,.form select{width:100%;padding:13px 15px;border-radius:12px;border:1px solid #e5d8c9;font:500 16px var(--sans);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:10px 14px;border-radius:999px;border:1px solid #e5d8c9;background:#fff;cursor:pointer;font:600 14px var(--sans);color:var(--ink)}.chip.on{background:var(--clay);color:#fff;border-color:var(--clay)}
+.form .btn{width:100%;justify-content:center;margin-top:20px}
+@media(max-width:860px){.call .grid{grid-template-columns:1fr}}
+details{border-bottom:1px solid #eadccc;padding:20px 0}summary{cursor:pointer;font:400 23px var(--serif);list-style:none;display:flex;justify-content:space-between}summary:after{content:"+";color:var(--clay)}details[open] summary:after{content:"–"}details p{color:var(--mut);margin-top:8px;max-width:760px}
+footer{background:var(--deep);color:#c9b9a8;padding:56px 0 40px;font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer b{color:#fff;font:400 24px var(--serif)}
+/* motion */
+.split2 .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .12em 0;margin:0 -.06em -.12em 0}
+.split2 .wi{display:inline-block;transform:translate3d(0,108%,0) rotate(4deg);transition:transform 1.2s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d)*65ms + .05s)}
+.split2.shown .wi{transform:none}
+.reveal{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1),filter 1s;transition-delay:.2s}.reveal.shown{opacity:1;transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){.split2 .wi,.reveal{transform:none!important;opacity:1!important;filter:none!important;transition:none!important}}
+</style></head>
+<body>
+<div class="concept"><b>Redesign concept</b> for Held Within Retreats · made by FirstGlance Studio · not the official website</div>
+<nav id="nav"><div class="wrap">
+ <a class="logo" href="#top"><svg viewBox="0 0 40 40" fill="none"><path d="M20 6c6 8 9 13 9 18a9 9 0 0 1-18 0c0-5 3-10 9-18Z" stroke="currentColor" stroke-width="1.6"/><path d="M14 27c2 3 4 4 6 4s4-1 6-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="22" r="3" stroke="currentColor" stroke-width="1.6"/></svg>Held Within</a>
+ <ul><li><a href="#retreat">The Retreat</a></li><li><a href="#day">A Day</a></li><li><a href="#island">Tenerife</a></li><li><a href="#us">Kayleigh & Ellie</a></li><li><a href="#call">Connect</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top">
+ <canvas id="sky" aria-label="Animated sunset over the Atlantic in Tenerife"></canvas>
+ <div class="copy"><div class="wrap">
+  <div class="eyebrow reveal" style="color:#fff">Mother &amp; Child Retreats · Tenerife · 2027</div>
+  <h1 class="split2" style="margin-top:14px">Motherhood was never meant to be done <em>alone.</em></h1>
+  <p class="reveal">A sanctuary for just five mothers and their children, to slow down, reconnect and be truly held.</p>
+  <div class="row reveal"><a class="btn" href="#call">Book a connection call →</a><a class="btn ghost" href="#retreat">Explore the retreat</a></div>
+ </div></div>
+ <button class="sound" id="snd">🌊 Hear the ocean</button>
+ <div class="scrollhint">scroll</div>
+</header>
+
+<section class="split" id="retreat"><div class="wrap">
+ <div class="head"><div class="eyebrow reveal">Two worlds, one retreat</div><h2 class="split2" style="margin-top:14px">While they <em>play,</em> you get to <em>receive.</em></h2>
+ <div class="toggle reveal" id="tg"><span class="pill" id="pill"></span><button class="on" data-k="you">Space for You</button><button data-k="child">Freedom for Your Child</button></div></div>
+ <div class="panels" id="panels"></div>
+</div></section>
+
+<section class="five" id="five"><div class="wrap grid">
+ <div>
+  <div class="eyebrow reveal">An intimate circle</div>
+  <h2 class="split2" style="margin-top:14px">Only <em>five</em> mothers. Every woman truly seen.</h2>
+  <p class="l reveal">We keep each retreat small on purpose, so every mother is held and every child is known by name. Tap a seat to hold your place in the 2027 circle.</p>
+  <div class="seatinfo reveal" id="seatinfo">🕯️ 5 seats around the fire. Choose one to begin.</div>
+ </div>
+ <div class="circle reveal"><svg viewBox="0 0 400 400" id="ring"></svg></div>
+</div></section>
+
+<section class="day" id="day"><div class="stick">
+ <canvas id="daysky"></canvas>
+ <div class="moment" id="moment"><div class="t"></div><h3></h3><p></p></div>
+ <div class="dots" id="dots"></div>
+</div></section>
+
+<section class="island" id="island"><div class="wrap grid">
+ <div class="map reveal"><svg viewBox="0 0 500 400" id="mapsvg"></svg></div>
+ <div>
+  <div class="eyebrow reveal">Our home · Tenerife</div>
+  <h2 class="split2" style="margin-top:14px">An island of <em>warm sun</em> and slow days.</h2>
+  <div class="placecard reveal" id="place" style="margin-top:26px"></div>
+ </div>
+</div></section>
+
+<section class="founders" id="us"><div class="wrap">
+ <div style="max-width:720px"><div class="eyebrow reveal">Who holds the space</div><h2 class="split2" style="margin-top:14px">Two mothers who know <em>the village</em> matters.</h2></div>
+ <div class="fgrid">
+  <div class="f reveal"><div class="ph" style="background:linear-gradient(160deg,#d9906c,#a9533a)">K<small>PHOTO</small></div><div><h3>Kayleigh</h3><p>Women's circle and womb circle facilitator, psychology-minded and deeply devoted to helping women remember who they are.</p></div></div>
+  <div class="f reveal"><div class="ph" style="background:linear-gradient(160deg,#9fb59b,#5f7a5c)">E<small>PHOTO</small></div><div><h3>Ellie</h3><p>Co-founder and space holder, with a heart for Tenerife, children's freedom and the slower rhythm of island life.</p></div></div>
+ </div>
+</div></section>
+
+<section class="call" id="call"><div class="wrap grid">
+ <div>
+  <div class="eyebrow reveal">Let's connect</div>
+  <h2 class="split2" style="margin-top:14px">Start with a gentle <em>connection call.</em></h2>
+  <p class="reveal" style="margin:18px 0 0;max-width:460px;opacity:.95">No pressure, just a warm conversation to see if Held Within feels right for you and your little one.</p>
+ </div>
+ <div class="form reveal">
+  <label>Your name</label><input id="nm" placeholder="e.g. Sophie">
+  <label>Your child's age</label><div class="chips" id="age"></div>
+  <label>What are you longing for?</label><div class="chips" id="long"></div>
+  <a class="btn" id="send" href="#">Request my call →</a>
+  <p style="font-size:12px;color:var(--mut);margin-top:10px">Concept: opens an email to connect@heldwithinretreats.com</p>
+ </div>
+</div></section>
+
+<section style="padding:80px 0"><div class="wrap">
+ <details class="reveal"><summary>How many families join each retreat?</summary><p>Just five mothers and their children, so the circle stays intimate and every family is truly supported.</p></details>
+ <details class="reveal"><summary>Who looks after the children?</summary><p>Qualified, experienced practitioners hold the children's space, adapting activities to each child's needs.</p></details>
+ <details class="reveal"><summary>What does a day include?</summary><p>Women's circles, yoga, reflection time, nourishing meals and shared adventures exploring Tenerife's nature.</p></details>
+</div></section>
+
+<footer><div class="wrap"><div><b>Held Within</b><br>Mother &amp; Child Retreats · Tenerife</div><div>connect@heldwithinretreats.com<br>@heldwithinretreats</div><div>Redesign concept by <a href="https://firstglancestudio.in" style="color:var(--gold)">FirstGlance Studio</a></div></div></footer>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* nav */
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>innerHeight*.75),{passive:true});
+/* split headings + reveal */
+document.querySelectorAll('.split2').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(' ');return}const a=document.createElement('span');a.className='wm';const b=document.createElement('span');b.className='wi';b.style.setProperty('--d',i++);b.textContent=w;a.append(b);f.append(a)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(h)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.reveal,.split2').forEach(e=>io.observe(e));
+
+/* ---------- HERO: Tenerife sunset ---------- */
+const sky=document.getElementById('sky'),sx=sky.getContext('2d');let W,H,DPR=Math.min(devicePixelRatio,2);
+function size(){W=sky.clientWidth;H=sky.clientHeight;sky.width=W*DPR;sky.height=H*DPR;sx.setTransform(DPR,0,0,DPR,0,0)}size();addEventListener('resize',size);
+const birds=[...Array(7)].map((_,i)=>({x:Math.random(),y:.18+Math.random()*.18,s:.00004+Math.random()*.00005,p:Math.random()*6}));
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function teide(ctx,w,h,base,col){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,base);ctx.lineTo(w*.12,base-h*.05);ctx.lineTo(w*.32,base-h*.1);ctx.lineTo(w*.46,base-h*.24);ctx.lineTo(w*.5,base-h*.27);ctx.lineTo(w*.54,base-h*.24);ctx.lineTo(w*.7,base-h*.11);ctx.lineTo(w*.88,base-h*.06);ctx.lineTo(w,base-h*.08);ctx.lineTo(w,base+2);ctx.lineTo(0,base+2);ctx.fill()}
+function drawHero(t){const hz=H*.66,sunY=hz-H*.06+Math.sin(t*.00012)*H*.015,sunX=W*(.62+mx*.03);
+ const g=sx.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#5d6f9c');g.addColorStop(.35,'#c98a8f');g.addColorStop(.7,'#f2a56b');g.addColorStop(1,'#ffd49a');sx.fillStyle=g;sx.fillRect(0,0,W,hz);
+ const sg=sx.createRadialGradient(sunX,sunY,0,sunX,sunY,H*.5);sg.addColorStop(0,'rgba(255,240,200,.95)');sg.addColorStop(.08,'rgba(255,220,160,.7)');sg.addColorStop(.35,'rgba(255,170,110,.2)');sg.addColorStop(1,'rgba(255,170,110,0)');sx.fillStyle=sg;sx.fillRect(0,0,W,hz);
+ sx.fillStyle='#fff3d6';sx.beginPath();sx.arc(sunX,sunY,H*.045,0,7);sx.fill();
+ // soft clouds
+ for(let i=0;i<5;i++){const cx=((i*.27+t*.000006*(i+1))%1.3-.15)*W,cy=H*(.14+i*.07);sx.fillStyle='rgba(255,225,210,.18)';sx.beginPath();sx.ellipse(cx,cy,W*.16,H*.018,0,0,7);sx.fill()}
+ teide(sx,W,H*1.4,hz,'rgba(120,80,95,.55)');sx.save();sx.translate(-W*.2+mx*-20,0);teide(sx,W*1.4,H*.6,hz,'rgba(80,55,75,.7)');sx.restore();
+ // ocean
+ const og=sx.createLinearGradient(0,hz,0,H);og.addColorStop(0,'#e9a07a');og.addColorStop(.25,'#7d6a85');og.addColorStop(1,'#1e3a4c');sx.fillStyle=og;sx.fillRect(0,hz,W,H-hz);
+ for(let i=0;i<70;i++){const yy=hz+Math.pow(i/70,1.6)*(H-hz);const amp=1+i*.25;const w=(1-i/70)*W*.22+20;const xx=sunX+Math.sin(t*.0012+i*1.7)*amp*6;sx.fillStyle=`rgba(255,${200-i},${150-i},${.55*(1-i/70)})`;sx.fillRect(xx-w/2*(.4+.6*Math.abs(Math.sin(i*2.3+t*.001))),yy,w*(.4+.6*Math.abs(Math.sin(i*2.3+t*.001))),1.6)}
+ // waves lines
+ sx.strokeStyle='rgba(255,255,255,.08)';sx.lineWidth=1;for(let i=0;i<14;i++){const yy=hz+((i/14)**1.4)*(H-hz)+6;sx.beginPath();for(let x=0;x<=W;x+=20)sx.lineTo(x,yy+Math.sin(x*.012+t*.0015+i)*(1+i*.4));sx.stroke()}
+ // birds
+ sx.strokeStyle='rgba(60,40,50,.6)';sx.lineWidth=1.6;birds.forEach(b=>{b.x=(b.x+b.s*16)%1.1;const bx=b.x*W,by=b.y*H+Math.sin(t*.002+b.p)*6,f=Math.sin(t*.008+b.p)*5;sx.beginPath();sx.moveTo(bx-8,by-f);sx.quadraticCurveTo(bx-3,by-3,bx,by);sx.quadraticCurveTo(bx+3,by-3,bx+8,by-f);sx.stroke()});
+ // mother & child silhouettes on shore
+ const sh=H*.92,cx2=W*(innerWidth<760?.82:.8)+mx*10;sx.fillStyle='#14232e';sx.beginPath();sx.moveTo(0,H);sx.lineTo(0,sh);sx.quadraticCurveTo(W*.3,sh-H*.035,W*.55,sh+H*.02);sx.quadraticCurveTo(W*.8,sh+H*.05,W,sh+H*.01);sx.lineTo(W,H);sx.fill();
+ const s=H/900;sx.save();sx.translate(cx2,sh-6*s);sx.scale(s,s);sx.fillStyle='#14232e';
+ sx.beginPath();sx.arc(0,-150,14,0,7);sx.fill();sx.beginPath();sx.moveTo(-14,-134);sx.quadraticCurveTo(-22,-80,-20,-20);sx.lineTo(-6,0);sx.lineTo(6,0);sx.lineTo(18,-20);sx.quadraticCurveTo(20,-80,14,-134);sx.fill();
+ sx.lineWidth=7;sx.strokeStyle='#14232e';sx.lineCap='round';sx.beginPath();sx.moveTo(12,-110);sx.quadraticCurveTo(30,-80,40,-70);sx.stroke();
+ sx.beginPath();sx.arc(52,-92,10,0,7);sx.fill();sx.beginPath();sx.moveTo(44,-80);sx.quadraticCurveTo(40,-40,46,0);sx.lineTo(60,0);sx.quadraticCurveTo(64,-40,60,-80);sx.fill();sx.restore()}
+let heroVis=true;new IntersectionObserver(e=>heroVis=e[0].isIntersecting).observe(sky);
+(function loop(t){requestAnimationFrame(loop);if(heroVis)drawHero(reduce?0:t)})(0);
+
+/* ocean sound (WebAudio, user-started) */
+let ac,on=false,gn;document.getElementById('snd').onclick=e=>{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const len=ac.sampleRate*4,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);let b=0;for(let i=0;i<len;i++){b=.98*b+.02*(Math.random()*2-1);d[i]=b*3}const src=ac.createBufferSource();src.buffer=buf;src.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;gn=ac.createGain();gn.gain.value=0;const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.12;lg.gain.value=.18;lfo.connect(lg);lg.connect(gn.gain);src.connect(lp);lp.connect(gn);gn.connect(ac.destination);src.start();lfo.start()}on=!on;gn.gain.cancelScheduledValues(ac.currentTime);gn.gain.setTargetAtTime(on?.28:0,ac.currentTime,.6);e.target.textContent=on?'🔇 Quiet the ocean':'🌊 Hear the ocean'};
+
+/* ---------- toggle panels ---------- */
+const P={you:[['🌿','Reconnect with yourself','Women\'s circles, yoga and quiet time to remember who you are beneath the to-do lists.'],['🤍','Be held by women','Build real connection with a small circle of mothers who understand.'],['🍃','Rest & nourishment','Nourishing meals, slow mornings and space to finally receive.']],
+child:[['🌊','Connect with nature','Beaches, forests and island adventures, outdoors every single day.'],['🎨','Create & express','Free play, art and creativity, held by qualified, experienced practitioners.'],['☀️','Confidence through play','Activities adapted to each child, so they feel safe, seen and free.']]};
+const panels=document.getElementById('panels'),pill=document.getElementById('pill'),tg=document.getElementById('tg');
+function renderP(k){panels.innerHTML=P[k].map(([i,h,p])=>`<div class="pcard"><div class="ic">${i}</div><h3>${h}</h3><p>${p}</p></div>`).join('')}
+function setPill(b){pill.style.width=b.offsetWidth+'px';pill.style.transform=`translateX(${b.offsetLeft-6}px)`}
+renderP('you');requestAnimationFrame(()=>setPill(tg.querySelector('.on')));addEventListener('resize',()=>setPill(tg.querySelector('.on')));
+tg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('on'))return;tg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));setPill(b);panels.classList.add('swap');setTimeout(()=>{renderP(b.dataset.k);requestAnimationFrame(()=>panels.classList.remove('swap'))},380)});
+
+/* ---------- five seats ---------- */
+const ring=document.getElementById('ring');const names=['East · by the sunrise','South · facing the sea','West · under the stars','North · near Teide','The seat by the fire'];
+let seats='';for(let i=0;i<5;i++){const a=-Math.PI/2+i*2*Math.PI/5,x=200+Math.cos(a)*130,y=200+Math.sin(a)*130;seats+=`<g class="seat" data-i="${i}" transform="translate(${x} ${y})"><circle class="ring" r="30" fill="#24404f" stroke="#e8a45a" stroke-opacity=".6" stroke-width="2"/><path d="M-9 8c0-7 4-11 9-11s9 4 9 11" stroke="#f5eadc" stroke-width="2" fill="none" opacity=".7"/><circle cy="-9" r="5" fill="none" stroke="#f5eadc" stroke-width="2" opacity=".7"/><circle class="kid" cx="16" cy="12" r="0" fill="#e8a45a"/></g>`}
+ring.innerHTML=`<defs><radialGradient id="fire"><stop offset="0" stop-color="#ffd38a"/><stop offset=".4" stop-color="#e8a45a" stop-opacity=".6"/><stop offset="1" stop-color="#e8a45a" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="150" fill="none" stroke="#e8a45a" stroke-opacity=".15" stroke-dasharray="3 7"/><circle id="glow" cx="200" cy="200" r="70" fill="url(#fire)"/><path id="flame" d="M200 170c14 18 18 28 18 38a18 18 0 0 1-36 0c0-10 5-20 18-38Z" fill="#ffcf7a"/>${seats}`;
+const flame=ring.querySelector('#flame'),glow=ring.querySelector('#glow');(function fl(t){requestAnimationFrame(fl);const s=1+Math.sin(t*.008)*.05+Math.sin(t*.021)*.03;flame.setAttribute('transform',`translate(200 208) scale(${s} ${1+Math.sin(t*.011)*.08}) translate(-200 -208)`);glow.setAttribute('r',66+Math.sin(t*.006)*8)})(0);
+ring.querySelectorAll('.seat')[1].classList.add('taken');
+const info=document.getElementById('seatinfo');ring.addEventListener('click',e=>{const g=e.target.closest('.seat');if(!g)return;if(g.classList.contains('taken')){info.innerHTML='🤍 This seat is already held by another mother.';return}ring.querySelectorAll('.seat').forEach(s=>{s.classList.remove('mine');s.querySelector('.kid').setAttribute('r',0)});g.classList.add('mine');g.querySelector('.kid').setAttribute('r',8);info.innerHTML=`✨ <b>${names[g.dataset.i]}</b> is waiting for you and your little one. <a href="#call" style="color:#e8a45a">Request a connection call →</a>`});
+
+/* ---------- a day: scroll-driven sky ---------- */
+const M=[['7:00 · Sunrise','Wake slowly','Gentle yoga as the sun rises over the Atlantic, while little ones stretch beside you.',['#f7c59f','#f4a38a','#7aa6c2']],
+['10:00 · Morning','Circle time','You gather in women\'s circle. The children head off to explore and create.',['#a6d3e8','#d9eef5','#f0e1c6']],
+['13:00 · Midday','Nourish','A shared lunch of fresh island food, made with love, eaten slowly together.',['#79bde0','#bfe3f0','#f3e3c2']],
+['17:00 · Golden hour','Island adventure','Beaches, rock pools and forest trails. Memories you\'ll both keep forever.',['#f2b36b','#f4c98f','#c9876f']],
+['21:00 · Night','Under the stars','Children sleep. You rest, reflect, and feel what it\'s like to be held.',['#0f2233','#1e3a4c','#3d4f6e']]];
+const ds=document.getElementById('daysky'),dx=ds.getContext('2d'),day=document.getElementById('day'),mom=document.getElementById('moment'),dots=document.getElementById('dots');dots.innerHTML=M.map(()=>'<i></i>').join('');
+const stars=[...Array(120)].map(()=>[Math.random(),Math.random()*.6,Math.random()]);
+function lerpC(a,b,t){const pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);const r=((pa>>16)+(((pb>>16)-(pa>>16))*t))|0,g=(((pa>>8)&255)+((((pb>>8)&255)-((pa>>8)&255))*t))|0,bl=((pa&255)+(((pb&255)-(pa&255))*t))|0;return`rgb(${r},${g},${bl})`}
+let lastK=-1,dayVis=false;new IntersectionObserver(e=>dayVis=e[0].isIntersecting).observe(day);
+function drawDay(t){const w=ds.clientWidth,h=ds.clientHeight;if(ds.width!==w*DPR){ds.width=w*DPR;ds.height=h*DPR}dx.setTransform(DPR,0,0,DPR,0,0);
+ const r=day.getBoundingClientRect();const p=Math.min(.999,Math.max(0,-r.top/(r.height-innerHeight)));const f=p*(M.length-1),k=Math.floor(f),u=f-k,k2=Math.min(M.length-1,k+1);const e=u*u*(3-2*u);
+ const c=[0,1,2].map(i=>lerpC(M[k][3][i],M[k2][3][i],e));const g=dx.createLinearGradient(0,0,0,h);g.addColorStop(0,c[0]);g.addColorStop(.6,c[1]);g.addColorStop(1,c[2]);dx.fillStyle=g;dx.fillRect(0,0,w,h);
+ const night=Math.max(0,(f-3)/1);stars.forEach(([x,y,s])=>{dx.fillStyle=`rgba(255,255,255,${night*(.3+.7*Math.abs(Math.sin(t*.002+s*9)))})`;dx.fillRect(x*w,y*h,1.6,1.6)});
+ const ang=Math.PI*(1-p*1.05),sunX=w/2+Math.cos(ang)*w*.42,sunY=h*.72-Math.sin(ang)*h*.55;const isMoon=f>3.6;
+ const sg=dx.createRadialGradient(sunX,sunY,0,sunX,sunY,h*.35);sg.addColorStop(0,isMoon?'rgba(240,240,255,.5)':'rgba(255,244,210,.9)');sg.addColorStop(1,'rgba(255,240,200,0)');dx.fillStyle=sg;dx.fillRect(0,0,w,h);
+ dx.fillStyle=isMoon?'#f3f1e6':'#fff4d6';dx.beginPath();dx.arc(sunX,sunY,isMoon?h*.03:h*.04,0,7);dx.fill();
+ const hz=h*.74;teide(dx,w,h*1.3,hz,lerpC('#7d6070','#16222c',Math.min(1,night)));dx.fillStyle=lerpC('#3f6f86','#0c1c27',Math.min(1,night));dx.fillRect(0,hz,w,h-hz);
+ dx.strokeStyle='rgba(255,255,255,.12)';for(let i=0;i<10;i++){const yy=hz+((i/10)**1.3)*(h-hz)+5;dx.beginPath();for(let x=0;x<=w;x+=24)dx.lineTo(x,yy+Math.sin(x*.01+t*.0014+i)*(1+i*.35));dx.stroke()}
+ const kk=Math.round(f);if(kk!==lastK){lastK=kk;mom.style.opacity=0;setTimeout(()=>{mom.querySelector('.t').textContent=M[kk][0];mom.querySelector('h3').textContent=M[kk][1];mom.querySelector('p').textContent=M[kk][2];mom.style.transition='opacity .6s';mom.style.opacity=1},200);[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===kk))}}
+(function dl(t){requestAnimationFrame(dl);if(dayVis)drawDay(t)})(0);
+
+/* ---------- island map ---------- */
+const PL=[['🏖️','The beaches','Black volcanic sand and calm bays where children dig, splash and explore while you watch the waves.',130,250],['🌋','Mount Teide','Spain\'s highest peak and a sky full of stars. We\'ll share its magic together on an adventure day.',250,150],['🌲','Anaga forest','Ancient laurel forest trails, misty, green and full of wonder for little explorers.',380,110],['🌅','Atlantic sunsets','Every evening the sun melts into the ocean. A daily reminder to slow down.',90,170]];
+const ms=document.getElementById('mapsvg');ms.innerHTML=`<defs><linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c29c"/><stop offset="1" stop-color="#b99b74"/></linearGradient></defs>
+<path d="M60 220 C 60 160 120 120 180 110 C 230 100 260 80 320 70 C 380 62 440 70 455 95 C 470 120 430 140 400 150 C 360 165 330 200 300 240 C 270 280 230 320 180 320 C 120 320 60 280 60 220Z" fill="url(#land)" stroke="#fff" stroke-width="3"/>
+<path d="M215 175 L250 120 L285 175 Z" fill="#8c6d5a"/><path d="M240 136 L250 120 L260 136 Z" fill="#fff"/>
+<path d="M350 95 c10-12 30-12 40 0 c-5 14-30 18-40 0Z" fill="#7f9c78"/><path d="M370 120 c10-12 30-12 40 0 c-5 14-30 18-40 0Z" fill="#7f9c78"/>
+<text x="250" y="360" text-anchor="middle" font-family="Fraunces,Georgia" font-size="16" fill="#1e3a4c" opacity=".6">Tenerife · Canary Islands</text>`+PL.map((p,i)=>`<g class="hot" data-i="${i}" transform="translate(${p[3]} ${p[4]})"><circle class="pulse" r="10"/><circle class="p" r="10"/></g>`).join('');
+const place=document.getElementById('place');function setPlace(i){const p=PL[i];place.innerHTML=`<div class="big">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p>`;ms.querySelectorAll('.hot').forEach(h=>h.classList.toggle('on',+h.dataset.i===i))}setPlace(0);
+ms.addEventListener('click',e=>{const h=e.target.closest('.hot');if(h)setPlace(+h.dataset.i)});let pi=0,auto=setInterval(()=>{pi=(pi+1)%PL.length;setPlace(pi)},4000);ms.addEventListener('pointerdown',()=>clearInterval(auto));
+
+/* ---------- call form ---------- */
+const mk=(id,arr)=>{const el=document.getElementById(id);arr.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.onclick=()=>{if(id==='age')el.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.toggle('on');upd()};el.appendChild(b)})};
+mk('age',['Under 2','2–4','5–7','8+']);mk('long',['Rest','Connection','Time with my child','A village','Me-time']);
+const nm=document.getElementById('nm'),send=document.getElementById('send');nm.oninput=upd;
+function upd(){const a=[...document.querySelectorAll('#age .on')].map(x=>x.textContent).join(''),l=[...document.querySelectorAll('#long .on')].map(x=>x.textContent).join(', ');const body=`Hi Kayleigh & Ellie,\n\nI'd love a connection call about the 2027 Mother & Child Retreat.\nName: ${nm.value||'—'}\nChild's age: ${a||'—'}\nLonging for: ${l||'—'}`;send.href='mailto:connect@heldwithinretreats.com?subject='+encodeURIComponent('Connection call request')+'&body='+encodeURIComponent(body)}upd();
+</script>
+</body></html>
