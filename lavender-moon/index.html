@@ -136,8 +136,8 @@ nav .btn{padding:12px 22px;font-size:12px}
 .cal .dow,.cal .days7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
 .cal .dow span{font:500 11px var(--sans);letter-spacing:.14em;color:var(--mut);padding:6px 0}
 .cal .d{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;position:relative;transition:.25s}
-.cal .d.ev{cursor:pointer;font-weight:500}
-.cal .d.ev:hover{background:var(--mist)}
+.cal .d.has{cursor:pointer;font-weight:500}
+.cal .d.has:hover{background:var(--mist)}
 .cal .d.sel{background:var(--night);color:#fff}
 .cal .d i{position:absolute;bottom:14%;display:flex;gap:3px}
 .cal .d i b{width:5px;height:5px;border-radius:50%;background:var(--lav)}
@@ -398,14 +398,14 @@ const byDay={};const add=(day,k)=>(byDay[day]=byDay[day]||[]).push(k);
 for(let day=1;day<=31;day++){const wd=(2+day-1)%7;if(wd===3)add(day,'yoga');if(wd===4)add(day,'pilates')}
 add(12,'tarot');add(12,'swing');
 const days=document.getElementById('days');let html='';for(let i=0;i<2;i++)html+='<div></div>';
-for(let day=1;day<=31;day++){const ev=byDay[day];html+=`<div class="d${ev?' ev':''}${day===23?' full':''}" data-d="${day}">${day}${ev?'<i>'+ev.map(()=>'<b></b>').join('')+'</i>':''}</div>`}
+for(let day=1;day<=31;day++){const ev=byDay[day];html+=`<div class="d${ev?' has':''}${day===23?' full':''}" data-d="${day}">${day}${ev?'<i>'+ev.map(()=>'<b></b>').join('')+'</i>':''}</div>`}
 days.innerHTML=html;
 function show(day){days.querySelectorAll('.d').forEach(x=>x.classList.toggle('sel',+x.dataset.d===day));const ev=byDay[day]||[];const wd=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][(2+day-1)%7];
  document.getElementById('evTitle').innerHTML=day===12?'A <i>magical</i> Saturday':'This week at <i>the Moon</i>';
  document.getElementById('evWhen').textContent=`${wd}, December ${day}`;
  const list=[...ev,...(day===12?[]:['sound','book'])].filter((v,i,a)=>a.indexOf(v)===i);
  document.getElementById('evs').innerHTML=list.map(k=>{const e=E[k];return `<a class="ev" href="https://lavendermoonspa.glossgenius.com" target="_blank" rel="noopener"><img src="${U(e.img,240)}" alt="" loading="lazy"><div><h4>${e.n}</h4><p>${e.d}</p></div><span class="tag">${e.tag}</span></a>`}).join('')}
-days.addEventListener('click',e=>{const x=e.target.closest('.d.ev');if(x){show(+x.dataset.d);chime(523.25)}});
+days.addEventListener('click',e=>{const x=e.target.closest('.d.has');if(x){show(+x.dataset.d);chime(523.25)}});
 show(12);
 
 // HERO sky: stars + drifting lavender buds
