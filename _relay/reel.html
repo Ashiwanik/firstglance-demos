@@ -1,0 +1,94 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance reel</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#111;color:#fff;font:14px system-ui;display:flex;gap:16px;padding:10px;align-items:flex-start}canvas{height:calc(100vh - 20px);width:auto;background:#000}#ui{display:flex;flex-direction:column;gap:8px}button{font:600 15px system-ui;padding:12px 16px;border-radius:10px;border:0;cursor:pointer}#out{width:220px}</style></head>
+<body><canvas id="cv" width="1080" height="1920"></canvas><div id="ui"><div id="st">Loading media…</div><button id="pv">▶ Preview</button><button id="rec">⏺ Record reel</button><video id="out" controls></video><a id="dl" style="color:#ffd9a8"></a></div>
+<script>
+const W=1080,H=1920,SER='Fraunces',SAN='Hanken Grotesk',cv=document.getElementById('cv'),c=cv.getContext('2d'),st=document.getElementById('st');
+const U=(id,w=1400)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=82`;
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=()=>rej(src);i.src=src});
+const vid=src=>new Promise((res,rej)=>{const v=document.createElement('video');v.crossOrigin='anonymous';v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.oncanplaythrough=()=>res(v);v.onerror=()=>rej(src);v.src=src;v.load()});
+function cover(img,x,y,w,h,fx=.5,fy=.5,z=1){const iw0=img.videoWidth||img.width,ih0=img.videoHeight||img.height;const r=Math.max(w/iw0,h/ih0)*z,iw=iw0*r,ih=ih0*r;c.drawImage(img,x+(w-iw)*fx,y+(h-ih)*fy,iw,ih)}
+function rr(x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=t=>1-Math.pow(1-cl(t),3),eb=t=>{t=cl(t);const s=1.70158;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)},ei=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+function txt(s,x,y,t,{sz=90,fam=SER,w=400,it=false,col='#fff',align='left',dy=40}={}){const k=eo(t);c.save();c.globalAlpha*=k;font(sz,fam,w,it);c.fillStyle=col;c.textAlign=align;c.fillText(s,x,y+(1-k)*dy);c.restore()}
+function mixed(parts,x,y,t,sz,align='left'){font(sz,SER);let tw=0;parts.forEach(([s,it])=>{font(sz,SER,400,it);tw+=c.measureText(s).width});let cx=align==='center'?x-tw/2:x;parts.forEach(([s,it,col])=>{font(sz,SER,400,it);txt(s,cx,y,t,{sz,it,col});cx+=c.measureText(s).width})}
+function chip(s,x,y,t,bg='#fff',fg='#2B2420'){if(t<=0)return;const k=eb(t*1.4);font(40,SAN,600);const w=c.measureText(s).width+64;c.save();c.translate(x+w/2,y+40);c.scale(k,k);c.globalAlpha=cl(t*3);c.shadowColor='rgba(40,20,10,.35)';c.shadowBlur=40;c.shadowOffsetY=14;c.fillStyle=bg;rr(-w/2,-40,w,80,40);c.fill();c.shadowColor='transparent';c.fillStyle=fg;c.fillText(s,-w/2+32,14);c.restore()}
+function brand(dark,a=1){c.save();c.globalAlpha*=a;font(28,SAN,700);c.fillStyle=dark?'#2B2420':'rgba(255,255,255,.9)';c.letterSpacing='5px';c.textAlign='center';c.fillText('FIRSTGLANCE STUDIO',W/2,140);c.restore()}
+let M={};
+const SC=[];let T0=0;function scene(d,fn){SC.push({s:T0,d,fn});T0+=d}
+// 1 HOOK
+scene(3.2,(t)=>{cover(M.vB,0,0,W,H,.5,.5,1.12-.08*eo(t/3.2));let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(15,10,15,.45)');g.addColorStop(.45,'rgba(15,10,15,.05)');g.addColorStop(1,'rgba(15,10,15,.85)');c.fillStyle=g;c.fillRect(0,0,W,H);brand(0);
+ txt('What if your website',W/2,1380,(t-.15)/.6,{sz:86,align:'center'});txt('made people',W/2,1490,(t-.45)/.6,{sz:86,align:'center'});txt('feel something?',W/2,1610,(t-.8)/.7,{sz:110,it:true,col:'#ffd9a8',align:'center'});
+ txt('🌊 a website concept · Tenerife',W/2,1730,(t-1.4)/.6,{sz:38,fam:SAN,w:500,col:'rgba(255,255,255,.85)',align:'center'})});
+// 2 PHONE
+const rips=[[.62,.55,0],[.35,.7,.9],[.7,.38,1.7],[.5,.62,2.6]];
+scene(4.4,(t)=>{c.fillStyle='#F5EADC';c.fillRect(0,0,W,H);brand(1);
+ txt('HELD WITHIN RETREATS',W/2,250,t/.5,{sz:30,fam:SAN,w:700,col:'#C46A4A',align:'center'});mixed([['Music, video &',false,'#2B2420']],W/2,345,t/.6,72,'center');mixed([['touch ',false,'#2B2420'],['on first glance.',true,'#C46A4A']],W/2,430,(t-.15)/.6,72,'center');
+ const pw=640,ph=1240,px=(W-pw)/2,py=520+(1-eo(t/.9))*900;c.save();c.shadowColor='rgba(60,30,20,.4)';c.shadowBlur=80;c.shadowOffsetY=40;c.fillStyle='#111';rr(px-16,py-16,pw+32,ph+32,86);c.fill();c.restore();
+ c.save();rr(px,py,pw,ph,72);c.clip();cover(M.vA,px,py,pw,ph,.52,.5,1.05);let g=c.createLinearGradient(0,py,0,py+ph);g.addColorStop(0,'rgba(20,15,25,.35)');g.addColorStop(.5,'rgba(20,15,25,.05)');g.addColorStop(1,'rgba(20,15,25,.78)');c.fillStyle=g;c.fillRect(px,py,pw,ph);
+ rips.forEach(([rx,ry,t0])=>{const u=t-1-t0;if(u<0||u>1.6)return;for(const m of[1,.65]){c.strokeStyle=`rgba(255,240,220,${(1-u/1.6)*.9*m})`;c.lineWidth=3;c.beginPath();c.ellipse(px+rx*pw,py+ry*ph,u*170*m,u*70*m,0,0,7);c.stroke()}if(u<.35){c.fillStyle=`rgba(255,255,255,${.6-u*1.5})`;c.beginPath();c.arc(px+rx*pw,py+ry*ph,26,0,7);c.fill()}});
+ font(30,SER);c.fillStyle='#fff';c.fillText('Held Within',px+44,py+96);
+ txt('Motherhood was',px+44,py+ph-300,(t-1)/.6,{sz:54});txt('never meant to be',px+44,py+ph-236,(t-1.2)/.6,{sz:54});mixed([['done ',false,'#fff'],['alone.',true,'#ffd9a8']],px+44,py+ph-172,(t-1.4)/.6,54);
+ if(t>1.7){c.save();c.globalAlpha=eo((t-1.7)/.5);c.fillStyle='#C46A4A';rr(px+44,py+ph-128,360,76,38);c.fill();font(26,SAN,600);c.fillStyle='#fff';c.fillText('Book a connection call →',px+72,py+ph-80);c.restore()}c.restore();
+ chip('🎵 Music on entry',40,760,(t-1.3)/.6);chip('🌊 Touch the water',560,1180,(t-2.2)/.6);chip('🎥 Living video hero',70,1560,(t-3)/.6)});
+// 3 BREATHE
+scene(4,(t)=>{let g=c.createRadialGradient(W/2,H*.52,50,W/2,H*.52,1200);g.addColorStop(0,'#2d5165');g.addColorStop(1,'#0f2230');c.fillStyle=g;c.fillRect(0,0,W,H);brand(0);
+ txt('AN INTERACTIVE RITUAL',W/2,330,t/.5,{sz:30,fam:SAN,w:700,col:'#E8A45A',align:'center'});txt('Take one breath',W/2,450,(t-.1)/.6,{sz:96,col:'#F3E7DA',align:'center'});txt('with us.',W/2,565,(t-.3)/.6,{sz:96,it:true,col:'#E8A45A',align:'center'});
+ const cx=W/2,cy=1040,inh=t<2.4,sc=inh?.55+.45*ei((t-.4)/2):1-.4*ei((t-2.4)/1.6);
+ c.strokeStyle='rgba(232,164,90,.35)';c.setLineDash([8,14]);c.lineWidth=3;c.beginPath();c.arc(cx,cy,340,0,7);c.stroke();c.setLineDash([]);
+ c.save();c.shadowColor='rgba(232,164,90,.85)';c.shadowBlur=80+sc*120;let og=c.createRadialGradient(cx-70,cy-80,10,cx,cy,250*sc);og.addColorStop(0,'#fff2da');og.addColorStop(.45,'#f6c48d');og.addColorStop(1,'#c46a4a');c.fillStyle=og;c.beginPath();c.arc(cx,cy,250*sc,0,7);c.fill();c.restore();
+ if(t>2.4){for(let i=0;i<34;i++){const a=i/34*6.28,u=eo((t-2.4)/1.4),d=200+u*(260+(i*53%160));c.fillStyle=`rgba(255,217,168,${(1-u)*.9})`;c.beginPath();c.arc(cx+Math.cos(a)*d,cy+Math.sin(a)*d,5+(i%3)*2,0,7);c.fill()}}
+ font(48,SER);c.fillStyle='#5a2e1e';c.textAlign='center';c.globalAlpha=cl(t*2);c.fillText(inh?'Breathe in…':'and let go…',cx,cy+16);c.globalAlpha=1;
+ txt('Press & hold to breathe with the site.',W/2,1560,(t-.6)/.6,{sz:40,fam:SAN,w:500,col:'#c9b9a8',align:'center'});txt('After 3 breaths, it invites a call. 🤍',W/2,1625,(t-.9)/.6,{sz:40,fam:SAN,w:500,col:'#c9b9a8',align:'center'});
+ if(t<.6){c.fillStyle=`rgba(255,255,255,${.25*(1-t/.6)})`;c.beginPath();c.arc(cx,cy,120,0,7);c.fill()}});
+// 4 DAY
+const DAY=[['7:00','Wake slowly'],['10:00','Circle time'],['13:00','Nourish'],['21:00','Under the stars']];
+scene(4,(t)=>{const k=Math.min(3,Math.floor(t)),u=t-k;for(const j of[k-1,k]){if(j<0)continue;const a=j===k?eo(u/.35):1;c.globalAlpha=a;cover(M.day[j],0,0,W,H,.5,.5,1.15-.1*cl((t-j)/1.4));}c.globalAlpha=1;
+ let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(10,15,25,.45)');g.addColorStop(.4,'rgba(10,15,25,0)');g.addColorStop(1,'rgba(10,15,25,.8)');c.fillStyle=g;c.fillRect(0,0,W,H);brand(0);
+ txt('A DAY AT THE RETREAT',W/2,250,t/.4,{sz:30,fam:SAN,w:700,col:'#ffd9a8',align:'center'});
+ txt(DAY[k][0],W/2,1500,u/.35,{sz:40,fam:SAN,w:700,col:'#ffd9a8',align:'center',dy:30});txt(DAY[k][1],W/2,1620,(u-.05)/.4,{sz:120,col:'#fff',align:'center',dy:50});
+ for(let i=0;i<4;i++){c.fillStyle=i===k?'#fff':'rgba(255,255,255,.4)';c.beginPath();c.arc(W-70,860+i*50,i===k?11:7,0,7);c.fill()}
+ txt('the sky changes as you scroll',W/2,1720,(t-.5)/.5,{sz:36,fam:SAN,w:500,col:'rgba(255,255,255,.8)',align:'center'})});
+// 5 GALLERY
+const GL=[[60,470,560,760],[650,470,370,460],[650,960,370,560],[60,1260,275,420],[355,1260,265,420],[650,1550,370,330]];
+scene(3,(t)=>{c.fillStyle='#F5EADC';c.fillRect(0,0,W,H);brand(1);mixed([['Little moments,',false,'#2B2420']],W/2,300,t/.5,80,'center');mixed([['held ',true,'#C46A4A'],['forever.',false,'#2B2420']],W/2,395,(t-.1)/.5,80,'center');
+ GL.forEach(([x,y,w,h],i)=>{const u=(t-.25-i*.13)/.6;if(u<=0)return;const k=eb(u);c.save();c.globalAlpha=cl(u*2);c.translate(x+w/2,y+h/2);c.scale(.8+.2*k,.8+.2*k);c.translate(-(x+w/2),-(y+h/2));rr(x,y,w,h,36);c.clip();const m=i===2?M.vB:M.gal[i>2?i-1:i];cover(m,x,y,w,h,.5,.5,1.08-.06*cl(t/3));c.restore()})});
+// 6 PRICE
+scene(3.2,(t)=>{let g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#f3d2b3');g.addColorStop(.55,'#e9a882');g.addColorStop(1,'#C46A4A');c.fillStyle=g;c.fillRect(0,0,W,H);brand(1);
+ txt('ALREADY HAVE A WEBSITE?',W/2,420,t/.5,{sz:36,fam:SAN,w:700,col:'#2B2420',align:'center'});txt('Upgrade it for',W/2,540,(t-.15)/.5,{sz:90,col:'#2B2420',align:'center'});
+ if(t>.5){const k=eb((t-.5)/.5);c.save();c.translate(W/2,830);c.scale(k,k);c.globalAlpha=cl((t-.5)*4);font(360,SER);c.fillStyle='#fff';c.textAlign='center';c.shadowColor='rgba(120,40,10,.3)';c.shadowBlur=40;c.fillText('£99',0,0);c.restore()}
+ txt('one-time · no monthly fees',W/2,940,(t-.8)/.5,{sz:46,fam:SAN,w:600,col:'#2B2420',align:'center'});
+ const ls=['Your photos, story & brand','Music, video & interactive moments','Mobile-first, fast & SEO-ready','Booking / enquiry built in'];
+ if(t>1){c.save();c.globalAlpha=eo((t-1)/.4);c.fillStyle='rgba(255,255,255,.93)';rr(90,1040,W-180,560,48);c.fill();c.restore()}
+ ls.forEach((s,i)=>{const u=(t-1.2-i*.2)/.4;if(u<=0)return;const y=1160+i*125;c.save();c.globalAlpha=eo(u);c.translate((1-eo(u))*40,0);c.fillStyle='#C46A4A';c.beginPath();c.arc(170,y-14,30,0,7);c.fill();font(34,SAN,700);c.fillStyle='#fff';c.textAlign='center';c.fillText('✓',170,y-2);c.textAlign='left';font(42,SAN,500);c.fillStyle='#2B2420';c.fillText(s,230,y);c.restore()})});
+// 7 CTA
+scene(3.6,(t)=>{c.fillStyle='#132836';c.fillRect(0,0,W,H);c.globalAlpha=.45;cover(M.teide,0,0,W,H,.5,.5,1.12-.08*cl(t/3.6));c.globalAlpha=1;let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(19,40,54,.3)');g.addColorStop(1,'rgba(19,40,54,.96)');c.fillStyle=g;c.fillRect(0,0,W,H);brand(0);
+ txt('Want one that',W/2,760,t/.5,{sz:110,align:'center'});mixed([['feels like ',false,'#fff'],['you?',true,'#E8A45A']],W/2,890,(t-.15)/.5,110,'center');
+ txt('Comment “FEEL” 👇',W/2,1100,(t-.5)/.5,{sz:74,fam:SAN,w:700,col:'#fff',align:'center'});txt('and I’ll sketch a free homepage',W/2,1190,(t-.7)/.5,{sz:44,fam:SAN,w:500,col:'rgba(255,255,255,.85)',align:'center'});txt('concept for your business 🤍',W/2,1250,(t-.8)/.5,{sz:44,fam:SAN,w:500,col:'rgba(255,255,255,.85)',align:'center'});
+ if(t>1.1){const k=eb((t-1.1)/.5);c.save();c.translate(W/2,1420);c.scale(k,k);c.fillStyle='#E8A45A';rr(-280,-55,560,110,55);c.fill();font(44,SAN,700);c.fillStyle='#132836';c.textAlign='center';c.fillText('firstglancestudio.in',0,15);c.restore()}
+ txt('Design concept, not client work · Photos: Unsplash · Video: Pexels',W/2,1800,(t-1.4)/.5,{sz:26,fam:SAN,w:500,col:'rgba(255,255,255,.5)',align:'center'})});
+const TOTAL=T0;
+function frame(T){let i=SC.findIndex(s=>T<s.s+s.d);if(i<0)i=SC.length-1;const S=SC[i],lt=T-S.s,X=.4;
+ if(i>0&&lt<X){SC[i-1].fn(SC[i-1].d+lt);c.save();c.globalAlpha=eo(lt/X);const z=1+.04*(1-eo(lt/X));c.translate(W/2,H/2);c.scale(z,z);c.translate(-W/2,-H/2);S.fn(lt);c.restore()}else S.fn(lt);
+ // progress line
+ c.fillStyle='rgba(255,255,255,.0)';}
+// audio
+let AC,dest,musSrc,musGain,musEl;
+function setupAudio(){AC=new AudioContext();dest=AC.createMediaStreamDestination();musEl=new Audio('../held-within/island-calm.mp3');musEl.crossOrigin='anonymous';musSrc=AC.createMediaElementSource(musEl);musGain=AC.createGain();musSrc.connect(musGain);musGain.connect(dest);musGain.connect(AC.destination)}
+function chime(at,f,v=.09){const t=AC.currentTime+at;[1,2,3.01].forEach((h,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v/(i+1),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+2.2/(i*.6+1));o.connect(g);g.connect(dest);g.connect(AC.destination);o.start(t);o.stop(t+2.4)})}
+async function run(record){if(!AC)setupAudio();await AC.resume();[M.vA,M.vB].forEach(v=>{v.currentTime=0;v.play()});musEl.currentTime=0;musGain.gain.setValueAtTime(0,AC.currentTime);musGain.gain.linearRampToValueAtTime(.9,AC.currentTime+.6);musGain.gain.setValueAtTime(.9,AC.currentTime+TOTAL-1.2);musGain.gain.linearRampToValueAtTime(0,AC.currentTime+TOTAL);await musEl.play();
+ const P=[523.25,587.33,659.25,783.99,880,1046.5];SC.forEach((s,i)=>{if(i)chime(s.s,P[i%6],.06)});[4.6,5.5,6.3].forEach((a,i)=>chime(a,P[i+2],.05));chime(18.6+.5,392,.1);
+ let rec,chunks=[];if(record){const stream=new MediaStream([...cv.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);rec=new MediaRecorder(stream,{mimeType:'video/mp4;codecs=avc1.640028,mp4a.40.2',videoBitsPerSecond:14e6,audioBitsPerSecond:192e3});rec.ondataavailable=e=>chunks.push(e.data);rec.start(250)}
+ const t0=performance.now();st.textContent=record?'Recording…':'Previewing…';
+ await new Promise(res=>{(function lp(){const T=(performance.now()-t0)/1000;frame(Math.min(T,TOTAL-.001));if(T<TOTAL)requestAnimationFrame(lp);else res()})()});
+ musEl.pause();if(record){await new Promise(r=>{rec.onstop=r;rec.stop()});const blob=new Blob(chunks,{type:'video/mp4'});window.REEL=blob;const url=URL.createObjectURL(blob);document.getElementById('out').src=url;const dl=document.getElementById('dl');dl.href=url;dl.download='FirstGlance-Reel-HeldWithin.mp4';dl.textContent='⬇ Download MP4';
+  const db=await new Promise((r,j)=>{const q=indexedDB.open('fg',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>r(q.result);q.onerror=j});await new Promise(r=>{const tx=db.transaction('m','readwrite');tx.objectStore('m').put(blob,'reel');tx.oncomplete=r});st.textContent='Recorded '+(blob.size/1e6).toFixed(1)+' MB · saved';window.DONE=true}else st.textContent='Preview done'}
+document.getElementById('pv').onclick=()=>run(false);document.getElementById('rec').onclick=()=>run(true);
+window.seek=T=>frame(T);
+(async()=>{await Promise.all(['400 40px "Fraunces"','italic 400 40px "Fraunces"','500 40px "Hanken Grotesk"','600 40px "Hanken Grotesk"','700 40px "Hanken Grotesk"'].map(f=>document.fonts.load(f)));
+ const [vA,vB,teide,...rest]=await Promise.all([vid('https://videos.pexels.com/video-files/5101656/5101656-hd_1920_1080_30fps.mp4'),vid('https://videos.pexels.com/video-files/32932288/14035433_1080_1920_50fps.mp4'),load(U('1712213607297-ba028586239f',1400)),
+  ...['1646941785701-892dc6652a3a','1760774714285-61ff516f86c5','1528605248644-14dd04022da1','1758599670008-f18f47042e46'].map(i=>load(U(i,1400))),
+  ...['1531983412531-1f49a365ffed','1645458460967-f3c626d6eefd','1715331331007-073cd8fa3d40','1685969086206-3cf646abcb92','1671918585220-57e62426f1ed'].map(i=>load(U(i,900)))]);
+ M={vA,vB,teide,day:rest.slice(0,4),gal:rest.slice(4)};vA.play();vB.play();st.textContent='Ready · '+TOTAL.toFixed(1)+'s';window.READY=true;frame(1.5)})().catch(e=>st.textContent='ERR '+e);
+</script></body></html>
