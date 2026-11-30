@@ -375,6 +375,51 @@ footer{border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;l
 .hero:after{background:radial-gradient(60% 70% at 72% 50%,rgba(216,178,110,.10),transparent 70%)!important}
 .arch svg,.art svg{width:100%;height:100%;display:block;background:#0d0c0b}
 @media(max-width:820px){#hl{top:-6%;right:-30%;transform:none;width:120vw;height:120vw;opacity:.55}.hero .wrap{padding-top:30vh!important}}
+
+/* === MEDIA UPGRADE === */
+.hero .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;z-index:0;filter:saturate(.9) contrast(1.05) brightness(.82);animation:hvIn 2.4s ease both}
+@keyframes hvIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@media(min-width:821px){.hero .hv{left:auto;right:0;width:56%;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}}
+@media(max-width:820px){.hero .hv{height:58vh;-webkit-mask:linear-gradient(180deg,#000 60%,transparent);mask:linear-gradient(180deg,#000 60%,transparent)}}
+#hl{z-index:1!important;mix-blend-mode:screen;opacity:.7!important}
+.hero:after{z-index:1}
+.arch #al{position:absolute;inset:0;width:100%;height:100%}
+.arch .mv{position:absolute;inset:0;z-index:1;filter:saturate(1.05) contrast(1.04)}
+.arch:after{content:"";position:absolute;inset:10px;border:1px solid rgba(240,212,154,.55);border-radius:212px 212px 20px 20px;z-index:2;pointer-events:none}
+.arch .acap{z-index:3;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
+.art #ab{position:absolute;inset:0;width:100%;height:100%}
+.art .pimg{position:absolute;inset:0;z-index:1;object-position:50% 40%;transition:transform 6s ease}
+.portrait:hover .pimg{transform:scale(1.06)}
+.art figcaption{z-index:2;color:var(--cream)}
+.portrait .paint{z-index:3;animation:sway 7s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(2deg) translateY(-6px)}}
+.ocimg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity .6s,transform 1.2s;z-index:0}
+.ocimg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.15),rgba(10,10,11,.82))}
+.oc>*:not(.ocimg){position:relative;z-index:1}
+.oc:hover .ocimg,.oc.peeked .ocimg{opacity:1;transform:none}
+.oc:hover,.oc.peeked{color:var(--cream)!important}
+.oc{min-height:400px}
+.oc:before{content:"";position:absolute;right:18px;top:18px;width:62px;height:62px;border-radius:50%;background:var(--ph) center/cover;box-shadow:0 0 0 3px rgba(255,255,255,.35);z-index:1;transition:opacity .4s}
+.oc:hover:before{opacity:0}
+.peek{position:fixed;left:0;top:0;width:220px;aspect-ratio:3/4;border-radius:120px 120px 16px 16px;overflow:hidden;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-60%) scale(.8) rotate(-4deg);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 60px -20px rgba(10,10,11,.6)}
+.peek img{width:100%;height:100%;object-fit:cover}
+.peek.on{opacity:1;transform:translate(-50%,-60%) scale(1) rotate(3deg)}
+@media(hover:none),(max-width:760px){.peek{display:none}}
+.step .thumb{display:none}
+@media(hover:none),(max-width:760px){.step .thumb{display:block;grid-column:2;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin-top:6px}}
+.moments{background:#0A0A0B;color:var(--cream);padding:120px 0 70px;overflow:hidden}
+.moments .eyebrow{color:var(--saffron)}.moments h2 i{color:var(--rose)}
+.mhead p{color:var(--mut);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-top:14px}
+.mtrack{margin-top:46px;overflow:hidden;cursor:grab;touch-action:pan-y;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mtrack.drag{cursor:grabbing}
+.mrow{display:flex;gap:22px;width:max-content;will-change:transform;padding:20px 0 30px}
+.mo{width:clamp(200px,24vw,300px);flex:none;margin:0;position:relative;border-radius:150px 150px 18px 18px;overflow:hidden;aspect-ratio:3/4;transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 26px 50px -24px rgba(0,0,0,.8)}
+.mo:nth-child(even){border-radius:18px 18px 150px 150px;transform:translateY(26px)}
+.mo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) brightness(.9);transition:filter .5s,transform 1.2s;pointer-events:none}
+.mo:hover img{filter:none;transform:scale(1.07)}
+.mo figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 18px;font:italic 400 21px/1.2 var(--serif);color:#fff;background:linear-gradient(0deg,rgba(10,10,11,.75),transparent)}
+.mo:nth-child(even) figcaption{bottom:auto;top:0;padding:18px 18px 40px;background:linear-gradient(180deg,rgba(10,10,11,.75),transparent)}
+.credit{text-align:center;font-size:12px;color:#6f675d;margin-top:30px;letter-spacing:.06em}
 </style>
 </head>
 <body>
@@ -386,6 +431,7 @@ footer{border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;l
 </div></nav>
 
 <header class="hero" id="top">
+ <video class="hv" autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1729886484967-a93f9d5df220?auto=format&fit=crop&w=1400&q=72"><source src="https://videos.pexels.com/video-files/7531452/7531452-hd_1920_1080_25fps.mp4" type="video/mp4"></video>
  <svg id="hl" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
  <div class="glow" aria-hidden="true"></div>
  <div class="wrap">
@@ -446,19 +492,25 @@ footer{border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;l
 <section class="journey" id="journey">
  <div class="wrap">
   <div class="reveal"><div class="eyebrow">Inside an embodiment circle</div><h2 style="margin-top:16px">Ninety minutes,<br><i>head to hips.</i></h2></div>
-  <div class="steps" id="steps"><div class="bar" id="sbar"></div>
-   <div class="step reveal"><span class="n">01</span><h3>Getting out of the head</h3><p>We arrive, settle, and let the to-do lists go quiet. No experience needed.</p></div>
-   <div class="step reveal"><span class="n">02</span><h3>Descending into the body</h3><p>Breath and gentle awareness, moving attention from thoughts down into sensation.</p></div>
-   <div class="step reveal"><span class="n">03</span><h3>Building trust with ourselves</h3><p>Listening to what the body is asking for, and learning to honour it.</p></div>
-   <div class="step reveal"><span class="n">04</span><h3>Strength, safety and confidence within</h3><p>Finding the place inside that feels steady, whatever is happening outside.</p></div>
-   <div class="step reveal"><span class="n">05</span><h3><i>Moving as medicine</i></h3><p>Free, unchoreographed movement. Because your body is already dancing.</p></div>
+  <div class="steps" id="steps"><div class="bar" id="sbar"></div><div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+   <div class="step reveal" data-img="https://images.unsplash.com/photo-1729886484967-a93f9d5df220?auto=format&fit=crop&w=600&q=72"><span class="n">01</span><h3>Getting out of the head</h3><p>We arrive, settle, and let the to-do lists go quiet. No experience needed.</p></div>
+   <div class="step reveal" data-img="https://images.unsplash.com/photo-1787590836358-9f2f0a8483cf?auto=format&fit=crop&w=600&q=72"><span class="n">02</span><h3>Descending into the body</h3><p>Breath and gentle awareness, moving attention from thoughts down into sensation.</p></div>
+   <div class="step reveal" data-img="https://images.unsplash.com/photo-1769029270011-8be0623cd87b?auto=format&fit=crop&w=600&q=72"><span class="n">03</span><h3>Building trust with ourselves</h3><p>Listening to what the body is asking for, and learning to honour it.</p></div>
+   <div class="step reveal" data-img="https://images.unsplash.com/photo-1767871434562-61c39469e08c?auto=format&fit=crop&w=600&q=72"><span class="n">04</span><h3>Strength, safety and confidence within</h3><p>Finding the place inside that feels steady, whatever is happening outside.</p></div>
+   <div class="step reveal" data-img="https://images.unsplash.com/photo-1565614692402-8c5397a38648?auto=format&fit=crop&w=600&q=72"><span class="n">05</span><h3><i>Moving as medicine</i></h3><p>Free, unchoreographed movement. Because your body is already dancing.</p></div>
   </div>
  </div>
 </section>
 
+<section class="moments" id="moments" aria-label="Moments from the circle">
+ <div class="wrap"><div class="reveal mhead"><div class="eyebrow">Moments from the circle</div><h2 style="margin-top:16px">What it <i>feels</i> like.</h2><p>Drag to wander · hover to pause</p></div></div>
+ <div class="mtrack" id="mtrack"><div class="mrow" id="mrow"><figure class="mo"><img src="https://images.unsplash.com/photo-1660119696958-1eb9c14acca2?auto=format&fit=crop&w=640&q=72" alt="The altar, before we arrive" loading="lazy"><figcaption>The altar, before we arrive</figcaption></figure><figure class="mo"><img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=640&q=72" alt="Fire circle, full moon" loading="lazy"><figcaption>Fire circle, full moon</figcaption></figure><figure class="mo"><img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=640&q=72" alt="Ten hands, one breath" loading="lazy"><figcaption>Ten hands, one breath</figcaption></figure><figure class="mo"><img src="https://images.unsplash.com/photo-1787590836358-9f2f0a8483cf?auto=format&fit=crop&w=640&q=72" alt="The first full exhale" loading="lazy"><figcaption>The first full exhale</figcaption></figure><figure class="mo"><img src="https://images.unsplash.com/photo-1476900164809-ff19b8ae5968?auto=format&fit=crop&w=640&q=72" alt="Candles for what we release" loading="lazy"><figcaption>Candles for what we release</figcaption></figure><figure class="mo"><img src="https://images.unsplash.com/photo-1570823635306-250abb06d4b3?auto=format&fit=crop&w=640&q=72" alt="Holding a little light" loading="lazy"><figcaption>Holding a little light</figcaption></figure><figure class="mo"><img src="https://images.unsplash.com/photo-1505455184862-554165e5f6ba?auto=format&fit=crop&w=640&q=72" alt="Receiving" loading="lazy"><figcaption>Receiving</figcaption></figure><figure class="mo"><img src="https://images.unsplash.com/photo-1464207687429-7505649dae38?auto=format&fit=crop&w=640&q=72" alt="Outdoor circle at dawn" loading="lazy"><figcaption>Outdoor circle at dawn</figcaption></figure><figure class="mo"><img src="https://images.unsplash.com/photo-1598237375147-0450f9033e95?auto=format&fit=crop&w=640&q=72" alt="Moving as medicine" loading="lazy"><figcaption>Moving as medicine</figcaption></figure><figure class="mo"><img src="https://images.unsplash.com/photo-1660119696958-1eb9c14acca2?auto=format&fit=crop&w=640&q=72" alt="The altar, before we arrive" loading="lazy"><figcaption>The altar, before we arrive</figcaption></figure><figure class="mo"><img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=640&q=72" alt="Fire circle, full moon" loading="lazy"><figcaption>Fire circle, full moon</figcaption></figure><figure class="mo"><img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=640&q=72" alt="Ten hands, one breath" loading="lazy"><figcaption>Ten hands, one breath</figcaption></figure><figure class="mo"><img src="https://images.unsplash.com/photo-1787590836358-9f2f0a8483cf?auto=format&fit=crop&w=640&q=72" alt="The first full exhale" loading="lazy"><figcaption>The first full exhale</figcaption></figure><figure class="mo"><img src="https://images.unsplash.com/photo-1476900164809-ff19b8ae5968?auto=format&fit=crop&w=640&q=72" alt="Candles for what we release" loading="lazy"><figcaption>Candles for what we release</figcaption></figure><figure class="mo"><img src="https://images.unsplash.com/photo-1570823635306-250abb06d4b3?auto=format&fit=crop&w=640&q=72" alt="Holding a little light" loading="lazy"><figcaption>Holding a little light</figcaption></figure><figure class="mo"><img src="https://images.unsplash.com/photo-1505455184862-554165e5f6ba?auto=format&fit=crop&w=640&q=72" alt="Receiving" loading="lazy"><figcaption>Receiving</figcaption></figure><figure class="mo"><img src="https://images.unsplash.com/photo-1464207687429-7505649dae38?auto=format&fit=crop&w=640&q=72" alt="Outdoor circle at dawn" loading="lazy"><figcaption>Outdoor circle at dawn</figcaption></figure><figure class="mo"><img src="https://images.unsplash.com/photo-1598237375147-0450f9033e95?auto=format&fit=crop&w=640&q=72" alt="Moving as medicine" loading="lazy"><figcaption>Moving as medicine</figcaption></figure></div></div>
+ <p class="credit">Sample photography via Unsplash &amp; Pexels · your own circle photos go here</p>
+</section>
+
 <section class="mam" id="move">
  <div class="wrap">
-  <div class="arch reveal"><svg id="al" viewBox="-200 -260 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span class="vcap acap">● Your practice video goes here</span></div>
+  <div class="arch reveal"><svg id="al" viewBox="-200 -260 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><video class="mv" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1533736970669-7edc3f971be1?auto=format&fit=crop&w=800&q=72"><source src="https://videos.pexels.com/video-files/10570820/10570820-hd_1366_720_25fps.mp4" type="video/mp4"></video><span class="vcap acap">● Moving as medicine · sample footage</span></div>
   <div class="reveal">
    <div class="eyebrow">Moving as medicine</div>
    <blockquote>“Movement is the medicine. The body remembers <i>how to feel good</i> when we let it.”</blockquote>
@@ -472,17 +524,17 @@ footer{border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;l
  <div class="wrap">
   <div class="reveal"><div class="eyebrow">Ways to work with Aria</div><h2 style="margin-top:16px">Choose what your<br>body <i>is asking for.</i></h2></div>
   <div class="cards">
-   <div class="oc reveal"><svg class="ico" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2"><circle cx="27" cy="27" r="20"/><circle cx="27" cy="7" r="3" fill="currentColor"/><circle cx="47" cy="27" r="3" fill="currentColor"/><circle cx="27" cy="47" r="3" fill="currentColor"/><circle cx="7" cy="27" r="3" fill="currentColor"/></svg><h3>Embodiment Circle</h3><p>A small group, an immersive 1.5-hour session, and a room full of people coming back to their bodies together.</p><div class="tagl">Group · max 10</div></div>
-   <div class="oc reveal"><svg class="ico" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2"><path d="M27 8c8 10 8 22 0 34-8-12-8-24 0-34Z"/><path d="M10 40c10 6 24 6 34 0"/></svg><h3>1:1 Embodiment Coaching</h3><p>Personal sessions to work through what your body is holding, at your pace.</p><div class="tagl">Private · in person & online</div></div>
-   <div class="oc reveal"><svg class="ico" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 30c0-8 6-12 13-12s13 4 13 12"/><path d="M27 6v6M10 13l4 4M44 13l-4 4"/><path d="M8 40h38"/></svg><h3>Reiki Healing</h3><p>A quiet, restorative energy session to soften stress and return to calm.</p><div class="tagl">Private · in person or distance</div></div>
-   <div class="oc reveal"><svg class="ico" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 34c6-10 12-10 19 0s13 10 19 0"/><path d="M8 22c6-10 12-10 19 0s13 10 19 0"/></svg><h3>Moving as Medicine</h3><p>Conscious movement for people who “don’t know how to dance”. Hips loosened, 9-to-5 shaken off.</p><div class="tagl">Group or private</div></div>
+   <div class="oc reveal"><div class="ocimg" style="background-image:url(https://images.unsplash.com/photo-1527525443983-6e60c75fff46?auto=format&fit=crop&w=700&q=72)"></div><svg class="ico" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2"><circle cx="27" cy="27" r="20"/><circle cx="27" cy="7" r="3" fill="currentColor"/><circle cx="47" cy="27" r="3" fill="currentColor"/><circle cx="27" cy="47" r="3" fill="currentColor"/><circle cx="7" cy="27" r="3" fill="currentColor"/></svg><h3>Embodiment Circle</h3><p>A small group, an immersive 1.5-hour session, and a room full of people coming back to their bodies together.</p><div class="tagl">Group · max 10</div></div>
+   <div class="oc reveal"><div class="ocimg" style="background-image:url(https://images.unsplash.com/photo-1729886484967-a93f9d5df220?auto=format&fit=crop&w=700&q=72)"></div><svg class="ico" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2"><path d="M27 8c8 10 8 22 0 34-8-12-8-24 0-34Z"/><path d="M10 40c10 6 24 6 34 0"/></svg><h3>1:1 Embodiment Coaching</h3><p>Personal sessions to work through what your body is holding, at your pace.</p><div class="tagl">Private · in person & online</div></div>
+   <div class="oc reveal"><div class="ocimg" style="background-image:url(https://images.unsplash.com/photo-1770649367721-dd191c41dbd5?auto=format&fit=crop&w=700&q=72)"></div><svg class="ico" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 30c0-8 6-12 13-12s13 4 13 12"/><path d="M27 6v6M10 13l4 4M44 13l-4 4"/><path d="M8 40h38"/></svg><h3>Reiki Healing</h3><p>A quiet, restorative energy session to soften stress and return to calm.</p><div class="tagl">Private · in person or distance</div></div>
+   <div class="oc reveal"><div class="ocimg" style="background-image:url(https://images.unsplash.com/photo-1533736970669-7edc3f971be1?auto=format&fit=crop&w=700&q=72)"></div><svg class="ico" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 34c6-10 12-10 19 0s13 10 19 0"/><path d="M8 22c6-10 12-10 19 0s13 10 19 0"/></svg><h3>Moving as Medicine</h3><p>Conscious movement for people who “don’t know how to dance”. Hips loosened, 9-to-5 shaken off.</p><div class="tagl">Group or private</div></div>
   </div>
  </div>
 </section>
 
 <section class="about" id="about">
  <div class="wrap">
-  <div class="portrait reveal"><figure class="art"><svg id="ab" viewBox="-200 -250 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><figcaption>Your portrait goes here</figcaption></figure></div>
+  <div class="portrait reveal"><figure class="art"><svg id="ab" viewBox="-200 -250 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><img class="pimg" src="https://images.unsplash.com/photo-1518708909080-704599b19972?auto=format&fit=crop&w=900&q=72" alt="A woman resting her hands on her heart" loading="lazy"><figcaption>Sample photo · your portrait here</figcaption></figure><figure class="paint"><img src="https://images.unsplash.com/photo-1505455184862-554165e5f6ba?auto=format&fit=crop&w=500&q=72" alt="Open hands holding a small yellow flower" loading="lazy"><figcaption>“Receive what is offered.”</figcaption></figure></div>
   <div class="reveal">
    <div class="eyebrow">Hi, I’m Aria</div>
    <blockquote>“Your body is not a problem to fix. It’s <i>a home</i> to return to.”</blockquote>
@@ -758,5 +810,37 @@ draw(hl,18,290,0,false);draw(al,15,250,.7,true);draw(ab,14,240,2.1,true);
 if(RM)return;let t=0,vis={hl:true,al:false};
 const io=new IntersectionObserver(es=>es.forEach(e=>vis[e.target.id]=e.isIntersecting));io.observe(hl);io.observe(al);
 (function lp(){t+=.004;if(vis.hl)draw(hl,18,290,t,false);if(vis.al)draw(al,15,250,.7+t*.8,true);requestAnimationFrame(lp)})()})();
+</script>
+<script>
+(()=>{
+// hero/arch video: pause offscreen
+const vids=[...document.querySelectorAll('video.hv,video.mv')];
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.05});
+vids.forEach(v=>vo.observe(v));
+// offer card thumbnails from bg
+document.querySelectorAll('.oc').forEach(c=>{const b=c.querySelector('.ocimg');if(b)c.style.setProperty('--ph',b.style.backgroundImage)});
+// tap to peek on touch
+if(matchMedia('(hover:none)').matches)document.querySelectorAll('.oc').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('peeked')));
+// journey peek image follows cursor
+const pk=document.getElementById('peek'),pi=pk.querySelector('img');let tx=0,ty=0,x=0,y=0,on=false;
+document.querySelectorAll('.step[data-img]').forEach(s=>{
+ const t=document.createElement('img');t.className='thumb';t.loading='lazy';t.alt='';t.src=s.dataset.img;s.appendChild(t);
+ s.addEventListener('mouseenter',()=>{pi.src=s.dataset.img;pk.classList.add('on');on=true});
+ s.addEventListener('mouseleave',()=>{pk.classList.remove('on');on=false});
+});
+addEventListener('mousemove',e=>{tx=e.clientX+150;ty=e.clientY});
+(function lp(){x+=(tx-x)*.12;y+=(ty-y)*.12;pk.style.left=x+'px';pk.style.top=y+'px';requestAnimationFrame(lp)})();
+// moments drift + drag
+const tr=document.getElementById('mtrack'),row=document.getElementById('mrow');let off=0,v=-.45,hover=false,drag=false,lx=0,vis=false;
+new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(tr);
+tr.addEventListener('mouseenter',()=>hover=true);tr.addEventListener('mouseleave',()=>{hover=false;drag=false;tr.classList.remove('drag')});
+tr.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;tr.classList.add('drag');tr.setPointerCapture(e.pointerId)});
+tr.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-lx;lx=e.clientX;off+=d;v=Math.max(-6,Math.min(6,d*.6))});
+const up=()=>{drag=false;tr.classList.remove('drag')};tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up);
+let last=scrollY;
+(function mv(){if(vis&&!drag){const sv=(scrollY-last)*.25;last=scrollY;v+=((hover?0:-.45)-v)*.04;off+=v-Math.abs(sv)}else last=scrollY;
+ const half=row.scrollWidth/2;if(half){if(off<-half)off+=half;if(off>0)off-=half}
+ row.style.transform=`translate3d(${off}px,0,0)`;requestAnimationFrame(mv)})();
+})();
 </script>
 </body></html>
