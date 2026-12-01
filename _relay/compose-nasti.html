@@ -1,0 +1,73 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · Nasti</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,SER='Cormorant Garamond',SAN='Manrope';
+const NIGHT='#0D111C',GOLD='#E7C08B',BRONZE='#C08A4B',INK='#EDE6DA',MUT='#A9A397',CRY='#BFD5E6';
+const U=(id,w,h)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=80`;
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=()=>rej('img '+src);i.src=src});
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(c,sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function wrap(c,t,x,y,mw,lh,align='left'){const words=t.split(' ');let line='',lines=[];for(const w of words){const tt=line?line+' '+w:w;if(c.measureText(tt).width>mw&&line){lines.push(line);line=w}else line=tt}lines.push(line);c.textAlign=align;lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));c.textAlign='left';return y+lines.length*lh}
+function gold(c,x,w){const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'#F6E3B8');g.addColorStop(.5,GOLD);g.addColorStop(1,BRONZE);return g}
+function cover(c,img,x,y,w,h){const s=Math.max(w/img.width,h/img.height);c.drawImage(img,x+(w-img.width*s)/2,y+(h-img.height*s)/2,img.width*s,img.height*s)}
+let STARS,GAL;
+function bg(c,space=false){c.fillStyle=NIGHT;c.fillRect(0,0,W,H);if(space){c.globalAlpha=.6;cover(c,STARS,0,0,W,H);c.globalAlpha=1}const g=c.createRadialGradient(W*.7,H*.3,0,W*.7,H*.3,900);g.addColorStop(0,'rgba(40,48,80,.55)');g.addColorStop(1,'rgba(13,17,28,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ for(let i=0;i<90;i++){c.globalAlpha=Math.random()*.6+.1;c.fillStyle='#fff';c.beginPath();c.arc(Math.random()*W,Math.random()*H,Math.random()*1.4+.3,0,7);c.fill()}c.globalAlpha=1}
+function brand(c){font(c,20,SAN,700);c.fillStyle='rgba(237,230,218,.8)';c.letterSpacing='6px';c.fillText('FIRSTGLANCE STUDIO',70,92);c.letterSpacing='0px'}
+function pager(c,i,n=7){for(let k=0;k<n;k++){c.fillStyle=k===i?GOLD:'rgba(237,230,218,.25)';rr(c,W-70-(n-k)*26,82,k===i?20:10,10,5);c.fill()}}
+function eyebrow(c,t,x,y){font(c,22,SAN,700);c.fillStyle=GOLD;c.letterSpacing='5px';c.fillText(t.toUpperCase(),x,y);c.letterSpacing='0px'}
+function bowlTop(c,cx,cy,R,ripples=true){c.save();c.shadowColor='rgba(255,214,160,.25)';c.shadowBlur=120;const g=c.createRadialGradient(cx,cy,0,cx,cy,R);[[0,'#2a2015'],[.58,'#3a2a18'],[.64,'#7a5530'],[.70,'#C08A4B'],[.73,'#E7C08B'],[.78,'#8a6034'],[.92,'#3a2816'],[1,'#1a120a']].forEach(([o,col])=>g.addColorStop(o,col));c.fillStyle=g;c.beginPath();c.arc(cx,cy,R,0,7);c.fill();c.restore();
+ const r=R*.64;const w=c.createRadialGradient(cx-r*.3,cy-r*.3,r*.1,cx,cy,r);w.addColorStop(0,'#2b3550');w.addColorStop(.6,'#151b2b');w.addColorStop(1,'#0b0e17');c.fillStyle=w;c.beginPath();c.arc(cx,cy,r,0,7);c.fill();
+ c.save();c.globalAlpha=.12;c.fillStyle=GOLD;c.beginPath();c.ellipse(cx-r*.3,cy-r*.4,r*.32,r*.11,-.5,0,7);c.fill();c.restore();
+ if(ripples){c.save();c.beginPath();c.arc(cx,cy,r,0,7);c.clip();[[.15,.08],[.35,.05],[.55,.03]].forEach(([k,a],i)=>{for(let j=0;j<3;j++){c.strokeStyle=i?CRY:GOLD;c.globalAlpha=.55-j*.15;c.lineWidth=2.4-j*.5;c.beginPath();c.arc(cx+r*.18,cy+r*.12,r*(k+j*.09),0,7);c.stroke()}});c.restore()}}
+function ringText(c,cx,cy,R,t){font(c,22,SAN,600);c.fillStyle='rgba(242,216,174,.85)';c.letterSpacing='4px';let a=-Math.PI/2-0.9;for(const ch of t){const w=c.measureText(ch).width+4;c.save();c.translate(cx+Math.cos(a)*R,cy+Math.sin(a)*R);c.rotate(a+Math.PI/2);c.fillText(ch,0,0);c.restore();a+=w/R}c.letterSpacing='0px'}
+const slides=[
+async c=>{bg(c,true);const cx=W/2,cy=760;c.save();c.globalAlpha=.95;const R=560;c.beginPath();c.arc(cx,cy,R,0,7);c.clip();cover(c,GAL,cx-R,cy-R,2*R,2*R);const m=c.createRadialGradient(cx,cy,R*.4,cx,cy,R);m.addColorStop(0,'rgba(13,17,28,0)');m.addColorStop(1,'rgba(13,17,28,1)');c.fillStyle=m;c.fillRect(cx-R,cy-R,2*R,2*R);c.restore();
+ brand(c);pager(c,0);ringText(c,cx,cy,340,'SOUND BATHS · MONDAY NIGHTS · CRYSTAL · TIBETAN · GONG · CHIMES · DRUMS · ');bowlTop(c,cx,cy,290);
+ font(c,30,SER,400,true);c.fillStyle='rgba(237,230,218,.75)';c.textAlign='center';c.fillText('touch the water',cx,cy+10);
+ eyebrow(c,'',0,0);font(c,22,SAN,700);c.fillStyle=GOLD;c.letterSpacing='5px';c.fillText('WEBSITE CONCEPT FOR SOUND HEALERS',W/2,190);c.letterSpacing='0px';
+ font(c,92,SER,400);c.fillStyle=INK;c.fillText('Come rest',W/2,1170);font(c,92,SER,400,true);c.fillStyle=gold(c,W/2-330,660);c.fillText('inside the sound.',W/2,1260);c.textAlign='left';
+ font(c,20,SAN,600);c.fillStyle='rgba(169,163,151,.8)';c.textAlign='center';c.fillText('Made for Michael Nasti · Boca Raton · swipe →',W/2,H-38);c.textAlign='left'},
+async c=>{bg(c,true);brand(c);pager(c,1);eyebrow(c,'01 · The homepage is an instrument',70,200);
+ font(c,86,SER,400);c.fillStyle=INK;c.fillText('Touch the water.',70,310);font(c,86,SER,400,true);c.fillStyle=gold(c,70,600);c.fillText('Hear it ring.',70,405);
+ bowlTop(c,W/2,800,330);font(c,22,SAN,700);c.fillStyle=MUT;c.textAlign='center';c.letterSpacing='6px';c.fillText('261.6 HZ · TIBETAN',W/2,1180);c.letterSpacing='0px';
+ font(c,30,SAN,400);c.fillStyle='#D2CABD';wrap(c,'Centre rings like a crystal bowl, the rim like a Tibetan bowl. Visitors feel the session before they book.',W/2,1240,880,44,'center');c.textAlign='left'},
+async c=>{bg(c);brand(c);pager(c,2);eyebrow(c,'02 · Play the bowls',70,200);
+ font(c,86,SER,400);c.fillStyle=INK;c.fillText('Tap a bowl.',70,310);font(c,86,SER,400,true);c.fillStyle=gold(c,70,600);c.fillText('Feel it ring.',70,405);
+ const B=[['Crystal',CRY,1.2],['Tibetan',BRONZE,1],['Crystal','#D7E6F0',1.1],['Tibetan','#A8743C',.92],['Crystal',CRY,1.05]];let x=60;B.forEach(([n,col,s],i)=>{const w=170*s,h=w*.5,y=760-h;const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,col+'88');g.addColorStop(.5,col);g.addColorStop(1,col+'88');c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=40;c.shadowOffsetY=20;c.fillStyle=g;c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y);c.quadraticCurveTo(x+w,y+h*1.3,x+w/2,y+h*1.3);c.quadraticCurveTo(x,y+h*1.3,x,y);c.fill();c.restore();c.fillStyle=n==='Crystal'?'#EEF5FA':GOLD;c.beginPath();c.ellipse(x+w/2,y,w/2,12,0,0,7);c.fill();
+  if(i===2){c.strokeStyle=CRY;for(let k=1;k<4;k++){c.globalAlpha=.5/k;c.lineWidth=2;c.beginPath();c.ellipse(x+w/2,y,w/2+k*26,12+k*14,0,0,7);c.stroke()}c.globalAlpha=1}
+  font(c,22,SAN,600);c.fillStyle=MUT;c.textAlign='center';c.fillText(n,x+w/2,y+h*1.3+50);c.textAlign='left';x+=w+24});
+ font(c,32,SAN,400);c.fillStyle='#D2CABD';wrap(c,'Five bowls that really play, generated live on the page. Plus a soft ambient soundscape that’s on by default.',70,980,920,48)},
+async c=>{bg(c);brand(c);pager(c,3);eyebrow(c,'03 · Every Monday night',70,200);
+ font(c,86,SER,400);c.fillStyle=INK;c.fillText('Your next session,',70,310);font(c,86,SER,400,true);c.fillStyle=gold(c,70,600);c.fillText('always up to date.',70,405);
+ c.fillStyle='rgba(23,29,46,.9)';rr(c,70,500,560,520,32);c.fill();c.strokeStyle='#ffffff18';c.lineWidth=2;rr(c,70,500,560,520,32);c.stroke();font(c,40,SER,400);c.fillStyle=INK;c.fillText('Next session',110,580);font(c,92,SER,400);c.fillStyle=GOLD;c.fillText('Monday, Dec 7',110,690);font(c,24,SAN,400);c.fillStyle=MUT;c.fillText('Yoga Journey Studio · Boca Raton',110,740);
+ c.fillStyle=gold(c,110,330);rr(c,110,900,330,76,38);c.fill();font(c,26,SAN,700);c.fillStyle='#1a1208';c.fillText('Reserve a mat →',140,947);
+ c.fillStyle='rgba(23,29,46,.9)';rr(c,660,500,350,520,32);c.fill();const mx=835,my=660,R=110;c.fillStyle='#1d2335';c.beginPath();c.arc(mx,my,R,0,7);c.fill();c.save();c.beginPath();c.arc(mx,my,R,0,7);c.clip();const mg=c.createRadialGradient(mx-30,my-30,10,mx,my,R);mg.addColorStop(0,'#FFF6E4');mg.addColorStop(1,'#D9C29A');c.fillStyle=mg;c.fillRect(mx-R,my-R,R,2*R);c.restore();
+ font(c,20,SAN,700);c.fillStyle=GOLD;c.textAlign='center';c.letterSpacing='4px';c.fillText('TONIGHT’S MOON',mx,840);c.letterSpacing='0px';font(c,40,SER,400);c.fillStyle=INK;c.fillText('Last Quarter',mx,900);font(c,22,SAN,400);c.fillStyle=MUT;c.fillText('live moon phase',mx,945);c.textAlign='left';
+ font(c,30,SAN,400);c.fillStyle='#D2CABD';wrap(c,'The date updates itself every week, with a live moon phase for full-moon sessions.',70,1120,920,46)},
+async c=>{bg(c);brand(c);pager(c,4);eyebrow(c,'04 · Free every Sunday',70,200);
+ font(c,86,SER,400);c.fillStyle=INK;c.fillText('Sunday Sound',70,310);font(c,86,SER,400,true);c.fillStyle=gold(c,70,600);c.fillText('Sessions, 19 weeks.',70,405);
+ for(let k=0;k<52;k++){const h=24+Math.abs(Math.sin(k*.7))*110;const g=c.createLinearGradient(0,600-h/2,0,600+h/2);g.addColorStop(0,GOLD);g.addColorStop(1,BRONZE);c.fillStyle=g;rr(c,70+k*18,600-h/2,11,h,5);c.fill()}
+ [['Part 19 · Full Moon 🌕','For whatever the full moon stirred up'],['Part 18','Headphones on 🎧'],['Part 17','A few minutes back for yourself']].forEach(([a,b],i)=>{const y=760+i*130;c.fillStyle='rgba(255,255,255,.05)';rr(c,70,y,940,108,24);c.fill();c.fillStyle='rgba(192,138,75,.2)';c.beginPath();c.arc(130,y+54,30,0,7);c.fill();font(c,26,SAN,700);c.fillStyle=GOLD;c.fillText('▶',120,y+63);font(c,32,SAN,700);c.fillStyle=INK;c.fillText(a,190,y+48);font(c,22,SAN,400);c.fillStyle=MUT;c.fillText(b,190,y+84)})},
+async c=>{bg(c);brand(c);pager(c,5);eyebrow(c,'05 · Bookings',70,200);
+ font(c,86,SER,400);c.fillStyle=INK;c.fillText('Private sessions,',70,310);font(c,86,SER,400,true);c.fillStyle=gold(c,70,600);c.fillText('straight to your DMs.',70,405);
+ const opts=[['Monday night',1],['Private',0],['Group or event',0]];let x=70;font(c,28,SAN,600);opts.forEach(([t,on])=>{const w=c.measureText(t).width+56;c.fillStyle=on?GOLD:'rgba(255,255,255,.06)';rr(c,x,500,w,68,34);c.fill();if(!on){c.strokeStyle='#ffffff30';c.lineWidth=2;rr(c,x,500,w,68,34);c.stroke()}c.fillStyle=on?'#1a1208':INK;c.fillText(t,x+28,544);x+=w+14});
+ x=70;['Calmer','Rested','Lighter','More present'].forEach((t,i)=>{const w=c.measureText(t).width+56;c.fillStyle=i===0?GOLD:'rgba(255,255,255,.06)';rr(c,x,600,w,68,34);c.fill();c.fillStyle=i===0?'#1a1208':INK;c.fillText(t,x+28,644);x+=w+14});
+ c.fillStyle='rgba(255,255,255,.07)';rr(c,70,730,940,230,[30,30,30,8]);c.fill();font(c,32,SAN,400);c.fillStyle='#E8E1D5';wrap(c,"Hi Michael! I'd love to book a Monday night sound bath for 2 people on Monday, Dec 7. I'm hoping to feel calmer. Is there space?",110,800,860,46);
+ c.fillStyle=gold(c,70,940);rr(c,70,1000,940,96,48);c.fill();font(c,32,SAN,700);c.fillStyle='#1a1208';c.textAlign='center';c.fillText('Copy & open Instagram DM ↗',W/2,1060);c.textAlign='left'},
+async c=>{bg(c,true);brand(c);pager(c,6);c.textAlign='center';
+ font(c,22,SAN,700);c.fillStyle=GOLD;c.letterSpacing='5px';c.fillText('SOUND HEALERS · REIKI · BREATHWORK · CIRCLES',W/2,380);c.letterSpacing='0px';
+ font(c,104,SER,400);c.fillStyle=INK;c.fillText('Want a website',W/2,500);font(c,104,SER,400,true);c.fillStyle=gold(c,W/2-330,660);c.fillText('that sounds like you?',W/2,610);
+ font(c,34,SAN,400);c.fillStyle='#D2CABD';wrap(c,'Comment “SOUND” or DM us and we’ll design a free homepage concept for your practice. 🌙',W/2,710,820,50,'center');c.textAlign='center';
+ c.fillStyle=gold(c,W/2-280,560);rr(c,W/2-280,880,560,96,48);c.fill();font(c,38,SAN,700);c.fillStyle='#1a1208';c.fillText('Comment SOUND',W/2,941);
+ font(c,30,SAN,600);c.fillStyle=INK;c.fillText('Full website from $125 · one-time',W/2,1060);font(c,24,SAN,400);c.fillStyle=MUT;c.fillText('Agreement & NDA first · nothing to pay upfront',W/2,1105);
+ font(c,19,SAN,400);c.fillStyle='rgba(169,163,151,.7)';c.fillText('Design concept, not client work. Photos: Unsplash · Video: Pexels.',W/2,H-50);c.textAlign='left'}
+];
+(async()=>{for(const f of ['400 40px "Cormorant Garamond"','italic 400 40px "Cormorant Garamond"','400 40px "Manrope"','600 40px "Manrope"','700 40px "Manrope"'])await document.fonts.load(f);
+ [STARS,GAL]=await Promise.all([load(U('1767016311533-8365d673f91b',1080,1350)),load(U('1707057538379-d62783e77f1d',1200,1200))]);
+ const files=[];for(let i=0;i<slides.length;i++){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e});
+</script></body></html>
