@@ -106,9 +106,21 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:16px}footer .fgd{
 .meta{display:grid;gap:12px;margin-top:40px;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:22px}
 .meta small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}.meta b{display:block;font-family:var(--d);font-weight:500;font-size:26px;color:var(--gold);line-height:1.2;margin:4px 0}.meta span{font-size:14px;color:#D2CABD}
 @media(max-width:600px){.meta{grid-template-columns:1fr}.meta b{font-size:22px}}
+
+/* GALAXY */
+body{background:#05060d}
+#sky{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block}
+.concept,.nav,header,section,footer{position:relative;z-index:1}
+.concept{z-index:70}.nav{z-index:60;position:sticky}
+.hero2,.play{background:transparent!important}
+.card,.ep,.st,.msg{background:rgba(18,22,40,.55)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav{background:rgba(5,6,13,.55)}
+footer{background:rgba(5,6,13,.6)}
+.bowlTop{box-shadow:0 0 120px 20px rgba(150,110,255,.18),0 40px 90px -30px #000,inset 0 0 40px #000a}
 </style>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
 <div class="concept" role="note"><b>Made for Michael Nasti</b> · a free website concept by FirstGlance Studio. Not the official website.</div>
 <nav class="nav" aria-label="Main"><div class="wrap">
   <a class="logo" href="#top">Michael <em>Nasti</em></a>
@@ -270,6 +282,33 @@ const sb=$('#snd');function setOn(v){ON=v;if(MG)MG.gain.setTargetAtTime(v?1:0,AC
 async function start(){master();try{await AC.resume()}catch(e){}if(AC.state==='running'){ambient();sb.classList.remove('wait');return true}return false}
 sb.onclick=async e=>{e.stopPropagation();if(!AMB){setOn(true);await start();return}setOn(!ON)};
 start().then(ok=>{if(!ok){sb.classList.add('wait');sb.textContent='🔊 Tap anywhere for sound';const kick=async()=>{if(await start()){sb.textContent=ON?'🔊 Sound on':'🔈 Sound off';['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,kick))}};['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,kick,{passive:true}))}});
+
+// ===== GALAXY BACKGROUND (whole page) =====
+(function(){const sky=$('#sky'),g=sky.getContext('2d'),PH2=matchMedia('(max-width:700px)').matches,D=PH2?1:Math.min(devicePixelRatio||1,1.5);let W,H;
+ function size(){W=sky.width=innerWidth*D;H=sky.height=innerHeight*D}size();addEventListener('resize',()=>{size();buildNeb()});
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ // stars spread over the whole document height for parallax
+ const DOC=()=>document.documentElement.scrollHeight;const N=PH2?260:620;const ST=[];for(let i=0;i<N;i++)ST.push({x:Math.random(),y:Math.random(),r:Math.random()<.92?rnd(.4,1.2):rnd(1.3,2.2),p:rnd(0,6),c:Math.random()<.15?'#cfe0ff':Math.random()<.1?'#ffe2b8':'#ffffff',z:rnd(.15,.6)});
+ // nebula: prerendered offscreen, tall
+ let neb;function buildNeb(){neb=document.createElement('canvas');neb.width=Math.max(400,Math.round(W/2));neb.height=Math.round(neb.width*3);const n=neb.getContext('2d');const cols=['rgba(120,70,220,','rgba(60,90,220,','rgba(30,150,170,','rgba(192,138,75,','rgba(200,80,160,'];
+  for(let i=0;i<34;i++){const x=Math.random()*neb.width,y=Math.random()*neb.height,r=rnd(.15,.45)*neb.width,c=cols[i%cols.length];const gr=n.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,c+'0.16)');gr.addColorStop(1,c+'0)');n.fillStyle=gr;n.fillRect(0,0,neb.width,neb.height)}}buildNeb();
+ // spiral galaxy prerendered
+ const GS=PH2?520:900,gal=document.createElement('canvas');gal.width=gal.height=GS;const q=gal.getContext('2d');q.translate(GS/2,GS/2);
+ const core=q.createRadialGradient(0,0,0,0,0,GS*.22);core.addColorStop(0,'rgba(255,236,200,.9)');core.addColorStop(.25,'rgba(231,192,139,.45)');core.addColorStop(.6,'rgba(140,100,230,.12)');core.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=core;q.beginPath();q.arc(0,0,GS*.22,0,7);q.fill();
+ const P=PH2?2600:6500;for(let i=0;i<P;i++){const arm=i%3,t=Math.pow(Math.random(),.6),rad=t*GS*.48,ang=arm*2.094+t*5.2+rnd(-.35,.35)*(1-t*.5);const x=Math.cos(ang)*rad+rnd(-8,8),y=Math.sin(ang)*rad*.62+rnd(-6,6);
+  const warm=t<.35;q.fillStyle=warm?`rgba(255,${200+Math.random()*40|0},${150+Math.random()*60|0},${rnd(.25,.8)})`:(Math.random()<.5?`rgba(170,160,255,${rnd(.2,.7)})`:`rgba(140,210,255,${rnd(.2,.7)})`);const r=Math.random()<.97?rnd(.5,1.4):rnd(1.6,2.6);q.beginPath();q.arc(x,y,r,0,7);q.fill()}
+ for(let i=0;i<40;i++){const t=Math.random(),ang=(i%3)*2.094+t*5.2,rad=t*GS*.46;const x=Math.cos(ang)*rad,y=Math.sin(ang)*rad*.62;const gr=q.createRadialGradient(x,y,0,x,y,40);gr.addColorStop(0,i%2?'rgba(150,110,255,.12)':'rgba(255,120,190,.09)');gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(x-40,y-40,80,80)}
+ let shoot=null,last=0,rot=0;const vessel=$('#vessel');
+ function frame(ts){requestAnimationFrame(frame);if(document.hidden||ts-last<(PH2?50:33))return;last=ts;const sy=scrollY;
+  g.fillStyle='#05060d';g.fillRect(0,0,W,H);const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'rgba(20,16,48,.9)');bg.addColorStop(1,'rgba(6,10,26,.9)');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const ny=(sy*.25)%(neb.height*W/neb.width-H);g.globalAlpha=1;g.drawImage(neb,0,-ny*neb.width/W,neb.width,neb.height,0,0,W,neb.height*W/neb.width);
+  // galaxy anchored to the bowl, scrolls with page
+  const b=vessel.getBoundingClientRect();const gx=(b.left+b.width/2)*D,gy=(b.top+b.height/2)*D,sc=(b.width*D*2.1)/GS;rot+=.0009;
+  if(gy>-GS*sc&&gy<H+GS*sc){g.save();g.translate(gx,gy);g.rotate(-.35);g.scale(sc,sc);g.rotate(rot);g.globalAlpha=.95;g.drawImage(gal,-GS/2,-GS/2);g.restore()}
+  // stars with parallax
+  const dh=DOC()*D;for(const s of ST){const y=((s.y*dh-sy*D*s.z)%H+H)%H,x=s.x*W;g.globalAlpha=.35+.65*Math.abs(Math.sin(ts*.0012+s.p));g.fillStyle=s.c;g.beginPath();g.arc(x,y,s.r*D,0,7);g.fill()}g.globalAlpha=1;
+  if(!shoot&&Math.random()<.004)shoot={x:rnd(.1,.9)*W,y:rnd(.05,.5)*H,t:0};if(shoot){shoot.t+=.04;const L=160*D*shoot.t;const gr=g.createLinearGradient(shoot.x,shoot.y,shoot.x-L,shoot.y-L*.4);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');g.strokeStyle=gr;g.lineWidth=1.6*D;g.beginPath();g.moveTo(shoot.x+L*.8,shoot.y+L*.32);g.lineTo(shoot.x-L*.2,shoot.y-L*.08);g.stroke();shoot.x+=14*D;shoot.y+=5.6*D;if(shoot.t>1)shoot=null}}
+ requestAnimationFrame(frame)})();
 // booking
 function upd(){const ty=document.querySelector('input[name=ty]:checked').value,fe=document.querySelector('input[name=fe]:checked').value,dt=$('#dt').value,pp=$('#pp').value||'1';const ds=dt?new Date(dt+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}):'a date that works';
 $('#msg').textContent=`Hi Michael! I'd love to book a ${ty} for ${pp} ${+pp>1?'people':'person'} on ${ds}. I'm hoping to feel ${fe}. Is there space?`}
