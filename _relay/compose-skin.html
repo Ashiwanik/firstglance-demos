@@ -1,0 +1,92 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · Skin Routine</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,SER='Fraunces',SAN='Plus Jakarta Sans';
+const NIGHT='#24091F',NIGHT2='#3A1233',CORAL='#FF8A7A',PEACH='#FFC1A6',ORCH='#C86FC9',CREAM='#FFF7F3',INK='#2A0F24',MUT='#CDB3C4',BERRY='#7A1F5C';
+const U=(id,w,h)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=80`;
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=()=>rej('img '+src);i.src=src});
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(c,sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function wrap(c,t,x,y,mw,lh,align='left'){const words=t.split(' ');let line='',lines=[];for(const w of words){const tt=line?line+' '+w:w;if(c.measureText(tt).width>mw&&line){lines.push(line);line=w}else line=tt}lines.push(line);c.textAlign=align;lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));c.textAlign='left';return y+lines.length*lh}
+function grad(c,x,w){const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,CORAL);g.addColorStop(.35,'#FFB38F');g.addColorStop(.7,'#E58BD0');g.addColorStop(1,'#B66BE0');return g}
+function cover(c,img,x,y,w,h,ox=.5,oy=.5){const s=Math.max(w/img.width,h/img.height);c.drawImage(img,x+(w-img.width*s)*ox,y+(h-img.height*s)*oy,img.width*s,img.height*s)}
+function blob(c,x,y,r,col,a){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.globalAlpha=a;c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.globalAlpha=1}
+function bg(c,light=false){c.fillStyle=light?CREAM:NIGHT;c.fillRect(0,0,W,H);if(light){blob(c,W*.9,H*.1,600,'#FFD9CC',.9);blob(c,0,H,600,'#EBDDFB',.9)}else{blob(c,W*.95,H*.05,620,'#B66BE0',.45);blob(c,0,H*.95,620,CORAL,.35)}}
+function brand(c,light){font(c,20,SAN,800);c.fillStyle=light?'rgba(42,15,36,.7)':'rgba(246,231,238,.8)';c.letterSpacing='6px';c.fillText('FIRSTGLANCE STUDIO',70,92);c.letterSpacing='0px'}
+function pager(c,i,light,n=7){for(let k=0;k<n;k++){c.fillStyle=k===i?CORAL:(light?'rgba(42,15,36,.18)':'rgba(246,231,238,.25)');rr(c,W-70-(n-k)*26,82,k===i?20:10,10,5);c.fill()}}
+function eyebrow(c,t,x,y,light){c.fillStyle=grad(c,x,40);rr(c,x,y-9,34,4,2);c.fill();font(c,22,SAN,800);c.fillStyle=light?BERRY:PEACH;c.letterSpacing='5px';c.fillText(t.toUpperCase(),x+50,y);c.letterSpacing='0px'}
+function foot(c,light){font(c,19,SAN,400);c.fillStyle=light?'rgba(42,15,36,.5)':'rgba(205,179,196,.7)';c.textAlign='center';c.fillText('Free website concept by FirstGlance Studio · Photos: Unsplash',W/2,H-44);c.textAlign='left'}
+function arch(c,img,x,y,w,h,ox,oy){c.save();c.beginPath();c.moveTo(x,y+w/2);c.arc(x+w/2,y+w/2,w/2,Math.PI,0);c.lineTo(x+w,y+h-30);c.quadraticCurveTo(x+w,y+h,x+w-30,y+h);c.lineTo(x+30,y+h);c.quadraticCurveTo(x,y+h,x,y+h-30);c.closePath();c.clip();cover(c,img,x,y,w,h,ox,oy);c.restore()}
+function archRing(c,x,y,w,h,pad){c.save();c.lineWidth=3;c.strokeStyle=grad(c,x-pad,w+2*pad);c.beginPath();const X=x-pad,Y=y-pad,WW=w+2*pad,HH=h+2*pad;c.moveTo(X,Y+WW/2);c.arc(X+WW/2,Y+WW/2,WW/2,Math.PI,0);c.lineTo(X+WW,Y+HH-40);c.quadraticCurveTo(X+WW,Y+HH,X+WW-40,Y+HH);c.lineTo(X+40,Y+HH);c.quadraticCurveTo(X,Y+HH,X,Y+HH-40);c.closePath();c.stroke();c.restore()}
+function dot(c,x,y,on){c.save();c.fillStyle=on?'rgba(255,138,122,.35)':'rgba(255,255,255,.35)';c.beginPath();c.arc(x,y,on?26:18,0,7);c.fill();c.fillStyle=on?CORAL:'#fff';c.beginPath();c.arc(x,y,on?13:10,0,7);c.fill();c.strokeStyle=PEACH;c.lineWidth=2;c.beginPath();c.arc(x,y,on?38:28,0,7);c.globalAlpha=.6;c.stroke();c.restore()}
+function pill(c,t,x,y,fill,col,sz=24,padX=22,h=52){font(c,sz,SAN,700);const w=c.measureText(t).width+padX*2;c.fillStyle=fill;rr(c,x,y,w,h,h/2);c.fill();c.fillStyle=col;c.fillText(t,x+padX,y+h/2+sz*.36);return w}
+let FACE,IMGS;
+const HOTS=[[.36,.13],[.52,.25],[.38,.40],[.63,.44],[.49,.51],[.56,.60]];
+const slides=[
+async c=>{bg(c);brand(c);pager(c,0);
+ const ax=560,ay=200,aw=440,ah=560;archRing(c,ax,ay,aw,ah,16);arch(c,FACE,ax,ay,aw,ah,.5,.4);HOTS.forEach(([hx,hy],i)=>dot(c,ax+aw*hx,ay+ah*hy,i===3));
+ c.save();c.fillStyle='rgba(36,9,31,.85)';rr(c,ax+aw*.63+36,ay+ah*.44-24,190,48,24);c.fill();font(c,20,SAN,700);c.fillStyle='#fff';c.fillText('Pigmentation',ax+aw*.63+58,ay+ah*.44+7);c.restore();
+ eyebrow(c,'For dermatologists',70,260);
+ font(c,84,SER,400);c.fillStyle='#fff';c.fillText('What if your',70,380);c.fillText('website felt',70,470);c.fillText('like a',70,560);
+ font(c,84,SER,400,true);c.fillStyle=grad(c,70,440);c.fillText('consultation?',70,650);
+ font(c,30,SAN,400);c.fillStyle=MUT;wrap(c,'A free homepage concept we designed for The Skin Routine, Bhopal. Swipe to see how it works →',70,870,900,46);
+ const g=c.createLinearGradient(0,980,0,1240);g.addColorStop(0,'rgba(255,255,255,.08)');g.addColorStop(1,'rgba(255,255,255,.03)');c.fillStyle=g;rr(c,70,990,940,200,32);c.fill();c.strokeStyle='rgba(255,255,255,.14)';c.lineWidth=2;c.stroke();
+ const items=[['👆','Tap your concern'],['🎬','Treatment videos'],['✨','60-sec skin check'],['💬','WhatsApp booking']];items.forEach(([e,t],i)=>{const x=110+i*228;font(c,46,SAN,400);c.fillStyle='#fff';c.fillText(e,x,1070);font(c,22,SAN,700);c.fillStyle='#F6E7EE';wrap(c,t,x,1120,190,28)});
+ foot(c)},
+async c=>{bg(c);brand(c);pager(c,1);eyebrow(c,'Tap to explore',70,200);
+ font(c,76,SER,400);c.fillStyle='#fff';c.fillText('Where does it',70,300);font(c,76,SER,400,true);c.fillStyle=grad(c,70,500);c.fillText('bother you?',70,385);
+ const ax=70,ay=470,aw=430,ah=560;archRing(c,ax,ay,aw,ah,14);arch(c,FACE,ax,ay,aw,ah,.5,.4);HOTS.forEach(([hx,hy],i)=>dot(c,ax+aw*hx,ay+ah*hy,i===2));
+ c.fillStyle='rgba(255,255,255,.07)';rr(c,540,470,470,560,34);c.fill();c.strokeStyle='rgba(255,255,255,.14)';c.lineWidth=2;c.stroke();
+ font(c,46,SER,400);c.fillStyle='#fff';wrap(c,'Under-eye dark circles',580,550,400,54);font(c,24,SAN,400);c.fillStyle=MUT;wrap(c,'Tired-looking eyes from pigment, thin skin or hollowness.',580,680,400,34);
+ font(c,19,SAN,800);c.fillStyle=PEACH;c.letterSpacing='4px';c.fillText('MAY HELP',580,790);c.letterSpacing='0px';
+ let y=810;['Peels & topical care','Meso therapy','Fillers (if hollow)'].forEach(t=>{pill(c,t,580,y,'rgba(255,193,166,.16)',PEACH,20,18,44);y+=56});
+ c.fillStyle=grad(c,580,390);rr(c,580,y+14,390,58,29);c.fill();font(c,22,SAN,800);c.fillStyle=NIGHT;c.fillText('Book a consult for this ↗',606,y+51);
+ font(c,30,SAN,400);c.fillStyle=MUT;wrap(c,'Patients tap a glowing point on the face and instantly see the concern, the treatments and a booking button.',70,1120,940,44);foot(c)},
+async c=>{bg(c,true);brand(c,true);pager(c,2,true);eyebrow(c,'Treatments',70,200,true);
+ font(c,80,SER,400);c.fillStyle=INK;c.fillText('See it.',70,305);font(c,80,SER,400,true);c.fillStyle=grad(c,330,330);c.fillText('Feel it.',330,305);
+ font(c,30,SAN,400);c.fillStyle='#7D6476';wrap(c,'Every treatment as a short video card. Tap one to see what it’s for and book it.',70,375,900,44);
+ const T=[['Medi-Facial','GLOW'],['Chemical Peel','ACNE & TONE'],['Laser Toning','PIGMENTATION'],['Fractional CO₂','SCARS & TEXTURE']];
+ T.forEach(([n,t],i)=>{const x=70+(i%2)*480,y=500+Math.floor(i/2)*380,w=460,h=360;c.save();c.shadowColor='rgba(122,31,92,.35)';c.shadowBlur=40;c.shadowOffsetY=20;rr(c,x,y,w,h,30);c.fillStyle='#000';c.fill();c.restore();c.save();rr(c,x,y,w,h,30);c.clip();cover(c,IMGS[i],x,y,w,h);const g=c.createLinearGradient(0,y+h*.4,0,y+h);g.addColorStop(0,'rgba(36,9,31,0)');g.addColorStop(1,'rgba(36,9,31,.92)');c.fillStyle=g;c.fillRect(x,y,w,h);c.restore();
+  c.fillStyle='rgba(255,255,255,.25)';c.beginPath();c.arc(x+w-40,y+40,24,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.moveTo(x+w-48,y+28);c.lineTo(x+w-28,y+40);c.lineTo(x+w-48,y+52);c.fill();
+  font(c,16,SAN,800);const pw=c.measureText(t).width+24;c.fillStyle=grad(c,x+24,pw);rr(c,x+24,y+h-120,pw,32,16);c.fill();c.fillStyle=NIGHT;c.fillText(t,x+36,y+h-98);
+  font(c,38,SER,400);c.fillStyle='#fff';c.fillText(n,x+24,y+h-40)});
+ foot(c,true)},
+async c=>{bg(c,true);brand(c,true);pager(c,3,true);eyebrow(c,'60-second skin check',70,200,true);
+ font(c,80,SER,400);c.fillStyle=INK;c.fillText('Find your',70,305);font(c,80,SER,400,true);c.fillStyle=grad(c,70,520);c.fillText('starting point',70,395);
+ c.save();c.shadowColor='rgba(122,31,92,.3)';c.shadowBlur=60;c.shadowOffsetY=30;c.fillStyle='rgba(255,255,255,.92)';rr(c,70,470,940,700,40);c.fill();c.restore();
+ c.fillStyle='#F3E1E6';rr(c,120,520,840,12,6);c.fill();c.fillStyle=grad(c,120,630);rr(c,120,520,630,12,6);c.fill();
+ font(c,20,SAN,800);c.fillStyle=BERRY;c.letterSpacing='3px';c.fillText('QUESTION 3 OF 4',120,590);c.letterSpacing='0px';
+ font(c,46,SER,400);c.fillStyle=INK;c.fillText('What would you most like to fix?',120,655);
+ const O=[['🔴','Acne or acne scars'],['🌗','Pigmentation or tan'],['👁️','Dark circles'],['💇','Hair fall']];O.forEach(([e,t],i)=>{const x=120+(i%2)*430,y=700+Math.floor(i/2)*120,on=i===1;c.fillStyle='#fff';rr(c,x,y,410,96,24);c.fill();c.lineWidth=on?4:2;c.strokeStyle=on?CORAL:'#F1DDD8';c.stroke();font(c,38,SAN,400);c.fillStyle=INK;c.fillText(e,x+26,y+62);font(c,26,SAN,700);c.fillText(t,x+86,y+58)});
+ c.fillStyle=NIGHT;rr(c,120,960,840,170,28);c.fill();font(c,20,SAN,800);c.fillStyle=PEACH;c.fillText('☀️ MORNING  ·  🌙 NIGHT',150,1005);font(c,26,SAN,600);c.fillStyle='#F6E7EE';c.fillText('①  Gentle cleanser   ②  Light moisturiser   ③  SPF 50',150,1055);font(c,22,SAN,400);c.fillStyle=MUT;c.fillText('+ the consult to start with, booked in one tap',150,1100);
+ font(c,28,SAN,400);c.fillStyle='#7D6476';wrap(c,'Four taps → a simple routine and the right consult.',70,1235,940,40);foot(c,true)},
+async c=>{bg(c);brand(c);pager(c,4);eyebrow(c,'Know your scars',70,200);
+ font(c,76,SER,400);c.fillStyle='#fff';c.fillText('Not all acne scars',70,300);font(c,76,SER,400,true);c.fillStyle=grad(c,70,460);c.fillText('are the same',70,390);
+ const types=[['Boxcar','M0 80 L200 80 L212 150 L318 150 L330 80 L600 80'],['Ice pick','M0 80 L286 80 L296 215 L306 80 L600 80'],['Rolling','M0 80 C80 80 120 140 200 140 C280 140 300 80 360 80 C420 80 450 130 520 130 C570 130 590 80 600 80'],['Raised','M0 80 L200 80 L230 30 L330 30 L360 80 L600 80']];
+ types.forEach(([n,p],i)=>{const x=70+(i%2)*480,y=470+Math.floor(i/2)*330,w=460,h=300;c.fillStyle='#fff';rr(c,x,y,w,h,28);c.fill();c.save();rr(c,x,y,w,h,28);c.clip();c.translate(x+20,y+70);c.scale(420/600,170/270);const sk=c.createLinearGradient(0,0,0,270);sk.addColorStop(0,'#FFD9CC');sk.addColorStop(.35,'#F7B6A8');sk.addColorStop(1,'#E58C8E');const P=new Path2D(p+' L600 270 L0 270 Z');c.fillStyle=sk;c.fill(P);c.lineWidth=6;c.strokeStyle=BERRY;c.stroke(new Path2D(p));c.restore();font(c,34,SER,400);c.fillStyle=INK;c.fillText(n,x+26,y+50)});
+ font(c,30,SAN,400);c.fillStyle=MUT;wrap(c,'An animated scar guide, built from the doctor’s own Instagram post. Content patients actually understand.',70,1170,940,44);foot(c)},
+async c=>{bg(c,true);brand(c,true);pager(c,5,true);eyebrow(c,'Booking',70,200,true);
+ font(c,78,SER,400);c.fillStyle=INK;c.fillText('Booked on WhatsApp',70,300);font(c,78,SER,400,true);c.fillStyle=grad(c,70,360);c.fillText('in one tap',70,390);
+ const px=270,py=460,pw=540,ph=760;c.save();c.shadowColor='rgba(74,31,61,.45)';c.shadowBlur=70;c.shadowOffsetY=30;c.fillStyle=NIGHT;rr(c,px,py,pw,ph,56);c.fill();c.restore();
+ c.save();rr(c,px+18,py+18,pw-36,ph-36,42);c.clip();c.fillStyle='#ECE5DD';c.fillRect(px,py,pw,ph);c.fillStyle='#075E54';c.fillRect(px,py,pw,130);
+ c.fillStyle=grad(c,px+40,60);c.beginPath();c.arc(px+76,py+80,30,0,7);c.fill();font(c,24,SER,400,true);c.fillStyle=NIGHT;c.textAlign='center';c.fillText('SR',px+76,py+89);c.textAlign='left';font(c,26,SAN,700);c.fillStyle='#fff';c.fillText('The Skin Routine',px+122,py+76);font(c,18,SAN,400);c.fillText('Dr. Noopur Warwade · Bhopal',px+122,py+104);
+ c.fillStyle='#DCF8C6';rr(c,px+80,py+180,pw-120,300,24);c.fill();font(c,26,SAN,400);c.fillStyle='#1a1a1a';wrap(c,'Hi Dr. Noopur! This is Ananya. I’d like to book a consultation for pigmentation & dark spots on Thursday, 3 Dec, afternoon. Is a slot available?',px+106,py+230,pw-170,38);font(c,18,SAN,400);c.fillStyle='#6b8a6b';c.fillText('now ✓✓',px+pw-130,py+460);
+ c.fillStyle='#1FA855';rr(c,px+40,py+ph-140,pw-80,80,40);c.fill();font(c,28,SAN,800);c.fillStyle='#fff';c.textAlign='center';c.fillText('Send on WhatsApp ↗',px+pw/2,py+ph-90);c.textAlign='left';c.restore();
+ font(c,26,SAN,400);c.fillStyle='#7D6476';c.textAlign='center';c.fillText('Pick concern, day & time. The message writes itself.',W/2,1265);c.textAlign='left';foot(c,true)},
+async c=>{bg(c);brand(c);pager(c,6);c.textAlign='center';
+ font(c,22,SAN,800);c.fillStyle=PEACH;c.letterSpacing='5px';c.fillText('DERMATOLOGISTS · SKIN & HAIR CLINICS',W/2,380);c.letterSpacing='0px';
+ font(c,96,SER,400);c.fillStyle='#fff';c.fillText('Want a website',W/2,500);font(c,96,SER,400,true);c.fillStyle=grad(c,W/2-330,660);c.fillText('your patients love?',W/2,605);
+ font(c,34,SAN,400);c.fillStyle='#E9D3DE';wrap(c,'Comment “SKIN” or DM us and we’ll design a free homepage concept for your clinic. 🌸',W/2,710,820,50,'center');c.textAlign='center';
+ c.fillStyle=grad(c,W/2-280,560);rr(c,W/2-280,880,560,96,48);c.fill();font(c,38,SAN,800);c.fillStyle=NIGHT;c.fillText('Comment SKIN',W/2,941);
+ font(c,30,SAN,600);c.fillStyle='#fff';c.fillText('Free homepage concept · no obligation',W/2,1060);font(c,24,SAN,400);c.fillStyle=MUT;c.fillText('Made for your clinic, with your treatments and your photos',W/2,1105);
+ font(c,19,SAN,400);c.fillStyle='rgba(205,179,196,.7)';c.fillText('Design concept, not client work. Photos: Unsplash.',W/2,H-50);c.textAlign='left'}
+];
+(async()=>{for(const f of ['400 40px "Fraunces"','italic 400 40px "Fraunces"','400 40px "Plus Jakarta Sans"','600 40px "Plus Jakarta Sans"','700 40px "Plus Jakarta Sans"','800 40px "Plus Jakarta Sans"'])await document.fonts.load(f);
+ FACE=await load(U('1747264464985-2bc2e20c739e',900,1125));
+ IMGS=await Promise.all(['1616394584738-fc6e612e71b9','1570172619644-dfd03ed5d881','1713085085470-fba013d67e65','1761819922656-d1b77eef49c0'].map(i=>load(U(i,700,560))));
+ const files=[];for(let i=0;i<slides.length;i++){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e});
+</script></body></html>
