@@ -87,8 +87,8 @@ section{padding:110px 0;position:relative;scroll-margin-top:70px}
 @keyframes cue{to{transform:translateY(14px);opacity:0}}
 /* marquee */
 .marq{background:var(--grad);color:var(--night);overflow:hidden;white-space:nowrap;padding:16px 0;font-family:var(--d);font-size:24px;font-style:italic}
-.marq div{display:inline-block;animation:mq 34s linear infinite}.marq span{margin:0 22px}.marq span:nth-child(even){font-style:normal;font-family:var(--b);font-size:18px}
-@keyframes mq{to{transform:translateX(-50%)}}
+.marq{display:flex}.marq .mqt{display:flex;flex:none;width:max-content;align-items:center;animation:mq 40s linear infinite;will-change:transform;-webkit-transform:translate3d(0,0,0)}.marq span{flex:none;margin:0 22px;color:#24091F}@media(max-width:700px){.marq{font-size:20px;padding:13px 0}.marq span{margin:0 14px}}.marq span:nth-child(even){font-style:normal;font-family:var(--b);font-size:18px}
+@keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 /* explorer */
 .exp{display:grid;gap:34px;margin-top:40px;align-items:center}@media(min-width:960px){.exp{grid-template-columns:.9fr 1.1fr}}
 .face{position:relative;max-width:460px;width:100%;justify-self:center}
@@ -213,7 +213,7 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:18px}footer .fgd{
 .rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 .glow{position:fixed;z-index:1;pointer-events:none;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,122,.18),transparent 65%);left:-500px;top:-500px;transition:opacity .3s}
 @media(hover:none){.glow{display:none}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.rot span{transition:none}}
+@media(prefers-reduced-motion:reduce){.marq{overflow-x:auto}*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.rot span{transition:none}}
 </style>
 </head>
 <body>
@@ -250,7 +250,7 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:18px}footer .fgd{
   <div class="cue" aria-hidden="true"></div>
 </header>
 
-<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+<div class="marq" aria-hidden="true"><div class="mqt"><span>Medi-Facial</span><span>✦</span><span>Laser Toning</span><span>✦</span><span>Fractional CO₂</span><span>✦</span><span>Microneedling</span><span>✦</span><span>PRP</span><span>✦</span><span>Chemical Peels</span><span>✦</span><span>Meso Therapy</span><span>✦</span><span>Fillers</span><span>✦</span><span>Tattoo Removal</span><span>✦</span><span>Mole Removal</span><span>✦</span><span>Lip Lightening</span><span>✦</span><span>Hair Care</span><span>✦</span><span>Medi-Facial</span><span>✦</span><span>Laser Toning</span><span>✦</span><span>Fractional CO₂</span><span>✦</span><span>Microneedling</span><span>✦</span><span>PRP</span><span>✦</span><span>Chemical Peels</span><span>✦</span><span>Meso Therapy</span><span>✦</span><span>Fillers</span><span>✦</span><span>Tattoo Removal</span><span>✦</span><span>Mole Removal</span><span>✦</span><span>Lip Lightening</span><span>✦</span><span>Hair Care</span><span>✦</span></div></div>
 
 <section class="dark" id="explore" style="overflow:hidden">
   <div class="blob b2" style="opacity:.25;top:auto;bottom:-200px;left:-100px"></div>
@@ -409,7 +409,7 @@ const CON={
  tattoo:{t:'Unwanted tattoo',w:'Old or regretted ink you want to fade.',tx:['Laser tattoo removal (multiple sessions)'],v:'laser'}};
 /* marquee */
 const mw=['Medi-Facial','Laser Toning','Fractional CO₂','Microneedling','PRP','Chemical Peels','Meso Therapy','Fillers','Tattoo Removal','Mole Removal','Lip Lightening','Hair Care'];
-$('#mq').innerHTML=[...mw,...mw].map((w,i)=>`<span>${w}</span><span>✦</span>`).join('');
+
 /* nav + glow + rotating word */
 const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
 const gl=$('#glow');addEventListener('pointermove',e=>{gl.style.left=e.clientX+'px';gl.style.top=e.clientY+'px'},{passive:true});
