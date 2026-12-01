@@ -24,8 +24,8 @@ function bowlTop(c,cx,cy,R,ripples=true){c.save();c.shadowColor='rgba(255,214,16
  if(ripples){c.save();c.beginPath();c.arc(cx,cy,r,0,7);c.clip();[[.15,.08],[.35,.05],[.55,.03]].forEach(([k,a],i)=>{for(let j=0;j<3;j++){c.strokeStyle=i?CRY:GOLD;c.globalAlpha=.55-j*.15;c.lineWidth=2.4-j*.5;c.beginPath();c.arc(cx+r*.18,cy+r*.12,r*(k+j*.09),0,7);c.stroke()}});c.restore()}}
 function ringText(c,cx,cy,R,t){font(c,22,SAN,600);c.fillStyle='rgba(242,216,174,.85)';c.letterSpacing='4px';let a=-Math.PI/2-0.9;for(const ch of t){const w=c.measureText(ch).width+4;c.save();c.translate(cx+Math.cos(a)*R,cy+Math.sin(a)*R);c.rotate(a+Math.PI/2);c.fillText(ch,0,0);c.restore();a+=w/R}c.letterSpacing='0px'}
 const slides=[
-async c=>{bg(c,true);const cx=W/2,cy=760;c.save();c.globalAlpha=.95;const R=560;c.beginPath();c.arc(cx,cy,R,0,7);c.clip();cover(c,GAL,cx-R,cy-R,2*R,2*R);const m=c.createRadialGradient(cx,cy,R*.4,cx,cy,R);m.addColorStop(0,'rgba(13,17,28,0)');m.addColorStop(1,'rgba(13,17,28,1)');c.fillStyle=m;c.fillRect(cx-R,cy-R,2*R,2*R);c.restore();
- brand(c);pager(c,0);ringText(c,cx,cy,340,'SOUND BATHS · MONDAY NIGHTS · CRYSTAL · TIBETAN · GONG · CHIMES · DRUMS · ');bowlTop(c,cx,cy,290);
+async c=>{bg(c,true);const cx=W/2,cy=690;c.save();c.globalAlpha=.95;const R=560;c.beginPath();c.arc(cx,cy,R,0,7);c.clip();cover(c,GAL,cx-R,cy-R,2*R,2*R);const m=c.createRadialGradient(cx,cy,R*.4,cx,cy,R);m.addColorStop(0,'rgba(13,17,28,0)');m.addColorStop(1,'rgba(13,17,28,1)');c.fillStyle=m;c.fillRect(cx-R,cy-R,2*R,2*R);c.restore();
+ brand(c);pager(c,0);ringText(c,cx,cy,325,'SOUND BATHS · MONDAY NIGHTS · CRYSTAL · TIBETAN · GONG · CHIMES · DRUMS · ');bowlTop(c,cx,cy,270);
  font(c,30,SER,400,true);c.fillStyle='rgba(237,230,218,.75)';c.textAlign='center';c.fillText('touch the water',cx,cy+10);
  eyebrow(c,'',0,0);font(c,22,SAN,700);c.fillStyle=GOLD;c.letterSpacing='5px';c.fillText('WEBSITE CONCEPT FOR SOUND HEALERS',W/2,190);c.letterSpacing='0px';
  font(c,92,SER,400);c.fillStyle=INK;c.fillText('Come rest',W/2,1170);font(c,92,SER,400,true);c.fillStyle=gold(c,W/2-330,660);c.fillText('inside the sound.',W/2,1260);c.textAlign='left';
@@ -62,7 +62,7 @@ async c=>{bg(c,true);brand(c);pager(c,6);c.textAlign='center';
  font(c,104,SER,400);c.fillStyle=INK;c.fillText('Want a website',W/2,500);font(c,104,SER,400,true);c.fillStyle=gold(c,W/2-330,660);c.fillText('that sounds like you?',W/2,610);
  font(c,34,SAN,400);c.fillStyle='#D2CABD';wrap(c,'Comment “SOUND” or DM us and we’ll design a free homepage concept for your practice. 🌙',W/2,710,820,50,'center');c.textAlign='center';
  c.fillStyle=gold(c,W/2-280,560);rr(c,W/2-280,880,560,96,48);c.fill();font(c,38,SAN,700);c.fillStyle='#1a1208';c.fillText('Comment SOUND',W/2,941);
- font(c,30,SAN,600);c.fillStyle=INK;c.fillText('Full website from $125 · one-time',W/2,1060);font(c,24,SAN,400);c.fillStyle=MUT;c.fillText('Agreement & NDA first · nothing to pay upfront',W/2,1105);
+ font(c,30,SAN,600);c.fillStyle=INK;c.fillText('Free homepage concept · no obligation',W/2,1060);font(c,24,SAN,400);c.fillStyle=MUT;c.fillText('Made for your practice, with your sessions and your sound',W/2,1105);
  font(c,19,SAN,400);c.fillStyle='rgba(169,163,151,.7)';c.fillText('Design concept, not client work. Photos: Unsplash · Video: Pexels.',W/2,H-50);c.textAlign='left'}
 ];
 (async()=>{for(const f of ['400 40px "Cormorant Garamond"','italic 400 40px "Cormorant Garamond"','400 40px "Manrope"','600 40px "Manrope"','700 40px "Manrope"'])await document.fonts.load(f);
