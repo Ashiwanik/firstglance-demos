@@ -42,7 +42,7 @@ scene(3.6,t=>{GT=t;cover(M.face,0,0,W,H,.5,.35,1.12-.07*ei(t/3.6));const g=c.cre
 // 2 SITE
 const WORDS=['acne.','pigmentation.','hair fall.'];
 scene(3.8,t=>{GT=3.6+t;bg();brand();eyebrow('A WEBSITE CONCEPT',250,t/.5);txt('Made for The Skin Routine',W/2,360,(t-.1)/.5,{sz:62,it:true,col:'grad'});
- const y=460+(1-eo(t/.8))*900;phone(220,y,640,1300,(x,yy,w,h)=>{cover(M.hero,x,yy,w,h,.32,.5,1.05);const g=c.createLinearGradient(0,yy,0,yy+h);g.addColorStop(0,'rgba(36,9,31,.55)');g.addColorStop(.35,'rgba(36,9,31,.15)');g.addColorStop(.55,'rgba(36,9,31,.85)');g.addColorStop(1,'rgba(36,9,31,.98)');c.fillStyle=g;c.fillRect(x,yy,w,h);
+ const y=460+(1-eo(t/.8))*900;phone(220,y,640,1300,(x,yy,w,h)=>{cover(M.hero,x,yy,w,h,.5,.3,1.0);const g=c.createLinearGradient(0,yy,0,yy+h);g.addColorStop(0,'rgba(36,9,31,.55)');g.addColorStop(.35,'rgba(36,9,31,.15)');g.addColorStop(.55,'rgba(36,9,31,.85)');g.addColorStop(1,'rgba(36,9,31,.98)');c.fillStyle=g;c.fillRect(x,yy,w,h);
   c.fillStyle='#1A33C9';c.fillRect(x,yy,w,46);font(18,SAN,700);c.fillStyle='#FFB81C';c.textAlign='center';c.fillText('Made for The Skin Routine · free concept',x+w/2,yy+30);c.textAlign='left';
   font(30,SER,400);c.fillStyle='#fff';c.fillText('The Skin ',x+36,yy+110);c.fillStyle=PEACH;font(30,SER,400,true);c.fillText('Routine',x+36+c.measureText('The Skin ').width+4,yy+110);
   c.fillStyle=grad(x+w-190,160);rr(x+w-196,yy+80,160,50,25);c.fill();font(18,SAN,800);c.fillStyle=NIGHT;c.fillText('Book now',x+w-160,yy+112);
@@ -74,7 +74,7 @@ scene(4.2,t=>{GT=7.4+t;bg();brand();eyebrow('01 · TAP TO EXPLORE',250,t/.5);txt
 // 4 TREATMENT VIDEOS
 const CARDS=[['Laser Toning','PIGMENTATION','laser'],['Chemical Peel','ACNE & TONE','peel'],['Skin Boosters','HYDRATION','hydra'],['Medi-Facial','GLOW','facial']];
 scene(4.0,t=>{GT=11.6+t;bg(true);brand(true);eyebrow('02 · TREATMENTS',250,t/.5,true);txt('Every treatment,',W/2,370,(t-.1)/.5,{sz:88,col:INK});txt('in motion.',W/2,470,(t-.3)/.5,{sz:96,it:true,col:'grad'});
- const sc=320*ei((t-.4)/2.0),cw=440,ch=700,cy0=600;
+ const sc=180*ei((t-.4)/2.0),cw=440,ch=700,cy0=600;
  CARDS.forEach(([n,tag,v],i)=>{const x=90+i*(cw+30)-sc,a=eo((t-.15-i*.12)/.6);if(a<=0)return;c.save();c.globalAlpha=a;c.translate(0,(1-a)*120);c.save();c.shadowColor='rgba(122,31,92,.4)';c.shadowBlur=50;c.shadowOffsetY=24;c.fillStyle='#000';rr(x,cy0,cw,ch,40);c.fill();c.restore();
   c.save();rr(x,cy0,cw,ch,40);c.clip();cover(M[v],x,cy0,cw,ch,.5,.45);const g=c.createLinearGradient(0,cy0+ch*.45,0,cy0+ch);g.addColorStop(0,'rgba(36,9,31,0)');g.addColorStop(1,'rgba(36,9,31,.95)');c.fillStyle=g;c.fillRect(x,cy0,cw,ch);c.restore();
   c.fillStyle='rgba(255,255,255,.25)';c.beginPath();c.arc(x+cw-48,cy0+48,28,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.moveTo(x+cw-56,cy0+34);c.lineTo(x+cw-34,cy0+48);c.lineTo(x+cw-56,cy0+62);c.fill();
@@ -146,6 +146,6 @@ async function run(record){if(!AC)setupAudio();await AC.resume();VIDS().forEach(
 document.getElementById('pv').onclick=()=>run(false);document.getElementById('rec').onclick=()=>run(true);
 window.seek=T=>frame(T);
 (async()=>{await Promise.all(['400 40px "Fraunces"','italic 400 40px "Fraunces"','400 40px "Plus Jakarta Sans"','600 40px "Plus Jakarta Sans"','700 40px "Plus Jakarta Sans"','800 40px "Plus Jakarta Sans"'].map(f=>document.fonts.load(f)));
- const [face,hero,laser,peel,hydra,facial,faceImg]=await Promise.all([vid(PV+'9474154/9474154-sd_540_960_24fps.mp4'),vid(PV+'6446127/6446127-sd_960_540_25fps.mp4'),vid(PV+'30978195/13242252_540_960_30fps.mp4'),vid(PV+'6925815/6925815-sd_540_960_25fps.mp4'),vid(PV+'30365363/13014515_540_960_24fps.mp4'),vid(PV+'3741665/3741665-sd_960_540_25fps.mp4'),load(U('1747264464985-2bc2e20c739e',800,1000))]);
+ const [face,hero,laser,peel,hydra,facial,faceImg]=await Promise.all([vid(PV+'9474154/9474154-sd_540_960_24fps.mp4'),vid(PV+'5937414/5937414-sd_540_960_24fps.mp4'),vid(PV+'30978195/13242252_540_960_30fps.mp4'),vid(PV+'6925815/6925815-sd_540_960_25fps.mp4'),vid(PV+'30365363/13014515_540_960_24fps.mp4'),vid(PV+'3741665/3741665-sd_960_540_25fps.mp4'),load(U('1747264464985-2bc2e20c739e',800,1000))]);
  M={face,hero,laser,peel,hydra,facial,faceImg};VIDS().forEach(v=>v.play());st.textContent='Ready · '+TOTAL.toFixed(1)+'s';window.READY=true;frame(1.5)})().catch(e=>st.textContent='ERR '+e);
 </script></body></html>
