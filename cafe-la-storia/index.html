@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%232A1810%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-size=%2230%22 text-anchor=%22middle%22 fill=%22%23E8AE5B%22 font-family=%22Georgia%22 font-style=%22italic%22%3ELS%3C/text%3E%3C/svg%3E">
 <title>Café La Storia · Kohefiza, Bhopal · Website concept by FirstGlance Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Hanken+Grotesk:wght@400;600;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
@@ -78,6 +79,45 @@ input[type=range]{width:100%;accent-color:var(--wine);margin-top:8px}
 .r{border:1.5px dashed var(--line);border-radius:24px;padding:24px;background:var(--card);color:var(--muted)}.r p{font-family:var(--display);font-size:21px;color:var(--ink);margin:8px 0}
 footer{background:#1E140E;color:#BFAE9C;padding:44px 0;font-size:15px}footer a{color:#FFB81C}
 footer .fg{display:flex;gap:14px;align-items:center;margin-top:14px}footer .fgd{width:44px;height:44px;border-radius:50%;background:#1A33C9;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+
+/* ===== LITERARY CAFE PALETTE ===== */
+:root{--paper:#FBF3E6;--card:#FFFAF2;--ink:#2A1810;--muted:#7C6250;--wine:#B5523B;--wine-d:#2A1810;--gold:#E8AE5B;--line:#EBDCC6;--rose:#E9B8A8;--sage:#C9D6BE}
+body{background:linear-gradient(180deg,#FBF3E6,#F7E9D6)}
+.nav{background:rgba(251,243,230,.92)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% 20%,#E8AE5B33,transparent 60%),radial-gradient(700px 500px at 0% 100%,#E9B8A855,transparent 60%)}
+h1 em{color:var(--wine);font-style:italic}
+.btn-main{background:linear-gradient(135deg,#C8664F,#9E4330);box-shadow:0 16px 30px -12px rgba(158,67,48,.65)}
+.arch{position:relative;justify-self:center;width:100%;max-width:420px;aspect-ratio:3/4;border-radius:220px 220px 28px 28px;overflow:hidden;background:#3a2418 url(https://images.unsplash.com/photo-1558210834-473f430c09ac?auto=format&fit=crop&w=800&q=70) center/cover;box-shadow:0 40px 80px -30px rgba(42,24,16,.6);outline:10px solid #fffaf2;outline-offset:-1px}
+.arch video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}.arch video.on{opacity:1}
+.arch:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(42,24,16,.85))}
+.arch .tag{position:absolute;z-index:2;left:22px;right:22px;bottom:22px;color:#FBE9CF}
+.arch .tag small{letter-spacing:.2em;font-size:11px;font-weight:800;color:var(--gold)}
+.arch .urdu{font-family:"Tiro Devanagari Hindi",serif;font-size:28px;line-height:1.35;color:#fff}
+.stamp{position:absolute;z-index:3;top:18px;right:-6px;background:var(--gold);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.08em;padding:10px 14px;border-radius:999px;transform:rotate(8deg);box-shadow:0 10px 20px -8px #0006}
+.card{overflow:hidden;padding:0;transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(42,24,16,.5)}
+.card .ph{height:220px;background-size:cover;background-position:center;transition:transform .6s}.card:hover .ph{transform:scale(1.06)}
+.card .tx{padding:24px 26px 28px}
+.visit .card{padding:28px}
+.strip{overflow:hidden;padding:10px 0 0;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.strip .row{display:flex;gap:14px;width:max-content;animation:roll 55s linear infinite}
+.strip:hover .row{animation-play-state:paused}
+.strip figure{width:230px;height:290px;border-radius:22px;overflow:hidden;flex:none;position:relative}
+.strip figure:nth-child(even){margin-top:30px}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip figcaption{position:absolute;left:12px;bottom:12px;background:#fffaf2e6;color:var(--ink);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.strip .row{animation:none}}
+.menuwrap{display:grid;gap:34px;align-items:start}@media(min-width:900px){.menuwrap{grid-template-columns:.8fr 1.2fr}}
+.menuimg{border-radius:28px;aspect-ratio:4/5;background-size:cover;background-position:center;transition:background-image .4s;box-shadow:0 30px 60px -30px rgba(42,24,16,.55)}
+.tab[aria-selected=true]{background:var(--wine);border-color:var(--wine)}
+.mahfil{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(28,15,10,.96) 35%,rgba(28,15,10,.55)),url(https://images.unsplash.com/photo-1710360683896-e0506fb3579a?auto=format&fit=crop&w=1200&q=70) right center/cover}
+.mahfil h2 em,.mahfil .eyebrow{color:var(--gold)!important}
+.ev{background:#ffffff12;backdrop-filter:blur(6px)}
+.bubble{background:#E3F4E8}
+.out{box-shadow:0 30px 60px -36px rgba(42,24,16,.5)}
+.bookimg{height:170px;border-radius:22px;background:url(https://images.unsplash.com/photo-1739723745132-97df9db49db2?auto=format&fit=crop&w=1000&q=70) center/cover;margin-bottom:24px}
+footer{background:#1C0F0A}
 </style>
 </head>
 <body>
@@ -96,11 +136,10 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:14px}footer .fgd{
     <div class="ctas"><a class="btn btn-main" href="#table">Reserve a table →</a><a class="btn btn-line" href="#menu">See the menu</a></div>
     <div class="facts"><span><b>Kohefiza</b>Bhopal</span><span><b>11 AM – 11:30 PM</b>every day</span><span><b>Mahfil nights</b>poetry &amp; open mic</span></div>
   </div>
-  <div class="poster" aria-hidden="true">
-    <small>TONIGHT AT LA STORIA</small>
-    <div class="urdu">शेर, शायरी<br>और एक कप कॉफ़ी</div>
-    <div class="ph">Your best café photo from Instagram goes here</div>
-    <div class="shelf"><i style="height:90px;background:#D9A441"></i><i style="height:110px;background:#B5533C"></i><i style="height:70px;background:#E6CDB0"></i><i style="height:100px;background:#6E8B6A"></i><i style="height:80px;background:#D9A441"></i><i style="height:115px;background:#9C3B33"></i><i style="height:60px;background:#E6CDB0"></i><i style="height:95px;background:#6E8B6A"></i></div>
+  <div class="arch" aria-hidden="true">
+    <span class="stamp">Mahfil nights ✦</span>
+    <video muted loop playsinline preload="none" poster="https://images.unsplash.com/photo-1558210834-473f430c09ac?auto=format&fit=crop&w=800&q=70" data-hd="https://videos.pexels.com/video-files/38509906/16354002_720_1280_60fps.mp4" data-sd="https://videos.pexels.com/video-files/38509906/16353999_540_960_60fps.mp4"></video>
+    <div class="tag"><small>TONIGHT AT LA STORIA</small><div class="urdu">शेर, शायरी<br>और एक कप कॉफ़ी</div></div>
   </div>
 </div></header>
 
@@ -108,22 +147,26 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:14px}footer .fgd{
   <p class="eyebrow">Why people come</p>
   <h2>Not just a café. <em>A story.</em></h2>
   <div class="three">
-    <div class="card"><div class="ic" style="background:#F3E1D0">☕</div><h3>For coffee lovers</h3><p>Your signature brews and comfort food, made for long conversations. (“Plot twist: bro needed coffee all along.”)</p></div>
-    <div class="card"><div class="ic" style="background:var(--sage)">📚</div><h3>For book worms</h3><p>A quiet corner, a good book and no one rushing you out. Perfect for reading, studying or a solo date.</p></div>
-    <div class="card"><div class="ic" style="background:#F6E2C0">🎙️</div><h3>For artists</h3><p>Mahfil-e-Nashist, open mics and poetry evenings. A stage for Bhopal’s new voices.</p></div>
+    <div class="card"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&h=500&q=70)"></div><div class="tx"><h3>For coffee lovers</h3><p>Your signature brews and comfort food, made for long conversations. (“Plot twist: bro needed coffee all along.”)</p></div></div>
+    <div class="card"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1615324606662-5d6d2ae148f0?auto=format&fit=crop&w=700&h=500&q=70)"></div><div class="tx"><h3>For book worms</h3><p>A quiet corner, a good book and no one rushing you out. Perfect for reading, studying or a solo date.</p></div></div>
+    <div class="card"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1635520356736-90cb46f73413?auto=format&fit=crop&w=700&h=500&q=70)"></div><div class="tx"><h3>For artists</h3><p>Mahfil-e-Nashist, open mics and poetry evenings. A stage for Bhopal’s new voices.</p></div></div>
   </div>
-</div></section>
+</div>
+<div class="strip" aria-label="Moments at La Storia"><div class="row"><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1648462908676-8305f0eff8e0?auto=format&fit=crop&w=460&h=580&q=70"><figcaption>Corner tables</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1690609561635-f63c587b3aba?auto=format&fit=crop&w=460&h=580&q=70"><figcaption>Latte art</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1600818797017-d6e5027210bb?auto=format&fit=crop&w=460&h=580&q=70"><figcaption>A chapter & a cup</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=460&h=580&q=70"><figcaption>Open mic</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1655279562015-047c3da9a271?auto=format&fit=crop&w=460&h=580&q=70"><figcaption>Grilled sandwiches</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=460&h=580&q=70"><figcaption>Cold coffee</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1583354608715-177553a4035e?auto=format&fit=crop&w=460&h=580&q=70"><figcaption>Golden hour</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1629327896333-7ecec1515ae5?auto=format&fit=crop&w=460&h=580&q=70"><figcaption>Mahfil stage</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1648462908676-8305f0eff8e0?auto=format&fit=crop&w=460&h=580&q=70"><figcaption>Corner tables</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1690609561635-f63c587b3aba?auto=format&fit=crop&w=460&h=580&q=70"><figcaption>Latte art</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1600818797017-d6e5027210bb?auto=format&fit=crop&w=460&h=580&q=70"><figcaption>A chapter & a cup</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=460&h=580&q=70"><figcaption>Open mic</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1655279562015-047c3da9a271?auto=format&fit=crop&w=460&h=580&q=70"><figcaption>Grilled sandwiches</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=460&h=580&q=70"><figcaption>Cold coffee</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1583354608715-177553a4035e?auto=format&fit=crop&w=460&h=580&q=70"><figcaption>Golden hour</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1629327896333-7ecec1515ae5?auto=format&fit=crop&w=460&h=580&q=70"><figcaption>Mahfil stage</figcaption></figure></div></div>
+</section>
 
 <section id="menu" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
   <p class="eyebrow">Menu</p>
   <h2>What’s <em>brewing</em></h2>
   <p class="sub">Your full menu goes here, readable on any phone, so nobody has to ask “menu bhejo?” in DMs again. Prices below are placeholders.</p>
-  <div class="tabs" role="tablist">
+  <div class="menuwrap" style="margin-top:30px"><div class="menuimg" id="menuImg"></div><div>
+  <div class="tabs" role="tablist" style="margin-top:0">
     <button class="tab" role="tab" aria-selected="true" data-t="coffee">Coffee</button>
     <button class="tab" role="tab" aria-selected="false" data-t="cold">Cold drinks</button>
     <button class="tab" role="tab" aria-selected="false" data-t="food">Food</button>
   </div>
-  <div class="menu" id="menuList"></div>
+  <div class="menu" id="menuList" style="grid-template-columns:1fr;margin-top:18px"></div>
+  </div></div>
 </div></section>
 
 <section id="mahfil"><div class="wrap"><div class="mahfil">
@@ -146,6 +189,7 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:14px}footer .fgd{
   <p class="sub" style="margin-bottom:30px">Pick a day, a time and what you’re coming for. It writes the WhatsApp message for you.</p>
   <div class="book">
     <div>
+      <div class="bookimg" role="img" aria-label="Cosy café interior"></div>
       <div style="margin-bottom:22px"><label class="lbl" for="d">Date</label><input id="d" type="date"></div>
       <fieldset><legend>Time</legend><div class="chips">
         <label class="chip"><input type="radio" name="tm" value="afternoon (12–4 PM)"><span>Afternoon</span></label>
@@ -198,7 +242,8 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:14px}footer .fgd{
 <script>
 const $=s=>document.querySelector(s);const WA='https://wa.me/917566407706?text=';
 const M={coffee:[['Classic cappuccino','Your description','₹—'],['Cold coffee','Your description','₹—'],['Hazelnut latte','Your description','₹—'],['Masala chai','Your description','₹—']],cold:[['Iced Americano','Your description','₹—'],['Mojito','Your description','₹—'],['Shakes','Your description','₹—'],['Iced tea','Your description','₹—']],food:[['Sandwiches','Your description','₹—'],['Pasta','Your description','₹—'],['Fries & bites','Your description','₹—'],['Desserts','Your description','₹—']]};
-function showMenu(k){$('#menuList').innerHTML=M[k].map(i=>`<div class="mi"><div><b>${i[0]}</b><span>${i[1]}</span></div><em>${i[2]}</em></div>`).join('');document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.t===k))}
+const IM={coffee:'https://images.unsplash.com/photo-1593443320739-77f74939d0da?auto=format&fit=crop&w=800&h=1000&q=70',cold:'https://images.unsplash.com/photo-1592663527359-cf6642f54cff?auto=format&fit=crop&w=800&h=1000&q=70',food:'https://images.unsplash.com/photo-1627754468549-6ed1a4813a53?auto=format&fit=crop&w=800&h=1000&q=70'};Object.values(IM).forEach(u=>{const i=new Image();i.src=u});
+function showMenu(k){$('#menuList').innerHTML=M[k].map(i=>`<div class="mi"><div><b>${i[0]}</b><span>${i[1]}</span></div><em>${i[2]}</em></div>`).join('');document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.t===k));$('#menuImg').style.backgroundImage='url('+IM[k]+')'}
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>showMenu(t.dataset.t)));showMenu('coffee');
 try{const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));const m=n.getHours()*60+n.getMinutes();const op=m>=660&&m<1410;$('#open').textContent=op?'Open now · until 11:30 PM':'Closed now · opens 11 AM';if(!op)$('#dot').classList.add('closed')}catch(e){}
 try{$('#d').value=new Date(Date.now()+864e5).toISOString().slice(0,10)}catch(e){}
@@ -208,6 +253,9 @@ const tm=document.querySelector('input[name=tm]:checked').value,oc=document.quer
 const m=`Hi Café La Storia! I'd like to reserve a table for ${p} on ${fmt($('#d').value)}, ${tm}, for ${oc}. Is that available?`;$('#msg').textContent=m;$('#wa').href=WA+encodeURIComponent(m)}
 document.querySelectorAll('#table input').forEach(i=>i.addEventListener('input',upd));upd();
 $('#perform').href=WA+encodeURIComponent("Hi Café La Storia! I'd love to perform at your next Mahfil / open mic. Could you share the date and how to sign up?");
+
+addEventListener('load',()=>{const c=navigator.connection;if(c&&c.saveData)return;const phone=matchMedia('(max-width:700px)').matches;
+document.querySelectorAll('video[data-sd]').forEach(v=>{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();v.src=phone?v.dataset.sd:v.dataset.hd;v.play().then(()=>v.classList.add('on')).catch(()=>{});v.addEventListener('playing',()=>v.classList.add('on'))}});io.observe(v)})});
 </script>
 </body>
 </html>
