@@ -14,7 +14,7 @@ function rr(x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
 function font(sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=t=>1-Math.pow(1-cl(t),3),eb=t=>{t=cl(t);const s=1.70158;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)},ei=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
 function grad(x,w){const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,CORAL);g.addColorStop(.35,'#FFB38F');g.addColorStop(.7,'#E58BD0');g.addColorStop(1,'#B66BE0');return g}
-function txt(s,x,y,t,{sz=90,fam=SER,w=400,it=false,col='#fff',align='center',dy=44,ls=0}={}){const k=eo(t);if(k<=0)return;c.save();c.globalAlpha*=k;font(sz,fam,w,it);c.letterSpacing=ls+'px';if(col==='grad'){const m=c.measureText(s).width;c.fillStyle=grad(align==='center'?x-m/2:x,m)}else c.fillStyle=col;c.textAlign=align;c.fillText(s,x,y+(1-k)*dy);c.restore()}
+function txt(s,x,y,t,{sz=90,fam=SER,w=400,it=false,col='#fff',align='center',dy=44,ls=0}={}){const k=eo(t);if(k<=0)return;c.save();c.globalAlpha*=k;font(sz,fam,w,it);c.letterSpacing=ls+'px';if(col==='grad'||col==='gradD'){const m=c.measureText(s).width,x0=align==='center'?x-m/2:x;if(col==='grad')c.fillStyle=grad(x0,m);else{const g=c.createLinearGradient(x0,0,x0+m,0);g.addColorStop(0,'#E5584A');g.addColorStop(.5,'#C9447F');g.addColorStop(1,'#8E3FB0');c.fillStyle=g}}else c.fillStyle=col;c.textAlign=align;c.fillText(s,x,y+(1-k)*dy);c.restore()}
 function eyebrow(s,y,t,light){const k=eo(t);if(k<=0)return;c.save();c.globalAlpha=k;font(26,SAN,800);c.letterSpacing='7px';const m=c.measureText(s).width;c.fillStyle=grad(W/2-m/2-70,50);rr(W/2-m/2-64,y-12,44,5,3);c.fill();c.fillStyle=light?BERRY:PEACH;c.textAlign='center';c.fillText(s,W/2+30,y);c.restore()}
 function brand(light){c.save();font(24,SAN,800);c.fillStyle=light?'rgba(42,15,36,.65)':'rgba(255,247,243,.85)';c.letterSpacing='8px';c.textAlign='center';c.fillText('FIRSTGLANCE STUDIO',W/2,128);c.restore()}
 let GT=0;
@@ -73,7 +73,7 @@ scene(4.2,t=>{GT=7.4+t;bg();brand();eyebrow('01 · TAP TO EXPLORE',250,t/.5);txt
  txt('See the concern, what may help, and book.',W/2,1820,(t-2.4)/.5,{sz:34,fam:SAN,w:600,col:MUT})});
 // 4 TREATMENT VIDEOS
 const CARDS=[['Laser Toning','PIGMENTATION','laser'],['Chemical Peel','ACNE & TONE','peel'],['Skin Boosters','HYDRATION','hydra'],['Medi-Facial','GLOW','facial']];
-scene(4.0,t=>{GT=11.6+t;bg(true);brand(true);eyebrow('02 · TREATMENTS',250,t/.5,true);txt('Every treatment,',W/2,370,(t-.1)/.5,{sz:88,col:INK});txt('in motion.',W/2,470,(t-.3)/.5,{sz:96,it:true,col:'grad'});
+scene(4.0,t=>{GT=11.6+t;bg(true);brand(true);eyebrow('02 · TREATMENTS',250,t/.5,true);txt('Every treatment,',W/2,370,(t-.1)/.5,{sz:88,col:INK});txt('in motion.',W/2,470,(t-.3)/.5,{sz:96,it:true,col:'gradD'});
  const sc=180*ei((t-.4)/2.0),cw=440,ch=700,cy0=600;
  CARDS.forEach(([n,tag,v],i)=>{const x=90+i*(cw+30)-sc,a=eo((t-.15-i*.12)/.6);if(a<=0)return;c.save();c.globalAlpha=a;c.translate(0,(1-a)*120);c.save();c.shadowColor='rgba(122,31,92,.4)';c.shadowBlur=50;c.shadowOffsetY=24;c.fillStyle='#000';rr(x,cy0,cw,ch,40);c.fill();c.restore();
   c.save();rr(x,cy0,cw,ch,40);c.clip();cover(M[v],x,cy0,cw,ch,.5,.45);const g=c.createLinearGradient(0,cy0+ch*.45,0,cy0+ch);g.addColorStop(0,'rgba(36,9,31,0)');g.addColorStop(1,'rgba(36,9,31,.95)');c.fillStyle=g;c.fillRect(x,cy0,cw,ch);c.restore();
@@ -86,7 +86,7 @@ scene(4.0,t=>{GT=11.6+t;bg(true);brand(true);eyebrow('02 · TREATMENTS',250,t/.5
   c.fillStyle=WAG;rr(90,sy+270,560,84,42);c.fill();font(28,SAN,800);c.fillStyle='#fff';c.fillText('Book this on WhatsApp ↗',128,sy+323)}});
 // 5 SKIN CHECK
 const QZ=[['How does your skin feel by afternoon?',['💧 Oily & shiny','🌵 Tight or dry','⚖️ Oily T-zone','🌸 Easily red'],2],['What would you most like to fix?',['🔴 Acne & scars','🌗 Pigmentation','👁️ Dark circles','💇 Hair fall'],1],['How long has it bothered you?',['🌱 A few weeks','📅 A few months','⏳ Over a year','🔁 Keeps coming back'],3]];
-scene(4.2,t=>{GT=15.6+t;bg(true);brand(true);eyebrow('03 · 60-SECOND SKIN CHECK',250,t/.5,true);txt('Find your',W/2,370,(t-.1)/.5,{sz:88,col:INK});txt('starting point.',W/2,470,(t-.3)/.5,{sz:96,it:true,col:'grad'});
+scene(4.2,t=>{GT=15.6+t;bg(true);brand(true);eyebrow('03 · 60-SECOND SKIN CHECK',250,t/.5,true);txt('Find your',W/2,370,(t-.1)/.5,{sz:88,col:INK});txt('starting point.',W/2,470,(t-.3)/.5,{sz:96,it:true,col:'gradD'});
  const k=eo((t-.2)/.6);c.save();c.globalAlpha=k;c.translate(0,(1-k)*100);glass(70,580,940,1040,44,true);
  const qi=t<1.25?0:t<2.0?1:2,res=t>2.55,prog=res?1:(qi+ (qi===0?cl((t-.9)/.3):qi===1?cl((t-1.7)/.3):cl((t-2.35)/.2)))/4+.25*0;
  c.fillStyle='#F3E1E6';rr(120,640,840,14,7);c.fill();c.fillStyle=grad(120,840);rr(120,640,Math.max(14,840*Math.min(1,res?1:(qi+1)/4)),14,7);c.fill();
@@ -115,7 +115,7 @@ scene(3.4,t=>{GT=19.8+t;bg();brand();eyebrow('04 · KNOW YOUR SCARS',250,t/.5);t
  c.restore();txt('Built from the doctor’s own Instagram post.',W/2,1610,(t-.8)/.5,{sz:34,fam:SAN,w:600,col:MUT})});
 // 7 WHATSAPP
 const MSG='Hi Dr. Noopur! This is Ananya. I’d like to book a consultation for pigmentation & dark spots on Thursday, 3 Dec, afternoon. Is a slot available?';
-scene(3.6,t=>{GT=23.2+t;bg(true);brand(true);eyebrow('05 · BOOKING',250,t/.5,true);txt('Booked on WhatsApp',W/2,370,(t-.1)/.5,{sz:84,col:INK});txt('in one tap.',W/2,470,(t-.3)/.5,{sz:96,it:true,col:'grad'});
+scene(3.6,t=>{GT=23.2+t;bg(true);brand(true);eyebrow('05 · BOOKING',250,t/.5,true);txt('Booked on WhatsApp',W/2,370,(t-.1)/.5,{sz:84,col:INK});txt('in one tap.',W/2,470,(t-.3)/.5,{sz:96,it:true,col:'gradD'});
  const days=[['WED','2'],['THU','3'],['FRI','4'],['SAT','5']];days.forEach(([d,n],i)=>{const a=eo((t-.2-i*.06)/.4);c.save();c.globalAlpha=a;const x=150+i*200,y=560,on=i===1&&t>.7;c.fillStyle=on?NIGHT:'#fff';rr(x,y,170,150,30);c.fill();c.strokeStyle='#F1DDD8';c.lineWidth=2;if(!on)c.stroke();font(22,SAN,800);c.fillStyle=on?PEACH:'#7D6476';c.textAlign='center';c.fillText(d,x+85,y+46);font(58,SER,400);c.fillStyle=on?'#fff':INK;c.fillText(n,x+85,y+116);c.textAlign='left';c.restore()});tap(435,635,(t-.6)/.5);
  const k=eo((t-.4)/.7);phone(190,770+(1-k)*500,700,1080,(x,y,w,h)=>{c.fillStyle='#ECE5DD';c.fillRect(x,y,w,h);c.fillStyle='rgba(0,0,0,.05)';for(let gy=y+150;gy<y+h;gy+=40)for(let gx=x+20;gx<x+w;gx+=40){c.beginPath();c.arc(gx,gy,2,0,7);c.fill()}
   c.fillStyle='#075E54';c.fillRect(x,y,w,150);c.fillStyle=grad(x+40,70);c.beginPath();c.arc(x+80,y+95,36,0,7);c.fill();font(28,SER,400,true);c.fillStyle=NIGHT;c.textAlign='center';c.fillText('SR',x+80,y+105);c.textAlign='left';font(30,SAN,700);c.fillStyle='#fff';c.fillText('The Skin Routine',x+136,y+88);font(20,SAN,400);c.fillStyle='rgba(255,255,255,.8)';c.fillText('Dr. Noopur Warwade · Bhopal',x+136,y+120);
