@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230F1420%22/%3E%3Cpath d=%22M14 30h36a18 16 0 0 1-36 0z%22 fill=%22%23C08A4B%22/%3E%3Cellipse cx=%2232%22 cy=%2230%22 rx=%2218%22 ry=%224%22 fill=%22%23E7C08B%22/%3E%3C/svg%3E">
 <title>Michael Nasti · Sound Therapy, Boca Raton · Website concept by FirstGlance Studio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com"><link rel="preconnect" href="https://images.pexels.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com"><link rel="preconnect" href="https://images.pexels.com"><link rel="preload" as="image" href="https://images.pexels.com/videos/6013209/pexels-photo-6013209.jpeg?auto=compress&w=700" media="(max-width:700px)">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--night:#0D111C;--deep:#151B2B;--ink:#EDE6DA;--muted:#A9A397;--bronze:#C08A4B;--gold:#E7C08B;--crystal:#BFD5E6;--line:#ffffff14;--d:"Cormorant Garamond",Georgia,serif;--b:"Manrope",system-ui,-apple-system,Arial,sans-serif}
@@ -87,6 +87,7 @@ input[type=date],input[type=text]{font:inherit;padding:12px 14px;border-radius:1
 .st{border:1px solid var(--line);border-radius:22px;padding:24px;background:#ffffff05}.st i{font-style:normal;font-family:var(--d);font-size:40px;color:var(--gold);line-height:1}.st b{display:block;font-family:var(--d);font-size:24px;font-weight:500;margin:8px 0 4px}.st span{color:var(--muted);font-size:15px}
 footer{border-top:1px solid var(--line);padding:46px 0;color:var(--muted);font-size:15px}footer a{color:var(--gold)}
 footer .fg{display:flex;gap:14px;align-items:center;margin-top:16px}footer .fgd{width:44px;height:44px;border-radius:50%;background:#1A33C9;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.snd{position:fixed;left:18px;bottom:18px;z-index:80;background:rgba(21,27,43,.9);color:var(--ink);border:1px solid #E7C08B66;border-radius:999px;padding:11px 16px;font:700 14px var(--b);cursor:pointer;backdrop-filter:blur(8px)}.snd.off{opacity:.7}.snd.wait{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 10px #E7C08B22}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140%);background:var(--gold);color:#1a1208;padding:12px 20px;border-radius:999px;font-weight:700;transition:transform .35s;z-index:90}.toast.on{transform:translateX(-50%)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -100,7 +101,7 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:16px}footer .fgd{
 </div></nav>
 
 <header class="hero" id="top">
-  <div class="bg"><img src="https://images.pexels.com/videos/6013209/pexels-photo-6013209.jpeg?auto=compress&w=1200" fetchpriority="high" alt="Tibetan singing bowls in warm candlelight"><video muted loop playsinline preload="none" data-hd="https://videos.pexels.com/video-files/6013209/6013209-hd_1366_720_24fps.mp4" data-sd="https://videos.pexels.com/video-files/6013209/6013209-sd_640_338_24fps.mp4"></video></div>
+  <div class="bg"><img src="https://images.pexels.com/videos/6013209/pexels-photo-6013209.jpeg?auto=compress&w=700" srcset="https://images.pexels.com/videos/6013209/pexels-photo-6013209.jpeg?auto=compress&w=700 700w, https://images.pexels.com/videos/6013209/pexels-photo-6013209.jpeg?auto=compress&w=1400 1400w" sizes="100vw" fetchpriority="high" alt="Tibetan singing bowls in warm candlelight"><video muted loop playsinline preload="none" data-hd="https://videos.pexels.com/video-files/6013209/6013209-hd_1366_720_24fps.mp4" data-sd="https://videos.pexels.com/video-files/6013209/6013209-sd_640_338_24fps.mp4"></video></div>
   <div class="shade"></div><canvas id="rip"></canvas>
   <div class="wrap">
     <p class="ey">Certified Sound Therapist · Boca Raton, FL</p>
@@ -133,7 +134,7 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:16px}footer .fgd{
 </div></section>
 
 <section id="sunday"><div class="wrap sun">
-  <div class="photo"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1597307510159-96bbe9b2a330?auto=format&fit=crop&w=700&h=800&q=60" alt="Sound healer with singing bowls"></div>
+  <div class="photo"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1597307510159-96bbe9b2a330?auto=format&fit=crop&w=560&h=640&q=55" alt="Sound healer with singing bowls"></div>
   <div>
     <p class="ey">Free every Sunday</p><h2>Sunday Sound <em>Sessions</em></h2>
     <p class="sub"><b style="color:var(--gold)">19 weeks</b> of free recordings and counting. Put your headphones on, press play, and give yourself a few minutes back.</p>
@@ -156,9 +157,9 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:16px}footer .fgd{
     </div>
     <p class="quote">“Every time I sit down to play, my hope is that you can find some relief.”</p>
   </div>
-  <div class="photo" style="min-height:460px"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1783255333707-fccaf01827a0?auto=format&fit=crop&w=700&h=900&q=60" alt="Hands playing a frame drum"></div>
+  <div class="photo" style="min-height:460px"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1783255333707-fccaf01827a0?auto=format&fit=crop&w=560&h=720&q=55" alt="Hands playing a frame drum"></div>
 </div>
-<div class="insts" aria-label="Instruments"><figure class="ins"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1740478949595-1cef6636d6f8?auto=format&fit=crop&w=420&h=520&q=60" alt=""><figcaption><b>Crystal bowls</b><span>Pure, clear tones that ring for a long time</span></figcaption></figure><figure class="ins"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1597682886233-61b9023db181?auto=format&fit=crop&w=420&h=520&q=60" alt=""><figcaption><b>Tibetan bowls</b><span>Warm, layered overtones you feel in your chest</span></figcaption></figure><figure class="ins"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1520363147109-9ab9d1c8f8a6?auto=format&fit=crop&w=420&h=520&q=60" alt=""><figcaption><b>Gongs</b><span>Waves of sound that wash over the whole room</span></figcaption></figure><figure class="ins"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1579291465248-52f47dc14a23?auto=format&fit=crop&w=420&h=520&q=60" alt=""><figcaption><b>Chimes</b><span>Bright, sparkling notes that bring you back</span></figcaption></figure><figure class="ins"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1788885861228-d950b9f1d528?auto=format&fit=crop&w=420&h=520&q=60" alt=""><figcaption><b>Drums</b><span>Where it all began, at age six</span></figcaption></figure></div>
+<div class="insts" aria-label="Instruments"><figure class="ins"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1740478949595-1cef6636d6f8?auto=format&fit=crop&w=360&h=446&q=55" alt=""><figcaption><b>Crystal bowls</b><span>Pure, clear tones that ring for a long time</span></figcaption></figure><figure class="ins"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1597682886233-61b9023db181?auto=format&fit=crop&w=360&h=446&q=55" alt=""><figcaption><b>Tibetan bowls</b><span>Warm, layered overtones you feel in your chest</span></figcaption></figure><figure class="ins"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1520363147109-9ab9d1c8f8a6?auto=format&fit=crop&w=360&h=446&q=55" alt=""><figcaption><b>Gongs</b><span>Waves of sound that wash over the whole room</span></figcaption></figure><figure class="ins"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1579291465248-52f47dc14a23?auto=format&fit=crop&w=360&h=446&q=55" alt=""><figcaption><b>Chimes</b><span>Bright, sparkling notes that bring you back</span></figcaption></figure><figure class="ins"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1788885861228-d950b9f1d528?auto=format&fit=crop&w=360&h=446&q=55" alt=""><figcaption><b>Drums</b><span>Where it all began, at age six</span></figcaption></figure></div>
 </section>
 
 <section id="book" style="padding-top:20px"><div class="wrap">
@@ -202,6 +203,7 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:16px}footer .fgd{
   <p style="margin-top:14px">This is a free concept, designed by FirstGlance Studio to show Michael Nasti what his website could look like. It isn’t the official website and isn’t listed on Google. Photos: Unsplash · Video: Pexels.</p>
   <div class="fg"><span class="fgd">FG</span><span>Like it? Just reply to our Instagram message. More at <a href="https://firstglancestudio.in" target="_blank" rel="noopener">firstglancestudio.in</a></span></div>
 </div></footer>
+<button class="snd" id="snd" aria-pressed="true">🔊 Sound on</button>
 <div class="toast" id="toast">Message copied. Paste it in the DM ✨</div>
 <script>
 const $=s=>document.querySelector(s);
@@ -218,14 +220,24 @@ const k=Math.cos(p*2*Math.PI);c.beginPath();if(p<.5){c.arc(cx,cy,R,-Math.PI/2,Ma
 c.strokeStyle='#E7C08B55';c.lineWidth=2;c.beginPath();c.arc(cx,cy,R+8,0,7);c.stroke()})();
 // bowls (Web Audio synth)
 let AC;const BOWLS=[['Crystal','#BFD5E6',523.25,1.25],['Tibetan','#C08A4B',196,1.0],['Crystal','#D7E6F0',392,1.1],['Tibetan','#A8743C',261.63,.92],['Crystal','#BFD5E6',329.63,1.05]];
-function strike(f,crystal){AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();const t=AC.currentTime,out=AC.createGain();out.gain.value=.22;out.connect(AC.destination);
+function strike(f,crystal){AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();const t=AC.currentTime,out=AC.createGain();out.gain.value=.22;out.connect(master());
  const parts=crystal?[[1,1,9],[2,.18,4],[3,.05,2]]:[[1,1,7],[2.71,.5,5],[5.15,.25,3],[8.6,.1,2]];parts.forEach(([h,a,dec])=>{const o=AC.createOscillator(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();o.frequency.value=f*h;l.frequency.value=crystal?.8:2.2+h*.3;lg.gain.value=a*.18;l.connect(lg);lg.connect(g.gain);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dec);o.connect(g);g.connect(out);o.start(t);l.start(t);o.stop(t+dec);l.stop(t+dec)});ripple(crystal?'#BFD5E6':'#E7C08B')}
 $('#bowls').innerHTML=BOWLS.map(([n,c,f,s],i)=>{const w=Math.round(150*s),h=Math.round(w*.5);return `<button class="bowl" data-i="${i}" aria-label="Play ${n} bowl"><svg width="${w}" height="${h+20}" viewBox="0 0 ${w} ${h+20}"><defs><linearGradient id="g${i}" x1="0" x2="1"><stop offset="0" stop-color="${c}" stop-opacity=".55"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".5"/></linearGradient></defs><path d="M2 12 H${w-2} Q${w-4} ${h+8} ${w/2} ${h+12} Q4 ${h+8} 2 12Z" fill="url(#g${i})"/><ellipse cx="${w/2}" cy="12" rx="${w/2-2}" ry="10" fill="${n==='Crystal'?'#EEF5FA':'#E7C08B'}" opacity=".9"/><ellipse cx="${w/2}" cy="12" rx="${w/2-12}" ry="6" fill="#0D111C" opacity=".35"/></svg>${n}</button>`}).join('');
 document.querySelectorAll('.bowl').forEach(b=>b.addEventListener('click',()=>{const [n,,f]=BOWLS[+b.dataset.i];strike(f,n==='Crystal');b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring')}));
 // ripples canvas in hero
-const cv=$('#rip'),cx=cv.getContext('2d');let R=[],DPR=Math.min(devicePixelRatio||1,1.5);function rs(){cv.width=cv.clientWidth*DPR;cv.height=cv.clientHeight*DPR}rs();addEventListener('resize',rs);
+const cv=$('#rip'),cx=cv.getContext('2d');const PH=matchMedia('(max-width:700px)').matches;let R=[],DPR=PH?1:Math.min(devicePixelRatio||1,1.5);function rs(){cv.width=cv.clientWidth*DPR;cv.height=cv.clientHeight*DPR}rs();addEventListener('resize',rs);
 function ripple(col='#E7C08B'){R.push({t:0,col,x:.72,y:.55})}
-let last=0;(function lp(ts){requestAnimationFrame(lp);if(ts-last<33)return;last=ts;cx.clearRect(0,0,cv.width,cv.height);if(ts%4200<40)ripple();R=R.filter(r=>r.t<1);R.forEach(r=>{r.t+=.006;for(let k=0;k<3;k++){const tt=r.t-k*.08;if(tt<=0)continue;cx.strokeStyle=r.col;cx.globalAlpha=(1-tt)*.35;cx.lineWidth=1.5*DPR;cx.beginPath();cx.arc(cv.width*r.x,cv.height*r.y,tt*cv.width*.6,0,7);cx.stroke()}});cx.globalAlpha=1})(0);ripple();
+let last=0;(function lp(ts){requestAnimationFrame(lp);if(ts-last<(PH?50:33))return;last=ts;cx.clearRect(0,0,cv.width,cv.height);if(ts%4200<40)ripple();R=R.filter(r=>r.t<1);R.forEach(r=>{r.t+=.006;for(let k=0;k<3;k++){const tt=r.t-k*.08;if(tt<=0)continue;cx.strokeStyle=r.col;cx.globalAlpha=(1-tt)*.35;cx.lineWidth=1.5*DPR;cx.beginPath();cx.arc(cv.width*r.x,cv.height*r.y,tt*cv.width*.6,0,7);cx.stroke()}});cx.globalAlpha=1})(0);ripple();
+
+// ambient sound, on by default (starts on first touch/click if the browser blocks autoplay)
+let MG,ON=true,AMB=null;function master(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(!MG){MG=AC.createGain();MG.gain.value=ON?1:0;MG.connect(AC.destination)}return MG}
+function drone(){const m=master(),t=AC.currentTime;[[98,.05],[147,.03],[196,.018]].forEach(([f,v])=>{const o=AC.createOscillator(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();o.type='sine';o.frequency.value=f;l.frequency.value=.07+Math.random()*.05;lg.gain.value=v*.5;l.connect(lg);lg.connect(g.gain);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+4);o.connect(g);g.connect(m);o.start();l.start()})}
+const PENTA=[196,220,261.63,293.66,329.63,392,440];
+function ambient(){if(AMB)return;drone();const go=()=>{if(ON){const f=PENTA[Math.floor(Math.random()*PENTA.length)];strike(f,Math.random()<.5);}AMB=setTimeout(go,5200+Math.random()*3800)};AMB=setTimeout(go,900)}
+const sb=$('#snd');function setOn(v){ON=v;if(MG)MG.gain.setTargetAtTime(v?1:0,AC.currentTime,.3);sb.textContent=v?'🔊 Sound on':'🔈 Sound off';sb.classList.toggle('off',!v);sb.setAttribute('aria-pressed',v)}
+async function start(){master();try{await AC.resume()}catch(e){}if(AC.state==='running'){ambient();sb.classList.remove('wait');return true}return false}
+sb.onclick=async e=>{e.stopPropagation();if(!AMB){setOn(true);await start();return}setOn(!ON)};
+start().then(ok=>{if(!ok){sb.classList.add('wait');sb.textContent='🔊 Tap anywhere for sound';const kick=async()=>{if(await start()){sb.textContent=ON?'🔊 Sound on':'🔈 Sound off';['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,kick))}};['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,kick,{passive:true}))}});
 // booking
 function upd(){const ty=document.querySelector('input[name=ty]:checked').value,fe=document.querySelector('input[name=fe]:checked').value,dt=$('#dt').value,pp=$('#pp').value||'1';const ds=dt?new Date(dt+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}):'a date that works';
 $('#msg').textContent=`Hi Michael! I'd love to book a ${ty} for ${pp} ${+pp>1?'people':'person'} on ${ds}. I'm hoping to feel ${fe}. Is there space?`}
@@ -233,7 +245,7 @@ document.querySelectorAll('#book input').forEach(i=>i.addEventListener('input',u
 document.querySelectorAll('[data-type]').forEach(a=>a.addEventListener('click',()=>{const r=document.querySelector(`input[name=ty][value="${a.dataset.type}"]`);if(r){r.checked=true;upd()}}));
 $('#send').onclick=async()=>{try{await navigator.clipboard.writeText($('#msg').textContent)}catch(e){}const t=$('#toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600);window.open('https://ig.me/m/nastisoundtherapy','_blank','noopener')};
 // video after load
-addEventListener('load',()=>setTimeout(()=>{const c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;const v=document.querySelector('.hero video');v.src=matchMedia('(max-width:700px)').matches?v.dataset.sd:v.dataset.hd;v.addEventListener('playing',()=>v.classList.add('on'));v.play().catch(()=>{})},700));
+addEventListener('load',()=>setTimeout(()=>{const c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;if(matchMedia('(max-width:700px)').matches)return;const v=document.querySelector('.hero video');v.src=v.dataset.hd;v.addEventListener('playing',()=>v.classList.add('on'));v.play().catch(()=>{})},700));
 </script>
 </body>
 </html>
