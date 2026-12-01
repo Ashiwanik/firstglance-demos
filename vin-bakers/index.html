@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Hanken+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#FBF5EC;--paper:#FFFCF7;--crust:#9A5524;--crust-d:#6E3A16;--deep:#2B180C;--butter:#F2C14E;--butter-l:#FBE8B8;--sage:#6F8B6E;--ink:#2B180C;--muted:#7A6555;--line:#EADCC8;
+:root{--cream:#FFF1DC;--paper:#FFFAF2;--crust:#D9601A;--crust-d:#A3410C;--deep:#3A1806;--butter:#FFC433;--butter-l:#FFE6A3;--sage:#2E9E62;--ink:#2A1405;--muted:#7A5A44;--line:#F3DDBE;--berry:#E8457A;--berry-l:#FFD9E5;
 --display:"Fraunces",Georgia,serif;--body:"Hanken Grotesk",system-ui,-apple-system,Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -170,6 +170,28 @@ footer a{color:#FFB81C}
 .credit{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
 @media (prefers-reduced-motion:reduce){.orow{animation:none}}
 @media(max-width:600px){.orow figure{width:170px}}
+
+/* brighter, warmer palette */
+.hero{background:linear-gradient(135deg,#FFF1DC 0%,#FFE3C2 55%,#FFD6DE 100%)}
+.hero::before{background:radial-gradient(circle,rgba(255,196,51,.55),rgba(255,196,51,0) 70%)}
+.hero::after{content:"";position:absolute;left:-160px;bottom:-200px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(232,69,122,.18),rgba(232,69,122,0) 70%);pointer-events:none}
+h1 em,h2 em{background:linear-gradient(90deg,#D9601A,#E8457A);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.btn-main{background:linear-gradient(135deg,#E8701F,#D9481A);box-shadow:0 8px 0 -1px #A3410C,0 18px 34px -12px rgba(217,72,26,.65)}
+.strip{background:linear-gradient(90deg,#3A1806,#6B2A0B 50%,#3A1806)}
+.strip li b{color:#FFC433}
+.m{box-shadow:0 22px 44px -30px rgba(160,70,10,.45);border-color:#F6E2C6}
+.m .tag{background:#FFE6A3;color:#A3410C}
+.m:nth-child(2) .tag{background:var(--berry-l);color:#B21F55}
+.tool.sub-t{background:linear-gradient(135deg,#FFE6A3,#FFD27A)}
+.tool.cat-t{background:linear-gradient(135deg,#3A1806,#5C230A)}
+.chip input:checked+span{background:linear-gradient(135deg,#E8701F,#D9481A);border-color:#D9481A}
+.badge{border:1px solid #FFE6A3}
+.b1{background:#FFF7E3}.b2{background:#FFEFF4}
+.vframe{box-shadow:0 40px 80px -30px rgba(217,72,26,.55),0 0 0 6px rgba(255,255,255,.7)}
+.w{background:linear-gradient(160deg,#FFF6E6,#FFEAD0)}
+.w .n{background:linear-gradient(90deg,#D9601A,#E8457A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.oven{background:linear-gradient(180deg,#FFFAF2,#FFF1DC)}
+.orow figcaption{background:linear-gradient(0deg,rgba(163,65,12,.78),transparent)}
 </style>
 </head>
 <body>
