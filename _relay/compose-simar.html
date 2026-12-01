@@ -1,0 +1,92 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · Simar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(33% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,SER='Cormorant Garamond',SAN='Jost';
+const WINE='#3D0A14',MAR='#6B1424',GOLD='#C9A24B',GOLD2='#E8CB86',IVORY='#FBF6EF',BLUSH='#F3DCD6',MUT='#D9C3B8';
+const U=(id,w,h)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=80`;
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=()=>rej('img '+src);i.src=src});
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(c,sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function wrap(c,t,x,y,mw,lh,align='left'){const words=t.split(' ');let line='',lines=[];for(const w of words){const tt=line?line+' '+w:w;if(c.measureText(tt).width>mw&&line){lines.push(line);line=w}else line=tt}lines.push(line);c.textAlign=align;lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));c.textAlign='left';return y+lines.length*lh}
+function gold(c,x,y,w){const g=c.createLinearGradient(x,y,x+w,y);g.addColorStop(0,'#F3DDA2');g.addColorStop(.5,GOLD);g.addColorStop(1,'#A8812F');return g}
+function bg(c,dark=true){if(dark){c.fillStyle=WINE;c.fillRect(0,0,W,H);let g=c.createRadialGradient(W*.8,H*.2,0,W*.8,H*.2,900);g.addColorStop(0,'rgba(122,27,44,.9)');g.addColorStop(1,'rgba(122,27,44,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.strokeStyle='rgba(201,162,75,.07)';c.lineWidth=1.2;for(let y=40;y<H;y+=90)for(let x=40;x<W;x+=90){c.beginPath();c.moveTo(x,y-16);c.lineTo(x+5,y-5);c.lineTo(x+16,y);c.lineTo(x+5,y+5);c.lineTo(x,y+16);c.lineTo(x-5,y+5);c.lineTo(x-16,y);c.lineTo(x-5,y-5);c.closePath();c.stroke()}}
+ else{c.fillStyle=IVORY;c.fillRect(0,0,W,H);let g=c.createRadialGradient(W*.1,H*.9,0,W*.1,H*.9,800);g.addColorStop(0,'rgba(243,220,214,.9)');g.addColorStop(1,'rgba(243,220,214,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}}
+function brand(c,dark=true){font(c,20,SAN,600);c.fillStyle=dark?'rgba(251,246,239,.8)':'rgba(61,10,20,.7)';c.letterSpacing='6px';c.fillText('FIRSTGLANCE STUDIO',70,92);c.letterSpacing='0px'}
+function pager(c,i,n=6,dark=true){for(let k=0;k<n;k++){c.fillStyle=k===i?GOLD:(dark?'rgba(251,246,239,.25)':'rgba(61,10,20,.2)');rr(c,W-70-(n-k)*26,82,k===i?20:10,10,5);c.fill()}}
+function eyebrow(c,t,x,y,col=GOLD2){font(c,22,SAN,600);c.fillStyle=col;c.letterSpacing='5px';c.fillText(t.toUpperCase(),x,y);c.letterSpacing='0px'}
+function cover(c,img,x,y,w,h,r){c.save();rr(c,x,y,w,h,r);c.clip();const s=Math.max(w/img.width,h/img.height);c.drawImage(img,x+(w-img.width*s)/2,y+(h-img.height*s)/2,img.width*s,img.height*s);c.restore()}
+function shadow(c,on){if(on){c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=60;c.shadowOffsetY=28}else{c.shadowColor='transparent';c.shadowBlur=0;c.shadowOffsetY=0}}
+function card(c,x,y,w,h,r,fill='#fff'){shadow(c,1);c.fillStyle=fill;rr(c,x,y,w,h,r);c.fill();shadow(c,0)}
+function chip(c,t,x,y,on){font(c,24,SAN,500);const w=c.measureText(t).width+44;c.fillStyle=on?MAR:'#fff';rr(c,x,y,w,52,26);c.fill();if(!on){c.strokeStyle='#EADBCF';c.lineWidth=2;rr(c,x,y,w,52,26);c.stroke()}c.fillStyle=on?'#fff':'#2A1015';c.fillText(t,x+22,y+34);return w}
+function foot(c,t,dark=true){font(c,19,SAN,400);c.fillStyle=dark?'rgba(217,195,184,.7)':'rgba(61,10,20,.55)';c.textAlign='center';c.fillText(t,W/2,H-50);c.textAlign='left'}
+
+const slides=[
+async c=>{bg(c);brand(c);pager(c,0);
+ const img=await load(U('1600685890506-593fdf55949b',900,1200));
+ const ax=560,ay=190,aw=440,ah=640;shadow(c,1);c.fillStyle='#000';rr(c,ax,ay,aw,ah,[220,220,20,20]);c.fill();shadow(c,0);cover(c,img,ax,ay,aw,ah,[220,220,20,20]);
+ c.strokeStyle=GOLD;c.lineWidth=2;rr(c,ax-16,ay-16,aw+32,ah+32,[236,236,30,30]);c.stroke();
+ eyebrow(c,'Website concept',70,220);
+ font(c,84,SER,500);c.fillStyle='#fff';c.fillText('Your bridal',70,330);c.fillText('look, only',70,420);
+ font(c,84,SER,500,true);c.fillStyle=gold(c,70,0,460);c.fillText('a little more',70,510);c.fillText('unforgettable.',70,600);
+ font(c,30,SAN,400);c.fillStyle=MUT;wrap(c,'Made for Simar – The Studio, RPS More, Patna',70,690,440,44);
+ c.fillStyle='rgba(251,246,239,.08)';rr(c,70,900,940,250,28);c.fill();c.strokeStyle='rgba(201,162,75,.35)';c.lineWidth=1.5;rr(c,70,900,940,250,28);c.stroke();
+ font(c,40,SER,500,true);c.fillStyle=GOLD2;c.fillText('Salon · Boutique · Jewellery',110,975);
+ font(c,28,SAN,400);c.fillStyle='#EBD9CF';wrap(c,'A bridal quiz, services you can add, and appointments straight to WhatsApp. Swipe to see it →',110,1030,860,42);
+ foot(c,'Free design concept by FirstGlance Studio · not the official website')},
+async c=>{bg(c,false);brand(c,false);pager(c,1,6,false);
+ eyebrow(c,'01 · Every bride needs this',70,200,MAR);
+ font(c,76,SER,500);c.fillStyle=WINE;c.fillText('Which bridal makeup',70,300);font(c,76,SER,500,true);c.fillStyle=MAR;c.fillText('is right for you?',70,385);
+ font(c,28,SAN,400);c.fillStyle='#7A5F62';wrap(c,'Brides answer three quick questions and find their look, then book a trial in one tap.',70,450,900,42);
+ const qs=[['How do you want to feel?',['Natural','Elegant','Bold'],1],['Your outfit colour?',['Pastel','Classic red','Wine'],1],['When is the ceremony?',['Day','Evening','Night'],1]];
+ let y=580;qs.forEach(([q,o,s])=>{font(c,30,SER,600);c.fillStyle=WINE;c.fillText(q,70,y);let x=70;o.forEach((t,i)=>{x+=chip(c,t,x,y+20,i===s)+10});y+=140});
+ const img=await load(U('1610173827043-9db50e0d8ef9',700,900));card(c,620,560,400,620,26);cover(c,img,620,560,400,380,[26,26,0,0]);
+ font(c,18,SAN,600);c.fillStyle=GOLD;c.letterSpacing='4px';c.fillText('YOUR LOOK',650,985);c.letterSpacing='0px';font(c,44,SER,600);c.fillStyle=WINE;c.fillText('Timeless Classic',650,1035);
+ c.fillStyle=MAR;rr(c,650,1080,340,64,32);c.fill();font(c,22,SAN,600);c.fillStyle='#fff';c.fillText('Book a trial for this look ↗',676,1120);
+ foot(c,'Sample photos via Unsplash',false)},
+async c=>{bg(c);brand(c);pager(c,2);
+ eyebrow(c,'02 · Services → WhatsApp',70,200);
+ font(c,80,SER,500);c.fillStyle='#fff';c.fillText('Pick services.',70,300);font(c,80,SER,500,true);c.fillStyle=gold(c,70,0,600);c.fillText('Book in one tap.',70,390);
+ card(c,70,470,560,640,28,IVORY);const tabs=['Makeup','Hair','Nails','Skin'];let x=100;tabs.forEach((t,i)=>{font(c,22,SAN,600);const w=c.measureText(t).width+36;c.fillStyle=i===1?WINE:'#fff';rr(c,x,500,w,48,24);c.fill();c.fillStyle=i===1?GOLD2:'#2A1015';c.fillText(t,x+18,532);x+=w+8});
+ const it=[['Hair spa',1],['Smoothening',0],['Hair colour',0],['Hair extensions',1],['Bridal hairstyling',0]];it.forEach(([t,on],i)=>{const y=600+i*96;font(c,34,SER,600);c.fillStyle=WINE;c.fillText(t,100,y+20);font(c,18,SAN,400);c.fillStyle='#7A5F62';c.fillText('Price on enquiry',100,y+48);
+ c.fillStyle=on?MAR:'transparent';c.strokeStyle=MAR;c.lineWidth=2;rr(c,470,y-4,130,46,23);on?c.fill():c.stroke();font(c,19,SAN,600);c.fillStyle=on?'#fff':MAR;c.fillText(on?'✓ Added':'+ Add',on?492:500,y+26);c.strokeStyle='#EADBCF';c.setLineDash([6,6]);c.beginPath();c.moveTo(100,y+70);c.lineTo(600,y+70);c.stroke();c.setLineDash([])});
+ card(c,660,640,360,360,28,'#fff');font(c,17,SAN,600);c.fillStyle='#7A5F62';c.letterSpacing='3px';c.fillText('YOUR MESSAGE',690,690);c.letterSpacing='0px';
+ c.fillStyle='#E7F6EC';rr(c,690,710,300,190,[20,20,20,6]);c.fill();font(c,21,SAN,400);c.fillStyle='#1f2a20';wrap(c,"Hi Simar – The Studio! I'd like to book Hair spa, Hair extensions on Sat, 5 Dec, afternoon.",710,748,262,30);
+ c.fillStyle='#1F9D55';rr(c,690,920,300,56,28);c.fill();font(c,21,SAN,600);c.fillStyle='#fff';c.fillText('Send on WhatsApp ↗',728,955);
+ font(c,28,SAN,400);c.fillStyle=MUT;wrap(c,'No more “price batao?” in DMs. Customers choose, you get a ready-made booking.',70,1190,940,42)},
+async c=>{bg(c,false);brand(c,false);pager(c,3,6,false);
+ eyebrow(c,'03 · The bride’s one-stop studio',70,200,MAR);
+ font(c,80,SER,500);c.fillStyle=WINE;c.fillText('Makeup, outfit,',70,300);font(c,80,SER,500,true);c.fillStyle=MAR;c.fillText('jewellery.',70,385);
+ const ims=await Promise.all([load(U('1587271315307-eaebc181c749',500,720)),load(U('1746372283841-dbb3838f9935',500,720)),load(U('1738754712726-d126c15e206b',500,720))]);
+ const lab=[['SALON','Bridal makeup'],['BOUTIQUE','Lehengas'],['JEWELLERY','Final sparkle']];
+ ims.forEach((im,i)=>{const x=70+i*320,y=470,w=300,h=560;shadow(c,1);c.fillStyle='#000';rr(c,x,y,w,h,24);c.fill();shadow(c,0);cover(c,im,x,y,w,h,24);const g=c.createLinearGradient(0,y+h*.45,0,y+h);g.addColorStop(0,'rgba(42,7,16,0)');g.addColorStop(1,'rgba(42,7,16,.92)');c.fillStyle=g;rr(c,x,y,w,h,24);c.fill();
+ font(c,16,SAN,600);c.fillStyle=GOLD2;c.letterSpacing='4px';c.fillText(lab[i][0],x+22,y+h-80);c.letterSpacing='0px';font(c,36,SER,600);c.fillStyle='#fff';c.fillText(lab[i][1],x+22,y+h-36)});
+ font(c,30,SAN,400);c.fillStyle='#7A5F62';wrap(c,'No running across Patna before the wedding. The website shows brides everything your studio does, in one place.',70,1110,940,44);
+ foot(c,'Sample photos via Unsplash',false)},
+async c=>{bg(c);brand(c);pager(c,4);
+ eyebrow(c,'04 · Made for phones',70,200);
+ font(c,80,SER,500);c.fillStyle='#fff';c.fillText('Opens in',70,300);font(c,80,SER,500,true);c.fillStyle=gold(c,70,0,600);c.fillText('under a second.',70,390);
+ font(c,30,SAN,400);c.fillStyle=MUT;wrap(c,'Most brides find you on their phone. The site loads fast even on mobile data, with your Hindi tagline and a WhatsApp button always in reach.',70,460,480,46);
+ const img=await load(U('1610047614301-13c63f00c032',600,1000));const px=600,py=260,pw=400,ph=820;shadow(c,1);c.fillStyle='#111';rr(c,px,py,pw,ph,56);c.fill();shadow(c,0);
+ c.save();rr(c,px+16,py+16,pw-32,ph-32,42);c.clip();c.fillStyle=WINE;c.fillRect(px,py,pw,ph);cover(c,img,px+16,py+330,pw-32,ph-346,0);
+ font(c,22,SER,600);c.fillStyle=GOLD2;c.letterSpacing='6px';c.fillText('SIMAR',px+40,py+80);c.letterSpacing='0px';font(c,42,SER,500);c.fillStyle='#fff';c.fillText('Your bridal look,',px+40,py+150);font(c,42,SER,500,true);c.fillStyle=GOLD2;c.fillText('unforgettable.',px+40,py+200);
+ font(c,26,SAN,400);c.fillStyle='#F2C9B8';c.fillText('आपका दिन, आपका रूप ✨',px+40,py+250);c.fillStyle=GOLD2;rr(c,px+40,py+272,220,44,22);c.fill();font(c,18,SAN,600);c.fillStyle=WINE;c.fillText('Find your look →',px+62,py+301);c.restore();
+ c.fillStyle='#1F9D55';c.beginPath();c.arc(px+pw-60,py+ph-70,34,0,7);c.fill();font(c,30,SAN,400);c.fillStyle='#fff';c.textAlign='center';c.fillText('💬',px+pw-60,py+ph-59);c.textAlign='left';
+ c.fillStyle='rgba(251,246,239,.08)';rr(c,70,860,470,190,24);c.fill();font(c,64,SER,600);c.fillStyle=GOLD2;c.fillText('0.9s',100,950);font(c,24,SAN,400);c.fillStyle=MUT;c.fillText('full page load on a phone',100,1000);
+ foot(c,'Tested on a phone-sized screen')},
+async c=>{bg(c);brand(c);pager(c,5);c.textAlign='center';
+ font(c,22,SAN,600);c.fillStyle=GOLD2;c.letterSpacing='5px';c.fillText('SALONS · MAKEUP ARTISTS · BOUTIQUES',W/2,330);c.letterSpacing='0px';
+ font(c,96,SER,500);c.fillStyle='#fff';c.fillText('Want one made',W/2,450);font(c,96,SER,500,true);c.fillStyle=gold(c,W/2-320,0,640);c.fillText('for your studio?',W/2,550);
+ font(c,32,SAN,400);c.fillStyle='#EBD9CF';wrap(c,'Comment “BRIDE” or DM us, and we’ll design a free homepage concept for your salon. No cost, no obligation.',W/2,650,820,48,'center');
+ const bw=520;c.fillStyle=gold(c,W/2-bw/2,0,bw);rr(c,W/2-bw/2,840,bw,96,48);c.fill();font(c,36,SAN,600);c.fillStyle=WINE;c.fillText('Comment BRIDE',W/2,902);
+ font(c,30,SAN,500);c.fillStyle='#fff';c.fillText('Websites from ₹4,999 · one-time',W/2,1030);
+ font(c,24,SAN,400);c.fillStyle=MUT;c.fillText('Agreement & NDA first · 30% to start, rest when it’s live',W/2,1078);c.textAlign='left';
+ foot(c,'Design concept, not client work. Photos: Unsplash · Video: Pexels.')}
+];
+(async()=>{for(const f of ['500 40px "Cormorant Garamond"','italic 500 40px "Cormorant Garamond"','600 40px "Cormorant Garamond"','400 40px "Jost"','500 40px "Jost"','600 40px "Jost"'])await document.fonts.load(f);
+ const files=[];for(let i=0;i<slides.length;i++){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e});
+</script></body></html>
