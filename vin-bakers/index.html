@@ -142,6 +142,34 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:14px}
 footer .dot{width:44px;height:44px;border-radius:50%;background:#1A33C9;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
 footer a{color:#FFB81C}
 .sticky-order{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 14px 30px -10px rgba(0,0,0,.45)}
+
+/* media upgrade */
+.art{aspect-ratio:4/5;max-width:430px}
+.vframe{position:absolute;inset:0 6% 0 6%;border-radius:220px 220px 32px 32px;overflow:hidden;background:#C99467;box-shadow:0 40px 70px -30px rgba(70,35,10,.6)}
+.vframe video{width:100%;height:100%;object-fit:cover;display:block}
+.vframe::after{content:"";position:absolute;inset:10px;border:1.5px solid rgba(255,252,247,.6);border-radius:210px 210px 24px 24px;pointer-events:none}
+.vtag{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(43,24,12,.75);color:#FBE8B8;font-weight:800;font-size:12px;letter-spacing:.08em;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.badge{z-index:2}
+.m .ph{background:#F6E2C4;overflow:hidden}
+.m .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.m:hover .ph img{transform:scale(1.07)}
+.m .ph small{position:absolute;left:10px;bottom:10px;background:rgba(255,252,247,.9);color:var(--muted);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
+.portrait{padding:0}
+.portrait video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait .pcap{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(255,252,247,.92);color:var(--crust-d);font-size:12px;font-weight:800;padding:7px 12px;border-radius:999px}
+.oven{padding:10px 0 70px;overflow:hidden}
+.otrack{margin-top:26px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.orow{display:flex;gap:18px;width:max-content;animation:oscroll 55s linear infinite}
+.otrack:hover .orow{animation-play-state:paused}
+@keyframes oscroll{to{transform:translateX(-50%)}}
+.orow figure{margin:0;width:230px;flex:none;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:4/5;box-shadow:0 20px 40px -26px rgba(43,24,12,.6)}
+.orow figure:nth-child(even){margin-top:30px}
+.orow img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s}
+.orow figure:hover img{transform:scale(1.06)}
+.orow figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;color:#fff;font-family:var(--display);font-style:italic;font-size:19px;background:linear-gradient(0deg,rgba(43,24,12,.7),transparent)}
+.credit{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+@media (prefers-reduced-motion:reduce){.orow{animation:none}}
+@media(max-width:600px){.orow figure{width:170px}}
 </style>
 </head>
 <body>
@@ -168,9 +196,7 @@ footer a{color:#FFB81C}
       <div class="trust"><span>Same-day Jaipur delivery</span><span>Catering for 30+ guests</span><span>Baked fresh to order</span></div>
     </div>
     <div class="art" aria-hidden="true">
-            <div class="board"></div>
-      <div class="loaf"><i style="left:24%"></i><i style="left:44%"></i><i style="left:64%"></i></div>
-      <div class="rolls"><b></b><b></b><b></b></div>
+            <div class="vframe"><video id="hv" muted loop playsinline preload="none" poster="https://images.unsplash.com/photo-1579697096985-41fe1430e5df?auto=format&fit=crop&w=700&q=70" data-src="https://videos.pexels.com/video-files/7423913/7423913-sd_540_960_30fps.mp4"></video><span class="vtag">● Fresh out of the oven</span></div>
       <div class="badge b1">🍞 New: Mini Milk Bread<small>Soft, fluffy, lightly sweet</small></div>
       <div class="badge b2">🚚 Same-day delivery<small>Across Jaipur</small></div>
     </div>
@@ -192,12 +218,18 @@ footer a{color:#FFB81C}
     <h2>Something for every <em>table</em></h2>
     <p class="sub">Each category gets its own page on the real site, with your photos and prices, so people searching "fresh bread Jaipur" or "birthday cake Jaipur" land right on it.</p>
     <div class="menu">
-      <article class="m"><div class="ph" style="background:#F6E2C4">🍞<small>Your photo here</small></div><div class="bd"><h3>Fresh breads</h3><p>Everyday loaves, buns and the new Mini Milk Bread, perfect for breakfast and sandwiches.</p><span class="tag">Subscribe &amp; save time</span></div></article>
-      <article class="m"><div class="ph" style="background:#F8DCD6">🎂<small>Your photo here</small></div><div class="bd"><h3>Cakes &amp; desserts</h3><p>Birthday cakes and desserts for family moments, big and small.</p><span class="tag">Same-day delivery</span></div></article>
-      <article class="m"><div class="ph" style="background:#E3E8D8">🧺<small>Your photo here</small></div><div class="bd"><h3>Food hampers</h3><p>Curated hampers for festivals, thank-yous and corporate gifting.</p><span class="tag">Great for offices</span></div></article>
-      <article class="m"><div class="ph" style="background:#F3E6C4">🍽️<small>Your photo here</small></div><div class="bd"><h3>Catering spreads</h3><p>Thoughtfully curated menus, sweet and savoury, for 30 guests and up.</p><span class="tag">Get a quote below</span></div></article>
+      <article class="m"><div class="ph"><img src="https://images.unsplash.com/photo-1605002619349-82dce91bcee0?auto=format&fit=crop&w=700&q=70" alt="Soft milk bread buns" loading="lazy"><small>Sample photo · yours here</small></div><div class="bd"><h3>Fresh breads</h3><p>Everyday loaves, buns and the new Mini Milk Bread, perfect for breakfast and sandwiches.</p><span class="tag">Subscribe &amp; save time</span></div></article>
+      <article class="m"><div class="ph"><img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=700&q=70" alt="A drip birthday cake" loading="lazy"><small>Sample photo · yours here</small></div><div class="bd"><h3>Cakes &amp; desserts</h3><p>Birthday cakes and desserts for family moments, big and small.</p><span class="tag">Same-day delivery</span></div></article>
+      <article class="m"><div class="ph"><img src="https://images.unsplash.com/photo-1769286145156-70a40fff80ec?auto=format&fit=crop&w=700&q=70" alt="A gift hamper box" loading="lazy"><small>Sample photo · yours here</small></div><div class="bd"><h3>Food hampers</h3><p>Curated hampers for festivals, thank-yous and corporate gifting.</p><span class="tag">Great for offices</span></div></article>
+      <article class="m"><div class="ph"><img src="https://images.unsplash.com/photo-1583337912553-c0e828c51bc5?auto=format&fit=crop&w=700&q=70" alt="A dessert catering spread" loading="lazy"><small>Sample photo · yours here</small></div><div class="bd"><h3>Catering spreads</h3><p>Thoughtfully curated menus, sweet and savoury, for 30 guests and up.</p><span class="tag">Get a quote below</span></div></article>
     </div>
   </div>
+</section>
+
+<section class="oven" aria-label="Fresh from the oven">
+  <div class="wrap"><div class="eyebrow">From the oven today</div><h2>Baked fresh, <em>every morning.</em></h2></div>
+  <div class="otrack"><div class="orow"><figure><img src="https://images.unsplash.com/photo-1579697096985-41fe1430e5df?auto=format&fit=crop&w=520&q=70" alt="Morning loaves" loading="lazy"><figcaption>Morning loaves</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1530006261244-0ae043004358?auto=format&fit=crop&w=520&q=70" alt="Cinnamon swirls" loading="lazy"><figcaption>Cinnamon swirls</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=520&q=70" alt="Cupcakes" loading="lazy"><figcaption>Cupcakes</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?auto=format&fit=crop&w=520&q=70" alt="Birthday cake" loading="lazy"><figcaption>Birthday cake</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?auto=format&fit=crop&w=520&q=70" alt="Croissants" loading="lazy"><figcaption>Croissants</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1746717489324-518d53dc35b7?auto=format&fit=crop&w=520&q=70" alt="Baguettes" loading="lazy"><figcaption>Baguettes</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1767479003771-04aff4ba6d83?auto=format&fit=crop&w=520&q=70" alt="Party treats" loading="lazy"><figcaption>Party treats</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1559811814-e2c57b5e69df?auto=format&fit=crop&w=520&q=70" alt="Sliced fresh" loading="lazy"><figcaption>Sliced fresh</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1579697096985-41fe1430e5df?auto=format&fit=crop&w=520&q=70" alt="Morning loaves" loading="lazy"><figcaption>Morning loaves</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1530006261244-0ae043004358?auto=format&fit=crop&w=520&q=70" alt="Cinnamon swirls" loading="lazy"><figcaption>Cinnamon swirls</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=520&q=70" alt="Cupcakes" loading="lazy"><figcaption>Cupcakes</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?auto=format&fit=crop&w=520&q=70" alt="Birthday cake" loading="lazy"><figcaption>Birthday cake</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?auto=format&fit=crop&w=520&q=70" alt="Croissants" loading="lazy"><figcaption>Croissants</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1746717489324-518d53dc35b7?auto=format&fit=crop&w=520&q=70" alt="Baguettes" loading="lazy"><figcaption>Baguettes</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1767479003771-04aff4ba6d83?auto=format&fit=crop&w=520&q=70" alt="Party treats" loading="lazy"><figcaption>Party treats</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1559811814-e2c57b5e69df?auto=format&fit=crop&w=520&q=70" alt="Sliced fresh" loading="lazy"><figcaption>Sliced fresh</figcaption></figure></div></div>
+  <p class="credit">Sample photos & video via Unsplash and Pexels · your own bakes go here</p>
 </section>
 
 <section id="subscribe" style="padding-top:0">
@@ -288,7 +320,7 @@ footer a{color:#FFB81C}
 
 <section id="story" style="background:var(--cream)">
   <div class="wrap founder">
-    <div class="portrait">Vinayak's photo<br>from your Instagram goes here</div>
+    <div class="portrait"><video id="sv" muted loop playsinline preload="none" poster="https://images.unsplash.com/photo-1537734796389-e1fc293cf856?auto=format&fit=crop&w=700&q=70" data-src="https://videos.pexels.com/video-files/13725745/13725745-sd_540_960_30fps.mp4"></video><span class="pcap">Vinayak's photo or video goes here</span></div>
     <div>
       <p class="eyebrow">Our story</p>
       <h2>Meet <em>Vinayak</em>, founder of Vin Bakers</h2>
@@ -359,6 +391,12 @@ function upd(){
 }
 document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',upd));upd();
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=$('#'+b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied ✓'}catch(e){b.textContent='Select & copy above'}setTimeout(()=>b.innerHTML='Copy &amp; send on WhatsApp',2000)}));
+</script>
+<script>
+(()=>{const slow=navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||''));
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src&&!slow){v.src=v.dataset.src}if(v.src){const p=v.play();p&&p.catch(()=>{})}}else v.pause()}),{threshold:.15});
+const go=()=>document.querySelectorAll('video[data-src]').forEach(v=>io.observe(v));
+if(document.readyState==='complete')go();else addEventListener('load',go)})();
 </script>
 </body>
 </html>
