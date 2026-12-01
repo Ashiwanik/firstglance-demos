@@ -118,6 +118,51 @@ h1 em{color:var(--wine);font-style:italic}
 .out{box-shadow:0 30px 60px -36px rgba(42,24,16,.5)}
 .bookimg{height:170px;border-radius:22px;background:url(https://images.unsplash.com/photo-1739723745132-97df9db49db2?auto=format&fit=crop&w=1000&q=70) center/cover;margin-bottom:24px}
 footer{background:#1C0F0A}
+
+/* ===== EVENING LIBRARY ===== */
+:root{--paper:#FBF2E4;--card:#FFF9F0;--ink:#2A1A12;--muted:#7A604E;--wine:#C65A43;--em:#16443C;--em-d:#0E2D28;--gold:#F0B35B;--line:#EEDDC5}
+body{background:var(--paper)}
+.nav{background:rgba(14,45,40,.9);border-bottom:1px solid #ffffff14}
+.nav .logo{color:#FBF2E4}.nav .logo em{color:var(--gold)}.nav ul a{color:#E8DCC8}.nav ul a:hover{color:var(--gold)}
+.pill{background:var(--gold);color:var(--em-d)}
+.hero2{position:relative;min-height:calc(100vh - 102px);min-height:calc(100svh - 102px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;color:#FBF2E4;background:#1a120d url(https://images.pexels.com/videos/6769791/pexels-photo-6769791.jpeg?auto=compress&w=1400) center/cover}
+.hero2 .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}.hero2 .bgv.on{opacity:1}
+.hero2 .shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(14,45,40,.96) 0%,rgba(14,45,40,.82) 38%,rgba(30,18,12,.35) 70%,rgba(30,18,12,.55)),radial-gradient(600px 400px at 20% 80%,rgba(240,179,91,.18),transparent 70%)}
+.h2grid{position:relative;z-index:2;display:grid;gap:36px;align-items:end;padding-top:64px;padding-bottom:110px}
+@media(min-width:960px){.h2grid{grid-template-columns:1.35fr .65fr}}
+.hero2 .status{background:#ffffff14;border-color:#ffffff2a;color:#FBF2E4;backdrop-filter:blur(8px)}
+.kicker{margin-top:26px;font-size:13px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.hero2 h1{color:#FFF6E8;font-size:clamp(54px,9vw,112px);line-height:.95;margin:14px 0 18px;letter-spacing:-.01em}
+.hero2 h1 em{color:var(--gold);font-style:italic;font-weight:500}
+.sher{font-family:"Tiro Devanagari Hindi",serif;font-size:clamp(20px,2.6vw,28px);color:#F6D9A8;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sher span{color:var(--wine);font-size:.9em}
+.hero2 .lede{color:#E5D6C0;margin-top:14px}
+.btn-gold{background:linear-gradient(135deg,#F6C46E,#E39A3B);color:#2A1A12;box-shadow:0 18px 34px -14px rgba(240,179,91,.8)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-glass{background:#ffffff12;color:#FFF6E8;border:1.5px solid #ffffff55;backdrop-filter:blur(8px)}
+.ticket{justify-self:end;width:100%;max-width:330px;background:#FFF6E8;color:var(--ink);border-radius:22px;box-shadow:0 40px 70px -30px #000a;transform:rotate(-2.5deg);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(-1.5deg) translateY(-8px)}}
+.tk-top{padding:22px 22px 18px}.tk-top small{font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--wine)}
+.tk-top b{display:block;font-family:var(--display);font-size:28px;line-height:1.1;margin:6px 0 4px;color:var(--em)}.tk-top span{font-size:14px;color:var(--muted)}
+.tk-cut{height:0;border-top:2px dashed #E3CFB2;margin:0 14px;position:relative}
+.tk-cut:before,.tk-cut:after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:#173f38}.tk-cut:before{left:-26px}.tk-cut:after{right:-26px}
+.tk-bot{display:flex;gap:14px;align-items:center;padding:16px 22px 20px}.tk-bot img{width:58px;height:58px;border-radius:14px;object-fit:cover}
+.tk-bot b{display:block;font-size:15px}.tk-bot a{color:var(--wine);font-weight:800;font-size:14px;text-decoration:none}
+.ribbon{position:absolute;z-index:3;left:0;right:0;bottom:0;background:var(--gold);color:var(--em-d);overflow:hidden;padding:13px 0;font-family:var(--display);font-size:20px;font-style:italic;white-space:nowrap}
+.ribbon div{display:inline-flex;gap:22px;animation:roll 30s linear infinite}.ribbon i{font-style:normal;color:var(--wine)}
+@media(prefers-reduced-motion:reduce){.ribbon div,.ticket{animation:none}}
+@media(max-width:959px){.ticket{justify-self:start;transform:none;animation:none}.h2grid{padding-top:40px}}
+.eyebrow{color:var(--wine)}h2 em{color:var(--wine)}
+#menu{background:var(--em)!important;color:#FBF2E4;border:0!important}
+#menu h2{color:#FFF6E8}#menu h2 em,#menu .eyebrow{color:var(--gold)}#menu .sub{color:#CFE0D8}
+#menu .tab{background:transparent;color:#FBF2E4;border-color:#ffffff40}#menu .tab[aria-selected=true]{background:var(--gold);color:var(--em-d);border-color:var(--gold)}
+#menu .mi{border-color:#ffffff26}#menu .mi b{color:#FFF6E8}#menu .mi span{color:#BFD3CA}#menu .mi em{color:var(--gold)}
+.mahfil{background:linear-gradient(90deg,rgba(14,45,40,.97) 35%,rgba(14,45,40,.55)),url(https://images.unsplash.com/photo-1710360683896-e0506fb3579a?auto=format&fit=crop&w=1200&q=70) right center/cover}
+.mahfil .btn{background:var(--gold)!important}
+.card .tx h3{color:var(--em)}
+.btn-main{background:linear-gradient(135deg,#D46A50,#A8442F)}
+.tab[aria-selected=true]{background:var(--em);border-color:var(--em)}
+.chip input:checked+span{background:var(--em);border-color:var(--em)}
+footer{background:var(--em-d)}footer a{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -128,20 +173,26 @@ footer{background:#1C0F0A}
   <a class="pill" href="#table">Reserve a table</a>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <span class="status"><span class="dot" id="dot"></span><span id="open">Open daily · 11 AM – 11:30 PM</span></span>
-    <h1>Coffee, books &amp; <em>poetry</em>. Kohefiza’s café for artists.</h1>
-    <p class="lede">A place for artists, book worms and coffee lovers. Come for a cup, stay for a chapter, return for the Mahfil.</p>
-    <div class="ctas"><a class="btn btn-main" href="#table">Reserve a table →</a><a class="btn btn-line" href="#menu">See the menu</a></div>
-    <div class="facts"><span><b>Kohefiza</b>Bhopal</span><span><b>11 AM – 11:30 PM</b>every day</span><span><b>Mahfil nights</b>poetry &amp; open mic</span></div>
+<header class="hero2" id="top">
+  <video class="bgv" muted loop playsinline preload="none" poster="https://images.pexels.com/videos/6769791/pexels-photo-6769791.jpeg?auto=compress&w=1400" data-hd="https://videos.pexels.com/video-files/6769791/6769791-hd_1280_720_24fps.mp4" data-sd="https://videos.pexels.com/video-files/6769791/6769791-sd_960_540_24fps.mp4"></video>
+  <div class="shade"></div>
+  <div class="wrap h2grid">
+    <div class="hcopy">
+      <span class="status"><span class="dot" id="dot"></span><span id="open">Open daily · 11 AM – 11:30 PM</span></span>
+      <p class="kicker">Kohefiza · Bhopal</p>
+      <h1>Coffee, books<br>&amp; <em>poetry.</em></h1>
+      <p class="sher"><span>❦</span> शेर, शायरी और एक कप कॉफ़ी <span>❦</span></p>
+      <p class="lede">Bhopal’s café for artists, book worms and coffee lovers. Come for a cup, stay for a chapter, return for the Mahfil.</p>
+      <div class="ctas"><a class="btn btn-gold" href="#table">Reserve a table →</a><a class="btn btn-glass" href="#menu">See the menu</a></div>
+    </div>
+    <aside class="ticket">
+      <div class="tk-top"><small>THIS WEEK AT LA STORIA</small><b>Mahfil-e-Nashist</b><span>Poetry evening · date goes here</span></div>
+      <div class="tk-cut"></div>
+      <div class="tk-bot"><img src="https://images.unsplash.com/photo-1635520356736-90cb46f73413?auto=format&fit=crop&w=200&h=200&q=70" alt=""><div><b>Got a sher to share?</b><a href="#mahfil">Sign up to perform →</a></div></div>
+    </aside>
   </div>
-  <div class="arch" aria-hidden="true">
-    <span class="stamp">Mahfil nights ✦</span>
-    <video muted loop playsinline preload="none" poster="https://images.unsplash.com/photo-1558210834-473f430c09ac?auto=format&fit=crop&w=800&q=70" data-hd="https://videos.pexels.com/video-files/38509906/16354002_720_1280_60fps.mp4" data-sd="https://videos.pexels.com/video-files/38509906/16353999_540_960_60fps.mp4"></video>
-    <div class="tag"><small>TONIGHT AT LA STORIA</small><div class="urdu">शेर, शायरी<br>और एक कप कॉफ़ी</div></div>
-  </div>
-</div></header>
+  <div class="ribbon" aria-hidden="true"><div><span>Coffee</span><i>✦</i><span>Books</span><i>✦</i><span>Shayari</span><i>✦</i><span>Open mic</span><i>✦</i><span>Book club</span><i>✦</i><span>Mahfil nights</span><i>✦</i><span>Coffee</span><i>✦</i><span>Books</span><i>✦</i><span>Shayari</span><i>✦</i><span>Open mic</span><i>✦</i><span>Book club</span><i>✦</i><span>Mahfil nights</span><i>✦</i><span>Coffee</span><i>✦</i><span>Books</span><i>✦</i><span>Shayari</span><i>✦</i><span>Open mic</span><i>✦</i><span>Book club</span><i>✦</i><span>Mahfil nights</span><i>✦</i><span>Coffee</span><i>✦</i><span>Books</span><i>✦</i><span>Shayari</span><i>✦</i><span>Open mic</span><i>✦</i><span>Book club</span><i>✦</i><span>Mahfil nights</span><i>✦</i></div></div>
+</header>
 
 <section style="padding-top:0"><div class="wrap">
   <p class="eyebrow">Why people come</p>
