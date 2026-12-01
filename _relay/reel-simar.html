@@ -1,0 +1,91 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance reel · Simar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#111;color:#fff;font:14px system-ui;display:flex;gap:16px;padding:10px;align-items:flex-start}canvas{height:calc(100vh - 20px);width:auto;background:#000}#ui{display:flex;flex-direction:column;gap:8px}button{font:600 15px system-ui;padding:12px 16px;border-radius:10px;border:0;cursor:pointer}video#out{width:240px}</style></head>
+<body><canvas id="cv" width="1080" height="1920"></canvas><div id="ui"><div id="st">Loading media…</div><button id="pv">▶ Preview</button><button id="rec">⏺ Record reel</button><video id="out" controls></video><a id="dl" style="color:#E8CB86"></a></div>
+<script>
+const W=1080,H=1920,SER='Cormorant Garamond',SAN='Jost',cv=document.getElementById('cv'),c=cv.getContext('2d'),st=document.getElementById('st');
+const WINE='#3D0A14',MAR='#6B1424',GOLD='#C9A24B',GOLD2='#E8CB86',IVORY='#FBF6EF',MUT='#E3CDBF';
+const U=(id,w=900,h=1200)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=80`;
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=()=>rej(src);i.src=src});
+const vid=src=>new Promise((res,rej)=>{const v=document.createElement('video');v.crossOrigin='anonymous';v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.oncanplaythrough=()=>res(v);v.onerror=()=>rej(src);v.src=src;v.load()});
+function cover(img,x,y,w,h,fx=.5,fy=.5,z=1){const iw0=img.videoWidth||img.width,ih0=img.videoHeight||img.height;const r=Math.max(w/iw0,h/ih0)*z,iw=iw0*r,ih=ih0*r;c.drawImage(img,x+(w-iw)*fx,y+(h-ih)*fy,iw,ih)}
+function rr(x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=t=>1-Math.pow(1-cl(t),3),eb=t=>{t=cl(t);const s=1.70158;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)},ei=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+function gold(x,w){const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'#F6E3B8');g.addColorStop(.5,GOLD);g.addColorStop(1,'#A8812F');return g}
+function txt(s,x,y,t,{sz=90,fam=SER,w=500,it=false,col=IVORY,align='center',dy=40,ls=0}={}){const k=eo(t);if(k<=0)return;c.save();c.globalAlpha*=k;font(sz,fam,w,it);c.letterSpacing=ls+'px';if(col==='gold'){const m=c.measureText(s).width;c.fillStyle=gold(align==='center'?x-m/2:x,m)}else c.fillStyle=col;c.textAlign=align;c.fillText(s,x,y+(1-k)*dy);c.restore()}
+function eyebrow(s,y,t){txt(s,W/2,y,t,{sz:28,fam:SAN,w:600,col:GOLD2,ls:7,dy:20})}
+function brand(){c.save();font(26,SAN,600);c.fillStyle='rgba(251,246,239,.8)';c.letterSpacing='7px';c.textAlign='center';c.fillText('FIRSTGLANCE STUDIO',W/2,130);c.restore()}
+function bg(){c.fillStyle=WINE;c.fillRect(0,0,W,H);const g=c.createRadialGradient(W*.75,H*.25,0,W*.75,H*.25,1200);g.addColorStop(0,'rgba(122,27,44,.95)');g.addColorStop(1,'rgba(122,27,44,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.strokeStyle='rgba(201,162,75,.07)';c.lineWidth=1.4;for(let y=60;y<H;y+=120)for(let x=60;x<W;x+=120){c.beginPath();c.moveTo(x,y-20);c.lineTo(x+6,y-6);c.lineTo(x+20,y);c.lineTo(x+6,y+6);c.lineTo(x,y+20);c.lineTo(x-6,y+6);c.lineTo(x-20,y);c.lineTo(x-6,y-6);c.closePath();c.stroke()}}
+function sparkles(t){for(const[x,y,p]of SP){const a=.5+.5*Math.sin(t*3+p);c.save();c.globalAlpha=a*.8;c.fillStyle=GOLD2;c.translate(x,y);c.rotate(t+p);c.beginPath();for(let i=0;i<4;i++){c.lineTo(0,-14);c.lineTo(3,-3);c.rotate(Math.PI/2)}c.fill();c.restore()}}
+const SP=[];for(let i=0;i<26;i++)SP.push([Math.random()*W,200+Math.random()*1600,Math.random()*6]);
+function chip(s,x,y,t,on=false){if(t<=0)return 0;const k=eb(t*1.3);font(36,SAN,500);const w=c.measureText(s).width+60;c.save();c.translate(x+w/2,y+36);c.scale(k,k);c.globalAlpha=cl(t*3);c.fillStyle=on?MAR:'#fff';rr(-w/2,-36,w,72,36);c.fill();c.fillStyle=on?'#fff':'#2A1015';c.textAlign='center';c.fillText(s,0,13);c.restore();return w}
+function pill(s,x,y,t){if(t<=0)return;const k=eb(t*1.3);font(34,SAN,600);const w=c.measureText(s).width+64;c.save();c.translate(x,y);c.scale(k,k);c.globalAlpha=cl(t*3);c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=40;c.shadowOffsetY=14;c.fillStyle='rgba(42,7,16,.92)';rr(-w/2,-38,w,76,38);c.fill();c.shadowColor='transparent';c.strokeStyle='rgba(232,203,134,.5)';c.lineWidth=2;rr(-w/2,-38,w,76,38);c.stroke();c.fillStyle=GOLD2;c.textAlign='center';c.fillText(s,0,12);c.restore()}
+function phone(x,y,w,h,draw){c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=90;c.shadowOffsetY=40;c.fillStyle='#0c0c0c';rr(x,y,w,h,70);c.fill();c.restore();c.save();rr(x+18,y+18,w-36,h-36,54);c.clip();draw(x+18,y+18,w-36,h-36);c.restore();c.fillStyle='#0c0c0c';rr(x+w/2-80,y+30,160,38,19);c.fill()}
+let M={};const SC=[];let T0=0;function scene(d,fn){SC.push({s:T0,d,fn});T0+=d}
+// 1 HOOK — full bleed bride video
+scene(3.4,t=>{cover(M.bride,0,0,W,H,.5,.4,1.08-.05*ei(t/3.4));const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(42,7,16,.55)');g.addColorStop(.45,'rgba(42,7,16,.25)');g.addColorStop(1,'rgba(42,7,16,.95)');c.fillStyle=g;c.fillRect(0,0,W,H);brand();
+ txt('Every bride in Patna',W/2,1330,(t-.15)/.5,{sz:92});txt('is searching online.',W/2,1440,(t-.45)/.5,{sz:92});txt('Can she find your studio?',W/2,1580,(t-1)/.6,{sz:100,it:true,col:'gold'});
+ txt('Salons · makeup artists · boutiques',W/2,1700,(t-1.6)/.5,{sz:38,fam:SAN,col:MUT})});
+// 2 SITE in phone with bride video
+scene(3.8,t=>{bg();sparkles(t);brand();eyebrow('A WEBSITE CONCEPT',260,t/.5);
+ txt('Made for Simar – The Studio',W/2,370,(t-.1)/.5,{sz:64,it:true,col:'gold'});
+ const y=470+(1-eo(t/.8))*900;phone(230,y,620,1240,(x,yy,w,h)=>{c.fillStyle=WINE;c.fillRect(x,yy,w,h);cover(M.bride,x,yy+520,w,h-520,.5,.35);
+  font(26,SER,600);c.fillStyle=GOLD2;c.letterSpacing='8px';c.fillText('SIMAR',x+44,yy+120);c.letterSpacing='0px';font(56,SER,500);c.fillStyle='#fff';c.fillText('Your bridal look,',x+44,yy+210);font(56,SER,500,true);c.fillStyle=GOLD2;c.fillText('unforgettable.',x+44,yy+275);
+  font(32,'Tiro Devanagari Hindi');c.fillStyle='#F2C9B8';c.fillText('आपका दिन, आपका रूप ✨',x+44,yy+345);c.fillStyle=GOLD2;rr(x+44,yy+385,270,64,32);c.fill();font(24,SAN,600);c.fillStyle=WINE;c.fillText('Find your look →',x+72,yy+426);
+  c.fillStyle='#1F9D55';c.beginPath();c.arc(x+w-70,yy+h-80,42,0,7);c.fill();font(36);c.textAlign='center';c.fillText('💬',x+w-70,yy+h-66);c.textAlign='left'});
+ pill('Hindi tagline ✓',260,1500,(t-1.2)/.5);pill('WhatsApp button ✓',800,1620,(t-1.7)/.5);pill('Real video ✓',300,1740,(t-2.2)/.5)});
+// 3 QUIZ
+scene(3.9,t=>{bg();brand();eyebrow('01 · EVERY BRIDE NEEDS THIS',260,t/.5);
+ txt('Which bridal makeup',W/2,390,(t-.1)/.5,{sz:84});txt('is right for you?',W/2,490,(t-.3)/.5,{sz:90,it:true,col:'gold'});
+ const Q=[['How do you want to feel?',['Natural','Elegant','Bold'],1,.7],['Your outfit colour?',['Pastel','Classic red','Wine'],1,1.2],['When is the ceremony?',['Day','Evening','Night'],1,1.7]];
+ Q.forEach(([q,o,s,at],qi)=>{const y=620+qi*170;txt(q,90,y,(t-at+.4)/.4,{sz:40,fam:SER,w:600,align:'left',col:IVORY});let x=90;o.forEach((oo,i)=>{x+=chip(oo,x,y+30,(t-at+.3)/.4,i===s&&t>at+.3)+14})});
+ if(t>2.2){const k=eb((t-2.2)/.6);c.save();c.translate(W/2,1500);c.scale(k,k);c.globalAlpha=cl((t-2.2)*3);c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=60;c.fillStyle='#fff';rr(-420,-230,840,460,34);c.fill();c.shadowColor='transparent';
+  c.save();rr(-420,-230,330,460,[34,0,0,34]);c.clip();cover(M.look,-420,-230,330,460,.5,.3);c.restore();font(24,SAN,600);c.fillStyle=GOLD;c.letterSpacing='5px';c.fillText('YOUR LOOK',-50,-120);c.letterSpacing='0px';font(64,SER,600);c.fillStyle=WINE;c.fillText('Timeless',-50,-40);c.fillText('Classic',-50,30);
+  c.fillStyle=MAR;rr(-50,90,420,80,40);c.fill();font(28,SAN,600);c.fillStyle='#fff';c.fillText('Book a trial ↗',-10,140);c.restore()}});
+// 4 SERVICES -> WhatsApp
+scene(3.9,t=>{bg();brand();eyebrow('02 · SERVICES → WHATSAPP',260,t/.5);
+ txt('Pick services.',W/2,390,(t-.1)/.5,{sz:92});txt('Book in one tap.',W/2,495,(t-.3)/.5,{sz:96,it:true,col:'gold'});
+ const items=['Bridal makeup','Hair spa','Nail extensions','Saree draping'];const added=[1.0,1.5,99,2.0];
+ c.save();c.globalAlpha=cl(t*3);c.fillStyle=IVORY;rr(90,600,900,560,34);c.fill();items.forEach((s,i)=>{const y=680+i*125;font(48,SER,600);c.fillStyle=WINE;c.fillText(s,140,y+20);font(24,SAN);c.fillStyle='#7A5F62';c.fillText('Price on enquiry',140,y+58);const on=t>added[i];c.fillStyle=on?MAR:'transparent';c.strokeStyle=MAR;c.lineWidth=3;rr(730,y-18,210,66,33);on?c.fill():c.stroke();font(28,SAN,600);c.fillStyle=on?'#fff':MAR;c.textAlign='center';c.fillText(on?'✓ Added':'+ Add',835,y+24);c.textAlign='left'});c.restore();
+ if(t>2.2){const msg="Hi Simar – The Studio! I'd like to book Bridal makeup, Hair spa, Saree draping on Sat, 12 Dec. Is that available?";const n=Math.floor(msg.length*cl((t-2.3)/1.1));const k=eb((t-2.2)/.4);c.save();c.translate(0,(1-k)*200);c.globalAlpha=cl((t-2.2)*4);
+  c.fillStyle='#E7F6EC';rr(140,1230,800,250,[34,34,34,8]);c.fill();font(36,SAN);c.fillStyle='#1f2a20';const words=msg.slice(0,n).split(' ');let line='',yy=1290;words.forEach(w=>{const tt=line?line+' '+w:w;if(c.measureText(tt).width>720){c.fillText(line,180,yy);line=w;yy+=50}else line=tt});c.fillText(line,180,yy);
+  c.fillStyle='#1F9D55';rr(300,1530,480,96,48);c.fill();font(36,SAN,600);c.fillStyle='#fff';c.textAlign='center';c.fillText('Send on WhatsApp ↗',540,1592);c.restore()}});
+// 5 ONE STOP
+scene(3.6,t=>{bg();sparkles(t);brand();eyebrow('03 · THE BRIDE’S ONE-STOP STUDIO',260,t/.5);
+ txt('Makeup. Lehenga.',W/2,390,(t-.1)/.5,{sz:92});txt('Jewellery.',W/2,500,(t-.3)/.5,{sz:100,it:true,col:'gold'});
+ const cards=[[M.mua,'SALON','Bridal makeup'],[M.leh,'BOUTIQUE','Lehengas'],[M.jew,'JEWELLERY','Final sparkle']];
+ cards.forEach(([im,a,b],i)=>{const k=eo((t-.4-i*.25)/.6);if(k<=0)return;const w=300,h=820,x=60+i*335,y=640+(1-k)*500+(i===1?-40:40);c.save();c.globalAlpha=k;c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=60;c.fillStyle='#000';rr(x,y,w,h,30);c.fill();c.shadowColor='transparent';rr(x,y,w,h,30);c.clip();cover(im,x,y,w,h,.5,.3,1.05+.05*ei(t/3.6));const g=c.createLinearGradient(0,y+h*.5,0,y+h);g.addColorStop(0,'rgba(42,7,16,0)');g.addColorStop(1,'rgba(42,7,16,.95)');c.fillStyle=g;c.fillRect(x,y,w,h);
+  font(20,SAN,600);c.fillStyle=GOLD2;c.letterSpacing='5px';c.fillText(a,x+24,y+h-90);c.letterSpacing='0px';font(42,SER,600);c.fillStyle='#fff';c.fillText(b,x+24,y+h-40);c.restore()});
+ txt('No running across Patna before the wedding.',W/2,1620,(t-1.4)/.5,{sz:40,fam:SAN,col:MUT})});
+// 6 SPEED
+scene(3.3,t=>{bg();brand();eyebrow('04 · MADE FOR PHONES',520,t/.5);
+ const v=(0.9*eo((t-.3)/1.4)).toFixed(1);txt(v+'s',W/2,880,(t-.2)/.4,{sz:300,fam:SER,w:600,col:'gold'});
+ txt('full page load on a phone',W/2,990,(t-.5)/.5,{sz:46,fam:SAN,col:MUT});
+ txt('Fast even on mobile data.',W/2,1180,(t-1)/.5,{sz:84});txt('Brides don’t wait.',W/2,1290,(t-1.3)/.5,{sz:90,it:true,col:'gold'})});
+// 7 CTA
+scene(4.6,t=>{bg();sparkles(t);brand();
+ eyebrow('PATNA · MUZAFFARPUR · ALL OF BIHAR',480,t/.5);
+ txt('Want one made',W/2,640,(t-.1)/.5,{sz:108});txt('for your studio?',W/2,760,(t-.3)/.5,{sz:114,it:true,col:'gold'});
+ if(t>.8){const k=eb((t-.8)/.5);c.save();c.translate(W/2,960);c.scale(k,k);c.globalAlpha=cl((t-.8)*4);font(54,SAN,600);c.fillStyle=IVORY;c.textAlign='center';c.fillText('Websites from ₹4,999',0,0);font(34,SAN,400);c.fillStyle=MUT;c.fillText('one-time · agreement & NDA first',0,60);c.restore()}
+ if(t>1.4){const k=eb((t-1.4)/.5);c.save();c.translate(W/2,1230);c.scale(k,k);c.fillStyle=gold(-330,660);rr(-330,-64,660,128,64);c.fill();font(52,SAN,700);c.fillStyle=WINE;c.textAlign='center';c.fillText('Comment BRIDE 👇',0,18);c.restore()}
+ txt('for a free homepage concept ✨',W/2,1390,(t-1.8)/.5,{sz:44,fam:SAN,col:IVORY});
+ txt('Design concept, not client work · Photos: Unsplash · Video: Pexels · Music: original',W/2,1820,(t-2)/.5,{sz:24,fam:SAN,col:'rgba(251,246,239,.45)'})});
+const TOTAL=T0;
+function frame(T){let i=SC.findIndex(s=>T<s.s+s.d);if(i<0)i=SC.length-1;const S=SC[i],lt=T-S.s,X=.4;
+ if(i>0&&lt<X){SC[i-1].fn(SC[i-1].d+lt);c.save();c.globalAlpha=eo(lt/X);const z=1+.035*(1-eo(lt/X));c.translate(W/2,H/2);c.scale(z,z);c.translate(-W/2,-H/2);S.fn(lt);c.restore()}else S.fn(lt)}
+let AC,dest,musEl,musGain;
+function setupAudio(){AC=new AudioContext();dest=AC.createMediaStreamDestination();musEl=new Audio('media/simar/simar-mehfil.mp3?v=1');musEl.crossOrigin='anonymous';const src=AC.createMediaElementSource(musEl);musGain=AC.createGain();src.connect(musGain);musGain.connect(dest);musGain.connect(AC.destination)}
+async function run(record){if(!AC)setupAudio();await AC.resume();M.bride.currentTime=0;M.bride.play();M.jewv&&M.jewv.play();musEl.currentTime=0;musGain.gain.setValueAtTime(1,AC.currentTime);musGain.gain.setValueAtTime(1,AC.currentTime+TOTAL-1.3);musGain.gain.linearRampToValueAtTime(0,AC.currentTime+TOTAL);await musEl.play();
+ let rec,chunks=[];if(record){const stream=new MediaStream([...cv.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);const mt=MediaRecorder.isTypeSupported('video/mp4;codecs=avc1.640028,mp4a.40.2')?'video/mp4;codecs=avc1.640028,mp4a.40.2':'video/webm';rec=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:14e6,audioBitsPerSecond:192e3});rec.ondataavailable=e=>chunks.push(e.data);rec.start()}
+ const t0=performance.now();st.textContent=record?'Recording…':'Previewing…';
+ await new Promise(res=>{(function lp(){const T=(performance.now()-t0)/1000;frame(Math.min(T,TOTAL-.001));if(T<TOTAL)requestAnimationFrame(lp);else res()})()});
+ musEl.pause();if(record){await new Promise(r=>{rec.onstop=r;rec.stop()});const blob=new Blob(chunks,{type:'video/mp4'});window.REEL=blob;const url=URL.createObjectURL(blob);document.getElementById('out').src=url;const dl=document.getElementById('dl');dl.href=url;dl.download='FirstGlance-Reel-Simar.mp4';dl.textContent='Download ('+(blob.size/1e6).toFixed(1)+' MB)';
+  const db=await new Promise((r,j)=>{const q=indexedDB.open('fg',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>r(q.result);q.onerror=j});await new Promise(r=>{const tx=db.transaction('m','readwrite');tx.objectStore('m').put(blob,'reel');tx.oncomplete=r});st.textContent='Recorded '+(blob.size/1e6).toFixed(1)+' MB · saved';window.RECDONE=true}else st.textContent='Ready'}
+document.getElementById('pv').onclick=()=>run(false);document.getElementById('rec').onclick=()=>run(true);
+window.seek=T=>frame(T);
+(async()=>{await Promise.all(['500 40px "Cormorant Garamond"','italic 500 40px "Cormorant Garamond"','600 40px "Cormorant Garamond"','400 40px "Jost"','500 40px "Jost"','600 40px "Jost"','700 40px "Jost"','400 40px "Tiro Devanagari Hindi"'].map(f=>document.fonts.load(f)));
+ const [bride,jewv,look,mua,leh]=await Promise.all([vid('https://videos.pexels.com/video-files/29575335/12730394_720_1280_30fps.mp4'),vid('https://videos.pexels.com/video-files/35343982/14975240_540_960_25fps.mp4'),load(U('1610173827043-9db50e0d8ef9',600,900)),load(U('1587271315307-eaebc181c749',600,1600)),load(U('1746372283841-dbb3838f9935',600,1600))]);
+ M={bride,jewv,jew:jewv,look,mua,leh};bride.play();jewv.play();st.textContent='Ready · '+TOTAL.toFixed(1)+'s';window.READY=true;frame(1.5)})().catch(e=>st.textContent='ERR '+e);
+</script></body></html>
