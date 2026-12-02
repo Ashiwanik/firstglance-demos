@@ -103,9 +103,44 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:16px}footer .fgd{
 .rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
 @media(max-width:700px){section{padding:72px 0}.hero .wrap{padding-top:26px;gap:26px}.archbox{order:-1;width:min(78%,300px)}.nav .btn{display:none}.hero h1{font-size:50px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ===== top-1% polish ===== */
+body:after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-2%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-3%,-3%)}}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:95;transform-origin:0 50%;transform:scaleX(0);background:var(--grad)}
+.intro{position:fixed;inset:0;z-index:99;background:var(--maroon);display:grid;place-items:center;transition:opacity .8s .2s,visibility 0s 1s}
+.intro b{font-family:var(--d);font-style:italic;font-weight:600;font-size:clamp(70px,12vw,150px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;clip-path:inset(0 100% 0 0);animation:wipe 1s .15s cubic-bezier(.7,0,.2,1) forwards}
+.intro i{display:block;text-align:center;font-style:normal;font-size:11px;letter-spacing:.5em;color:#E0BFC2;margin-top:6px;opacity:0;animation:fadein .6s .8s forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}@keyframes fadein{to{opacity:1}}
+body.ready .intro{opacity:0;visibility:hidden}
+.line{display:block;overflow:hidden}.line>span{display:block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+body.ready .line>span{transform:none}.line:nth-child(2)>span{transition-delay:.12s}.line:nth-child(3)>span{transition-delay:.24s}
+.hero .hi,.hero p.l,.hero .ctas,.hero .pills,.hero .ey{opacity:0;transform:translateY(16px);transition:opacity .9s .5s,transform .9s .5s}
+body.ready .hero .hi,body.ready .hero p.l,body.ready .hero .ctas,body.ready .hero .pills,body.ready .hero .ey{opacity:1;transform:none}
+.archbox{transition:transform .2s linear}
+.arch:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,230,180,.25) 50%,transparent 60%);transform:translateX(-100%);animation:sheen 6s 2s ease-in-out infinite}
+@keyframes sheen{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.num{font-family:var(--d);font-style:italic;font-size:15px;color:var(--gold);letter-spacing:.1em;margin-right:6px}
+.orn{display:flex;align-items:center;justify-content:center;gap:16px;padding:6px 0;color:var(--gold)}.orn:before,.orn:after{content:"";height:1px;width:min(28vw,260px);background:linear-gradient(90deg,transparent,currentColor,transparent)}
+.btn-gold{position:relative;overflow:hidden}.btn-gold:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine2 4.5s 1.5s infinite}
+@keyframes shine2{0%,70%{left:-60%}100%{left:130%}}
+.grid figure{transform-style:preserve-3d;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}.grid figure:hover{box-shadow:0 30px 50px -30px #3B0A17}
+.grid figcaption{opacity:.9;transform:translateY(0);transition:all .3s}
+.lbx .nav2{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;cursor:pointer;backdrop-filter:blur(6px)}.lbx .pv{left:18px}.lbx .nx{right:18px}
+.lbx .cnt{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#E0BFC2;font-size:13px;letter-spacing:.2em}
+.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(255,248,241,.92);color:var(--maroon);font-size:12px;font-weight:700;padding:7px 14px;border-radius:999px;transition:opacity .4s;pointer-events:none}
+.fab{opacity:0;transform:translateY(20px);transition:all .4s;pointer-events:none}.fab.show{opacity:1;transform:none;pointer-events:auto}
+.reel{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.reel:hover{transform:translateY(-8px) scale(1.02)}
+.reel .pl{position:absolute;z-index:2;right:12px;top:12px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);display:grid;place-items:center;font-size:13px}
+.sig{font-family:var(--d);font-style:italic;font-weight:600;font-size:clamp(90px,20vw,260px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(242,181,74,.35);margin-top:30px;user-select:none}
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--gold);border-radius:50%;pointer-events:none;z-index:98;transition:width .25s,height .25s,margin .25s,background .25s;mix-blend-mode:difference}
+.cursor.big{width:76px;height:76px;margin:-38px 0 0 -38px;background:rgba(242,181,74,.18)}
+@media(hover:none){.cursor{display:none}}
+@media(prefers-reduced-motion:reduce){.intro{display:none}.line>span,.hero .hi,.hero p.l,.hero .ctas,.hero .pills,.hero .ey{transform:none;opacity:1}body:after{display:none}}
 </style>
 </head>
 <body>
+<div class="intro" aria-hidden="true"><div><b>Nibha</b><i>MAKEUP ARTIST</i></div></div><div class="prog" id="prog"></div><div class="cursor" id="cur" aria-hidden="true"></div>
 <div class="concept" role="note"><b>Made for Makeup by Nibha</b> · a free website concept by FirstGlance Studio. Not the official website.</div>
 <nav class="nav" aria-label="Main"><div class="wrap">
  <a class="logo" href="#top"><b>Nibha</b><small>Makeup Artist · Muzaffarpur</small></a>
@@ -116,7 +151,7 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:16px}footer .fgd{
 <header class="hero" id="top"><div class="glow"></div><div class="wrap">
  <div>
   <p class="ey" style="color:var(--gold)">Bridal · Party · Engagement · Mehndi</p>
-  <h1>Your day.<br>Your glow.<br><em>Unforgettable.</em></h1>
+  <h1><span class="line"><span>Your day.</span></span><span class="line"><span>Your glow.</span></span><span class="line"><span><em>Unforgettable.</em></span></span></h1>
   <p class="hi">हर दुल्हन की अपनी कहानी ✨</p>
   <p class="l">Bridal and party makeup by Nibha in Muzaffarpur, Bihar. Soft, glowing looks that still feel like you, from the first photo to the last dance.</p>
   <div class="ctas"><a class="btn btn-gold" href="#book">Check my date →</a><a class="btn btn-line" href="#transform">See the brides</a></div>
@@ -132,31 +167,31 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:16px}footer .fgd{
 <div class="marq" aria-hidden="true"><div class="mqt"><span>Bridal makeup</span><span>✦</span><span>Engagement</span><span>✦</span><span>Party glam</span><span>✦</span><span>Mehndi & Haldi</span><span>✦</span><span>Bridal hairstyles</span><span>✦</span><span>Karwa Chauth looks</span><span>✦</span><span>Bridal makeup</span><span>✦</span><span>Engagement</span><span>✦</span><span>Party glam</span><span>✦</span><span>Mehndi & Haldi</span><span>✦</span><span>Bridal hairstyles</span><span>✦</span><span>Karwa Chauth looks</span><span>✦</span></div></div>
 
 <section id="transform"><div class="wrap">
- <div class="rv"><p class="ey">Transformations</p><h2>Same girl. <em>Bridal glow.</em></h2><p class="sub">Drag the slider to see the before and after. Real brides by Nibha.</p></div>
+ <div class="rv"><p class="ey"><span class="num">01</span>Transformations</p><h2>Same girl. <em>Bridal glow.</em></h2><p class="sub">Drag the slider to see the before and after. Real brides by Nibha.</p></div>
  <div class="ba">
   <div class="rv"><div class="tabs" role="tablist" id="baTabs"></div><h3 id="baT" style="font-family:var(--d);font-size:40px;font-weight:600;color:var(--maroon);margin-top:22px;line-height:1.05"></h3><p class="sub" id="baD" style="margin-top:6px"></p><button class="btn btn-maroon" id="baPlay" style="margin-top:20px">▶ Watch the full video</button></div>
-  <div class="slider rv" id="slider" style="--p:50%"><img id="baB" alt="Before makeup"><img class="after" id="baA" alt="After makeup by Nibha"><div class="bar"></div><div class="knob">⇆</div><span class="lb l">BEFORE</span><span class="lb r">AFTER</span></div>
+  <div class="slider rv" id="slider" style="--p:50%"><img id="baB" alt="Before makeup"><img class="after" id="baA" alt="After makeup by Nibha"><div class="bar"></div><div class="knob">⇆</div><span class="lb l">BEFORE</span><span class="hint" id="hint">← Drag to compare →</span><span class="lb r">AFTER</span></div>
  </div>
 </div></section>
 
 <section id="looks" style="background:var(--blush)"><div class="wrap">
- <div class="rv"><p class="ey">Looks</p><h2>Find your <em>look</em></h2><p class="sub">Bridal sarees, Karwa Chauth glow, lehenga brides and hairstyles. Tap any photo to see it bigger.</p></div>
+ <div class="rv"><p class="ey"><span class="num">02</span>Looks</p><h2>Find your <em>look</em></h2><p class="sub">Bridal sarees, Karwa Chauth glow, lehenga brides and hairstyles. Tap any photo to see it bigger.</p></div>
  <div class="tabs" id="lkTabs" style="margin-top:26px"></div>
  <div class="grid" id="grid"></div>
 </div></section>
 
 <section id="reels" class="dark"><div class="wrap">
- <div class="rv"><p class="ey">In motion</p><h2>Watch the <em>magic</em> happen</h2><p class="sub">Real brides, real moments. Tap any video to watch it bigger.</p></div>
+ <div class="rv"><p class="ey"><span class="num">03</span>In motion</p><h2>Watch the <em>magic</em> happen</h2><p class="sub">Real brides, real moments. Tap any video to watch it bigger.</p></div>
  <div class="reels" id="reelRow"></div>
 </div></section>
 
 <section class="dark" style="background:#2A0711;padding-top:40px"><div class="wrap story">
  <div class="vid rv" style="background-image:url(v/mothers-saree.jpg)"><video muted loop playsinline preload="none" class="lazyv" data-hd="v/mothers-saree-720.mp4" data-sd="v/mothers-saree-480.mp4"></video></div>
- <div class="rv"><p class="ey">A bride’s story</p><blockquote>“Not just a saree, but a legacy of love.”</blockquote><p class="sub">She wore her mother’s wedding saree, carrying its memories and blessings into a new generation. Nibha’s job was to make her feel like herself, only more radiant.</p><a class="btn btn-gold" href="#book" style="margin-top:24px">Tell me your story →</a></div>
+ <div class="rv"><p class="ey"><span class="num">04</span>A bride’s story</p><blockquote>“Not just a saree, but a legacy of love.”</blockquote><p class="sub">She wore her mother’s wedding saree, carrying its memories and blessings into a new generation. Nibha’s job was to make her feel like herself, only more radiant.</p><a class="btn btn-gold" href="#book" style="margin-top:24px">Tell me your story →</a></div>
 </div></section>
 
-<section id="services"><div class="wrap">
- <div class="rv"><p class="ey">Services</p><h2>Every look for <em>every function</em></h2><p class="sub">Prices depend on the look and the date, so just ask.</p></div>
+<div style="background:var(--ivory);padding-top:40px"><div class="orn" aria-hidden="true">✦</div></div><section id="services" style="padding-top:40px"><div class="wrap">
+ <div class="rv"><p class="ey"><span class="num">05</span>Services</p><h2>Every look for <em>every function</em></h2><p class="sub">Prices depend on the look and the date, so just ask.</p></div>
  <div class="svc rv">
   <article class="sv"><img loading="lazy" src="img/bridal-arch-portrait.jpg" alt=""><b>Bridal makeup</b><span>Your complete bridal look, made to last all day.</span></article>
   <article class="sv"><img loading="lazy" src="img/lehenga-kundan-detail.jpg" alt=""><b>Engagement</b><span>Soft glam that photographs beautifully.</span></article>
@@ -167,7 +202,7 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:16px}footer .fgd{
 </div></section>
 
 <section id="book" style="background:linear-gradient(180deg,var(--ivory),var(--blush));padding-top:40px"><div class="wrap">
- <div class="rv"><p class="ey">Book</p><h2>Check your <em>date</em></h2><p class="sub">Pick your function, date and place. We’ll write the message for you.</p></div>
+ <div class="rv"><p class="ey"><span class="num">06</span>Book</p><h2>Check your <em>date</em></h2><p class="sub">Pick your function, date and place. We’ll write the message for you.</p></div>
  <div class="book">
   <div class="rv">
    <div class="fld"><b>Function</b><div class="chips" id="fn"></div></div>
@@ -189,10 +224,10 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:16px}footer .fgd{
  <p style="font-family:var(--d);font-style:italic;font-size:34px;color:var(--gold2)">Nibha</p>
  <p>Professional makeup artist · Muzaffarpur, Bihar · Bridal / Party / Engagement / Mehndi</p>
  <p style="margin-top:10px">This is a free concept designed by FirstGlance Studio to show Makeup by Nibha what her website could look like. It isn’t the official website and isn’t listed on Google. All photos and videos are Nibha’s own work.</p>
- <div class="fg"><span class="fgd">FG</span><span>Made with love by <a href="https://firstglancestudio.in" target="_blank" rel="noopener">FirstGlance Studio</a></span></div>
+ <div class="sig" aria-hidden="true">Nibha</div><div class="fg"><span class="fgd">FG</span><span>Made with love by <a href="https://firstglancestudio.in" target="_blank" rel="noopener">FirstGlance Studio</a></span></div>
 </div></footer>
 <a class="fab" href="#book">💄 Book your date</a>
-<div class="lbx" id="lbx" role="dialog" aria-modal="true"><button class="x" id="lbxX" aria-label="Close">×</button><div id="lbxC"></div></div>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true"><button class="x" id="lbxX" aria-label="Close">×</button><button class="nav2 pv" id="lbP" aria-label="Previous">‹</button><div id="lbxC"></div><button class="nav2 nx" id="lbN" aria-label="Next">›</button><span class="cnt" id="lbCnt"></span></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -225,10 +260,10 @@ function grid(){const items=lk==='All'?[...LK['Bridal saree'].slice(0,4),...LK['
 $$('[data-l]').forEach(t=>t.onclick=()=>{lk=t.dataset.l;$$('[data-l]').forEach(x=>x.setAttribute('aria-selected',x===t));grid()});grid();
 // lightbox
 const L=$('#lbx');function openL(h){$('#lbxC').innerHTML=h;L.classList.add('open')}function openV(n){openL(`<video src="v/${n}-${PH?480:720}.mp4" poster="v/${n}.jpg" autoplay loop playsinline controls muted></video>`)}
-function closeL(){L.classList.remove('open');$('#lbxC').innerHTML=''}$('#lbxX').onclick=closeL;L.onclick=e=>{if(e.target===L)closeL()};addEventListener('keydown',e=>{if(e.key==='Escape')closeL()});
+function closeL(){L.classList.remove('open','gal');$('#lbxC').innerHTML=''}$('#lbxX').onclick=closeL;L.onclick=e=>{if(e.target===L)closeL()};addEventListener('keydown',e=>{if(e.key==='Escape')closeL()});
 // reels
 const RL=[['dream-look','Bridal','Her dream look'],['client-love','Client love','A bride’s happy tears'],['bride-salu','Transformation','Bride Salu'],['creating-magic','Behind the scenes','Creating magic'],['90s-bride','Transformation','The 90s bride'],['mothers-saree','A story','Mother’s saree']];
-$('#reelRow').innerHTML=RL.map(([v,s,t])=>`<button class="reel" data-v="${v}" style="background-image:url(v/${v}.jpg)"><video muted loop playsinline preload="none"></video><span class="t"><small>${s}</small><b>${t}</b></span></button>`).join('');
+$('#reelRow').innerHTML=RL.map(([v,s,t])=>`<button class="reel" data-v="${v}" style="background-image:url(v/${v}.jpg)"><video muted loop playsinline preload="none"></video><span class="pl">▶</span><span class="t"><small>${s}</small><b>${t}</b></span></button>`).join('');
 $$('.reel').forEach(r=>{lazyv(r.querySelector('video'),`v/${r.dataset.v}-480.mp4`);r.onclick=()=>openV(r.dataset.v)});
 // booking
 const FN=['Bridal','Engagement','Reception','Party','Mehndi / Haldi','Hairstyle only'];let fn='Bridal';
@@ -238,6 +273,24 @@ function msg(){const d=$('#dt').value;const ds=d?new Date(d+'T12:00:00').toLocal
  const m=`Hi Nibha! ${n?`I'm ${n}. `:''}I'd like to book ${fn.toLowerCase()} makeup on ${ds}${v?` at ${v}`:''}. Is this date available? 💄`;$('#msg').textContent=m;return m}
 try{$('#dt').value=new Date(Date.now()+30*864e5).toISOString().slice(0,10)}catch(e){}['dt','ven','nm'].forEach(i=>$('#'+i).addEventListener('input',msg));msg();
 $('#send').onclick=async()=>{const m=msg();try{await navigator.clipboard.writeText(m)}catch(e){}$('#copied').style.color='#FFD98A';$('#copied').textContent='Copied ✓ Paste it in Nibha’s DM and send. 💄';window.open(IG,'_blank','noopener')};
+
+// ===== polish JS =====
+addEventListener('load',()=>setTimeout(()=>document.body.classList.add('ready'),900));setTimeout(()=>document.body.classList.add('ready'),2600);
+const prog=$('#prog'),fab=$('.fab');addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${scrollY/m})`;fab.classList.toggle('show',scrollY>innerHeight*.8&&scrollY<$('#book').offsetTop-200);
+ if(!PH){const ab=$('.archbox');ab.style.transform=`translateY(${Math.min(scrollY,700)*.08}px)`}},{passive:true});
+if(matchMedia('(hover:hover)').matches){const cur=$('#cur');addEventListener('pointermove',e=>{cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`},{passive:true});
+ document.addEventListener('pointerover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,figure,.slider')));
+ $$('#grid').forEach(g=>g.addEventListener('pointermove',e=>{const f=e.target.closest('figure');if(!f)return;const r=f.getBoundingClientRect();f.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*8}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*8}deg)`}));
+ $('#grid').addEventListener('pointerout',e=>{const f=e.target.closest('figure');if(f)f.style.transform=''})}
+sl.addEventListener('pointerdown',()=>{$('#hint').style.opacity=0});
+// lightbox gallery navigation
+let LIST=[],LI=0;const showAt=i=>{LI=(i+LIST.length)%LIST.length;$('#lbxC').innerHTML=`<img src="img/${LIST[LI]}.jpg" alt="">`;$('#lbCnt').textContent=`${LI+1} / ${LIST.length}`};
+$('#grid').addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;e.stopPropagation();LIST=$$('#grid figure').map(x=>x.dataset.img);L.classList.add('open','gal');showAt(LIST.indexOf(f.dataset.img))},true);
+$('#lbP').onclick=e=>{e.stopPropagation();showAt(LI-1)};$('#lbN').onclick=e=>{e.stopPropagation();showAt(LI+1)};
+const _openV=openV;openV=n=>{L.classList.remove('gal');$('#lbCnt').textContent='';_openV(n)};
+const navVis=()=>{const g=L.classList.contains('gal');$('#lbP').style.display=$('#lbN').style.display=g?'':'none'};new MutationObserver(navVis).observe(L,{attributes:true});
+addEventListener('keydown',e=>{if(!L.classList.contains('open')||!L.classList.contains('gal'))return;if(e.key==='ArrowLeft')showAt(LI-1);if(e.key==='ArrowRight')showAt(LI+1)});
+let tx=0;L.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});L.addEventListener('touchend',e=>{if(!L.classList.contains('gal'))return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)showAt(LI+(d<0?1:-1))});
 </script>
 </body>
 </html>
