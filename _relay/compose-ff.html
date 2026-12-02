@@ -1,0 +1,76 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · Focus</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,SER='Cormorant Garamond',SAN='Hanken Grotesk';
+const BG='#0A0A0B',GOLD='#D8B26E',ROSE='#F0D49A',CREAM='#ECE6E0',MUT='#A39A8F';
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src});
+const S=n=>load('media/ff/'+n+'.jpg?v=1');
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(c,sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function wrap(c,t,x,y,mw,lh,align='left'){const words=t.split(' ');let line='',lines=[];for(const w of words){const tt=line?line+' '+w:w;if(c.measureText(tt).width>mw&&line){lines.push(line);line=w}else line=tt}lines.push(line);c.textAlign=align;lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));c.textAlign='left';return y+lines.length*lh}
+function goldFill(c,x,y,w){const g=c.createLinearGradient(x,y,x+w,y);g.addColorStop(0,'#F6E3B8');g.addColorStop(.5,GOLD);g.addColorStop(1,'#B8893B');return g}
+function bg(c,glow=true){c.fillStyle=BG;c.fillRect(0,0,W,H);if(glow){const g=c.createRadialGradient(W*.75,H*.18,0,W*.75,H*.18,800);g.addColorStop(0,'rgba(216,178,110,.20)');g.addColorStop(1,'rgba(216,178,110,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+ // grain
+ const id=c.getImageData(0,0,W,H),d=id.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*14;d[i]+=n;d[i+1]+=n;d[i+2]+=n}c.putImageData(id,0,0)}
+function rings(c,cx,cy,R,n,a=.22){c.save();c.strokeStyle=GOLD;for(let i=0;i<n;i++){c.globalAlpha=a*(1-i/n);c.lineWidth=1.4;c.beginPath();const r=R*(1-i/n);for(let t=0;t<=64;t++){const th=t/64*Math.PI*2;const rr2=r*(1+.06*Math.sin(th*3+i)+.04*Math.cos(th*5-i*.7));const x=cx+Math.cos(th)*rr2,y=cy+Math.sin(th)*rr2;t?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}c.restore()}
+function brand(c){font(c,21,SAN,700);c.fillStyle='rgba(236,230,224,.85)';c.letterSpacing='5px';c.fillText('FIRSTGLANCE STUDIO',70,92);c.letterSpacing='0px'}
+function pager(c,i,n=7){for(let k=0;k<n;k++){c.fillStyle=k===i?GOLD:'rgba(236,230,224,.25)';rr(c,W-70-(n-k)*26,82,k===i?20:10,10,5);c.fill()}}
+function eyebrow(c,t,x,y){font(c,22,SAN,700);c.fillStyle=GOLD;c.letterSpacing='5px';c.fillText(t.toUpperCase(),x,y);c.letterSpacing='0px'}
+function mixed(c,parts,x,y,sz){let cx=x;parts.forEach(([t,it])=>{font(c,sz,SER,it?400:400,it);c.fillStyle=it?goldFill(c,cx,y,600):CREAM;c.fillText(t,cx,y);cx+=c.measureText(t).width});}
+// browser frame with screenshot
+function browser(c,img,x,y,w,{sx=0,sy=0,sw=img.width,sh=img.height,tilt=0}={}){const h=w*sh/sw+46;c.save();c.translate(x+w/2,y+h/2);c.rotate(tilt);c.translate(-w/2,-h/2);
+ c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=70;c.shadowOffsetY=34;c.fillStyle='#1b1916';rr(c,0,0,w,h,22);c.fill();c.shadowColor='transparent';
+ c.strokeStyle='rgba(240,212,154,.35)';c.lineWidth=1.5;rr(c,.5,.5,w-1,h-1,22);c.stroke();
+ ['#ff5f57','#febc2e','#28c840'].forEach((col,i)=>{c.fillStyle=col;c.beginPath();c.arc(26+i*22,23,6.5,0,7);c.fill()});
+ c.fillStyle='rgba(255,255,255,.07)';rr(c,w/2-170,11,340,24,12);c.fill();font(c,15,SAN,500);c.fillStyle='rgba(236,230,224,.6)';c.textAlign='center';c.fillText('yourstudio.com',w/2,28);c.textAlign='left';
+ c.save();rr(c,0,46,w,h-46,[0,0,22,22]);c.clip();c.drawImage(img,sx,sy,sw,sh,0,46,w,h-46);c.restore();c.restore();return h}
+function arch(c,img,x,y,w,h,{sx,sy,sw,sh}){c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=60;c.shadowOffsetY=30;c.beginPath();c.roundRect(x,y,w,h,[w/2,w/2,26,26]);c.fillStyle='#000';c.fill();c.shadowColor='transparent';c.clip();const r=Math.max(w/sw,h/sh);c.drawImage(img,sx,sy,sw,sh,x+(w-sw*r)/2,y+(h-sh*r)/2,sw*r,sh*r);c.restore();
+ c.strokeStyle='rgba(240,212,154,.6)';c.lineWidth=1.5;c.beginPath();c.roundRect(x+12,y+12,w-24,h-24,[w/2-12,w/2-12,16,16]);c.stroke()}
+function pill(c,t,x,y,fill=true){font(c,24,SAN,700);c.letterSpacing='3px';const w=c.measureText(t).width+64;if(fill){c.fillStyle=goldFill(c,x,y,w);rr(c,x,y,w,68,34);c.fill();c.fillStyle=BG}else{c.strokeStyle='rgba(236,230,224,.5)';c.lineWidth=1.5;rr(c,x,y,w,68,34);c.stroke();c.fillStyle=CREAM}c.fillText(t,x+32,y+43);c.letterSpacing='0px';return w}
+function tag(c,t,x,y){font(c,22,SAN,600);const w=c.measureText(t).width+40;c.fillStyle='rgba(10,10,11,.75)';rr(c,x,y,w,46,23);c.fill();c.strokeStyle='rgba(240,212,154,.4)';c.lineWidth=1;rr(c,x,y,w,46,23);c.stroke();c.fillStyle=ROSE;c.fillText(t,x+20,y+31);return w}
+function foot(c,t){font(c,20,SAN,500);c.fillStyle='rgba(163,154,143,.75)';c.fillText(t,70,H-60)}
+
+const slides=[
+async c=>{bg(c);rings(c,W*.84,H*.3,480,14,.22);brand(c);pager(c,0);
+ eyebrow(c,'For wedding photographers & filmmakers',70,200);
+ font(c,92,SER,400);c.fillStyle=CREAM;c.fillText('Your photos stop the scroll.',70,320);
+ mixed(c,[['Does your ',false],['website?',true]],70,425,100);
+ font(c,34,SAN,400);c.fillStyle='#D9D1C6';wrap(c,'A site that feels like your films: cinematic, playful and one tap from “check my date”.',70,500,900,50);
+ const im=await S('hero');browser(c,im,70,640,940,{sw:1038,sh:715,tilt:-.012});
+ foot(c,'Concept “Focus & Forever” · swipe →')},
+async c=>{bg(c);brand(c);pager(c,1);eyebrow(c,'01 · Tap to shoot',70,200);
+ mixed(c,[['Visitors ',false],['take a photo',true]],70,310,92);font(c,92,SER,400);c.fillStyle=CREAM;c.fillText('of your wedding film.',70,405);
+ const im=await S('hero');browser(c,im,70,490,940,{sx:330,sy:95,sw:708,sh:420});
+ font(c,32,SAN,400);c.fillStyle='#D9D1C6';wrap(c,'Tap the video and a real polaroid of that exact frame drops in and develops, with a shutter click and a film counter.',70,1150,920,46);tag(c,'● 34 left on the roll',70,1275)},
+async c=>{bg(c);brand(c);pager(c,2);eyebrow(c,'02 · Look closer',70,200);
+ mixed(c,[['Your films, ',false],['front row.',true]],70,310,96);
+ font(c,32,SAN,400);c.fillStyle='#D9D1C6';wrap(c,'Numbered films that play on hover and open full screen. No more sending couples off to another app.',70,385,920,46);
+ const im=await S('films');browser(c,im,70,530,940,{sy:75,sw:1038,sh:660});tag(c,'▶ hover to play · tap for full screen',90,1235)},
+async c=>{bg(c);brand(c);pager(c,3);eyebrow(c,'03 · The darkroom',70,200);
+ mixed(c,[['Photos that ',false],['develop',true]],70,310,96);font(c,96,SER,400);c.fillStyle=CREAM;c.fillText('as they scroll.',70,410);
+ const im=await S('dark');browser(c,im,70,490,940,{sy:130,sw:1038,sh:560});
+ font(c,32,SAN,400);c.fillStyle='#D9D1C6';wrap(c,'A draggable film strip: negatives turn to colour, couples circle their keepers, and one tap re-grades the whole page.',70,1130,920,46)},
+async c=>{bg(c);brand(c);pager(c,4);eyebrow(c,'04 · Packages',70,200);
+ mixed(c,[['Three tickets ',false],['to their film.',true]],70,310,92);
+ font(c,32,SAN,400);c.fillStyle='#D9D1C6';wrap(c,'Packages as cinema tickets with clear prices. A film reel lights up to show what each one covers.',70,385,920,46);
+ const im=await S('tix');browser(c,im,70,530,940,{sy:105,sw:1038,sh:600});tag(c,'admit two · row ♡',90,1200)},
+async c=>{bg(c);brand(c);pager(c,5);eyebrow(c,'05 · Check your date',70,200);
+ mixed(c,[['Lights, camera, ',false],['their date.',true]],70,310,92);
+ const im=await S('date');browser(c,im,70,400,940,{sy:85,sw:1038,sh:650});
+ font(c,32,SAN,400);c.fillStyle='#D9D1C6';wrap(c,'A clapperboard fills in as couples pick a date and package, then sends you a ready-made enquiry. Done in 30 seconds.',70,1120,920,46)},
+async c=>{bg(c);rings(c,W/2,H*.42,470,18,.28);brand(c);pager(c,6);
+ c.textAlign='center';font(c,22,SAN,700);c.fillStyle=GOLD;c.letterSpacing='5px';c.fillText('YOUR STUDIO, ONLINE',W/2,380);c.letterSpacing='0px';
+ font(c,104,SER,400);c.fillStyle=CREAM;c.fillText('Want one made',W/2,500);font(c,104,SER,400,true);c.fillStyle=goldFill(c,W/2-300,600,600);c.fillText('for your studio?',W/2,610);
+ font(c,34,SAN,400);c.fillStyle='#D9D1C6';wrap(c,'Comment “FOCUS” or DM me and I’ll design a free homepage concept for your studio. 🎬',W/2,705,820,50,'center');
+ c.textAlign='left';const bw=520;c.fillStyle=goldFill(c,W/2-bw/2,880,bw);rr(c,W/2-bw/2,880,bw,96,48);c.fill();font(c,36,SAN,700);c.fillStyle=BG;c.textAlign='center';c.fillText('Comment FOCUS',W/2,941);
+ font(c,30,SAN,500);c.fillStyle=CREAM;c.fillText('Full website from ₹4,999 / $125 · one-time',W/2,1060);
+ font(c,24,SAN,500);c.fillStyle=MUT;c.fillText('Agreement first · nothing to pay upfront',W/2,1105);
+ font(c,20,SAN,500);c.fillStyle='rgba(163,154,143,.7)';c.fillText('Concept design, not a live client site. Photos: Unsplash · Films: Pexels.',W/2,H-60);c.textAlign='left'}
+];
+(async()=>{for(const f of ['400 40px "Cormorant Garamond"','italic 400 40px "Cormorant Garamond"','700 40px "Hanken Grotesk"','500 40px "Hanken Grotesk"','400 40px "Hanken Grotesk"','600 40px "Hanken Grotesk"'])await document.fonts.load(f);
+ const files=[];for(let i=0;i<slides.length;i++){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e});
+</script></body></html>
