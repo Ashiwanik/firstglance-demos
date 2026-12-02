@@ -83,7 +83,7 @@ section{padding:100px 0;scroll-margin-top:70px}
 .story video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}.story video.on{opacity:1}
 blockquote{font-family:var(--d);font-style:italic;font-size:clamp(30px,3.6vw,46px);line-height:1.15;color:#fff;margin:18px 0}
 /* services */
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:30px}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}@media(min-width:1000px){.svc{grid-template-columns:repeat(5,1fr)}}.svc .sv:last-child:nth-child(odd){grid-column:1/-1}@media(min-width:1000px){.svc .sv:last-child:nth-child(odd){grid-column:auto}}
 .sv{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .3s,box-shadow .3s}.sv:hover{transform:translateY(-5px);box-shadow:0 26px 44px -30px #3B0A17}
 .sv img{aspect-ratio:4/3;object-fit:cover;width:100%;object-position:center 25%}.sv b{display:block;font-family:var(--d);font-size:26px;font-weight:600;padding:12px 16px 0;color:var(--maroon)}.sv span{display:block;padding:2px 16px 16px;font-size:14px;color:var(--muted)}
 /* booking */
@@ -156,7 +156,7 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:16px}footer .fgd{
 </div></section>
 
 <section id="services"><div class="wrap">
- <div class="rv"><p class="ey">Services</p><h2>Every look for <em>every function</em></h2><p class="sub">Prices depend on the look and the date, so just ask..</p></div>
+ <div class="rv"><p class="ey">Services</p><h2>Every look for <em>every function</em></h2><p class="sub">Prices depend on the look and the date, so just ask.</p></div>
  <div class="svc rv">
   <article class="sv"><img loading="lazy" src="img/bridal-arch-portrait.jpg" alt=""><b>Bridal makeup</b><span>Your complete bridal look, made to last all day.</span></article>
   <article class="sv"><img loading="lazy" src="img/lehenga-kundan-detail.jpg" alt=""><b>Engagement</b><span>Soft glam that photographs beautifully.</span></article>
@@ -175,7 +175,7 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:16px}footer .fgd{
    <div class="fld"><b>Venue / area</b><input type="text" id="ven" placeholder="e.g. Brahmpura, Muzaffarpur"></div>
    <div class="fld"><b>Your name</b><input type="text" id="nm" placeholder="e.g. Priya"></div>
   </div>
-  <div class="card rv"><p class="ey">Your message</p><div class="bub" id="msg"></div><button class="btn btn-gold" id="send">Copy & open Instagram DM ↗</button><p class="note" id="copied">Your message is copied. Just paste it in Nibha’s DM. (A WhatsApp number can make this one tap.)</p></div>
+  <div class="card rv"><p class="ey">Your message</p><div class="bub" id="msg"></div><button class="btn btn-gold" id="send">Copy & open Instagram DM ↗</button><p class="note" id="copied">Tap to copy your message and open Nibha’s Instagram DM, then just paste and send.</p></div>
  </div>
  <div class="steps rv">
   <div class="st"><i>1</i><b>Send your date</b><span>Share your function, date and venue.</span></div>
@@ -236,8 +236,8 @@ $('#fn').innerHTML=FN.map(f=>`<button class="chip" data-f="${f}" aria-pressed="$
 $$('[data-f]').forEach(b=>b.onclick=()=>{fn=b.dataset.f;$$('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));msg()});
 function msg(){const d=$('#dt').value;const ds=d?new Date(d+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'(date)';const v=$('#ven').value.trim(),n=$('#nm').value.trim();
  const m=`Hi Nibha! ${n?`I'm ${n}. `:''}I'd like to book ${fn.toLowerCase()} makeup on ${ds}${v?` at ${v}`:''}. Is this date available? 💄`;$('#msg').textContent=m;return m}
-['dt','ven','nm'].forEach(i=>$('#'+i).addEventListener('input',msg));msg();
-$('#send').onclick=async()=>{const m=msg();try{await navigator.clipboard.writeText(m)}catch(e){}$('#copied').style.color='#FFD98A';window.open(IG,'_blank','noopener')};
+try{$('#dt').value=new Date(Date.now()+30*864e5).toISOString().slice(0,10)}catch(e){}['dt','ven','nm'].forEach(i=>$('#'+i).addEventListener('input',msg));msg();
+$('#send').onclick=async()=>{const m=msg();try{await navigator.clipboard.writeText(m)}catch(e){}$('#copied').style.color='#FFD98A';$('#copied').textContent='Copied ✓ Paste it in Nibha’s DM and send. 💄';window.open(IG,'_blank','noopener')};
 </script>
 </body>
 </html>
