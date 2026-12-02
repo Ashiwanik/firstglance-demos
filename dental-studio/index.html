@@ -209,7 +209,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 /* ===== artistic layer ===== */
 #polish{display:none}
 html.intro #polish{display:grid;place-items:center;position:fixed;inset:0;z-index:200;background:radial-gradient(60% 60% at 50% 45%,#fff,var(--ivory) 70%);animation:polOut .8s cubic-bezier(.7,0,.2,1) 2.15s forwards}
-#polish .in{text-align:center;position:relative}
+#polish .pin{text-align:center;position:relative}
 #polish svg.arc{width:min(300px,62vw);display:block;margin:0 auto;overflow:visible}
 #polish .arc path{fill:none;stroke:url(#pg);stroke-width:5;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:arcDraw 1.15s cubic-bezier(.6,0,.2,1) .25s forwards}
 #polish .st{position:absolute;right:calc(50% - min(150px,31vw) - 16px);top:-8px;width:34px;height:34px;transform:scale(0) rotate(-40deg);animation:stPop .7s cubic-bezier(.2,1.6,.4,1) 1.25s forwards}
@@ -262,7 +262,7 @@ footer{position:relative;overflow:hidden}
 @media(prefers-reduced-motion:reduce){html.intro #polish{display:none}.bub,.bigw,.btn.fill::after,.eyebrow::before{animation:none}.spk{display:none}}
 </style></head>
 <body>
-<div id="polish" aria-hidden="true"><div class="in">
+<div id="polish" aria-hidden="true"><div class="pin">
  <svg class="arc" viewBox="0 0 300 70"><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#0E7C74"/><stop offset="1" stop-color="#7FE3FF"/></linearGradient></defs><path d="M10 12 Q150 92 290 12"/></svg>
  <svg class="st" viewBox="0 0 34 34"><path d="M17 0l3 14 14 3-14 3-3 14-3-14-14-3 14-3z" fill="#C7A66B"/></svg>
  <div class="nm">Ivory <em>Dental</em></div><div class="sub">polishing your first glance</div>
