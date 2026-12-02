@@ -1,0 +1,87 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · Moonflower</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,SER='Cormorant Garamond',SAN='Hanken Grotesk';
+const BG='#1C1530',GOLD='#C9B3F0',ROSE='#E7DAFF',CREAM='#F3EEFA',MUT='#A99CC4';
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src});
+const S=n=>load('media/moon/'+n+'.jpg?v=1');
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(c,sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function wrap(c,t,x,y,mw,lh,align='left'){const words=t.split(' ');let line='',lines=[];for(const w of words){const tt=line?line+' '+w:w;if(c.measureText(tt).width>mw&&line){lines.push(line);line=w}else line=tt}lines.push(line);c.textAlign=align;lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));c.textAlign='left';return y+lines.length*lh}
+function goldFill(c,x,y,w){const g=c.createLinearGradient(x,y,x+w,y);g.addColorStop(0,'#F1E8FF');g.addColorStop(.5,GOLD);g.addColorStop(1,'#9C7BD9');return g}
+function bg(c,glow=true){c.fillStyle=BG;c.fillRect(0,0,W,H);if(glow){const g=c.createRadialGradient(W*.75,H*.18,0,W*.75,H*.18,800);g.addColorStop(0,'rgba(201,179,240,.22)');g.addColorStop(1,'rgba(201,179,240,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+ // grain
+ const id=c.getImageData(0,0,W,H),d=id.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*14;d[i]+=n;d[i+1]+=n;d[i+2]+=n}c.putImageData(id,0,0)}
+function rings(c,cx,cy,R,n,a=.22){c.save();c.strokeStyle=GOLD;for(let i=0;i<n;i++){c.globalAlpha=a*(1-i/n);c.lineWidth=1.4;c.beginPath();const r=R*(1-i/n);for(let t=0;t<=64;t++){const th=t/64*Math.PI*2;const rr2=r*(1+.06*Math.sin(th*3+i)+.04*Math.cos(th*5-i*.7));const x=cx+Math.cos(th)*rr2,y=cy+Math.sin(th)*rr2;t?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}c.restore()}
+function brand(c){font(c,21,SAN,700);c.fillStyle='rgba(236,230,224,.85)';c.letterSpacing='5px';c.fillText('FIRSTGLANCE STUDIO',70,92);c.letterSpacing='0px'}
+function pager(c,i,n=7){for(let k=0;k<n;k++){c.fillStyle=k===i?GOLD:'rgba(236,230,224,.25)';rr(c,W-70-(n-k)*26,82,k===i?20:10,10,5);c.fill()}}
+function eyebrow(c,t,x,y){font(c,22,SAN,700);c.fillStyle=GOLD;c.letterSpacing='5px';c.fillText(t.toUpperCase(),x,y);c.letterSpacing='0px'}
+function mixed(c,parts,x,y,sz){let cx=x;parts.forEach(([t,it])=>{font(c,sz,SER,it?400:400,it);c.fillStyle=it?goldFill(c,cx,y,600):CREAM;c.fillText(t,cx,y);cx+=c.measureText(t).width});}
+// browser frame with screenshot
+function browser(c,img,x,y,w,{sx=0,sy=0,sw=img.width,sh=img.height,tilt=0}={}){const h=w*sh/sw+46;c.save();c.translate(x+w/2,y+h/2);c.rotate(tilt);c.translate(-w/2,-h/2);
+ c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=70;c.shadowOffsetY=34;c.fillStyle='#120d20';rr(c,0,0,w,h,22);c.fill();c.shadowColor='transparent';
+ c.strokeStyle='rgba(201,179,240,.35)';c.lineWidth=1.5;rr(c,.5,.5,w-1,h-1,22);c.stroke();
+ ['#ff5f57','#febc2e','#28c840'].forEach((col,i)=>{c.fillStyle=col;c.beginPath();c.arc(26+i*22,23,6.5,0,7);c.fill()});
+ c.fillStyle='rgba(255,255,255,.07)';rr(c,w/2-170,11,340,24,12);c.fill();font(c,15,SAN,500);c.fillStyle='rgba(236,230,224,.6)';c.textAlign='center';c.fillText('yourspa.com',w/2,28);c.textAlign='left';
+ c.save();rr(c,0,46,w,h-46,[0,0,22,22]);c.clip();c.drawImage(img,sx,sy,sw,sh,0,46,w,h-46);c.restore();c.restore();return h}
+function arch(c,img,x,y,w,h,{sx,sy,sw,sh}){c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=60;c.shadowOffsetY=30;c.beginPath();c.roundRect(x,y,w,h,[w/2,w/2,26,26]);c.fillStyle='#000';c.fill();c.shadowColor='transparent';c.clip();const r=Math.max(w/sw,h/sh);c.drawImage(img,sx,sy,sw,sh,x+(w-sw*r)/2,y+(h-sh*r)/2,sw*r,sh*r);c.restore();
+ c.strokeStyle='rgba(201,179,240,.6)';c.lineWidth=1.5;c.beginPath();c.roundRect(x+12,y+12,w-24,h-24,[w/2-12,w/2-12,16,16]);c.stroke()}
+function pill(c,t,x,y,fill=true){font(c,24,SAN,700);c.letterSpacing='3px';const w=c.measureText(t).width+64;if(fill){c.fillStyle=goldFill(c,x,y,w);rr(c,x,y,w,68,34);c.fill();c.fillStyle=BG}else{c.strokeStyle='rgba(236,230,224,.5)';c.lineWidth=1.5;rr(c,x,y,w,68,34);c.stroke();c.fillStyle=CREAM}c.fillText(t,x+32,y+43);c.letterSpacing='0px';return w}
+function tag(c,t,x,y){font(c,22,SAN,600);const w=c.measureText(t).width+40;c.fillStyle='rgba(28,21,48,.82)';rr(c,x,y,w,46,23);c.fill();c.strokeStyle='rgba(201,179,240,.4)';c.lineWidth=1;rr(c,x,y,w,46,23);c.stroke();c.fillStyle=ROSE;c.fillText(t,x+20,y+31);return w}
+function foot(c,t){font(c,20,SAN,500);c.fillStyle='rgba(163,154,143,.75)';c.fillText(t,70,H-60)}
+
+function moonOrb(c,x,y,r){const g=c.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y,r);g.addColorStop(0,'#FFF8EC');g.addColorStop(.7,'#EDE2F7');g.addColorStop(1,'#CDBBEA');c.save();c.shadowColor='rgba(220,200,255,.55)';c.shadowBlur=90;c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.restore();c.fillStyle='rgba(180,160,210,.25)';[[-.3,.1,.22],[.25,-.25,.14],[.15,.35,.12]].forEach(([a,b,k])=>{c.beginPath();c.arc(x+a*r,y+b*r,k*r,0,7);c.fill()})}
+function stars(c,n=90){for(let i=0;i<n;i++){c.fillStyle=`rgba(243,238,250,${Math.random()*.6+.15})`;c.beginPath();c.arc(Math.random()*W,Math.random()*H*.6,Math.random()*1.8+.4,0,7);c.fill()}}
+const slides=[
+// 1 cover
+async c=>{bg(c);stars(c);moonOrb(c,W-200,300,120);brand(c);pager(c,0);
+ eyebrow(c,'For spas · sound baths · holistic shops',70,200);
+ font(c,96,SER,400);c.fillStyle=CREAM;c.fillText('Your spa deserves',70,330);
+ mixed(c,[['more than a ',false],['booking link.',true]],70,435,96);
+ font(c,34,SAN,400);c.fillStyle='#DCD3EC';wrap(c,'A website that feels like walking through your door: calm, magical and one tap from booking.',70,515,880,50);
+ const im=await S('hero');browser(c,im,70,680,940,{sh:660,tilt:-.012});
+ foot(c,'Sample concept “Moonflower” · swipe →')},
+// 2 ritual
+async c=>{bg(c);brand(c);pager(c,1);eyebrow(c,'01 · Find your ritual',70,200);
+ mixed(c,[['“How is your ',false],['moon',true],[' today?”',false]],70,310,84);
+ font(c,32,SAN,400);c.fillStyle='#DCD3EC';wrap(c,'Visitors pick a moon phase that matches their mood, and the site suggests the right treatments. A gentle chime plays as they choose.',70,385,920,46);
+ const im=await S('ritual');browser(c,im,70,540,940,{sy:70,sh:600});tag(c,'tap a phase · get a ritual',90,1200)},
+// 3 treatments
+async c=>{bg(c);brand(c);pager(c,2);eyebrow(c,'02 · Treatments',70,200);
+ mixed(c,[['Every treatment, ',false],['inviting.',true]],70,310,88);
+ font(c,32,SAN,400);c.fillStyle='#DCD3EC';wrap(c,'Massage, scalp rituals, reflexology. Each card shows the price and time, and opens your booking page in one tap.',70,385,920,46);
+ const im=await S('treat');browser(c,im,70,540,940,{sy:280,sh:420});
+ tag(c,'prices · time · book now',90,1110)},
+// 4 gatherings
+async c=>{bg(c);brand(c);pager(c,3);eyebrow(c,'03 · Events calendar',70,200);
+ mixed(c,[['Come for a treatment, ',false]],70,300,74);mixed(c,[['stay for the ',false],['community.',true]],70,385,74);
+ const im=await S('gather');browser(c,im,70,470,940,{sy:270,sh:444});
+ font(c,32,SAN,400);c.fillStyle='#DCD3EC';wrap(c,'Yoga, sound baths, tarot nights and full moon dates on a glowing calendar. Tap a day to see what’s on and book a spot.',70,1060,920,46)},
+// 5 shoppe
+async c=>{bg(c);brand(c);pager(c,4);eyebrow(c,'04 · Your shop, online',70,200);
+ mixed(c,[['Bring the ',false],['magic',true],[' home.',false]],70,310,92);
+ font(c,32,SAN,400);c.fillStyle='#DCD3EC';wrap(c,'Crystals, teas, books and gift cards shown beautifully, so people visit for a massage and leave with something special.',70,385,920,46);
+ const im=await S('shop');browser(c,im,70,540,940,{sy:280,sh:430});tag(c,'crystals · tea · tarot · gift cards',90,1110)},
+// 6 little details
+async c=>{bg(c);stars(c,60);brand(c);pager(c,5);eyebrow(c,'05 · The little details',70,200);
+ mixed(c,[['Small touches that ',false],['feel like you.',true]],70,310,76);
+ const items=[['☾','“Open now” badge','Live hours that update by themselves.'],['♪','Calm music','An original soft track, one tap to mute.'],['✦','Falling lavender','Gentle motion as people scroll.'],['❖','Gift a ritual','Holiday gift cards, ready to sell.'],['📱','Perfect on phones','Fast, smooth and easy to book.']];
+ items.forEach(([ic,t,d],i)=>{const y=420+i*170;c.fillStyle='rgba(243,238,250,.06)';rr(c,70,y,940,140,28);c.fill();c.strokeStyle='rgba(201,179,240,.3)';c.lineWidth=1.2;rr(c,70,y,940,140,28);c.stroke();
+  font(c,48,SER,400);c.fillStyle=GOLD;c.textAlign='center';c.fillText(ic,150,y+86);c.textAlign='left';font(c,40,SER,500);c.fillStyle=CREAM;c.fillText(t,220,y+64);font(c,27,SAN,400);c.fillStyle='#CFC4E4';c.fillText(d,220,y+106)})},
+// 7 CTA
+async c=>{bg(c);stars(c,70);moonOrb(c,W/2,330,110);brand(c);pager(c,6);
+ c.textAlign='center';font(c,22,SAN,700);c.fillStyle=GOLD;c.letterSpacing='5px';c.fillText('YOUR SPA, ONLINE',W/2,540);c.letterSpacing='0px';
+ font(c,100,SER,400);c.fillStyle=CREAM;c.fillText('Want one made',W/2,650);font(c,100,SER,400,true);c.fillStyle=goldFill(c,W/2-300,700,600);c.fillText('for your space?',W/2,755);
+ font(c,34,SAN,400);c.fillStyle='#DCD3EC';wrap(c,'Comment “MOON” or DM me and I’ll design a free homepage concept for your spa or shop. 🌙',W/2,845,820,50,'center');
+ c.textAlign='left';const bw=520;c.fillStyle=goldFill(c,W/2-bw/2,990,bw);rr(c,W/2-bw/2,990,bw,96,48);c.fill();font(c,36,SAN,700);c.fillStyle=BG;c.textAlign='center';c.fillText('Comment MOON',W/2,1051);
+ font(c,30,SAN,500);c.fillStyle=CREAM;c.fillText('Full website from $125 / £99 · one-time',W/2,1160);
+ font(c,24,SAN,500);c.fillStyle=MUT;c.fillText('Agreement first · nothing to pay upfront',W/2,1205);
+ font(c,20,SAN,500);c.fillStyle='rgba(169,156,196,.75)';c.fillText('Design concept, not client work. “Moonflower” is fictional. Photos: Unsplash.',W/2,H-60);c.textAlign='left'}
+];
+(async()=>{for(const f of ['400 40px "Cormorant Garamond"','italic 400 40px "Cormorant Garamond"','700 40px "Hanken Grotesk"','500 40px "Hanken Grotesk"','400 40px "Hanken Grotesk"','600 40px "Hanken Grotesk"'])await document.fonts.load(f);
+ const files=[];for(let i=0;i<slides.length;i++){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e});
+</script></body></html>
