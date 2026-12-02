@@ -319,6 +319,13 @@ body{--look:saturate(1)}
 .cl-row b.w{animation:wr .5s ease-out}
 @keyframes wr{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media(max-width:600px){.reel span{font-size:8px;height:40px}.bigday b{font-size:64px}.cl-row b{font-size:22px}.sw{margin:8px 0 0;display:table}}
+#mus{position:fixed;left:18px;bottom:18px;z-index:85;display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:999px;background:rgba(14,11,10,.78);backdrop-filter:blur(10px);border:1px solid rgba(244,237,227,.25);font-family:var(--m);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ivory)}
+#mus .eq{display:flex;align-items:flex-end;gap:3px;height:14px}
+#mus .eq i{width:3px;height:4px;background:var(--gold);border-radius:2px}
+#mus[aria-pressed=true] .eq i{animation:eq .9s ease-in-out infinite}
+#mus .eq i:nth-child(2){animation-delay:.2s}#mus .eq i:nth-child(3){animation-delay:.45s}#mus .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+@media(max-width:959px){#mus{bottom:88px;left:12px;padding:9px 13px}}
 @media(max-width:600px){
  .logo{font-size:21px;white-space:nowrap}
  nav.top .wrap{height:62px}
@@ -487,6 +494,7 @@ body{--look:saturate(1)}
   <div class="fg"><span class="fgd">FG</span><span>Like it? Reply to our Instagram message · <a href="https://firstglancestudio.in" target="_blank" rel="noopener" style="text-decoration:underline">firstglancestudio.in</a></span></div>
 </div></footer>
 
+<button id="mus" aria-pressed="false" aria-label="Music"><span class="eq"><i></i><i></i><i></i><i></i></span><b>Music</b></button>
 <div class="stick" id="stick"><span>WEDDING SEASON IS FILLING</span><a class="btn btn-g" href="#date">Check your date</a></div>
 
 <div id="lb" role="dialog" aria-label="Film player"><button id="lbx">CLOSE ✕</button><video id="lbv" controls playsinline></video></div>
@@ -618,6 +626,18 @@ function fin(){if(!tStart||tDone||!sel||!$('#nm1').value.trim())return false;tDo
 $('#nm1').addEventListener('change',()=>{if(fin())doClap()});
 ['#send','#copy'].forEach(q=>$(q).addEventListener('click',()=>{fin();doClap()}));
 compose();
+
+/* ---------- music: original soft piano, starts on first tap ---------- */
+(()=>{const b=$('#mus'),lab=b.querySelector('b');let a=null,want=true,fd=0;try{want=localStorage.getItem('ffMusic')!=='off'}catch(e){}
+ const set=on=>{b.setAttribute('aria-pressed',on);lab.textContent=on?'Music on':'Music off'};lab.textContent=want?'Music':'Music off';
+ function fade(to){clearInterval(fd);fd=setInterval(()=>{const d=to-a.volume;if(Math.abs(d)<.02){a.volume=to;clearInterval(fd);if(!to)a.pause()}else a.volume=Math.max(0,Math.min(1,a.volume+Math.sign(d)*.02))},60)}
+ function play(){if(!a){a=new Audio('first-look.mp3');a.loop=true;a.volume=0}a.play().then(()=>{set(true);fade(.38)}).catch(()=>{})}
+ function stop(){if(a){fade(0)}set(false)}
+ b.addEventListener('click',e=>{e.stopPropagation();want=b.getAttribute('aria-pressed')!=='true';try{localStorage.setItem('ffMusic',want?'on':'off')}catch(err){}want?play():stop()});
+ const first=e=>{if(e.target.closest&&e.target.closest('#mus'))return;removeEventListener('pointerdown',first,true);if(want)play()};addEventListener('pointerdown',first,true);
+ document.addEventListener('visibilitychange',()=>{if(!a)return;if(document.hidden)a.pause();else if(want&&b.getAttribute('aria-pressed')==='true')a.play().catch(()=>{})});
+ const lv=$('#lbv');if(lv){lv.addEventListener('play',()=>{if(a&&want)fade(.12)});['pause','ended'].forEach(ev=>lv.addEventListener(ev,()=>{if(a&&want&&b.getAttribute('aria-pressed')==='true')fade(.38)}))}
+})();
 
 /* ---------- cursor ---------- */
 const cu=$('#cur');let cx=0,cy=0,mx=0,my=0;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});(function c(){cx+=(mx-cx)*.25;cy+=(my-cy)*.25;cu.style.transform=`translate(${cx-22}px,${cy-16}px)`;requestAnimationFrame(c)})();
