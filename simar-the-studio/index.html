@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%23FBF6EF%22 stroke=%22%23C9A24B%22 stroke-width=%224%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-size=%2230%22 text-anchor=%22middle%22 fill=%22%236B1424%22 font-family=%22Georgia%22%3ES%3C/text%3E%3C/svg%3E">
 <title>Simar – The Studio · Salon, Boutique & Jewellery, RPS More, Patna · Website concept by FirstGlance Studio</title>
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('simarVeil')||matchMedia('(prefers-reduced-motion:reduce)').matches){d.classList.add('noveil')}else{sessionStorage.setItem('simarVeil','1')}}catch(e){}})();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com"><link rel="preconnect" href="https://images.pexels.com"><link rel="preload" as="image" href="https://images.pexels.com/videos/29575335/pexels-photo-29575335.jpeg?auto=compress&w=420" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com"><link rel="preconnect" href="https://images.pexels.com"><link rel="preload" as="image" href="https://images.pexels.com/videos/11544626/actress-beautiful-bride-blue-eyes-bride-11544626.jpeg?auto=compress&w=640" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
 :root{--ivory:#FBF6EF;--wine:#3D0A14;--maroon:#6B1424;--gold:#C9A24B;--gold2:#E8CB86;--blush:#F3DCD6;--ink:#2A1015;--muted:#7A5F62;--line:#EADBCF;--d:"Cormorant Garamond",Georgia,serif;--b:"Jost",system-ui,-apple-system,Arial,sans-serif}
@@ -196,6 +196,27 @@ footer{position:relative;overflow:hidden}
 @media(hover:hover) and (pointer:fine){#ring{display:block}}
 .spk{position:fixed;z-index:96;pointer-events:none;color:var(--gold);font-size:14px;animation:spk .7s ease-out forwards}
 @keyframes spk{to{transform:translate(var(--x),var(--y)) scale(.2) rotate(120deg);opacity:0}}
+
+/* ===== hero: film as the background ===== */
+.hero .wrap{position:static;min-height:min(760px,calc(100vh - 104px));align-content:center}
+.hero .wrap>div:first-child{position:relative;z-index:2}
+#dust{z-index:1}
+.hero .frame{position:absolute;top:0;bottom:0;right:0;left:0;width:auto;max-width:none;z-index:0}
+.js .hero .frame{animation:rise 1.4s calc(var(--d0) + .1s) both}
+.hero .frame::before,.hero .frame .mandala,.hero .tikka{display:none}
+.hero .arch{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;box-shadow:none;background:var(--wine)}
+.hero .arch video,.hero .arch .poster{object-position:50% 16%}
+.hero .arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(61,10,20,.4) 0%,rgba(61,10,20,.12) 24%,rgba(61,10,20,.86) 56%,var(--wine) 92%)}
+.hero .badge{display:none}
+@media(max-width:939px){.hero .wrap{padding-top:44vh;padding-bottom:70px}}
+@media(min-width:940px){
+ .hero .wrap{grid-template-columns:minmax(0,640px)}
+ .hero .frame{left:auto;width:60%}
+ .hero .arch{-webkit-mask:linear-gradient(90deg,transparent,#000 44%);mask:linear-gradient(90deg,transparent,#000 44%)}
+ .hero .arch video,.hero .arch .poster{object-position:50% 20%}
+ .hero .arch::after{background:linear-gradient(180deg,rgba(61,10,20,.28),transparent 30%,rgba(61,10,20,.6))}
+ .hero .badge{display:block;left:auto;right:110px;bottom:10%;z-index:3}
+}
 @media(max-width:700px){.nav{top:52px}.frame .mandala{inset:-18%}#bag{bottom:18px;left:12px;font-size:13px;padding:10px 14px}.wm{-webkit-text-stroke-color:rgba(201,162,75,.14)}}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -223,7 +244,7 @@ footer{position:relative;overflow:hidden}
   </div>
   <div class="frame"><div class="mandala" aria-hidden="true"></div>
     <svg class="tikka" viewBox="0 0 46 110" aria-hidden="true"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#F3DFA6"/><stop offset=".5" stop-color="#C9A24B"/><stop offset="1" stop-color="#8E6B22"/></linearGradient></defs><path d="M23 0v30" stroke="url(#tg)" stroke-width="2" stroke-dasharray="3 2"/><circle cx="23" cy="36" r="6" fill="url(#tg)"/><circle cx="23" cy="36" r="2.4" fill="#B3261E"/><path d="M23 44c-13 12-15 24-11 33 3 7 8 10 11 10s8-3 11-10c4-9 2-21-11-33z" fill="url(#tg)"/><path d="M23 54c-7 7-8 14-6 19 2 4 4 6 6 6s4-2 6-6c2-5 1-12-6-19z" fill="#7A1B2C"/><circle cx="23" cy="70" r="3.2" fill="#F3DFA6"/><g fill="#FFF6E0"><circle cx="12" cy="92" r="3"/><circle cx="23" cy="97" r="3.6"/><circle cx="34" cy="92" r="3"/></g></svg>
-    <div class="arch"><img class="poster" src="https://images.pexels.com/videos/29575335/pexels-photo-29575335.jpeg?auto=compress&w=420" fetchpriority="high" decoding="async" alt="Bride in bridal makeup and jewellery"><video muted loop playsinline preload="none" data-hd="https://videos.pexels.com/video-files/29575335/12730393_540_960_30fps.mp4" data-sd="https://videos.pexels.com/video-files/29575335/12730392_360_640_30fps.mp4"></video></div>
+    <div class="arch"><img class="poster" src="https://images.pexels.com/videos/11544626/actress-beautiful-bride-blue-eyes-bride-11544626.jpeg?auto=compress&w=640" fetchpriority="high" decoding="async" alt="Bride in traditional bridal makeup and jewellery"><video muted loop playsinline preload="none" data-hd="https://videos.pexels.com/video-files/11544626/11544626-hd_720_1280_25fps.mp4" data-sd="https://videos.pexels.com/video-files/11544626/11544626-sd_360_640_25fps.mp4"></video></div>
     <div class="badge"><i>✦</i>Makeup, lehenga &amp; jewellery for your big day, in one studio</div>
   </div>
 </div></header>
@@ -310,8 +331,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){tab
 document.querySelectorAll('#book input').forEach(i=>i.addEventListener('input',book));
 try{$('#dt').value=new Date(Date.now()+3*864e5).toISOString().slice(0,10)}catch(e){}svc();book();
 $('#fab').href=WA+encodeURIComponent("Hi Simar – The Studio! I'd like to know more about your services ✨");
-addEventListener('load',()=>setTimeout(()=>{const c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;if(matchMedia('(max-width:700px)').matches)return;
-document.querySelectorAll('video[data-sd]').forEach(v=>{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();v.src=v.dataset.hd;v.addEventListener('playing',()=>v.classList.add('on'));v.play().catch(()=>{})}},{rootMargin:'100px'});io.observe(v)})},800));
+addEventListener('load',()=>setTimeout(()=>{const c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;const mob=matchMedia('(max-width:700px)').matches;
+document.querySelectorAll('video[data-sd]').forEach(v=>{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();v.src=mob?v.dataset.sd:v.dataset.hd;v.addEventListener('playing',()=>v.classList.add('on'));v.play().catch(()=>{})}},{rootMargin:'100px'});io.observe(v)})},800));
 
 /* ===== artistic layer ===== */
 const $$=s=>[...document.querySelectorAll(s)];
