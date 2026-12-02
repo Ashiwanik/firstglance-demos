@@ -104,6 +104,12 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:16px}footer .fgd{
 @media(max-width:700px){section{padding:72px 0}.hero .wrap{padding-top:26px;gap:26px}.archbox{order:-1;width:min(78%,300px)}.nav .btn{display:none}.hero h1{font-size:50px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
+.snd{position:fixed;left:18px;bottom:18px;z-index:61;display:flex;align-items:center;gap:10px;border:1px solid rgba(242,181,74,.5);background:rgba(59,10,23,.88);backdrop-filter:blur(10px);color:#FFE3B0;border-radius:999px;padding:10px 16px 10px 12px;font:700 13px var(--b);cursor:pointer;box-shadow:0 14px 30px -14px #000}
+.snd .eq{display:flex;gap:3px;align-items:flex-end;height:16px}.snd .eq i{width:3px;background:var(--gold);border-radius:2px;height:4px;transition:height .2s}
+.snd.on .eq i{animation:eq 1s ease-in-out infinite}.snd.on .eq i:nth-child(2){animation-delay:-.3s}.snd.on .eq i:nth-child(3){animation-delay:-.6s}.snd.on .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+.snd .tip{position:absolute;left:0;bottom:calc(100% + 10px);white-space:nowrap;background:#FFF8F1;color:var(--maroon);font-size:12px;padding:7px 12px;border-radius:12px;box-shadow:0 10px 24px -12px #000;animation:tipin .5s 2.6s both}
+.snd.on .tip,.snd.off .tip{display:none}@keyframes tipin{from{opacity:0;transform:translateY(6px)}}
 /* ===== top-1% polish ===== */
 body:after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(4) infinite}
 @keyframes grain{25%{transform:translate(-2%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-3%,-3%)}}
@@ -226,6 +232,8 @@ body.ready .hero .hi,body.ready .hero p.l,body.ready .hero .ctas,body.ready .her
  <p style="margin-top:10px">This is a free concept designed by FirstGlance Studio to show Makeup by Nibha what her website could look like. It isn’t the official website and isn’t listed on Google. All photos and videos are Nibha’s own work.</p>
  <div class="sig" aria-hidden="true">Nibha</div><div class="fg"><span class="fgd">FG</span><span>Made with love by <a href="https://firstglancestudio.in" target="_blank" rel="noopener">FirstGlance Studio</a></span></div>
 </div></footer>
+<button class="snd" id="snd" aria-pressed="false" aria-label="Wedding music on or off"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="sndL">Shehnai</span><span class="tip">🎶 Tap anywhere for wedding music</span></button>
+<audio id="mus" src="v/shehnai-theme.mp3" loop preload="none"></audio>
 <a class="fab" href="#book">💄 Book your date</a>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true"><button class="x" id="lbxX" aria-label="Close">×</button><button class="nav2 pv" id="lbP" aria-label="Previous">‹</button><div id="lbxC"></div><button class="nav2 nx" id="lbN" aria-label="Next">›</button><span class="cnt" id="lbCnt"></span></div>
 
@@ -291,6 +299,17 @@ const _openV=openV;openV=n=>{L.classList.remove('gal');$('#lbCnt').textContent='
 const navVis=()=>{const g=L.classList.contains('gal');$('#lbP').style.display=$('#lbN').style.display=g?'':'none'};new MutationObserver(navVis).observe(L,{attributes:true});
 addEventListener('keydown',e=>{if(!L.classList.contains('open')||!L.classList.contains('gal'))return;if(e.key==='ArrowLeft')showAt(LI-1);if(e.key==='ArrowRight')showAt(LI+1)});
 let tx=0;L.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});L.addEventListener('touchend',e=>{if(!L.classList.contains('gal'))return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)showAt(LI+(d<0?1:-1))});
+
+// ===== wedding music =====
+const mus=$('#mus'),snd=$('#snd');let want=true;try{want=localStorage.getItem('nibhaMusic')!=='off'}catch(e){}
+let fadeT;function fadeTo(v,ms,done){clearInterval(fadeT);const s=mus.volume,st=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-st)/ms);mus.volume=s+(v-s)*k;if(k>=1){clearInterval(fadeT);done&&done()}},40)}
+function musOn(){mus.volume=0;mus.play().then(()=>{fadeTo(.55,1800);snd.classList.add('on');snd.classList.remove('off');snd.setAttribute('aria-pressed','true');$('#sndL').textContent='Shehnai on'}).catch(()=>{})}
+function musOff(){fadeTo(0,500,()=>mus.pause());snd.classList.remove('on');snd.classList.add('off');snd.setAttribute('aria-pressed','false');$('#sndL').textContent='Music off'}
+snd.onclick=e=>{e.stopPropagation();if(mus.paused||!snd.classList.contains('on')){want=true;musOn()}else{want=false;musOff()}try{localStorage.setItem('nibhaMusic',want?'on':'off')}catch(e){}};
+const firstGesture=()=>{if(want&&mus.paused)musOn();['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,firstGesture,true))};
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,firstGesture,true));
+if(want){mus.play().then(()=>{mus.pause();musOn()}).catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!mus.paused)mus.pause()}else if(want&&snd.classList.contains('on'))mus.play().catch(()=>{})});
 </script>
 </body>
 </html>
