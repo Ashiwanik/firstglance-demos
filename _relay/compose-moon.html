@@ -36,7 +36,7 @@ function moonOrb(c,x,y,r){const g=c.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y
 function stars(c,n=90){for(let i=0;i<n;i++){c.fillStyle=`rgba(243,238,250,${Math.random()*.6+.15})`;c.beginPath();c.arc(Math.random()*W,Math.random()*H*.6,Math.random()*1.8+.4,0,7);c.fill()}}
 const slides=[
 // 1 cover
-async c=>{bg(c);stars(c);moonOrb(c,W-200,300,120);brand(c);pager(c,0);
+async c=>{bg(c);stars(c);brand(c);pager(c,0);
  eyebrow(c,'For spas · sound baths · holistic shops',70,200);
  font(c,96,SER,400);c.fillStyle=CREAM;c.fillText('Your spa deserves',70,330);
  mixed(c,[['more than a ',false],['booking link.',true]],70,435,96);
@@ -51,9 +51,9 @@ async c=>{bg(c);brand(c);pager(c,1);eyebrow(c,'01 · Find your ritual',70,200);
 // 3 treatments
 async c=>{bg(c);brand(c);pager(c,2);eyebrow(c,'02 · Treatments',70,200);
  mixed(c,[['Every treatment, ',false],['inviting.',true]],70,310,88);
- font(c,32,SAN,400);c.fillStyle='#DCD3EC';wrap(c,'Massage, scalp rituals, reflexology. Each card shows the price and time, and opens your booking page in one tap.',70,385,920,46);
- const im=await S('treat');browser(c,im,70,540,940,{sy:280,sh:420});
- tag(c,'prices · time · book now',90,1110)},
+ const im=await S('treat');browser(c,im,70,400,940,{sy:250,sh:464});
+ font(c,32,SAN,400);c.fillStyle='#DCD3EC';wrap(c,'Massage, scalp rituals, reflexology. Each card shows the price and time, and opens your booking page in one tap.',70,1020,920,46);
+ tag(c,'prices · time · book now',70,1150)},
 // 4 gatherings
 async c=>{bg(c);brand(c);pager(c,3);eyebrow(c,'03 · Events calendar',70,200);
  mixed(c,[['Come for a treatment, ',false]],70,300,74);mixed(c,[['stay for the ',false],['community.',true]],70,385,74);
@@ -62,8 +62,9 @@ async c=>{bg(c);brand(c);pager(c,3);eyebrow(c,'03 · Events calendar',70,200);
 // 5 shoppe
 async c=>{bg(c);brand(c);pager(c,4);eyebrow(c,'04 · Your shop, online',70,200);
  mixed(c,[['Bring the ',false],['magic',true],[' home.',false]],70,310,92);
- font(c,32,SAN,400);c.fillStyle='#DCD3EC';wrap(c,'Crystals, teas, books and gift cards shown beautifully, so people visit for a massage and leave with something special.',70,385,920,46);
- const im=await S('shop');browser(c,im,70,540,940,{sy:280,sh:430});tag(c,'crystals · tea · tarot · gift cards',90,1110)},
+ const im=await S('shop');browser(c,im,70,400,940,{sy:250,sh:464});
+ font(c,32,SAN,400);c.fillStyle='#DCD3EC';wrap(c,'Crystals, teas, books and gift cards shown beautifully, so people come for a massage and leave with something special.',70,1020,920,46);
+ tag(c,'crystals · tea · tarot · gift cards',70,1150)},
 // 6 little details
 async c=>{bg(c);stars(c,60);brand(c);pager(c,5);eyebrow(c,'05 · The little details',70,200);
  mixed(c,[['Small touches that ',false],['feel like you.',true]],70,310,76);
