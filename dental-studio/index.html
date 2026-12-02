@@ -5,6 +5,7 @@
 <meta name="description" content="A sample website for a modern dental clinic, designed by FirstGlance Studio: interactive 3D tooth, implant explainer, smile transformation and WhatsApp booking.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0E7C74">
+<script>try{if(!sessionStorage.getItem("ivoryIntro")&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("intro");sessionStorage.setItem("ivoryIntro","1")}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -204,8 +205,70 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .progress{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--teal),var(--ice));z-index:60}
 @media(prefers-reduced-motion:reduce){.split .wi,.reveal,.stag>*,.stage,.hero .tag{transform:none!important;opacity:1!important;filter:none!important;transition:none!important;animation:none!important}}
 
+
+/* ===== artistic layer ===== */
+#polish{display:none}
+html.intro #polish{display:grid;place-items:center;position:fixed;inset:0;z-index:200;background:radial-gradient(60% 60% at 50% 45%,#fff,var(--ivory) 70%);animation:polOut .8s cubic-bezier(.7,0,.2,1) 2.15s forwards}
+#polish .in{text-align:center;position:relative}
+#polish svg.arc{width:min(300px,62vw);display:block;margin:0 auto;overflow:visible}
+#polish .arc path{fill:none;stroke:url(#pg);stroke-width:5;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:arcDraw 1.15s cubic-bezier(.6,0,.2,1) .25s forwards}
+#polish .st{position:absolute;right:calc(50% - min(150px,31vw) - 16px);top:-8px;width:34px;height:34px;transform:scale(0) rotate(-40deg);animation:stPop .7s cubic-bezier(.2,1.6,.4,1) 1.25s forwards}
+#polish .nm{font:400 30px var(--serif);letter-spacing:-.01em;margin-top:22px;opacity:0;animation:fadeUp .8s ease .5s forwards}#polish .nm em{font-style:italic;color:var(--teal2)}
+#polish .sub{font:700 10.5px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin-top:8px;opacity:0;animation:fadeUp .8s ease .8s forwards}
+@keyframes arcDraw{to{stroke-dashoffset:0}}
+@keyframes stPop{60%{transform:scale(1.25) rotate(8deg)}to{transform:scale(1) rotate(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes polOut{to{opacity:0;visibility:hidden;transform:scale(1.04)}}
+/* eyebrow glint */
+.eyebrow::before{content:"";display:inline-block;width:11px;height:11px;margin-right:10px;vertical-align:-1px;background:var(--gold);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:twk 3.6s ease-in-out infinite}
+@keyframes twk{0%,100%{transform:scale(.7) rotate(0);opacity:.6}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+/* smile underline under the hero word */
+.hero h1 em{position:relative;display:inline-block}
+.hero h1 em::after{content:"";position:absolute;left:2%;right:4%;bottom:-.16em;height:.22em;background:no-repeat center/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 30' preserveAspectRatio='none'%3E%3Cpath d='M4 6 Q150 40 296 6' fill='none' stroke='%231FA59A' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.6,0,.2,1) 1.1s;pointer-events:none}
+.hero h1.shown em::after{clip-path:inset(0 0 0 0)}
+/* mint bubbles */
+.hero .wrap{position:relative;z-index:1}
+.bubs{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bub{position:absolute;bottom:-90px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(127,227,255,.22) 38%,rgba(31,165,154,.10) 70%,rgba(31,165,154,0) 72%);box-shadow:inset 0 0 0 1px rgba(31,165,154,.14);animation:bubUp linear infinite;opacity:0}
+@keyframes bubUp{0%{transform:translate3d(0,0,0) scale(.7);opacity:0}12%{opacity:.9}50%{transform:translate3d(18px,-52vh,0) scale(1)}88%{opacity:.7}100%{transform:translate3d(-12px,-108vh,0) scale(1.08);opacity:0}}
+/* enamel shine sweep */
+.btn.fill{position:relative;overflow:hidden}
+.btn.fill::after,.wall figure::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);pointer-events:none}
+.btn.fill::after{animation:shine 5.5s ease-in-out infinite}
+.wall figure:hover::after{animation:shine 1s ease-out}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+/* tap sparkles */
+.spk{position:fixed;z-index:150;pointer-events:none;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);background:var(--c);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:spk .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes spk{0%{transform:translate(0,0) scale(0) rotate(0)}35%{transform:translate(calc(var(--x)*.6),calc(var(--y)*.6)) scale(1.1) rotate(40deg);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(0) rotate(110deg);opacity:0}}
+/* mirror cursor */
+#mir{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid rgba(31,165,154,.55);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.55),rgba(127,227,255,.10) 55%,transparent 70%);pointer-events:none;z-index:140;opacity:0;transition:opacity .3s,width .3s,height .3s,margin .3s,border-color .3s;mix-blend-mode:multiply}
+#mir.on{opacity:1}#mir.big{width:62px;height:62px;margin:-31px 0 0 -31px;border-color:rgba(199,166,107,.8)}
+@media(hover:none){#mir{display:none}}
+/* appointment chip */
+#appt{position:fixed;right:18px;bottom:18px;z-index:120;display:flex;align-items:center;gap:10px;padding:11px 16px 11px 12px;border-radius:999px;background:rgba(15,27,36,.92);backdrop-filter:blur(10px);color:#fff;font:600 13.5px var(--sans);text-decoration:none;box-shadow:0 18px 40px -16px rgba(15,27,36,.6);transform:translateY(90px);opacity:0;transition:transform .6s cubic-bezier(.2,1.2,.3,1),opacity .4s}
+#appt.on{transform:none;opacity:1}
+#appt i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--ice));display:grid;place-items:center;font-style:normal;color:#06222a;font-size:13px}
+#appt small{display:block;font:700 9.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ice);opacity:.85}
+@media(max-width:600px){#appt{right:12px;bottom:12px}}
+.slot{transition:transform .25s cubic-bezier(.2,1.6,.4,1),background .2s,color .2s}.slot:active{transform:scale(.92)}.slot.on{transform:translateY(-2px)}
+/* FAQ plus */
+summary:after{transition:transform .35s cubic-bezier(.2,1.4,.4,1);display:inline-block}details[open] summary:after{transform:rotate(180deg)}
+details p{animation:fadeUp .5s ease}
+/* footer wordmark */
+footer{position:relative;overflow:hidden}
+.bigw{font:italic 300 clamp(110px,27vw,400px)/.8 var(--serif);letter-spacing:-.05em;text-align:center;margin:50px 0 -.12em;background:linear-gradient(100deg,rgba(127,227,255,.10) 0%,rgba(127,227,255,.10) 40%,rgba(255,255,255,.75) 50%,rgba(127,227,255,.10) 60%,rgba(127,227,255,.10) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wsh 7s ease-in-out infinite;user-select:none;white-space:nowrap}
+@keyframes wsh{0%,20%{background-position:120% 0}80%,100%{background-position:-20% 0}}
+.keep{text-align:center;font:700 10.5px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#5f7b86;margin-top:44px}
+@media(prefers-reduced-motion:reduce){html.intro #polish{display:none}.bub,.bigw,.btn.fill::after,.eyebrow::before{animation:none}.spk{display:none}}
 </style></head>
 <body>
+<div id="polish" aria-hidden="true"><div class="in">
+ <svg class="arc" viewBox="0 0 300 70"><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#0E7C74"/><stop offset="1" stop-color="#7FE3FF"/></linearGradient></defs><path d="M10 12 Q150 92 290 12"/></svg>
+ <svg class="st" viewBox="0 0 34 34"><path d="M17 0l3 14 14 3-14 3-3 14-3-14-14-3 14-3z" fill="#C7A66B"/></svg>
+ <div class="nm">Ivory <em>Dental</em></div><div class="sub">polishing your first glance</div>
+</div></div>
+<div id="mir"></div>
+<a id="appt" href="#book"><i>✓</i><span><small>Your pick</small><span id="apt"></span></span></a>
 <div class="progress" id="prog"></div>
 <div class="concept"><b>Sample website</b> · designed by FirstGlance Studio for modern dental clinics</div>
 <nav><div class="wrap">
@@ -214,7 +277,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <a class="btn fill" href="#book" style="padding:11px 20px;font-size:14px">Book a visit</a>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
+<header class="hero" id="top"><div class="bubs" id="bubs"></div><div class="wrap">
  <div>
   <div class="eyebrow reveal">Modern dental studio · Est. for your city</div>
   <h1 class="split" style="margin-top:18px">Healthy teeth.<br><em>Unforgettable</em> smiles.</h1>
@@ -340,7 +403,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <details class="reveal"><summary>Are aligners really invisible?</summary><p>They're clear and thin, so most people won't notice them in everyday conversation.</p></details>
 </div></section>
 
-<footer><div class="wrap"><div><b>Ivory Dental Studio</b><br>Sample clinic address · Your city</div><div>Mon–Sat · 10am – 8pm<br>WhatsApp: your number here</div><div>Website concept by <a href="https://firstglancestudio.in" style="color:#7FE3FF">FirstGlance Studio</a></div><div class="credit">Sample imagery: free-license photos from Unsplash and videos from Pexels, replaced with your clinic's own photos.</div></div></footer>
+<footer><div class="wrap"><div><b>Ivory Dental Studio</b><br>Sample clinic address · Your city</div><div>Mon–Sat · 10am – 8pm<br>WhatsApp: your number here</div><div>Website concept by <a href="https://firstglancestudio.in" style="color:#7FE3FF">FirstGlance Studio</a></div><div class="credit">Sample imagery: free-license photos from Unsplash and videos from Pexels, replaced with your clinic's own photos.</div></div><div class="keep">Keep smiling</div><div class="bigw" aria-hidden="true">smile.</div></footer>
 
 <script>
 
@@ -401,6 +464,28 @@ for(let i=1;i<=5;i++){const d=new Date(now);d.setDate(now.getDate()+i);const b=d
 ['10:00','11:30','13:00','16:00','17:30','19:00'].forEach(t=>{const b=document.createElement('button');b.className='slot';b.textContent=t;b.onclick=()=>{time=t;times.querySelectorAll('.slot').forEach(x=>x.classList.toggle('on',x===b));upd()};times.appendChild(b)});
 const nm=document.getElementById('nm'),msg=document.getElementById('msg'),wa=document.getElementById('wa');nm.oninput=upd;
 function upd(){const sel=tot();const t=`Hi Ivory Dental! I'd like to book: ${sel.join(', ')||'a check-up'}.\n${day?'Day: '+day:'Day: any'}${time?' · '+time:''}\nName: ${nm.value.trim()||'—'}`;msg.textContent=t;wa.href='https://wa.me/?text='+encodeURIComponent(t)}upd();
+</script>
+
+<script>
+(function(){
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* bubbles */
+const bb=document.getElementById('bubs');if(bb&&!rm){const n=innerWidth<700?7:13;for(let i=0;i<n;i++){const b=document.createElement('span');b.className='bub';const z=14+Math.random()*58;b.style.cssText=`left:${Math.random()*96}%;width:${z}px;height:${z}px;animation-duration:${13+Math.random()*14}s;animation-delay:${-Math.random()*20}s`;bb.appendChild(b)}}
+/* tap sparkles */
+const C=['#1FA59A','#7FE3FF','#C7A66B','#ffffff'];
+function spark(x,y,k){for(let i=0;i<k;i++){const e=document.createElement('span');e.className='spk';const a=Math.random()*6.283,d=i?26+Math.random()*46:0;e.style.cssText=`left:${x}px;top:${y}px;--s:${i?8+Math.random()*10:22}px;--c:${C[i%C.length]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;animation-delay:${i*25}ms`;document.body.appendChild(e);setTimeout(()=>e.remove(),1100)}}
+if(!rm)addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('canvas,.ba,input'))return;spark(e.clientX,e.clientY,5)},{passive:true});
+/* mirror cursor */
+const m=document.getElementById('mir');if(m&&matchMedia('(hover:hover)').matches){let x=0,y=0,tx=0,ty=0,run=false;
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;m.classList.add('on');m.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,summary,.card,.frame,figure,.layer,.ba')));if(!run){run=true;x=tx;y=ty;requestAnimationFrame(loop)}},{passive:true});
+ document.addEventListener('pointerleave',()=>m.classList.remove('on'));
+ function loop(){x+=(tx-x)*.2;y+=(ty-y)*.2;m.style.transform=`translate3d(${x}px,${y}px,0)`;if(Math.abs(tx-x)+Math.abs(ty-y)>.3)requestAnimationFrame(loop);else run=false}}
+/* appointment chip */
+const ap=document.getElementById('appt'),at=document.getElementById('apt'),bk=document.getElementById('book');let inBook=false,had=false;
+function chip(){let d=null,t=null;try{d=day;t=time}catch(e){}const ok=!!(d&&t);if(ok){at.textContent=d+' · '+t;if(!had){had=true;const r=ap.getBoundingClientRect();if(!rm)spark(innerWidth-70,innerHeight-40,6)}}ap.classList.toggle('on',ok&&!inBook)}
+['days','times'].forEach(id=>{const el=document.getElementById(id);el&&el.addEventListener('click',()=>setTimeout(chip,0))});
+if(bk)new IntersectionObserver(e=>{inBook=e[0].isIntersecting;chip()},{threshold:.12}).observe(bk);
+})();
 </script>
 
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
