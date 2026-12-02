@@ -26,7 +26,7 @@ const SC=[];let T0=0;function scene(d,fn){SC.push({s:T0,d,fn});T0+=d}
 function afBox(x,y,lock,t){c.save();c.translate(x,y);const s=lock?1+.25*Math.max(0,1-(t)/.25):1.1+.06*Math.sin(t*14);c.scale(s,s);c.strokeStyle=lock?'#9BE37A':'#fff';c.lineWidth=4;c.strokeRect(-110,-80,220,160);c.fillStyle=lock?'#9BE37A':'#fff';c.beginPath();c.arc(0,0,7,0,7);c.fill();c.restore()}
 scene(3.2,t=>{cover(c,M.bride,0,0,W,H,.56,.5,1.04+.05*t/3.2);shade(.5,.92);
  const P=[[300,620],[760,900],[420,1000],[560,760]];let i=Math.min(3,Math.floor(t/.38)),p=P[i],q=P[Math.max(0,i-1)],u=eo((t-i*.38)/.3),lock=t>1.25;const x=lock?560:q[0]+(p[0]-q[0])*u,y=lock?760:q[1]+(p[1]-q[1])*u;afBox(x,y,lock,t-1.25);
- line([['Your films are ',false],['cinematic.',true]],W/2,1210,(t-.25)/.7,104);
+ line([['Your films are ',false],['cinematic.',true]],W/2,1210,(t-.25)/.7,86);
  line([['Is your ',false],['website?',true]],W/2,1340,(t-1.5)/.7,112);
  eyebrow('FOR WEDDING PHOTOGRAPHERS & FILMMAKERS',1440,(t-2)/.5)});
 
@@ -64,7 +64,7 @@ scene(4.0,t=>{c.fillStyle='#0B0807';c.fillRect(0,0,W,H);let g=c.createRadialGrad
  mono('THE DARKROOM',W/2,300,24,'#ff8a6a','center',eo(t/.5));
  line([['Photos that ',false],['develop',true]],W/2,430,(t-.1)/.6,100);line([['as they scroll.',false]],W/2,545,(t-.3)/.6,100);
  const top=660,bh=760,off=t*400;c.fillStyle='#050403';c.fillRect(0,top,W,bh);c.fillStyle='#2a221d';for(let x=-(off%52);x<W;x+=52){c.fillRect(x,top+16,26,18);c.fillRect(x,top+bh-34,26,18)}
- M.fr.forEach((im,i)=>{const fw=440,fh=550,x=560+i*476-off,y=top+84;if(x>W||x+fw<0)return;const cx=x+fw/2,dev=ei((940-cx)/420);
+ M.fr.forEach((im,i)=>{const fw=440,fh=550,x=560+i*476-off,y=top+84;if(x>W||x+fw<0)return;const cx=x+fw/2,dev=ei((720-cx)/380);
   c.save();rr(x,y,fw,fh,6);c.clip();cover(c,im,x,y,fw,fh);if(dev<1){c.globalAlpha=1-dev;c.drawImage(M.neg[i],x,y,fw,fh)}c.restore();
   if(t>2.9){c.fillStyle='rgba(255,160,60,'+(.16*cl((t-2.9)/.4))+')';c.fillRect(x,y,fw,fh)}
   mono(String(12+i)+'A ▸ KODAK 400',x+6,y-18,17,'#d98a3c','left',1,400);font(42,SER,400,true);c.fillStyle=CREAM;c.textAlign='left';c.fillText(CAPS[i],x+4,y+fh+56);
@@ -96,7 +96,7 @@ scene(4.2,t=>{inkbg(.85,.12);const CT=3.0,sh=t>CT&&t<CT+.25?Math.sin((t-CT)*90)*
  eyebrow('CHECK A DATE IN 30 SECONDS',290,t/.5);line([['Lights, camera,',false]],W/2,420,(t-.1)/.6,100);line([['their date.',true]],W/2,535,(t-.3)/.6,108);
  const done=t>CT;chip(done?'✓ DONE IN 14s':'⏱ 0:'+String(Math.floor(cl(t/CT)*14)).padStart(2,'0'),W/2,640,(t-.4)/.4,{gold:done});
  if(t>.6){const k=eb((t-.6)/.5);c.save();c.translate(190,860);c.scale(1,k);font(210,SER,400);c.fillStyle=GOLD2;c.textAlign='center';c.fillText('12',0,0);c.restore();mono('SATURDAY',330,790,26,MUT,'left',cl((t-.8)*3));mono('DECEMBER 2026',330,834,26,MUT,'left',cl((t-.9)*3));
-  c.save();c.globalAlpha=cl((t-1)*3);c.translate(700,820);c.rotate(-.06);font(54,HAND,700);c.fillStyle=GOLD2;c.fillText('circle your day ♡',-140,0);c.restore()}
+  c.save();c.globalAlpha=cl((t-1)*3);c.translate(640,915);c.rotate(-.05);font(54,HAND,700);c.fillStyle=GOLD2;c.fillText('circle your day ♡',0,0);c.restore()}
  const bx=80,by=1010,bw=920,ah=64,e=eo((t-.5)/.6);c.save();c.globalAlpha=cl((t-.5)*3);c.translate(0,(1-e)*240);
  const ang=t<CT-.25?-.13:t<CT?-.13-(t-(CT-.25))/.25*.1:t<CT+.07?-.23*(1-(t-CT)/.07):t<CT+.9?0:-.13*eo((t-CT-.9)/.3);
  stripes(bx,by+ah+6,bw,ah);c.save();c.translate(bx+14,by+ah);c.rotate(ang);stripes(-14,-ah,bw,ah);c.restore();
