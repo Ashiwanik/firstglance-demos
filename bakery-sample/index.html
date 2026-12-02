@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Honeycrumb Bakehouse · Small-batch bakes and custom cakes (sample website)</title>
+<meta name="description" content="A sample website for bakeries and home bakers, designed by FirstGlance Studio: build your own cake, see what is fresh right now, and order on WhatsApp.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#2B1A12">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>try{if(!sessionStorage.getItem("hcIntro")&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("intro");sessionStorage.setItem("hcIntro","1")}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF3E7;--paper:#FFF9F0;--ink:#2B1A12;--mut:#7A6558;--line:rgba(43,26,18,.12);--butter:#F2C14E;--crust:#C98A3C;--rasp:#C8385A;--pist:#9DB17C;--blush:#F6D5CF;--cocoa:#3A2418;
+--serif:'Young Serif',Georgia,serif;--sans:'Outfit',system-ui,sans-serif;--hand:'Caveat',cursive}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--crust) var(--cream)}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:var(--cream)}::-webkit-scrollbar-thumb{background:linear-gradient(var(--butter),var(--crust));border-radius:9px}
+::selection{background:var(--butter);color:var(--ink)}
+body{background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}img,video,svg{display:block;max-width:100%}button{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+.concept{background:var(--ink);color:#EAD9C6;font:500 12px var(--sans);text-align:center;padding:8px 14px}.concept b{color:var(--butter)}
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--butter),var(--rasp));z-index:90}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.01em}
+h2{font-size:clamp(38px,5.4vw,68px)}
+h1 em,h2 em{font-style:italic;background:linear-gradient(100deg,var(--rasp) 0%,var(--crust) 40%,#F7D98B 50%,var(--crust) 60%,var(--rasp) 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shm 9s ease-in-out infinite;padding-right:.05em}
+@keyframes shm{0%,35%{background-position:110% 0}75%,100%{background-position:-10% 0}}
+.eyebrow{font:700 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--crust);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:14px;height:14px;flex:none;background:var(--butter);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:tw 3.4s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:scale(.7) rotate(0)}50%{transform:scale(1.15) rotate(45deg)}}
+.hand{font-family:var(--hand);font-weight:700;color:var(--rasp)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink);transition:background .25s,color .25s,transform .25s;position:relative;overflow:hidden}
+.btn:hover{background:var(--ink);color:var(--cream)}
+.btn.fill{background:var(--ink);color:var(--cream)}.btn.fill:hover{background:var(--rasp);border-color:var(--rasp)}
+.btn.fill::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-18deg);animation:sweep 6s ease-in-out infinite}
+@keyframes sweep{0%,72%{left:-60%}100%{left:130%}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+/* intro */
+#icing{display:none}
+html.intro #icing{display:grid;place-items:center;position:fixed;inset:0;z-index:300;background:radial-gradient(60% 60% at 50% 45%,#FFFDF8,var(--cream) 75%);animation:icOut .8s ease 2.5s forwards}
+#icing .box{text-align:center;position:relative}
+#icing .nm{font:400 46px var(--serif);opacity:0;animation:up .8s ease .2s forwards}
+#icing svg{width:min(320px,70vw);margin:6px auto 0;overflow:visible}
+#icing path{fill:none;stroke:var(--rasp);stroke-width:7;stroke-linecap:round;stroke-dasharray:640;stroke-dashoffset:640;animation:pipe 1.4s cubic-bezier(.5,0,.2,1) .5s forwards}
+#icing .sub{font:700 26px var(--hand);color:var(--crust);margin-top:10px;opacity:0;animation:up .7s ease 1.5s forwards}
+#icing i{position:absolute;width:10px;height:4px;border-radius:3px;top:50%;left:50%;opacity:0;animation:pop .9s cubic-bezier(.2,.8,.2,1) 1.7s forwards}
+@keyframes pipe{to{stroke-dashoffset:0}}@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@keyframes icOut{to{opacity:0;visibility:hidden}}
+/* nav */
+nav{position:sticky;top:0;z-index:60;background:rgba(251,243,231,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:400 25px var(--serif);text-decoration:none}.logo svg{width:30px;height:30px}
+nav ul{display:flex;gap:28px;list-style:none;font:600 14px var(--sans)}nav ul a{text-decoration:none;opacity:.7}nav ul a:hover{opacity:1;color:var(--rasp)}
+nav .btn{padding:11px 20px;font-size:14px}
+@media(max-width:860px){nav ul{display:none}}
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:calc(100vh - 104px);display:flex;align-items:center;padding:70px 0}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:0;animation:hvIn 2s ease both}
+@keyframes hvIn{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--cream) 0%,rgba(251,243,231,.94) 34%,rgba(251,243,231,.55) 52%,rgba(251,243,231,0) 72%),linear-gradient(0deg,rgba(251,243,231,.9),transparent 22%)}
+.hero .wrap{position:relative;z-index:3;width:100%}
+.hero h1{font-size:clamp(48px,7.2vw,104px);max-width:720px;margin-top:20px}
+.hero p.lead{font-size:clamp(17px,1.7vw,20px);color:var(--mut);max-width:470px;margin:22px 0 30px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.oven{display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding:10px 18px 10px 10px;border-radius:999px;background:rgba(255,249,240,.9);border:1px solid var(--line);font:500 14px var(--sans);box-shadow:0 14px 30px -18px rgba(43,26,18,.5)}
+.oven .dot{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#FFD27A,#E2622B 60%,#7a2a10);position:relative;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 18px 4px rgba(226,98,43,.55)}}
+.oven b{font-weight:700}.oven small{display:block;color:var(--mut);font-size:12px}
+.dust{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.dust i{position:absolute;top:-10px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.0;filter:blur(.4px);animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,0);opacity:0}10%{opacity:.85}100%{transform:translate(30px,105vh);opacity:0}}
+@media(max-width:820px){.hero{display:block;min-height:0;padding:0 0 56px}.hero video{height:48vh;bottom:auto}.hero::after{background:linear-gradient(180deg,rgba(251,243,231,0) 0,rgba(251,243,231,0) calc(48vh - 130px),var(--cream) 48vh)}.hero .wrap{padding-top:calc(48vh - 34px)}}
+/* today */
+.today{padding:110px 0 100px;background:var(--paper);position:relative}
+.today .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.clock{font:500 14px var(--sans);color:var(--mut)}.clock b{font:400 34px var(--serif);color:var(--ink);display:block;line-height:1}
+.bakes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+.bake{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;position:relative;transition:transform .35s,box-shadow .35s;will-change:transform}
+.bake:hover{box-shadow:0 30px 50px -30px rgba(43,26,18,.45)}
+.bake .ph{aspect-ratio:4/3;overflow:hidden;position:relative}
+.bake img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.bake:hover img{transform:scale(1.07)}
+.bake .tag{position:absolute;left:14px;top:14px;padding:6px 12px;border-radius:999px;font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--cream)}
+.bake .tag.fresh{background:var(--rasp)}.bake .tag.soon{background:var(--butter);color:var(--ink)}.bake .tag.gone{background:#fff;color:var(--mut)}
+.bake .tag.fresh::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:7px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.bake .steam{position:absolute;right:20px;bottom:6px;width:40px;height:50px;pointer-events:none;opacity:0}
+.bake.isfresh .steam{opacity:1}
+.steam b{position:absolute;bottom:0;width:6px;height:26px;border-radius:6px;background:rgba(255,255,255,.75);filter:blur(4px);animation:steam 2.6s ease-in infinite}
+.steam b:nth-child(2){left:14px;animation-delay:.7s}.steam b:nth-child(3){left:28px;animation-delay:1.3s}
+@keyframes steam{0%{transform:translateY(0) scaleX(1);opacity:0}30%{opacity:.9}100%{transform:translateY(-38px) scaleX(2);opacity:0}}
+.bake .tx{padding:18px 20px 20px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.bake h3{font-size:24px}.bake p{font-size:14px;color:var(--mut);margin-top:4px}
+.bake .pr{font:400 22px var(--serif);white-space:nowrap}
+.note{font-size:13px;color:var(--mut);margin-top:22px}
+@media(max-width:900px){.bakes{grid-template-columns:1fr 1fr}}@media(max-width:560px){.bakes{grid-template-columns:1fr}}
+/* builder */
+.build{padding:120px 0;background:radial-gradient(70% 60% at 30% 40%,#FFF4DD,var(--cream) 70%);position:relative;overflow:hidden}
+.build .grid{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:start;margin-top:40px}
+.stage{position:sticky;top:96px;border-radius:34px;background:linear-gradient(180deg,#FFFDF8,#FBE9CF);border:1px solid var(--line);padding:16px 16px 22px;box-shadow:0 40px 70px -44px rgba(43,26,18,.55)}
+.stage svg{width:100%;height:auto;touch-action:manipulation;cursor:pointer}
+#cakeG{transform-origin:200px 372px;transition:transform .5s cubic-bezier(.3,1.6,.4,1)}
+#cakeG.bump{transform:scale(1.04,.96)}
+.flame{transform-origin:50% 100%;animation:flk .35s ease-in-out infinite alternate}@keyframes flk{to{transform:scaleY(1.18) skewX(4deg)}}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:6px 10px 0}
+.sum .t{font:400 20px var(--serif);line-height:1.15}.sum small{display:block;font:500 13px var(--sans);color:var(--mut);margin-top:4px}
+.sum .p{font:400 34px var(--serif);white-space:nowrap}.sum .p small{font-size:11px;text-align:right}
+.opt{padding:22px 0;border-bottom:1px dashed var(--line)}.opt:first-child{padding-top:0}
+.opt h4{font:700 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.opt h4 span{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font:700 11px var(--sans);letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font:600 14px var(--sans);transition:transform .25s cubic-bezier(.3,1.6,.4,1),background .2s,color .2s,border-color .2s;display:inline-flex;align-items:center;gap:8px}
+.chip:active{transform:scale(.93)}.chip.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.chip i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.4,1),box-shadow .2s}
+.sw.on{box-shadow:0 0 0 2.5px var(--ink);transform:scale(1.12)}
+.in{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);font:500 16px var(--sans);background:#fff;color:var(--ink)}.in:focus{outline:none;border-color:var(--crust)}
+.build .go{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+@media(max-width:900px){.build .grid{grid-template-columns:1fr}.stage{position:relative;top:0}}
+/* film */
+.film{position:relative;height:78vh;min-height:480px;overflow:hidden;display:grid;place-items:center;color:#fff;text-align:center}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,26,18,.35),rgba(43,26,18,.65))}
+.film .q{position:relative;z-index:2;max-width:900px;padding:0 26px}
+.film .q p{font:400 clamp(34px,5.6vw,76px)/1.06 var(--serif)}.film .q span{font:700 28px var(--hand);color:var(--butter);display:block;margin-top:18px}
+/* counter strip */
+.counter{padding:110px 0 100px;overflow:hidden}
+.strip{display:flex;gap:18px;margin-top:44px;padding:10px 26px 30px;overflow-x:auto;scroll-snap-type:x proximity;cursor:grab;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.strip.drag{cursor:grabbing;scroll-snap-type:none}
+.strip figure{flex:none;width:min(300px,72vw);scroll-snap-align:center;background:#fff;padding:12px 12px 16px;border-radius:8px;box-shadow:0 26px 40px -26px rgba(43,26,18,.55);transform:rotate(var(--r));transition:transform .4s cubic-bezier(.3,1.4,.4,1)}
+.strip figure:hover{transform:rotate(0) translateY(-8px)}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;pointer-events:none}
+.strip figcaption{font:700 24px var(--hand);text-align:center;margin-top:10px;color:var(--cocoa)}
+/* about */
+.about{padding:110px 0;background:var(--cocoa);color:#F4E7D6;position:relative;overflow:hidden}
+.about .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.about .pic{border-radius:220px 220px 26px 26px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.about .pic img{width:100%;height:100%;object-fit:cover}
+.about .pic span{position:absolute;left:14px;bottom:14px;background:rgba(43,26,18,.7);backdrop-filter:blur(6px);padding:7px 12px;border-radius:999px;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.about .eyebrow{color:var(--butter)}.about h2{margin:16px 0 20px}
+.about p{color:#D9C6B1;max-width:520px}
+.creds{list-style:none;margin-top:26px;display:grid;gap:10px;max-width:520px}
+.creds li{padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:15px;display:flex;gap:12px;align-items:center}
+.creds li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--butter);flex:none}
+@media(max-width:860px){.about .grid{grid-template-columns:1fr}.about .pic{max-width:360px}}
+/* order */
+.order{padding:120px 0}
+.order .grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:40px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:32px}
+.panel h3{font-size:28px;margin-bottom:18px}
+.lab{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:20px 0 10px;display:block}
+.msg{white-space:pre-wrap;background:#fff;border:1px dashed var(--crust);border-radius:16px;padding:16px;font:500 15px/1.5 var(--sans);color:var(--cocoa);min-height:130px}
+.panel .btn{width:100%;margin-top:18px}
+@media(max-width:860px){.order .grid{grid-template-columns:1fr}}
+/* faq */
+.faq{padding:0 0 110px}details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font:400 23px var(--serif);list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--rasp);transition:transform .35s cubic-bezier(.3,1.4,.4,1)}details[open] summary::after{transform:rotate(135deg)}
+details p{color:var(--mut);margin-top:10px;max-width:760px;animation:up .5s ease}
+/* close + footer */
+.close{background:var(--ink);color:var(--cream);text-align:center;padding:120px 0 0;overflow:hidden;position:relative}
+.close h2{font-size:clamp(46px,8vw,112px)}.close p{color:#CDB9A5;max-width:520px;margin:20px auto 30px}
+.close .btn{border-color:var(--cream);color:var(--cream)}.close .btn:hover{background:var(--cream);color:var(--ink)}
+footer{margin-top:90px;border-top:1px solid rgba(255,255,255,.12);padding:24px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:#A8937F;text-align:left}
+footer .credit{flex-basis:100%;opacity:.75}
+.bigw{font:400 clamp(110px,27vw,400px)/.8 var(--serif);letter-spacing:-.04em;white-space:nowrap;margin:30px 0 -.1em;color:transparent;-webkit-text-stroke:1px rgba(242,193,78,.35);background:linear-gradient(100deg,transparent 40%,rgba(242,193,78,.35) 50%,transparent 60%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;animation:shm 11s ease-in-out infinite;user-select:none;pointer-events:none}
+/* fx */
+.spr{position:fixed;z-index:200;width:9px;height:4px;border-radius:3px;pointer-events:none;animation:spr .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes spr{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+#chip{position:fixed;right:16px;bottom:16px;z-index:120;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;background:rgba(43,26,18,.94);color:var(--cream);font:600 13.5px var(--sans);text-decoration:none;box-shadow:0 18px 40px -16px rgba(43,26,18,.7);transform:translateY(90px);opacity:0;transition:transform .6s cubic-bezier(.3,1.3,.4,1),opacity .4s;max-width:calc(100vw - 32px)}
+#chip.on{transform:none;opacity:1}#chip i{width:30px;height:30px;border-radius:50%;flex:none;border:2px solid var(--cream)}
+#chip small{display:block;font:700 9.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--butter)}
+#chip span span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
+@media(prefers-reduced-motion:reduce){html.intro #icing{display:none}.rv{opacity:1;transform:none;transition:none}h1 em,h2 em,.bigw,.btn.fill::after,.eyebrow::before,.dust i,.steam b,.flame,.oven .dot{animation:none}.spr{display:none}}
+</style></head>
+<body>
+<div id="icing" aria-hidden="true"><div class="box"><div class="nm">Honeycrumb</div><svg viewBox="0 0 320 40"><path d="M6 22c14-18 24-18 38 0s24 18 38 0 24-18 38 0 24 18 38 0 24-18 38 0 24 18 38 0 24-18 38 0 24 18 34 2"/></svg><div class="sub" id="greet">fresh from the oven</div><span id="isp"></span></div></div>
+<div id="prog"></div>
+<div class="concept"><b>Sample website</b> · designed by FirstGlance Studio for bakeries and home bakers</div>
+<nav><div class="wrap">
+ <a class="logo" href="#top"><svg viewBox="0 0 64 64"><path d="M10 40c-4-11 5-24 22-24s26 13 22 24c-2 6-9 9-22 9s-20-3-22-9Z" fill="#F2C14E" stroke="#2B1A12" stroke-width="3"/><path d="M20 30c2-4 5-4 7 0m5-3c2-4 5-4 7 0m5 3c2-4 5-4 7 0" stroke="#2B1A12" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Honeycrumb</a>
+ <ul><li><a href="#today">Today's bake</a></li><li><a href="#build">Build a cake</a></li><li><a href="#counter">From the counter</a></li><li><a href="#about">The baker</a></li></ul>
+ <a class="btn fill" href="#order">Order for pickup</a>
+</div></nav>
+
+<header class="hero" id="top">
+ <video id="hv" autoplay muted loop playsinline preload="auto" poster="https://images.pexels.com/videos/4056710/pexels-photo-4056710.jpeg?auto=compress&w=1400"></video>
+ <div class="dust" id="dust"></div>
+ <div class="wrap">
+  <div class="eyebrow rv">Small-batch bakehouse · your city</div>
+  <h1 class="rv d1">Baked this morning. <em>Gone</em> by noon.</h1>
+  <p class="lead rv d2">Slow sourdough, buttery laminated pastry and custom cakes made to order. Design your cake below and send it to us in one tap.</p>
+  <div class="row rv d2"><a class="btn fill" href="#build">Build your cake →</a><a class="btn" href="#today">See what's fresh</a></div>
+  <div class="oven rv d3"><span class="dot"></span><span><b id="ovT">Checking the oven…</b><small id="ovS">sample bake schedule</small></span></div>
+ </div>
+</header>
+
+<section class="today" id="today"><div class="wrap">
+ <div class="head"><div><div class="eyebrow rv">Today's bake</div><h2 class="rv d1" style="margin-top:14px">Fresh <em>right now.</em></h2></div>
+ <div class="clock rv d2"><b id="clk">--:--</b>your local time · the labels below follow it</div></div>
+ <div class="bakes" id="bakes"></div>
+ <p class="note">Sample menu, times and prices for this demo. Your own bakes, timings and prices go here.</p>
+</div></section>
+
+<section class="build" id="build"><div class="wrap">
+ <div class="eyebrow rv">Custom cakes</div>
+ <h2 class="rv d1" style="margin-top:14px">Build your cake, <em>layer by layer.</em></h2>
+ <p class="rv d2" style="color:var(--mut);max-width:520px;margin-top:16px">Pick the size, sponge and finish. The cake on the stand changes as you choose. Tap the cake for a little celebration.</p>
+ <div class="grid">
+  <div class="stage rv">
+   <svg id="cake" viewBox="0 0 400 420" role="img" aria-label="Your cake preview"><defs>
+    <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
+    <radialGradient id="fl"><stop offset="0" stop-color="#FFF6C9"/><stop offset=".5" stop-color="#FFC24A"/><stop offset="1" stop-color="#F0662A"/></radialGradient></defs>
+    <ellipse cx="200" cy="398" rx="150" ry="12" fill="rgba(43,26,18,.18)"/>
+    <path d="M176 372h48l10 22h-68z" fill="#E9DCCB"/><ellipse cx="200" cy="394" rx="46" ry="7" fill="#DCCBB6"/>
+    <ellipse cx="200" cy="372" rx="156" ry="16" fill="#F4EADB"/><ellipse cx="200" cy="369" rx="156" ry="15" fill="#FFFDF8" stroke="#E4D5C0"/>
+    <g id="cakeG"></g></svg>
+   <div class="sum"><div class="t"><span id="sT">Your cake</span><small id="sD"></small></div><div class="p"><span id="sP">₹0</span><small>sample price</small></div></div>
+  </div>
+  <div>
+   <div class="opt"><h4><span>1</span>Size</h4><div class="chips" id="oSize"></div></div>
+   <div class="opt"><h4><span>2</span>Sponge</h4><div class="chips" id="oSponge"></div></div>
+   <div class="opt"><h4><span>3</span>Frosting colour</h4><div class="chips" id="oFrost"></div></div>
+   <div class="opt"><h4><span>4</span>Finish</h4><div class="chips" id="oFinish"></div></div>
+   <div class="opt"><h4><span>5</span>On top (pick any)</h4><div class="chips" id="oTop"></div></div>
+   <div class="opt"><h4><span>6</span>Message on the cake</h4><input class="in" id="oMsg" maxlength="22" placeholder="e.g. Happy 30th, Meera"></div>
+   <div class="go"><a class="btn fill" href="#order" id="toOrder">Looks delicious. Choose pickup →</a><button class="btn" id="surprise" type="button">Surprise me</button></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="film"><video id="fv" muted loop playsinline preload="none" poster="https://images.pexels.com/videos/5951652/pexels-photo-5951652.jpeg?auto=compress&w=1400"></video>
+ <div class="q"><p class="rv">Flour, butter, time. Nothing else to hide behind.</p><span class="rv d1">— made by hand, every morning</span></div></section>
+
+<section class="counter" id="counter"><div class="wrap">
+ <div class="eyebrow rv">From the counter</div><h2 class="rv d1" style="margin-top:14px">A little of <em>everything.</em></h2>
+ <p class="rv d2" style="color:var(--mut);margin-top:12px">Drag sideways to wander along the counter.</p></div>
+ <div class="strip" id="strip"></div>
+</section>
+
+<section class="about" id="about"><div class="wrap grid">
+ <div class="pic rv"><img src="https://images.pexels.com/photos/30232344/pexels-photo-30232344/free-photo-of-young-baker-preparing-dough-in-kyiv-bakery.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A baker shaping dough at the bench" loading="lazy"><span>Photo · your portrait here</span></div>
+ <div><div class="eyebrow rv">The baker</div>
+  <h2 class="rv d1">“I bake the way I'd want it <em>served to me.</em>”</h2>
+  <p class="rv d2">This is where your story goes: why you started, what you refuse to compromise on, and who taught you. Two or three honest lines do more than a long page.</p>
+  <ul class="creds rv d3"><li>Your training or years at the oven</li><li>What you're known for (your signature bake)</li><li>Eggless, vegan or gluten-free options, if you offer them</li><li>Where you bake and where you deliver</li></ul>
+ </div>
+</div></section>
+
+<section class="order" id="order"><div class="wrap">
+ <div class="eyebrow rv">Order for pickup</div><h2 class="rv d1" style="margin-top:14px">Pick a day. <em>We'll bake.</em></h2>
+ <div class="grid">
+  <div class="panel rv"><h3>What and when</h3>
+   <span class="lab" style="margin-top:0">Add from the counter</span><div class="chips" id="oItems"></div>
+   <span class="lab">Pickup day</span><div class="chips" id="oDay"></div>
+   <span class="lab">Pickup time</span><div class="chips" id="oTime"></div>
+   <span class="lab">Your name</span><input class="in" id="oName" placeholder="e.g. Ananya" autocomplete="name">
+  </div>
+  <div class="panel rv d1"><h3>Your order, written for you</h3>
+   <div class="msg" id="msg"></div>
+   <a class="btn fill" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+   <p class="note">Opens WhatsApp with this message ready. Nothing is sent until you press send. In your real site this goes straight to your number.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="faq"><div class="wrap">
+ <details class="rv"><summary>How far ahead should I order a custom cake?</summary><p>Sample answer: three days for most cakes, a week for tiered ones. Your own lead time goes here.</p></details>
+ <details class="rv"><summary>Do you make eggless or vegan cakes?</summary><p>Sample answer: yes, most sponges can be made eggless. List exactly what you offer so nobody has to ask.</p></details>
+ <details class="rv"><summary>Do you deliver?</summary><p>Sample answer: pickup from the bakehouse, with delivery nearby for larger orders. Your own areas and charges go here.</p></details>
+</div></section>
+
+<section class="close"><div class="wrap">
+ <div class="hand" style="font-size:30px;color:var(--butter)" id="bye">see you at the counter</div>
+ <h2 style="margin-top:8px">Come hungry. <em>Leave happy.</em></h2>
+ <p>Order ahead so your favourites are waiting, or build a cake and we'll take it from there.</p>
+ <a class="btn" href="#build">Build your cake</a>
+ <footer><span>Honeycrumb Bakehouse · sample address · your city</span><span>Open Tue–Sun · 7am – 2pm (sample hours)</span><span>Website concept by <a href="https://firstglancestudio.in">FirstGlance Studio</a></span><span class="credit">Sample imagery: free-licence photos and videos from Pexels, replaced with your own bakes.</span></footer>
+ </div><div class="bigw" aria-hidden="true">crumb.</div>
+</section>
+<a id="chip" href="#order"><i id="chipC"></i><span><small>Your cake</small><span id="chipT"></span></span></a>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,HOV=matchMedia('(hover:hover)').matches,SM=innerWidth<820;
+const PX=(id,w)=>'https://images.pexels.com/photos/'+id+'?auto=compress&cs=tinysrgb&w='+(w||700);
+/* intro greeting + sprinkles */
+const hr=new Date().getHours();const g=$('#greet');if(g)g.textContent=hr<5?'baking while you sleep':hr<11?'good morning, it\'s still warm':hr<16?'good afternoon, fresh from the oven':hr<21?'good evening, save room for cake':'tomorrow\'s dough is resting';
+const SPC=['#C8385A','#F2C14E','#9DB17C','#7FB7D9','#F6A5B5','#fff'];
+const isp=$('#isp');if(isp&&document.documentElement.classList.contains('intro'))for(let i=0;i<26;i++){const e=document.createElement('i');const a=Math.random()*6.28,d=70+Math.random()*130;e.style.cssText='background:'+SPC[i%5]+';--x:'+Math.cos(a)*d+'px;--y:'+Math.sin(a)*d+'px;--r:'+(Math.random()*500-250)+'deg;animation-delay:'+(1.7+Math.random()*.2)+'s';isp.parentNode.appendChild(e)}
+function burst(x,y,n){if(RM)return;for(let i=0;i<n;i++){const e=document.createElement('span');e.className='spr';const a=Math.random()*6.28,d=30+Math.random()*70;e.style.cssText='left:'+x+'px;top:'+y+'px;background:'+SPC[i%SPC.length]+';--x:'+Math.cos(a)*d+'px;--y:'+(Math.sin(a)*d+30)+'px;--r:'+(Math.random()*600-300)+'deg';document.body.appendChild(e);setTimeout(()=>e.remove(),950)}}
+addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('input,#strip,#cake'))return;burst(e.clientX,e.clientY,7)},{passive:true});
+/* videos */
+const hv=$('#hv');hv.src='https://videos.pexels.com/video-files/4056710/4056710-'+(SM?'sd_960_540_30fps':'hd_1280_720_30fps')+'.mp4';
+const fv=$('#fv');
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src&&v===fv)v.src='https://videos.pexels.com/video-files/5951652/5951652-'+(SM?'sd_960_506_30fps':'hd_1366_720_30fps')+'.mp4';const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.05});vo.observe(hv);vo.observe(fv);
+/* flour dust */
+const du=$('#dust');if(du&&!RM)for(let i=0;i<(SM?10:22);i++){const e=document.createElement('i');const z=2+Math.random()*4;e.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(9+Math.random()*12)+'s;animation-delay:'+(-Math.random()*20)+'s';du.appendChild(e)}
+/* reveal + progress */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const pr=$('#prog');let tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;pr.style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')'})},{passive:true});
+/* today's bake (sample schedule, follows the visitor's clock) */
+const BAKES=[['Butter croissants','Three days of folding, one bite to finish.',7.5,'₹120','30403209/pexels-photo-30403209/free-photo-of-close-up-of-freshly-baked-croissants-in-bakery-display.jpeg'],
+['Country sourdough','48-hour ferment, blistered crust.',8,'₹260','36202913/pexels-photo-36202913/free-photo-of-freshly-baked-sourdough-bread-on-cutting-board.jpeg'],
+['Cinnamon rolls','Soft centre, brown-butter glaze.',9,'₹140','5662362/pexels-photo-5662362.jpeg'],
+['Jam sandwich cookies','Buttery shortbread, raspberry middle.',10.5,'₹60','40687778/pexels-photo-40687778.jpeg'],
+['Swirl cupcakes','Baked in small trays so they stay soft.',12,'₹90','4981623/pexels-photo-4981623.jpeg'],
+['Seeded loaves','The afternoon bake, for tomorrow\'s toast.',15,'₹220','8633662/pexels-photo-8633662.jpeg']];
+const fmt=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return ((H+11)%12+1)+':'+String(M).padStart(2,'0')+(H<12?' am':' pm')};
+function today(){const n=new Date(),now=n.getHours()+n.getMinutes()/60;$('#clk').textContent=fmt(now);
+ let next=null;$('#bakes').innerHTML=BAKES.map((b,i)=>{const d=now-b[2];let c,t;if(d<0){c='soon';t='Out at '+fmt(b[2]);if(!next)next=b}else if(d<3){c='fresh';t='Fresh now'}else{c='gone';t='Baked at '+fmt(b[2])}
+  return '<article class="bake rv in '+(c==='fresh'?'isfresh':'')+'"><div class="ph"><img src="'+PX(b[4],640)+'" alt="'+b[0]+'" loading="lazy"><span class="tag '+c+'">'+t+'</span><span class="steam"><b></b><b></b><b></b></span></div><div class="tx"><div><h3>'+b[0]+'</h3><p>'+b[1]+'</p></div><span class="pr">'+b[3]+'</span></div></article>'}).join('');
+ const fresh=BAKES.filter(b=>now-b[2]>=0&&now-b[2]<3);
+ if(fresh.length){$('#ovT').textContent=fresh[fresh.length-1][0]+' are fresh right now'}else if(next){const m=Math.round((next[2]-now)*60);$('#ovT').textContent=next[0]+' out at '+fmt(next[2])+' · in '+(m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+' min')}else{$('#ovT').textContent='Ovens are resting · first bake at '+fmt(BAKES[0][2])}
+ tilt()}
+function tilt(){if(!HOV||RM)return;$$('.bake').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform='perspective(900px) translateY(-6px) rotateX('+((.5-y)*6)+'deg) rotateY('+((x-.5)*7)+'deg)'};c.onpointerleave=()=>c.style.transform=''})}
+today();setInterval(today,60000);
+/* ---------- cake builder ---------- */
+const SIZES=[['6 inch','serves 8',1200,1],['8 inch','serves 14',1800,1],['Two tier','serves 30',4200,2]];
+const SPONGE=[['Vanilla bean','#F3DFA9',0],['Dark chocolate','#5A3421',150],['Red velvet','#B23A48',200],['Lemon','#F6E27A',100]];
+const FROST=[['Cream','#FFF6E6'],['Blush','#F6C9CF'],['Pistachio','#C9DBA9'],['Sky','#BCD9EE'],['Cocoa','#6B4330'],['Lilac','#D9C8EE']];
+const FIN=[['Smooth',0],['Chocolate drip',250],['Rosettes',300]];
+const TOPS=[['Berries',200],['Sprinkles',80],['Macarons',350],['Candles',50],['Gold flakes',150]];
+const S={size:1,sponge:2,frost:0,fin:1,tops:new Set([0,3]),msg:''};
+const chips=(el,arr,key,multi,swatch)=>{el.innerHTML='';arr.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.className=swatch?'sw':'chip';if(swatch){b.style.background=a[1];b.title=a[0];b.setAttribute('aria-label',a[0])}else b.innerHTML=(key==='sponge'?'<i style="background:'+a[1]+'"></i>':'')+a[0]+(key==='size'?' <small style="opacity:.6;font-weight:500">'+a[1]+'</small>':'');
+ b.onclick=e=>{if(multi){S.tops.has(i)?S.tops.delete(i):S.tops.add(i)}else S[key]=i;sync();burst(e.clientX,e.clientY,5)};el.appendChild(b)})};
+chips($('#oSize'),SIZES,'size');chips($('#oSponge'),SPONGE,'sponge');chips($('#oFrost'),FROST,'frost',false,true);chips($('#oFinish'),FIN,'fin');chips($('#oTop'),TOPS,'tops',true);
+const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.max(0,Math.min(255,r+k));g=Math.max(0,Math.min(255,g+k));b=Math.max(0,Math.min(255,b+k));return 'rgb('+r+','+g+','+b+')'};
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function tier(cx,by,w,h,fc,sp,fin,slice){const ry=w*.13,x0=cx-w/2,x1=cx+w/2,ty=by-h;let o='';
+ o+='<path d="M'+x0+' '+ty+'V'+by+'A'+w/2+' '+ry+' 0 0 0 '+x1+' '+by+'V'+ty+'Z" fill="'+fc+'"/>';
+ o+='<path d="M'+x0+' '+ty+'V'+by+'A'+w/2+' '+ry+' 0 0 0 '+x1+' '+by+'V'+ty+'Z" fill="url(#shade)"/>';
+ if(slice){const sx=cx+w*.12,sw=w*.3;o+='<path d="M'+sx+' '+(ty+ry*.9)+'L'+(sx+sw)+' '+(ty+ry*.55)+'V'+(by+ry*.62)+'L'+sx+' '+(by+ry*.95)+'Z" fill="'+sp+'"/>';
+  for(let k=1;k<=2;k++){const yy=ty+ry*.8+(h)*k/3;o+='<path d="M'+sx+' '+yy+'L'+(sx+sw)+' '+(yy-ry*.35)+'" stroke="'+shade(fc,10)+'" stroke-width="6" stroke-linecap="round"/>'}
+  o+='<path d="M'+sx+' '+(ty+ry*.9)+'V'+(by+ry*.95)+'" stroke="rgba(0,0,0,.18)" stroke-width="2"/>'}
+ o+='<ellipse cx="'+cx+'" cy="'+ty+'" rx="'+w/2+'" ry="'+ry+'" fill="'+shade(fc,14)+'"/>';
+ if(fin===1){const dc=fc==='#6B4330'?'#FFF6E6':'#4A2A1A';let d='M'+x0+' '+ty;const n=Math.round(w/22);for(let i=0;i<n;i++){const xa=x0+w*i/n,xb=x0+w*(i+1)/n,xm=(xa+xb)/2,t=(xm-cx)/(w/2),edge=ty+ry*Math.sqrt(Math.max(0,1-t*t)),len=10+rnd()*34;d+='L'+xa+' '+(ty+ry*Math.sqrt(Math.max(0,1-Math.pow((xa-cx)/(w/2),2))))+'Q'+xa+' '+(edge+len)+' '+xm+' '+(edge+len)+'Q'+xb+' '+(edge+len)+' '+xb+' '+(ty+ry*Math.sqrt(Math.max(0,1-Math.pow((xb-cx)/(w/2),2))))}
+  d+='L'+x1+' '+ty+'A'+w/2+' '+ry+' 0 0 0 '+x0+' '+ty+'Z';o+='<path d="'+d+'" fill="'+dc+'"/><ellipse cx="'+cx+'" cy="'+ty+'" rx="'+(w/2)+'" ry="'+ry+'" fill="'+dc+'"/><ellipse cx="'+(cx-w*.12)+'" cy="'+(ty-ry*.2)+'" rx="'+w*.22+'" ry="'+ry*.3+'" fill="rgba(255,255,255,.18)"/>'}
+ if(fin===2){const n=Math.round(w/17);for(let i=0;i<n;i++){const a=Math.PI*i/(n-1),x=cx-Math.cos(a)*(w/2-8),y=ty+Math.sin(a)*(ry-3);o+='<g transform="translate('+x+' '+y+')"><circle r="9" fill="'+shade(fc,-14)+'"/><path d="M-5 0a5 5 0 1 1 5 5a3 3 0 1 1-3-3" fill="none" stroke="'+shade(fc,20)+'" stroke-width="1.6"/></g>'}
+  for(let i=0;i<Math.round(w/20);i++){const x=x0+10+i*((w-20)/(Math.round(w/20)-1)),t=(x-cx)/(w/2),y=by+ry*Math.sqrt(Math.max(0,1-t*t))-4;o+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+shade(fc,-10)+'"/>'}}
+ return {svg:o,ty,ry,w,cx}}
+function render(){seed=11+S.size*3+S.fin;const fc=FROST[S.frost][1],sp=SPONGE[S.sponge][1],two=SIZES[S.size][3]===2;let o='',top;
+ if(two){const a=tier(200,366,250,104,fc,sp,S.fin,true);o+=a.svg;top=tier(200,a.ty+4,160,92,fc,sp,S.fin,false);o+=top.svg}
+ else{top=tier(200,366,S.size===0?180:226,S.size===0?112:124,fc,sp,S.fin,true);o+=top.svg}
+ const {ty,ry,w,cx}=top;
+ if(S.tops.has(1)){for(let i=0;i<46;i++){const x=cx-w/2+8+rnd()*(w-16),y=ty+ry+6+rnd()*(two?170:90);o+='<rect x="'+x+'" y="'+y+'" width="8" height="3" rx="1.5" fill="'+SPC[i%5]+'" transform="rotate('+(rnd()*180)+' '+x+' '+y+')"/>'}}
+ if(S.tops.has(4)){for(let i=0;i<9;i++){const x=cx-w/2+14+rnd()*(w-28),y=ty+ry+10+rnd()*60;o+='<path d="M'+x+' '+y+'l6-3 3 5-5 4z" fill="#E7B84B" stroke="#F8E3A0" stroke-width=".6"/>'}}
+ if(S.tops.has(2)){[[-.32,'#F6A5B5'],[.3,'#C9DBA9'],[0,'#F3DFA9']].forEach((m,i)=>{const x=cx+m[0]*w,y=ty-4+(i===2?-6:2);o+='<g transform="translate('+x+' '+y+') rotate('+(m[0]*40)+')"><ellipse rx="17" ry="9" fill="'+m[1]+'"/><rect x="-16" y="-2" width="32" height="5" rx="2" fill="#fff" opacity=".9"/><ellipse cy="-4" rx="16" ry="7" fill="'+shade(m[1].startsWith('#')?m[1]:'#F6A5B5',10)+'"/></g>'})}
+ if(S.tops.has(0)){for(let i=0;i<9;i++){const a=Math.PI*2*i/9,x=cx+Math.cos(a)*w*.27,y=ty-3+Math.sin(a)*ry*.5,red=i%3!==1;o+=red?'<g transform="translate('+x+' '+y+')"><path d="M0 9c-9-4-9-14 0-15 9 1 9 11 0 15Z" fill="#D2334F"/><path d="M-4-6l4-4 4 4" stroke="#5E8D3A" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="-2" cy="1" r=".8" fill="#FFE1A8"/><circle cx="2.4" cy="3" r=".8" fill="#FFE1A8"/></g>':'<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="#3F4C8C"/><circle cx="'+(x-1.5)+'" cy="'+(y-2)+'" r="1.6" fill="#8D9BD6"/>'}}
+ if(S.tops.has(3)){const n=two?3:4;for(let i=0;i<n;i++){const x=cx+(i-(n-1)/2)*24,y=ty-6;o+='<rect x="'+(x-3)+'" y="'+(y-44)+'" width="6" height="46" rx="3" fill="'+['#F6A5B5','#7FB7D9','#F2C14E','#9DB17C'][i%4]+'"/><path d="M'+(x-3)+' '+(y-34)+'l6-6m-6 16l6-6m-6 16l6-6" stroke="#fff" stroke-width="1.6" opacity=".8"/><ellipse class="flame" cx="'+x+'" cy="'+(y-52)+'" rx="5" ry="9" fill="url(#fl)" style="transform-box:fill-box;animation-delay:'+(i*.11)+'s"/>'}}
+ if(S.msg){const dark=['#6B4330'].includes(fc);const yy=two?318:(S.size===0?318:316);const fs=Math.min(30,Math.max(15,(two?220:w-70)*1.9/Math.max(6,S.msg.length)));o+='<text x="'+(two?150:cx-w*.14)+'" y="'+yy+'" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="'+fs+'" fill="'+(dark?'#FFF6E6':'#7A2238')+'">'+S.msg.replace(/[<&>]/g,'')+'</text>'}
+ const gEl=$('#cakeG');gEl.innerHTML=o;gEl.classList.add('bump');setTimeout(()=>gEl.classList.remove('bump'),260)}
+function price(){return SIZES[S.size][2]+SPONGE[S.sponge][2]*(SIZES[S.size][3])+FIN[S.fin][1]+[...S.tops].reduce((a,i)=>a+TOPS[i][1],0)}
+function cakeLine(){return SIZES[S.size][0]+' '+SPONGE[S.sponge][0].toLowerCase()+' cake, '+FROST[S.frost][0].toLowerCase()+' frosting, '+FIN[S.fin][0].toLowerCase()+(S.tops.size?', with '+[...S.tops].sort().map(i=>TOPS[i][0].toLowerCase()).join(', '):'')+(S.msg?'. Message: "'+S.msg+'"':'')}
+let touched=false;
+function sync(){const set=(sel,idx,multi)=>$$(sel+' > *').forEach((b,i)=>b.classList.toggle('on',multi?S.tops.has(i):i===idx));
+ set('#oSize',S.size);set('#oSponge',S.sponge);set('#oFrost',S.frost);set('#oFinish',S.fin);set('#oTop',0,true);
+ render();$('#sT').textContent=SIZES[S.size][0]+' '+SPONGE[S.sponge][0];$('#sD').textContent=FROST[S.frost][0]+' frosting · '+FIN[S.fin][0]+' · '+SIZES[S.size][1];$('#sP').textContent='₹'+price().toLocaleString('en-IN');
+ $('#chipC').style.background=FROST[S.frost][1];upd()}
+$('#oMsg').addEventListener('input',e=>{S.msg=e.target.value.trim();touched=true;sync()});
+['#oSize','#oSponge','#oFrost','#oFinish','#oTop'].forEach(s=>$(s).addEventListener('click',()=>{touched=true;upd()}));
+$('#surprise').onclick=e=>{S.size=Math.floor(Math.random()*3);S.sponge=Math.floor(Math.random()*4);S.frost=Math.floor(Math.random()*6);S.fin=Math.floor(Math.random()*3);S.tops=new Set([0,1,2,3,4].filter(()=>Math.random()>.5));touched=true;sync();const r=$('#cake').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.4,26)};
+$('#cake').addEventListener('click',e=>{burst(e.clientX,e.clientY,30);const gEl=$('#cakeG');gEl.classList.add('bump');setTimeout(()=>gEl.classList.remove('bump'),260)});
+/* ---------- order ---------- */
+const ITEMS=['Sourdough loaf','Box of 4 croissants','Cinnamon rolls (4)','Cookie box (6)'];const picked=new Set();let day=null,time=null;
+ITEMS.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.onclick=()=>{picked.has(i)?picked.delete(i):picked.add(i);b.classList.toggle('on');upd()};$('#oItems').appendChild(b)});
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let added=0;for(let i=1;added<5&&i<12;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()===1)continue;added++;const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()];b.onclick=()=>{day=b.textContent;$$('#oDay .chip').forEach(x=>x.classList.toggle('on',x===b));upd()};$('#oDay').appendChild(b)}
+['8:00 am','9:30 am','11:00 am','12:30 pm','1:30 pm'].forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.onclick=()=>{time=t;$$('#oTime .chip').forEach(x=>x.classList.toggle('on',x===b));upd()};$('#oTime').appendChild(b)});
+$('#oName').addEventListener('input',upd);
+let inOrder=false;new IntersectionObserver(e=>{inOrder=e[0].isIntersecting;chip()},{threshold:.1}).observe($('#order'));
+function chip(){const c=$('#chip');$('#chipT').textContent=SIZES[S.size][0]+' '+SPONGE[S.sponge][0]+(day?' · '+day:'')+(time?' · '+time:'');c.classList.toggle('on',touched&&!inOrder)}
+function upd(){const lines=[];if(touched)lines.push('• '+cakeLine()+' (est. ₹'+price().toLocaleString('en-IN')+')');[...picked].sort().forEach(i=>lines.push('• '+ITEMS[i]));
+ const t='Hi Honeycrumb! I\'d like to order:\n'+(lines.length?lines.join('\n'):'• (build a cake above or pick from the counter)')+'\nPickup: '+(day||'any day')+(time?', '+time:'')+'\nName: '+($('#oName').value.trim()||'—');
+ $('#msg').textContent=t;$('#wa').href='https://wa.me/?text='+encodeURIComponent(t);chip()}
+/* counter strip */
+const STRIP=[['18613262/pexels-photo-18613262.jpeg','berries on top'],['30403209/pexels-photo-30403209/free-photo-of-close-up-of-freshly-baked-croissants-in-bakery-display.jpeg','still warm'],['33597711/pexels-photo-33597711/free-photo-of-various-homemade-cookies-displayed-on-trays.jpeg','cookie trays'],['4981623/pexels-photo-4981623.jpeg','swirls for days'],['36202913/pexels-photo-36202913/free-photo-of-freshly-baked-sourdough-bread-on-cutting-board.jpeg','that crust'],['5662362/pexels-photo-5662362.jpeg','sunday rolls'],['8633662/pexels-photo-8633662.jpeg','the bread wall'],['40687778/pexels-photo-40687778.jpeg','jam hearts']];
+const st=$('#strip');st.innerHTML=STRIP.map((s,i)=>'<figure style="--r:'+([-3,2,-1.5,3,-2.5,1.5,-2,2.5][i])+'deg"><img src="'+PX(s[0],600)+'" alt="'+s[1]+'" loading="lazy"><figcaption>'+s[1]+'</figcaption></figure>').join('');
+let dn=false,sx=0,sl=0;st.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;sl=st.scrollLeft;st.classList.add('drag');st.setPointerCapture(e.pointerId)});
+st.addEventListener('pointermove',e=>{if(dn)st.scrollLeft=sl-(e.clientX-sx)});const end=()=>{dn=false;st.classList.remove('drag')};st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
+/* magnetic buttons */
+if(HOV&&!RM)$$('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.16)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)'});b.addEventListener('pointerleave',()=>b.style.transform='')});
+$('#bye').textContent=hr<11?'see you at the counter this morning':hr<16?'see you at the counter':'see you tomorrow, bright and early';
+const T=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'Your cake is waiting · Honeycrumb':T});
+sync();$$('.rv').forEach(e=>io.observe(e));
+})();
+</script>
+</body></html>
