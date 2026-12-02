@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · Tribute</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,SER='Cormorant Garamond',SAN='Manrope';
+const INK='#0E1420',INK2='#18202F',GOLD='#D8B26E',GOLD2='#F1DDB0',IVORY='#F5EFE4',MUT='#A9B0BC',PAPER='#F6F1E7',DARK='#1B1712';
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(c,sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function wrap(c,t,x,y,mw,lh,align='left'){const words=t.split(' ');let line='',lines=[];for(const w of words){const tt=line?line+' '+w:w;if(c.measureText(tt).width>mw&&line){lines.push(line);line=w}else line=tt}lines.push(line);c.textAlign=align;lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));c.textAlign='left';return y+lines.length*lh}
+function gold(c,x,w){const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'#F4E2B8');g.addColorStop(.5,GOLD);g.addColorStop(1,'#A9864A');return g}
+function grain(c,a){const id=c.getImageData(0,0,W,H),d=id.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*a;d[i]+=n;d[i+1]+=n;d[i+2]+=n}c.putImageData(id,0,0)}
+function dark(c){c.fillStyle=INK;c.fillRect(0,0,W,H);const g=c.createRadialGradient(W*.5,H*.32,0,W*.5,H*.32,900);g.addColorStop(0,'rgba(60,72,98,.55)');g.addColorStop(1,'rgba(14,20,32,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.strokeStyle='rgba(216,178,110,.35)';c.lineWidth=2;rr(c,40,40,W-80,H-80,6);c.stroke();c.strokeStyle='rgba(216,178,110,.15)';rr(c,56,56,W-112,H-112,4);c.stroke()}
+function paper(c){c.fillStyle=PAPER;c.fillRect(0,0,W,H);const g=c.createRadialGradient(W*.5,H*.4,0,W*.5,H*.4,950);g.addColorStop(0,'rgba(255,255,255,.7)');g.addColorStop(1,'rgba(220,205,180,.35)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.strokeStyle='rgba(169,134,74,.45)';c.lineWidth=2;rr(c,40,40,W-80,H-80,6);c.stroke()}
+function head(c,light,i,n=7){font(c,18,SAN,800);c.fillStyle=light?'rgba(27,23,18,.55)':'rgba(245,239,228,.55)';c.letterSpacing='6px';c.fillText('IN MEMORY · WARREN BUFFETT',96,120);c.textAlign='right';c.fillText(`${i+1} / ${n}`,W-96,120);c.textAlign='left';c.letterSpacing='0px'}
+function foot(c,light){font(c,18,SAN,700);c.fillStyle=light?'rgba(27,23,18,.45)':'rgba(245,239,228,.45)';c.letterSpacing='5px';c.textAlign='center';c.fillText('FIRSTGLANCE STUDIO',W/2,H-92);c.textAlign='left';c.letterSpacing='0px'}
+function rule(c,x,y,w){c.fillStyle=gold(c,x,w);c.fillRect(x,y,w,3)}
+function lesson(c,i,light,{num,title,fact,lessonT}){light?paper(c):dark(c);head(c,light,i);
+ font(c,240,SER,500,true);c.fillStyle=light?'rgba(169,134,74,.22)':'rgba(216,178,110,.16)';c.fillText(num,80,420);
+ font(c,22,SAN,800);c.fillStyle=light?'#8A6A33':GOLD;c.letterSpacing='6px';c.fillText('LESSON '+num,100,330);c.letterSpacing='0px';
+ font(c,86,SER,500);c.fillStyle=light?DARK:IVORY;let y=wrap(c,title,100,450,880,92);
+ rule(c,100,y+10,120);font(c,32,SAN,400);c.fillStyle=light?'#5B5346':'#C7CDD6';y=wrap(c,fact,100,y+90,860,48);
+ c.fillStyle=light?'rgba(169,134,74,.12)':'rgba(216,178,110,.1)';rr(c,100,y+40,880,220,20);c.fill();
+ font(c,20,SAN,800);c.fillStyle=light?'#8A6A33':GOLD;c.letterSpacing='5px';c.fillText('FOR SMALL BUSINESSES',136,y+95);c.letterSpacing='0px';
+ font(c,40,SER,500,true);c.fillStyle=light?DARK:IVORY;wrap(c,lessonT,136,y+155,800,50);foot(c,light)}
+const slides=[
+c=>{dark(c);font(c,20,SAN,800);c.fillStyle=GOLD;c.letterSpacing='8px';c.textAlign='center';c.fillText('IN MEMORY',W/2,300);c.letterSpacing='0px';
+ font(c,140,SER,500);c.fillStyle=IVORY;c.fillText('Warren',W/2,470);c.fillText('Buffett',W/2,610);
+ font(c,44,SER,400,true);c.fillStyle=gold(c,W/2-150,300);c.fillText('1930 – 2026',W/2,700);rule(c,W/2-60,750,120);
+ font(c,46,SER,400,true);c.fillStyle='#DCD3C3';wrap(c,'He taught the world that patience compounds, and that trust is the greatest asset of all.',W/2,860,820,62,'center');
+ font(c,26,SAN,600);c.fillStyle=MUT;c.textAlign='center';c.fillText('5 lessons every small business can carry forward →',W/2,1110);c.textAlign='left';foot(c)},
+c=>lesson(c,1,true,{num:'1',title:'Trust is built in plain sight.',fact:'He lived in the same Omaha house he bought in 1958, long after becoming one of the richest people on earth.',lessonT:'Be the same business online that you are in person. Honest, consistent, easy to trust.'}),
+c=>{dark(c);head(c,false,2);font(c,22,SAN,800);c.fillStyle=GOLD;c.letterSpacing='6px';c.fillText('LESSON 2',100,330);c.letterSpacing='0px';
+ font(c,300,SER,500);c.fillStyle='rgba(216,178,110,.22)';c.fillText('“',80,560);
+ font(c,92,SER,500,true);c.fillStyle=IVORY;c.fillText('Price is what you pay.',100,560);c.fillStyle=gold(c,100,800);c.fillText('Value is what you get.',100,665);
+ font(c,28,SAN,600);c.fillStyle=MUT;c.fillText('— Warren Buffett, 2008 letter to shareholders',100,740);
+ c.fillStyle='rgba(216,178,110,.1)';rr(c,100,820,880,250,20);c.fill();font(c,20,SAN,800);c.fillStyle=GOLD;c.letterSpacing='5px';c.fillText('FOR SMALL BUSINESSES',136,875);c.letterSpacing='0px';
+ font(c,40,SER,500,true);c.fillStyle=IVORY;wrap(c,'Show your value before your price: your work, your care, the people you’ve helped.',136,940,800,52);foot(c)},
+c=>lesson(c,3,true,{num:'3',title:'Reputation compounds.',fact:'He believed a reputation takes decades to build and moments to lose, and guarded his like his most valuable asset.',lessonT:'Every review, every reply, every first impression adds up. Look after each one.'}),
+c=>lesson(c,4,false,{num:'4',title:'Know your circle of competence.',fact:'He invested only in businesses he truly understood, and happily passed on everything else.',lessonT:'Do what you do best. Let the right people handle the rest.'}),
+c=>lesson(c,5,true,{num:'5',title:'Success means more when shared.',fact:'He pledged to give away 99% of his fortune, one of the largest acts of giving in history.',lessonT:'Grow something that lifts your community: your team, your clients, your town.'}),
+c=>{dark(c);head(c,false,6);c.textAlign='center';font(c,22,SAN,800);c.fillStyle=GOLD;c.letterSpacing='8px';c.fillText('THANK YOU, MR. BUFFETT',W/2,360);c.letterSpacing='0px';
+ font(c,104,SER,500);c.fillStyle=IVORY;c.fillText('Invest in',W/2,520);font(c,104,SER,500,true);c.fillStyle=gold(c,W/2-300,600);c.fillText('what lasts.',W/2,630);rule(c,W/2-60,690,120);
+ font(c,34,SAN,400);c.fillStyle='#C7CDD6';wrap(c,'To every salon, clinic, café and maker building something people trust: keep going. Patience compounds.',W/2,790,820,50,'center');c.textAlign='center';
+ font(c,30,SER,500,true);c.fillStyle=GOLD2;c.fillText('With respect, FirstGlance Studio',W/2,1060);
+ font(c,22,SAN,600);c.fillStyle=MUT;c.fillText('Websites for small businesses · @firstglance.studio',W/2,1110);c.textAlign='left';foot(c)}
+];
+(async()=>{for(const f of ['500 40px "Cormorant Garamond"','italic 400 40px "Cormorant Garamond"','italic 500 40px "Cormorant Garamond"','400 40px "Cormorant Garamond"','400 40px "Manrope"','600 40px "Manrope"','700 40px "Manrope"','800 40px "Manrope"'])await document.fonts.load(f);
+ const files=[];for(let i=0;i<slides.length;i++){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);grain(c,10);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e});
+</script></body></html>
