@@ -7,6 +7,7 @@
 <title>Focus &amp; Forever · Website concept by FirstGlance Studio</title>
 <meta name="description" content="Wedding photography and cinematic films in Kathmandu. A website concept by FirstGlance Studio.">
 <meta name="theme-color" content="#0E0B0A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E0B0A'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23C8A26B' stroke-width='3'/%3E%3Cpath d='M32 13l9 16M51 32H33M41 48l-9-16M32 51l-9-16M13 32h18M23 16l9 16' stroke='%23E7CFA0' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='52' cy='12' r='5' fill='%23C0362C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com"><link rel="preconnect" href="https://videos.pexels.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
@@ -265,6 +266,59 @@ body{--look:saturate(1)}
 .vt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shubh{font-size:22px;color:var(--gold);letter-spacing:.2em;margin-bottom:14px}
 @media(max-width:600px){.hud .shoot{font-size:10px;left:auto;right:36px;transform:none}#tray{top:150px;right:10px}.pol{width:86px;padding:5px 5px 2px}.pol span{font-size:14px}.pol+.pol{margin-bottom:-64px}.hand{font-size:24px}}
+
+/* ===== tickets ===== */
+.sub2{color:var(--muted);max-width:520px;margin-top:16px}
+.reel{position:sticky;top:118px;z-index:3;display:flex;gap:6px;margin-top:36px;padding:14px 10px;background:#050403;border:1px solid #1d1714;border-radius:10px;box-shadow:0 20px 40px -20px #000}
+.reel span{flex:1;min-width:0;height:46px;display:grid;place-items:center;text-align:center;border:1px solid rgba(244,237,227,.14);border-radius:4px;font-family:var(--m);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,237,227,.35);transition:all .45s;line-height:1.2;padding:0 2px}
+.reel span.on{background:var(--gold);color:var(--ink);border-color:var(--gold2);box-shadow:0 0 24px rgba(200,162,107,.45)}
+.tix{display:grid;gap:22px;margin-top:26px}
+.tk{position:relative;display:grid;color:var(--ink);background:linear-gradient(100deg,#EBD6AC,#C8A26B);border-radius:18px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tk:hover{transform:translateY(-6px) rotate(-.4deg)}
+.tk.pl{background:linear-gradient(100deg,#F6F1E9,#CFCAC2)}
+.tk.lx{background:linear-gradient(100deg,#2c2117,#0f0b09);color:var(--ivory);box-shadow:inset 0 0 0 1px rgba(200,162,107,.6)}
+.tk::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.4) 50%,transparent 60%);transform:translateX(-120%);transition:transform .9s;pointer-events:none}
+.tk:hover::after{transform:translateX(120%)}
+.tk-main{padding:26px 28px;display:grid;gap:14px 30px;align-items:center}
+.tk .tag{font-family:var(--m);font-size:11px;letter-spacing:.24em;opacity:.75}
+.tk h3{font-size:clamp(38px,4.4vw,56px);margin-top:6px}
+.tk ul{list-style:none;display:grid;gap:8px;font-size:15px}
+.tk li::before{content:"✦";margin-right:10px;opacity:.6}
+.tk .pr{font-family:var(--d);font-size:34px;white-space:nowrap}
+.tk .pr small{display:block;font-family:var(--m);font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.65}
+.tk-stub{padding:22px 24px;border-top:2px dashed rgba(14,11,10,.4);display:grid;gap:10px;align-content:center;justify-items:start}
+.tk.lx .tk-stub{border-color:rgba(200,162,107,.5)}
+.tk .bars{width:100%;height:34px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px,currentColor 5px 9px,transparent 9px 11px,currentColor 11px 12px,transparent 12px 16px);opacity:.8}
+.tk .no{font-family:var(--m);font-size:10px;letter-spacing:.16em;opacity:.75}
+.tk .btn{width:100%;justify-content:center;background:var(--ink);color:var(--ivory);padding:13px 18px}
+.tk.lx .btn{background:var(--gold);color:var(--ink)}
+@media(min-width:900px){
+ .tk{grid-template-columns:1fr 250px;-webkit-mask:radial-gradient(circle 13px at calc(100% - 250px) 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 13px at calc(100% - 250px) 100%,transparent 97%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 13px at calc(100% - 250px) 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 13px at calc(100% - 250px) 100%,transparent 97%,#000) bottom/100% 51% no-repeat}
+ .tk-main{grid-template-columns:minmax(230px,.8fr) 1.2fr auto}
+ .tk-stub{border-top:0;border-left:2px dashed rgba(14,11,10,.4)}
+}
+/* ===== slate ===== */
+.sw{display:inline-block;margin-left:12px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ivory);letter-spacing:.1em;transition:all .4s}
+.sw.done{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.bigday{display:flex;align-items:center;gap:16px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px dashed var(--line);perspective:400px}
+.bigday b{font-family:var(--d);font-weight:400;font-size:84px;line-height:.9;color:var(--gold2);min-width:1.1em;text-align:center}
+.bigday span{font-family:var(--m);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.7}
+.bigday.flip b{animation:flip .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes flip{from{transform:rotateX(-90deg);opacity:0}}
+.clap{position:relative;margin:26px 0 8px;padding-top:30px}
+.cl-arm,.cl-base{height:26px;border-radius:4px;background:repeating-linear-gradient(-55deg,#F4EDE3 0 22px,#141110 22px 44px);border:1px solid #000}
+.cl-arm{position:absolute;left:0;right:0;top:4px;z-index:2;transform-origin:8px 100%;transform:rotate(-5deg)}
+.clap.go .cl-arm{animation:clack .75s}
+@keyframes clack{0%{transform:rotate(-5deg)}30%{transform:rotate(-11deg)}45%,70%{transform:rotate(0)}100%{transform:rotate(-5deg)}}
+.cl-body{background:#121010;border:2px solid #2a2420;border-top:0;border-radius:0 0 10px 10px}
+.cl-row{display:grid;grid-template-columns:1fr;border-top:1px solid #2a2420}
+.cl-row.two{grid-template-columns:1fr 1fr}.cl-row.three{grid-template-columns:1.4fr .8fr .8fr}
+.cl-row span{padding:8px 12px 6px;border-left:1px solid #2a2420;min-width:0}.cl-row span:first-child{border-left:0}
+.cl-row i{display:block;font-style:normal;font-family:var(--m);font-size:9px;letter-spacing:.24em;color:var(--muted)}
+.cl-row b{display:block;font-family:"Caveat",cursive;font-weight:500;font-size:26px;line-height:1.15;color:#f6f1e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-row b.w{animation:wr .5s ease-out}
+@keyframes wr{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(max-width:600px){.reel span{font-size:8px;height:40px}.bigday b{font-size:64px}.cl-row b{font-size:22px}.sw{margin:8px 0 0;display:table}}
 @media(max-width:600px){
  .logo{font-size:21px;white-space:nowrap}
  nav.top .wrap{height:62px}
@@ -365,19 +419,31 @@ body{--look:saturate(1)}
 </div></section>
 
 <section id="packages"><div class="wrap">
-  <div class="rv"><p class="ey">Packages</p><h2>Clear prices,<br><em>so you can plan with confidence.</em></h2></div>
-  <div class="pk">
-    <div class="pc rv"><span class="tag">🥇 GOLD</span><h3>Essential</h3><div class="pr">NPR 75,000<small>starting</small></div><ul><li>Essential wedding photography</li><li>Cinematic wedding videography</li><li>Your main wedding celebration</li></ul><a class="btn btn-o" href="#date" data-pk="Gold">Choose Gold</a></div>
-    <div class="pc rv"><span class="tag">💎 PLATINUM</span><h3>Multi-event</h3><div class="pr">NPR 2,50,000<small>starting</small></div><ul><li>Multi-event photography</li><li>Cinematic wedding films</li><li>Special moments across your celebrations</li></ul><a class="btn btn-o" href="#date" data-pk="Platinum">Choose Platinum</a></div>
-    <div class="pc lux rv"><span class="tag">👑 LUXURY</span><h3>The complete story</h3><div class="pr">NPR 5,00,000<small>starting</small></div><ul><li>Bride's and groom's sides covered</li><li>Cinematic wedding videography</li><li>Comprehensive coverage of every moment</li></ul><a class="btn btn-g" href="#date" data-pk="Luxury">Choose Luxury</a></div>
+  <div class="rv"><p class="ey">Packages</p><h2>Three tickets<br><em>to your own film.</em></h2><p class="sub2">Clear prices, so you can plan with confidence. Hover a ticket and watch its coverage light up on the reel.</p></div>
+  <div class="reel rv" id="reel" aria-hidden="true"><span>Wedding day</span><span>+ Event</span><span>+ Event</span><span>+ Event</span><span>Bride's side</span><span>Groom's side</span></div>
+  <p class="mono rv" style="color:var(--muted);margin-top:10px;font-size:10px">Illustrative coverage · exact inclusions for each package go here</p>
+  <div class="tix">
+    <article class="tk gd rv" data-cov="1">
+      <div class="tk-main"><div><span class="tag">🥇 GOLD · ADMIT TWO</span><h3>Essential</h3></div><ul><li>Essential wedding photography</li><li>Cinematic wedding videography</li><li>Your main wedding celebration</li></ul><div class="pr">NPR 75,000<small>starting</small></div></div>
+      <div class="tk-stub"><div class="bars" aria-hidden="true"></div><span class="no">No. 01 · ROW ♡ · SEATS 1 &amp; 2</span><a class="btn" href="#date" data-pk="Gold">Choose Gold →</a></div>
+    </article>
+    <article class="tk pl rv" data-cov="2">
+      <div class="tk-main"><div><span class="tag">💎 PLATINUM · ADMIT TWO</span><h3>Multi-event</h3></div><ul><li>Multi-event photography</li><li>Cinematic wedding films</li><li>Special moments across your celebrations</li></ul><div class="pr">NPR 2,50,000<small>starting</small></div></div>
+      <div class="tk-stub"><div class="bars" aria-hidden="true"></div><span class="no">No. 02 · ROW ♡ · SEATS 1 &amp; 2</span><a class="btn" href="#date" data-pk="Platinum">Choose Platinum →</a></div>
+    </article>
+    <article class="tk lx rv" data-cov="3">
+      <div class="tk-main"><div><span class="tag">👑 LUXURY · ADMIT TWO</span><h3>The complete story</h3></div><ul><li>Bride's and groom's sides covered</li><li>Cinematic wedding videography</li><li>Comprehensive coverage of every moment</li></ul><div class="pr">NPR 5,00,000<small>starting</small></div></div>
+      <div class="tk-stub"><div class="bars" aria-hidden="true"></div><span class="no">No. 03 · ROW ♡ · SEATS 1 &amp; 2</span><a class="btn" href="#date" data-pk="Luxury">Choose Luxury →</a></div>
+    </article>
   </div>
-  <div class="always rv"><span>✦ Online gallery</span><span>✦ Colour-graded films</span><span>✦ Pre-wedding consult</span><span>✦ Full inclusions per package go here</span></div>
+  <div class="always rv"><span>✦ Online gallery</span><span>✦ Colour-graded films</span><span>✦ Pre-wedding consult</span></div>
 </div></section>
 
 <section class="date" id="date"><div class="wrap">
-  <div class="rv"><p class="ey">Check your date in 30 seconds</p><h2>The wedding season<br><em>fills up fast.</em></h2></div>
+  <div class="rv"><p class="ey">Check your date in 30 seconds <span class="sw" id="sw">⏱ 0:00</span></p><h2>Lights, camera,<br><em>your date.</em></h2></div>
   <div class="dgrid">
     <div class="panel rv">
+      <div class="bigday" id="bigday"><b>?</b><span>your day<br>goes here</span></div>
       <p class="hand" style="margin-bottom:10px">circle your day ♡</p>
       <div class="cal-h"><button id="pm" aria-label="Previous month">‹</button><b id="mlbl"></b><button id="nm" aria-label="Next month">›</button></div>
       <div class="dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
@@ -386,7 +452,14 @@ body{--look:saturate(1)}
       <div class="status" id="status" hidden><i></i><span id="stxt"></span></div>
     </div>
     <div class="panel rv">
-      <div class="fld" style="margin-top:0"><label>Package</label><div class="chips" id="pkg"><button aria-pressed="false">Gold</button><button aria-pressed="false">Platinum</button><button aria-pressed="false">Luxury</button><button aria-pressed="true">Not sure yet</button></div></div>
+      <div class="clap" id="clap" aria-hidden="true"><div class="cl-arm"></div><div class="cl-base"></div>
+        <div class="cl-body">
+          <div class="cl-row"><span><i>PRODUCTION</i><b id="c-prod">Your names</b></span></div>
+          <div class="cl-row three"><span><i>SCENE</i><b id="c-pk">TBD</b></span><span><i>TAKE</i><b id="c-ev">1</b></span><span><i>ROLL</i><b>F&amp;F</b></span></div>
+          <div class="cl-row two"><span><i>DATE</i><b id="c-date">pick a day</b></span><span><i>LOCATION</i><b id="c-ven">—</b></span></div>
+          <div class="cl-row two"><span><i>DIRECTOR</i><b>Focus &amp; Forever</b></span><span><i>CAMERA</i><b>Photo + Film</b></span></div>
+        </div></div>
+      <div class="fld"><label>Package</label><div class="chips" id="pkg"><button aria-pressed="false">Gold</button><button aria-pressed="false">Platinum</button><button aria-pressed="false">Luxury</button><button aria-pressed="true">Not sure yet</button></div></div>
       <div class="fld"><label>How many events?</label><div class="chips" id="evc"><button aria-pressed="true">Wedding day only</button><button aria-pressed="false">2–3 events</button><button aria-pressed="false">4+ events</button></div></div>
       <div class="fld"><label for="nm1">Your names</label><input id="nm1" placeholder="e.g. Aarati &amp; Rohan"></div>
       <div class="fld"><label for="ven">Venue or city</label><input id="ven" placeholder="e.g. Kathmandu"></div>
@@ -491,7 +564,7 @@ $('#pm').onclick=()=>{const p=new Date(vm.getFullYear(),vm.getMonth()-1,1);if(p>
 ['#pkg','#evc'].forEach(g=>$$(g+' button').forEach(b=>b.onclick=()=>{$$(g+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));compose()}));
 ['#nm1','#ven'].forEach(s=>$(s).addEventListener('input',compose));
 function compose(){const pk=$('#pkg [aria-pressed=true]').textContent,ev=$('#evc [aria-pressed=true]').textContent,nm=$('#nm1').value.trim(),vn=$('#ven').value.trim();
- $('#msg').textContent=`Hi Focus & Forever! ✨\n${nm?`We're ${nm} and we're`:`We're`} getting married${sel?` on ${fmt(sel)}`:''}${vn?` in ${vn}`:''}.\nPackage: ${pk}\nEvents: ${ev}\nAre you available? We'd love to know more 💛`}
+ $('#msg').textContent=`Hi Focus & Forever! ✨\n${nm?`We're ${nm} and we're`:`We're`} getting married${sel?` on ${fmt(sel)}`:''}${vn?` in ${vn}`:''}.\nPackage: ${pk}\nEvents: ${ev}\nAre you available? We'd love to know more 💛`;slate(pk,ev,nm,vn)}
 compose();
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#msg').textContent);$('#copy').textContent='Copied ✓'}catch(e){$('#copy').textContent='Select & copy'}setTimeout(()=>$('#copy').textContent='Copy',2000)};
 $('#send').onclick=async()=>{try{await navigator.clipboard.writeText($('#msg').textContent)}catch(e){}window.open('https://ig.me/m/focusandforeverevents','_blank','noopener')};
@@ -528,6 +601,23 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){const v=$('
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!on){on=true;W=cv.width=sec.offsetWidth;H=cv.height=sec.offsetHeight;if(!P.length)for(let i=0;i<(PHONE?18:42);i++)P.push(mk(Math.random()*H));loop()}else if(!e.isIntersecting)on=false})).observe(sec)})();
 // tab title
 const T0=document.title;document.addEventListener('visibilitychange',()=>document.title=document.hidden?'Come back, the light is perfect ✨':T0);
+
+
+/* ---------- tickets + slate ---------- */
+const COV={1:[0],2:[0,1,2,3],3:[0,1,2,3,4,5]};function cov(n){$$('#reel span').forEach((sp,i)=>{sp.style.transitionDelay=(i*60)+'ms';sp.classList.toggle('on',COV[n].includes(i))})}
+$$('.tk').forEach(t=>{t.addEventListener('mouseenter',()=>cov(t.dataset.cov));t.addEventListener('click',()=>cov(t.dataset.cov))});
+if(!matchMedia('(hover:hover)').matches)$$('.tk').forEach(t=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)cov(t.dataset.cov)}),{threshold:.7}).observe(t));
+function setB(id,v){const el=$(id);if(!el||el.textContent===v)return;el.textContent=v;el.classList.remove('w');void el.offsetWidth;el.classList.add('w')}
+function slate(pk,ev,nm,vn){setB('#c-prod',nm||'Your names');setB('#c-pk',pk==='Not sure yet'?'TBD':pk);setB('#c-ev',ev==='Wedding day only'?'1':ev.replace(' events',''));setB('#c-date',sel?sel.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'pick a day');setB('#c-ven',vn||'—');
+ if(sel){const bd=$('#bigday');if(bd.dataset.d!==String(+sel)){bd.dataset.d=+sel;bd.innerHTML=`<b>${sel.getDate()}</b><span>${sel.toLocaleDateString('en-GB',{weekday:'long'})}<br>${MN[sel.getMonth()]} ${sel.getFullYear()}</span>`;bd.classList.remove('flip');void bd.offsetWidth;bd.classList.add('flip')}}}
+function clack(){try{AC2=AC2||new (window.AudioContext||window.webkitAudioContext)();const t=AC2.currentTime+.3,o=AC2.createOscillator(),g=AC2.createGain();o.type='square';o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(120,t+.05);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(g);g.connect(AC2.destination);o.start(t);o.stop(t+.1)}catch(e){}}
+function doClap(){const c=$('#clap');c.classList.remove('go');void c.offsetWidth;c.classList.add('go');clack()}
+var tStart=0,tDone=false,tInt=0;const sw=$('#sw');
+$('#date').addEventListener('pointerdown',()=>{if(!tStart){tStart=Date.now();tInt=setInterval(()=>{const q=Math.floor((Date.now()-tStart)/1000);sw.textContent='⏱ 0:'+String(Math.min(q,59)).padStart(2,'0')},250)}},true);
+function fin(){if(!tStart||tDone||!sel||!$('#nm1').value.trim())return false;tDone=true;clearInterval(tInt);sw.textContent='✓ Done in '+Math.max(1,Math.round((Date.now()-tStart)/1000))+'s';sw.classList.add('done');return true}
+$('#nm1').addEventListener('change',()=>{if(fin())doClap()});
+['#send','#copy'].forEach(q=>$(q).addEventListener('click',()=>{fin();doClap()}));
+compose();
 
 /* ---------- cursor ---------- */
 const cu=$('#cur');let cx=0,cy=0,mx=0,my=0;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});(function c(){cx+=(mx-cx)*.25;cy+=(my-cy)*.25;cu.style.transform=`translate(${cx-22}px,${cy-16}px)`;requestAnimationFrame(c)})();
