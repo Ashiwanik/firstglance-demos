@@ -34,7 +34,7 @@ section{position:relative;padding:130px 0}
 @keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,2%)}80%{transform:translate(4%,6%)}100%{transform:translate(0,0)}}
 
 /* concept bar */
-.concept{position:relative;z-index:60;background:#1A33C9;color:#fff;font-size:13px;padding:9px 16px;text-align:center;line-height:1.35}.concept b{color:#FFB81C}
+.concept{position:relative;background:#1A33C9;color:#fff;font-size:13px;padding:9px 16px;text-align:center;line-height:1.35}.concept b{color:#FFB81C}
 
 /* intro: aperture */
 #intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#000;transition:opacity .7s .2s}
@@ -60,7 +60,7 @@ nav.top .btn{padding:11px 18px;font-size:12px}
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;padding:0}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,11,10,.55),rgba(14,11,10,.15) 35%,rgba(14,11,10,.35) 65%,var(--ink));}
-.hud{position:absolute;inset:clamp(70px,9vh,96px) clamp(14px,3vw,40px) clamp(40px,8vh,80px);pointer-events:none}
+.hud{position:absolute;inset:clamp(120px,15vh,140px) clamp(14px,3vw,40px) clamp(60px,9vh,90px);pointer-events:none}
 .hud i{position:absolute;width:38px;height:38px;border:2px solid rgba(244,237,227,.85)}
 .hud i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.hud i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}.hud i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.hud i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
 .hud .rec{position:absolute;left:54px;top:4px;font-family:var(--m);font-size:12px;letter-spacing:.16em;display:flex;gap:10px;align-items:center}
@@ -74,7 +74,7 @@ nav.top .btn{padding:11px 18px;font-size:12px}
 #af.hunt{border-color:#fff;animation:hunt .5s}
 @keyframes hunt{0%{transform:translate(-50%,-50%) scale(1.25)}60%{transform:translate(-50%,-50%) scale(.92)}100%{transform:translate(-50%,-50%) scale(1)}}
 .hero .copy{position:absolute;left:0;right:0;bottom:clamp(70px,12vh,130px);z-index:4}
-.hero h1{font-size:clamp(48px,8.6vw,138px)}
+.hero h1{font-size:clamp(44px,7.4vw,118px)}
 .hero h1 .w{display:inline-block;filter:blur(16px);opacity:0;transition:filter 1.2s cubic-bezier(.2,.7,.2,1),opacity .9s}
 .hero.live h1 .w{filter:blur(0);opacity:1}
 .hero .sub{max-width:520px;color:rgba(244,237,227,.85);margin-top:20px;font-size:17px}
@@ -98,7 +98,7 @@ nav.top .btn{padding:11px 18px;font-size:12px}
 .flist .d{font-family:var(--m);font-size:12px;color:var(--muted)}
 .flist li.on button{padding-left:22px;background:linear-gradient(90deg,rgba(200,162,107,.12),transparent)}
 .flist li.on .t{color:var(--gold2);font-style:italic}
-.screen{position:sticky;top:110px;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 50px 100px -40px #000;border:1px solid var(--line)}
+.screen{position:sticky;top:130px;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 50px 100px -40px #000;border:1px solid var(--line)}
 .screen video{width:100%;height:100%;object-fit:cover;transition:opacity .5s}
 .screen .lbl{position:absolute;left:18px;bottom:16px;right:18px;display:flex;justify-content:space-between;align-items:center;font-family:var(--m);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .screen .play{display:flex;align-items:center;gap:10px;background:rgba(14,11,10,.6);backdrop-filter:blur(8px);border:1px solid rgba(244,237,227,.3);border-radius:999px;padding:10px 16px;pointer-events:auto}
@@ -122,7 +122,7 @@ nav.top .btn{padding:11px 18px;font-size:12px}
 .strip::before{top:9px}.strip::after{bottom:9px}
 .fr{flex:none;width:clamp(230px,26vw,340px);padding:0 9px;position:relative}
 .fr .ph{aspect-ratio:4/5;overflow:hidden;border-radius:4px;position:relative}
-.fr img{width:100%;height:100%;object-fit:cover;filter:invert(1) hue-rotate(180deg) sepia(.35) contrast(.9);transition:filter 1.8s ease,transform 1.2s}
+.fr img{width:100%;height:100%;object-fit:cover;filter:invert(1) hue-rotate(180deg) sepia(.4) contrast(.85) brightness(.9);transition:filter 2.4s ease,transform 1.2s}
 .fr.dev img{filter:none}
 .fr:hover img{transform:scale(1.04)}
 .fr .k{position:absolute;top:-28px;left:12px;font-family:var(--m);font-size:10px;letter-spacing:.2em;color:#d98a3c}
@@ -231,9 +231,7 @@ footer .fg{display:flex;gap:12px;align-items:center}.fgd{width:40px;height:40px;
   <button class="skip" id="skip">SKIP ›</button>
 </div>
 
-<div class="concept" role="note"><b>Made for Focus &amp; Forever</b> · a free website concept by FirstGlance Studio. Not the official website.</div>
-
-<nav class="top" id="nav"><div class="wrap">
+<nav class="top" id="nav"><div class="concept" role="note"><b>Made for Focus &amp; Forever</b> · a free website concept by FirstGlance Studio. Not the official website.</div><div class="wrap">
   <a class="logo" href="#top">Focus <em>&amp;</em> Forever</a>
   <ul><li><a href="#films">Films</a></li><li><a href="#darkroom">Darkroom</a></li><li><a href="#crew">Crew</a></li><li><a href="#packages">Packages</a></li></ul>
   <a class="btn btn-g" href="#date">Check your date</a>
@@ -399,7 +397,7 @@ $('#full').onclick=()=>openLB(Math.max(cur,0));$('#lbx').onclick=()=>{$('#lb').c
 const FR=[['1610047614301-13c63f00c032','Getting ready','HALDI MORNING'],['1530082625928-db66d39c5a21','Henna, finished','MEHENDI'],['1722952908609-4b57e23da1ee','First look','THE ARRIVAL'],['1587271407850-8d438ca9fdf2','The mandap','DÉCOR'],['1597157639073-69284dc0fdaf','Held hands','PHERAS'],['1654764746225-e63f5e90facd','Red and gold','PORTRAITS'],['1630526720753-aa4e71acf67d','By the river','COUPLE SHOOT'],['1665960211002-0ecf92bed0ac','Night falls','RECEPTION'],['1640953148126-1962ec17a92b','Family, together','THE FAMILIES'],['1733759414886-6b3a5423ceb3','The last dance','FAREWELL']];
 const strip=$('#strip');strip.innerHTML=FR.map(([id,c,k],i)=>`<div class="fr"><div class="k">${String(i+12).padStart(2,'0')}A ▸ KODAK 400</div><div class="ph"><img loading="lazy" draggable="false" src="${U(id,640,800)}" alt=""></div><div class="cap">${c}<small>${k}</small></div></div>`).join('');
 let sx=0,tx=0,drag=false,lx=0,vel=0;const maxX=()=>Math.max(0,strip.scrollWidth-innerWidth+40);
-function devCheck(){$$('.fr').forEach(f=>{const r=f.getBoundingClientRect();if(r.left<innerWidth*.86&&r.right>innerWidth*.08&&r.top<innerHeight*.9&&r.bottom>0)f.classList.add('dev')})}
+function devCheck(){$$('.fr').forEach(f=>{if(f.dataset.t)return;const r=f.getBoundingClientRect(),c=(r.left+r.right)/2;if(c>innerWidth*.18&&c<innerWidth*.82&&r.top<innerHeight*.8&&r.bottom>innerHeight*.15){f.dataset.t=1;setTimeout(()=>f.classList.add('dev'),500)}})}
 strip.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;vel=0;strip.setPointerCapture(e.pointerId)});
 strip.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;tx=Math.min(0,Math.max(-maxX(),tx+dx));vel=dx});
 strip.addEventListener('pointerup',()=>drag=false);strip.addEventListener('pointercancel',()=>drag=false);
