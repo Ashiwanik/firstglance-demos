@@ -12,6 +12,7 @@
 <link rel="preload" as="image" href="https://images.pexels.com/videos/6446127/pexels-photo-6446127.jpeg?auto=compress&w=1100" media="(min-width:701px)">
 <link rel="preload" as="image" href="https://images.pexels.com/videos/6446127/pexels-photo-6446127.jpeg?auto=compress&w=640" media="(max-width:700px)">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('tsrDrop')||matchMedia('(prefers-reduced-motion:reduce)').matches){d.classList.add('nodrop')}else{sessionStorage.setItem('tsrDrop','1')}}catch(e){}})();</script>
 <style>
 :root{
  --night:#24091F;--night2:#3A1233;--berry:#7A1F5C;--coral:#FF8A7A;--peach:#FFC1A6;--orchid:#C86FC9;--gold:#E9C38B;
@@ -214,9 +215,55 @@ footer .fg{display:flex;gap:14px;align-items:center;margin-top:18px}footer .fgd{
 .glow{position:fixed;z-index:1;pointer-events:none;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,122,.18),transparent 65%);left:-500px;top:-500px;transition:opacity .3s}
 @media(hover:none){.glow{display:none}}
 @media(prefers-reduced-motion:reduce){.marq{overflow-x:auto}*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.rot span{transition:none}}
+
+/* ===== artistic layer ===== */
+::selection{background:var(--coral);color:var(--night)}
+html{scrollbar-color:#C86FC9 #24091F}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#24091F}::-webkit-scrollbar-thumb{background:linear-gradient(#FF8A7A,#C86FC9);border-radius:10px}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;background:var(--grad);box-shadow:0 0 12px rgba(255,138,122,.8)}
+#absorb{display:none}
+.js #absorb{position:fixed;inset:0;z-index:300;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(700px 500px at 50% 45%,#4A1840,#24091F 70%);animation:absorb 1s cubic-bezier(.7,0,.3,1) 1.7s forwards}
+.js.nodrop #absorb{display:none}
+@keyframes absorb{0%{clip-path:circle(150% at 50% 46%)}100%{clip-path:circle(0% at 50% 46%);visibility:hidden}}
+#absorb svg{width:74px;display:block;margin:0 auto;animation:dropin .8s cubic-bezier(.5,0,.6,1.4) both;filter:drop-shadow(0 16px 30px rgba(255,138,122,.5))}
+@keyframes dropin{from{transform:translateY(-70vh) scaleY(1.4)}70%{transform:translateY(0) scaleY(.82)}to{transform:none}}
+#absorb .rg{position:absolute;left:50%;top:46%;width:90px;height:90px;margin:-45px;border-radius:50%;border:1.5px solid rgba(255,193,166,.7);opacity:0;animation:rg 1.4s ease-out .7s}
+#absorb .rg+.rg{animation-delay:.95s}
+@keyframes rg{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(5)}}
+#absorb b{display:block;font-family:var(--d);font-weight:400;font-size:clamp(30px,6vw,52px);margin-top:26px;animation:up .8s .5s both}
+#absorb small{display:block;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--peach);margin-top:8px;animation:up .8s .7s both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.ulw{position:relative;display:inline-block}
+.ulw::after{content:"";position:absolute;left:-1%;right:-1%;bottom:.02em;height:.13em;border-radius:99px;background:var(--grad);opacity:.38;transform:scaleX(0);transform-origin:left;transition:transform 1.1s .35s cubic-bezier(.2,.8,.2,1)}
+.ulw.go::after{transform:scaleX(1)}
+.dark::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.dew{position:absolute;z-index:1;border-radius:50%;pointer-events:none;will-change:transform;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.95) 0 7%,rgba(255,255,255,.28) 8% 20%,rgba(255,255,255,.05) 58%,rgba(255,255,255,.16) 100%);box-shadow:inset -3px -6px 10px rgba(255,255,255,.2),inset 4px 6px 12px rgba(36,9,31,.25),0 12px 20px -10px rgba(0,0,0,.6);backdrop-filter:blur(1.5px) brightness(1.18) saturate(1.3);-webkit-backdrop-filter:blur(1.5px) brightness(1.18) saturate(1.3);animation:dewin 1.2s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes dewin{from{opacity:0;scale:.2}to{opacity:1;scale:1}}
+.rip{position:fixed;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid var(--coral);pointer-events:none;z-index:150;animation:rip .75s ease-out forwards}
+.rip+.rip{animation-delay:.12s}
+@keyframes rip{to{transform:scale(7);opacity:0;border-color:var(--orchid)}}
+.lens{position:absolute;z-index:2;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .25s;background-repeat:no-repeat;box-shadow:0 0 0 2px #fff,0 0 0 6px rgba(255,138,122,.55),0 24px 40px -12px #000}
+.lens::before,.lens::after{content:"";position:absolute;background:rgba(255,255,255,.55)}
+.lens::before{left:50%;top:38%;bottom:38%;width:1px}.lens::after{top:50%;left:38%;right:38%;height:1px}
+.lens span{position:absolute;left:50%;top:100%;margin-top:12px;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:rgba(36,9,31,.85);color:#fff;padding:5px 10px;border-radius:99px}
+.reel{will-change:transform}
+/* night routine dims the room */
+#check>.wrap{position:relative;z-index:1}
+#check::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .9s;pointer-events:none;background:radial-gradient(2px 2px at 12% 18%,#fff,transparent 60%),radial-gradient(1.5px 1.5px at 28% 62%,#fff,transparent 60%),radial-gradient(2px 2px at 71% 14%,#fff,transparent 60%),radial-gradient(1.5px 1.5px at 86% 48%,#fff,transparent 60%),radial-gradient(1.5px 1.5px at 55% 80%,#fff,transparent 60%),radial-gradient(2px 2px at 93% 84%,#fff,transparent 60%),radial-gradient(600px 400px at 85% 0%,rgba(200,111,201,.35),transparent 70%),linear-gradient(180deg,#1B0718,#3A1233)}
+#check.pm::before{opacity:1}
+#check h2,#check .sub,#check .ey{transition:color .9s}
+#check.pm h2{color:#F6E7EE}#check.pm>.wrap>.center .sub,#check.pm>.wrap>.sub{color:#CDB3C4}#check.pm .ey{color:var(--peach)}
+#check .moon{position:absolute;right:7%;top:60px;width:64px;height:64px;border-radius:50%;box-shadow:inset -16px 6px 0 0 #FFE9C9;opacity:0;transform:translateY(30px) rotate(-30deg);transition:opacity .9s,transform 1.2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 18px rgba(255,233,201,.6));pointer-events:none}
+#check.pm .moon{opacity:1;transform:none}
+.bigw{font-family:var(--d);font-style:italic;font-weight:400;font-size:clamp(84px,19vw,270px);line-height:.9;text-align:center;opacity:.2;margin:0 0 34px;user-select:none;white-space:nowrap}
+footer{overflow:hidden}
+@media(max-width:700px){.lens{display:none}#check .moon{width:44px;height:44px;top:34px;box-shadow:inset -11px 4px 0 0 #FFE9C9}}
+@media(prefers-reduced-motion:reduce){.dew,.rip{animation:none}.ulw::after{transform:scaleX(1);transition:none}}
 </style>
 </head>
 <body>
+<div id="absorb" aria-hidden="true"><i class="rg"></i><i class="rg"></i><div><svg viewBox="0 0 60 84"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC1A6"/><stop offset=".5" stop-color="#FF8A7A"/><stop offset="1" stop-color="#B66BE0"/></linearGradient></defs><path d="M30 2C22 20 4 38 4 56a26 26 0 0 0 52 0C56 38 38 20 30 2z" fill="url(#dg)"/><path d="M18 52c0 9 5 15 12 17" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/></svg><b>The Skin <em style="font-style:italic;color:#FFC1A6">Routine</em></b><small>Skin &amp; Hair Clinic · Bhopal</small></div></div>
+<div id="prog" aria-hidden="true"></div>
 <div class="concept" role="note"><b>Made for The Skin Routine</b> · a free website concept by FirstGlance Studio. Not the official website.</div>
 <div class="glow" id="glow" aria-hidden="true"></div>
 
@@ -493,6 +540,31 @@ show('acne');
 $('#fab').href=wa("Hi Dr. Noopur! I'd like to book a skin consultation.");
 /* hero video after load */
 addEventListener('load',()=>setTimeout(()=>{if(LITE)return;const v=$('#heroV');v.src=PH?v.dataset.sd:v.dataset.hd;v.addEventListener('playing',()=>v.classList.add('on'));v.play().catch(()=>{})},PH?900:300));
+
+/* ===== artistic layer ===== */
+(()=>{const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],fine=matchMedia('(hover:hover) and (pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=matchMedia('(max-width:700px)').matches;
+// progress
+addEventListener('scroll',()=>{q('#prog').style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+// gradient highlighter under the last italic word
+qa('h2 em').forEach(em=>{const n=em.lastChild;if(!n||n.nodeType!==3)return;const t=n.textContent.trimEnd(),i=t.lastIndexOf(' ');n.textContent=t.slice(0,i+1);const sp=document.createElement('span');sp.className='ulw gt';sp.textContent=t.slice(i+1);em.appendChild(sp)});
+const uio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');uio.unobserve(e.target)}}),{threshold:.6});qa('.ulw').forEach(el=>uio.observe(el));
+// dew drops with parallax
+if(!calm){const D=[];[['.hero',small?4:8],['#explore',small?2:5]].forEach(([sel,n])=>{const host=q(sel);if(!host)return;for(let i=0;i<n;i++){const d=document.createElement('i');d.className='dew';d.setAttribute('aria-hidden','true');const sz=(small?10:14)+Math.random()*(small?22:38);d.style.cssText=`width:${sz}px;height:${sz*(.92+Math.random()*.2)}px;left:${(sel==='.hero'?52:4)+Math.random()*(sel==='.hero'?44:92)}%;top:${8+Math.random()*80}%;animation-delay:${(.3+Math.random()*1.6).toFixed(2)}s`;host.append(d);D.push([d,host,.04+Math.random()*.16])}});
+ let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;for(const [d,h,f] of D){const r=h.getBoundingClientRect();if(r.bottom<-100||r.top>innerHeight+100)continue;d.style.transform=`translateY(${(r.top*f).toFixed(1)}px)`}})},{passive:true})}
+// water ripple on tap
+addEventListener('pointerdown',e=>{if(calm)return;for(let i=0;i<2;i++){const r=document.createElement('i');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.append(r);setTimeout(()=>r.remove(),950)}},{passive:true});
+// a closer look at skin: lens over the face
+const ph=q('.face .ph');if(ph&&fine){const im=ph.querySelector('img'),L=document.createElement('div');L.className='lens';L.innerHTML='<span>a closer look</span>';ph.append(L);const Z=2.2;
+ ph.addEventListener('mousemove',e=>{const r=ph.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,nw=im.naturalWidth||r.width,nh=im.naturalHeight||r.height,s0=Math.max(r.width/nw,r.height/nh),ox=(nw*s0-r.width)/2,oy=(nh*s0-r.height)/2;L.style.opacity=1;L.style.left=x+'px';L.style.top=y+'px';L.style.backgroundImage=`url("${im.currentSrc||im.src}")`;L.style.backgroundSize=`${nw*s0*Z}px ${nh*s0*Z}px`;L.style.backgroundPosition=`${-((x+ox)*Z-75)}px ${-((y+oy)*Z-75)}px`});ph.addEventListener('mouseleave',()=>L.style.opacity=0)}
+// magnetic gradient buttons + tilting reels
+if(fine){qa('.btn-grad').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${((e.clientX-r.left)/r.width-.5)*14}px,${((e.clientY-r.top)/r.height-.5)*10-3}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
+ document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.reel');qa('.reel').forEach(x=>{if(x!==c)x.style.transform=''});if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-8px)`})}
+// night routine dims the room
+const chk=q('#check');if(chk){const m=document.createElement('i');m.className='moon';m.setAttribute('aria-hidden','true');chk.append(m);chk.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)chk.classList.toggle('pm',b.dataset.t==='pm');else if(e.target.closest('#qre,#qback,.opt'))chk.classList.remove('pm')})}
+// footer wordmark + tab title
+const ft=q('footer');if(ft){const w=document.createElement('div');w.className='bigw gt';w.setAttribute('aria-hidden','true');w.textContent='routine.';ft.prepend(w)}
+const T0=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'Your skin will thank you ✨':T0});
+})();
 </script>
 </body>
 </html>
