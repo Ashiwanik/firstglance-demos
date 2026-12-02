@@ -31,12 +31,12 @@ function petals(t,a=.55){c.save();for(const[x0,y0,s,p,v]of PET){const y=(y0+t*v*
 function moonOrb(x,y,r,glow=1){c.save();c.shadowColor='rgba(225,205,255,.7)';c.shadowBlur=120*glow;const g=c.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y,r);g.addColorStop(0,'#FFF8EC');g.addColorStop(.7,'#EDE2F7');g.addColorStop(1,'#CDBBEA');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.restore();c.fillStyle='rgba(180,160,210,.28)';[[-.3,.1,.22],[.25,-.25,.14],[.15,.35,.12]].forEach(([a,b,k])=>{c.beginPath();c.arc(x+a*r,y+b*r,k*r,0,7);c.fill()})}
 function phase(x,y,r,f){// f: -1 new ... 0 half ... 1 full
  c.save();c.beginPath();c.arc(x,y,r,0,7);c.fillStyle='#2A2142';c.fill();c.strokeStyle='rgba(201,179,240,.5)';c.lineWidth=2;c.stroke();c.clip();
- if(f>-1){c.fillStyle='#F1E8FF';c.beginPath();c.arc(x,y,r,-Math.PI/2,Math.PI/2);const k=-f*r;c.ellipse(x,y,Math.abs(k),r,0,Math.PI/2,-Math.PI/2,k<0);c.fill()}c.restore()}
+ if(f>=1){c.fillStyle='#F1E8FF';c.fill()}else if(f>-1){c.fillStyle='#F1E8FF';c.beginPath();c.arc(x,y,r,-Math.PI/2,Math.PI/2);const k=-f*r;c.ellipse(x,y,Math.abs(k),r,0,Math.PI/2,-Math.PI/2,k<0);c.fill()}c.restore()}
 const SC=[];let T0=0;function scene(d,fn){SC.push({s:T0,d,fn});T0+=d}
 // 1 HOOK
-scene(3.4,t=>{bg(.4);stars(t,.8);const my=1260-eo(t/1.6)*480;moonOrb(W/2,my,190,cl(t));brand();
+scene(3.4,t=>{bg(.4);stars(t,.8);const my=1500-eo(t/1.6)*480;moonOrb(W/2,my,150,cl(t));brand();
  txt('Your spa deserves',W/2,470,(t-.15)/.6,{sz:104,align:'center'});txt('more than a',W/2,590,(t-.4)/.6,{sz:104,align:'center'});txt('booking link.',W/2,720,(t-.7)/.7,{sz:120,it:true,col:'gold',align:'center'});
- txt('for spas · sound baths · holistic shops',W/2,1300,(t-1.5)/.6,{sz:40,fam:SAN,w:500,col:'rgba(243,238,250,.82)',align:'center'});petals(t,.35)});
+ txt('for spas · sound baths · holistic shops',W/2,1330,(t-1.5)/.6,{sz:40,fam:SAN,w:500,col:'rgba(243,238,250,.82)',align:'center'});petals(t,.35)});
 // 2 HERO
 scene(4.2,t=>{bg(.25);stars(t,.5);brand();eyebrow('A WEBSITE CONCEPT',300,t/.5);
  txt('The sacred art',W/2,430,(t-.1)/.6,{sz:96,align:'center'});txt('of self-care.',W/2,545,(t-.3)/.6,{sz:96,it:true,col:'gold',align:'center'});
@@ -46,13 +46,13 @@ scene(4.2,t=>{bg(.25);stars(t,.5);brand();eyebrow('A WEBSITE CONCEPT',300,t/.5);
 scene(4.6,t=>{bg(.5);stars(t,.9);brand();eyebrow('FIND YOUR RITUAL',300,t/.5);
  txt('How is your',W/2,430,(t-.1)/.6,{sz:100,align:'center'});txt('moon today?',W/2,545,(t-.3)/.6,{sz:104,it:true,col:'gold',align:'center'});
  const ph=[[-1,'New Moon','release'],[0,'Waxing','rest'],[1,'Full Moon','glow'],[-.05,'Waning','reset']];const sel=Math.min(3,Math.floor(cl((t-1.2)/2.8)*4));
- ph.forEach(([f,n,w],i)=>{const x=170+i*247,y=800,u=eb((t-.4-i*.12)/.5);if(u<=0)return;c.save();c.translate(x,y);c.scale(u,u);
+ ph.forEach(([f,n,w],i)=>{const x=170+i*247,y=880,u=eb((t-.4-i*.12)/.5);if(u<=0)return;c.save();c.translate(x,y);c.scale(u,u);
   const on=i===sel&&t>1.2;c.fillStyle=on?'rgba(201,179,240,.22)':'rgba(243,238,250,.05)';rr(-110,-120,220,330,30);c.fill();c.strokeStyle=on?'rgba(225,205,255,.9)':'rgba(201,179,240,.3)';c.lineWidth=on?3:1.5;rr(-110,-120,220,330,30);c.stroke();
   if(i===3){c.save();c.scale(-1,1);phase(0,-10,70,0);c.restore()}else phase(0,-10,70,f);
   font(40,SER,400);c.fillStyle=CREAM;c.textAlign='center';c.fillText(n,0,120);font(24,SAN,700);c.fillStyle=GOLD;c.letterSpacing='4px';c.fillText(w.toUpperCase(),0,165);c.letterSpacing='0px';c.textAlign='left';c.restore()});
  const lines=[['Release ritual','Detox foot bath · Ionic cleanse'],['Rest ritual','Serenity massage · Scalp ritual'],['Glow ritual','Facial · Crystals · Bio mat'],['Reset ritual','Reflexology · Therapeutic fusion']];
- if(t>1.3){const L=lines[sel];c.save();c.globalAlpha=cl((t-1.3)*3);c.fillStyle='rgba(243,238,250,.07)';rr(90,1130,900,230,34);c.fill();c.strokeStyle='rgba(201,179,240,.4)';c.lineWidth=1.5;rr(90,1130,900,230,34);c.stroke();font(26,SAN,700);c.fillStyle=GOLD;c.letterSpacing='5px';c.fillText('YOUR RITUAL',150,1200);c.letterSpacing='0px';font(64,SER,400,true);c.fillStyle=CREAM;c.fillText(L[0],150,1275);font(32,SAN,500);c.fillStyle='rgba(243,238,250,.75)';c.fillText(L[1],150,1330);c.restore()}
- txt('Pick a mood. Get a ritual. Book it.',W/2,1530,(t-1)/.6,{sz:42,fam:SAN,w:500,col:'rgba(243,238,250,.85)',align:'center'})});
+ if(t>1.3){const L=lines[sel];c.save();c.globalAlpha=cl((t-1.3)*3);c.fillStyle='rgba(243,238,250,.07)';rr(90,1210,900,230,34);c.fill();c.strokeStyle='rgba(201,179,240,.4)';c.lineWidth=1.5;rr(90,1210,900,230,34);c.stroke();font(26,SAN,700);c.fillStyle=GOLD;c.letterSpacing='5px';c.fillText('YOUR RITUAL',150,1280);c.letterSpacing='0px';font(64,SER,400,true);c.fillStyle=CREAM;c.fillText(L[0],150,1355);font(32,SAN,500);c.fillStyle='rgba(243,238,250,.75)';c.fillText(L[1],150,1410);c.restore()}
+ txt('Pick a mood. Get a ritual. Book it.',W/2,1600,(t-1)/.6,{sz:42,fam:SAN,w:500,col:'rgba(243,238,250,.85)',align:'center'})});
 // 4 TREATMENTS
 scene(3.8,t=>{bg(.3);brand();eyebrow('SIGNATURE TREATMENTS',300,t/.5);
  txt('Made for',W/2,430,(t-.1)/.6,{sz:100,align:'center'});txt('slowing down.',W/2,545,(t-.3)/.6,{sz:104,it:true,col:'gold',align:'center'});
