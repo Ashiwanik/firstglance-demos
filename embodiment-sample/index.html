@@ -427,7 +427,7 @@ footer{border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;l
 ::selection{background:#D8B26E;color:#0A0A0B}
 html{scrollbar-width:thin;scrollbar-color:#B8893B #0A0A0B}
 ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#0A0A0B}::-webkit-scrollbar-thumb{background:linear-gradient(#F0D49A,#B8893B);border-radius:8px}
-.hero .hv{object-position:93% 38%!important;filter:saturate(1.08) contrast(1.06) brightness(1.12)!important;transition:opacity .8s ease}
+.hero .hv{object-position:56% 30%!important;filter:saturate(1.02) contrast(1.04) brightness(.94)!important;transition:opacity .8s ease}
 .hero .hv.dim{opacity:0}
 #hl{opacity:.38!important}
 /* arrival */
@@ -488,7 +488,7 @@ h2 i,.hero h1 i{background:linear-gradient(100deg,#B8893B 0%,#D8B26E 38%,#FFF1CC
 </div></nav>
 
 <header class="hero" id="top">
- <video class="hv" id="hv" autoplay muted loop playsinline preload="auto" poster="https://images.pexels.com/videos/6955515/1-person-adult-african-african-american-girl-6955515.jpeg?auto=compress&w=1400"><source src="https://videos.pexels.com/video-files/6955515/6955515-hd_1920_1080_25fps.mp4" type="video/mp4"></video>
+ <video class="hv" id="hv" autoplay muted loop playsinline preload="auto" poster="https://images.pexels.com/videos/8231588/pexels-photo-8231588.jpeg?auto=compress&w=1400"><source src="https://videos.pexels.com/video-files/8231588/8231588-hd_1366_720_25fps.mp4" type="video/mp4"></video>
  <svg id="hl" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
  <div class="glow" aria-hidden="true"></div>
  <div class="wrap">
@@ -904,8 +904,6 @@ let last=scrollY;
 
 <script>
 (()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,HOV=matchMedia('(hover:hover)').matches;
-/* hero film: flame, exhale, dark, relight */
-const hv=document.getElementById('hv');if(hv){let f=false;hv.addEventListener('timeupdate',()=>{if(hv.currentTime>17.6&&!f){f=true;hv.classList.add('dim');setTimeout(()=>{try{hv.currentTime=0.2}catch(e){}setTimeout(()=>{hv.classList.remove('dim');f=false},350)},850)}})}
 /* spine thread */
 const tb=document.querySelector('#thr b'),tu=document.querySelector('#thr u');
 if(tb){let tk=false;const up=()=>{tk=false;const p=Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));tb.style.transform='scaleY('+p+')';tu.style.top='calc('+p*100+'% - 3px)'};addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(up)}},{passive:true});up()}
