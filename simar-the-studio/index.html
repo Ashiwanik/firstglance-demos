@@ -208,7 +208,7 @@ footer{position:relative;overflow:hidden}
 .hero .arch video,.hero .arch .poster{object-position:50% 16%}
 .hero .arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(61,10,20,.4) 0%,rgba(61,10,20,.12) 24%,rgba(61,10,20,.86) 56%,var(--wine) 92%)}
 .hero .badge{display:none}
-@media(max-width:939px){.hero .wrap{padding-top:46vh;padding-bottom:70px}.hero .arch{bottom:auto;height:70vh}.hero .arch video,.hero .arch .poster{object-position:50% 0}.hero .arch::after{background:linear-gradient(180deg,rgba(61,10,20,.35) 0%,rgba(61,10,20,.05) 22%,rgba(61,10,20,.55) 60%,var(--wine) 97%)}}
+@media(max-width:939px){.hero .wrap{padding-top:46vh;padding-bottom:70px}.hero .arch{bottom:auto;height:70vh;background:transparent;-webkit-mask:linear-gradient(180deg,#000 52%,transparent 100%);mask:linear-gradient(180deg,#000 52%,transparent 100%)}.hero .arch video,.hero .arch .poster{object-position:50% 0}.hero .arch::after{background:linear-gradient(180deg,rgba(61,10,20,.35) 0%,rgba(61,10,20,.05) 22%,rgba(61,10,20,.5) 60%,rgba(61,10,20,.7) 100%)}}
 @media(min-width:940px){
  .hero .wrap{grid-template-columns:minmax(0,640px)}
  .hero .frame{left:auto;width:60%}
