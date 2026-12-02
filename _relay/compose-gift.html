@@ -16,7 +16,7 @@ function cover(img,x,y,w,h,fx=.5,fy=.5){const s=Math.max(w/img.width,h/img.heigh
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 // ---------- tear hole (continuous across slides 2→6) ----------
 function edge(x0,x1,amp){const pts=[];for(let y=-20;y<=H+20;y+=18){const t=y/H;pts.push([x0+(x1-x0)*t+(rnd()-.5)*amp+Math.sin(y/70)*amp*.4,y])}return pts}
-const L=edge(1640,1980,46),R=edge(5560,5800,46);
+const L=edge(1640,1980,46),R=edge(5500,5660,46);
 function holePath(){const p=new Path2D();p.moveTo(L[0][0],L[0][1]);L.forEach(([x,y])=>p.lineTo(x,y));for(let i=R.length-1;i>=0;i--)p.lineTo(R[i][0],R[i][1]);p.closePath();return p}
 // ---------- wrapping paper ----------
 function paper(){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,NAVY2);g.addColorStop(1,NAVY);c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -64,13 +64,13 @@ function head(i,light){font(20,SAN,800);c.fillStyle=light?'rgba(28,21,48,.55)':'
  const [bride,face,cafe,jew]=await Promise.all([load(U('1610173827043-9db50e0d8ef9',700,900)),load(U('1747264464985-2bc2e20c739e',700,900)),load(U('1710360683896-e0506fb3579a',700,900)),load(U('1689367436629-1d288f1e23b6',700,900))]);
  // 1. reveal layer
  reveal();
- phone(2560,640,470,940,-.07,(x,y,w,h)=>siteFrame(x,y,w,h,cafe,{bg:'#16443C',acc:'#F0B35B',accText:'#16443C',brand:'Café',brandIt:'La Storia',eyebrow:'BHOPAL · BOOK CAFÉ',l1:'Stories over',l2:'coffee.',cta:'Reserve a table →'}));
+ phone(2560,640,470,940,-.07,(x,y,w,h)=>siteFrame(x,y,w,h,cafe,{bg:'#16443C',acc:'#F0B35B',accText:'#16443C',brand:'Café',brandIt:'La Storia',eyebrow:'BHOPAL · BOOK CAFÉ',l1:'Poetry nights',l2:'& slow coffee.',cta:'Reserve a table →'}));
  phone(3240,610,500,1010,.03,(x,y,w,h)=>siteFrame(x,y,w,h,bride,{bg:'#3D0A14',acc:'#E8CB86',accText:'#3D0A14',brand:'Simar',brandIt:'The Studio',eyebrow:'BRIDAL · PATNA',l1:'Your bridal look,',l2:'unforgettable.',cta:'Find your look →',fy:.3}));
  phone(4320,630,500,1010,-.03,(x,y,w,h)=>siteFrame(x,y,w,h,face,{bg:'#24091F',acc:'#FFB38F',accText:'#24091F',brand:'The Skin',brandIt:'Routine',eyebrow:'DERMATOLOGIST · BHOPAL',l1:'Clear answers',l2:'for your skin.',cta:'Book a consultation →'}));
  phone(5040,660,450,910,.08,(x,y,w,h)=>siteFrame(x,y,w,h,jew,{bg:'#3B1E3F',acc:'#E9C98B',accText:'#3B1E3F',brand:'SaFa',brandIt:'Jewels',eyebrow:'HANDPICKED · LAYERED',l1:'Sparkle for',l2:'every day.',cta:'Shop on WhatsApp →'}));
  // headline on reveal, flowing across slides 3-5 (top band)
- font(22,SAN,800);c.fillStyle='#7A1F5C';c.letterSpacing='7px';c.fillText('UNWRAPPED',2240,190);c.letterSpacing='0px';
- font(96,SER,400);c.fillStyle=INK;c.fillText('Websites that feel',2240,1250);font(96,SER,400,true);c.fillStyle=(()=>{const g=c.createLinearGradient(3330,0,4600,0);g.addColorStop(0,'#E5584A');g.addColorStop(.5,'#C9447F');g.addColorStop(1,'#8E3FB0');return g})();c.fillText('like a gift.',3330+15,1250);
+ font(22,SAN,800);c.fillStyle='#7A1F5C';c.letterSpacing='7px';c.fillText('UNWRAPPED',3420,190);c.letterSpacing='0px';
+ font(96,SER,400);c.fillStyle=INK;c.fillText('Websites that feel',2240,1250);const hw=c.measureText('Websites that feel ').width;font(96,SER,400,true);c.fillStyle=(()=>{const g=c.createLinearGradient(2240+hw,0,2240+hw+500,0);g.addColorStop(0,'#E5584A');g.addColorStop(.5,'#C9447F');g.addColorStop(1,'#8E3FB0');return g})();c.fillText('like a gift.',2240+hw,1250);
  font(30,SAN,600);c.fillStyle='rgba(28,21,48,.6)';c.fillText('Real concepts we designed this year  →',4630,1250-12);
  // 2. paper with hole
  c.save();const clip=new Path2D();clip.rect(0,0,W,H);clip.addPath(holePath());c.clip(clip,'evenodd');paper();const rb=ribbon();c.restore();
@@ -87,7 +87,7 @@ function head(i,light){font(20,SAN,800);c.fillStyle=light?'rgba(28,21,48,.55)':'
  // labels on reveal area (slides 3-5)
  head(2,true);head(3,true);head(4,true);
  // ---- slide 6
- head(5);c.save();const cx=5400+540+120;c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=60;c.shadowOffsetY=24;c.fillStyle='#FFF6EC';rr(cx-380,190,760,420,40);c.fill();c.restore();
+ head(5);c.save();const cx=5400+540+90;c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=60;c.shadowOffsetY=24;c.fillStyle='#FFF6EC';rr(cx-380,190,760,420,40);c.fill();c.restore();
  font(20,SAN,800);c.fillStyle='#9A7A3E';c.letterSpacing='6px';c.textAlign='center';c.fillText('OUR END-OF-YEAR GIFT TO YOU',cx,270);c.letterSpacing='0px';
  font(64,SER,400);c.fillStyle=INK;c.fillText('A free homepage',cx,360);font(64,SER,400,true);c.fillStyle='#C9447F';c.fillText('made for you.',cx,436);
  font(28,SAN,600);c.fillStyle='#5B4E66';c.fillText('Your photos, your services, your colours.',cx,505);c.fillText('Special launch pricing till 31 Dec 🎁',cx,550);c.textAlign='left';
