@@ -17,7 +17,7 @@ function hex2(h,k){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&25
 let seedV=11;const rnd=()=>{seedV=(seedV*16807)%2147483647;return seedV/2147483647};
 // big serif line made of [text, italic?] parts with pop-in
 function line(parts,cx,y,t,sz,col=INK){const k=eo(t);if(k<=0)return;c.save();c.globalAlpha*=k;let tw=0;font(sz,SER);parts.forEach(([s])=>tw+=c.measureText(s).width);if(tw>W-120){sz=sz*(W-120)/tw;font(sz,SER);tw=0;parts.forEach(([s])=>tw+=c.measureText(s).width)}
- const sc=.85+.15*eb(t);c.translate(cx,y+(1-k)*30);c.scale(sc,sc);let x=-tw/2;c.textAlign='left';parts.forEach(([s,it])=>{const w=c.measureText(s).width;if(it){c.save();c.fillStyle=warm(x,w);c.transform(1,0,-.18,1,0,0);c.fillText(s,x,0);c.restore()}else{c.fillStyle=col;c.fillText(s,x,0)}x+=w});c.restore()}
+ const sc=.85+.15*eb(t);c.translate(cx,y+(1-k)*30);c.scale(sc,sc);let x=-tw/2;c.textAlign='left';parts.forEach(([s,it])=>{const w=c.measureText(s).width;if(it){c.save();c.fillStyle=col===INK?warm(x,w):(()=>{const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,BUTTER);g.addColorStop(1,'#F6A5B5');return g})();c.transform(1,0,-.18,1,0,0);c.fillText(s,x,0);c.restore()}else{c.fillStyle=col;c.fillText(s,x,0)}x+=w});c.restore()}
 function label(s,x,y,sz,col,a=1,w=700,align='center',sp=4){if(a<=0)return;c.save();c.globalAlpha*=cl(a);font(sz,SAN,w);c.letterSpacing=sp+'px';c.textAlign=align;c.fillStyle=col;c.fillText(s,x,y);c.restore()}
 function hand(s,x,y,sz,col,t,rot=-.04,align='center'){const k=eo(t);if(k<=0)return;c.save();c.globalAlpha*=k;c.translate(x,y);c.rotate(rot);font(sz,HAND,700);c.textAlign=align;c.fillStyle=col;c.fillText(s,0,0);c.restore()}
 function sprinkle(x,y,r,col,s=1){c.save();c.translate(x,y);c.rotate(r);c.fillStyle=col;rr(-10*s,-4*s,20*s,8*s,4*s);c.fill();c.restore()}
@@ -70,7 +70,7 @@ const BK=[['croissant','Butter croissants',7.5],['sourdough','Country sourdough'
 S(4.5,(t,T)=>{bg(COCOA,'rgba(242,193,78,.18)');brand(true);
  const cx=W/2,cy=470,R=170;c.fillStyle=CREAM;c.beginPath();c.arc(cx,cy,R,0,7);c.fill();c.strokeStyle=BUTTER;c.lineWidth=10;c.stroke();for(let i=0;i<12;i++){const a=i/12*6.283;c.fillStyle=INK;c.beginPath();c.arc(cx+Math.cos(a)*(R-26),cy+Math.sin(a)*(R-26),i%3?5:9,0,7);c.fill()}
  const hrs=7+ei(t/1.6)*(9+10/60-7);const mA=(hrs%1)*6.283-Math.PI/2,hA=(hrs/12)*6.283-Math.PI/2;c.strokeStyle=INK;c.lineCap='round';c.lineWidth=12;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(hA)*92,cy+Math.sin(hA)*92);c.stroke();c.lineWidth=7;c.strokeStyle=RASP;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(mA)*140,cy+Math.sin(mA)*140);c.stroke();c.fillStyle=INK;c.beginPath();c.arc(cx,cy,14,0,7);c.fill();
- const H_=Math.floor(hrs),Mi=Math.floor((hrs-H_)*60);font(64,SER);c.fillStyle=CREAM;c.textAlign='center';c.fillText(H_+':'+String(Mi).padStart(2,'0')+' am',cx,cy+R+96);
+ const H_=Math.floor(hrs+1e-6),Mi=Math.min(59,Math.round((hrs-H_)*60));font(64,SER);c.fillStyle=CREAM;c.textAlign='center';c.fillText(H_+':'+String(Mi).padStart(2,'0')+' am',cx,cy+R+96);
  BK.forEach(([k,name,at],i)=>{const a=eo((t-.3-i*.15)/.5);if(a<=0)return;const w=300,x=60+i*330,y=900+(1-a)*300;c.save();c.globalAlpha=a;c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=40;c.shadowOffsetY=18;c.fillStyle='#fff';rr(x,y,w,460,26);c.fill();c.restore();
   c.save();rr(x,y,w,330,[26,26,0,0]);c.clip();cover(M[k],x,y,w,330,.5,.5,1.05);c.restore();
   font(31,SER);c.fillStyle=INK;c.textAlign='left';const ws=name.split(' ');c.fillText(ws[0],x+22,y+378);c.fillText(ws.slice(1).join(' '),x+22,y+418);
