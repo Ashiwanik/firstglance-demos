@@ -42,7 +42,7 @@ async c=>{seed=5;bg(c);brand(c);pager(c,0);seeds(c,10,[640,130,400,260]);
  font(c,104,SER,400);c.fillStyle=INK;c.fillText('Your setups look like',70,320);
  mixed(c,[['magazine covers. ',false]],70,420,104);
  mixed(c,[['Does your ',false],['booking page?',true]],70,520,104);
- const im=await S('hero');browser(c,im,90,610,900,{tilt:-.012});stripe(c,H-26);
+ const im=await S('hero');browser(c,im,140,590,800,{tilt:-.012});stripe(c,H-26);
  foot(c,'Concept site “Meadowlark Picnics” · swipe →')},
 async c=>{seed=7;bg(c);brand(c);pager(c,1);eyebrow(c,'01 · Set your picnic',70,200);
  mixed(c,[['They lay it out. ',false],['You set it up.',true]],70,310,92);
@@ -53,9 +53,13 @@ async c=>{seed=9;bg(c);brand(c);pager(c,2);eyebrow(c,'02 · Timed to the light',
  mixed(c,[['Today’s sunset, ',false],['built in.',true]],70,310,92);
  body(c,'The page works out the real sunset for your city every day, and tells guests the perfect start time for golden hour.',380);
  const im=await S('sun');browser(c,im,70,590,940);
- const im2=await S('hero');c.save();c.globalAlpha=1;browser(c,im2,560,1000,380,{sx:500,sy:60,sw:500,sh:420,tilt:.03});c.restore();
- hand(c,'slide from midday to dusk ☀',70,1210,48,CRUST,-.04)},
-async c=>{seed=11;bg(c,true);brand(c,true);pager(c,3,true);seeds(c,14,[60,140,960,200],true);eyebrow(c,'03 · Proposals',70,200);
+ const sk=[['Midday','12:30 pm',['#A4D2F0','#EAF5F7']],['Golden hour','7:08 pm',['#FFC27A','#FFE7B8']],['Sunset','7:53 pm',['#B9A6DE','#F59A86']]];
+ sk.forEach(([n,t,g],i)=>{const x=70+i*320,y=960,w=290,h=250;c.save();c.shadowColor='rgba(36,48,30,.25)';c.shadowBlur=40;c.shadowOffsetY=18;const L=c.createLinearGradient(0,y,0,y+h);L.addColorStop(0,g[0]);L.addColorStop(1,g[1]);c.fillStyle=L;rr(c,x,y,w,h,28);c.fill();c.restore();
+  c.fillStyle='rgba(255,252,226,.95)';c.beginPath();c.arc(x+w-70,y+80-(i==1?-20:i==2?-60:0),i==2?26:34,0,7);c.fill();
+  c.fillStyle='rgba(92,120,72,.85)';rr(c,x,y+h-60,w,60,[0,0,28,28]);c.fill();
+  font(c,26,SAN,700);c.fillStyle=i==2?'#fff':INK;c.fillText(n,x+24,y+48);font(c,40,SER,400);c.fillText(t,x+24,y+96)});
+ hand(c,'one slider, midday to dusk ☀',70,1290,48,CRUST,-.04)},
+async c=>{seed=11;bg(c,true);brand(c,true);pager(c,3,true);seeds(c,8,[560,120,480,160],true);eyebrow(c,'03 · Proposals',70,200);
  font(c,92,SER,400);c.fillStyle=CREAM;c.fillText('“Marry me”,',70,310);
  font(c,92,SER,400);const tw=c.measureText('lit up in 3D.').width;c.save();c.fillStyle=warm(c,70,tw);c.setTransform(1,0,-.18,1,0,0);c.fillText('lit up in 3D.',70+400*.18,400);c.restore();
  font(c,33,SAN,400);c.fillStyle='#CFD9C4';wrap(c,'A dusk scene with string lights, lanterns and a rose-petal heart, so couples can picture the moment before they book.',70,480,930,48);
@@ -73,7 +77,7 @@ async c=>{seed=15;bg(c);brand(c);pager(c,5);eyebrow(c,'05 · Made for phones',70
  pts.forEach((p,i)=>{const y=480+i*150;c.fillStyle=SPR[i%5];c.beginPath();c.arc(96,y-12,14,0,7);c.fill();font(c,32,SAN,600);c.fillStyle=INK;wrap(c,p,130,y,400,42)});
  hand(c,'link in bio ready',70,1170,54,RASP,-.05);stripe(c,H-26)},
 async c=>{seed=17;bg(c,true);brand(c,true);pager(c,6,true);seeds(c,22,[60,140,960,240],true);
- gingham(c,W/2-130,300,260,90,22,'rgba(241,207,116,.6)');
+ 
  c.textAlign='center';font(c,22,SAN,700);c.fillStyle=BUTTER;c.letterSpacing='5px';c.fillText('YOUR PICNICS, ONLINE',W/2,480);c.letterSpacing='0px';
  font(c,104,SER,400);c.fillStyle=CREAM;c.fillText('Want one made',W/2,600);c.textAlign='left';
  font(c,104,SER,400);const tw=c.measureText('for your picnics?').width;c.save();c.fillStyle=warm(c,W/2-tw/2,tw);c.setTransform(1,0,-.18,1,0,0);c.fillText('for your picnics?',W/2-tw/2+710*.18,710);c.restore();
