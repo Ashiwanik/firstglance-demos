@@ -82,7 +82,7 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--moss)}
 @media(max-width:900px){.nav ul{display:none}.nav .wrap{height:62px}.logo{font-size:26px}}
 
 /* hero */
-.hero{position:relative;padding-top:calc(74px + env(safe-area-inset-top,0px));background:linear-gradient(180deg,var(--sky) 0%,var(--linen) 82%);overflow:hidden}
+.hero{position:relative;padding-top:calc(74px + env(safe-area-inset-top,0px));background:radial-gradient(70% 40% at 78% 100%,rgba(140,184,104,.32),rgba(140,184,104,0) 70%),radial-gradient(55% 45% at 8% 8%,rgba(255,170,150,.28),rgba(255,170,150,0) 70%),linear-gradient(180deg,var(--sky) 0%,color-mix(in srgb,var(--sky) 60%,#FFD2BE) 46%,var(--linen) 96%);overflow:hidden}
 .hero::before{content:"";position:absolute;left:var(--sunx);top:var(--suny);width:min(60vw,820px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,var(--sunc),rgba(255,255,255,0) 70%);pointer-events:none}
 .hgrid{position:relative;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center;min-height:min(86vh,860px)}
 .htext{grid-column:1/7;grid-row:1;padding-block:48px 24px;position:relative;z-index:2}
@@ -92,7 +92,7 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--moss)}
 .stage3d canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity 1s}
 .stage3d canvas.grabbing{cursor:grabbing}
 .stage3d .still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 1s}
-.stage3d.live canvas{opacity:1}.stage3d.live .still{opacity:0}
+.stage3d.live canvas{opacity:1}#heroStage canvas,#heroStage .still{filter:saturate(1.22) contrast(1.05)}.stage3d.live .still{opacity:0}
 #heroStage{grid-column:6/13;grid-row:1;height:min(74vh,720px);margin-right:-4vw}
 #heroStage::before{content:"";position:absolute;left:14%;right:14%;bottom:10%;height:10%;background:radial-gradient(closest-side,rgba(39,48,31,.3),rgba(39,48,31,0));filter:blur(10px)}
 .tag{position:absolute;left:0;top:0;opacity:0;transition:opacity .6s;pointer-events:none;z-index:3}
@@ -491,7 +491,7 @@ if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(e
 /* ---------- light: one slider tints the hero and moves the sun in the 3D scenes ---------- */
 const SUNSET=[1205,1185,1150,1050,1020,1015,1025,1045,1070,1150,1180,1200]; /* approximate Sydney sunset by month, minutes after midnight */
 const sunset=(window.mlSunset&&window.mlSunset())||SUNSET[new Date().getMonth()],tod=$('#tod'),hero=$('#top');
-const SKY=[[[226,236,232],[255,246,214,.55],70,16],[[248,226,176],[255,196,104,.8],74,30],[[201,194,220],[240,150,120,.5],80,62]];
+const SKY=[[[205,231,240],[255,238,170,.75],70,16],[[255,208,140],[255,160,70,.95],74,30],[[190,170,222],[248,128,104,.7],80,62]];
 const mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),rgb=a=>a.length>3?'rgba('+a.slice(0,3).map(Math.round)+','+a[3].toFixed(2)+')':'rgb('+a.map(Math.round)+')';
 tod.min=sunset-420;tod.max=sunset+30;tod.value=sunset-70;
 function setLight(){

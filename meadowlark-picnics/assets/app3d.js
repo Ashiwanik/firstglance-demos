@@ -39,7 +39,7 @@ function canvasTex(w, h, draw, repeat) {
 const glowTex = (inner, outer) => canvasTex(128, 128, (x) => { const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, inner); g.addColorStop(.35, outer); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); });
 
 /* ---------- palette and materials: matte, slightly chalky ---------- */
-const C = {grass: 0x9cc08e, grassD: 0x7fa878, sand: 0xe9d3a6, soil: 0xe9e0d0, linen: 0xf7f0e0, butter: 0xf2cf72, sage: 0xa3b790, peach: 0xf0ae94, apricot: 0xe89a6c, cream: 0xfaf4e6,
+const C = {grass: 0x86b866, grassD: 0x669a52, sand: 0xe9d3a6, soil: 0xe9e0d0, linen: 0xf7f0e0, butter: 0xf2cf72, sage: 0xa3b790, peach: 0xf0ae94, apricot: 0xe89a6c, cream: 0xfaf4e6,
   timber: 0xead9bd, timberD: 0xc9a273, wicker: 0xc8975a, plum: 0x8a5378, olive: 0x4a5a3c, bronze: 0x5b4a36, berry: 0xd9605a, leaf: 0x7f9a66};
 const mat = (color, o = {}) => new THREE.MeshStandardMaterial({color, roughness: .92, metalness: 0, ...o});
 
@@ -177,7 +177,7 @@ function tripod(T) {
 /* ---------- light keyframes: midday, golden hour, dusk ---------- */
 const K = [
   {el: 60, az: -32, sun: 0xfff4e2, si: 3.1, sky: 0xe6eef4, gnd: 0xb9c79c, hi: 1.15, ex: 1.0},
-  {el: 17, az: 52, sun: 0xffc48a, si: 3.4, sky: 0xffd7a8, gnd: 0xc8a076, hi: .62, ex: 1.04},
+  {el: 17, az: 52, sun: 0xffc48a, si: 3.4, sky: 0xffd7a8, gnd: 0xc8a076, hi: .7, ex: 1.1},
   {el: 5, az: 74, sun: 0xeaa088, si: .5, sky: 0x6878b4, gnd: 0x2e3552, hi: .62, ex: 1.0},
 ];
 const _a = new THREE.Color(), _b = new THREE.Color();
