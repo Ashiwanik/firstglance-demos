@@ -61,6 +61,22 @@ function tags(host, camera, anchors) {
       el.style.transform = `translate3d(${((v.x * .5 + .5) * w).toFixed(1)}px,${((-v.y * .5 + .5) * h).toFixed(1)}px,0)`; el.classList.add('pinned'); } };
 }
 const std = o => new THREE.MeshStandardMaterial(o), phys = o => new THREE.MeshPhysicalMaterial(o);
+// Height noise -> tangent-space normal map (frost on ice, pores on peel).
+function noiseNormal(n = 256, cells = 22, k = 2.2, seed = 1) {
+  let sd = seed * 9301 + 49297; const rnd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+  const h = new Float32Array(n * n), pts = Array.from({length: cells}, () => [rnd() * n, rnd() * n]);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let d1 = 1e9, d2 = 1e9; for (const [px, py] of pts) for (const ox of [-n, 0, n]) for (const oy of [-n, 0, n]) { const dd = (x - px - ox) ** 2 + (y - py - oy) ** 2; if (dd < d1) { d2 = d1; d1 = dd; } else if (dd < d2) d2 = dd; }
+    h[y * n + x] = Math.sqrt(d2) - Math.sqrt(d1) + rnd() * 1.4; }
+  const c = document.createElement('canvas'); c.width = c.height = n; const x2 = c.getContext('2d'), im = x2.createImageData(n, n);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const hx = h[y * n + (x + 1) % n] - h[y * n + (x - 1 + n) % n], hy = h[((y + 1) % n) * n + x] - h[((y - 1 + n) % n) * n + x];
+    let nx = -hx * k * .1, ny = -hy * k * .1, nz = 1; const l = Math.hypot(nx, ny, nz); const i = (y * n + x) * 4; im.data[i] = (nx / l * .5 + .5) * 255; im.data[i + 1] = (ny / l * .5 + .5) * 255; im.data[i + 2] = (nz / l * .5 + .5) * 255; im.data[i + 3] = 255; }
+  x2.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+// Edge (Fresnel) helpers injected into physical materials.
+const FRES = 'float thFr = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 2.6);';
+function fresnelAlpha(m, edge = .75, hi = .9) { m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>\n ${FRES}\n float thL = dot(gl_FragColor.rgb, vec3(.3333));\n gl_FragColor.a = clamp(gl_FragColor.a + thFr * ${edge.toFixed(2)} + smoothstep(.6, 1.6, thL) * ${hi.toFixed(2)}, 0.0, 1.0);`); }; return m; }
+function fresnelGlow(m, col = '0.75,0.86,0.9', k = .7) { m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n ${FRES}\n totalEmissiveRadiance += vec3(${col}) * thFr * ${k.toFixed(2)};`); }; return m; }
+let ICE_N, PEEL_N; const iceN = () => ICE_N || (ICE_N = noiseNormal(256, 26, 3.2, 3)), peelN = () => PEEL_N || (PEEL_N = noiseNormal(256, 160, 1.6, 7));
 const BRASS = () => std({color: 0xc59a4a, metalness: 1, roughness: .26});
 
 /* ---------- glassware ---------- */
@@ -89,13 +105,16 @@ function iceGeo(s) {
 }
 /* ---------- garnishes (built at the origin, then placed on the rim) ---------- */
 function twist() {
-  const pos = [], idx = [], n = 70, axis = new THREE.Vector3(.28, 1, .1).normalize(), u = new THREE.Vector3(1, 0, 0).cross(axis).normalize(), w = axis.clone().cross(u), c = new THREE.Vector3(), p = new THREE.Vector3(), q = new THREE.Vector3(), tan = new THREE.Vector3(), side = new THREE.Vector3();
+  const pos = [], idx = [], uv = [], n = 90, axis = new THREE.Vector3(.28, 1, .1).normalize(), u = new THREE.Vector3(1, 0, 0).cross(axis).normalize(), w = axis.clone().cross(u), c = new THREE.Vector3(), p = new THREE.Vector3(), q = new THREE.Vector3(), tan = new THREE.Vector3(), side = new THREE.Vector3();
   const at = (t, o) => { const a = t * Math.PI * 2 * 1.6, rad = .085 + .03 * t; return o.copy(axis).multiplyScalar(t * .62 - .16).addScaledVector(u, Math.cos(a) * rad).addScaledVector(w, Math.sin(a) * rad); };
   for (let i = 0; i <= n; i++) { const t = i / n; at(t, c); at(Math.min(1, t + .01), p); at(Math.max(0, t - .01), q); tan.copy(p).sub(q).normalize();
-    side.copy(axis).addScaledVector(tan, -axis.dot(tan)).normalize().multiplyScalar(.05 * Math.sin(Math.PI * Math.min(1, t * 6, (1 - t) * 6) / 2));
-    pos.push(c.x + side.x, c.y + side.y, c.z + side.z, c.x - side.x, c.y - side.y, c.z - side.z); if (i < n) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
-  return new THREE.Mesh(g, std({color: 0xee7d1c, roughness: .5, side: THREE.DoubleSide, emissive: 0x4a1c00, emissiveIntensity: .35}));
+    side.copy(axis).addScaledVector(tan, -axis.dot(tan)).normalize().multiplyScalar(.068 * Math.sin(Math.PI * Math.min(1, t * 6, (1 - t) * 6) / 2));
+    pos.push(c.x + side.x, c.y + side.y, c.z + side.z, c.x - side.x, c.y - side.y, c.z - side.z); uv.push(t * 6, 0, t * 6, 1); if (i < n) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const n2 = peelN(); n2.repeat.set(1, 1);
+  const m = phys({color: 0xe8711a, roughness: .38, clearcoat: .7, clearcoatRoughness: .22, normalMap: n2, normalScale: new THREE.Vector2(.55, .55), side: THREE.DoubleSide, emissive: 0x3a1200, emissiveIntensity: .25, sheen: .4, sheenColor: new THREE.Color(0xffb070)});
+  m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n if (gl_FrontFacing) diffuseColor.rgb = vec3(.99, .76, .42);'); };
+  return new THREE.Mesh(g, m);
 }
 function limeWheel() {
   const face = canvasTex(256, 256, (x, w) => { x.fillStyle = '#3f7a22'; x.beginPath(); x.arc(128, 128, 127, 0, 7); x.fill(); x.fillStyle = '#e6edb8'; x.beginPath(); x.arc(128, 128, 114, 0, 7); x.fill();
@@ -120,19 +139,19 @@ function cherryPick(R) {
 class Cocktail {
   constructor(scene, {glass = 'rocks', top = '#c8482a', bottom = '#b33410', fizz = false, garnish = 'twist'} = {}) {
     this.root = new THREE.Group(); scene.add(this.root); this.spin = new THREE.Group(); this.root.add(this.spin);
-    this.glassMat = phys({color: 0xffffff, transmission: 1, thickness: .22, ior: 1.5, roughness: .015, metalness: 0, envMapIntensity: 1.35, specularIntensity: 1});
-    this.liqMat = phys({vertexColors: true, roughness: .05, metalness: 0, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.1, side: THREE.DoubleSide});
-    this.liqMat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vColor.rgb * .62;'); };
-    this.iceMat = phys({color: 0xffffff, roughness: .08, metalness: 0, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.7, emissiveIntensity: .3});
+    this.glassMat = fresnelAlpha(phys({color: 0xffffff, roughness: .015, metalness: 0, transparent: true, opacity: .02, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 1.25, specularIntensity: 1, clearcoat: 1, clearcoatRoughness: .02, ior: 1.5}), .42, .8);
+    this.liqMat = phys({vertexColors: true, transmission: .78, thickness: 1.15, ior: 1.34, roughness: .0, metalness: 0, attenuationDistance: .7, attenuationColor: new THREE.Color(bottom), envMapIntensity: 1.2, specularIntensity: 1});
+    this.liqMat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n float thFr = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 2.0);\n totalEmissiveRadiance += vColor.rgb * vColor.rgb * (.16 + (1.0 - thFr) * .42);'); };
+    this.iceMat = fresnelGlow(phys({color: 0x6a8890, roughness: .03, metalness: 0, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.7, normalMap: iceN(), normalScale: new THREE.Vector2(.7, .7), specularIntensity: 1, ior: 1.31}), '0.7,0.84,0.9', .5);
     this.liq = new THREE.Mesh(new THREE.BufferGeometry(), this.liqMat); this.spin.add(this.liq);
-    this.stream = new THREE.Mesh(new THREE.CylinderGeometry(.028, .02, 1, 10), new THREE.MeshBasicMaterial({color: 0xffffff})); this.stream.visible = false; this.spin.add(this.stream);
+    this.stream = new THREE.Mesh(new THREE.CylinderGeometry(.026, .018, 1, 14), new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: .82})); this.stream.visible = false; this.spin.add(this.stream);
     // coaster, contact shadow, light pool
     const cp = [[0, 0], [.94, 0], [.965, .018], [.94, .05], [.85, .05], [.84, .036], [.7, .036], [.69, .05], [.5, .05], [.49, .04], [0, .04]].map(p => new THREE.Vector2(p[0], p[1]));
     this.coaster = new THREE.Mesh(new THREE.LatheGeometry(cp, 80), BRASS()); this.coaster.position.y = -.052; this.spin.add(this.coaster);
     const sh = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.6), new THREE.MeshBasicMaterial({map: radialTex([[0, 'rgba(0,0,0,.6)'], [.42, 'rgba(0,0,0,.34)'], [1, 'rgba(0,0,0,0)']]), transparent: true, depthWrite: false})); sh.rotation.x = -Math.PI / 2; sh.position.y = -.07; this.root.add(sh);
     this.pool = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.7), new THREE.MeshBasicMaterial({map: radialTex([[0, 'rgba(255,255,255,.75)'], [.5, 'rgba(255,255,255,.22)'], [1, 'rgba(255,255,255,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending})); this.pool.rotation.x = -Math.PI / 2; this.pool.position.set(.1, .002, .12); this.spin.add(this.pool);
     // bubbles ride just inside the glass wall
-    this.nB = 46; this.bub = new THREE.InstancedMesh(new THREE.SphereGeometry(.014, 8, 6), new THREE.MeshBasicMaterial({color: 0xffffff}), this.nB); this.bub.visible = false; this.bub.frustumCulled = false; this.spin.add(this.bub);
+    this.nB = 46; this.bub = new THREE.InstancedMesh(new THREE.SphereGeometry(.012, 10, 8), new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: .6}), this.nB); this.bub.visible = false; this.bub.frustumCulled = false; this.spin.add(this.bub);
     this.bd = Array.from({length: this.nB}, () => ({a: Math.random() * 6.283, y: Math.random(), v: .25 + Math.random() * .5, s: .5 + Math.random()}));
     this.cTop = new THREE.Color(top); this.cBot = new THREE.Color(bottom); this.fizz = fizz; this.level = reduce ? 1 : .0; this.pouring = !reduce; this.pT = reduce ? 9 : -.5; this.garn = null; this.ice = []; this.m4 = new THREE.Matrix4();
     this.anchor = {ice: new THREE.Object3D(), garnish: new THREE.Object3D(), base: new THREE.Object3D()}; Object.values(this.anchor).forEach(a => this.spin.add(a));
@@ -142,8 +161,12 @@ class Cocktail {
     this.kind = kind; const d = this.def = GLASS[kind];
     if (this.glass) { this.spin.remove(this.glass); this.glass.geometry.dispose(); }
     this.glass = new THREE.Mesh(glassGeo(d), this.glassMat); this.glass.renderOrder = 2; this.spin.add(this.glass);
+    if (this.drops) { this.spin.remove(this.drops); this.drops = null; }
+    if (kind !== 'coupe') { const N = 130, dm = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), fresnelAlpha(phys({color: 0xffffff, roughness: 0, transparent: true, opacity: .1, depthWrite: false, envMapIntensity: 3, clearcoat: 1}), .35, .75), N), o3 = new THREE.Object3D(), top = d.fill * .97, y0 = d.outer[1][1] + .06;
+      for (let i = 0; i < N; i++) { const y = y0 + Math.pow(Math.random(), .8) * (top - y0), a = Math.random() * 6.283, r = rAt(d.outer, y) + .002, sz = .006 + Math.pow(Math.random(), 3) * .022; o3.position.set(Math.cos(a) * r, y, Math.sin(a) * r); o3.lookAt(Math.cos(a) * r * 3, y, Math.sin(a) * r * 3); o3.scale.set(sz, sz * (1.1 + Math.random() * .5), sz * .45); o3.updateMatrix(); dm.setMatrixAt(i, o3.matrix); }
+      dm.renderOrder = 3; this.drops = dm; this.spin.add(dm); }
     this.ice.forEach(m => this.spin.remove(m)); this.ice = [];
-    const yb = d.inner[0][1], add = (s, y, r) => { const m = new THREE.Mesh(iceGeo(s), this.iceMat); m.position.set(r[3] || 0, y, r[4] || 0); m.rotation.set(r[0], r[1], r[2]); m.userData.y = y; this.spin.add(m); this.ice.push(m); };
+    const yb = d.inner[0][1], add = (s, y, r) => { const m = new THREE.Mesh(iceGeo(s), this.iceMat); m.position.set(r[3] || 0, y, r[4] || 0); m.rotation.set(r[0], r[1], r[2]); m.scale.set(1, .93, 1.04); m.userData.y = y; this.spin.add(m); this.ice.push(m); };
     if (d.ice === 'cube') add(.66, yb + .36, [.12, .5, .06]);
     if (d.ice === 'stack') { add(.52, yb + .27, [0, .3, 0, .02, 0]); add(.5, yb + .8, [.22, 1.1, .1, -.03, .03]); add(.5, yb + 1.36, [-.16, .2, .2, .03, -.02]); }
     this.root.scale.setScalar(d.scale); this.rim = d.outer[d.outer.length - 1][1]; this.R = d.inner[d.inner.length - 1][0];
@@ -160,14 +183,14 @@ class Cocktail {
     this.anchor.garnish.position.set(R * (kind === 'cherry' ? -.1 : .8), rim + (kind === 'mint' ? .2 : .25), kind === 'cherry' ? R * .2 : 0);
   }
   setDrink(top, bottom, fizz) { this.cTop.set(top); this.cBot.set(bottom); this.fizz = fizz; this.paint(); this.buildLiquid(); }
-  paint() { this.iceMat.color.set(0xf2f8fa).lerp(this.cTop, .66); this.iceMat.emissive = this.cTop.clone().multiplyScalar(.42); this.stream.material.color.copy(this.cTop); this.pool.material.color.copy(this.cTop).lerp(new THREE.Color(0xffe2b0), .35); this.bub.material.color.set(0xffffff).lerp(this.cTop, .25); }
+  paint() { this.liqMat.attenuationColor.copy(this.cBot).lerp(this.cTop, .35); this.stream.material.color.copy(this.cTop); this.pool.material.color.copy(this.cTop).lerp(new THREE.Color(0xffe2b0), .35); this.bub.material.color.set(0xffffff).lerp(this.cTop, .25); }
   pour() { if (reduce) { this.level = 1; this.buildLiquid(); return; } this.level = 0; this.pT = -.25; this.pouring = true; this.buildLiquid(); }
   buildLiquid() {
     const d = this.def, yb = d.inner[0][1], L = lerp(yb + .01, d.fill, this.level), pts = [new THREE.Vector2(0, yb + .004)];
     for (const [r, y] of d.inner) if (y < L - .02 && r > 0) pts.push(new THREE.Vector2(Math.max(.001, r - .014), y + .004));
     const rl = Math.max(.02, rAt(d.inner, L) - .014); pts.push(new THREE.Vector2(rl, L - .02), new THREE.Vector2(rl, L + .012), new THREE.Vector2(Math.max(.01, rl - .035), L), new THREE.Vector2(0, L));
     const g = new THREE.LatheGeometry(pts, 72), p = g.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color();
-    for (let i = 0; i < p.count; i++) { const t = (p.getY(i) - yb) / (d.fill - yb); c.copy(this.cBot).lerp(this.cTop, sm(.02, .5, t)); if (p.getY(i) >= L - .001) c.lerp(new THREE.Color(0xffffff), .1); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
+    for (let i = 0; i < p.count; i++) { const t = (p.getY(i) - yb) / (d.fill - yb); c.copy(this.cBot).lerp(this.cTop, sm(.02, .5, t)).multiplyScalar(.92); if (p.getY(i) >= L - .001) c.lerp(new THREE.Color(0xffd9a0), .22); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
     g.setAttribute('color', new THREE.BufferAttribute(col, 3)); this.liq.geometry.dispose(); this.liq.geometry = g; this.liq.visible = this.level > .004; this.L = L;
   }
   tick(dt, T) {
@@ -192,7 +215,7 @@ function drinkStage(canvas, ground, glow, opts) {
   const st = stage(canvas, {fov: 26, cam: [0, 1.25, 7.4], look: [0, .12, 0], exposure: 1.05, alpha: false});
   st.s.background = new THREE.Color(ground); st.s.add(backdrop(ground, glow));
   const key = new THREE.DirectionalLight(0xfff0d8, 1.5); key.position.set(-3, 6, 5); st.s.add(key);
-  const rim = new THREE.DirectionalLight(0xffc98a, 1.2); rim.position.set(4, 2.5, -4); st.s.add(rim);
+  const rim = new THREE.DirectionalLight(0xffc98a, 1.4); rim.position.set(4, 2.5, -4); st.s.add(rim); const back = new THREE.DirectionalLight(0xfff4e0, 1.1); back.position.set(-2.5, 3, -5); st.s.add(back);
   const drink = new Cocktail(st.s, opts); return {...st, drink};
 }
 const centre = d => { d.root.position.y = -(d.rim * d.def.scale) / 2 + (d.kind === 'coupe' ? -.12 : d.kind === 'highball' ? -.1 : .02); };

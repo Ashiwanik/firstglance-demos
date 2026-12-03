@@ -65,6 +65,10 @@ footer .word.lit{animation:thSign 6s linear infinite}
 </head>
 <body>
 <title>Tin Horse Bar</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0f2b23">
 <meta name="claude:viewport-fit-sides" content="cover">
 <div class="th-hatch" aria-hidden="true"><div class="th-glow"></div><div class="th-fest"><i style="--x:3%;--d:0.00s"></i><i style="--x:10%;--d:0.37s"></i><i style="--x:17%;--d:0.74s"></i><i style="--x:24%;--d:1.11s"></i><i style="--x:31%;--d:1.48s"></i><i style="--x:38%;--d:1.85s"></i><i style="--x:45%;--d:2.22s"></i><i style="--x:52%;--d:0.19s"></i><i style="--x:59%;--d:0.56s"></i><i style="--x:66%;--d:0.93s"></i><i style="--x:73%;--d:1.30s"></i><i style="--x:80%;--d:1.67s"></i><i style="--x:87%;--d:2.04s"></i><i style="--x:94%;--d:0.01s"></i></div><div class="th-sign"><small>The</small><b>TIN HORSE</b><span>bar’s open</span></div><div class="th-door"><em>EST. 1974 TRAILER</em></div></div>
 <div class="th-cur" id="thCur" aria-hidden="true"></div>
@@ -555,7 +559,7 @@ $('#copyBtn').addEventListener('click',()=>{const b=$('#copyBtn'),t=$('#handle')
  try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
 })();
 </script>
-<script type="module" src="assets/app3d.js"></script>
+<script type="module" src="assets/app3d.js?v=2"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover:none)').matches;
