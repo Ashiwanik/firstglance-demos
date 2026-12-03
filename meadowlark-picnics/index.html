@@ -9,7 +9,23 @@
 <body>
 <title>Meadowlark Picnics</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<div class="ml-unfold" aria-hidden="true"><div class="ml-sunrise"></div><div class="ml-cloth"><i></i><i></i><i></i><i></i></div><div class="ml-name">Meadowlark</div><small class="ml-sub">laying the table</small><svg class="ml-ibird" viewBox="0 0 60 30"><path d="M2 18 Q16 4 30 16 Q44 4 58 18" fill="none" stroke="#27301F" stroke-width="3" stroke-linecap="round"/></svg></div>
+<button type="button" class="ml-bird" id="mlBird" aria-label="A meadowlark. Tap to hear it sing."><svg viewBox="0 0 64 40"><g class="w1"><path d="M30 20 Q18 2 2 8 Q16 14 26 22Z" fill="#5C7848"/></g><ellipse cx="34" cy="23" rx="14" ry="8" fill="#8C6A3E"/><path d="M34 27 Q40 31 46 26 Q42 23 34 24Z" fill="#F1CF74"/><circle cx="45" cy="19" r="6" fill="#8C6A3E"/><circle cx="47" cy="18" r="1.4" fill="#141D17"/><path d="M50.5 19 L58 20.5 L50.5 21.5Z" fill="#E9B44C"/><path d="M21 22 L8 26 L20 26Z" fill="#6E5330"/><g class="w2"><path d="M32 21 Q26 0 10 2 Q22 12 30 24Z" fill="#7A9862"/></g></svg></button>
+<canvas class="ml-seeds" id="mlSeeds" aria-hidden="true"></canvas>
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&display=swap">
+<script>
+/* Meadowlark: exact Sydney sunset for today (NOAA approximation), minutes after Sydney midnight */
+window.mlSunset=function(d){d=d||new Date();try{
+ const p=new Intl.DateTimeFormat('en-US',{timeZone:'Australia/Sydney',year:'numeric',month:'numeric',day:'numeric',timeZoneName:'shortOffset'}).formatToParts(d),g=k=>(p.find(x=>x.type===k)||{}).value;
+ const Y=+g('year'),Mo=+g('month'),D=+g('day'),off=(g('timeZoneName')||'GMT+10').match(/([+-]\d+)(?::(\d+))?/),offm=off?(+off[1])*60+(off[2]?(+off[1]<0?-1:1)*+off[2]:0):600;
+ const n=Math.round((Date.UTC(Y,Mo-1,D)-Date.UTC(Y,0,0))/864e5),G=2*Math.PI/365*(n-1),r=Math.PI/180;
+ const eq=229.18*(.000075+.001868*Math.cos(G)-.032077*Math.sin(G)-.014615*Math.cos(2*G)-.040849*Math.sin(2*G));
+ const de=.006918-.399912*Math.cos(G)+.070257*Math.sin(G)-.006758*Math.cos(2*G)+.000907*Math.sin(2*G)-.002697*Math.cos(3*G)+.00148*Math.sin(3*G);
+ const lat=-33.8688*r,lon=151.2093,ha=Math.acos(Math.cos(90.833*r)/(Math.cos(lat)*Math.cos(de))-Math.tan(lat)*Math.tan(de))/r;
+ return Math.round(720-4*(lon-ha)-eq+offm)}catch(e){return null}};
+try{if(!sessionStorage.getItem('mlIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('ml-intro');sessionStorage.setItem('mlIntro','1')}}catch(e){}
+</script>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 <style>
 /* Layout concept: a sun-bleached lookbook. One huge serif line per section on linen, a clay-model picnic you can turn, and a single strip of light control that tints the page. */
@@ -295,6 +311,7 @@ footer.dk{padding-top:var(--pad);overflow:hidden}
    <p class="lede">Meadowlark sets a full picnic at your spot, from Balmoral to Centennial Park: linen, cushions, flowers and a low table. You arrive, stay two unhurried hours, and walk away while we pack it down. From $250 for two.</p>
    <div class="cta"><a class="btn fill" href="#book">Book a date <i>→</i></a><a class="link" href="#set">Set your picnic first</a></div>
    <div class="proof"><div><b>2 hrs</b>yours, unhurried</div><div><b>45 min</b>we set up before you arrive</div><div><b>4.9</b>from 212 picnics <span class="sample">sample</span></div></div>
+   <div class="ml-sun" id="mlSun" hidden><span class="ml-sunic" aria-hidden="true"></span><span><b id="mlSunT">Sunset in Sydney today</b><small id="mlSunS"></small></span></div>
   </div>
   <div class="stage3d" id="heroStage">
    <img class="still" src="assets/hero-still.webp" alt="A miniature model of a styled picnic: gingham blanket, low timber table set for four, cushions, a wicker basket and a striped parasol" width="1300" height="1126">
@@ -473,7 +490,7 @@ if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(e
 
 /* ---------- light: one slider tints the hero and moves the sun in the 3D scenes ---------- */
 const SUNSET=[1205,1185,1150,1050,1020,1015,1025,1045,1070,1150,1180,1200]; /* approximate Sydney sunset by month, minutes after midnight */
-const sunset=SUNSET[new Date().getMonth()],tod=$('#tod'),hero=$('#top');
+const sunset=(window.mlSunset&&window.mlSunset())||SUNSET[new Date().getMonth()],tod=$('#tod'),hero=$('#top');
 const SKY=[[[226,236,232],[255,246,214,.55],70,16],[[248,226,176],[255,196,104,.8],74,30],[[201,194,220],[240,150,120,.5],80,62]];
 const mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),rgb=a=>a.length>3?'rgba('+a.slice(0,3).map(Math.round)+','+a[3].toFixed(2)+')':'rgb('+a.map(Math.round)+')';
 tod.min=sunset-420;tod.max=sunset+30;tod.value=sunset-70;
@@ -573,5 +590,107 @@ $('#copyBtn').addEventListener('click',()=>{const b=$('#copyBtn'),t=$('#handle')
 })();
 </script>
 <script type="module" src="assets/app3d.js"></script>
+<style>
+/* ===== Meadowlark artistic layer ===== */
+html{scrollbar-width:thin;scrollbar-color:var(--sage) var(--linen)}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:var(--linen)}::-webkit-scrollbar-thumb{background:linear-gradient(var(--butter),var(--sage));border-radius:9px}
+.eyebrow::before{width:12px;height:12px;border-radius:3px;box-shadow:none;background:conic-gradient(var(--butter) 25%,#fff8e3 0 50%,var(--butter) 0 75%,#fff8e3 0) 0 0/6px 6px;outline:1px solid rgba(39,48,31,.22);transform:rotate(45deg)}
+/* intro */
+.ml-unfold{display:none}
+html.ml-intro .ml-unfold{display:grid;place-items:center;align-content:center;gap:6px;position:fixed;inset:0;z-index:300;background:radial-gradient(70% 60% at 50% 45%,#FBF6EA,var(--linen) 70%);animation:mlOut .9s ease 2.7s forwards;pointer-events:none}
+.ml-sunrise{position:absolute;left:50%;top:44%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,130,.95),rgba(255,206,120,.35) 45%,rgba(255,206,120,0) 70%);transform:translateY(90px) scale(.6);opacity:0;animation:mlRise 1.6s cubic-bezier(.2,.8,.2,1) .1s forwards}
+.ml-cloth{position:relative;width:150px;height:150px;display:grid;grid-template-columns:1fr 1fr;perspective:600px}
+.ml-cloth i{background:conic-gradient(var(--butter) 25%,#FFF8E3 0 50%,var(--butter) 0 75%,#FFF8E3 0) 0 0/30px 30px;box-shadow:inset 0 0 0 1px rgba(39,48,31,.12);backface-visibility:hidden}
+.ml-cloth i:nth-child(1){transform-origin:100% 100%;animation:mlF1 .55s cubic-bezier(.3,.7,.2,1) .35s both}
+.ml-cloth i:nth-child(2){transform-origin:0 100%;animation:mlF2 .55s cubic-bezier(.3,.7,.2,1) .55s both}
+.ml-cloth i:nth-child(3){transform-origin:100% 0;animation:mlF3 .55s cubic-bezier(.3,.7,.2,1) .75s both}
+.ml-cloth i:nth-child(4){transform-origin:0 0;animation:mlF4 .55s cubic-bezier(.3,.7,.2,1) .95s both}
+@keyframes mlF1{from{transform:rotateY(180deg)}to{transform:none}}@keyframes mlF2{from{transform:rotateX(-180deg)}to{transform:none}}@keyframes mlF3{from{transform:rotateX(180deg)}to{transform:none}}@keyframes mlF4{from{transform:rotateY(-180deg)}to{transform:none}}
+.ml-name{font:italic 400 64px/1 var(--serif);color:var(--ink);margin-top:20px;clip-path:inset(0 100% 0 0);animation:mlWrite 1s cubic-bezier(.6,0,.2,1) 1.35s forwards;position:relative}
+.ml-sub{font:600 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mut);opacity:0;animation:mlFade .6s ease 2s forwards;position:relative}
+.ml-ibird{position:absolute;width:46px;left:-60px;top:30%;animation:mlFly 2.2s cubic-bezier(.4,0,.3,1) .6s forwards}
+@keyframes mlRise{to{transform:none;opacity:1}}@keyframes mlWrite{to{clip-path:inset(0 0 0 0)}}@keyframes mlFade{to{opacity:1}}
+@keyframes mlFly{0%{transform:translate(0,0) scaleY(1)}25%{transform:translate(30vw,-40px) scaleY(.4)}50%{transform:translate(60vw,-10px) scaleY(1)}75%{transform:translate(90vw,-50px) scaleY(.4)}100%{transform:translate(115vw,-30px)}}
+@keyframes mlOut{to{opacity:0;visibility:hidden}}
+/* sunset chip */
+.ml-sun{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:10px 18px 10px 10px;border-radius:999px;background:rgba(255,252,243,.82);border:1px solid var(--line);box-shadow:0 14px 30px -20px rgba(39,48,31,.45);backdrop-filter:blur(6px)}
+.ml-sunic{width:34px;height:34px;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 60%,#FFE8A8,#F1A64A 62%,#D9772F);box-shadow:0 0 0 6px rgba(241,207,116,.25);animation:mlGlow 3.2s ease-in-out infinite}
+@keyframes mlGlow{50%{box-shadow:0 0 0 12px rgba(241,207,116,.12)}}
+.ml-sun b{font:600 14px var(--sans);display:block;color:var(--ink)}.ml-sun small{display:block;font:400 12.5px var(--sans);color:var(--mut)}
+/* bird */
+.ml-bird{position:fixed;left:0;top:0;z-index:70;width:64px;height:40px;padding:0;border:0;background:none;cursor:pointer;opacity:0;pointer-events:none;will-change:transform}
+.ml-bird.fly{opacity:1;pointer-events:auto}
+.ml-bird svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 6px rgba(39,48,31,.18))}
+.ml-bird .w1,.ml-bird .w2{transform-origin:30px 22px;animation:mlFlap .32s ease-in-out infinite alternate}.ml-bird .w2{animation-delay:.05s}
+@keyframes mlFlap{to{transform:scaleY(-.7)}}
+.ml-bird.l svg{transform:scaleX(-1)}
+.ml-note{position:fixed;z-index:71;pointer-events:none;font:20px var(--serif);color:var(--moss);animation:mlNote 1.4s ease-out forwards}
+@keyframes mlNote{to{transform:translate(var(--x),-70px) rotate(var(--r));opacity:0}}
+/* seeds */
+.ml-seeds{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+/* petals */
+.ml-pet{position:fixed;z-index:120;pointer-events:none;width:12px;height:16px;border-radius:70% 0 70% 0;background:var(--c);animation:mlPet 1.3s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes mlPet{0%{transform:translate(0,0) rotate(0) scale(.4)}30%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1);opacity:0}}
+/* ants */
+.ml-ants{position:relative;height:26px;margin-top:40px;overflow:hidden}
+.ml-ants::before{content:"";position:absolute;left:0;right:0;top:20px;border-top:1px dashed rgba(39,48,31,.18)}
+.ml-ants span{position:absolute;left:-60px;top:6px;width:18px;height:12px;animation:mlMarch 26s linear infinite;animation-delay:calc(var(--i)*-1.6s)}
+.ml-ants span svg{width:100%;height:100%;animation:mlBob .22s steps(2) infinite}
+.ml-ants span:nth-child(3) svg::after{content:""}
+.ml-ants:hover span,.ml-ants.run span{animation-duration:6s}
+.ml-ants .crumb{position:absolute;right:8%;top:6px;width:9px;height:7px;border-radius:3px;background:#E8C98A;animation:none}
+@keyframes mlMarch{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 120px))}}
+@keyframes mlBob{50%{transform:translateY(-1px)}}
+/* footer wildflowers */
+.ml-flowers{position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none;z-index:0}
+.ml-flowers path.stem{fill:none;stroke:#5C7848;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
+.ml-flowers .bloom{transform-box:fill-box;transform-origin:50% 50%;transform:scale(0);transition:transform .7s cubic-bezier(.3,1.6,.4,1)}
+.ml-flowers.grow path.stem{stroke-dashoffset:0}.ml-flowers.grow .bloom{transform:none}
+footer.dk{position:relative}footer.dk>*{position:relative;z-index:1}
+@media(max-width:700px){.ml-flowers{height:96px}.ml-name{font-size:50px}}
+@media(prefers-reduced-motion:reduce){html.ml-intro .ml-unfold{display:none}.ml-seeds,.ml-bird,.ml-pet{display:none}.ml-ants span{animation:none}.ml-sunic{animation:none}}
+</style>
+<script>
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,HOV=matchMedia('(hover:hover)').matches,SM=innerWidth<760;
+const fmt=m=>{m=((Math.round(m)%1440)+1440)%1440;let h=Math.floor(m/60),mi=m%60;const ap=h>=12?'pm':'am';h=(h+11)%12+1;return h+':'+String(mi).padStart(2,'0')+' '+ap};
+/* live Sydney sunset chip */
+const ss=window.mlSunset&&window.mlSunset(),box=document.getElementById('mlSun');
+function sunTick(){if(ss==null||!box)return;box.hidden=false;let now;try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Australia/Sydney',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());now=+p.find(x=>x.type==='hour').value*60+ +p.find(x=>x.type==='minute').value}catch(e){now=0}
+ const gh=ss-45,d=ss-now,t=document.getElementById('mlSunT'),s=document.getElementById('mlSunS');
+ t.textContent='Sunset in Sydney today: '+fmt(ss);
+ s.textContent=d>105?'Golden hour from '+fmt(gh)+'. Start your picnic at '+fmt(ss-105)+'.':d>45?'Start now and you will catch golden hour from '+fmt(gh)+'.':d>0?'Golden hour is happening right now, '+d+' minutes of it left.':d>-30?'The sun is down. Lanterns on, pack-down by '+fmt(ss+30)+'.':'Tomorrow\'s light is about the same. Book a sunset slot.'}
+sunTick();setInterval(sunTick,60000);
+/* dandelion seeds */
+const cv=document.getElementById('mlSeeds');if(cv&&!RM){const g=cv.getContext('2d');let W,H,dpr=Math.min(2,devicePixelRatio||1);const N=SM?7:14;const P=[...Array(N)].map(()=>({x:Math.random(),y:Math.random(),s:.6+Math.random()*.8,v:.15+Math.random()*.25,ph:Math.random()*6,r:Math.random()*6}));
+ const rs=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)};rs();addEventListener('resize',rs);
+ let last=performance.now(),run=true;document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run){last=performance.now();requestAnimationFrame(lp)}});
+ function seed(x,y,s,rot){g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=.8;g.beginPath();g.moveTo(0,0);g.lineTo(0,14);g.stroke();for(let i=0;i<9;i++){const a=-Math.PI/2+(i-4)*.32;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*9,Math.sin(a)*9);g.stroke();g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(Math.cos(a)*9,Math.sin(a)*9,1.1,0,7);g.fill()}g.fillStyle='rgba(140,106,62,.85)';g.beginPath();g.ellipse(0,15,1.4,3,0,0,7);g.fill();g.restore()}
+ function lp(t){if(!run)return;const dt=Math.min(.05,(t-last)/1000);last=t;g.clearRect(0,0,W,H);P.forEach(p=>{p.x+=p.v*dt*.06;p.y-=p.v*dt*.03+Math.sin(t/1400+p.ph)*.0004;if(p.x>1.05){p.x=-.05;p.y=.2+Math.random()*.8}if(p.y<-.05)p.y=1.05;seed(p.x*W+Math.sin(t/900+p.ph)*10,p.y*H,p.s,Math.sin(t/1100+p.ph)*.4)});requestAnimationFrame(lp)}requestAnimationFrame(lp)}
+/* the meadowlark */
+const bird=document.getElementById('mlBird');let AC;
+function chirp(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;[0,.16,.3,.52].forEach((d,i)=>{const o=AC.createOscillator(),gn=AC.createGain();o.type='sine';const f0=[2600,3200,2900,3500][i];o.frequency.setValueAtTime(f0,t0+d);o.frequency.exponentialRampToValueAtTime(f0*1.45,t0+d+.07);o.frequency.exponentialRampToValueAtTime(f0*.9,t0+d+.13);gn.gain.setValueAtTime(0,t0+d);gn.gain.linearRampToValueAtTime(.06,t0+d+.015);gn.gain.exponentialRampToValueAtTime(.0005,t0+d+.15);o.connect(gn).connect(AC.destination);o.start(t0+d);o.stop(t0+d+.17)})}catch(e){}}
+let flying=false;
+function fly(){if(RM||flying||document.hidden)return;flying=true;const ltr=Math.random()>.4,y0=innerHeight*(.18+Math.random()*.4),dur=SM?7000:9500,t0=performance.now();bird.classList.toggle('l',!ltr);bird.classList.add('fly');
+ (function f(t){const k=(t-t0)/dur;if(k>=1){bird.classList.remove('fly');flying=false;return}const x=ltr?-80+k*(innerWidth+160):innerWidth+80-k*(innerWidth+160),y=y0+Math.sin(k*Math.PI*2.2)*40-Math.sin(k*Math.PI)*60;bird.style.transform='translate('+x+'px,'+y+'px)';requestAnimationFrame(f)})(t0)}
+bird.addEventListener('click',e=>{chirp();for(let i=0;i<3;i++){const n=document.createElement('span');n.className='ml-note';n.textContent=['♪','♫','♪'][i];n.style.cssText='left:'+e.clientX+'px;top:'+e.clientY+'px;--x:'+((i-1)*30)+'px;--r:'+((i-1)*20)+'deg;animation-delay:'+(i*.12)+'s';document.body.appendChild(n);setTimeout(()=>n.remove(),1800)}});
+if(!RM){setTimeout(fly,document.documentElement.classList.contains('ml-intro')?7000:4500);setInterval(fly,32000)}
+/* petals on tap */
+const PC=['#F1CF74','#A3B790','#F6D5CF','#FFF8E3','#E9B44C'];
+if(!RM)addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('canvas,input,select,textarea,.ml-bird,label'))return;for(let i=0;i<7;i++){const p=document.createElement('span');p.className='ml-pet';const a=Math.random()*6.28,d=30+Math.random()*60;p.style.cssText='left:'+e.clientX+'px;top:'+e.clientY+'px;--c:'+PC[i%5]+';--x:'+(Math.cos(a)*d)+'px;--y:'+(Math.sin(a)*d+50)+'px;--r:'+(Math.random()*400-200)+'deg';document.body.appendChild(p);setTimeout(()=>p.remove(),1400)}},{passive:true});
+/* ants along the booking section */
+const book=document.getElementById('book');if(book){const wrap=book.querySelector('.wrap')||book;const a=document.createElement('div');a.className='ml-ants';a.setAttribute('aria-hidden','true');
+ const ant='<svg viewBox="0 0 18 12"><ellipse cx="4" cy="7" rx="3.2" ry="2.6" fill="#3A2A1E"/><ellipse cx="9" cy="7" rx="2" ry="1.8" fill="#3A2A1E"/><circle cx="13.5" cy="6.4" r="2.2" fill="#3A2A1E"/><path d="M15 4.6 L17.5 2.5 M15.2 5 L17.8 4.4 M6 8.5 L4.5 11.5 M9 8.5 L9 11.6 M10.5 8.5 L12.5 11.4" stroke="#3A2A1E" stroke-width=".8" stroke-linecap="round"/></svg>';
+ let h='';for(let i=0;i<7;i++)h+='<span style="--i:'+i+'">'+ant+'</span>';a.innerHTML=h;wrap.appendChild(a);
+ a.addEventListener('pointerenter',()=>a.classList.add('run'));a.addEventListener('pointerleave',()=>setTimeout(()=>a.classList.remove('run'),1500));a.addEventListener('touchstart',()=>{a.classList.add('run');setTimeout(()=>a.classList.remove('run'),2500)},{passive:true})}
+/* wildflowers in the footer */
+const ft=document.querySelector('footer.dk');if(ft){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','ml-flowers');svg.setAttribute('viewBox','0 0 1200 150');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+ const cols=['#F1CF74','#FFF8E3','#F6D5CF','#A3B790','#F1CF74','#FFF8E3'];let h='';for(let i=0;i<16;i++){const x=40+i*75+(i%3)*12,hh=60+((i*37)%70),c=cols[i%6],bend=(i%2?14:-14);
+  h+='<path class="stem" d="M'+x+' 150 Q'+(x+bend)+' '+(150-hh/2)+' '+x+' '+(150-hh)+'" style="transition-delay:'+(i*.07)+'s"/>';
+  h+='<g class="bloom" style="transition-delay:'+(1+i*.07)+'s">';for(let k=0;k<5;k++){const a=k/5*6.283;h+='<ellipse cx="'+(x+Math.cos(a)*6)+'" cy="'+(150-hh+Math.sin(a)*6)+'" rx="5" ry="3.2" transform="rotate('+(k*72)+' '+(x+Math.cos(a)*6)+' '+(150-hh+Math.sin(a)*6)+')" fill="'+c+'"/>'}h+='<circle cx="'+x+'" cy="'+(150-hh)+'" r="3" fill="#E9B44C"/></g>'}
+ svg.innerHTML=h;ft.insertBefore(svg,ft.firstChild);new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){svg.classList.add('grow');o.disconnect()}}),{threshold:.25}).observe(ft)}
+/* a soft call back */
+const T=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'Your blanket\'s waiting 🧺 · Meadowlark':T});
+})();
+</script>
 </body>
 </html>
