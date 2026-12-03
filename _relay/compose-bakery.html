@@ -1,0 +1,82 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,SER='Young Serif',SAN='Outfit',HAND='Caveat';
+const CREAM='#FBF3E7',INK='#2B1A12',MUT='#7A6558',RASP='#C8385A',CRUST='#C98A3C',BUTTER='#F2C14E';
+const SPR=['#C8385A','#F2C14E','#9DB17C','#7FB7D9','#F6A5B5'];
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src});
+const S=n=>load('media/bakery/'+n+'.jpg?v=1');
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(c,sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function wrap(c,t,x,y,mw,lh,align='left'){const words=t.split(' ');let line='',lines=[];for(const w of words){const tt=line?line+' '+w:w;if(c.measureText(tt).width>mw&&line){lines.push(line);line=w}else line=tt}lines.push(line);c.textAlign=align;lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));c.textAlign='left';return y+lines.length*lh}
+function warm(c,x,w){const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,RASP);g.addColorStop(1,CRUST);return g}
+let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function bg(c,dark=false){c.fillStyle=dark?INK:CREAM;c.fillRect(0,0,W,H);
+ const g=c.createRadialGradient(W*.8,H*.15,0,W*.8,H*.15,820);g.addColorStop(0,dark?'rgba(242,193,78,.16)':'rgba(242,193,78,.28)');g.addColorStop(1,'rgba(242,193,78,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ const id=c.getImageData(0,0,W,H),d=id.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*9;d[i]+=n;d[i+1]+=n;d[i+2]+=n}c.putImageData(id,0,0)}
+function sprinkles(c,n,area){for(let i=0;i<n;i++){const x=area[0]+rnd()*area[2],y=area[1]+rnd()*area[3];c.save();c.translate(x,y);c.rotate(rnd()*Math.PI);c.fillStyle=SPR[i%5];rr(c,-9,-3.5,18,7,3.5);c.fill();c.restore()}}
+function brand(c,dark){font(c,21,SAN,700);c.fillStyle=dark?'rgba(251,243,231,.85)':INK;c.letterSpacing='5px';c.fillText('FIRSTGLANCE STUDIO',70,92);c.letterSpacing='0px'}
+function pager(c,i,dark,n=7){for(let k=0;k<n;k++){c.fillStyle=k===i?RASP:(dark?'rgba(251,243,231,.25)':'rgba(43,26,18,.18)');rr(c,W-70-(n-k)*26,82,k===i?20:10,10,5);c.fill()}}
+function eyebrow(c,t,x,y){font(c,22,SAN,700);c.fillStyle=CRUST;c.letterSpacing='5px';c.fillText(t.toUpperCase(),x,y);c.letterSpacing='0px'}
+function mixed(c,parts,x,y,sz,col=INK){let cx=x;parts.forEach(([t,it])=>{font(c,sz,SER,400,false);if(it){c.save();c.font=`400 ${sz}px "${SER}"`;c.fillStyle=warm(c,cx,c.measureText(t).width);c.setTransform(1,0,-.18,1,0,0);c.fillText(t,cx+y*.18,y);c.restore()}else{c.fillStyle=col;c.fillText(t,cx,y)}cx+=c.measureText(t).width});}
+function browser(c,img,x,y,w,{sx=0,sy=0,sw=img.width,sh=img.height,tilt=0}={}){const h=w*sh/sw+46;c.save();c.translate(x+w/2,y+h/2);c.rotate(tilt);c.translate(-w/2,-h/2);
+ c.shadowColor='rgba(43,26,18,.35)';c.shadowBlur=60;c.shadowOffsetY=30;c.fillStyle='#fff';rr(c,0,0,w,h,22);c.fill();c.shadowColor='transparent';
+ c.strokeStyle='rgba(43,26,18,.12)';c.lineWidth=1.5;rr(c,.5,.5,w-1,h-1,22);c.stroke();
+ ['#ff5f57','#febc2e','#28c840'].forEach((col,i)=>{c.fillStyle=col;c.beginPath();c.arc(26+i*22,23,6.5,0,7);c.fill()});
+ c.fillStyle='#F3EBDF';rr(c,w/2-170,11,340,24,12);c.fill();font(c,15,SAN,500);c.fillStyle=MUT;c.textAlign='center';c.fillText('yourbakery.com',w/2,28);c.textAlign='left';
+ c.save();rr(c,0,46,w,h-46,[0,0,22,22]);c.clip();c.drawImage(img,sx,sy,sw,sh,0,46,w,h-46);c.restore();c.restore();return h}
+function phone(c,img,x,y,w){const h=w*img.height/img.width;c.save();c.shadowColor='rgba(43,26,18,.4)';c.shadowBlur=60;c.shadowOffsetY=30;c.fillStyle=INK;rr(c,x-16,y-16,w+32,h+32,58);c.fill();c.restore();
+ c.save();rr(c,x,y,w,h,44);c.clip();c.drawImage(img,x,y,w,h);c.restore();c.fillStyle=INK;rr(c,x+w/2-60,y+2,120,26,13);c.fill();return h}
+function hand(c,t,x,y,sz=44,col=RASP,rot=-.04){c.save();c.translate(x,y);c.rotate(rot);font(c,sz,HAND,700);c.fillStyle=col;c.fillText(t,0,0);c.restore()}
+function body(c,t,y,dark){font(c,33,SAN,400);c.fillStyle=dark?'#E8D9C6':MUT;return wrap(c,t,70,y,930,48)}
+function foot(c,t,dark){font(c,20,SAN,500);c.fillStyle=dark?'rgba(251,243,231,.55)':'rgba(122,101,88,.8)';c.fillText(t,70,H-60)}
+
+const slides=[
+async c=>{seed=5;bg(c);brand(c);pager(c,0);sprinkles(c,26,[620,140,420,300]);
+ eyebrow(c,'For home bakers & cake studios',70,200);
+ font(c,96,SER,400);c.fillStyle=INK;c.fillText('Your cakes sell out.',70,320);
+ mixed(c,[['Does your ',false],['website?',true]],70,430,96);
+ body(c,'A site where customers design their cake and send the order to your WhatsApp in one tap.',500);
+ const im=await S('hero');browser(c,im,70,640,940,{tilt:-.012});
+ foot(c,'Concept site “Honeycrumb Bakehouse” · swipe →')},
+async c=>{seed=7;bg(c);brand(c);pager(c,1);eyebrow(c,'01 · Build a cake',70,200);
+ mixed(c,[['They design it. ',false],['You bake it.',true]],70,310,84);
+ body(c,'Size, sponge, frosting colour, finish, toppings and a message. The cake on the stand changes with every tap.',380);
+ const im=await S('build');browser(c,im,70,540,940);
+ hand(c,'tap the cake for sprinkles!',600,1290,46,RASP,-.05)},
+async c=>{seed=9;bg(c);brand(c);pager(c,2);eyebrow(c,'02 · Fresh right now',70,200);
+ mixed(c,[['The menu ',false],['checks the clock.',true]],70,310,84);
+ body(c,'Labels switch from “Out at 10:30” to “Fresh now” on their own, so people know when to come by.',380);
+ const im=await S('today');browser(c,im,70,540,940);
+ hand(c,'steam on the fresh ones ♨',560,1290,46,CRUST,-.04)},
+async c=>{seed=11;bg(c);brand(c);pager(c,3);eyebrow(c,'03 · Order on WhatsApp',70,200);
+ mixed(c,[['The order ',false],['writes itself.',true]],70,310,84);
+ body(c,'Cake, extras, pickup day, time and name, already typed out. No more “what flavours do you have?” back and forth.',380);
+ const im=await S('order');browser(c,im,70,540,940);
+ hand(c,'only real dates, Mondays off',520,1290,44,RASP,-.04)},
+async c=>{seed=13;bg(c);brand(c);pager(c,4);eyebrow(c,'04 · The little things',70,200);
+ mixed(c,[['Sweet details ',false],['everywhere.',true]],70,310,84);
+ body(c,'An icing line pipes your name in, sprinkles burst on every tap, and the counter is a row of polaroids.',380);
+ const im=await S('counter');browser(c,im,70,540,940);sprinkles(c,30,[70,500,940,60])},
+async c=>{seed=15;bg(c);brand(c);pager(c,5);eyebrow(c,'05 · Made for phones',70,200);
+ mixed(c,[['Most orders ',false],['start on a phone.',true]],70,310,80);
+ const im=await S('phone');const pw=420;phone(c,im,W-70-pw-10,430,pw);
+ const pts=['Fast, even on mobile data','Eggless, vegan or sugar-free menus','Hampers, workshops and reviews','Your photos, your prices, your number'];
+ pts.forEach((p,i)=>{const y=480+i*150;c.fillStyle=SPR[i%5];c.beginPath();c.arc(96,y-12,14,0,7);c.fill();font(c,32,SAN,600);c.fillStyle=INK;wrap(c,p,130,y,400,42)});
+ hand(c,'link in bio ready',70,1170,52,RASP,-.05);sprinkles(c,14,[70,1190,420,70])},
+async c=>{seed=17;bg(c,true);brand(c,true);pager(c,6,true);sprinkles(c,60,[60,140,960,260]);
+ c.textAlign='center';font(c,22,SAN,700);c.fillStyle=BUTTER;c.letterSpacing='5px';c.fillText('YOUR BAKERY, ONLINE',W/2,470);c.letterSpacing='0px';
+ font(c,98,SER,400);c.fillStyle=CREAM;c.fillText('Want one made',W/2,590);c.textAlign='left';
+ font(c,98,SER,400);const tw=c.measureText('for your bakery?').width;c.save();c.fillStyle=warm(c,W/2-tw/2,tw);c.setTransform(1,0,-.18,1,0,0);c.fillText('for your bakery?',W/2-tw/2+700*.18,700);c.restore();
+ c.textAlign='center';font(c,34,SAN,400);c.fillStyle='#E8D9C6';wrap(c,'Comment “CAKE” or DM me and I’ll design a free homepage concept with your own bakes. 🎂',W/2,790,820,50,'center');
+ const bw=500;c.fillStyle=BUTTER;rr(c,W/2-bw/2,950,bw,96,48);c.fill();font(c,38,SAN,700);c.fillStyle=INK;c.fillText('Comment CAKE',W/2,1011);
+ font(c,26,SAN,500);c.fillStyle='rgba(251,243,231,.7)';c.fillText('Agreement first · nothing to pay upfront',W/2,1110);
+ font(c,20,SAN,500);c.fillStyle='rgba(251,243,231,.5)';c.fillText('Concept design, not a real bakery. Photos and films: Pexels.',W/2,H-60);c.textAlign='left'}
+];
+(async()=>{for(const f of ['400 40px "Young Serif"','700 40px "Outfit"','600 40px "Outfit"','500 40px "Outfit"','400 40px "Outfit"','700 40px "Caveat"'])await document.fonts.load(f);
+ const files=[];for(let i=0;i<slides.length;i++){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e});
+</script></body></html>
