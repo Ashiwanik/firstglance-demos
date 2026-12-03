@@ -59,7 +59,7 @@ function studioEnv() {            // photo studio: big paned window, strip light
   x.save(); x.shadowColor = '#ffffff'; x.shadowBlur = 18; x.fillStyle = '#ffffff'; x.fillRect(190, 55, 230, 185); x.restore();     // the window
   x.fillStyle = 'rgba(150,160,200,.85)'; x.fillRect(301, 55, 9, 185); x.fillRect(190, 142, 230, 8);                                   // mullions
   x.save(); x.shadowColor = '#fff'; x.shadowBlur = 14; x.fillStyle = '#fff'; x.fillRect(742, 60, 34, 170); x.restore();             // strip light
-  box(80, 300, 150, 70, '#2346ff', .9); box(1000, 300, 110, 60, '#2346ff', .7); box(560, 330, 140, 60, '#ff3d8b', .75); box(880, 200, 80, 60, '#ffd9b0', .6);
+  box(80, 300, 150, 70, '#ff2e88', .85); box(1000, 300, 110, 60, '#9b5cff', .75); box(560, 330, 140, 60, '#7ee0b5', .7); box(880, 200, 80, 60, '#ffd9b0', .6);
   const t = new THREE.CanvasTexture(cv); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 function shadowDisc(size, alpha) {
@@ -113,7 +113,7 @@ const UP = new THREE.Vector3(0, 1, 0);
 function hero(canvas) {
   const {r, s, c} = stage(canvas, {fov: 28, cam: [0, 1.7, 13.5], look: [0, -.1, 0], exposure: .95, key: 1.7, hemi: .5});
   const R = rng(7), g = new THREE.Group(); s.add(g);
-  const PAL = ['#2346ff', '#2346ff', '#2346ff', '#ff3d8b', '#ff3d8b', '#f5efe4', '#f5efe4', '#b9ccff'];
+  const PAL = ['#ff2e88', '#ff2e88', '#c4a5ff', '#9b5cff', '#7ee0b5', '#ffd84a', '#ff9a62', '#2346ff', '#ff6aa8', '#fff4e8'];
   const N = innerWidth < 700 ? 19 : 24, B = [];
   for (let i = 0; i < N; i++) { const rad = i < 4 ? 1.05 + R() * .2 : i < 14 ? .72 + R() * .22 : .42 + R() * .16; const v = new THREE.Vector3(R() - .5, R() - .5, R() - .5).normalize().multiplyScalar(R() * 2.2); B.push({r: rad, home: v}); }
   for (let k = 0; k < 260; k++) for (let i = 0; i < N; i++) {              // relax into a packed cluster
@@ -124,13 +124,13 @@ function hero(canvas) {
   const chromeIdx = new Set([5, 9, 15, 20]);
   B.forEach((b, i) => {
     const isC = chromeIdx.has(i); b.col = isC ? null : PAL[(i * 5 + (i % 3)) % PAL.length];
-    b.mesh = new THREE.Mesh(balloonGeo(), isC ? chrome(i % 2 ? '#e9ecf5' : '#f2c9dc') : latex(b.col));
+    b.mesh = new THREE.Mesh(balloonGeo(), isC ? chrome(i % 2 ? '#f6cf7a' : '#f4b9a6') : latex(b.col));
     const dir = b.home.clone().normalize(); dir.y += .55; dir.normalize(); b.q = new THREE.Quaternion().setFromUnitVectors(UP, dir);
     b.mesh.quaternion.copy(b.q); b.yk = 1.1; b.p = b.home.clone(); b.v = new THREE.Vector3(); b.sq = 0; b.state = 'live'; b.t = 0; b.ph = R() * 6.28; b.sc = 1;
     g.add(b.mesh);
   });
   const maxR = Math.max(...B.map(b => b.home.length() + b.r));
-  const RIBC = ['#ff3d8b', '#2346ff', '#f5efe4', '#ff3d8b', '#e9ecf5'];
+  const RIBC = ['#ff2e88', '#9b5cff', '#ffd84a', '#7ee0b5', '#f6cf7a'];
   const ribs = B.map((b, i) => i).sort((p, q) => B[p].home.y - B[q].home.y).filter((bi, j) => j % 2 === 0).slice(0, 5).map((bi, k) => {
     const len = 2.4, m = new THREE.Mesh(ribbonGeo(len, 6 + k, .15 + k * .025, 40 + k), new THREE.MeshPhysicalMaterial({color: RIBC[k], roughness: .32, metalness: k === 4 ? .9 : 0, sheen: 1, sheenColor: new THREE.Color('#ffffff'), clearcoat: .4, envMapIntensity: .8}));
     s.add(m); return {m, b: B[bi], len, ph: k * 1.7};
@@ -143,7 +143,7 @@ function hero(canvas) {
   const P = [...Array(CN)].map(() => ({life: 0, p: new THREE.Vector3(), v: new THREE.Vector3(), e: new THREE.Euler(), w: new THREE.Vector3()})); let pi = 0;
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), Z = new THREE.Matrix4().makeScale(0, 0, 0), tmpC = new THREE.Color();
   for (let i = 0; i < CN; i++) { cm.setMatrixAt(i, Z); cm.setColorAt(i, tmpC.set('#fff')); }
-  const CC = ['#2346ff', '#ff3d8b', '#f5efe4', '#ffd84a', '#b9ccff'];
+  const CC = ['#ff2e88', '#9b5cff', '#7ee0b5', '#ffd84a', '#ff9a62'];
   function burst(w, col) { for (let k = 0; k < 46; k++) { const q = P[pi = (pi + 1) % CN]; q.life = 1.5 + Math.random() * .6; q.p.copy(w); q.v.set(Math.random() - .5, Math.random() - .2, Math.random() - .5).normalize().multiplyScalar(3 + Math.random() * 5); q.w.set(Math.random() * 12, Math.random() * 12, Math.random() * 12); cm.setColorAt(pi, tmpC.set(k % 3 ? (col || '#e9ecf5') : CC[k % CC.length])); } cm.instanceColor.needsUpdate = true; }
   // interaction
   const st = {ry: -.35, rx: .06, vy: 0, vx: 0, px: 0, py: 0, hover: false}; const ray = new THREE.Raycaster(), nd = new THREE.Vector2(); let pops = 0;
@@ -213,7 +213,7 @@ export function layout({shape = 'arch', size = 3, seed = 3}) {
 function builder(canvas) {
   const {r, s, c} = stage(canvas, {fov: 26, cam: [0, 1.5, 12], look: [0, 1.3, 0], exposure: .95, key: 1.7, hemi: .5});
   const CAP = 900, g = new THREE.Group(); s.add(g);
-  const lm = new THREE.InstancedMesh(balloonGeo(), latex('#ffffff'), CAP), chm = new THREE.InstancedMesh(balloonGeo(), chrome(), CAP);
+  const lm = new THREE.InstancedMesh(balloonGeo(), latex('#ffffff'), CAP), chm = new THREE.InstancedMesh(balloonGeo(), chrome('#f6cf7a'), CAP);
   [lm, chm].forEach(m => { m.frustumCulled = false; m.count = 0; g.add(m); });
   const sh = shadowDisc(1, .42); sh.position.y = .005; g.add(sh);
   const fig = new THREE.Group(), fm = new THREE.MeshStandardMaterial({color: '#ffffff', roughness: .85, transparent: true, opacity: .92});
@@ -246,12 +246,12 @@ function builder(canvas) {
 /* ---------- 3. night scene ---------- */
 function night(canvas) {
   const {r, s, c, key, rim} = stage(canvas, {fov: 30, cam: [0, 0, 11], exposure: 1.1, key: .7, hemi: .12, dark: true});
-  key.color.set('#8fa6ff'); rim.color.set('#ff3d8b'); rim.intensity = 2.2;
+  key.color.set('#c9a6ff'); rim.color.set('#ff2e88'); rim.intensity = 2.2;
   const cv = document.createElement('canvas'); cv.width = cv.height = 128; const x = cv.getContext('2d'), gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(.35, 'rgba(255,255,255,.16)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); const halo = new THREE.CanvasTexture(cv);
-  const R = rng(21), B = [], g = new THREE.Group(); s.add(g); const kinds = ['pink', 'chrome', 'blue', 'chrome', 'pink', 'blue'];
+  const R = rng(21), B = [], g = new THREE.Group(); s.add(g); const kinds = ['pink', 'chrome', 'blue', 'chrome', 'pink', 'blue', 'mint'];
   for (let i = 0; i < 16; i++) {
     const kind = kinds[i % kinds.length], rad = .4 + R() * .42; let m;
-    if (kind === 'chrome') { m = chrome('#cfd8ff'); m.envMapIntensity = 1.2; } else { const colr = kind === 'pink' ? '#ff3d8b' : kind === 'blue' ? '#3355ff' : '#f5efe4'; m = latex(colr); m.emissive = new THREE.Color(colr); m.emissiveIntensity = kind === 'white' ? .35 : .85; m.envMapIntensity = .5; }
+    if (kind === 'chrome') { m = chrome('#ffe3f1'); m.envMapIntensity = 1.2; } else { const colr = kind === 'pink' ? '#ff2e88' : kind === 'blue' ? '#9b5cff' : kind === 'mint' ? '#3fe0a6' : '#f5efe4'; m = latex(colr); m.emissive = new THREE.Color(colr); m.emissiveIntensity = kind === 'white' ? .35 : .85; m.envMapIntensity = .5; }
     const mesh = new THREE.Mesh(balloonGeo(), m); mesh.scale.setScalar(rad); const b = {mesh, x: (i % 3 === 0 ? -4.2 + R() * 3 : .5 + R() * 4.6), y: (i / 16 - .5) * 11 + R(), z: -1 - R() * 5, sp: .12 + R() * .2, ph: R() * 6.28, rad}; g.add(mesh);
     if (kind !== 'chrome') { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: halo, color: m.emissive, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: kind === 'white' ? .35 : .8})); sp.scale.setScalar(rad * 5.2); b.halo = sp; g.add(sp); }
     B.push(b);

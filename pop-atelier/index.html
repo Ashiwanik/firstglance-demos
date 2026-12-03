@@ -5,7 +5,7 @@
 <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=1" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#f4f2ec">
+<meta name="theme-color" content="#ffc2dc">
 <script>try{if(!sessionStorage.getItem('paIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pa-intro')}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -20,8 +20,8 @@
 /* Layout: a quiet gallery. 12-column editorial grid, left-aligned, very large type, one colour per room; the balloons carry the fun. */
 :root{
   color-scheme:light;
-  --paper:#f4f2ec; --white:#ffffff; --ink:#10122b; --mut:#5d607a; --line:rgba(16,18,43,.14);
-  --cobalt:#2346ff; --pink:#ff3d8b; --navy:#090c2c; --pearl:#f5efe4; --sky:#b9ccff;
+  --paper:#fff6f1; --white:#ffffff; --ink:#2a1140; --mut:#6e5a7f; --line:rgba(42,17,64,.14);
+  --cobalt:#ff2e88; --pink:#9b5cff; --navy:#2a0f4a; --pearl:#fff4e8; --sky:#c4a5ff; --mint:#7ee0b5; --sun:#ffd84a; --peach:#ffa06b; --blue:#2346ff;
   --d:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif; --s:"Instrument Serif",Georgia,serif;
   --pad:clamp(84px,12vw,176px); --gut:clamp(16px,5vw,76px); --e:cubic-bezier(.16,1,.3,1);
 }
@@ -601,6 +601,7 @@ $('#hero3d').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===
 
 /* ---- builder ---- */
 var PAL=[
+ {n:'Candy',c:['#ff2e88','#c4a5ff','#7ee0b5','#ffd84a','#ff9a62']},
  {n:'Cobalt Pop',c:['#2346ff','#ff3d8b','#f5efe4','#b9ccff']},
  {n:'Blush',c:['#f6c3cf','#fff3ea','#e39ab0','#f4dcc3']},
  {n:'Citrus',c:['#ffd84a','#ff8a3d','#fff3ea','#ff3d8b']},
@@ -720,7 +721,87 @@ footer .big .lt.up{animation:paLetter 1.1s cubic-bezier(.3,1.5,.5,1)}
 @media(max-width:700px){.pa-sky .hb{width:calc(58px * var(--s));opacity:.9}}
 @media(prefers-reduced-motion:reduce){.pa-sky .hb,.pa-sky .hb svg,.pa-sky .hb i,#paRise svg{animation:none}.pa-sky .hb{bottom:auto;top:calc(20% + var(--s) * 30%)}}
 </style>
-<script defer src="assets/art.js?v=1"></script>
-<script type="module" src="assets/app3d.js?v=2"></script>
+
+<style id="pa-candy">
+/* ---- candy party palette ---- */
+body{background:var(--paper)}
+body::before{background:#ffc2dc}
+nav{background:rgba(255,236,244,.78);border-bottom-color:rgba(255,46,136,.16)}
+.btn.blue,.btn.pink{--bg:linear-gradient(135deg,#ff2e88,#ff5fa2 55%,#ff8a5c);box-shadow:0 12px 28px -10px rgba(255,46,136,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.blue:hover,.btn.pink:hover{box-shadow:0 18px 36px -10px rgba(255,46,136,.75),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn{background:var(--bg)}
+.btn:hover{box-shadow:0 14px 30px -12px rgba(42,17,64,.45)}
+.logo b,.logo b::after{background:linear-gradient(160deg,#ff6aa8,#ff2e88)}
+::selection{background:var(--cobalt);color:#fff}
+
+/* hero: pink to peach to lilac with soft candy blobs */
+.hero{background:
+  radial-gradient(40% 55% at 8% 18%,rgba(255,216,74,.45),transparent 70%),
+  radial-gradient(38% 50% at 92% 12%,rgba(126,224,181,.42),transparent 70%),
+  radial-gradient(55% 70% at 78% 70%,rgba(155,92,255,.30),transparent 70%),
+  linear-gradient(125deg,#ffb8d6 0%,#ffcfb4 42%,#ffd9e8 60%,#dcc8ff 100%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(circle,rgba(255,255,255,.9) 1.2px,transparent 1.6px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.hero .wrap,.hero .facts{position:relative;z-index:1}
+.hero h1 em{background:linear-gradient(100deg,#ff2e88,#9b5cff);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.hero .lead{color:#5a3f6c}
+.hero .btn.ghost{background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.hero .proof{color:#5a3f6c}.hero .proof span[aria-hidden]{color:#ff9f1c}
+.facts{border-top:1px solid rgba(42,17,64,.12);background:rgba(255,255,255,.38);backdrop-filter:blur(6px)}
+.facts div+div{border-left-color:rgba(42,17,64,.12)}
+.facts b{color:#ff2e88}
+.facts div:nth-child(2) b{color:#9b5cff}.facts div:nth-child(3) b{color:#12a571}.facts div:nth-child(4) b{color:#ff7a2e}
+.tag span{background:rgba(255,255,255,.9);box-shadow:0 10px 30px -12px rgba(155,92,255,.5)}
+.stage::before{background:radial-gradient(closest-side at 42% 42%,rgba(255,255,255,.55),transparent),radial-gradient(closest-side at 64% 58%,rgba(255,46,136,.22),transparent)}
+.stage .hint{color:#5a3f6c}
+
+/* film knockout */
+.film,.film .fs,.film .knock{background:#ffe3f0}
+
+/* gallery: lilac */
+.gal{background:linear-gradient(180deg,#f1e8ff,#ece2ff)}
+.gal .count b{color:#9b5cff}
+.frame .ph{background:#e6dafc}
+.frame.cta .ph{background:linear-gradient(140deg,#ff2e88,#9b5cff)}
+.sbar i{background:linear-gradient(90deg,#ff2e88,#9b5cff)}
+
+/* builder: hot pink to violet */
+.build{background:linear-gradient(135deg,#ff2e88 0%,#e23dae 45%,#8b4dff 100%)}
+.bstage{background:radial-gradient(120% 90% at 50% 100%,rgba(255,255,255,.28),rgba(255,255,255,0) 60%),rgba(60,10,80,.16)}
+@media(max-width:900px){.bstage{background-color:#d63a9e}}
+.build .btn.white{--fg:#ff2e88}
+
+/* after dark: deep grape */
+.night{background:radial-gradient(70% 80% at 85% 20%,rgba(255,46,136,.28),transparent 70%),linear-gradient(160deg,#2a0b4d,#3f0f63 60%,#1d0838)}
+.night h2 em,.night .steps .n{color:#ff6aa8}
+.tog input:checked{background:#ffd84a}
+
+/* packages + reviews: mint */
+.packs,.rev{background:#dffaee}
+.packs .card,.packs article{background:#fff}
+.rev blockquote{color:#2a1140}
+
+/* booking: sunshine */
+.book{background:linear-gradient(180deg,#fff2bf,#ffe9a8)}
+.flow{background:#fff;box-shadow:0 30px 60px -30px rgba(255,140,0,.45)}
+
+/* faq: lilac */
+.faq{background:#f3ecff}
+.faq .list{border-top-color:#9b5cff}
+
+/* final call: peach-pink sunset */
+.end{background:linear-gradient(120deg,#ff5fa2 0%,#ff8a7a 50%,#ffb35c 100%)}
+.end h2 em{color:#fff;text-shadow:0 6px 30px rgba(155,92,255,.35)}
+
+footer{background:linear-gradient(180deg,#2a0f4a,#1c0833)}
+footer .big{-webkit-text-stroke-color:rgba(255,106,168,.75)}footer .big i{-webkit-text-stroke-color:rgba(196,165,255,.8)}
+::-webkit-scrollbar-track{background:#fff0f6}::-webkit-scrollbar-thumb{background:linear-gradient(#ff2e88,#9b5cff,#ffd84a);border-color:#fff0f6}
+#paIntro{background:radial-gradient(60% 50% at 50% 45%,#fff 0,#ffd6e8 60%,#e6d6ff 100%)}
+#paIntro svg{color:#ff2e88;filter:drop-shadow(0 30px 28px rgba(255,46,136,.35))}
+#paCur{color:#ff2e88}#paCur.dk{color:#ffd84a}
+#paRise svg{color:#9b5cff}#paRise:hover svg{color:#ff2e88}
+.pa-sky .hb.b{color:#9b5cff}.pa-sky .hb.w{color:#fff4e8}.pa-sky .hb.c{color:#ffd84a}
+</style>
+<script defer src="assets/art.js?v=2"></script>
+<script type="module" src="assets/app3d.js?v=3"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   "use strict";
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  var COLS = ['#2346ff', '#ff3d8b', '#f5efe4', '#ffd84a', '#b9ccff'];
+  var COLS = ['#ff2e88', '#9b5cff', '#7ee0b5', '#ffd84a', '#ff9a62', '#2346ff'];
   var D = document, root = D.documentElement;
   var BAL = '<path d="M50 4C24 4 8 26 8 50c0 27 21 49 37 55l-3 6c-1 2 0 3 2 3h12c2 0 3-1 2-3l-3-6c16-6 37-28 37-55C92 26 76 4 50 4z" fill="currentColor"/><path d="M50 4C24 4 8 26 8 50c0 27 21 49 37 55l-3 6c-1 2 0 3 2 3h12c2 0 3-1 2-3l-3-6c16-6 37-28 37-55C92 26 76 4 50 4z" fill="url(#paShade)"/><ellipse cx="31" cy="30" rx="8" ry="15" fill="#fff" opacity=".6" transform="rotate(-28 31 30)"/><ellipse cx="44" cy="17" rx="3" ry="2.4" fill="#fff" opacity=".8"/>';
   var DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="paShade" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient></defs></svg>';
@@ -101,7 +101,7 @@
       b.innerHTML = svg() + '<i></i>';
       b.addEventListener('pointerdown', function (e) {
         e.preventDefault(); if (b.classList.contains('p')) return; var r = b.querySelector('svg').getBoundingClientRect();
-        b.classList.add('p'); buzz(); burst(r.left + r.width / 2, r.top + r.height / 2, 50, 1, k === 'b' ? ['#2346ff', '#b9ccff', '#fff'] : k === 'w' ? ['#f5efe4', '#fff', '#ffd84a'] : ['#e9ecf5', '#b9ccff', '#2346ff']);
+        b.classList.add('p'); buzz(); burst(r.left + r.width / 2, r.top + r.height / 2, 50, 1, k === 'b' ? ['#9b5cff', '#c4a5ff', '#fff'] : k === 'w' ? ['#ff2e88', '#fff', '#7ee0b5'] : ['#ffd84a', '#ff9a62', '#fff']);
         setTimeout(function () { b.classList.remove('p'); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; b.style.setProperty('--dl', '0s'); }, 700);
       });
       sky.appendChild(b);
