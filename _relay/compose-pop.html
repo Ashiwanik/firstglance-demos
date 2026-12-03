@@ -1,0 +1,85 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · Pop Atelier</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,D='Bricolage Grotesque',SER='Instrument Serif',HAND='Caveat';
+const INK='#2a1140',PINK='#ff2e88',VIO='#9b5cff',MINT='#12c98a',SUN='#ffc93c',ORA='#ff7a2e',MUT='#6b5480';
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src});
+const S=n=>load('media/pop/'+n+'.jpg?v=1');
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(c,sz,fam=D,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function wrap(c,t,x,y,mw,lh,align='left'){const words=t.split(' ');let line='',lines=[];for(const w of words){const tt=line?line+' '+w:w;if(c.measureText(tt).width>mw&&line){lines.push(line);line=w}else line=tt}lines.push(line);c.textAlign=align;lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));c.textAlign='left';return y+lines.length*lh}
+let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const grad=(c,x,w)=>{const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,PINK);g.addColorStop(1,VIO);return g};
+function bg(c,dark=false){if(dark){const L=c.createLinearGradient(0,0,W,H);L.addColorStop(0,'#ff2e88');L.addColorStop(1,'#8a4dff');c.fillStyle=L;c.fillRect(0,0,W,H)}
+ else{c.fillStyle='#fff3f8';c.fillRect(0,0,W,H);[[.1,.15,'rgba(255,180,120,.55)'],[.9,.25,'rgba(180,150,255,.5)'],[.2,.95,'rgba(255,120,190,.35)'],[.95,.9,'rgba(120,230,200,.35)']].forEach(([x,y,col])=>{const g=c.createRadialGradient(W*x,H*y,0,W*x,H*y,700);g.addColorStop(0,col);g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,W,H)})}
+ c.fillStyle=dark?'rgba(255,255,255,.12)':'rgba(42,17,64,.07)';for(let y=30;y<H;y+=36)for(let x=30;x<W;x+=36){c.beginPath();c.arc(x,y,1.6,0,7);c.fill()}}
+function balloon(c,x,y,r,col){c.save();const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r*1.1);g.addColorStop(0,'#ffffffcc');g.addColorStop(.25,col);g.addColorStop(1,shade(col));c.fillStyle=g;c.beginPath();c.ellipse(x,y,r*.92,r,0,0,7);c.fill();
+ c.fillStyle=shade(col);c.beginPath();c.moveTo(x-7,y+r+8);c.lineTo(x+7,y+r+8);c.lineTo(x,y+r-3);c.fill();c.strokeStyle='rgba(42,17,64,.35)';c.lineWidth=2;c.beginPath();c.moveTo(x,y+r+8);c.bezierCurveTo(x+18,y+r+60,x-18,y+r+110,x+6,y+r+170);c.stroke();c.restore()}
+function shade(h){const n=parseInt(h.slice(1),16);const f=v=>Math.max(0,Math.round(v*.62));return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
+function confetti(c,n,box){const cols=[PINK,VIO,MINT,SUN,ORA];for(let i=0;i<n;i++){const x=box[0]+rnd()*box[2],y=box[1]+rnd()*box[3];c.save();c.translate(x,y);c.rotate(rnd()*6);c.fillStyle=cols[i%5];rnd()<.5?c.fillRect(-7,-3,14,6):(c.beginPath(),c.arc(0,0,5,0,7),c.fill());c.restore()}}
+function brand(c,dark){font(c,21,D,700);c.fillStyle=dark?'rgba(255,255,255,.9)':INK;c.letterSpacing='5px';c.fillText('FIRSTGLANCE STUDIO',70,92);c.letterSpacing='0px'}
+function pager(c,i,dark,n=6){for(let k=0;k<n;k++){c.fillStyle=k===i?(dark?'#fff':PINK):(dark?'rgba(255,255,255,.3)':'rgba(42,17,64,.18)');rr(c,W-70-(n-k)*26,82,k===i?20:10,10,5);c.fill()}}
+function eyebrow(c,t,x,y,dark){font(c,22,D,700);c.fillStyle=dark?'#fff':PINK;c.letterSpacing='5px';c.fillText(t.toUpperCase(),x,y);c.letterSpacing='0px'}
+function head(c,a,it,y,sz=80,dark){font(c,sz,D,800);c.letterSpacing='-2px';c.fillStyle=dark?'#fff':INK;c.fillText(a,70,y);const aw=c.measureText(a).width;c.letterSpacing='0px';
+ if(it){font(c,sz*1.12,SER,400,true);c.fillStyle=dark?'#fff':grad(c,70,800);const nl=aw+c.measureText(' '+it).width>940;nl?c.fillText(it,70,y+sz*1.05):c.fillText(' '+it,70+aw,y)}}
+function shadowed(c,fn){c.save();c.shadowColor='rgba(90,20,110,.35)';c.shadowBlur=70;c.shadowOffsetY=30;fn();c.restore()}
+function browser(c,img,x,y,w,{tilt=0,url='yourstudio.co.uk',sx=0,sy=0,sw,sh}={}){sw=sw||img.width;sh=sh||img.height;const h=w*sh/sw+46;c.save();c.translate(x+w/2,y+h/2);c.rotate(tilt);c.translate(-w/2,-h/2);
+ shadowed(c,()=>{c.fillStyle='#fff';rr(c,0,0,w,h,22);c.fill()});
+ ['#ff5f57','#febc2e','#28c840'].forEach((col,i)=>{c.fillStyle=col;c.beginPath();c.arc(26+i*22,23,6.5,0,7);c.fill()});
+ c.fillStyle='#f3e8f2';rr(c,w/2-170,11,340,24,12);c.fill();font(c,15,D,500);c.fillStyle='#8a7396';c.textAlign='center';c.fillText(url,w/2,29);c.textAlign='left';
+ c.save();rr(c,0,46,w,h-46,[0,0,22,22]);c.clip();c.drawImage(img,sx,sy,sw,sh,0,46,w,h-46);c.restore();c.restore();return h}
+function crop(c,img,x,y,w,h,{sx,sy,sw,sh,r=28}){shadowed(c,()=>{c.fillStyle='#fff';rr(c,x,y,w,h,r);c.fill()});c.save();rr(c,x,y,w,h,r);c.clip();c.drawImage(img,sx,sy,sw,sh,x,y,w,h);c.restore();c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=3;rr(c,x+1.5,y+1.5,w-3,h-3,r);c.stroke()}
+function phone(c,img,x,y,w,{sh}={}){sh=sh||img.height;const h=w*sh/img.width;shadowed(c,()=>{c.fillStyle='#2a1140';rr(c,x-16,y-16,w+32,h+32,58);c.fill()});
+ c.save();rr(c,x,y,w,h,44);c.clip();c.drawImage(img,0,0,img.width,sh,x,y,w,h);c.restore();c.fillStyle='#2a1140';rr(c,x+w/2-60,y+8,120,28,14);c.fill();return h}
+function hand(c,t,x,y,sz=50,col=PINK,rot=-.04){c.save();c.translate(x,y);c.rotate(rot);font(c,sz,HAND,700);c.fillStyle=col;c.fillText(t,0,0);c.restore()}
+function body(c,t,y,dark){font(c,31,D,400);c.fillStyle=dark?'rgba(255,255,255,.88)':MUT;return wrap(c,t,70,y,930,46)}
+function foot(c,t,dark){font(c,19,D,500);c.fillStyle=dark?'rgba(255,255,255,.7)':'rgba(42,17,64,.55)';c.fillText(t,70,H-56)}
+
+const slides=[
+async c=>{seed=5;bg(c);brand(c);pager(c,0);
+ balloon(c,930,250,62,PINK);balloon(c,1010,330,44,VIO);balloon(c,860,360,38,SUN);
+ eyebrow(c,'For balloon artists',70,300);
+ font(c,100,D,800);c.letterSpacing='-3px';c.fillStyle=INK;c.fillText('Your arches',70,415);c.fillText('stop the',70,520);c.letterSpacing='0px';
+ font(c,120,SER,400,true);c.fillStyle=grad(c,70,480);c.fillText('room.',475,520);
+ font(c,42,D,500);c.fillStyle=MUT;c.fillText('Does your website?',70,600);
+ const im=await S('hero');browser(c,im,130,680,820,{tilt:-.015});
+ confetti(c,26,[60,640,960,80]);
+ foot(c,'Concept site “Pop Atelier” · swipe →')},
+async c=>{seed=7;bg(c,true);brand(c,true);pager(c,1,true);eyebrow(c,'01 · Build your arch in 3D',70,200,true);
+ head(c,'Clients design','it themselves.',300,74,true);
+ body(c,'Arch, column, cloud or wall. Pick a palette and a width, and every balloon is drawn to scale with the price updating live.',440,true);
+ const im=await S('build');crop(c,im,70,640,940,445,{sx:150,sy:395,sw:1690,sh:800});
+ hand(c,'chrome balloons too ✨',560,1270,52,'#fff')},
+async c=>{seed=9;bg(c);brand(c);pager(c,2);eyebrow(c,'02 · Pop, play, scroll',70,200);
+ head(c,'A site that feels','like a party.',300,68);
+ body(c,'Visitors drag the 3D bunch, pop balloons into confetti and turn on the music. Your reels play in phone frames.',440);
+ const im=await S('reels');crop(c,im,70,600,940,580,{sx:60,sy:310,sw:1800,sh:1110>890?890:1110});
+ hand(c,'tap a video for sound 🎈',520,1280,48)},
+async c=>{seed=11;bg(c);brand(c);pager(c,3);eyebrow(c,'03 · Quote in three taps',70,200);
+ head(c,'No more','“how much?” DMs.',300,72);
+ body(c,'Event, date, details. The enquiry lands with the build, balloon count, date and price already filled in.',440);
+ const im=await S('chat');const w=480,h=w*im.height/im.width;crop(c,im,(W-w)/2,570,w,Math.min(h,680),{sx:0,sy:0,sw:im.width,sh:Math.min(im.height,680*im.width/w),r:24});
+ hand(c,'enquiries that close',620,1325,46,VIO,-.03)},
+async c=>{seed=13;bg(c,true);brand(c,true);pager(c,4,true);eyebrow(c,'04 · Made for phones',70,200,true);
+ head(c,'Most bookings start','on a phone.',300,64,true);
+ const im=await S('phone');phone(c,im,W-70-380-10,450,380,{sh:im.width*1.95});
+ const pts=['Loads fast, even on 4G','Your colours, packages and areas','Birthdays, baby showers, shopfronts','A link in bio that books'];
+ pts.forEach((p,i)=>{const y=540+i*150;c.fillStyle=[SUN,'#fff',MINT,'#fff'][i];c.beginPath();c.arc(96,y-10,12,0,7);c.fill();font(c,33,D,600);c.fillStyle='#fff';wrap(c,p,130,y,420,44)})},
+async c=>{seed=17;bg(c);brand(c);pager(c,5);
+ [[150,250,70,PINK],[260,180,50,SUN],[900,230,72,VIO],[1000,330,46,MINT],[820,150,40,ORA]].forEach(a=>balloon(c,...a));
+ confetti(c,40,[40,420,1000,120]);
+ c.textAlign='center';font(c,22,D,700);c.fillStyle=PINK;c.letterSpacing='5px';c.fillText('YOUR STUDIO, ONLINE',W/2,600);c.letterSpacing='0px';
+ font(c,90,D,800);c.letterSpacing='-3px';c.fillStyle=INK;c.fillText('Want one made',W/2,705);c.letterSpacing='0px';
+ font(c,108,SER,400,true);const tw=c.measureText('for your studio?').width;c.fillStyle=grad(c,W/2-tw/2,tw);c.fillText('for your studio?',W/2,815);
+ font(c,33,D,400);c.fillStyle=MUT;wrap(c,'Comment “BALLOON” or DM me and I’ll design a free homepage concept with your own installs and colours. 🎈',W/2,900,860,48,'center');c.textAlign='center';
+ const bw=540;c.fillStyle=grad(c,W/2-bw/2,bw);rr(c,W/2-bw/2,1050,bw,96,48);c.fill();font(c,36,D,800);c.letterSpacing='3px';c.fillStyle='#fff';c.fillText('COMMENT BALLOON',W/2,1111);c.letterSpacing='0px';
+ font(c,24,D,500);c.fillStyle='rgba(42,17,64,.65)';c.fillText('Agreement first · nothing to pay upfront',W/2,1200);
+ font(c,19,D,500);c.fillStyle='rgba(42,17,64,.5)';c.fillText('Concept design, not a real company. Photos and films: Pexels.',W/2,H-56);c.textAlign='left'}
+];
+(async()=>{for(const f of ['400 40px "Instrument Serif"','italic 400 40px "Instrument Serif"','400 40px "Bricolage Grotesque"','500 40px "Bricolage Grotesque"','600 40px "Bricolage Grotesque"','700 40px "Bricolage Grotesque"','800 40px "Bricolage Grotesque"','700 40px "Caveat"'])await document.fonts.load(f);
+ const files=[];for(let i=0;i<slides.length;i++){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e});
+</script></body></html>
