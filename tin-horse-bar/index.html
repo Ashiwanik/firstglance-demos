@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Tin Horse Bar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Josefin+Sans:wght@300;400;600;700&display=swap">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+<style>
+/* Layout concept: an art deco cocktail menu after dark. Bottle-green ground, cream ink, one brass. Wide-tracked geometric capitals with a single italic word per headline; three big moments (the glass, the film, the horsebox at night) and one cream menu card in between. */
+:root{color-scheme:dark;
+--green:#0f2b23;--deep:#0a1f19;--night:#050d0b;--cream:#efe6d2;--paper:#f3ecdb;--ink:#12241d;
+--brass:#c9a45c;--brass-d:#8a6626;--mut:#9cb1a6;--mut-d:#5c6b62;--line:rgba(239,230,210,.16);--line-d:rgba(18,36,29,.16);
+--d:"Josefin Sans",Futura,"Century Gothic",system-ui,sans-serif;--i:"Cormorant Garamond","Hoefler Text",Georgia,serif;
+--pad:clamp(84px,12vw,180px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--green);color:var(--cream);font:400 17.5px/1.6 var(--d);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--brass);color:var(--deep)}
+a{color:inherit}img,canvas,video{display:block}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+.eyebrow{font:600 11.5px/1 var(--d);letter-spacing:.34em;text-transform:uppercase;color:var(--brass);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:9px;height:9px;border:1px solid currentColor;transform:rotate(45deg);flex:none}
+h1,h2,h3{font-family:var(--d);font-weight:300;text-transform:uppercase;letter-spacing:.045em;line-height:1.04;text-wrap:balance}
+h1 em,h2 em,h3 em{font:italic 400 1.2em/.8 var(--i);text-transform:none;letter-spacing:-.01em;color:var(--brass)}
+h2{font-size:clamp(2.1rem,4.7vw,4.2rem)}
+.lead{font-size:clamp(1.05rem,1.3vw,1.2rem);color:var(--mut);max-width:33em;font-weight:300}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:3px 30px 0;border:1px solid var(--cream);background:transparent;font:600 12.5px/1 var(--d);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .35s,color .35s,border-color .35s,transform .5s cubic-bezier(.16,1,.3,1)}
+.btn i{font-style:normal;transition:transform .5s cubic-bezier(.16,1,.3,1);margin-top:-3px}.btn:hover i{transform:translateX(5px)}
+.btn:hover{transform:translateY(-2px);background:var(--cream);color:var(--deep)}.btn:active{transform:none}
+.btn.brass{background:var(--brass);border-color:var(--brass);color:var(--deep)}.btn.brass:hover{background:var(--cream);border-color:var(--cream)}
+.btn.ink{border-color:var(--ink);color:var(--ink)}.btn.ink:hover{background:var(--ink);color:var(--paper)}
+.btn.inkfill{background:var(--ink);border-color:var(--ink);color:var(--paper)}.btn.inkfill:hover{background:var(--brass-d);border-color:var(--brass-d);color:#fff}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.sample{display:inline-block;font:600 9px/1 var(--d);letter-spacing:.2em;text-transform:uppercase;opacity:.6;border:1px solid currentColor;padding:5px 7px 3px;vertical-align:middle}
+.rv{transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1);transition-delay:var(--dl,0s)}
+.rv.pre{opacity:0;transform:translateY(34px)}
+.fan{display:block;width:100%;height:26px;color:var(--brass);opacity:.5}
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--green)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(15,43,35,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:background .4s,color .4s,border-color .4s}
+.nav.light{background:rgba(243,236,219,.82);color:var(--ink);border-color:var(--line-d)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{font:400 15px/1 var(--d);letter-spacing:.34em;text-transform:uppercase;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:12px;padding-top:3px}
+.logo svg{width:26px;height:26px;color:var(--brass);margin-top:-4px}.nav.light .logo svg{color:var(--brass-d)}
+.nav ul{display:flex;gap:36px;list-style:none;font:600 11.5px/1 var(--d);letter-spacing:.22em;text-transform:uppercase}.nav ul a{text-decoration:none;opacity:.7;transition:opacity .2s}.nav ul a:hover{opacity:1}
+.nav .btn{min-height:42px;padding:3px 20px 0;font-size:11.5px}.nav.light .btn{border-color:var(--ink)}.nav.light .btn:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:940px){.nav ul{display:none}.nav .wrap{height:62px}.logo{font-size:13px;letter-spacing:.26em}}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:10px;min-height:min(calc(100vh - 73px),900px);padding-block:40px}
+.hero h1{font-size:clamp(2.5rem,6.1vw,5.9rem);margin:30px 0 32px}.hero h1 span{display:block}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:38px}
+.trust{display:flex;gap:clamp(22px,4vw,56px);margin-top:56px;padding-top:26px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut);flex-wrap:wrap;font-weight:300}
+.trust b{display:block;font:300 27px/1.2 var(--d);color:var(--cream);letter-spacing:.04em}
+.stage3d{position:relative;height:min(700px,78vh)}
+.stage3d canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .9s}
+.stage3d canvas.grabbing{cursor:grabbing}
+.stage3d .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s}
+.stage3d.live canvas{opacity:1}.stage3d.live .still{opacity:0}
+.stage3d.soft canvas,.stage3d.soft .still{-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(closest-side,#000 74%,transparent 100%)}
+.tag{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .8s;will-change:transform}.tag.pinned{opacity:1}
+.tag i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;background:var(--green);border:1px solid var(--brass);transform:rotate(45deg)}
+.tag span{position:absolute;white-space:nowrap;font:300 13px/1.4 var(--d);color:var(--mut)}
+.tag span b{display:block;font:italic 500 21px/1.1 var(--i);color:var(--cream)}
+.tag::before{content:"";position:absolute;background:var(--brass);opacity:.6;height:1px;transform-origin:0 50%}
+.tag.t1::before{width:92px;transform:rotate(-28deg)}.tag.t1 span{left:90px;top:-74px}
+.tag.t2::before{width:170px;transform:rotate(200deg)}.tag.t2 span{right:166px;top:-84px;text-align:right}
+.tag.t3::before{width:80px;transform:rotate(160deg)}.tag.t3 span{right:84px;top:16px;text-align:right}
+.dragtip{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font:600 10px var(--d);letter-spacing:.3em;text-transform:uppercase;color:var(--mut);opacity:.8;white-space:nowrap}
+@media(max-width:940px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:34px 10px;gap:0}.stage3d{height:min(96vw,440px)}.tag{display:none}.trust{margin-top:36px}.hero h1{margin:22px 0 22px}}
+/* film */
+.film{position:relative;height:290vh;background:var(--night)}
+.film .fs{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--night)}
+.film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .knock{position:absolute;inset:0;background:var(--deep);mix-blend-mode:multiply;display:grid;place-items:center}
+.film .knock span{font:700 min(23vw,46vh)/1 var(--d);letter-spacing:-.02em;color:#fff;white-space:nowrap;transform-origin:45.5% 46%;will-change:transform;padding-top:.12em}
+.film .shade{position:absolute;inset:0;background:linear-gradient(rgba(5,13,11,.1) 30%,rgba(5,13,11,.82));opacity:0}
+.film .fcap{position:absolute;left:0;right:0;bottom:11vh;opacity:0;transform:translateY(30px);transition:opacity .7s,transform 1s cubic-bezier(.16,1,.3,1)}
+.film .fcap.on{opacity:1;transform:none}
+.film .fcap h2{font-size:clamp(2.1rem,5.4vw,4.9rem);max-width:15em;color:#fff}
+.film .fcap p{max-width:30em;margin-top:20px;font-size:18px;font-weight:300;color:rgba(255,255,255,.86)}
+.film .hint{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font:600 10px var(--d);letter-spacing:.34em;text-transform:uppercase;color:var(--mut)}
+/* pinned gallery */
+.poured{position:relative;height:440vh;background:var(--green)}
+.poured .ss{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:72px}
+.poured .head{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:0 6vw;margin-bottom:5vh}.poured .head h2{margin-top:20px}
+.count{font:300 13px var(--d);letter-spacing:.2em;color:var(--mut);white-space:nowrap}.count b{font:italic 400 58px/1 var(--i);color:var(--cream);margin-right:6px;letter-spacing:0}
+.track{display:flex;gap:3.4vw;padding:0 6vw;will-change:transform}
+.frame{flex:none;width:min(31vw,440px);position:relative}.frame.wide{width:min(46vw,660px)}
+.frame .ph{height:54vh;overflow:hidden;position:relative;background:var(--deep);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
+.frame .ph img{position:absolute;left:-9%;top:0;width:118%;max-width:none;height:100%;object-fit:cover;will-change:transform}
+.frame .no{position:absolute;top:-.62em;left:-8px;font:italic 400 clamp(76px,9vw,130px)/1 var(--i);color:transparent;-webkit-text-stroke:1px var(--brass);z-index:2;pointer-events:none}
+.frame h3{font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:400;letter-spacing:.16em;margin:24px 0 8px}.frame p{color:var(--mut);font-size:15.5px;max-width:28em;font-weight:300}
+.frame.cta .ph{background:var(--brass);color:var(--deep);display:grid;place-items:center;text-align:center;padding:24px}
+.frame.cta h3{font-size:clamp(1.7rem,2.8vw,2.6rem);font-weight:300;letter-spacing:.05em;margin:0 0 26px}.frame.cta h3 em{color:var(--deep)}
+.frame.cta .btn{border-color:var(--deep);color:var(--deep)}.frame.cta .btn:hover{background:var(--deep);color:var(--cream)}
+.sbar{margin:5vh 6vw 0;height:1px;background:var(--line);position:relative}.sbar i{position:absolute;left:0;top:-1px;height:3px;background:var(--brass);width:0}
+@media(max-width:940px){.poured{height:auto}.poured .ss{position:relative;height:auto;padding:var(--pad) 0}.poured .head{padding:0 max(20px,env(safe-area-inset-left,0px));margin-bottom:38px}.count{display:none}
+ .track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding:30px 20px 12px;gap:16px;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
+ .frame,.frame.wide{width:78vw;scroll-snap-align:center}.frame .ph{height:52vh}.frame .ph img{left:0;width:100%;transform:none!important}.sbar{display:none}}
+/* mixer */
+.mix{background:var(--deep);padding:var(--pad) 0}
+.mix .head{max-width:820px;margin-bottom:clamp(30px,5vw,70px)}.mix .head h2{margin:24px 0 24px}
+.mix .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,5vw,90px);align-items:start}
+.mix .stage3d{height:min(76vh,720px);position:sticky;top:96px}
+.card{position:absolute;left:0;right:0;bottom:0;text-align:center;pointer-events:none;padding:0 12px 26px}
+.card small{font:600 10px var(--d);letter-spacing:.32em;text-transform:uppercase;color:var(--brass)}
+.card b{display:block;font:italic 400 clamp(30px,3.4vw,46px)/1 var(--i);margin:10px 0 0;color:var(--cream)}
+.opt{border:0;border-top:1px solid var(--line);padding:24px 0 26px}
+.opt legend{float:left;width:100%;font:600 11px/1 var(--d);letter-spacing:.28em;text-transform:uppercase;color:var(--mut);margin-bottom:16px;display:flex;justify-content:space-between;gap:12px}
+.opt legend span{font:italic 400 19px/.6 var(--i);letter-spacing:0;text-transform:none;color:var(--cream)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;clear:both}
+.chip{position:relative;cursor:pointer}.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:flex;align-items:center;gap:9px;min-height:44px;padding:3px 17px 0;border:1px solid var(--line);font:400 14.5px/1 var(--d);letter-spacing:.04em;transition:background .3s,color .3s,border-color .3s}
+.chip:hover span{border-color:var(--cream)}.chip input:checked+span{background:var(--cream);color:var(--deep);border-color:var(--cream)}
+.chip input:focus-visible+span{outline:2px solid var(--brass);outline-offset:3px}
+.chip .sw{width:12px;height:12px;border-radius:50%;margin-top:-3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.line{border-top:1px solid var(--line);padding:26px 0 0;font:italic 400 22px/1.35 var(--i);color:var(--cream);min-height:5.2em}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.menu{margin-top:30px;border:1px solid var(--line);padding:22px 24px}
+.menu h3{font:600 11px var(--d);letter-spacing:.28em;display:flex;justify-content:space-between;color:var(--mut)}
+.menu ol{list-style:none;margin-top:6px}.menu li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);font:italic 400 21px/1.2 var(--i)}
+.menu li:first-child{border-top:0}.menu li button{background:none;border:0;cursor:pointer;font:600 10px var(--d);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);min-height:44px;padding:0 4px}.menu li button:hover{color:var(--cream)}
+.menu .empty{font:300 15px/1.5 var(--d);color:var(--mut);padding-top:10px}
+@media(max-width:940px){.mix .grid{grid-template-columns:1fr;gap:0}.mix .stage3d{height:44vh;top:62px;z-index:5;background:var(--deep);margin:0 -20px}.card{padding-bottom:10px}.card b{font-size:26px}}
+/* cream menu card: packages and calculator */
+.cardsec{background:var(--paper);color:var(--ink);padding:var(--pad) 0}
+.cardsec .eyebrow{color:var(--brass-d)}.cardsec h2 em,.cardsec h3 em{color:var(--brass-d)}.cardsec .lead{color:var(--mut-d)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:end}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(44px,6vw,84px);border-top:1px solid var(--ink)}
+.pk article{padding:38px 34px 40px;border-right:1px solid var(--line-d);display:flex;flex-direction:column;gap:20px;position:relative}
+.pk article:last-child{border-right:0}
+.pk .mid{background:var(--ink);color:var(--cream);margin-top:-22px;padding-top:60px;border-right:0}
+.pk .mid::before{content:"Most booked for weddings";position:absolute;top:24px;left:34px;font:600 10px var(--d);letter-spacing:.26em;text-transform:uppercase;color:var(--brass)}
+.pk h3{font-size:1.2rem;font-weight:400;letter-spacing:.2em}
+.pk .price{font:300 clamp(2.8rem,4.4vw,4rem)/1 var(--d);letter-spacing:.02em}.pk .price small{font:300 13px var(--d);letter-spacing:.08em;margin-left:8px;opacity:.7}
+.pk ul{list-style:none;font-size:15.5px;font-weight:300;flex:1}.pk li{padding:9px 0;border-top:1px solid var(--line-d)}.pk .mid li{border-color:var(--line)}
+.pk .btn{align-self:flex-start}
+.fine{margin-top:22px;font-size:14px;color:var(--mut-d);font-weight:300}
+.calc{margin-top:var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:start}
+.calc h2{font-size:clamp(1.8rem,3.4vw,3rem);margin:22px 0 22px}
+.sl{padding:22px 0;border-top:1px solid var(--line-d)}.sl label{display:flex;justify-content:space-between;align-items:baseline;font:600 11px var(--d);letter-spacing:.26em;text-transform:uppercase;color:var(--mut-d)}
+.sl output{font:300 40px/1 var(--d);letter-spacing:.02em;color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--ink)}input[type=range]::-moz-range-track{height:1px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;background:var(--brass-d);transform:rotate(45deg);margin-top:-11px;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--brass-d)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--brass-d);transform:rotate(45deg);border:3px solid var(--paper);border-radius:0;box-shadow:0 0 0 1px var(--brass-d)}
+.glasses{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(4px,1vw,14px);align-items:end;height:150px;margin-bottom:10px}
+.glasses i{display:block;height:100%;background:rgba(18,36,29,.09);position:relative;clip-path:polygon(0 0,100% 0,84% 100%,16% 100%)}
+.glasses i::after{content:"";position:absolute;inset:auto 0 0;height:var(--f,0%);background:linear-gradient(var(--brass),#b8742c);transition:height .7s cubic-bezier(.16,1,.3,1)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:18px}
+.nums div{padding:20px 0 0;font:600 10.5px var(--d);letter-spacing:.22em;text-transform:uppercase;color:var(--mut-d)}.nums b{display:block;font:300 clamp(1.9rem,3.2vw,2.9rem)/1.1 var(--d);letter-spacing:.02em;color:var(--ink);margin-bottom:6px}
+.nums b.it{font:italic 500 clamp(1.9rem,3.2vw,2.9rem)/1.1 var(--i);text-transform:none;letter-spacing:0}
+@media(max-width:940px){.two,.calc{grid-template-columns:minmax(0,1fr)}.btn{white-space:normal;line-height:1.35;padding-block:8px 5px}.nav .btn{white-space:nowrap;padding:3px 12px 0;font-size:10px;letter-spacing:.14em}.logo{letter-spacing:.18em!important;font-size:12px!important}.logo svg{display:none}.pk{grid-template-columns:1fr}.pk article{border-right:0;border-bottom:1px solid var(--line-d);padding:34px 4px}.pk .mid{margin:0 -12px;padding:60px 26px 36px}.pk .mid::before{left:26px}.glasses{height:96px}}
+/* the horsebox at night */
+.box{position:relative;height:320vh;background:var(--night)}
+.box .bs{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(70% 60% at 60% 58%,#0f2a25 0%,#07130f 55%,var(--night) 100%)}
+.box .wrap{height:100%;position:relative}
+.box .txt{position:absolute;left:max(28px,env(safe-area-inset-left,0px));top:calc(72px + 6vh);max-width:440px;z-index:2}
+.box h2{margin:22px 0 34px}
+.bsteps{position:relative;min-height:170px}
+.bsteps div{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1)}
+.bsteps div.on{opacity:1;transform:none}
+.bsteps b{display:block;font:italic 400 30px/1.1 var(--i);margin-bottom:10px}.bsteps p{color:var(--mut);max-width:25em;font-weight:300}
+.bsteps small{display:block;font:600 10.5px var(--d);letter-spacing:.3em;text-transform:uppercase;color:var(--brass);margin-bottom:12px}
+.box .stage3d{position:absolute;inset:72px 0 0;height:auto}.box .stage3d canvas{cursor:default}.box .stage3d .still{object-fit:contain;object-position:70% 60%}
+.btag{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .6s;will-change:transform}.btag.pinned.on{opacity:1}
+.btag span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:600 11px/1 var(--d);letter-spacing:.22em;text-transform:uppercase;color:var(--deep);background:var(--brass);padding:8px 10px 5px}
+@media(max-width:940px){.box .txt{position:relative;left:0;top:0;padding:96px 0 0;max-width:none}.box h2{margin:16px 0 18px;font-size:1.9rem}.bsteps{min-height:150px}.bsteps b{font-size:24px}.box .stage3d{inset:auto 0 0;height:52vh}.box .stage3d .still{object-position:50% 50%}}
+/* reviews */
+.sec{padding:var(--pad) 0}
+.revs{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,6vw,100px);align-items:start}
+.revs blockquote{font:italic 400 clamp(1.9rem,3.5vw,3.1rem)/1.16 var(--i);margin-top:26px}
+.revs cite{display:block;font:300 14.5px var(--d);font-style:normal;color:var(--mut);margin-top:24px;letter-spacing:.04em}
+.revs .side{display:flex;flex-direction:column}.revs .side div{padding:24px 0;border-top:1px solid var(--line)}.revs .side p{font:italic 400 21px/1.3 var(--i)}
+.score{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;font-size:13.5px;color:var(--mut);font-weight:300}.score b{font:300 58px/1 var(--d);color:var(--cream)}
+@media(max-width:940px){.revs{grid-template-columns:1fr}}
+/* booking */
+.book{background:var(--deep)}
+.book .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,6vw,100px);align-items:start}
+.book h2{margin:22px 0 26px}
+.assure{list-style:none;margin-top:34px}.assure li{padding:18px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--mut);font-weight:300}.assure b{display:block;color:var(--cream);font-weight:400;letter-spacing:.04em}
+.flow{background:var(--paper);color:var(--ink);padding:clamp(24px,3.4vw,46px);clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,30px 100%,0 calc(100% - 30px))}
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none;margin-bottom:32px}
+.prog li{font:600 10px var(--d);letter-spacing:.24em;text-transform:uppercase;color:var(--mut-d);padding-top:12px;border-top:1px solid var(--line-d);transition:color .4s,border-color .4s}
+.prog li.on{color:var(--ink);border-top:3px solid var(--brass-d);padding-top:10px}
+.flow h3{font-size:1.5rem;font-weight:300;letter-spacing:.08em;margin-bottom:22px}
+.flow .chip span{border-color:var(--line-d)}.flow .chip:hover span{border-color:var(--ink)}.flow .chip input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.field{margin-top:20px}.field label,.sub{display:block;font:600 10.5px var(--d);letter-spacing:.24em;text-transform:uppercase;color:var(--mut-d);margin-bottom:10px}
+.field input,.field select{width:100%;min-height:50px;padding:4px 14px 0;border:1px solid var(--line-d);background:#fbf7ec;color:var(--ink);border-radius:0;color-scheme:light}
+.field input:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 2px var(--brass)}
+.err{display:block;color:#9c2c14;font-size:14px;margin-top:8px;min-height:1.2em}
+.hintp{font-size:14.5px;color:var(--mut-d);margin-top:12px;font-weight:300}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.fnav{display:flex;justify-content:space-between;align-items:center;margin-top:30px;gap:12px}
+.back{background:none;border:0;cursor:pointer;font:600 11px var(--d);letter-spacing:.22em;text-transform:uppercase;color:var(--mut-d);min-height:44px;padding:0 6px}.back:hover{color:var(--ink)}
+.review{display:grid;grid-template-columns:auto 1fr;gap:0 22px}.review dt,.review dd{padding:11px 0;border-top:1px solid var(--line-d)}.review dt{font:600 10.5px var(--d);letter-spacing:.22em;text-transform:uppercase;color:var(--mut-d);padding-top:15px}.review dd{font-weight:300}
+.demo{background:#e8dcbd;border-left:3px solid var(--brass-d);padding:14px 16px;margin:18px 0;font-size:15.5px}
+@media(max-width:940px){.book .grid{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(30px,6vw,100px)}
+.faq h2{margin-top:22px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0 20px;font:400 19px/1.3 var(--d);letter-spacing:.03em}
+summary::-webkit-details-marker{display:none}summary::after{content:"";width:10px;height:10px;border:1px solid var(--brass);transform:rotate(45deg);flex:none;transition:background .3s}
+details[open] summary::after{background:var(--brass)}
+details p{color:var(--mut);padding:0 40px 26px 0;max-width:44em;font-weight:300}
+@media(max-width:940px){.faq{grid-template-columns:1fr}}
+/* footer */
+footer{background:var(--night);padding:var(--pad) 0 0;overflow:hidden}
+.fcta{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;padding-bottom:clamp(50px,8vw,110px)}
+.fcta h2{font-size:clamp(2.2rem,5.6vw,5rem)}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;padding:44px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mut);font-weight:300}
+.fcols h3{font:600 10.5px var(--d);letter-spacing:.28em;color:var(--brass);margin-bottom:14px}
+.fcols b{color:var(--cream);font-weight:400}
+.copy{background:none;border:1px solid var(--line);cursor:pointer;font:600 10px var(--d);letter-spacing:.2em;text-transform:uppercase;min-height:44px;padding:2px 14px 0;margin-top:10px;color:var(--cream)}.copy:hover{border-color:var(--cream)}
+.word{font:700 min(17.6vw,290px)/.78 var(--d);letter-spacing:-.01em;color:transparent;-webkit-text-stroke:1px rgba(201,164,92,.38);white-space:nowrap;text-align:center;user-select:none;margin-bottom:-.1em;padding-top:.1em}
+.legal{font-size:12.5px;color:var(--mut);padding:22px 0 calc(22px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);font-weight:300}
+@media(max-width:940px){.fcols{grid-template-columns:1fr 1fr}}
+/* mobile bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(10,31,25,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:none;justify-content:space-between;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transform:translateY(110%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.mbar.show{transform:none}.mbar p{font-size:13px;color:var(--mut);line-height:1.3;font-weight:300}.mbar p b{display:block;color:var(--cream);font:italic 500 19px/1.1 var(--i)}
+.mbar .btn{min-height:46px;padding:3px 18px 0;font-size:11px}
+@media(max-width:940px){.mbar{display:flex}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film,.box{height:auto}.film .fs,.box .bs{position:relative;height:auto;min-height:92vh}.film .knock{display:none}.film .shade{opacity:1!important}.film .fcap{opacity:1;transform:none}.film .hint{display:none}.poured{height:auto}.poured .ss{position:relative;height:auto;padding:var(--pad) 0}.track{overflow-x:auto;transform:none!important}.bsteps{min-height:0}.bsteps div{position:relative;opacity:1;transform:none;margin-bottom:22px}.rv,.btn,.btn i{transition:none}}
+</style>
+
+<nav class="nav" id="nav" aria-label="Main"><div class="wrap">
+ <a class="logo" href="#top"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M13 23V11M13 11 3 3h20L13 11ZM7 23h12M6.5 6h13"/></svg>Tin Horse Bar Co.</a>
+ <ul><li><a href="#poured">Poured</a></li><li><a href="#mix">Your signature</a></li><li><a href="#menu">Packages</a></li><li><a href="#box">The horsebox</a></li><li><a href="#faq">Questions</a></li></ul>
+ <a class="btn" href="#book">Check your date</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div>
+  <p class="eyebrow rv">Horsebox bar hire · The Cotswolds</p>
+  <h1><span class="rv" style="--dl:.05s">The bar</span><span class="rv" style="--dl:.12s">arrives by</span><span class="rv" style="--dl:.19s"><em>horsebox.</em></span></h1>
+  <p class="lead rv" style="--dl:.24s">A restored 1974 horse trailer with brass taps, hand-cut ice and one cocktail made only for your day. Weddings, big birthdays and barn dances within 25 miles of Stow-on-the-Wold. From £695.</p>
+  <div class="row rv" style="--dl:.3s"><a class="btn brass" href="#book">Check your date <i>→</i></a><a class="btn" href="#mix">Mix your signature</a></div>
+  <div class="trust rv" style="--dl:.38s"><div><b>1974</b>Rice trailer, restored by hand</div><div><b>180</b>serves an hour from one hatch</div><div><b>4.9 / 5</b>from 212 events <span class="sample">sample</span></div></div>
+ </div>
+ <div class="stage3d soft">
+  <img class="still" src="assets/hero-still.webp" alt="A burnt orange cocktail over a large clear ice cube with an orange twist, on a brass coaster" width="1200" height="1200">
+  <canvas id="hero3d" tabindex="0" role="img" aria-label="3D cocktail in a crystal glass. Drag or use the arrow keys to turn it."></canvas>
+  <div class="tag t1" data-a="garnish"><i></i><span><b>The garnish</b>peel cut to order, oils over the glass</span></div>
+  <div class="tag t2" data-a="ice"><i></i><span><b>Hand-cut ice</b>one clear block, cut that morning</span></div>
+  <div class="tag t3" data-a="base"><i></i><span><b>Your signature</b>named for you, on the menu board</span></div>
+  <div class="dragtip">Drag to turn</div>
+ </div>
+</div></header>
+
+<section class="film" id="film" aria-label="Film">
+ <div class="fs">
+  <img class="poster" src="assets/film-poster.webp" alt="" loading="lazy" decoding="async">
+  <video id="filmv" muted loop playsinline preload="none" poster="assets/film-poster.webp" data-hd="assets/film-hd.mp4" data-sd="assets/film-sd.mp4" aria-label="Friends raising their glasses across a long garden table"></video>
+  <div class="knock" id="knock"><span id="kw">cheers.</span></div>
+  <div class="shade" id="fshade"></div>
+  <div class="fcap" id="fcap"><div class="wrap"><h2>A proper bar, wherever <em>the party is.</em></h2><p>Fields, barns, courtyards and back gardens. We tow in, lift the hatch and pour until your licence says stop.</p></div></div>
+  <div class="hint" id="fhint">Scroll</div>
+ </div>
+</section>
+
+<section class="poured" id="poured" aria-label="Poured lately">
+ <div class="ss">
+  <div class="head"><div><p class="eyebrow">From behind the hatch</p><h2>Poured <em>lately.</em></h2></div><div class="count"><b id="sn">01</b>/ 06</div></div>
+  <div class="track" id="track">
+   <article class="frame wide"><span class="no">01</span><div class="ph"><img src="assets/g-garnish.webp" alt="A bartender placing an orange garnish on a coupe cocktail with tongs" loading="lazy" decoding="async"></div><h3>The garnish</h3><p>Every peel is cut to order and the oils go over the glass, not into the bin.</p></article>
+   <article class="frame"><span class="no">02</span><div class="ph"><img src="assets/g-oldfashioned.webp" alt="An old fashioned in a cut crystal tumbler on a wooden table" loading="lazy" decoding="async"></div><h3>The old fashioned</h3><p>Stirred down over one clear cube. Forty seconds, no shortcuts.</p></article>
+   <article class="frame"><span class="no">03</span><div class="ph"><img src="assets/g-toast.webp" alt="Two hands clinking cocktail glasses in a garden" loading="lazy" decoding="async"></div><h3>The garden toast</h3><p>Welcome drinks are poured and waiting as your guests walk in.</p></article>
+   <article class="frame"><span class="no">04</span><div class="ph"><img src="assets/g-gt.webp" alt="A gin and tonic with rosemary in a green panelled room" loading="lazy" decoding="async"></div><h3>The G and T</h3><p>Six Cotswold gins, proper tonic and more ice than you think you need.</p></article>
+   <article class="frame wide"><span class="no">05</span><div class="ph"><img src="assets/g-dance.webp" alt="Wedding guests dancing outdoors under strings of festoon lights at night" loading="lazy" decoding="async"></div><h3>The last dance</h3><p>The festoons stay on and the hatch stays up until the final song.</p></article>
+   <article class="frame cta"><span class="no">06</span><div class="ph"><div><h3>Your date <em>next?</em></h3><a class="btn" href="#book">Check your date <i>→</i></a></div></div></article>
+  </div>
+  <div class="sbar"><i id="sbar"></i></div>
+ </div>
+</section>
+
+<section class="mix" id="mix"><div class="wrap">
+ <div class="head"><p class="eyebrow">The house speciality</p><h2>Mix your <em>signature.</em></h2><p class="lead">Every Full Pour booking includes one cocktail made for your day. Choose the glass and what goes in it, watch it pour, then save it to your menu. We refine the recipe with you at the tasting.</p></div>
+ <div class="grid">
+  <div class="stage3d soft" id="mixStage"><img class="still" src="assets/mix-still.webp" alt="Your signature cocktail" loading="lazy" decoding="async"><canvas id="mix3d" tabindex="0" role="img" aria-label="3D preview of your signature cocktail. Drag or use the arrow keys to turn it."></canvas>
+   <div class="card" aria-live="polite"><small>On the board tonight</small><b id="dName">The Burnt Orange Mule</b></div></div>
+  <form id="mixForm" onsubmit="return false">
+   <fieldset class="opt"><legend>Glass <span id="lGlass"></span></legend><div class="chips" id="oGlass"></div></fieldset>
+   <fieldset class="opt"><legend>Base spirit <span id="lSpirit"></span></legend><div class="chips" id="oSpirit"></div></fieldset>
+   <fieldset class="opt"><legend>Lengthen or lift <span id="lMixer"></span></legend><div class="chips" id="oMixer"></div></fieldset>
+   <fieldset class="opt"><legend>A measure of <span id="lMod"></span></legend><div class="chips" id="oMod"></div></fieldset>
+   <fieldset class="opt"><legend>Garnish <span id="lGarn"></span></legend><div class="chips" id="oGarn"></div></fieldset>
+   <p class="line" id="dLine"></p>
+   <div class="acts"><button class="btn brass" type="button" id="saveBtn">Add to your menu <i>+</i></button><a class="btn" href="#book" id="bookMenu">Book with this menu <i>→</i></a></div>
+   <div class="menu"><h3>Your menu <span id="mCount">0 of 3</span></h3><ol id="mList"></ol></div>
+  </form>
+ </div>
+</div></section>
+
+<section class="cardsec" id="menu"><div class="wrap">
+ <div class="two"><div><p class="eyebrow">The bill of fare</p><h2 style="margin-top:22px">Three ways <em>to pour.</em></h2></div><p class="lead">Hire covers the horsebox, bartenders, glassware, ice and set-up. Drinks are either prepaid by you or sold from a card bar to your guests. Prices include VAT.</p></div>
+ <div class="pk">
+  <article><h3>The Half Measure</h3><p class="price">£695<small>3 hours · to 80 guests</small></p><ul><li>One bartender behind the hatch</li><li>Draught lager, wine and prosecco</li><li>Two house cocktails</li><li>Festoon lights and menu board</li></ul><button class="btn ink" type="button" data-pick="half">Choose Half Measure</button></article>
+  <article class="mid"><h3>The Full Pour</h3><p class="price">£1,150<small>5 hours · to 140 guests</small></p><ul><li>Two bartenders, so the queue keeps moving</li><li>Four cocktails, one a signature you design</li><li>Draught, wine, fizz and a 0% list</li><li>Proper glassware, no plastic</li><li>Hand-lettered menu board with your names</li></ul><button class="btn brass" type="button" data-pick="full">Choose Full Pour <i>→</i></button></article>
+  <article><h3>The Long Night</h3><p class="price">£1,650<small>7 hours · to 220 guests</small></p><ul><li>Three bartenders and a runner</li><li>Six cocktails, three of them yours</li><li>Welcome drinks poured on arrival</li><li>Late-licence notice handled for you</li></ul><button class="btn ink" type="button" data-pick="long">Choose Long Night</button></article>
+ </div>
+ <p class="fine">Travel is included within 25 miles of Stow-on-the-Wold, then 90p a mile.</p>
+ <div class="calc" id="calc">
+  <div><p class="eyebrow">Drinks calculator</p><h2>How much bar <em>do you need?</em></h2><p class="lead">We plan on a drink and a half per guest in the first hour and one an hour after that, which is what our events really pour.</p>
+   <div class="sl" style="margin-top:30px"><label for="cGuests">Guests <output id="oG" for="cGuests">120</output></label><input type="range" id="cGuests" min="30" max="220" step="5" value="120"></div>
+   <div class="sl"><label for="cHours">Hours of service <output id="oH" for="cHours">5</output></label><input type="range" id="cHours" min="2" max="7" step="1" value="5"></div></div>
+  <div><div class="glasses" id="glasses" aria-hidden="true"></div><p class="fine" style="margin:0">Each glass is 100 serves.</p>
+   <div class="nums"><div><b id="nServes">660</b>serves poured</div><div><b id="nStaff">2</b>bartenders</div><div><b class="it" id="nPack">Full Pour</b>best-fit package</div></div>
+   <div class="acts" style="margin-top:30px"><button class="btn inkfill" type="button" id="useCalc">Use these numbers in my booking <i>→</i></button></div>
+   <p class="fine">An estimate for planning. Your quote confirms the final numbers.</p></div>
+ </div>
+</div></section>
+
+<section class="box" id="box" aria-label="The horsebox">
+ <div class="bs">
+  <div class="stage3d"><img class="still" src="assets/box-still.webp" alt="A green horsebox bar at night with its serving hatch open and festoon lights lit" loading="lazy" decoding="async"><canvas id="box3d" role="img" aria-label="3D model of the horsebox bar. Its hatch opens and lights come on as you scroll."></canvas>
+   <div class="btag" data-a="len"><span>3.6 m nose to tail</span></div><div class="btag" data-a="hgt"><span>2.3 m tall</span></div><div class="btag" data-a="hatch"><span>Needs a 2.5 m gate</span></div></div>
+  <div class="wrap"><div class="txt">
+   <p class="eyebrow">The horsebox</p>
+   <h2>It arrives. <em>It opens.</em></h2>
+   <div class="bsteps">
+    <div data-step class="on"><small>Two hours before</small><b>We tow it in.</b><p>A 4x4 brings the trailer through any gate 2.5 metres wide and sets it level on firm ground.</p></div>
+    <div data-step><small>One hour before</small><b>Hatch up, lights on.</b><p>The hatch lifts into an awning, the festoons go up and the ice goes in. We need one 13-amp socket within 25 metres.</p></div>
+    <div data-step><small>After last orders</small><b>Then it is gone.</b><p>We pack down, take every glass and bottle with us and leave the field as we found it.</p></div>
+   </div>
+  </div></div>
+ </div>
+</section>
+
+<section class="sec"><div class="wrap revs">
+ <div><p class="eyebrow">Kind words <span class="sample" style="margin-left:6px">sample reviews</span></p>
+  <blockquote class="rv">“They backed the trailer through a farm gate with an inch to spare, then served a hundred and forty people without a queue.”</blockquote><cite>Hattie and Tom, barn wedding, Chipping Campden</cite></div>
+ <div class="side"><p class="score"><b>4.9</b>out of 5 across 212 events</p>
+  <div><p>“Our signature drink was named after the dog. Half the guests asked for the recipe.”</p><cite>Priya, 40th birthday, Burford</cite></div>
+  <div><p>“It rained sideways. The awning went up, the lights went on, and nobody left the bar.”</p><cite>Marcus, summer party, Cirencester</cite></div></div>
+</div></section>
+
+<section class="sec book" id="book"><div class="wrap grid">
+ <div><p class="eyebrow">Check your date</p><h2>Four short steps to a <em>fixed quote.</em></h2><p class="lead">No payment now. If the date is free we send a written quote within one working day.</p>
+  <ul class="assure"><li><b>£150 deposit holds the date</b>It comes off your final balance.</li><li><b>Free date change</b>Up to 60 days before your event.</li><li><b>Licensed and insured</b>£5m public liability, and we file the Temporary Event Notice.</li><li><b>Challenge 25</b>At every event, with a full 0% list for drivers.</li></ul></div>
+ <div class="flow" id="flow"><ol class="prog" id="prog"><li class="on">Event</li><li>Venue</li><li>Guests</li><li>Details</li></ol><div id="step"></div></div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap faq">
+ <div><p class="eyebrow">Before you ask</p><h2>Questions hosts <em>ask us.</em></h2></div>
+ <div>
+  <details open><summary>Will the trailer fit into my venue?</summary><p>It needs a gate or entrance 2.5 metres wide, 2.6 metres of headroom and firm ground to park on. If your venue is tighter, we bring the same menu on our indoor pop-up bar. Tell us in the booking and we will check.</p></details>
+  <details><summary>What happens if it rains?</summary><p>The hatch lifts into an awning that covers the bar and the first row of guests. We carry side panels for wind and we have poured through a few proper storms.</p></details>
+  <details><summary>Do we need an alcohol licence?</summary><p>If your venue is not licensed, we apply for a Temporary Event Notice for you. We need 15 working days, and the £21 council fee is added to your quote.</p></details>
+  <details><summary>Can guests pay for their own drinks?</summary><p>Yes. Choose a prepaid bar, a card bar, or a tab that turns into a card bar when it runs out. Hire price is the same either way.</p></details>
+  <details><summary>What about people who do not drink?</summary><p>Every menu has a 0% list made with the same care, including a zero-proof version of your signature.</p></details>
+  <details><summary>Do you need power and water?</summary><p>One 13-amp socket within 25 metres. We bring our own water, ice and refrigeration. If there is no power we hire a silent generator for £85.</p></details>
+ </div>
+</div></section>
+
+<footer>
+ <div class="wrap">
+  <div class="fcta"><h2>Last orders? <em>Not yet.</em></h2><a class="btn brass" href="#book">Check your date <i>→</i></a></div>
+  <div class="fcols">
+   <div><h3>We cover</h3>Stow, Burford, Broadway, Chipping Campden, Bibury, Cirencester and Cheltenham. Further by arrangement.</div>
+   <div><h3>Hours</h3>Enquiries Monday to Friday, 9 to 6.<br>Tastings Thursdays by appointment.<br>Events seven days a week.</div>
+   <div><h3>Yard</h3><b>The Tin Horse Bar Co.</b><br>Unit 3, Fosse Way Barns<br>Stow-on-the-Wold GL54</div>
+   <div><h3>Find us</h3>Instagram <b id="handle">@tinhorsebar</b><br><button class="copy" type="button" id="copyBtn">Copy handle</button></div>
+  </div>
+ </div>
+ <div class="word" aria-hidden="true">TIN HORSE</div>
+ <div class="wrap"><p class="legal">Demo concept site. Fictional business. Photos and video: Pexels. Please drink responsibly.</p></div>
+</footer>
+
+<div class="mbar" id="mbar"><p><b id="mbName">From £695</b><span id="mbMeta">Horsebox bar hire</span></p><a class="btn brass" href="#book">Check your date</a></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* in-page links scroll by script so they work under any host base URL */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+/* reveals: only hide what is confirmed below the fold */
+if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ $$('.rv').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.9)el.classList.add('pre');io.observe(el)})}
+
+/* ---------- scroll-driven set pieces (native scroll, eased in one rAF loop) ---------- */
+const film=$('#film'),kw=$('#kw'),knock=$('#knock'),fcap=$('#fcap'),fshade=$('#fshade'),fhint=$('#fhint'),filmv=$('#filmv');
+const poured=$('#poured'),track=$('#track'),sbar=$('#sbar'),sn=$('#sn'),frames=$$('.frame'),nav=$('#nav'),mbar=$('#mbar'),bookSec=$('#book'),lightSec=$('#menu');
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
+let fp=0,gp=0;
+function tick(){
+ const desk=innerWidth>940;
+ if(!reduce){fp+=(prog(film)-fp)*.14;
+  const z=Math.pow(Math.min(1,fp/.62),2.6);kw.style.transform='scale('+(1+z*52).toFixed(3)+')';
+  knock.style.opacity=fp<.5?1:Math.max(0,1-(fp-.5)/.14);fshade.style.opacity=clamp((fp-.58)/.16);fcap.classList.toggle('on',fp>.68);fhint.style.opacity=Math.max(0,1-fp*7)}
+ if(desk&&!reduce){gp+=(prog(poured)-gp)*.12;const max=track.scrollWidth-innerWidth;track.style.transform='translate3d('+(-gp*max).toFixed(1)+'px,0,0)';sbar.style.width=(gp*100).toFixed(2)+'%';sn.textContent='0'+Math.min(6,1+Math.floor(gp*5.99));
+  frames.forEach(f=>{const im=f.querySelector('img');if(!im)return;const b=f.getBoundingClientRect(),c=(b.left+b.width/2)/innerWidth-.5;im.style.transform='translate3d('+(c*-7).toFixed(2)+'%,0,0)'})}
+ const lr=lightSec.getBoundingClientRect();nav.classList.toggle('light',lr.top<40&&lr.bottom>40);
+ const br=bookSec.getBoundingClientRect();mbar.classList.toggle('show',scrollY>innerHeight*.7&&!(br.top<innerHeight*.8&&br.bottom>0));
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+filmv.src=(innerWidth<=940?filmv.dataset.sd:filmv.dataset.hd);
+new IntersectionObserver(e=>{e[0].isIntersecting&&!reduce?filmv.play().catch(()=>{}):filmv.pause()},{rootMargin:'200px'}).observe(film);
+track.setAttribute('tabindex','0');track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){track.scrollBy({left:(e.key==='ArrowRight'?1:-1)*innerWidth*.8,behavior:'smooth'})}});
+
+/* ---------- mix your signature ---------- */
+const GLS={rocks:['Rocks','in a cut tumbler'],highball:['Highball','served long'],coupe:['Coupe','served up']};
+const SPI={gin:['Gin','Cotswold gin','#e6efe0'],vodka:['Vodka','vodka','#edf2f0'],rum:['White rum','white rum','#f2ead0'],bourbon:['Bourbon','bourbon','#b5642a'],tequila:['Tequila','reposado tequila','#e8cf8e'],bitter:['Bitter aperitivo','bitter aperitivo','#c8301c'],zero:['0% botanical','a 0% botanical spirit','#cfe3c0']};
+const MIX={tonic:['Tonic','crisp tonic','#e9f3ee',1,'Tonic'],soda:['Soda','soda','#eef4f1',1,'Cooler'],ginger:['Ginger beer','fiery ginger beer','#e3bd6e',1,'Mule'],fizz:['Prosecco','cold prosecco','#f1dc98',1,'Spritz'],lemon:['Fresh lemon, shaken','fresh lemon, shaken hard','#f2e38e',0,'Sour'],none:['Nothing, stirred down','nothing else, stirred down','',0,'Nightcap']};
+const MOD={elder:['Elderflower cordial','elderflower cordial','#f0eec0','Elderflower'],honey:['Honey and thyme','honey and thyme','#dfa536','Honeyed'],rasp:['Raspberry shrub','raspberry shrub','#b0244a','Hedgerow'],orange:['Orange bitters','orange bitters','#d8601c','Burnt Orange'],aroma:['Aromatic bitters','aromatic bitters','#7c2c18','Old Barn']};
+const GAR={twist:['Orange twist','an orange twist'],lime:['Lime wheel','a lime wheel'],mint:['Garden mint','a sprig of garden mint'],cherry:['Cherry','a cherry on a brass pick']};
+const mix={glass:'highball',spirit:'bitter',mixer:'ginger',mod:'orange',garn:'twist'},saved=[];
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),toHex=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+const blend=(a,b,t)=>toHex(hex(a).map((v,i)=>v+(hex(b)[i]-v)*t));
+function detail(quiet){const s=SPI[mix.spirit][2],m=MIX[mix.mixer][2],top=m?blend(s,m,.5):s;return{glass:mix.glass,top,bottom:blend(top,MOD[mix.mod][2],.85),fizz:!!MIX[mix.mixer][3],garnish:mix.garn,quiet:!!quiet}}
+window.__thMix=detail(true);
+function chips(host,name,map,html){host.innerHTML=Object.entries(map).map(([k,v])=>'<label class="chip"><input type="radio" name="'+name+'" id="'+name+'-'+k+'" value="'+k+'"'+(mix[name]===k?' checked':'')+'><span>'+html(v)+'</span></label>').join('');
+ host.addEventListener('change',e=>{mix[name]=e.target.value;syncMix(true)})}
+chips($('#oGlass'),'glass',GLS,v=>v[0]);chips($('#oSpirit'),'spirit',SPI,v=>'<i class="sw" style="background:'+v[2]+'"></i>'+v[0]);
+chips($('#oMixer'),'mixer',MIX,v=>v[0]);chips($('#oMod'),'mod',MOD,v=>'<i class="sw" style="background:'+v[2]+'"></i>'+v[0]);chips($('#oGarn'),'garn',GAR,v=>v[0]);
+const drinkName=()=>'The '+MOD[mix.mod][3]+' '+MIX[mix.mixer][4];
+function syncMix(push){
+ $('#lGlass').textContent=GLS[mix.glass][0];$('#lSpirit').textContent=SPI[mix.spirit][0];$('#lMixer').textContent=MIX[mix.mixer][0].split(',')[0];$('#lMod').textContent=MOD[mix.mod][0];$('#lGarn').textContent=GAR[mix.garn][0];
+ const n=drinkName();$('#dName').textContent=n;const s=SPI[mix.spirit][1];
+ $('#dLine').textContent=s.charAt(0).toUpperCase()+s.slice(1)+(mix.mixer==='none'?', ':' and ')+MIX[mix.mixer][1]+', '+GLS[mix.glass][1]+(mix.glass==='coupe'?'':' over hand-cut ice')+' with a measure of '+MOD[mix.mod][1]+'. Finished with '+GAR[mix.garn][1]+'.';
+ $('#saveBtn').disabled=saved.length>=3||saved.includes(n);$('#saveBtn').firstChild.nodeValue=saved.includes(n)?'On your menu ':saved.length>=3?'Menu is full ':'Add to your menu ';
+ if(push)dispatchEvent(new CustomEvent('th:mix',{detail:detail(false)}))}
+function renderMenu(){$('#mCount').textContent=saved.length+' of 3';$('#mList').innerHTML=saved.length?saved.map((n,i)=>'<li>'+esc(n)+'<button type="button" data-rm="'+i+'" aria-label="Remove '+esc(n)+'">Remove</button></li>').join(''):'<li class="empty">Nothing saved yet. Build a drink above and add it here. Up to three carry into your booking.</li>';
+ if(saved.length){$('#mbName').textContent=saved[0];$('#mbMeta').textContent=saved.length+' on your menu · from £695'}else{$('#mbName').textContent='From £695';$('#mbMeta').textContent='Horsebox bar hire'}
+ syncMix(false);if(typeof renderStep==='function'&&state.step===2)renderStep()}
+$('#saveBtn').addEventListener('click',()=>{const n=drinkName();if(saved.length<3&&!saved.includes(n)){saved.push(n);renderMenu()}});
+$('#mList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){saved.splice(+b.dataset.rm,1);renderMenu()}});
+
+/* ---------- drinks calculator ---------- */
+const PK={half:['The Half Measure',695,3,80],full:['The Full Pour',1150,5,140],long:['The Long Night',1650,7,220]};
+const cG=$('#cGuests'),cH=$('#cHours');$('#glasses').innerHTML='<i></i>'.repeat(12);const gl=$$('#glasses i');let calc={};
+function runCalc(){const g=+cG.value,h=+cH.value,serves=Math.round(g*(1.5+(h-1))),staff=Math.max(1,Math.ceil(g/60)),pk=g<=80&&h<=3?'half':g<=140&&h<=5?'full':'long';
+ $('#oG').textContent=g;$('#oH').textContent=h;$('#nServes').textContent=serves.toLocaleString('en-GB');$('#nStaff').textContent=staff;$('#nPack').textContent=PK[pk][0].replace('The ','');
+ gl.forEach((el,i)=>el.style.setProperty('--f',clamp(serves/100-i)*100+'%'));calc={g,h,serves,staff,pk}}
+cG.addEventListener('input',runCalc);cH.addEventListener('input',runCalc);runCalc();
+
+/* ---------- booking flow ---------- */
+const EVT={wedding:'Wedding',birthday:'Birthday',party:'Barn dance or party',work:'Company event'},GATE={yes:'Yes, 2.5 m or wider',no:'It is narrower',unsure:'Not sure yet'};
+const state={step:0,evt:'wedding',date:'',venue:'',gate:'yes',guests:120,pack:'full',name:'',email:'',notes:''};
+const stepEl=$('#step'),progEl=$$('#prog li'),iso=d=>d.toISOString().slice(0,10),minDate=(()=>{const d=new Date();d.setDate(d.getDate()+21);return iso(d)})();
+const nice=s=>{const d=new Date(s+'T12:00:00');return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+const radio=(name,map,cur)=>'<div class="chips">'+Object.entries(map).map(([k,v])=>'<label class="chip"><input type="radio" name="'+name+'" id="bk-'+name+'-'+k+'" value="'+k+'"'+(cur===k?' checked':'')+'><span>'+v+'</span></label>').join('')+'</div>';
+function fnav(back,next){return '<div class="fnav">'+(back?'<button type="button" class="back" data-go="back">Back</button>':'<span></span>')+'<button type="button" class="btn inkfill" data-go="next">'+next+' <i>→</i></button></div>'}
+function renderStep(){
+ progEl.forEach((li,i)=>li.classList.toggle('on',i<=Math.min(state.step,3)));const s=state.step;let h='';
+ if(s===0)h='<h3>What are we pouring for?</h3>'+radio('evt',EVT,state.evt)+'<div class="field"><label for="bkDate">Event date</label><input type="date" id="bkDate" min="'+minDate+'" value="'+state.date+'"><span class="err" id="eDate" role="alert"></span></div><p class="hintp">We book up to 18 months ahead. Summer Saturdays go first.</p>'+fnav(0,'The venue');
+ else if(s===1)h='<h3>Where is it happening?</h3><div class="field" style="margin-top:0"><label for="bkVenue">Venue name or postcode</label><input id="bkVenue" autocomplete="off" value="'+esc(state.venue)+'" placeholder="Lower Slaughter Barn, GL54"><span class="err" id="eVenue" role="alert"></span></div><p class="sub" style="margin-top:14px">Is there a gate or entrance at least 2.5 m wide?</p>'+radio('gate',GATE,state.gate)+'<p class="hintp" id="gateNote">'+gateNote()+'</p>'+fnav(1,'Guests and package');
+ else if(s===2)h='<h3>How many, and how much bar?</h3><div class="field" style="margin-top:0"><label for="bkGuests">Guests</label><input type="number" id="bkGuests" min="20" max="400" inputmode="numeric" value="'+state.guests+'"><span class="err" id="eGuests" role="alert"></span></div><p class="sub" style="margin-top:14px">Package</p>'+radio('pack',Object.fromEntries(Object.entries(PK).map(([k,v])=>[k,v[0].replace('The ','')+' · £'+v[1].toLocaleString('en-GB')])),state.pack)+'<p class="hintp">'+(saved.length?'Your menu so far: '+saved.map(esc).join(', ')+'.':'No signature drinks saved yet. You can add them above or leave it to the tasting.')+'</p>'+fnav(1,'Your details');
+ else if(s===3)h='<h3>Where do we send the quote?</h3><div class="cols"><div class="field" style="margin-top:0"><label for="bkName">Name</label><input id="bkName" autocomplete="name" value="'+esc(state.name)+'"><span class="err" id="eName" role="alert"></span></div><div class="field" style="margin-top:0"><label for="bkEmail">Email</label><input id="bkEmail" type="email" autocomplete="email" inputmode="email" value="'+esc(state.email)+'"><span class="err" id="eEmail" role="alert"></span></div></div><div class="field" style="margin-top:6px"><label for="bkNotes">Anything we should know? (optional)</label><input id="bkNotes" value="'+esc(state.notes)+'" placeholder="Marquee on a slope, surprise party, late licence"></div>'+fnav(1,'Review');
+ else if(s===4){const p=PK[state.pack];h='<h3>Does this look right?</h3><dl class="review"><dt>Event</dt><dd>'+EVT[state.evt]+'</dd><dt>Date</dt><dd>'+nice(state.date)+'</dd><dt>Venue</dt><dd>'+esc(state.venue)+'</dd><dt>Access</dt><dd>'+GATE[state.gate]+'</dd><dt>Guests</dt><dd>'+state.guests+'</dd><dt>Package</dt><dd>'+p[0]+', £'+p[1].toLocaleString('en-GB')+'</dd>'+(saved.length?'<dt>Menu</dt><dd>'+saved.map(esc).join(', ')+'</dd>':'')+'<dt>Reply to</dt><dd>'+esc(state.name)+', '+esc(state.email)+'</dd></dl><p class="hintp">Nothing to pay now. A £150 deposit holds the date once you accept the quote.</p>'+fnav(1,'Send enquiry')}
+ else{h='<p class="eyebrow" style="color:var(--brass-d)">Demo complete</p><h3 style="margin-top:20px">That is the whole flow, '+esc(state.name.split(' ')[0])+'.</h3><p class="demo"><b>This is a demo site.</b> Nothing was sent and no date is being held.</p><p class="hintp" style="font-size:16px">On a live site we would now check '+nice(state.date)+' and reply to '+esc(state.email)+' with a written quote for '+PK[state.pack][0]+' within one working day.</p><div class="fnav"><button type="button" class="btn ink" data-go="restart">Start again</button></div>'}
+ stepEl.innerHTML=h}
+function gateNote(){return state.gate==='yes'?'Good. The trailer is 2.3 m tall and 3.6 m long, and we set it on any firm, level ground.':state.gate==='no'?'No problem. We bring the same menu on our indoor pop-up bar and the price stays the same.':'We will ring the venue and measure it ourselves before we quote.'}
+stepEl.addEventListener('change',e=>{const t=e.target;if(t.name==='evt')state.evt=t.value;if(t.name==='pack')state.pack=t.value;if(t.name==='gate'){state.gate=t.value;$('#gateNote').textContent=gateNote()}});
+stepEl.addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(!b)return;const go=b.dataset.go;
+ if(go==='back'){grab();state.step--;renderStep();return}
+ if(go==='restart'){Object.assign(state,{step:0,date:'',venue:'',notes:''});renderStep();return}
+ if(!grab(true))return;state.step++;renderStep();$('#flow').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})});
+function grab(check){let ok=true;const s=state.step,set=(id,msg)=>{const el=$(id);if(el)el.textContent=msg;if(msg)ok=false};
+ if(s===0){state.date=$('#bkDate').value;if(check)set('#eDate',!state.date?'Choose your event date to continue.':state.date<minDate?'We need at least three weeks to plan. Pick a later date.':'')}
+ if(s===1){state.venue=$('#bkVenue').value.trim();if(check)set('#eVenue',state.venue?'':'Add a venue name or postcode so we can check travel.')}
+ if(s===2){const g=+$('#bkGuests').value;if(check)set('#eGuests',g>=20&&g<=400?'':'Enter a guest count between 20 and 400.');if(g)state.guests=clamp(Math.round(g),1,999)}
+ if(s===3){state.name=$('#bkName').value.trim();state.email=$('#bkEmail').value.trim();state.notes=$('#bkNotes').value.trim();if(check){set('#eName',state.name?'':'Please add your name.');set('#eEmail',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email)?'':'That email does not look right. Check for a missing @ or dot.')}}
+ return ok}
+const toBook=()=>{state.step=Math.min(state.step,4)>3?0:state.step;renderStep();bookSec.scrollIntoView({behavior:reduce?'auto':'smooth'})};
+$$('[data-pick]').forEach(b=>b.addEventListener('click',()=>{state.pack=b.dataset.pick;toBook()}));
+$('#useCalc').addEventListener('click',()=>{state.guests=calc.g;state.pack=calc.pk;toBook()});
+renderMenu();renderStep();
+/* copy handle */
+$('#copyBtn').addEventListener('click',()=>{const b=$('#copyBtn'),t=$('#handle').textContent,ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy handle',1600)};
+ function sel(){const r=document.createRange();r.selectNodeContents($('#handle'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}
+ try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
+})();
+</script>
+<script type="module" src="assets/app3d.js"></script>
+</body>
+</html>

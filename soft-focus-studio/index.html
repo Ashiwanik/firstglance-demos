@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Soft Focus Lash &amp; Brow</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+<style>
+/* Layout concept: a beauty editorial. One oversized serif headline per spread, hairlines instead of boxes, a 12-column grid with wide empty margins, and one sculpted 3D lash set as the recurring object. */
+:root{
+  color-scheme:light;
+  --blush:#F3E6E1; --porcelain:#FBF7F4; --ink:#2A1916; --mut:#7C645E; --wine:#8C2D48; --wine-deep:#6C1F36;
+  --esp:#1D1110; --on-esp:#F1E3DD; --on-esp-mut:#B59C95; --gold:#C9A262; --rose:#E7B7BF;
+  --line:rgba(42,25,22,.15); --line-esp:rgba(241,227,221,.16);
+  --serif:"Instrument Serif","Cormorant Garamond",Didot,"Times New Roman",serif;
+  --sans:"Jost","Avenir Next",Futura,"Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(84px,12vw,180px); --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blush);color:var(--ink);font:300 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--wine);color:#fff}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px;border-radius:2px}
+.dk :focus-visible{outline-color:var(--rose)}
+.wrap{width:100%;max-width:1400px;margin:0 auto;padding-left:max(clamp(20px,5.2vw,84px),env(safe-area-inset-left,0px));padding-right:max(clamp(20px,5.2vw,84px),env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--blush)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--wine)}
+h2{font-size:clamp(2.7rem,6.2vw,5.9rem);line-height:.98}
+p{margin:0}
+.eyebrow{font:500 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
+.lede{font-size:clamp(17px,1.35vw,20px);color:var(--mut);max-width:31em}
+.sample{font:500 9.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);opacity:.75;border-bottom:1px dotted currentColor;padding-bottom:2px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 28px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--porcelain);font:500 12.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .5s var(--ease),background .3s,color .3s,border-color .3s}
+.btn i{font-style:normal;transition:transform .5s var(--ease)}
+.btn:hover{background:var(--wine);border-color:var(--wine);transform:translateY(-2px)}
+.btn:hover i{transform:translateX(5px)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--porcelain);border-color:var(--ink)}
+.btn.wine{background:var(--wine);border-color:var(--wine)}
+.btn.wine:hover{background:var(--wine-deep);border-color:var(--wine-deep)}
+.btn.light{background:var(--on-esp);border-color:var(--on-esp);color:var(--esp)}
+.btn.light:hover{background:var(--rose);border-color:var(--rose)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.link{font:500 12.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:5px;background:none;border-top:0;border-left:0;border-right:0;color:inherit;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.link:hover{color:var(--wine)}
+.rv{transition:opacity 1.1s var(--ease),transform 1.3s var(--ease)}
+.rv.pre{opacity:0;transform:translateY(34px)}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:50;transition:background .4s,color .4s,border-color .4s;border-bottom:1px solid transparent;color:var(--ink)}
+.nav.solid{background:rgba(243,230,225,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav.dark{color:var(--on-esp);background:rgba(29,17,16,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line-esp)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.logo{font:400 27px/1 var(--serif);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.logo em{font-style:italic;color:var(--wine)}
+.nav.dark .logo em{color:var(--rose)}
+.nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0}
+.nav ul a{font:400 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;opacity:.78;padding:16px 0;display:block}
+.nav ul a:hover{opacity:1;color:var(--wine)}
+.nav.dark ul a:hover{color:var(--rose)}
+.nav .btn{min-height:42px;padding:0 20px;font-size:11.5px}
+.nav.dark .btn{background:var(--on-esp);border-color:var(--on-esp);color:var(--esp)}
+
+/* hero */
+.hero{position:relative;padding-top:calc(68px + clamp(34px,6vw,84px));overflow:clip}
+.hero .wrap{position:relative}
+.hero .top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
+.hero .copy{grid-column:1/8;grid-row:1;position:relative;z-index:3;pointer-events:none}
+.hero .copy>*{pointer-events:auto}
+.hero h1{font-size:clamp(3.5rem,9.1vw,9.2rem);line-height:.88;margin:26px 0 34px;letter-spacing:-.025em}
+.hero h1 span{display:block}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:34px}
+.hero .rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:30px;font-size:14px;color:var(--mut)}
+.hero .rate b{font:400 24px/1 var(--serif);color:var(--ink)}
+.hero .stage3d{grid-column:6/13;grid-row:1;height:min(680px,72vh);margin-right:calc(-1 * clamp(0px,4vw,70px));z-index:2}
+.hero .stage3d::before{content:"";position:absolute;left:10%;right:14%;bottom:13%;height:13%;background:radial-gradient(closest-side,rgba(108,31,54,.2),rgba(108,31,54,0));filter:blur(10px)}
+.hero .side{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:42%;writing-mode:vertical-rl;font:500 10px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--mut);z-index:4}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(30px,5vw,70px)}
+.facts div{padding:26px 22px 34px 0;border-right:1px solid var(--line);padding-left:22px}
+.facts div:first-child{padding-left:0}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font:400 clamp(1.7rem,2.6vw,2.5rem)/1 var(--serif);margin-bottom:9px}
+.facts span{font-size:13.5px;color:var(--mut);letter-spacing:.02em}
+@keyframes rise{from{opacity:0;transform:translateY(42px)}to{opacity:1;transform:none}}
+.hero h1 span,.hero .eyebrow,.hero .lede,.hero .cta,.hero .rate{animation:rise 1.25s var(--ease) both}
+.hero h1 span:nth-child(2){animation-delay:.09s}.hero h1 span:nth-child(3){animation-delay:.18s}
+.hero .lede{animation-delay:.3s}.hero .cta{animation-delay:.38s}.hero .rate{animation-delay:.46s}
+
+/* 3D stages */
+.stage3d{position:relative}
+.stage3d canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity 1s}
+.stage3d canvas.grabbing{cursor:grabbing}
+.stage3d .still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 1s}
+.stage3d.live canvas{opacity:1}
+.stage3d.live .still{opacity:0}
+.tag{position:absolute;left:0;top:0;width:0;height:0;padding:0!important;border:0!important;opacity:0;transition:opacity .8s .3s;pointer-events:none;z-index:3}
+.tag.set{opacity:1}
+.tag i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--wine);box-shadow:0 0 0 5px rgba(140,45,72,.16)}
+.tag span{position:absolute;left:62px;top:-9px;white-space:nowrap;font-size:12.5px;line-height:1.35;color:var(--mut)}
+.tag span::before{content:"";position:absolute;left:-52px;top:9px;width:42px;height:1px;background:var(--ink);opacity:.45}
+.tag b{display:block;font:400 19px/1.1 var(--serif);color:var(--ink)}
+.tag.l span{left:auto;right:62px;text-align:right}
+.tag.l span::before{left:auto;right:-52px}
+.tag.up span,.tag.dn span{left:0;right:auto;text-align:left}.tag.up span{top:auto;bottom:58px}.tag.dn span{top:58px}
+.tag.up span::before,.tag.dn span::before{left:0;right:auto;width:1px;height:42px}.tag.up span::before{top:100%;margin-top:8px}.tag.dn span::before{top:auto;bottom:100%;margin-bottom:8px}
+.dragtip{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);font:500 10px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mut);opacity:.8;white-space:nowrap}
+
+/* film */
+.film{position:relative;height:300vh;background:#fff}
+.film .fs{position:sticky;top:0;height:100vh;overflow:hidden;background:#fff}
+.film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .knock{position:absolute;inset:0;background:#fff;mix-blend-mode:screen;display:grid;place-items:center;will-change:opacity}
+.film .knock span{font:italic 400 min(36vw,66vh)/1 var(--serif);letter-spacing:-.04em;color:#000;white-space:nowrap;transform-origin:54.5% 46%;will-change:transform;padding:0 .06em .1em}
+.film .shade{position:absolute;inset:0;background:linear-gradient(rgba(29,17,16,.08) 25%,rgba(29,17,16,.74));opacity:0}
+.film .fcap{position:absolute;left:0;right:0;bottom:11vh;color:#fff;opacity:0;transform:translateY(30px);transition:opacity .8s,transform 1.1s var(--ease)}
+.film .fcap.on{opacity:1;transform:none}
+.film .fcap h2{font-size:clamp(2.9rem,7.4vw,7rem);max-width:10em;color:#fff}
+.film .fcap h2 em{color:var(--rose)}
+.film .fcap p{max-width:27em;margin-top:22px;font-size:clamp(17px,1.4vw,20px);color:rgba(255,255,255,.88)}
+.film .hint{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font:500 10px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--mut)}
+.film .fnote{position:absolute;left:0;right:0;top:calc(68px + 4vh);text-align:center;font:500 10px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--mut)}
+
+/* studio statement */
+.one{padding:var(--pad) 0;background:var(--blush)}
+.one .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+.one figure{grid-column:1/5;margin:0}
+.one .clip{aspect-ratio:9/15;overflow:hidden;background:#e5d2cb;position:relative}
+.one .clip video,.one .clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.one figcaption,.cap{font-size:13px;color:var(--mut);margin-top:14px;max-width:34em}
+.one .say{grid-column:6/13;padding-bottom:6%}
+.one .say p.big{font:400 clamp(1.85rem,3.5vw,3.4rem)/1.12 var(--serif);letter-spacing:-.012em;margin:30px 0 40px}
+.one .say p.big em{font-style:italic;color:var(--wine)}
+.one .sig{display:flex;flex-wrap:wrap;gap:10px 40px;border-top:1px solid var(--line);padding-top:22px;font-size:14px;color:var(--mut)}
+.one .sig b{display:block;font:italic 400 26px/1.1 var(--serif);color:var(--ink)}
+
+/* configurator */
+.cfg{padding:var(--pad) 0;background:var(--porcelain)}
+.cfg .head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;margin-bottom:clamp(30px,5vw,70px)}
+.cfg .head>div{grid-column:1/8}
+.cfg .head .lede{grid-column:9/13;padding-bottom:10px}
+.cfg h2{margin-top:26px}
+.cfg .body{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.cfg .stage3d{grid-column:1/8;height:min(72vh,660px);position:sticky;top:96px;background:radial-gradient(58% 60% at 50% 48%,#f6e7e2 0%,rgba(246,231,226,0) 72%)}
+.cfg .stage3d::before{content:"";position:absolute;left:14%;right:14%;bottom:14%;height:12%;background:radial-gradient(closest-side,rgba(108,31,54,.17),rgba(108,31,54,0));filter:blur(10px)}
+.cfg .now{position:absolute;left:0;top:0;font:500 10px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:10px}
+.cfg .now::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--wine)}
+.cfg .opts{grid-column:9/13}
+.grp{border:0;margin:0;padding:22px 0 26px;border-top:1px solid var(--line);min-width:0}
+.grp legend{float:left;width:100%;padding:0;display:flex;justify-content:space-between;align-items:baseline;font:500 10.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.grp legend output{font:italic 400 18px/1 var(--serif);letter-spacing:0;text-transform:none;color:var(--wine)}
+.grp .row{clear:both;display:flex;flex-wrap:wrap;gap:2px 24px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:inline-block;font:400 clamp(1.7rem,2.3vw,2.25rem)/1.45 var(--serif);color:var(--ink);opacity:.38;transition:opacity .35s,color .35s;background:linear-gradient(var(--wine),var(--wine)) left 88%/0 1px no-repeat;padding:2px 0}
+.opt:hover span{opacity:.75}
+.opt input:checked+span{opacity:1;font-style:italic;color:var(--wine);background-size:100% 1px;transition:opacity .35s,color .35s,background-size .7s var(--ease)}
+.opt input:focus-visible+span{outline:2px solid var(--wine);outline-offset:4px}
+.grp .why{clear:both;font-size:14px;color:var(--mut);margin-top:10px;min-height:2.9em}
+.result{border-top:1px solid var(--ink);padding-top:26px}
+.result h3{font-size:clamp(2rem,3vw,2.9rem);line-height:1}
+.result dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 28px}
+.result dt{font:500 9.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-bottom:9px}
+.result dd{margin:0;font:400 clamp(1.5rem,2vw,1.9rem)/1 var(--serif);font-variant-numeric:tabular-nums}
+
+/* quiz + compare */
+.pick{padding:var(--pad) 0;background:var(--blush)}
+.pick .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.pick .q{grid-column:1/6}
+.pick h2{font-size:clamp(2.4rem,4.8vw,4.6rem);margin:26px 0 38px}
+.quiz{border-top:1px solid var(--ink);padding-top:22px;min-height:330px}
+.quiz .step{font:500 10.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between}
+.quiz h3{font-size:clamp(1.7rem,2.5vw,2.3rem);line-height:1.08;margin:22px 0 14px}
+.quiz .ans{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:15px 34px 15px 0;font:300 17px/1.35 var(--sans);color:var(--ink);cursor:pointer;position:relative;min-height:52px;transition:padding .45s var(--ease),color .3s}
+.quiz .ans::after{content:"→";position:absolute;right:4px;top:50%;transform:translate(-8px,-50%);opacity:0;transition:.45s var(--ease);color:var(--wine)}
+.quiz .ans:hover{padding-left:12px;color:var(--wine)}
+.quiz .ans:hover::after{opacity:1;transform:translate(0,-50%)}
+.quiz .out p{color:var(--mut);margin:10px 0 26px;max-width:26em}
+.quiz .out .acts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.pick .c{grid-column:7/13}
+.cmp{position:relative;aspect-ratio:4/3;overflow:hidden;background:#dcc7bf;--p:50%;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top{clip-path:inset(0 0 0 var(--p))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--p);width:1px;background:#fff;pointer-events:none}
+.cmp .bar::after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;border:1px solid #fff;transform:translate(-50%,-50%);background:rgba(255,255,255,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52' fill='none' stroke='%23fff' stroke-width='1.3'%3E%3Cpath d='M21 20l-6 6 6 6M31 20l6 6-6 6'/%3E%3C/svg%3E") center/cover;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp:has(input:focus-visible){outline:2px solid var(--wine);outline-offset:4px}
+.cmp .lab{position:absolute;bottom:16px;font:500 10px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:#fff;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.cmp .lab.a{left:18px}.cmp .lab.b{right:18px}
+
+/* the map (dark, pinned) */
+.map{position:relative;height:340vh;background:var(--esp);color:var(--on-esp)}
+.map .ms{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(50% 58% at 68% 52%,#3c1622 0%,var(--esp) 74%)}
+.map .wrap{height:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;padding-top:68px}
+.map .txt{grid-column:1/6;position:relative;z-index:2}
+.map .eyebrow{color:var(--rose)}
+.map h2{margin:26px 0 clamp(26px,4vh,46px);font-size:clamp(2.6rem,5.4vw,5.2rem)}
+.map h2 em{color:var(--rose)}
+.map ol{list-style:none;margin:0;padding:0}
+.map li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 8px;padding:18px 0;border-top:1px solid var(--line-esp);opacity:.32;transition:opacity .6s}
+.map li.on{opacity:1}
+.map li>i{font:italic 400 22px/1.2 var(--serif);color:var(--rose)}
+.map li b{display:block;font:400 clamp(1.4rem,1.9vw,1.75rem)/1.15 var(--serif)}
+.map li span{display:block;grid-column:2;font-size:15px;color:var(--on-esp-mut);max-height:0;overflow:hidden;transition:max-height .7s var(--ease),margin .7s var(--ease)}
+.map li.on span{max-height:7em;margin-top:8px}
+.map .stage3d{grid-column:6/13;height:min(78vh,740px)}
+.map .stage3d canvas{cursor:default}
+.map .mm{position:absolute;inset:0;pointer-events:none}
+.map .mm span{position:absolute;left:0;top:0;font:italic 400 clamp(17px,1.7vw,25px)/1 var(--serif);color:var(--on-esp);opacity:0}
+.map .unit{position:absolute;right:4%;top:14%;font:500 10px/1.7 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--on-esp-mut);text-align:right}
+.map .unit b{display:block;font:italic 400 24px/1.1 var(--serif);letter-spacing:0;text-transform:none;color:var(--rose)}
+.map .mbar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line-esp)}
+.map .mbar i{display:block;height:100%;width:0;background:var(--rose)}
+
+/* pinned gallery */
+.work{position:relative;height:440vh;background:var(--porcelain)}
+.work .ss{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;padding-top:68px}
+.work .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-top:clamp(18px,4vh,46px);padding-bottom:clamp(14px,3vh,34px)}
+.work .head h2{margin-top:20px;font-size:clamp(2.6rem,5.4vw,5.2rem)}
+.work .count{font:400 15px/1 var(--sans);color:var(--mut);letter-spacing:.1em;white-space:nowrap;padding-bottom:10px}
+.work .count b{font:italic 400 clamp(2.2rem,3.4vw,3.4rem)/1 var(--serif);color:var(--ink);margin-right:8px;font-variant-numeric:tabular-nums}
+.track{flex:1;min-height:0;display:flex;align-items:flex-start;gap:clamp(22px,3.4vw,58px);padding-left:max(clamp(20px,5.2vw,84px),env(safe-area-inset-left,0px));padding-right:10vw;will-change:transform}
+.frame{position:relative;flex:0 0 auto;width:min(31vw,480px);height:100%;display:flex;flex-direction:column}
+.frame:nth-child(even){padding-top:7vh}
+.frame.wide{width:min(46vw,700px)}
+.frame .ph{position:relative;flex:1;min-height:0;overflow:hidden;background:#e7d6cf}
+.frame .ph img{position:absolute;left:-8%;top:0;width:116%;max-width:none;height:100%;object-fit:cover;will-change:transform}
+.frame .no{position:absolute;right:-.18em;top:-.52em;z-index:2;font:italic 400 clamp(4.6rem,8.4vw,8.4rem)/1 var(--serif);color:transparent;-webkit-text-stroke:1px var(--wine);pointer-events:none}
+.frame:nth-child(even) .no{top:calc(7vh - .52em)}
+.frame h3{font-size:clamp(1.5rem,2vw,1.9rem);margin-top:16px}
+.frame p{font-size:14.5px;color:var(--mut);max-width:25em;margin-top:5px;min-height:3.2em}
+.frame.end{width:min(34vw,500px);background:var(--wine);color:#fff;justify-content:center;align-items:flex-start;padding:0 clamp(26px,3.4vw,54px);height:calc(100% - 3.2em - 46px)}
+.frame.end h3{font-size:clamp(2.3rem,3.6vw,3.6rem);line-height:1;margin:0 0 28px}
+.frame.end h3 em{color:var(--rose)}
+.work .line{height:1px;background:var(--line);margin-top:clamp(12px,2.4vh,26px);margin-bottom:clamp(16px,3vh,34px);position:relative}
+.work .line i{position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--wine)}
+
+/* menu */
+.menu{padding:var(--pad) 0;background:var(--blush)}
+.menu .head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;margin-bottom:clamp(40px,6vw,90px)}
+.menu .head>div{grid-column:1/8}
+.menu .head .lede{grid-column:9/13;padding-bottom:10px}
+.menu h2{margin-top:26px}
+.sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.set{padding:34px clamp(18px,2.6vw,44px) 40px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.set:first-child{padding-left:0}
+.set:last-child{border-right:0;padding-right:0}
+.set .k{font:500 10.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;gap:10px}
+.set h3{font-size:clamp(2.2rem,3.4vw,3.3rem);margin:26px 0 6px}
+.set .pr{font:400 clamp(3.6rem,6.4vw,6.2rem)/.95 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.set .pr sup{font-size:.34em;vertical-align:top;position:relative;top:.42em;margin-right:4px;letter-spacing:0}
+.set .pr small{font:300 14px/1 var(--sans);letter-spacing:.02em;color:var(--mut);margin-left:10px}
+.set ul{list-style:none;margin:28px 0 34px;padding:0;flex:1}
+.set li{padding:11px 0;border-top:1px solid var(--line);font-size:15.5px}
+.set.star{background:var(--wine);color:#fff;border-right:0;margin:-28px 0 0;padding:62px clamp(22px,2.8vw,48px) 40px;position:relative}
+.set.star .k,.set.star .pr small{color:rgba(255,255,255,.74)}
+.set.star li{border-color:rgba(255,255,255,.22)}
+.set.star .btn{background:#fff;border-color:#fff;color:var(--wine-deep)}
+.set.star .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.set.star+.set{padding-left:clamp(18px,2.6vw,44px)}
+.also{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;margin-top:var(--pad);align-items:start}
+.also figure{grid-column:1/6;margin:0}
+.also figure .ph{aspect-ratio:4/5;overflow:hidden;background:#e7d6cf}
+.also figure img{width:100%;height:100%;object-fit:cover}
+.also .list{grid-column:7/13}
+.also h3{font-size:clamp(2.2rem,4vw,3.8rem);line-height:1;margin:24px 0 30px}
+.also dl{margin:0}
+.also dl div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 22px;align-items:baseline;padding:17px 0;border-top:1px solid var(--line)}
+.also dl div:last-child{border-bottom:1px solid var(--line)}
+.also dt{font:400 clamp(1.3rem,1.7vw,1.6rem)/1.15 var(--serif)}
+.also dt small{display:block;font:300 14px/1.4 var(--sans);color:var(--mut);margin-top:4px}
+.also dd{margin:0;font-size:14px;color:var(--mut);white-space:nowrap}
+.also dd.p{font:400 clamp(1.3rem,1.7vw,1.6rem)/1 var(--serif);color:var(--ink);min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
+
+/* words */
+.words{padding:var(--pad) 0;background:var(--porcelain)}
+.words .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:50px}
+.words .lead{grid-column:1/9}
+.words blockquote{margin:0}
+.words .lead blockquote p{font:400 clamp(2.1rem,4.6vw,4.5rem)/1.04 var(--serif);letter-spacing:-.015em;margin:28px 0 30px;text-wrap:balance}
+.words .lead blockquote p em{font-style:italic;color:var(--wine)}
+.words cite{font:400 14px/1.4 var(--sans);font-style:normal;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.words .score{grid-column:10/13;align-self:end;border-top:1px solid var(--ink);padding-top:18px;font-size:14px;color:var(--mut)}
+.words .score b{display:block;font:400 clamp(3.6rem,6vw,5.6rem)/1 var(--serif);color:var(--ink);letter-spacing:-.03em}
+.words .more{grid-column:1/13;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,6vw,100px);border-top:1px solid var(--line);padding-top:36px}
+.words .more p{font:400 clamp(1.35rem,1.9vw,1.75rem)/1.22 var(--serif);margin-bottom:18px}
+
+/* booking */
+.book{padding:var(--pad) 0;background:var(--blush)}
+.book .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.book .side{grid-column:1/6}
+.book h2{margin:26px 0 30px}
+.book .pol{list-style:none;margin:40px 0 0;padding:0}
+.book .pol li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+.book .pol b{font:400 22px/1.1 var(--serif);color:var(--ink)}
+.flow{grid-column:7/13;background:var(--porcelain);padding:clamp(22px,3vw,44px);min-height:560px;display:flex;flex-direction:column}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.steps li{border-top:2px solid var(--line);padding-top:10px;font:500 9.5px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);transition:border-color .5s,color .5s}
+.steps li.done{border-color:var(--ink);color:var(--ink)}
+.steps li.cur{border-color:var(--wine);color:var(--wine)}
+.flow h3{font-size:clamp(1.9rem,2.7vw,2.5rem);margin-bottom:6px}
+.flow .hint{font-size:14.5px;color:var(--mut);margin-bottom:18px}
+.flow .pane{flex:1}
+.svc{display:block;position:relative;cursor:pointer}
+.svc input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.svc span{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:13px 0;border-top:1px solid var(--line);align-items:baseline;transition:padding .45s var(--ease),background .3s}
+.svc b{font:400 21px/1.15 var(--serif)}
+.svc small{font-size:13.5px;color:var(--mut);grid-column:1}
+.svc em{font:400 21px/1 var(--serif);font-style:normal;grid-row:1;grid-column:2;font-variant-numeric:tabular-nums}
+.svc input:checked+span{background:var(--ink);color:var(--porcelain);padding-left:16px;padding-right:16px}
+.svc input:checked+span small{color:rgba(251,247,244,.7)}
+.svc input:focus-visible+span{outline:2px solid var(--wine);outline-offset:2px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.day{position:relative}
+.day input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.day span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;border:1px solid var(--line);font:500 9.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);transition:.25s}
+.day span b{font:400 21px/1 var(--serif);color:var(--ink);letter-spacing:0}
+.day input:checked+span{background:var(--wine);border-color:var(--wine);color:rgba(255,255,255,.8)}
+.day input:checked+span b{color:#fff}
+.day input:disabled+span{opacity:.34;text-decoration:line-through}
+.day input:disabled{cursor:not-allowed}
+.day input:focus-visible+span,.slot input:focus-visible+span{outline:2px solid var(--wine);outline-offset:2px}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
+.slot{position:relative}
+.slot input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.slot span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);font-size:15px;transition:.25s}
+.slot input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--porcelain)}
+.slot input:disabled+span{opacity:.34;text-decoration:line-through}
+.fld{display:block;margin-bottom:16px}
+.fld>span{display:block;font:500 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.fld input,.fld select{width:100%;min-height:50px;border:0;border-bottom:1px solid var(--ink);background:transparent;font:300 18px/1.2 var(--sans);color:var(--ink);padding:8px 0;border-radius:0}
+.fld input:focus,.fld select:focus{outline:0;border-bottom:2px solid var(--wine)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:18px}
+.note{font-size:14px;color:var(--mut);border-left:2px solid var(--wine);padding:2px 0 2px 14px;margin:6px 0 18px}
+.err{color:#9c1f2e;font-size:14.5px;min-height:1.5em;margin-top:10px}
+.recap{margin:8px 0 20px}
+.recap div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15.5px}
+.recap dt{font:500 10px/1.7 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+.recap dd{margin:0}
+.flow .acts{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:22px}
+.done .demo{background:var(--ink);color:var(--porcelain);padding:14px 18px;font-size:15px;margin:16px 0 8px}
+.done .demo b{font-weight:500}
+
+/* faq */
+.faq{padding:var(--pad) 0;background:var(--porcelain)}
+.faq .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.faq .h{grid-column:1/6}
+.faq h2{margin-top:26px;font-size:clamp(2.6rem,5.4vw,5.2rem)}
+.faq .qs{grid-column:7/13}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:400 clamp(1.35rem,1.8vw,1.7rem)/1.2 var(--serif);min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 26px/1 var(--sans);color:var(--wine);transition:transform .5s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 40px 24px 0;color:var(--mut);max-width:38em}
+
+/* footer */
+footer{background:var(--esp);color:var(--on-esp);padding:var(--pad) 0 calc(34px + env(safe-area-inset-bottom,0px));overflow:hidden}
+footer .cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:30px;padding-bottom:clamp(50px,8vw,110px)}
+footer .cta h2 em{color:var(--rose)}
+footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 24px;border-top:1px solid var(--line-esp);padding-top:34px;font-size:15px;color:var(--on-esp-mut)}
+footer h4{font:500 10px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--rose);margin:0 0 14px}
+footer .handle{font:italic 400 24px/1.1 var(--serif);color:var(--on-esp);user-select:all;display:block;margin-bottom:10px}
+footer .copy{background:none;border:1px solid var(--line-esp);color:var(--on-esp);font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;padding:0 16px;min-height:44px;border-radius:999px;cursor:pointer}
+footer .copy:hover{border-color:var(--rose);color:var(--rose)}
+.wordmark{font:italic 400 clamp(5rem,21.5vw,22rem)/.86 var(--serif);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(231,183,191,.42);white-space:nowrap;margin:clamp(40px,7vw,100px) 0 0 -.05em;user-select:none}
+footer .fine{font-size:12.5px;color:var(--on-esp-mut);margin-top:26px;opacity:.85}
+
+/* mobile bar */
+.mbar{display:none}
+
+@media (max-width:900px){
+  body{font-size:16px}
+  .nav ul{display:none}
+  .hero{padding-top:calc(68px + 26px)}
+  .hero .top{display:block}
+  .hero h1{font-size:clamp(3.3rem,16.4vw,5.6rem);margin:20px 0 24px}
+  .hero .stage3d{height:min(78vw,400px);margin:14px -6vw 0 -6vw}
+  .hero .side{display:none}
+  .tag span{font-size:11px;left:40px}.tag span::before{left:-32px;width:24px}
+  .tag.l span{right:40px}.tag.l span::before{right:-32px}
+  .tag.up span,.tag.dn span{left:0}.tag.up span::before,.tag.dn span::before{left:0;width:1px}.tag.dn span{top:40px}.tag.dn span::before{height:26px}
+  .tag b{font-size:16px}
+  .tag.hide-m{display:none}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div{padding:18px 12px 20px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .facts div:nth-child(odd){border-right:1px solid var(--line)}
+  .facts div:nth-child(even){padding-left:16px}
+  .facts div:nth-last-child(-n+2){border-bottom:0}
+  .one .wrap,.cfg .head,.cfg .body,.pick .wrap,.menu .head,.also,.words .wrap,.book .wrap,.faq .wrap{display:block}
+  .one figure{width:62%;margin-bottom:44px}
+  .cfg .head .lede,.menu .head .lede{margin-top:20px}
+  .cfg .stage3d{height:min(74vw,360px);top:calc(60px + env(safe-area-inset-top,0px));z-index:5;background:linear-gradient(var(--porcelain) 82%,rgba(251,247,244,0));margin:0 -10px}
+  .cfg .opts{margin-top:8px}
+  .pick .c{margin-top:60px}
+  .map{height:330vh}
+  .map .wrap{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding-top:calc(68px + 8px)}
+  .map .stage3d{order:-1;height:40vh;flex:0 0 auto;margin:0 -10px}
+  .map h2{margin:14px 0 16px;font-size:clamp(2.1rem,9vw,3rem)}
+  .map li{padding:11px 0;grid-template-columns:40px minmax(0,1fr)}
+  .map li span{font-size:14px}
+  .map .unit{top:6%;right:4%}
+  .work{height:auto;padding:var(--pad) 0}
+  .work .ss{position:static;height:auto;padding-top:0}
+  .track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-right:20px;gap:16px;scrollbar-width:none;padding-top:34px}
+  .track::-webkit-scrollbar{display:none}
+  .frame,.frame.wide{width:78vw;height:auto;scroll-snap-align:center}
+  .frame:nth-child(even){padding-top:0}
+  .frame:nth-child(even) .no{top:-.52em}
+  .frame .ph{flex:none;aspect-ratio:4/5}
+  .frame .ph img{left:0;width:100%;transform:none!important}
+  .frame.end{width:78vw;height:auto;aspect-ratio:4/5;scroll-snap-align:center}
+  .work .line{display:none}
+  .sets{grid-template-columns:1fr}
+  .set,.set:first-child,.set:last-child,.set.star+.set{padding:30px 0 34px;border-right:0;border-bottom:1px solid var(--line)}
+  .set.star{margin:0 -12px;padding:34px 22px 36px}
+  .also figure{margin-bottom:40px;width:78%}
+  .also dl div{grid-template-columns:minmax(0,1fr) auto}
+  .also dd:not(.p){display:none}
+  .words .score{margin:40px 0}
+  .words .more{grid-template-columns:1fr}
+  .flow{margin:44px -8px 0;min-height:0}
+  .faq .qs{margin-top:34px}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;align-items:center;justify-content:space-between;gap:12px;background:rgba(29,17,16,.94);color:var(--on-esp);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transform:translateY(110%);transition:transform .6s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar b{display:block;font:400 19px/1.1 var(--serif)}
+  .mbar span{font-size:12.5px;color:var(--on-esp-mut)}
+  .mbar .btn{min-height:46px;padding:0 22px;background:var(--on-esp);border-color:var(--on-esp);color:var(--esp)}
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:520px){
+  .days{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .slots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .result dl{gap:8px}
+  .recap div{grid-template-columns:86px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .film,.map,.work{height:auto}
+  .film .fs,.map .ms,.work .ss{position:relative;height:auto;min-height:100vh}
+  .film .knock,.film .hint,.film .fnote{display:none}
+  .film .shade{opacity:1!important}
+  .film .fcap{opacity:1;transform:none;position:relative;padding-top:58vh;padding-bottom:10vh;bottom:auto}
+  .map .wrap{padding-bottom:60px}
+  .map li{opacity:1}.map li span{max-height:none;margin-top:8px}
+  .work .ss{padding-bottom:40px}
+  .track{overflow-x:auto;transform:none!important;height:70vh}
+}
+</style>
+
+<nav class="nav" id="nav" aria-label="Main"><div class="wrap">
+ <a class="logo" href="#top">Soft <em>Focus</em></a>
+ <ul>
+  <li><a href="#set">Find your set</a></li>
+  <li><a href="#map">The visit</a></li>
+  <li><a href="#menu">Menu</a></li>
+  <li><a href="#faq">Questions</a></li>
+ </ul>
+ <a class="btn" href="#book">Book a chair</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div class="top">
+  <div class="copy">
+   <p class="eyebrow">Lash &amp; brow studio · Mount Pleasant, Vancouver</p>
+   <h1><span>Lashes that</span><span>look like <em>yours,</em></span><span>only rested.</span></h1>
+   <p class="lede">One artist, one chair. Classic, hybrid and volume sets mapped by hand to your own lash line, plus brow lamination and tint. Full sets from $145.</p>
+   <div class="cta"><a class="btn wine" href="#book">Book a chair <i>→</i></a><a class="link" href="#set">Find your set first</a></div>
+   <p class="rate"><b>4.9</b><span aria-hidden="true">★★★★★</span><span>from 214 clients since 2019</span><span class="sample">sample rating</span></p>
+  </div>
+  <div class="stage3d" id="heroStage">
+   <img class="still" src="assets/hero-still.webp" alt="A sculpted closed eyelid form carrying a full set of lash extensions, with fine gold isolation tweezers" width="1200" height="1000">
+   <canvas id="hero3d" tabindex="0" aria-label="3D lash set on a sculpted lid. Drag or use arrow keys to turn it."></canvas>
+   <div class="tag dn" data-a="tip"><i></i><span><b>CC curl</b>open, never surprised</span></div>
+   <div class="tag up hide-m" data-a="line"><i></i><span><b>One to one</b>an extension per natural lash</span></div>
+   <div class="tag hide-m" data-a="tw"><i></i><span><b>Isolation</b>placed lash by lash</span></div>
+   <div class="dragtip">Drag to turn</div>
+  </div>
+ </div>
+ <p class="side" aria-hidden="true">By appointment · Tue to Sat</p>
+ <div class="facts">
+  <div><b>$145</b><span>Classic full set, mapped to you</span></div>
+  <div><b>2 hours</b><span>in the chair, most clients nap</span></div>
+  <div><b>3 weeks</b><span>between refills, on average</span></div>
+  <div><b>48 hours</b><span>patch test before a first set</span></div>
+ </div>
+</div></header>
+
+<section class="film" id="film" aria-label="Film">
+ <div class="fs">
+  <img class="poster" src="assets/film-poster.webp" alt="" loading="lazy" decoding="async">
+  <video id="filmv" muted loop playsinline preload="none" poster="assets/film-poster.webp" data-hd="assets/film-hd.mp4" data-sd="assets/film-sd.mp4" aria-label="A closed eye in close-up, lashes resting on the cheek"></video>
+  <div class="knock" id="knock"><span id="kw">soft.</span></div>
+  <div class="shade" id="fshade"></div>
+  <p class="fnote" id="fnote">How it should feel</p>
+  <div class="fcap" id="fcap"><div class="wrap"><h2>Two hours with your <em>eyes closed.</em></h2><p>Warm blanket, low light, nothing to do. You lie back, the set goes on one lash at a time, and you wake up finished.</p></div></div>
+  <div class="hint" id="fhint">Scroll</div>
+ </div>
+</section>
+
+<section class="one" id="studio" aria-label="The studio"><div class="wrap">
+ <figure class="rv">
+  <div class="clip"><img src="assets/apply-poster.webp" alt="" loading="lazy" decoding="async"><video id="applyv" muted loop playsinline preload="none" poster="assets/apply-poster.webp" data-src="assets/apply.mp4" aria-label="An extension being placed on a single natural lash with tweezers"></video></div>
+  <figcaption>Isolation, up close: one natural lash separated, one extension placed. Stock footage.</figcaption>
+ </figure>
+ <div class="say rv">
+  <p class="eyebrow">One artist, one chair</p>
+  <p class="big">Nobody is double booked here. Mara maps every set by hand before a single lash goes on, and she will talk you <em>out</em> of volume if classic suits you better.</p>
+  <div class="sig"><div><b>Mara Okafor</b>Owner and only artist</div><div><b>Since 2019</b>214–2633 Main Street</div></div>
+ </div>
+</div></section>
+
+<section class="cfg" id="set" aria-label="Find your set"><div class="wrap">
+ <div class="head rv"><div><p class="eyebrow">Find your set</p><h2>Build it lash <em>by lash.</em></h2></div>
+  <p class="lede">Pick a style, a curl and a length map. The set redraws live, about 460 individual lashes, and your choice carries into the booking.</p></div>
+ <div class="body">
+  <div class="stage3d" id="cfgStage">
+   <span class="now" id="cfgLive">Hybrid · CC · Natural</span>
+   <img class="still" src="assets/cfg-still.webp" alt="A hybrid lash set on a sculpted lid form" loading="lazy" decoding="async" width="1200" height="1000">
+   <canvas id="cfg3d" tabindex="0" aria-label="Live 3D preview of your lash set. Drag or use arrow keys to turn it."></canvas>
+   <div class="dragtip">Drag to turn</div>
+  </div>
+  <div class="opts">
+   <fieldset class="grp"><legend>Style <output id="lStyle">Hybrid</output></legend><div class="row" id="oStyle"></div><p class="why" id="wStyle"></p></fieldset>
+   <fieldset class="grp"><legend>Curl <output id="lCurl">CC</output></legend><div class="row" id="oCurl"></div><p class="why" id="wCurl"></p></fieldset>
+   <fieldset class="grp"><legend>Length map <output id="lMap">Natural</output></legend><div class="row" id="oMap"></div><p class="why" id="wMap"></p></fieldset>
+   <div class="result" aria-live="polite">
+    <p class="eyebrow">Your set</p>
+    <h3 id="rName" style="margin-top:18px">Hybrid Full Set</h3>
+    <dl><div><dt>In the chair</dt><dd id="rTime">2 h 15</dd></div><div><dt>Refill every</dt><dd id="rRefill">3 wk</dd></div><div><dt>Full set</dt><dd id="rPrice">$185</dd></div></dl>
+    <a class="btn wine" href="#book" id="bookSet">Book this set <i>→</i></a>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="pick" id="quiz" aria-label="Which set suits you"><div class="wrap">
+ <div class="q rv">
+  <p class="eyebrow">Not sure yet</p>
+  <h2>Three questions, <em>one answer.</em></h2>
+  <div class="quiz" id="quizBox" aria-live="polite"></div>
+ </div>
+ <div class="c rv">
+  <div class="cmp" id="cmp">
+   <img src="assets/cmp-natural.webp" alt="Close-up of a closed eye with natural, untreated lashes" loading="lazy" decoding="async" width="1400" height="1050">
+   <img class="top" src="assets/cmp-set.webp" alt="Close-up of a closed eye with a full lash set being brushed out with a spoolie" loading="lazy" decoding="async" width="1400" height="1050">
+   <div class="bar"></div>
+   <span class="lab a">Natural lash line</span><span class="lab b">A finished set</span>
+   <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="Compare a natural lash line with a finished set">
+  </div>
+  <p class="cap">Drag to compare. These are stock photographs of two different people, shown to illustrate the difference in density. They are not before and after photos of a client.</p>
+ </div>
+</div></section>
+
+<section class="map dk" id="map" aria-label="The patch test and the map">
+ <div class="ms"><div class="wrap">
+  <div class="txt">
+   <p class="eyebrow">Before the first lash</p>
+   <h2>The patch test <em>and the map.</em></h2>
+   <ol id="mapSteps">
+    <li class="on"><i>01</i><b>Patch test, 48 hours before</b><span>A few lashes on the outer corner with the same adhesive. No itching, no redness, and we go ahead with the full set.</span></li>
+    <li><i>02</i><b>The map</b><span>Lengths are written along your lash line in millimetres, shortest at the inner corner. <em id="mapNote" style="font-style:normal;color:var(--rose)">Natural map, 8 to 12 mm.</em></span></li>
+    <li><i>03</i><b>Placement</b><span>One natural lash is isolated, one extension goes on, a millimetre from the skin. Inner corner to outer, about ninety times per eye.</span></li>
+   </ol>
+  </div>
+  <div class="stage3d" id="mapStage">
+   <img class="still" src="assets/map-still.webp" alt="A sculpted lid form with millimetre lengths marked along the lash line" loading="lazy" decoding="async" width="1200" height="1000">
+   <canvas id="map3d" aria-label="3D lash map: lengths in millimetres, then lashes placed one by one as you scroll"></canvas>
+   <div class="mm" aria-hidden="true"></div>
+   <p class="unit">Lengths in mm<b id="mapName">Natural map</b></p>
+  </div>
+ </div><div class="mbar" aria-hidden="true"><i id="mapBar"></i></div></div>
+</section>
+
+<section class="work" id="work" aria-label="Close work">
+ <div class="ss">
+  <div class="wrap head"><div><p class="eyebrow">Inside the two hours</p><h2>Close <em>work.</em></h2></div><p class="count"><b id="sn">01</b>/ 07</p></div>
+  <div class="track" id="track">
+   <article class="frame"><span class="no" aria-hidden="true">01</span><div class="ph"><img src="assets/g-isolate.webp" alt="Gloved hands placing a lash extension with fine tweezers while the client rests with gel pads under her eyes" loading="lazy" decoding="async"></div><h3>Isolation</h3><p>Each natural lash is separated before anything is attached to it.</p></article>
+   <article class="frame"><span class="no" aria-hidden="true">02</span><div class="ph"><img src="assets/g-lashline.webp" alt="Macro photograph of a closed eye and bare lash line" loading="lazy" decoding="async"></div><h3>The lash line</h3><p>Where every set starts: clean, dry and free of mascara.</p></article>
+   <article class="frame wide"><span class="no" aria-hidden="true">03</span><div class="ph"><img src="assets/g-tools.webp" alt="Tweezers and a lash wand on a brass tray" loading="lazy" decoding="async"></div><h3>The tray</h3><p>Tweezers are cleaned and sterilised between every client. Wands are single use.</p></article>
+   <article class="frame"><span class="no" aria-hidden="true">04</span><div class="ph"><img src="assets/g-chair.webp" alt="A lash artist working on a client lying on a treatment bed" loading="lazy" decoding="async"></div><h3>The chair</h3><p>Gel pads down, eyes closed, neck supported. Most people sleep.</p></article>
+   <article class="frame"><span class="no" aria-hidden="true">05</span><div class="ph"><img src="assets/g-brow.webp" alt="A brow being brushed upward with a spoolie" loading="lazy" decoding="async"></div><h3>Brows</h3><p>Brushed up, mapped to your bone structure, then laminated or tinted.</p></article>
+   <article class="frame"><span class="no" aria-hidden="true">06</span><div class="ph"><img src="assets/g-rest.webp" alt="A woman looking down, her lashes resting against her cheek" loading="lazy" decoding="async"></div><h3>The first look down</h3><p>Rested is the brief. If people ask whether you slept well, it worked.</p></article>
+   <article class="frame end"><p class="eyebrow" style="color:rgba(255,255,255,.75);margin-bottom:26px">Your turn</p><h3>The chair is <em>free on Thursday.</em></h3><a class="btn light" href="#book">Book a chair <i>→</i></a></article>
+  </div>
+  <div class="wrap"><div class="line"><i id="sbar"></i></div></div>
+ </div>
+</section>
+
+<section class="menu" id="menu" aria-label="Menu"><div class="wrap">
+ <div class="head rv"><div><p class="eyebrow">The menu</p><h2>Three sets, <em>one standard.</em></h2></div>
+  <p class="lede">Every full set includes the map, a lash bath and an aftercare kit. Prices are in Canadian dollars. GST is added at checkout.</p></div>
+ <div class="sets rv">
+  <article class="set"><p class="k"><span>One to one</span><span>2 h</span></p><h3>Classic</h3><p class="pr"><sup>$</sup>145</p>
+   <ul><li>One extension on each natural lash</li><li>Reads as mascara, on a good day</li><li>Refill at 3 weeks, $65</li><li>Best for a first set</li></ul>
+   <a class="btn ghost" href="#book" data-svc="classic">Book Classic <i>→</i></a></article>
+  <article class="set star"><p class="k"><span>Most booked</span><span>2 h 15</span></p><h3>Hybrid</h3><p class="pr"><sup>$</sup>185</p>
+   <ul><li>Classic lashes mixed with handmade fans</li><li>Fuller, still soft at the root</li><li>Refill at 3 weeks, $80</li><li>Wispy finish on request, +$20</li></ul>
+   <a class="btn" href="#book" data-svc="hybrid">Book Hybrid <i>→</i></a></article>
+  <article class="set"><p class="k"><span>Handmade fans</span><span>2 h 30</span></p><h3>Volume</h3><p class="pr"><sup>$</sup>225</p>
+   <ul><li>Fans of four to five fine lashes</li><li>Dense, dark and feather light</li><li>Refill at 2 to 3 weeks, $95</li><li>Best for sparse natural lashes</li></ul>
+   <a class="btn ghost" href="#book" data-svc="volume">Book Volume <i>→</i></a></article>
+ </div>
+ <div class="also">
+  <figure class="rv"><div class="ph"><img src="assets/brows.webp" alt="A brow being brushed into shape with a spoolie" loading="lazy" decoding="async" width="1600" height="2062"></div><figcaption class="cap">Brows are brushed up and mapped before any product goes on. Stock photograph.</figcaption></figure>
+  <div class="list rv">
+   <p class="eyebrow">Brows and the rest</p>
+   <h3>And for the <em>frame.</em></h3>
+   <dl>
+    <div><dt>Brow lamination and tint<small>Set upward, tinted to match. Lasts six weeks.</small></dt><dd>50 min</dd><dd class="p">$95</dd></div>
+    <div><dt>Brow shape and tint<small>Mapped, waxed, tweezed and tinted.</small></dt><dd>30 min</dd><dd class="p">$48</dd></div>
+    <div><dt>Lash lift and tint<small>Your own lashes, curled and darkened.</small></dt><dd>60 min</dd><dd class="p">$95</dd></div>
+    <div><dt>Soft powder brows<small>Semi-permanent shading. Touch-up at six weeks included.</small></dt><dd>2 h 30</dd><dd class="p">$520</dd></div>
+    <div><dt>Lash removal<small>Free if we placed them and you are rebooking.</small></dt><dd>20 min</dd><dd class="p">$30</dd></div>
+   </dl>
+  </div>
+ </div>
+</div></section>
+
+<section class="words" aria-label="Reviews"><div class="wrap">
+ <div class="lead rv">
+  <p class="eyebrow">Kind words</p>
+  <blockquote><p>“My sister asked if I had started sleeping eight hours. <em>Nobody guessed lashes.</em>”</p><cite>Priya S., classic set, Kitsilano <span class="sample">sample review</span></cite></blockquote>
+ </div>
+ <div class="score rv"><b>4.9</b>average from 214 clients <span class="sample" style="margin-left:8px">sample</span></div>
+ <div class="more rv">
+  <blockquote><p>“Mara talked me out of volume and into classic. She was right. Retention at three weeks was still tidy.”</p><cite>Jordan T., Mount Pleasant <span class="sample">sample review</span></cite></blockquote>
+  <blockquote><p>“The patch test felt fussy until I remembered my last salon never did one. I trust this studio with my eyes.”</p><cite>Hannah W., Fairview <span class="sample">sample review</span></cite></blockquote>
+ </div>
+</div></section>
+
+<section class="book" id="book" aria-label="Book a chair"><div class="wrap">
+ <div class="side rv">
+  <p class="eyebrow">Reserve</p>
+  <h2>Book <em>a chair.</em></h2>
+  <p class="lede">Four short steps. You will see the full policy before anything is confirmed.</p>
+  <ul class="pol">
+   <li><b>$40</b><span>deposit holds your time and comes off the total on the day.</span></li>
+   <li><b>48 h</b><span>to reschedule free of charge, as often as you need.</span></li>
+   <li><b>Patch</b><span>test for new clients, at least 48 hours before a first set. It is free and takes ten minutes.</span></li>
+   <li><b>15 min</b><span>late and we may need to shorten the set so the next client is not kept waiting.</span></li>
+  </ul>
+ </div>
+ <div class="flow rv" id="flow">
+  <ol class="steps" id="steps"><li>Service</li><li>Date &amp; time</li><li>About you</li><li>Confirm</li></ol>
+  <div class="pane" id="pane"></div>
+ </div>
+</div></section>
+
+<section class="faq" id="faq" aria-label="Questions"><div class="wrap">
+ <div class="h rv"><p class="eyebrow">Asked often</p><h2>Before you <em>lie back.</em></h2></div>
+ <div class="qs rv">
+  <details open><summary>Does it hurt, and will it damage my natural lashes?</summary><p>No to both when it is done properly. Each extension is attached to one natural lash, a millimetre from the skin, at a weight that lash can carry. Damage comes from extensions glued to several lashes at once or sets that are too heavy, which is exactly what the map prevents.</p></details>
+  <details><summary>Why do I need a patch test?</summary><p>Lash adhesive is cyanoacrylate based and a small number of people react to it. A few lashes on the outer corner 48 hours ahead tells us before your whole lash line is involved. It is free.</p></details>
+  <details><summary>How long does a set last?</summary><p>Extensions shed with your natural lashes, a few each day. Most clients come back at three weeks for a refill and need a fresh full set two or three times a year.</p></details>
+  <details><summary>Can I wear mascara, swim or work out?</summary><p>Keep them dry for the first 24 hours. After that, swim and train as usual. Skip mascara and oil-based removers on the extensions and wash them daily with the lash bath in your kit.</p></details>
+  <details><summary>What if I have sensitive eyes or wear contacts?</summary><p>Tell us when you book. We use a low-fume adhesive, keep a fan running, and ask you to take contacts out for the appointment.</p></details>
+  <details><summary>How do powder brows heal?</summary><p>They look darker for the first week, flake lightly in the second and settle about 40 percent softer by week four. The touch-up at six weeks is included.</p></details>
+ </div>
+</div></section>
+
+<footer class="dk"><div class="wrap">
+ <div class="cta"><h2>Wake up <em>ready.</em></h2><a class="btn light" href="#book">Book a chair <i>→</i></a></div>
+ <div class="cols">
+  <div><h4>Studio</h4>214–2633 Main Street<br>Mount Pleasant, Vancouver, BC<br>Second floor, buzz 214</div>
+  <div><h4>Hours</h4>Tuesday to Friday, 10 am to 7 pm<br>Saturday, 9 am to 4 pm<br>Sunday and Monday, closed</div>
+  <div><h4>Clients travel from</h4>Mount Pleasant, Kitsilano, Fairview, Riley Park, East Van, Burnaby and the North Shore</div>
+  <div><h4>Instagram</h4><span class="handle" id="handle">@softfocus.van</span><button class="copy" type="button" id="copyHandle">Copy handle</button></div>
+ </div>
+ <div class="wordmark" aria-hidden="true">Soft Focus</div>
+ <p class="fine">Demo concept site. Fictional business. Photos and video: Pexels. Ratings, reviews and availability are samples, and no booking is sent from this page.</p>
+</div></footer>
+
+<div class="mbar" id="mbar"><div><b id="mbName">Hybrid Full Set</b><span id="mbMeta">$185 · 2 h 15</span></div><a class="btn" href="#book">Book</a></div>
+
+<script>
+window.__sf={cfg:{style:'hybrid',curl:'CC',map:'natural'},mapP:0};
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+/* in-page links scroll by script, so they work under any host base URL */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+/* reveals: hide only what is confirmed below the fold, so content shows even if observers never fire */
+if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ $$('.rv').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.92)el.classList.add('pre');io.observe(el)})}
+
+/* ---------- scroll-driven set pieces (native scroll, eased in one rAF loop) ---------- */
+const film=$('#film'),kw=$('#kw'),knock=$('#knock'),fcap=$('#fcap'),fshade=$('#fshade'),fhint=$('#fhint'),fnote=$('#fnote'),filmv=$('#filmv');
+const work=$('#work'),track=$('#track'),sbar=$('#sbar'),sn=$('#sn'),frames=$$('.frame'),nav=$('#nav'),mbar=$('#mbar'),bookSec=$('#book');
+const mapSec=$('#map'),mapSteps=$$('#mapSteps li'),mapBar=$('#mapBar'),foot=document.querySelector('footer');
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
+let fp=0,gp=0,mstep=-1;
+function tick(){
+ const desk=innerWidth>900;
+ if(!reduce){fp+=(prog(film)-fp)*.14;
+  const z=Math.pow(Math.min(1,fp/.6),2.7);kw.style.transform='scale('+(1+z*60).toFixed(3)+')';
+  knock.style.opacity=fp<.46?1:Math.max(0,1-(fp-.46)/.14);fshade.style.opacity=clamp((fp-.56)/.16);fcap.classList.toggle('on',fp>.66);
+  fhint.style.opacity=fnote.style.opacity=Math.max(0,1-fp*7)}
+ if(desk&&!reduce){gp+=(prog(work)-gp)*.12;const max=track.scrollWidth-innerWidth;track.style.transform='translate3d('+(-gp*max).toFixed(1)+'px,0,0)';sbar.style.width=(gp*100).toFixed(2)+'%';sn.textContent='0'+Math.min(7,1+Math.floor(gp*6.99));
+  frames.forEach(f=>{const im=f.querySelector('.ph img');if(!im)return;const b=f.getBoundingClientRect(),c=(b.left+b.width/2)/innerWidth-.5;im.style.transform='translate3d('+(c*-6).toFixed(2)+'%,0,0)'})}
+ /* the map: scroll position drives the 3D scene and the three steps */
+ const mp=reduce?1:prog(mapSec);window.__sf.mapP=mp;mapBar.style.width=(mp*100).toFixed(1)+'%';
+ const st=mp<.3?0:mp<.6?1:2;if(st!==mstep&&!reduce){mstep=st;mapSteps.forEach((l,i)=>l.classList.toggle('on',i===st))}
+ /* nav: solid after the hero, light text over dark sections */
+ let dark=false;for(const s of [mapSec,foot]){const r=s.getBoundingClientRect();if(r.top<44&&r.bottom>44){dark=true;break}}
+ const fr=film.getBoundingClientRect();if(fr.top<44&&fr.bottom>44&&(fp>.5||reduce))dark=true;
+ nav.classList.toggle('dark',dark);nav.classList.toggle('solid',!dark&&scrollY>30&&!(fr.top<44&&fr.bottom>44));
+ const br=bookSec.getBoundingClientRect();mbar.classList.toggle('show',scrollY>innerHeight*.7&&!(br.top<innerHeight*.8&&br.bottom>0)&&!(foot.getBoundingClientRect().top<innerHeight));
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+/* film video: phones get the small file; play only while on screen */
+filmv.src=(innerWidth<=900?filmv.dataset.sd:filmv.dataset.hd);
+new IntersectionObserver(e=>{e[0].isIntersecting&&!reduce?filmv.play().catch(()=>{}):filmv.pause()},{rootMargin:'200px'}).observe(film);
+const applyv=$('#applyv');new IntersectionObserver(e=>{if(e[0].isIntersecting&&!reduce){if(!applyv.src)applyv.src=applyv.dataset.src;applyv.play().catch(()=>{})}else applyv.pause()},{rootMargin:'200px'}).observe(applyv);
+track.setAttribute('tabindex','0');track.setAttribute('aria-label','Photo gallery, scroll sideways');track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(innerWidth>900&&!reduce)scrollBy({top:(e.key==='ArrowRight'?1:-1)*innerHeight*.55,behavior:'smooth'});else track.scrollBy({left:(e.key==='ArrowRight'?1:-1)*innerWidth*.8,behavior:'smooth'})}});
+
+/* ---------- configurator ---------- */
+const STY={classic:['Classic','One extension on every natural lash. The quietest set: it reads as very good mascara.','Classic Full Set',145,'2 h','3 wk',65],
+ hybrid:['Hybrid','Classic lashes mixed with handmade fans on every other lash. Fuller, still soft at the root.','Hybrid Full Set',185,'2 h 15','3 wk',80],
+ volume:['Volume','A fan of four or five fine lashes on each natural lash. Dense, dark and very light.','Volume Full Set',225,'2 h 30','2–3 wk',95],
+ wispy:['Wispy','Fine fans with longer closed spikes standing proud. Textured, a little undone.','Wispy Hybrid Set',205,'2 h 30','3 wk',90]};
+const CUR={C:['C','A soft lift, the closest to a natural lash.'],CC:['CC','The studio standard: opens the eye without looking surprised.'],D:['D','A full curl that lifts straight or downward-growing lashes.']};
+const MAP={natural:['Natural','Follows your own lash line, longest just past the centre. 8 to 12 mm.','8 to 12 mm'],doll:['Doll','Longest at the centre, which opens and rounds the eye. 8 to 13 mm.','8 to 13 mm'],cat:['Cat eye','Lengthens toward the outer corner for a lifted, elongated look. 8 to 13 mm.','8 to 13 mm']};
+const cfg=window.__sf.cfg;
+function opts(host,name,map){host.innerHTML=Object.entries(map).map(([k,v])=>'<label class="opt"><input type="radio" name="'+name+'" id="'+name+'-'+k+'" value="'+k+'"'+(cfg[name]===k?' checked':'')+'><span>'+v[0]+'</span></label>').join('');
+ host.addEventListener('change',e=>{cfg[name]=e.target.value;sync(true)})}
+opts($('#oStyle'),'style',STY);opts($('#oCurl'),'curl',CUR);opts($('#oMap'),'map',MAP);
+function sync(push){const s=STY[cfg.style];
+ $('#lStyle').textContent=s[0];$('#lCurl').textContent=CUR[cfg.curl][0];$('#lMap').textContent=MAP[cfg.map][0];
+ $('#wStyle').textContent=s[1];$('#wCurl').textContent=CUR[cfg.curl][1];$('#wMap').textContent=MAP[cfg.map][1];
+ $('#rName').textContent=s[2];$('#rTime').textContent=s[4];$('#rRefill').textContent=s[5];$('#rPrice').textContent='$'+s[3];
+ $('#cfgLive').textContent=s[0]+' · '+CUR[cfg.curl][0]+' · '+MAP[cfg.map][0];
+ $('#mapNote').textContent=MAP[cfg.map][0]+' map, '+MAP[cfg.map][2]+'.';$('#mapName').textContent=MAP[cfg.map][0]+' map';
+ $('#mbName').textContent=s[2];$('#mbMeta').textContent='$'+s[3]+' · '+s[4];
+ $$('#oStyle input,#oCurl input,#oMap input').forEach(i=>i.checked=cfg[i.name]===i.value);
+ if(push)dispatchEvent(new CustomEvent('sf:config',{detail:{...cfg}}));
+ if(typeof render==='function'&&state.step===0){if(push)state.svc='set';render()}}
+$('#bookSet').addEventListener('click',()=>{state.svc='set';state.step=0;render()});
+$$('[data-svc]').forEach(b=>b.addEventListener('click',()=>{cfg.style=b.dataset.svc;sync(true);state.svc='set';state.step=0;render()}));
+
+/* ---------- quiz ---------- */
+const QS=[['How much makeup do you wear on a normal day?',[['Almost none',{classic:2}],['A little, every day',{hybrid:2,wispy:1}],['A full face, and I enjoy it',{volume:2,wispy:1}]]],
+ ['Your natural lashes are',[['Fine or sparse',{volume:2,hybrid:1}],['Somewhere in the middle',{hybrid:2,classic:1}],['Thick, but short or straight',{classic:2,wispy:1}]]],
+ ['What should people notice first?',[['Nothing. Just that I look rested',{classic:3}],['My eyes',{hybrid:2,wispy:2}],['The lashes',{volume:3}]]]];
+const QOUT={classic:['C','natural','You want to look like yourself after a good night. Classic in a soft C curl does exactly that.'],hybrid:['CC','natural','A little fuller than classic and still soft. Hybrid in the studio CC curl is the set most clients settle on.'],volume:['CC','doll','You like them seen. Volume fans on a doll map give density without weight.'],wispy:['CC','cat','Texture over uniformity. A wispy set on a cat-eye map looks undone on purpose.']};
+const quiz=$('#quizBox');let qi=0,score={};
+function drawQuiz(){if(qi<QS.length){const q=QS[qi];quiz.innerHTML='<div class="quiz"><p class="step"><span>Question '+(qi+1)+' of 3</span><span>'+['○ ○ ○','● ○ ○','● ● ○'][qi]+'</span></p><h3>'+q[0]+'</h3>'+q[1].map((a,i)=>'<button class="ans" type="button" id="quiz-a'+i+'" data-i="'+i+'">'+a[0]+'</button>').join('')+'</div>'}
+ else{const best=Object.keys(STY).sort((a,b)=>(score[b]||0)-(score[a]||0))[0],o=QOUT[best],s=STY[best];
+  quiz.innerHTML='<div class="quiz out"><p class="step"><span>Your match</span><span>● ● ●</span></p><h3 style="font-size:clamp(2.2rem,3.6vw,3.4rem)"><em>'+s[2]+'</em></h3><p>'+o[2]+' From $'+s[3]+', '+s[4]+' in the chair.</p><div class="acts"><button class="btn wine" type="button" id="quizSee">See it in 3D <i>→</i></button><button class="link" type="button" id="quizAgain">Start again</button></div></div>';
+  $('#quizSee').addEventListener('click',()=>{cfg.style=best;cfg.curl=o[0];cfg.map=o[1];sync(true);$('#set').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+  $('#quizAgain').addEventListener('click',()=>{qi=0;score={};drawQuiz();$('#quiz-a0').focus()})}}
+quiz.classList.remove('quiz');
+quiz.addEventListener('click',e=>{const b=e.target.closest('.ans');if(!b)return;const add=QS[qi][1][+b.dataset.i][1];for(const k in add)score[k]=(score[k]||0)+add[k];qi++;drawQuiz();const f=quiz.querySelector('.ans,#quizSee');f&&f.focus({preventScroll:true})});
+drawQuiz();
+/* compare slider: a native range input drives the clip, so drag, touch and arrow keys all work */
+const cmp=$('#cmp'),cr=$('#cmpRange');cr.addEventListener('input',()=>cmp.style.setProperty('--p',cr.value+'%'));
+
+/* ---------- booking flow ---------- */
+const OTHER={lamination:['Brow lamination and tint',95,'50 min'],lift:['Lash lift and tint',95,'60 min'],refill:['Refill, any set',80,'60 to 75 min'],powder:['Soft powder brows',520,'2 h 30']};
+const state={step:0,svc:'set',day:null,time:null,client:'new',name:'',email:'',err:''};
+const DAYS=(()=>{const out=[],d=new Date();d.setHours(12,0,0,0);for(let i=3;out.length<14;i++){const x=new Date(d);x.setDate(d.getDate()+i);const wd=x.getDay();if(wd===0||wd===1)continue;out.push({k:x.toISOString().slice(0,10),d:x,off:i,full:out.length%5===2||out.length===0})}return out})();
+const TIMES=['10:00 am','12:30 pm','3:00 pm','5:30 pm'];
+const fmt=d=>d.toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'});
+const svcInfo=()=>{if(state.svc==='set'){const s=STY[cfg.style];return{name:s[2],price:s[3],time:s[4],detail:CUR[cfg.curl][0]+' curl, '+MAP[cfg.map][0].toLowerCase()+' map',set:true}}const o=OTHER[state.svc];return{name:o[0],price:o[1],time:o[2],detail:'',set:false}};
+const pane=$('#pane'),stepEls=$$('#steps li');
+function render(){stepEls.forEach((l,i)=>{l.classList.toggle('cur',i===state.step);l.classList.toggle('done',i<state.step||state.step>3)});const s=svcInfo();let h='';
+ if(state.step===0){h='<h3>What are we doing?</h3><p class="hint">Your set from the builder is selected. Change it there, or pick something else.</p>'
+  +'<label class="svc"><input type="radio" name="svc" id="svc-set" value="set"'+(state.svc==='set'?' checked':'')+'><span><b>'+STY[cfg.style][2]+'</b><em>$'+STY[cfg.style][3]+'</em><small>'+CUR[cfg.curl][0]+' curl, '+MAP[cfg.map][0].toLowerCase()+' map · '+STY[cfg.style][4]+'</small></span></label>'
+  +Object.entries(OTHER).map(([k,v])=>'<label class="svc"><input type="radio" name="svc" id="svc-'+k+'" value="'+k+'"'+(state.svc===k?' checked':'')+'><span><b>'+v[0]+'</b><em>$'+v[1]+'</em><small>'+v[2]+'</small></span></label>').join('')
+  +'<div class="acts"><span></span><button class="btn" type="button" id="next">Choose a time <i>→</i></button></div>'}
+ else if(state.step===1){h='<h3>Pick a day and a time.</h3><p class="hint">'+s.name+', '+s.time+'. <span class="sample">sample availability</span></p><div class="days" role="group" aria-label="Day">'
+  +DAYS.map(d=>'<label class="day"><input type="radio" name="day" id="day-'+d.k+'" value="'+d.k+'"'+(d.full?' disabled':'')+(state.day===d.k?' checked':'')+'><span>'+d.d.toLocaleDateString('en-CA',{weekday:'short'})+'<b>'+d.d.getDate()+'</b></span></label>').join('')+'</div>'
+  +'<div class="slots" role="group" aria-label="Time">'+TIMES.map((t,i)=>{const dn=DAYS.findIndex(d=>d.k===state.day),taken=dn>=0&&(dn+i)%3===1;return '<label class="slot"><input type="radio" name="time" id="time-'+i+'" value="'+t+'"'+(taken||dn<0?' disabled':'')+(state.time===t&&!taken?' checked':'')+'><span>'+t+'</span></label>'}).join('')+'</div>'
+  +'<p class="err" role="alert">'+state.err+'</p><div class="acts"><button class="link" type="button" id="back">Back</button><button class="btn" type="button" id="next">About you <i>→</i></button></div>'}
+ else if(state.step===2){const d=DAYS.find(x=>x.k===state.day),pt=new Date(d.d);pt.setDate(pt.getDate()-2);
+  h='<h3>A little about you.</h3><p class="hint">'+fmt(d.d)+' at '+state.time+'.</p>'
+  +'<div class="seg" role="group" aria-label="Client type"><label class="slot"><input type="radio" name="client" id="client-new" value="new"'+(state.client==='new'?' checked':'')+'><span>New client</span></label><label class="slot"><input type="radio" name="client" id="client-ret" value="ret"'+(state.client==='ret'?' checked':'')+'><span>Returning</span></label></div>'
+  +(state.client==='new'&&(s.set||state.svc==='lift'||state.svc==='lamination')?'<p class="note">New clients need a free patch test by <b>'+fmt(pt)+'</b>, 48 hours before. We will offer you a ten minute slot when we confirm.</p>':'')
+  +'<label class="fld" for="bk-name"><span>Full name</span><input id="bk-name" autocomplete="name" value="'+state.name.replace(/"/g,'&quot;')+'"></label>'
+  +'<label class="fld" for="bk-email"><span>Email</span><input id="bk-email" type="email" autocomplete="email" inputmode="email" value="'+state.email.replace(/"/g,'&quot;')+'"></label>'
+  +'<p class="err" role="alert">'+state.err+'</p><div class="acts"><button class="link" type="button" id="back">Back</button><button class="btn" type="button" id="next">Review <i>→</i></button></div>'}
+ else if(state.step===3){const d=DAYS.find(x=>x.k===state.day);
+  h='<h3>Check it over.</h3><p class="hint">Nothing is charged on this demo.</p><dl class="recap"><div><dt>Service</dt><dd>'+s.name+(s.detail?'<br><small style="color:var(--mut)">'+s.detail+'</small>':'')+'</dd></div><div><dt>When</dt><dd>'+fmt(d.d)+', '+state.time+' · '+s.time+'</dd></div><div><dt>Client</dt><dd>'+esc(state.name)+', '+(state.client==='new'?'new client, patch test first':'returning client')+'</dd></div><div><dt>Total</dt><dd>$'+s.price+' + GST · $40 deposit today, $'+(s.price-40)+' on the day</dd></div><div><dt>Policy</dt><dd>Free reschedule up to 48 hours before. Later changes forfeit the deposit.</dd></div></dl>'
+  +'<div class="acts"><button class="link" type="button" id="back">Back</button><button class="btn wine" type="button" id="next">Request this chair <i>→</i></button></div>'}
+ else{const d=DAYS.find(x=>x.k===state.day);
+  h='<div class="done"><p class="eyebrow">Demo confirmation</p><h3 style="margin-top:18px">That is how it <em>would look.</em></h3><p class="demo"><b>This is a demo site.</b> Nothing was sent, no time is held and no payment was taken.</p><dl class="recap"><div><dt>Service</dt><dd>'+s.name+'</dd></div><div><dt>When</dt><dd>'+fmt(d.d)+', '+state.time+'</dd></div><div><dt>Name</dt><dd>'+esc(state.name)+'</dd></div><div><dt>Deposit</dt><dd>$40 of $'+s.price+'</dd></div></dl><p class="hint">On a live site you would now pay the deposit and get a confirmation by email'+(state.client==='new'?', with patch test times':'')+'.</p><div class="acts"><span></span><button class="link" type="button" id="again">Start again</button></div></div>'}
+ state.err='';pane.innerHTML=h}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+pane.addEventListener('change',e=>{const t=e.target;if(t.name==='svc')state.svc=t.value;if(t.name==='day'){state.day=t.value;state.time=null;render();const el=document.getElementById('day-'+t.value);el&&el.focus({preventScroll:true})}if(t.name==='time')state.time=t.value;if(t.name==='client'){keep();state.client=t.value;render();const el=document.getElementById('client-'+t.value);el&&el.focus({preventScroll:true})}});
+function keep(){const n=$('#bk-name'),m=$('#bk-email');if(n)state.name=n.value.trim();if(m)state.email=m.value.trim()}
+pane.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='back'){keep();state.step--;render();focusPane();return}
+ if(b.id==='again'){Object.assign(state,{step:0,day:null,time:null,name:'',email:''});render();focusPane();return}
+ if(b.id!=='next')return;
+ if(state.step===1){if(!state.day){state.err='Choose a day to see the open times.';render();return}if(!state.time){state.err='Choose one of the open times.';render();return}}
+ if(state.step===2){keep();if(state.name.length<2){state.err='Please add your name so we know who is coming.';render();$('#bk-name').focus();return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email)){state.err='That email does not look right. Check for a missing @ or dot.';render();$('#bk-email').focus();return}}
+ state.step++;render();focusPane()});
+function focusPane(){const r=$('#flow').getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)scrollTo({top:scrollY+r.top-90,behavior:reduce?'auto':'smooth'});const h=pane.querySelector('h3');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
+sync(false);render();
+
+/* copy the Instagram handle */
+$('#copyHandle').addEventListener('click',e=>{const b=e.currentTarget,t=$('#handle');const ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy handle',1600)};
+ const sel=()=>{const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'};
+ try{navigator.clipboard.writeText(t.textContent).then(ok,sel)}catch(_){sel()}});
+})();
+</script>
+<script type="module" src="assets/app3d.js"></script>
+</body>
+</html>

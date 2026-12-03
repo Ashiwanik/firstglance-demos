@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Long Table Grazing Co.</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout concept: everything runs long and low like the table itself. A foot ruler is the recurring hairline;
+   type is a large old-style serif set left; the page is brie cream with one fig-dark interlude. */
+:root{
+  color-scheme:light;
+  --brie:#F3ECDD; --rind:#FAF6EC; --ink:#2A1424; --mut:#6C5862; --line:rgba(42,20,36,.16);
+  --honey:#9A6A14; --honey-hi:#E7B95C; --fig:#2B1226; --fig2:#3D1A36; --on-fig:#F3E8D6; --on-fig-mut:#BCA6B2;
+  --serif:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif; --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(84px,12vw,176px); --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--brie);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--honey-hi);color:var(--ink)}
+img{display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:-.015em;text-wrap:balance;font-variant-numeric:lining-nums}
+h1{font-size:clamp(3.4rem,8.4vw,8rem);line-height:.86}
+h2{font-size:clamp(2.6rem,5.6vw,5.2rem);line-height:.94}
+h3{font-size:clamp(1.6rem,2.2vw,2.1rem);line-height:1.05}
+h1 em,h2 em,h3 em{font-style:italic;font-weight:400;color:var(--honey)}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1400px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+@media(min-width:900px){.wrap{padding-left:max(56px,env(safe-area-inset-left,0px));padding-right:max(56px,env(safe-area-inset-right,0px))}}
+.eyebrow{font:600 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+.lede{font-size:clamp(17px,1.35vw,20px);color:var(--mut);max-width:31em}.hero .lede{max-width:27em}
+.sample{font:600 9px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;border:1px solid currentColor;border-radius:99px;padding:3px 7px;opacity:.55;vertical-align:middle;white-space:nowrap}
+:focus-visible{outline:2px solid var(--honey);outline-offset:3px;border-radius:3px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 28px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:var(--rind);font:600 14px/1 var(--sans);letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:transform .5s var(--ease),background .3s,color .3s}
+.btn i{font-style:normal;transition:transform .5s var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn:hover i{transform:translateX(5px)}.btn:active{transform:translateY(0)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.gold{background:var(--honey-hi);border-color:var(--honey-hi);color:var(--fig)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.rv{transition:opacity 1s var(--ease),transform 1.2s var(--ease);transition-delay:var(--d,0s)}
+.rv.pre{opacity:0;transform:translateY(34px)}
+section{position:relative}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .4s,color .4s,border-color .4s;border-bottom:1px solid transparent;color:var(--ink)}
+.nav.solid{background:rgba(243,236,221,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav.dark{color:var(--on-fig)}.nav.dark.solid{background:rgba(43,18,38,.72);border-color:rgba(243,232,214,.12)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:500 25px/1 var(--serif);text-decoration:none;display:flex;align-items:baseline;gap:9px;white-space:nowrap}
+.logo em{font-weight:400}.logo small{font:600 9.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;opacity:.7}
+.nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0}
+.nav ul a{font:500 13.5px/1 var(--sans);text-decoration:none;opacity:.78;transition:opacity .2s}.nav ul a:hover{opacity:1}
+.nav .btn{min-height:42px;padding:0 20px;font-size:13px}
+.nav.dark .btn{background:var(--honey-hi);border-color:var(--honey-hi);color:var(--fig)}
+@media(max-width:900px){.nav ul{display:none}.nav .in{height:60px}}
+
+/* hero */
+.hero{padding-top:calc(68px + clamp(28px,5vw,70px));overflow:clip}
+.hero .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;column-gap:24px}
+.hero .copy{grid-column:1/7;grid-row:1;position:relative;z-index:2;display:grid;gap:30px;justify-items:start}
+.hero h1{margin-right:-1.6em}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero .rate{font-size:14px;color:var(--mut);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hero .rate b{color:var(--ink);font-weight:600}.stars{color:var(--honey);letter-spacing:2px}
+.hero .stage3d{grid-column:6/13;grid-row:1;height:min(760px,82vh);margin:-20px -70px -30px -60px}
+.stage3d{position:relative}
+.stage3d canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity 1s}
+.stage3d canvas.grabbing{cursor:grabbing}
+.stage3d .still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 1s}
+.stage3d.live canvas{opacity:1}.stage3d.live .still{opacity:0}
+.hero .stage3d canvas,.hero .stage3d .still{-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent)}
+.tag{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0;transition:opacity .8s;pointer-events:none;z-index:3}
+.tag i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--rind);box-shadow:0 0 0 1px var(--ink),0 0 0 6px rgba(250,246,236,.4)}
+.tag span{position:absolute;left:26px;bottom:26px;white-space:nowrap;font:500 11.5px/1.35 var(--sans);color:var(--mut);padding:8px 13px 9px;background:rgba(250,246,236,.94);border:1px solid rgba(42,20,36,.14);border-radius:2px;box-shadow:0 10px 24px -14px rgba(42,20,36,.5)}
+.tag::before{content:"";position:absolute;left:0;bottom:0;width:1px;height:38px;background:var(--ink);opacity:.6;transform-origin:bottom;transform:rotate(45deg)}
+.tag.flip::before{transform:rotate(-45deg)}
+.tag b{display:block;font:500 18px/1.15 var(--serif);color:var(--ink)}
+.tag.flip span{left:auto;right:26px;text-align:right}
+
+.dragtip{position:absolute;right:13%;bottom:6%;font:600 10px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}
+/* the ruler */
+.ruler{position:relative;height:54px;margin-top:clamp(20px,3vw,44px);border-top:1px solid var(--ink);background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px calc(100%/24)) 0 0/100% 9px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px calc(100%/8)) 0 0/100% 17px no-repeat}
+.ruler span{position:absolute;top:24px;font:500 12px/1.2 var(--sans);color:var(--mut);transform:translateX(-50%);white-space:nowrap;text-align:center}
+.ruler span b{font:500 17px/1 var(--serif);color:var(--ink);margin-right:6px}
+.ruler span:first-child{transform:none}.ruler span:last-child{transform:translateX(-100%)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:clamp(30px,4vw,56px) 0 clamp(50px,7vw,100px)}
+.facts div{font-size:14.5px;color:var(--mut);display:grid;gap:6px;align-content:start}
+.facts b{font:500 clamp(2.3rem,3.6vw,3.4rem)/1 var(--serif);color:var(--ink);font-variant-numeric:lining-nums}
+@media(max-width:900px){
+ .hero .copy{grid-column:1/-1;grid-row:auto;gap:22px}.hero h1{margin-right:0}
+ .hero .stage3d{grid-column:1/-1;grid-row:auto;height:min(96vw,460px);margin:6px -24px -10px}
+ .tag span{font-size:10.5px;padding:6px 10px 7px;left:18px;bottom:18px}.tag.flip span{right:18px}.tag::before{height:26px}.tag b{font-size:15px}
+ .dragtip{right:50%;transform:translateX(50%);bottom:1%}
+ .ruler span:nth-child(2){display:none}.facts{grid-template-columns:1fr 1fr}.facts div:last-child{grid-column:1/-1}
+}
+
+/* film */
+.film{height:300vh;background:var(--brie)}
+.film .fs{position:sticky;top:0;height:100vh;overflow:hidden;background:#1b0d18}
+.film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .knock{position:absolute;inset:0;background:var(--brie);mix-blend-mode:screen;display:grid;place-items:center;will-change:opacity}
+.film .knock span{font:italic 500 min(31vw,60vh)/1 var(--serif);letter-spacing:-.04em;color:#000;white-space:nowrap;transform-origin:39.5% 46%;will-change:transform;padding-bottom:.1em}
+.film .shade{position:absolute;inset:0;background:linear-gradient(rgba(27,13,24,.08) 30%,rgba(27,13,24,.82));opacity:0}
+.film .fcap{position:absolute;left:0;right:0;bottom:11vh;color:#fff;opacity:0;transform:translateY(30px);transition:opacity .7s,transform 1s var(--ease)}
+.film .fcap.on{opacity:1;transform:none}
+.film .fcap h2{font-size:clamp(2.9rem,7vw,6.6rem);max-width:11em}.film .fcap h2 em{color:var(--honey-hi)}
+.film .fcap p{max-width:30em;margin-top:20px;font-size:18px;color:rgba(255,255,255,.86)}
+.film .hint{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font:600 10.5px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mut);mix-blend-mode:multiply}
+
+/* plates: pinned horizontal gallery */
+.plates{height:420vh;background:var(--brie)}
+.plates .ss{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3.4vh,40px);padding-top:68px}
+.plates .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.plates .head h2{margin-top:16px}
+.count{font:500 14px var(--sans);color:var(--mut);white-space:nowrap}.count b{font:500 52px/1 var(--serif);color:var(--ink);margin-right:6px;font-variant-numeric:lining-nums}
+.track{display:flex;gap:clamp(22px,3vw,54px);padding-left:max(56px,calc((100vw - 1400px)/2 + 56px));padding-right:14vw;will-change:transform;align-items:flex-start}
+.frame{flex:none;position:relative;display:grid;gap:14px}
+.frame .ph{height:min(56vh,560px);overflow:hidden;background:#e4dac6}
+.frame .ph img{height:100%;width:112%;max-width:none;object-fit:cover;will-change:transform}
+.frame.tall .ph{aspect-ratio:3/4}.frame.wide .ph{aspect-ratio:3/2}
+.frame .no{position:absolute;right:-.12em;top:-.56em;font:italic 400 clamp(5rem,9vw,9rem)/1 var(--serif);color:transparent;-webkit-text-stroke:1px var(--honey);z-index:2;pointer-events:none}
+.frame h3{font-size:1.55rem}.frame p{font-size:14px;color:var(--mut);max-width:26em;margin-top:-6px}
+.frame.end{align-self:stretch;width:min(430px,80vw);background:var(--fig);color:var(--on-fig);place-content:center;justify-items:start;padding:44px;gap:22px;height:min(56vh,560px)}
+.frame.end h3{font-size:clamp(2.2rem,3.4vw,3.2rem)}.frame.end h3 em{color:var(--honey-hi)}
+.pbar{height:1px;background:var(--line);position:relative}.pbar i{position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--honey)}
+@media(max-width:900px){
+ .plates{height:auto;padding:var(--pad) 0}.plates .ss{position:relative;height:auto;padding-top:0;overflow:visible}
+ .track{overflow-x:auto;scroll-snap-type:x mandatory;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:24px;padding-top:44px;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
+ .frame{scroll-snap-align:center}.frame .ph{height:auto;width:76vw}.frame.wide .ph{width:86vw}.frame .ph img{width:100%}
+ .frame.end{height:auto;min-height:60vw}.count,.pbar{display:none}
+}
+
+/* sizer */
+.sizer{padding:var(--pad) 0 calc(var(--pad)*.8);background:var(--rind)}
+.sizer .head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+.sizer .head h2{grid-column:1/9;margin-top:18px}.sizer .head h2 b{font-weight:500;color:var(--honey);font-style:italic}
+.sizer .head .lede{grid-column:9/13;font-size:16px}
+.sizer .stage3d{height:min(58vh,580px);margin-top:clamp(10px,2vw,30px)}
+.sizer .stage3d canvas,.sizer .stage3d .still{-webkit-mask-image:linear-gradient(#000 74%,transparent 97%);mask-image:linear-gradient(#000 74%,transparent 97%)}
+.sizer .stage3d .len{position:absolute;left:0;bottom:8%;font:600 10.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+.slide{position:relative;margin-top:-10px}
+.slide input{appearance:none;-webkit-appearance:none;width:100%;height:54px;background:transparent;margin:0;cursor:ew-resize;position:relative;z-index:2}
+.slide input::-webkit-slider-runnable-track{height:1px;background:var(--ink)}
+.slide input::-moz-range-track{height:1px;background:var(--ink)}
+.slide input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--honey-hi);border:1px solid var(--ink);margin-top:-17px;box-shadow:0 6px 18px rgba(42,20,36,.22);transition:transform .3s var(--ease)}
+.slide input::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:var(--honey-hi);border:1px solid var(--ink);box-shadow:0 6px 18px rgba(42,20,36,.22)}
+.slide input:active::-webkit-slider-thumb{transform:scale(1.15)}
+.slide .ticks{position:absolute;left:17px;right:17px;top:27px;height:12px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px calc(100%/19));border-right:1px solid var(--ink);opacity:.5;pointer-events:none}
+.slide .ends{display:flex;justify-content:space-between;font:500 12px var(--sans);color:var(--mut);margin-top:2px}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap;margin-top:26px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips>span{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-right:6px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;font:500 14px var(--sans);transition:background .3s,color .3s,border-color .3s}
+.chip:hover span{border-color:var(--ink)}
+.chip input:checked+span{background:var(--ink);color:var(--rind);border-color:var(--ink)}
+.chip input:focus-visible+span{outline:2px solid var(--honey);outline-offset:3px}
+.presets{display:flex;gap:6px;align-items:center}
+.presets button{min-width:48px;min-height:44px;border-radius:99px;border:1px solid transparent;background:none;font:500 14px var(--sans);color:var(--mut);cursor:pointer}
+.presets button:hover{border-color:var(--line);color:var(--ink)}.presets button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.read{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:34px}
+.read div{padding:22px 20px 6px 0;display:grid;gap:8px;align-content:start;border-right:1px solid var(--line);padding-left:20px}
+.read div:first-child{padding-left:0}.read div:last-child{border-right:0}
+.read span{font:600 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.read b{font:500 clamp(2.2rem,4vw,3.9rem)/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.read b small{font:500 .36em var(--sans);color:var(--mut);margin-left:5px;letter-spacing:0}
+.read .tot b{color:var(--honey)}
+.sizer .foot{display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap;margin-top:30px}
+.sizer .note{font-size:14px;color:var(--mut);max-width:52em}
+@media(max-width:900px){
+ .sizer .head h2,.sizer .head .lede{grid-column:1/-1}
+ .sizer .stage3d{height:min(74vw,360px);position:sticky;top:calc(60px + env(safe-area-inset-top,0px));z-index:3;background:var(--rind);margin-left:-24px;margin-right:-24px}
+ .read{grid-template-columns:1fr 1fr}.read div{border-right:0;border-bottom:1px solid var(--line);padding:16px 0 14px}.read .tot{grid-column:1/-1;border-bottom:0}
+}
+
+/* formats */
+.formats{padding:var(--pad) 0;background:var(--brie)}
+.formats .top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;margin-bottom:clamp(40px,6vw,84px)}
+.formats .top h2{grid-column:1/8;margin-top:18px}.formats .top .lede{grid-column:9/13;font-size:16px}
+.fgrid{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:stretch;border-top:1px solid var(--ink)}
+.fm{padding:40px 36px 44px 0;display:grid;gap:18px;align-content:start;grid-template-rows:auto auto auto 1fr auto}
+.fm+.fm{padding-left:36px}
+.fm .k{font:600 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.fm .price{font:500 clamp(3rem,5vw,4.6rem)/1 var(--serif);font-variant-numeric:lining-nums}
+.fm .price small{font:500 14px var(--sans);color:var(--mut);margin-left:8px}
+.fm ul{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:11px;font-size:15px}
+.fm li{padding-left:22px;position:relative}.fm li::before{content:"";position:absolute;left:0;top:.72em;width:11px;height:1px;background:currentColor}
+.fm.mid{background:var(--fig);color:var(--on-fig);padding:54px 44px 56px;margin:-34px 0 -22px;box-shadow:0 40px 80px -30px rgba(43,18,38,.5)}
+.fm.mid .k,.fm.mid .price small{color:var(--on-fig-mut)}.fm.mid h3 em{color:var(--honey-hi)}
+.fm.mid .k b{color:var(--honey-hi);font-weight:600;margin-left:10px}
+.fm.mid li::before{background:var(--honey-hi)}
+@media(max-width:900px){.formats .top h2,.formats .top .lede{grid-column:1/-1}.fgrid{grid-template-columns:1fr}.fm,.fm+.fm{padding:34px 0;border-bottom:1px solid var(--line)}.fm.mid{margin:0 -24px;padding:44px 24px}}
+
+/* build: dark interlude */
+.build{height:360vh;background:var(--fig);color:var(--on-fig)}
+.build .bs{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(90% 70% at 62% 54%,var(--fig2) 0%,var(--fig) 62%,#1d0b1a 100%)}
+.build .stage3d{position:absolute;inset:0 0 0 22%}
+.build .stage3d canvas{cursor:default}
+.build .txt{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;padding-top:calc(68px + 5vh);padding-bottom:6vh;pointer-events:none}
+.build h2 em{color:var(--honey-hi)}.build .eyebrow{color:var(--on-fig-mut)}
+.build h2{margin-top:18px;max-width:9em;font-size:clamp(2.6rem,5vw,4.8rem)}
+.build ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;border-top:1px solid rgba(243,232,214,.22)}
+.build li{padding-top:20px;display:grid;gap:8px;opacity:.34;transition:opacity .6s;position:relative}
+.build li::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--honey-hi);transition:width .8s var(--ease)}
+.build li.on{opacity:1}.build li.on::before{width:100%}
+.build li span{font:600 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--honey-hi)}
+.build li p{font-size:14.5px;color:var(--on-fig-mut);max-width:26em}
+.build .clock{position:absolute;right:max(56px,env(safe-area-inset-right,0px));top:calc(68px + 6vh);text-align:right;font:600 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--on-fig-mut)}
+.build .clock b{display:block;font:500 clamp(3rem,5vw,4.6rem)/1 var(--serif);letter-spacing:0;color:var(--on-fig);font-variant-numeric:lining-nums tabular-nums;margin-bottom:6px}
+@media(max-width:900px){.build .stage3d{inset:24% 0 30% 0}.build ol{grid-template-columns:1fr;gap:0}.build li{padding:12px 0}.build li p{display:none}.build li.on p{display:block}.build .clock{right:24px;top:auto;bottom:calc(6vh + 250px);display:none}}
+
+/* delivery */
+.deliver{padding:var(--pad) 0;background:var(--brie)}
+.deliver .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.deliver .ph{grid-column:1/7;aspect-ratio:4/3.3;overflow:hidden}.deliver .ph img{width:100%;height:100%;object-fit:cover}
+.deliver .box{grid-column:8/13;display:grid;gap:24px}
+.deliver h2{margin-top:2px}
+.pc{display:flex;align-items:flex-end;gap:18px;border-bottom:1px solid var(--ink);padding-bottom:10px}
+.pc label{font:600 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);padding-bottom:14px;flex:1}
+.pc input{width:4.2em;border:0;background:none;font:500 clamp(3rem,5vw,4.4rem)/1 var(--serif);color:var(--ink);text-transform:uppercase;letter-spacing:.06em;padding:0;font-variant-numeric:lining-nums;text-align:right}
+.pc input::placeholder{color:rgba(42,20,36,.25)}.pc input:focus{outline:none}.pc:focus-within{border-color:var(--honey);box-shadow:0 1px 0 var(--honey)}
+.pcout{min-height:5.2em;font-size:16px;color:var(--mut)}
+.pcout b{display:block;font:500 1.7rem/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.try{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.try button{min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:none;font:500 13px var(--sans);color:var(--ink);cursor:pointer}.try button:hover{border-color:var(--ink)}
+@media(max-width:900px){.deliver .ph,.deliver .box{grid-column:1/-1}.deliver .ph{order:2;margin-top:20px}}
+
+/* words */
+.words{padding:0 0 var(--pad);background:var(--brie)}
+.words .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;border-top:1px solid var(--ink);padding-top:clamp(36px,5vw,70px)}
+.words .big{grid-column:1/8}
+.words blockquote{margin:0;font:400 clamp(2rem,3.7vw,3.5rem)/1.06 var(--serif);letter-spacing:-.01em}
+.words blockquote em{color:var(--honey)}
+.words cite{display:block;margin-top:22px;font:500 13.5px var(--sans);font-style:normal;color:var(--mut)}
+.words .side{grid-column:9/13;display:grid;gap:36px;align-content:start}
+.words .side blockquote{font-size:1.5rem;line-height:1.2}
+@media(max-width:900px){.words .big,.words .side{grid-column:1/-1}.words .side{margin-top:20px}}
+
+/* book */
+.book{padding:var(--pad) 0;background:var(--rind)}
+.book .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.book .left{grid-column:1/6;display:grid;gap:26px;position:sticky;top:110px}
+.book .left ul{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}
+.book .left li{padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--mut);display:grid;grid-template-columns:8.5em 1fr;gap:12px}
+.book .left li b{font:500 1.2rem/1.2 var(--serif);color:var(--ink)}
+.card{grid-column:7/13;background:var(--brie);padding:clamp(26px,3.4vw,50px);border:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:34px}
+.steps span{font:600 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);border-top:1px solid var(--line);padding-top:10px;position:relative;opacity:.6}
+.steps span.done,.steps span.now{opacity:1}.steps span.done::before,.steps span.now::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--honey)}
+.steps span.now{color:var(--ink)}
+.card h3{font-size:2rem;margin-bottom:22px}
+.opt{display:grid;gap:0;border-top:1px solid var(--line)}
+.opt label{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:18px 14px 18px 0;border-bottom:1px solid var(--line);cursor:pointer;position:relative;transition:padding .4s var(--ease),background .3s}
+.opt input{position:absolute;opacity:0}
+.opt b{font:500 1.5rem/1.1 var(--serif)}.opt small{grid-column:1;font-size:14px;color:var(--mut)}.opt i{grid-row:1/3;grid-column:2;align-self:center;font:500 1.4rem var(--serif);font-style:normal;font-variant-numeric:lining-nums}
+.opt label:has(input:checked){padding-left:18px;background:var(--rind);box-shadow:inset 3px 0 0 var(--honey)}
+.opt label:has(input:focus-visible){outline:2px solid var(--honey);outline-offset:2px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal span{font:600 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-align:center;padding-bottom:6px}
+.cal button{aspect-ratio:1;min-height:44px;border:1px solid var(--line);background:none;border-radius:50%;font:500 1.15rem var(--serif);color:var(--ink);cursor:pointer;font-variant-numeric:lining-nums;transition:background .2s,color .2s}
+.cal button:hover:not(:disabled){border-color:var(--ink)}.cal button[aria-pressed=true]{background:var(--ink);color:var(--rind);border-color:var(--ink)}
+.cal button:disabled{color:rgba(42,20,36,.3);text-decoration:line-through;cursor:not-allowed;border-style:dashed}
+.calnote{font-size:13px;color:var(--mut);margin:14px 0 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.f{display:grid;gap:7px;margin-bottom:18px}
+.f label,.flabel{font:600 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.f input,.f select{min-height:50px;border:0;border-bottom:1px solid var(--ink);background:none;font:400 17px var(--sans);color:var(--ink);padding:0;border-radius:0;width:100%}
+.f input:focus,.f select:focus{outline:none;border-color:var(--honey);box-shadow:0 1px 0 var(--honey)}
+.f .err{font-size:13px;color:#9b2c2c;min-height:1.2em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sum{border-top:1px solid var(--ink);margin:6px 0 24px}
+.sum div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sum div span:first-child{color:var(--mut)}.sum div span:last-child{text-align:right}
+.sum .t span:last-child{font:500 1.9rem/1 var(--serif);color:var(--honey);font-variant-numeric:lining-nums}
+.nav2{display:flex;justify-content:space-between;gap:14px;margin-top:28px;align-items:center}
+.back{background:none;border:0;font:500 14px var(--sans);color:var(--mut);cursor:pointer;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.demo{background:var(--fig);color:var(--on-fig);padding:16px 18px;font-size:14.5px;margin-bottom:24px}
+.demo b{color:var(--honey-hi)}
+@media(max-width:900px){.book .left,.card{grid-column:1/-1}.book .left{position:static}.card{margin:10px -8px 0}.two{grid-template-columns:1fr}}
+
+/* faq */
+.faq{padding:var(--pad) 0;background:var(--brie)}
+.faq .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.faq .l{grid-column:1/6;display:grid;gap:30px}
+.faq .l img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.faq .r{grid-column:7/13;border-top:1px solid var(--ink)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font:500 clamp(1.4rem,1.9vw,1.75rem)/1.15 var(--serif);min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 1.6rem var(--serif);color:var(--honey);transition:transform .4s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 40px 26px 0;color:var(--mut);max-width:38em;font-size:16px}
+@media(max-width:900px){.faq .l,.faq .r{grid-column:1/-1}}
+
+/* footer */
+footer{background:var(--fig);color:var(--on-fig);padding:clamp(70px,9vw,130px) 0 0;overflow:hidden}
+footer .cta{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding-bottom:clamp(50px,7vw,90px)}
+footer .cta h2 em{color:var(--honey-hi)}
+footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;padding:40px 0;border-top:1px solid rgba(243,232,214,.16);font-size:14.5px;color:var(--on-fig-mut)}
+footer .cols b{display:block;font:600 10.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--on-fig);margin-bottom:14px}
+footer .handle{font:500 1.3rem var(--serif);color:var(--on-fig);user-select:all}
+.copy2{background:none;border:1px solid rgba(243,232,214,.3);color:var(--on-fig);border-radius:99px;padding:6px 14px;font:500 12.5px var(--sans);cursor:pointer;margin-top:10px;min-height:36px}
+.word{font:italic 400 min(23.5vw,360px)/.8 var(--serif);white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(231,185,92,.5);letter-spacing:-.03em;margin:10px 0 -.07em -.03em;user-select:none}
+footer .fine{font-size:12.5px;color:var(--on-fig-mut);padding:18px 0 26px;border-top:1px solid rgba(243,232,214,.12)}
+@media(max-width:900px){footer .cols{grid-template-columns:1fr 1fr}}
+
+/* mobile bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(43,18,38,.94);backdrop-filter:blur(10px);color:var(--on-fig);display:none;justify-content:space-between;align-items:center;gap:14px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transform:translateY(110%);transition:transform .5s var(--ease)}
+.mbar.show{transform:none}
+.mbar b{display:block;font:500 1.15rem/1.1 var(--serif)}.mbar small{font-size:12px;color:var(--on-fig-mut)}
+.mbar .btn{min-height:46px;padding:0 20px}
+@media(max-width:900px){.mbar{display:flex}}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}.rv,.rv.pre{opacity:1;transform:none;transition:none}
+ .film,.plates,.build{height:auto}
+ .film .fs{position:relative;min-height:100vh;height:auto}.film .knock,.film .hint{display:none}.film .shade{opacity:1!important}.film .fcap{opacity:1;transform:none;position:relative;padding-top:58vh;padding-bottom:10vh;bottom:auto}
+ .plates{padding:var(--pad) 0}.plates .ss{position:relative;height:auto;overflow:visible;padding-top:0}.track{overflow-x:auto;scroll-snap-type:x mandatory;padding-top:60px}.frame{scroll-snap-align:center}.count,.pbar{display:none}
+ .build .bs{position:relative}.build li{opacity:1}
+}
+</style>
+
+<nav class="nav" id="nav" aria-label="Main"><div class="wrap in">
+ <a class="logo" href="#top"><span>Long <em>Table</em></span><small>Grazing Co.</small></a>
+ <ul><li><a href="#sizer">Size a table</a></li><li><a href="#formats">Formats</a></li><li><a href="#plates">Plates</a></li><li><a href="#deliver">Delivery</a></li><li><a href="#faq">Questions</a></li></ul>
+ <a class="btn" href="#book">Get a quote</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div class="grid">
+  <div class="copy">
+   <p class="eyebrow rv">Grazing tables, boxes and boards · Toronto</p>
+   <h1 class="rv" style="--d:.08s">A still life<br>you can <em>eat.</em></h1>
+   <p class="lede rv" style="--d:.16s">Long, generous tables of cheese, cured meat, fruit and honey, built on site for weddings, launches and big family birthdays across Toronto and the GTA. Tables from $19 a guest.</p>
+   <div class="cta rv" style="--d:.24s"><a class="btn" href="#book">Get a quote <i>→</i></a><a class="btn ghost" href="#sizer">Size your table</a></div>
+   <p class="rate rv" style="--d:.3s"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4.9</b> from 212 events</span><span class="sample">sample</span></p>
+  </div>
+  <div class="stage3d">
+   <img class="still" src="assets/hero-still.webp" alt="A round timber grazing board with brie, blue cheese, grapes, figs, cured meat roses, crackers and a pot of honey" width="1200" height="1100">
+   <canvas id="hero3d" tabindex="0" role="img" aria-label="3D grazing board. Drag or use the arrow keys to turn it."></canvas>
+   <div class="tag" data-a="brie"><i></i><span><b>Triple-cream brie</b>cut to order, never pre-sliced</span></div>
+   <div class="tag" data-a="hard"><i></i><span><b>Two-year cheddar</b>waxed, cut from the wheel</span></div>
+   <div class="tag" data-a="grapes"><i></i><span><b>Fruit in season</b>from St. Lawrence Market</span></div>
+   <div class="dragtip">Drag to turn</div>
+  </div>
+ </div>
+ <div class="ruler rv" aria-hidden="true"><span style="left:0"><b>3 ft</b>our smallest table, 10 guests</span><span style="left:29.2%"><b>7 ft</b>50 guests</span><span style="left:100%"><b>24 ft</b>our longest, 200 guests</span></div>
+ <div class="facts">
+  <div class="rv"><b>$19</b>a guest, from. Styling, linen, boards and collection included.</div>
+  <div class="rv" style="--d:.08s"><b>90 min</b>to build on site. Ready half an hour before your guests arrive.</div>
+  <div class="rv" style="--d:.16s"><b>10 to 200</b>guests on one table. Boxes and boards for anything smaller.</div>
+ </div>
+</div></header>
+
+<section class="film" id="film" aria-label="Film">
+ <div class="fs">
+  <img class="poster" src="assets/film-poster.webp" alt="" loading="lazy" decoding="async">
+  <video id="filmv" muted loop playsinline preload="none" poster="assets/film-poster.webp" data-hd="assets/film-hd.mp4" data-sd="assets/film-sd.mp4" aria-label="A wheel of brie being cut into wedges on a board beside grapes and strawberries"></video>
+  <div class="knock" id="knock"><span id="kw">gather.</span></div>
+  <div class="shade" id="fshade"></div>
+  <div class="fcap" id="fcap"><div class="wrap"><h2>Nobody asks when <em>dinner is.</em></h2><p>A grazing table feeds the room from the first hello to the last dance. No queue, no plated courses, and no one leaves hungry.</p></div></div>
+  <div class="hint" id="fhint">Scroll</div>
+ </div>
+</section>
+
+<section class="plates" id="plates" aria-label="Recent tables">
+ <div class="ss">
+  <div class="wrap head"><div><p class="eyebrow">The collection</p><h2>Plates from recent <em>tables.</em></h2></div><div class="count"><b id="sn">01</b>/ 06</div></div>
+  <div class="track" id="track">
+   <article class="frame tall"><span class="no">I</span><div class="ph"><img src="assets/g-honey.webp" alt="A hand lifting a piece of cheese dripping with honey above a dark board of cheeses, grapes and walnuts" loading="lazy" decoding="async" width="1100" height="1467"></div><h3>Honey, pulled slowly</h3><p>Aged cheddar, walnuts and a warm pot of wildflower honey.</p></article>
+   <article class="frame tall"><span class="no">II</span><div class="ph"><img src="assets/g-tier.webp" alt="A tiered grazing table with cubed cheeses, blueberries and bunches of green and purple grapes" loading="lazy" decoding="async" width="1100" height="1650"></div><h3>Two tiers, forty guests</h3><p>Risers lift the cheese so the fruit can spill underneath.</p></article>
+   <article class="frame wide"><span class="no">III</span><div class="ph"><img src="assets/g-table.webp" alt="Grazing boards with flowers, fruit and nuts running down the middle of a set dinner table" loading="lazy" decoding="async" width="1500" height="1000"></div><h3>Down the middle of dinner</h3><p>Boards as a centrepiece for a seated supper of twelve.</p></article>
+   <article class="frame tall"><span class="no">IV</span><div class="ph"><img src="assets/g-dahlia.webp" alt="Close view of salami, breadsticks, candied nuts, apricots and a deep red dahlia on a board" loading="lazy" decoding="async" width="1100" height="1650"></div><h3>Dahlias and salami</h3><p>Autumn palette for a harvest wedding in Prince Edward County.</p></article>
+   <article class="frame tall"><span class="no">V</span><div class="ph"><img src="assets/g-scatter.webp" alt="Wedges of brie, blue cheese and hard cheese scattered with pecans and green grapes on a wooden table" loading="lazy" decoding="async" width="1100" height="1650"></div><h3>The cheese course, undone</h3><p>Brie, blue and a two-year gouda with pecans and green grapes.</p></article>
+   <article class="frame end"><span class="no" style="-webkit-text-stroke-color:rgba(231,185,92,.6)">VI</span><h3>The next plate could be <em>yours.</em></h3><p style="color:var(--on-fig-mut);max-width:22em;margin:0">Tell us the date and the guest count. A written quote comes back within one working day.</p><a class="btn gold" href="#book">Get a quote <i>→</i></a></article>
+  </div>
+  <div class="wrap"><div class="pbar"><i id="sbar"></i></div></div>
+ </div>
+</section>
+
+<section class="sizer" id="sizer" aria-label="Size your table">
+ <div class="wrap">
+  <div class="head"><div style="grid-column:1/9"><p class="eyebrow rv">Size your table</p><h2 class="rv" style="--d:.08s">How long is a table for <b id="gBig">50</b>?</h2></div><p class="lede rv" style="--d:.16s">Move the slider. The table grows to the length we would build, and the numbers show what goes on it.</p></div>
+  <div class="stage3d">
+   <img class="still" src="assets/table-still.webp" alt="A long walnut table with a linen runner covered in cheeses, grapes, figs, crackers and cured meats" loading="lazy" decoding="async" width="1600" height="640" style="object-fit:cover">
+   <canvas id="table3d" tabindex="0" role="img" aria-label="3D grazing table that grows with the guest count. Drag to look along it."></canvas>
+  </div>
+  <div class="slide">
+   <input type="range" id="guests" min="10" max="200" step="5" value="50" aria-label="Number of guests">
+   <div class="ticks" aria-hidden="true"></div>
+   <div class="ends"><span>10 guests</span><span>200 guests</span></div>
+  </div>
+  <div class="controls">
+   <div class="chips" role="group" aria-label="Dietary needs"><span>Dietary</span>
+    <label class="chip"><input type="checkbox" id="dVeg"><span>Vegetarian</span></label>
+    <label class="chip"><input type="checkbox" id="dHalal"><span>Halal</span></label>
+    <label class="chip"><input type="checkbox" id="dGf"><span>Gluten-free section</span></label>
+    <label class="chip"><input type="checkbox" id="dNut"><span>Nut-free</span></label>
+   </div>
+   <div class="presets" role="group" aria-label="Quick sizes"><button type="button" data-g="20">20</button><button type="button" data-g="50" aria-pressed="true">50</button><button type="button" data-g="100">100</button><button type="button" data-g="150">150</button></div>
+  </div>
+  <div class="read" aria-live="polite">
+   <div><span>Table length</span><b id="rLen">7<small>ft</small></b></div>
+   <div><span>Cheese</span><b id="rCheese">3.4<small>kg</small></b></div>
+   <div><span id="rMeatL">Cured meats</span><b id="rMeat">2.3<small>kg</small></b></div>
+   <div><span>Per guest</span><b id="rPer">$22</b></div>
+   <div class="tot"><span>Estimate</span><b id="rTot">$1,100</b></div>
+  </div>
+  <div class="foot"><p class="note" id="allergen">All tables include soft, blue and hard cheeses, cured meats, crackers, fruit, nuts and honey. Our kitchen handles wheat, milk, tree nuts and sesame.</p><a class="btn" href="#book" id="quoteTable">Quote this table <i>→</i></a></div>
+ </div>
+</section>
+
+<section class="formats" id="formats" aria-label="Formats and prices">
+ <div class="wrap">
+  <div class="top"><div style="grid-column:1/8"><p class="eyebrow rv">Three formats</p><h2 class="rv" style="--d:.08s">Pick the shape of the <em>spread.</em></h2></div><p class="lede rv" style="--d:.16s">Prices are in Canadian dollars before HST. Delivery inside Toronto is included on tables.</p></div>
+  <div class="fgrid">
+   <article class="fm rv"><p class="k">Dinner parties, client gifts</p><h3>The Board</h3><p class="price">$95<small>serves 6 to 8</small></p><ul><li>Three cheeses, two cured meats, fruit, honey, crackers</li><li>On a reusable maple board, wrapped for travel</li><li>Large board for 12 to 15 at $165</li><li>Order by noon two days ahead</li></ul><a class="btn ghost" href="#book" data-format="board">Order a board</a></article>
+   <article class="fm mid rv" style="--d:.08s"><p class="k">Weddings, launches, big birthdays<b>Most booked</b></p><h3>The Long <em>Table</em></h3><p class="price">$19<small>a guest, from. 10 to 200 guests</small></p><ul><li>Built on site by two of our team, ready 30 minutes before guests</li><li>Six to nine cheeses, cured meats, seasonal fruit, honeycomb, breads</li><li>Linen, risers, boards, knives, flowers and labels included</li><li>Dietary sections built and labelled on the table</li><li>Next-day collection of boards and stands at no charge in Toronto</li></ul><a class="btn gold" href="#book" data-format="table">Quote a table <i>→</i></a></article>
+   <article class="fm rv" style="--d:.16s"><p class="k">Offices, showers, outdoor events</p><h3>The Box</h3><p class="price">$16<small>each, minimum 10</small></p><ul><li>One sealed kraft box per guest</li><li>Two cheeses, cured meat, fruit, crackers, a honey pot</li><li>Each box labelled with its allergens</li><li>$15 each at 28 boxes and over</li></ul><a class="btn ghost" href="#book" data-format="box">Order boxes</a></article>
+  </div>
+ </div>
+</section>
+
+<section class="build" id="build" aria-label="How a table is built on site">
+ <div class="bs">
+  <div class="stage3d">
+   <img class="still" src="assets/build-still.webp" alt="A finished grazing table lit from one side against a dark fig background" loading="lazy" decoding="async" style="object-fit:cover">
+   <canvas id="build3d" role="img" aria-label="A grazing table being built in three stages as you scroll"></canvas>
+  </div>
+  <div class="txt"><div class="wrap">
+   <p class="eyebrow">On site</p><h2>Built where it stands, <em>in ninety minutes.</em></h2>
+  </div><div class="wrap">
+   <ol id="bsteps">
+    <li class="on"><span>First 20 minutes</span><h3>The bones</h3><p>Linen runner down, risers placed for height, honey pots and bowls set where hands will reach.</p></li>
+    <li><span>Next 40 minutes</span><h3>The body</h3><p>Cheeses cut and fanned, cured meats folded into roses, crackers shingled in runs between them.</p></li>
+    <li><span>Last 30 minutes</span><h3>The bloom</h3><p>Grapes, figs and apricots fill every gap. Rosemary and edible flowers go on last, then the labels.</p></li>
+   </ol>
+  </div></div>
+  <div class="clock" aria-hidden="true"><b id="bclock">90</b>minutes to doors</div>
+ </div>
+</section>
+
+<section class="deliver" id="deliver" aria-label="Delivery area">
+ <div class="wrap grid">
+  <div class="ph rv"><img src="assets/hands.webp" alt="A hand placing an edible flower on a grazing board at a set table" loading="lazy" decoding="async" width="1600" height="1066"></div>
+  <div class="box">
+   <p class="eyebrow rv">Delivery area</p>
+   <h2 class="rv" style="--d:.08s">Do we come <em>to you?</em></h2>
+   <p class="lede rv" style="--d:.14s">Type the first three characters of the venue's postal code. Our kitchen is in the Junction Triangle.</p>
+   <div class="pc rv" style="--d:.2s"><label for="pcIn">Postal code starts with</label><input id="pcIn" maxlength="3" placeholder="M5V" autocomplete="off" inputmode="text" aria-describedby="pcOut"></div>
+   <div class="pcout" id="pcOut" aria-live="polite"><b>Toronto, Mississauga, Vaughan, Markham.</b>Enter a code to see the fee and the earliest table slot.</div>
+   <div class="try">Try <button type="button" data-pc="M5V">M5V</button><button type="button" data-pc="M4K">M4K</button><button type="button" data-pc="L5B">L5B</button><button type="button" data-pc="L4L">L4L</button><span class="sample">sample data</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="words" aria-label="Reviews">
+ <div class="wrap"><div class="grid">
+  <div class="big rv"><p class="eyebrow" style="margin-bottom:28px">What hosts say <span class="sample">sample reviews</span></p><blockquote>“Ninety guests, and people were still standing at the table at eleven. Nobody asked where <em>dinner was.</em>”<cite>Priya and Daniel · wedding at a Distillery District loft</cite></blockquote></div>
+  <div class="side rv" style="--d:.1s">
+   <blockquote>“The nut-free end was labelled and built on its own boards. Our team noticed.”<cite>Maya · office launch, King West</cite></blockquote>
+   <blockquote>“Forty boxes arrived at 8:40 for a 9:00 meeting. Every one had its allergen label.”<cite>Chris · team offsite, North York</cite></blockquote>
+  </div>
+ </div></div>
+</section>
+
+<section class="book" id="book" aria-label="Get a quote">
+ <div class="wrap grid">
+  <div class="left">
+   <p class="eyebrow rv">Get a quote</p>
+   <h2 class="rv" style="--d:.08s">Four short steps to a <em>written quote.</em></h2>
+   <ul class="rv" style="--d:.14s">
+    <li><b>No payment now</b><span>A 25% deposit holds the date once you approve the quote.</span></li>
+    <li><b>Free date change</b><span>Move the date at no charge up to 7 days before the event.</span></li>
+    <li><b>Allergens</b><span>Nut-free and gluten-free food is built on separate boards. Our kitchen handles nuts, gluten and dairy, so we cannot promise trace-free.</span></li>
+   </ul>
+  </div>
+  <form class="card" id="bookForm" novalidate>
+   <div class="steps" id="steps" aria-hidden="true"><span>Format</span><span>Date</span><span>Table</span><span>Details</span></div>
+   <div id="stepBody"></div>
+  </form>
+ </div>
+</section>
+
+<section class="faq" id="faq" aria-label="Questions">
+ <div class="wrap grid">
+  <div class="l"><div><p class="eyebrow rv">Questions</p><h2 class="rv" style="--d:.08s;margin-top:18px">Asked before most <em>bookings.</em></h2></div><img class="rv" src="assets/brie.webp" alt="A wheel of brie with one wedge cut, beside a pomegranate, grapes and a chef's knife" loading="lazy" decoding="async" width="1300" height="866"></div>
+  <div class="r">
+   <details open><summary>How long can the table sit out?</summary><p>Two hours at room temperature. Outdoors above 25°C we plan for one hour, build in two waves and keep the second wave chilled in our van until it is needed.</p></details>
+   <details><summary>Do you bring the table itself?</summary><p>We bring linen, risers, boards, knives and labels. The table is usually the venue's. If you need one, we rent 6 and 8 foot trestles at $35 each.</p></details>
+   <details><summary>Can you cater for allergies?</summary><p>Yes. Nut-free, gluten-free and vegetarian sections are built on separate boards and labelled. Our kitchen handles nuts, wheat and dairy, so we cannot guarantee trace-free food.</p></details>
+   <details><summary>Is the halal table fully halal?</summary><p>The halal option uses certified beef and turkey charcuterie only, with no pork on the table or in the van that day. Cheeses are made with microbial rennet.</p></details>
+   <details><summary>How much notice do you need?</summary><p>Two weeks for tables, two days for boards and boxes. Summer Saturdays book out six to eight weeks ahead.</p></details>
+   <details><summary>What happens to leftovers and the equipment?</summary><p>We leave kraft boxes so guests can take food home. Boards and stands are collected the next day at no charge inside Toronto.</p></details>
+   <details><summary>Is there a travel fee?</summary><p>Delivery is included on tables inside Toronto. Outside the city it is $25 to $75 depending on distance. Use the postal code checker above.</p></details>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="cta"><h2>Set the date. We will set the <em>table.</em></h2><a class="btn gold" href="#book">Get a quote <i>→</i></a></div>
+  <div class="cols">
+   <div><b>Kitchen</b>Junction Triangle, Toronto<br>Pickup from our kitchen by appointment</div>
+   <div><b>Service area</b>Toronto, Etobicoke, North York, Scarborough, Mississauga, Vaughan, Markham</div>
+   <div><b>Hours</b>Enquiries Monday to Saturday, 9:00 to 18:00<br>Deliveries seven days, 8:00 to 20:00</div>
+   <div><b>Instagram</b><span class="handle" id="handle">@longtablegrazing</span><br><button class="copy2" type="button" id="copyHandle">Copy handle</button></div>
+  </div>
+ </div>
+ <div class="word" aria-hidden="true">Long Table</div>
+ <div class="wrap"><p class="fine">Demo concept site. Fictional business. Photos and video: Pexels. Prices, reviews, availability and delivery fees are sample data.</p></div>
+</footer>
+
+<div class="mbar" id="mbar"><div><b id="mbName">Table for 50</b><small id="mbMeta">7 ft · about $1,100</small></div><a class="btn gold" href="#book">Get a quote</a></div>
+
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/addons/"}}</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),money=n=>'$'+Math.round(n).toLocaleString('en-CA');
+/* in-page links scroll by script so they work under any host base URL */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+/* reveals: hide only what is confirmed below the fold, so content shows even if observers never fire */
+if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ $$('.rv').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.92)el.classList.add('pre');io.observe(el)})}
+
+/* ---------- sizer state ---------- */
+const st={guests:50,diet:{veg:false,halal:false,gf:false,nut:false},format:'table'};window.__lt=st;
+const feet=g=>Math.round((3+(g-10)*21/190)*2)/2, per=g=>g<=20?26:g<=40?24:g<=75?22:g<=120?20:19;
+function calc(){const g=st.guests,d=st.diet,p=per(g),extra=d.gf?45:0;return{ft:feet(g),cheese:(g*.068*(d.veg?1.25:1)),meat:g*.046,per:p,total:g*p+extra,extra}}
+function dietText(){const d=st.diet,a=[];if(d.veg)a.push('Vegetarian');if(d.halal&&!d.veg)a.push('Halal');if(d.gf)a.push('Gluten-free section');if(d.nut)a.push('Nut-free');return a.length?a.join(', '):'No dietary changes'}
+function syncSizer(push){
+ const c=calc(),d=st.diet;
+ $('#gBig').textContent=st.guests;$('#guests').value=st.guests;$('#guests').setAttribute('aria-valuetext',st.guests+' guests, '+c.ft+' foot table');
+ $('#rLen').firstChild.nodeValue=c.ft;$('#rCheese').firstChild.nodeValue=c.cheese.toFixed(1);
+ $('#rMeatL').textContent=d.veg?'Dips and vegetables':d.halal?'Halal charcuterie':'Cured meats';$('#rMeat').firstChild.nodeValue=c.meat.toFixed(1);
+ $('#rPer').textContent='$'+c.per;$('#rTot').textContent=money(c.total);
+ $$('.presets button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===st.guests));
+ let n='All tables include soft, blue and hard cheeses'+(d.veg?', hummus, grilled vegetables':d.halal?', certified halal beef and turkey charcuterie':', cured meats')+', '+(d.gf?'crackers (seed crisps on the gluten-free end)':'crackers')+', fruit, '+(d.nut?'dried apricots in place of nuts':'nuts')+' and honey.';
+ n+=d.gf?' The gluten-free end is built on its own boards and labelled, adding $45.':'';n+=d.nut?' Nut-free tables are packed separately, but our kitchen handles tree nuts.':' Our kitchen handles wheat, milk, tree nuts and sesame.';
+ $('#allergen').textContent=n;
+ $('#mbName').textContent='Table for '+st.guests;$('#mbMeta').textContent=c.ft+' ft · about '+money(c.total);
+ if(push)dispatchEvent(new CustomEvent('lt:size',{detail:{guests:st.guests,diet:{...d,halal:d.halal&&!d.veg}}}));
+ if(typeof renderStep==='function'&&bk.step===2)renderStep();
+}
+$('#guests').addEventListener('input',e=>{st.guests=+e.target.value;syncSizer(true)});
+$$('.presets button').forEach(b=>b.addEventListener('click',()=>{st.guests=+b.dataset.g;syncSizer(true)}));
+[['#dVeg','veg'],['#dHalal','halal'],['#dGf','gf'],['#dNut','nut']].forEach(([id,k])=>$(id).addEventListener('change',e=>{st.diet[k]=e.target.checked;if(k==='veg'&&e.target.checked){st.diet.halal=false;$('#dHalal').checked=false}if(k==='halal'&&e.target.checked){st.diet.veg=false;$('#dVeg').checked=false}syncSizer(true)}));
+$('#quoteTable').addEventListener('click',()=>{bk.format='table';bk.step=Math.max(bk.step,0);renderStep()});
+
+/* ---------- scroll-driven set pieces (native scroll, values eased in one rAF loop) ---------- */
+const film=$('#film'),kw=$('#kw'),knock=$('#knock'),fcap=$('#fcap'),fshade=$('#fshade'),fhint=$('#fhint'),filmv=$('#filmv');
+const plates=$('#plates'),track=$('#track'),sbar=$('#sbar'),sn=$('#sn'),frames=$$('.frame'),nav=$('#nav'),mbar=$('#mbar'),bookSec=$('#book'),build=$('#build'),bsteps=$$('#bsteps li'),bclock=$('#bclock');
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
+const darkSecs=[build,document.querySelector('footer')];
+let fp=0,gp=0,bp=0,lastB=-1;
+function tick(){
+ const desk=innerWidth>900;
+ if(!reduce){fp+=(prog(film)-fp)*.14;
+  const z=Math.pow(Math.min(1,fp/.62),2.6);kw.style.transform='scale('+(1+z*52).toFixed(3)+')';
+  knock.style.opacity=fp<.5?1:Math.max(0,1-(fp-.5)/.14);fshade.style.opacity=clamp((fp-.58)/.16);fcap.classList.toggle('on',fp>.68);fhint.style.opacity=Math.max(0,1-fp*7)}
+ if(desk&&!reduce){gp+=(prog(plates)-gp)*.12;const max=track.scrollWidth-innerWidth;track.style.transform='translate3d('+(-gp*max).toFixed(1)+'px,0,0)';sbar.style.width=(gp*100).toFixed(2)+'%';sn.textContent='0'+Math.min(6,1+Math.floor(gp*5.99));
+  frames.forEach(f=>{const im=f.querySelector('img');if(!im)return;const b=f.getBoundingClientRect(),c=(b.left+b.width/2)/innerWidth-.5;im.style.transform='translate3d('+(-6+c*-6).toFixed(2)+'%,0,0)'})}
+ bp=reduce?1:prog(build);if(Math.abs(bp-lastB)>.002){lastB=bp;window.__ltBuild=bp;dispatchEvent(new CustomEvent('lt:build',{detail:bp}));
+  const s=bp<.34?0:bp<.67?1:2;bsteps.forEach((li,i)=>li.classList.toggle('on',reduce||i<=s));bclock.textContent=Math.round(90*(1-clamp(bp/.96)))}
+ let dark=false;for(const s of darkSecs){const r=s.getBoundingClientRect();if(r.top<40&&r.bottom>40){dark=true;break}}
+ const fr=film.getBoundingClientRect();if(fr.top<40&&fr.bottom>40&&fp>.3)dark=true;
+ nav.classList.toggle('dark',dark);nav.classList.toggle('solid',scrollY>30&&!(fr.top<40&&fr.bottom>40));
+ const br=bookSec.getBoundingClientRect();mbar.classList.toggle('show',scrollY>innerHeight*.7&&!(br.top<innerHeight*.8&&br.bottom>0));
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+filmv.src=(innerWidth<=900?filmv.dataset.sd:filmv.dataset.hd);
+new IntersectionObserver(e=>{e[0].isIntersecting&&!reduce?filmv.play().catch(()=>{}):filmv.pause()},{rootMargin:'200px'}).observe(film);
+track.setAttribute('tabindex','0');track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){track.scrollBy({left:(e.key==='ArrowRight'?1:-1)*innerWidth*.8,behavior:'smooth'})}});
+
+/* ---------- delivery checker (sample table) ---------- */
+const ZONES={M5V:['King West and the Entertainment District','Included','tomorrow'],M5A:['Distillery and Corktown','Included','tomorrow'],M6P:['High Park and the Junction','Included','tomorrow'],M4K:['The Danforth','Included','tomorrow'],M6J:['Trinity Bellwoods','Included','tomorrow'],M4W:['Rosedale','Included','tomorrow'],M2N:['Willowdale, North York','$25','in 2 days'],M1P:['Scarborough Town Centre','$35','in 2 days'],M9A:['Etobicoke','$25','in 2 days'],L5B:['Mississauga City Centre','$55','in 3 days'],L4L:['Woodbridge, Vaughan','$55','in 3 days'],L3R:['Markham','$65','in 3 days'],L6H:['Oakville','$75','in 3 days']};
+function slot(off){const d=new Date();d.setDate(d.getDate()+(off==='tomorrow'?1:off==='in 2 days'?2:3));return d.toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'})}
+const pcIn=$('#pcIn'),pcOut=$('#pcOut');
+function checkPc(){const v=pcIn.value.toUpperCase().replace(/[^A-Z0-9]/g,'');pcIn.value=v;
+ if(v.length<3){pcOut.innerHTML='<b>Toronto, Mississauga, Vaughan, Markham.</b>Enter a code to see the fee and the earliest table slot.';return}
+ const z=ZONES[v];if(z)pcOut.innerHTML='<b>Yes. '+z[0]+'.</b>Delivery and setup: '+z[1].toLowerCase()+(z[1]==='Included'?' in the table price':'')+'. Earliest table slot: '+slot(z[2])+'.';
+ else if(/^[ML]\d[A-Z]$/.test(v))pcOut.innerHTML='<b>Probably. '+v+' is near our area.</b>Send the full address with your quote request and we will confirm the fee the same day.';
+ else pcOut.innerHTML='<b>'+v+' is outside our usual area.</b>We travel further for tables over 80 guests. Add the venue to your quote request and ask.'}
+pcIn.addEventListener('input',checkPc);$$('.try button').forEach(b=>b.addEventListener('click',()=>{pcIn.value=b.dataset.pc;checkPc()}));
+
+/* ---------- quote flow ---------- */
+const FM={table:['Long Table','Built on site, from $19 a guest'],box:['Boxes','One per guest, $16 each, minimum 10'],board:['Boards','Serves 6 to 8, $95 each']};
+const bk={step:0,format:'table',date:null,time:'Evening, guests from 6 pm',qty:1,name:'',email:'',venue:'',done:false};window.bk=bk;
+const body=$('#stepBody'),stepEls=$$('#steps span');
+const days=(()=>{const a=[],d=new Date();d.setDate(d.getDate()+14);while(d.getDay()!==1)d.setDate(d.getDate()+1);for(let i=0;i<21;i++){const x=new Date(d);x.setDate(d.getDate()+i);a.push({d:x,taken:[5,6,12,13,19].includes(i)||i%11===3})}return a})();
+const fmtD=d=>d.toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'});
+function estimate(){if(bk.format==='table'){const c=calc();return{label:st.guests+' guests, about '+c.ft+' ft',total:c.total}}if(bk.format==='box'){const n=Math.max(10,bk.qty);return{label:n+' boxes',total:n*(n>=28?15:16)}}const n=Math.max(1,bk.qty);return{label:n+(n>1?' boards':' board'),total:n*95}}
+function renderStep(){
+ stepEls.forEach((s,i)=>{s.classList.toggle('done',i<bk.step||bk.done);s.classList.toggle('now',i===bk.step&&!bk.done)});
+ const navRow=(next='Next')=>'<div class="nav2">'+(bk.step?'<button type="button" class="back" data-go="-1">Back</button>':'<span></span>')+'<button type="button" class="btn" data-go="1">'+next+' <i>→</i></button></div>';
+ if(bk.done){const e=estimate();body.innerHTML='<h3>Here is the quote request, as we would receive it.</h3><div class="demo"><b>This is a demo.</b> Nothing was sent and no date is being held. On a real site, a written quote would arrive within one working day.</div><div class="sum"><div><span>Format</span><span>'+FM[bk.format][0]+'</span></div><div><span>Date</span><span>'+fmtD(bk.date)+' · '+bk.time.split(',')[0]+'</span></div><div><span>Size</span><span>'+e.label+'</span></div>'+(bk.format==='table'?'<div><span>Dietary</span><span>'+dietText()+'</span></div>':'')+'<div><span>Venue</span><span>'+esc(bk.venue)+'</span></div><div><span>Contact</span><span>'+esc(bk.name)+' · '+esc(bk.email)+'</span></div><div class="t"><span>Estimate before HST</span><span>'+money(e.total)+'</span></div></div><button type="button" class="btn ghost" id="again">Start again</button>';
+  $('#again').addEventListener('click',()=>{Object.assign(bk,{step:0,date:null,name:'',email:'',venue:'',done:false,qty:1});renderStep()});return}
+ if(bk.step===0){body.innerHTML='<h3>What are we making?</h3><div class="opt" role="radiogroup" aria-label="Format">'+Object.entries(FM).map(([k,v])=>'<label><input type="radio" name="fmt" id="fmt-'+k+'" value="'+k+'"'+(bk.format===k?' checked':'')+'><b>'+v[0]+'</b><small>'+v[1]+'</small><i>'+(k==='table'?'from $19':k==='box'?'$16':'$95')+'</i></label>').join('')+'</div>'+navRow('Pick a date');
+  body.querySelectorAll('input[name=fmt]').forEach(i=>i.addEventListener('change',()=>{bk.format=i.value}))}
+ else if(bk.step===1){body.innerHTML='<h3>When is it?</h3><div class="cal" role="group" aria-label="Choose a date">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>'<span>'+d+'</span>').join('')+days.map((x,i)=>'<button type="button" data-i="'+i+'"'+(x.taken?' disabled aria-label="'+fmtD(x.d)+', booked"':' aria-label="'+fmtD(x.d)+'"')+' aria-pressed="'+(bk.date&&+bk.date===+x.d)+'">'+x.d.getDate()+'</button>').join('')+'</div><p class="calnote"><span>Three weeks from '+fmtD(days[0].d)+'. Crossed-out days are booked.</span><span class="sample">sample availability</span></p><div class="f"><label for="bkTime">Service window</label><select id="bkTime">'+['Morning, guests from 10 am','Afternoon, guests from 1 pm','Evening, guests from 6 pm'].map(t=>'<option'+(t===bk.time?' selected':'')+'>'+t+'</option>').join('')+'</select><span class="err" id="dateErr"></span></div>'+navRow('Size it');
+  body.querySelectorAll('.cal button').forEach(b=>b.addEventListener('click',()=>{bk.date=days[+b.dataset.i].d;body.querySelectorAll('.cal button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#dateErr').textContent=''}));
+  $('#bkTime').addEventListener('change',e=>bk.time=e.target.value)}
+ else if(bk.step===2){const e=estimate();
+  if(bk.format==='table')body.innerHTML='<h3>Your table, carried over.</h3><div class="sum"><div><span>Guests</span><span>'+st.guests+'</span></div><div><span>Table length</span><span>about '+calc().ft+' ft</span></div><div><span>Dietary</span><span>'+dietText()+'</span></div><div class="t"><span>Estimate before HST</span><span>'+money(e.total)+'</span></div></div><div class="f"><label for="bkGuests">Change the guest count</label><input type="number" id="bkGuests" min="10" max="200" step="5" value="'+st.guests+'" inputmode="numeric"></div><p class="calnote"><span>Dietary sections are set in the table sizer above.</span><a href="#sizer">Open the sizer</a></p>'+navRow('Your details');
+  else body.innerHTML='<h3>How many '+(bk.format==='box'?'boxes':'boards')+'?</h3><div class="f"><label for="bkQty">Quantity'+(bk.format==='box'?' (minimum 10)':'')+'</label><input type="number" id="bkQty" min="'+(bk.format==='box'?10:1)+'" max="400" value="'+Math.max(bk.format==='box'?10:1,bk.qty)+'" inputmode="numeric"></div><div class="sum"><div class="t"><span>Estimate before HST</span><span id="qtyTot">'+money(e.total)+'</span></div></div>'+navRow('Your details');
+  const gi=$('#bkGuests');if(gi)gi.addEventListener('change',()=>{st.guests=clamp(Math.round(+gi.value/5)*5||50,10,200);syncSizer(true)});
+  const qi=$('#bkQty');if(qi){bk.qty=+qi.value;qi.addEventListener('input',()=>{bk.qty=+qi.value||0;$('#qtyTot').textContent=money(estimate().total)})}}
+ else{body.innerHTML='<h3>Where do we send the quote?</h3><div class="two"><div class="f"><label for="bkName">Your name</label><input id="bkName" autocomplete="name" value="'+esc(bk.name)+'"><span class="err" id="nameErr"></span></div><div class="f"><label for="bkEmail">Email</label><input id="bkEmail" type="email" autocomplete="email" value="'+esc(bk.email)+'"><span class="err" id="emailErr"></span></div></div><div class="f"><label for="bkVenue">Venue or postal code</label><input id="bkVenue" value="'+esc(bk.venue)+'" placeholder="For example, a loft in the Distillery District"><span class="err" id="venueErr"></span></div>'+navRow('Request my quote')}
+ body.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function go(dir){
+ if(dir>0){
+  if(bk.step===1&&!bk.date){$('#dateErr').textContent='Pick a day that is not crossed out.';return}
+  if(bk.step===2&&bk.format!=='table'){const min=bk.format==='box'?10:1;if(!(bk.qty>=min)){bk.qty=min}}
+  if(bk.step===3){bk.name=$('#bkName').value.trim();bk.email=$('#bkEmail').value.trim();bk.venue=$('#bkVenue').value.trim();let ok=true;
+   $('#nameErr').textContent=bk.name?'':(ok=false,'Add your name so we know who to reply to.');
+   $('#emailErr').textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(bk.email)?'':(ok=false,'That email does not look complete. Check for the @ and the ending.');
+   $('#venueErr').textContent=bk.venue?'':(ok=false,'Add the venue or a postal code so we can price delivery.');
+   if(!ok)return;bk.done=true;renderStep();return}
+ }
+ bk.step=clamp(bk.step+dir,0,3);renderStep();
+ const c=$('#bookForm').getBoundingClientRect();if(c.top<70)$('#bookForm').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+$('#bookForm').addEventListener('submit',e=>{e.preventDefault();go(1)});
+$$('[data-format]').forEach(a=>a.addEventListener('click',()=>{bk.format=a.dataset.format;bk.step=0;bk.done=false;renderStep()}));
+renderStep();syncSizer(false);
+/* copy handle */
+$('#copyHandle').addEventListener('click',()=>{const b=$('#copyHandle'),done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy handle',1600)};
+ try{navigator.clipboard.writeText('@longtablegrazing').then(done,sel)}catch(e){sel()}
+ function sel(){const r=document.createRange();r.selectNodeContents($('#handle'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}});
+})();
+</script>
+<script type="module" src="assets/app3d.js"></script>
+</body>
+</html>

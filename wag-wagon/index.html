@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Wag Wagon Grooming</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:opsz,wght@9..40,400..600&display=swap">
+<style>
+/* Layout concept: a die-cast toy van on a clean showroom floor. Cool paper, navy ink, one teal, one tangerine. Twelve columns, left-aligned, very large grotesque type, three big moments (3D van, film, route map) with calm space between. */
+:root{color-scheme:light;
+--paper:#F1F5F1;--paper2:#FAFCF9;--ink:#0E2233;--mut:#51647A;--line:rgba(14,34,51,.13);
+--teal:#0D7379;--teal-d:#07494D;--tang:#F47D26;--tang-ink:#B84E08;--night:#081622;--night2:#0F2536;--on-night:#EAF3F2;--on-night-mut:#9FB4BE;
+--disp:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--pad:clamp(84px,12vw,176px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--tang);color:var(--ink)}
+a{color:inherit}img,canvas,video{display:block}button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--tang);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--tang)}
+h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.035em;line-height:.96;text-wrap:balance}
+h2{font-size:clamp(2.5rem,5.8vw,5.2rem)}
+h1 em,h2 em{font-style:normal;color:var(--teal)}
+.lead{font-size:clamp(1.05rem,1.35vw,1.22rem);color:var(--mut);max-width:33em}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 28px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font:600 15.5px var(--sans);text-decoration:none;cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s}
+.btn i{font-style:normal;transition:transform .5s cubic-bezier(.16,1,.3,1)}.btn:hover i{transform:translateX(5px)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:none}
+.btn.tang{background:var(--tang);border-color:var(--tang);color:var(--ink);box-shadow:0 10px 26px -12px rgba(244,125,38,.9)}.btn.tang:hover{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:none}
+.btn.ink{background:var(--ink);color:#fff}.btn.ink:hover{background:var(--teal);border-color:var(--teal)}
+.btn.light{border-color:rgba(234,243,242,.45);color:var(--on-night)}.btn.light:hover{background:var(--on-night);color:var(--night)}
+.btn.sm{min-height:44px;padding:0 20px;font-size:14.5px}.btn{white-space:nowrap}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.sample{display:inline-block;font:500 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:5px 9px;vertical-align:middle;white-space:nowrap}
+.rv{transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.rv.pre{opacity:0;transform:translateY(34px)}
+section{position:relative}
+.sec{padding-block:var(--pad)}
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(241,245,241,.8);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--line);transition:background .4s,color .4s,border-color .4s}
+.nav.dark{background:rgba(8,22,34,.62);color:var(--on-night);border-color:rgba(234,243,242,.12)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px/1 var(--disp);letter-spacing:-.04em;text-decoration:none;white-space:nowrap}
+.logo svg{width:30px;height:30px;flex:none}
+.nav ul{display:flex;gap:32px;list-style:none;font-size:14.5px;font-weight:500}.nav ul a{text-decoration:none;opacity:.74;transition:opacity .2s}.nav ul a:hover{opacity:1}
+.nav.dark .btn.ink{background:var(--tang);border-color:var(--tang);color:var(--ink)}
+@media(max-width:920px){.nav ul{display:none}.nav .wrap{height:62px}}
+/* hero */
+.hero{overflow:hidden;background:radial-gradient(58% 64% at 74% 50%,#fff 0%,var(--paper) 66%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px;min-height:min(calc(100vh - 71px),900px);padding-block:44px}
+.hero h1{font-size:clamp(2.7rem,5.9vw,5.6rem);line-height:.92;margin:26px 0 30px}
+.hero h1 span{display:block}
+.hero h1 .u{position:relative;display:inline-block;color:var(--teal);white-space:nowrap}
+.hero h1 .u svg{position:absolute;left:-2%;right:-2%;bottom:-.16em;width:104%;height:.22em;overflow:visible}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.trust{display:flex;gap:clamp(22px,4vw,56px);margin-top:52px;padding-top:26px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut);flex-wrap:wrap}
+.trust b{display:block;font:700 28px/1.1 var(--disp);color:var(--ink);letter-spacing:-.03em}
+.stage3d{position:relative}
+.stage3d canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s;touch-action:pan-y;cursor:grab;outline-offset:-4px}
+.stage3d canvas.grabbing{cursor:grabbing}
+.stage3d.live canvas{opacity:1}.stage3d .still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .8s}.stage3d.live .still{opacity:0}
+#heroStage{height:min(640px,72vh)}
+.call{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s;z-index:2}
+.stage3d.live .call{opacity:1}
+.call::before{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--tang);box-shadow:0 0 0 5px rgba(244,125,38,.22)}
+.call span{position:absolute;white-space:nowrap;font:600 12.5px/1.25 var(--sans);background:#fff;border-radius:12px;padding:9px 13px;box-shadow:0 12px 30px -14px rgba(14,34,51,.4);color:var(--ink)}
+.call span small{display:block;font-weight:400;color:var(--mut);font-size:11.5px}
+.call.c1 span{left:-70px;top:74px}.call.c2 span{left:26px;top:-64px}.call.c3 span{left:20px;top:-72px}
+.call::after{content:"";position:absolute;width:26px;height:1px;background:var(--ink);opacity:.4;transform-origin:0 0}
+.call.c1::after{transform:rotate(70deg)}.call.c2::after,.call.c3::after{transform:rotate(-58deg)}
+.doorbtn{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:14px;font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.doorbtn button{border:1px solid var(--line);background:#fff;border-radius:99px;min-height:40px;padding:0 16px;font:600 13px var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+@media(max-width:920px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:34px 20px}#heroStage{height:min(430px,56vh);order:2}.call span{font-size:11px;padding:7px 10px}.call.c1{display:none}.trust{margin-top:34px}}
+/* film */
+.film{height:290vh;background:var(--paper)}
+.film .fs{position:sticky;top:0;height:100vh;overflow:hidden;background:#0a1620}
+.film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .knock{position:absolute;inset:0;background:var(--paper);mix-blend-mode:screen;display:grid;place-items:center;will-change:opacity}
+.film .knock span{font:800 min(27vw,52vh)/1 var(--disp);letter-spacing:-.06em;color:#000;white-space:nowrap;transform-origin:47% 46%;will-change:transform;padding-bottom:.1em}
+.film .shade{position:absolute;inset:0;background:linear-gradient(rgba(8,22,34,.05) 30%,rgba(8,22,34,.8));opacity:0}
+.film .fcap{position:absolute;left:0;right:0;bottom:12vh;color:#fff;opacity:0;transform:translateY(30px);transition:opacity .7s,transform 1s cubic-bezier(.16,1,.3,1)}
+.film .fcap.on{opacity:1;transform:none}
+.film .fcap h2{font-size:clamp(2.6rem,6.4vw,5.8rem);max-width:12em}.film .fcap h2 em{color:var(--tang)}
+.film .fcap p{max-width:31em;margin-top:18px;font-size:18px;color:rgba(255,255,255,.88)}
+.film .hint{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font:600 10.5px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+/* pinned gallery */
+.reg{height:360vh;background:var(--paper2)}
+.reg .ss{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:70px}
+.reg .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(20px,3.4vh,40px)}
+.reg .head h2{font-size:clamp(2.2rem,4.6vw,4.2rem)}
+.count{font:500 15px var(--sans);color:var(--mut);white-space:nowrap}.count b{font:700 44px/1 var(--disp);color:var(--ink);letter-spacing:-.04em;margin-right:8px}
+.track{display:flex;gap:clamp(18px,2.2vw,34px);padding-left:max(28px,calc((100vw - 1320px)/2 + 28px));padding-right:8vw;will-change:transform}
+.frame{position:relative;flex:none;width:min(31vw,46vh);}
+.frame .ph{aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#dfe7e2}
+.frame img{width:116%;max-width:none;height:100%;object-fit:cover;margin-left:-8%;will-change:transform}
+.frame .no{position:absolute;right:16px;top:10px;font:800 clamp(64px,8vw,120px)/1 var(--disp);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px #fff;z-index:2;pointer-events:none}
+.frame h3{font-size:24px;margin:16px 0 4px;letter-spacing:-.03em}.frame p{font-size:14.5px;color:var(--mut);max-width:26em}
+.frame.cta .ph{background:var(--teal);display:grid;place-items:center;text-align:center;color:#fff;padding:30px}.frame.cta h3{font-size:clamp(28px,3vw,44px);margin:0 0 22px}
+.bar{height:2px;background:var(--line);margin-top:clamp(16px,3vh,34px);position:relative}.bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--teal)}
+.reg .fine{font-size:12.5px;color:var(--mut);margin-top:12px}
+@media(max-width:920px){.reg{height:auto}.reg .ss{position:relative;height:auto;padding-block:var(--pad) calc(var(--pad)*.7)}.track{overflow-x:auto;scroll-snap-type:x mandatory;padding-right:28px;padding-bottom:6px;transform:none!important;scrollbar-width:none}.track::-webkit-scrollbar{display:none}.frame{width:74vw;scroll-snap-align:center}.frame img{transform:none!important}.count,.bar{display:none}}
+/* route map */
+.route .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(30px,5vw,64px)}
+.route .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:end}
+#mapStage{aspect-ratio:1.28;border-radius:28px;overflow:hidden;background:radial-gradient(70% 70% at 50% 45%,#fff,#e4ece6)}
+#mapStage::before,#mapStage::after{content:"";position:absolute;left:0;right:0;height:17%;z-index:1;pointer-events:none;backdrop-filter:blur(3.5px);-webkit-backdrop-filter:blur(3.5px)}
+#mapStage::before{top:0;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}#mapStage::after{bottom:0;-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000)}
+.pin{position:absolute;left:var(--x);top:var(--y);z-index:2;transform:translate(-50%,-100%);border:0;background:none;cursor:pointer;padding:0}
+.pin.placed{left:0;top:0}
+.pin b{display:block;transform:translate(-50%,-100%);font:600 13px/1 var(--sans);background:#fff;color:var(--ink);padding:9px 13px;border-radius:99px;box-shadow:0 10px 24px -12px rgba(14,34,51,.5);white-space:nowrap;transition:background .25s,color .25s,transform .4s cubic-bezier(.16,1,.3,1)}
+.pin:not(.placed) b{transform:none}
+.pin:hover b{transform:translate(-50%,-112%)}.pin[aria-pressed="true"] b{background:var(--ink);color:#fff}
+.maptools{position:absolute;left:16px;bottom:16px;z-index:3;display:flex;gap:8px}
+.panel{background:#fff;border-radius:26px;padding:clamp(22px,2.4vw,34px);box-shadow:0 30px 70px -40px rgba(14,34,51,.45)}
+.panel label{font:600 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:8px}
+select,input[type=text],input[type=email]{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper2);padding:0 14px;font-size:16px}
+.panel h3{font-size:clamp(34px,3.6vw,52px);margin:22px 0 4px}
+.panel .day{color:var(--teal);font-weight:600}
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:20px 0}
+.week span{text-align:center;font:600 12px var(--sans);padding:10px 0;border-radius:12px;background:var(--paper);color:var(--mut);transition:background .3s,color .3s}.week span.on{background:var(--tang);color:var(--ink)}
+.dates{display:grid;gap:10px}.dates div{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:12px 0;border-top:1px solid var(--line)}.dates div b{font-weight:600}.dates div span{color:var(--mut);text-align:right}
+.fee{margin:16px 0 20px;font-size:14.5px;color:var(--mut)}.fee b{color:var(--ink)}
+@media(max-width:920px){.route .grid,.route .head{grid-template-columns:1fr}#mapStage{aspect-ratio:1.05}.pin b{font-size:11.5px;padding:7px 10px}}
+/* inside the wagon */
+.inside{height:330vh;background:var(--night);color:var(--on-night)}
+.inside .ws{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(60% 60% at 68% 58%,var(--night2),var(--night) 70%)}
+.inside .wrap{height:100%;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:20px;padding-top:70px}
+.inside .eyebrow{color:#6fd3d6}
+.inside h2{margin:22px 0 clamp(26px,5vh,54px)}.inside h2 em{color:var(--tang)}
+.beats{position:relative;min-height:190px}
+.beat{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(18px);transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.beat.on{opacity:1;transform:none}
+.beat .n{font:800 15px var(--disp);color:var(--tang);letter-spacing:.04em}
+.beat h3{font-size:clamp(26px,2.6vw,38px);margin:8px 0 12px;letter-spacing:-.03em}.beat p{color:var(--on-night-mut);max-width:26em}
+.dots{display:flex;gap:8px;margin-top:26px}.dots i{width:34px;height:3px;border-radius:3px;background:rgba(234,243,242,.2);transition:background .4s}.dots i.on{background:var(--tang)}
+#inStage{height:min(74vh,700px)}
+@media(max-width:920px){.inside .wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:86px;gap:0}#inStage{height:44vh;order:2}.inside h2{font-size:2.3rem;margin:14px 0 18px}.beats{min-height:170px}}
+/* estimator */
+.est .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,84px);align-items:start;margin-top:clamp(34px,5vw,70px)}
+.est .photo{position:sticky;top:110px;border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:#dfe7e2}.est .photo img{width:100%;height:100%;object-fit:cover}
+.result{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-radius:20px;padding:20px 22px}
+.result .lab{font:600 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.result .price{font:800 clamp(40px,4.6vw,62px)/1 var(--disp);letter-spacing:-.045em;margin:6px 0}
+.result p{font-size:14px;color:var(--mut)}
+fieldset{border:0;min-width:0}
+.q{padding:26px 0;border-top:1px solid var(--line)}.q:first-child{border-top:0;padding-top:0}
+.q legend,.qlab{font:700 21px var(--disp);letter-spacing:-.025em;margin-bottom:14px;padding:0;float:left;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;clear:both}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper2);font-weight:500;font-size:15px;transition:background .25s,color .25s,border-color .25s}
+.chip span small{color:var(--mut);font-size:12.5px;transition:color .25s}
+.chip:hover span{border-color:var(--ink)}
+.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}.chip input:checked+span small{color:#b9c7d2}
+.chip input:focus-visible+span{outline:2.5px solid var(--tang);outline-offset:3px}
+.est .go{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px}
+@media(max-width:920px){.est .grid{grid-template-columns:1fr}.est .photo{position:relative;top:0;aspect-ratio:1}}
+/* packages */
+.pk{background:var(--paper2)}
+.pk .cols{display:grid;grid-template-columns:1fr 1.14fr 1fr;gap:0;margin-top:clamp(40px,6vw,84px);align-items:stretch}
+.plan{padding:clamp(26px,3vw,44px);border-top:1.5px solid var(--ink);display:flex;flex-direction:column}
+.plan h3{font-size:26px;letter-spacing:-.03em}.plan .pr{font:800 clamp(52px,6vw,84px)/1 var(--disp);letter-spacing:-.05em;margin:22px 0 4px}.plan .pr small{font:500 15px var(--sans);letter-spacing:0;color:inherit;opacity:.65;margin-left:6px}
+.plan .for{font-size:14.5px;opacity:.7}.plan ul{list-style:none;margin:26px 0 32px;display:grid;gap:11px;font-size:15.5px}.plan li{padding-left:24px;position:relative}.plan li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--tang)}
+.plan .btn{margin-top:auto;align-self:flex-start}
+.plan.star{background:var(--teal);color:#fff;border-radius:28px;border-top:0;margin-block:-22px;padding-block:clamp(48px,5vw,66px);box-shadow:0 40px 80px -40px rgba(7,73,77,.8)}
+.plan.star .tag{font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink);background:var(--tang);align-self:flex-start;padding:7px 12px;border-radius:99px;margin-bottom:18px}
+@media(max-width:920px){.pk .cols{grid-template-columns:1fr;gap:18px}.plan.star{margin-block:0}}
+/* steps */
+.steps .rowg{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,26px);margin-top:clamp(36px,5vw,72px)}
+.step .ph{border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#dfe7e2}.step:nth-child(even){margin-top:56px}
+.step img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}.step:hover img{transform:scale(1.05)}
+.step .t{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin:18px 0 6px}
+.step h3{font-size:23px;letter-spacing:-.03em;margin-bottom:6px}.step p{font-size:14.5px;color:var(--mut)}
+@media(max-width:920px){.steps .rowg{grid-template-columns:1fr 1fr}.step:nth-child(even){margin-top:34px}}
+/* reviews */
+.rev{background:var(--paper2)}
+.rev .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(30px,6vw,100px);align-items:end}
+.rev blockquote{font:600 clamp(1.7rem,3.3vw,3rem)/1.1 var(--disp);letter-spacing:-.03em;margin-top:26px}
+.rev cite{display:block;font:500 14px var(--sans);font-style:normal;color:var(--mut);margin-top:22px;letter-spacing:0}
+.rev .side{display:grid;gap:26px}.rev .side p{font-size:16.5px;padding-top:22px;border-top:1px solid var(--line)}
+.rev .score b{font:800 64px/1 var(--disp);letter-spacing:-.05em}
+/* booking */
+.book{background:var(--teal-d);color:#fff}
+.book .grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,84px);align-items:start}
+.book .eyebrow{color:#8be0e2}.book h2 em{color:var(--tang)}.book .lead{color:rgba(255,255,255,.76);margin-top:22px}
+.assure{list-style:none;margin-top:36px;display:grid;gap:0}.assure li{padding:16px 0;border-top:1px solid rgba(255,255,255,.16);font-size:15px;color:rgba(255,255,255,.8)}.assure b{color:#fff;display:block;font-weight:600}
+.card{background:var(--paper2);color:var(--ink);border-radius:28px;padding:clamp(22px,3vw,42px);box-shadow:0 50px 100px -50px rgba(0,0,0,.6)}
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:28px}
+.prog div{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding-top:12px;border-top:3px solid var(--line);transition:border-color .4s,color .4s}.prog div.on{border-color:var(--tang);color:var(--ink)}.prog div.done{border-color:var(--teal)}
+.card h3{font-size:clamp(26px,2.8vw,36px);margin-bottom:20px}
+.field{margin-bottom:16px}.field label,.card .lab{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:8px}
+.err{color:#B3261E;font-size:13.5px;margin-top:6px;min-height:0}
+.sum{background:var(--paper);border-radius:16px;padding:16px 18px;font-size:15px;margin-bottom:18px}.sum b{font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.slot{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:500;font-size:14.5px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.slot:hover:not(:disabled){border-color:var(--ink)}.slot[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}.slot:disabled{opacity:.38;text-decoration:line-through;cursor:default}
+.dayrow{font-weight:600;margin:14px 0 8px;font-size:15px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;margin:6px 0 4px;cursor:pointer}.check input{width:22px;height:22px;flex:none;accent-color:var(--teal);margin-top:1px}
+.navrow{display:flex;justify-content:space-between;gap:12px;margin-top:24px;align-items:center}
+.linkb{background:none;border:0;font-weight:600;cursor:pointer;min-height:44px;padding:0 6px;color:var(--mut)}
+.done-note{background:#FFF1E4;border:1.5px dashed var(--tang);border-radius:14px;padding:14px 16px;font-size:14.5px;margin-bottom:18px}
+.recap{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:15px}.recap dt{color:var(--mut)}.recap dd{font-weight:500}
+@media(max-width:920px){.book .grid,.rev .grid{grid-template-columns:1fr}.slots{grid-template-columns:1fr 1fr}}
+/* faq */
+.faq .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,84px)}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font:600 clamp(19px,1.8vw,23px)/1.2 var(--disp);letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 28px/1 var(--sans);color:var(--teal);transition:transform .4s}details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 40px 26px 0;color:var(--mut);max-width:38em}
+@media(max-width:920px){.faq .grid{grid-template-columns:1fr}}
+/* footer */
+footer{background:var(--night);color:var(--on-night);overflow:hidden}
+footer .top{display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap;padding-block:clamp(60px,9vw,120px) clamp(40px,6vw,80px)}
+footer .top h2{font-size:clamp(2.4rem,5.4vw,4.8rem)}footer .top h2 em{color:var(--tang)}
+footer .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding-block:36px;border-top:1px solid rgba(234,243,242,.14);font-size:14.5px;color:var(--on-night-mut)}
+footer .cols b{display:block;font:600 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--on-night);margin-bottom:12px}
+.handle{color:var(--on-night);font-weight:600;user-select:all}
+.copy{margin-top:10px;border:1px solid rgba(234,243,242,.3);background:none;color:var(--on-night);border-radius:99px;min-height:40px;padding:0 14px;font-size:13px;cursor:pointer}
+.mark{font:800 clamp(90px,21vw,360px)/.8 var(--disp);letter-spacing:-.065em;color:transparent;-webkit-text-stroke:1.5px rgba(111,211,214,.34);white-space:nowrap;text-align:center;margin-bottom:-.06em;user-select:none}
+.legal{font-size:12.5px;color:var(--on-night-mut);padding-block:22px 26px}
+@media(max-width:920px){footer .cols{grid-template-columns:1fr 1fr}}
+/* mobile booking bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;align-items:center;justify-content:space-between;gap:12px;background:rgba(250,252,249,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transform:translateY(110%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.mbar.show{transform:none}.mbar b{display:block;font:700 16px var(--disp);letter-spacing:-.02em}.mbar span{font-size:12.5px;color:var(--mut)}
+@media(max-width:920px){.mbar{display:flex}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important;animation:none!important}
+ .film,.inside,.reg{height:auto}.film .fs,.inside .ws,.reg .ss{position:relative;height:auto;min-height:0}.film .fs{min-height:100vh}
+ .film .knock,.film .hint{display:none}.film .shade{opacity:1!important}.film .fcap{opacity:1;transform:none;position:relative;padding-top:56vh;padding-bottom:10vh;bottom:auto}
+ .reg .ss{padding-block:var(--pad)}.track{overflow-x:auto;transform:none!important}.inside .wrap{padding-block:120px 80px}.beats{min-height:0;display:grid;gap:26px}.beat{position:relative;opacity:1;transform:none}.dots{display:none}}
+</style>
+
+<nav class="nav" id="nav" aria-label="Main"><div class="wrap">
+ <a class="logo" href="#top" aria-label="Wag Wagon, home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F47D26"/><g fill="#0E2233"><ellipse cx="16" cy="19.5" rx="5.6" ry="4.6"/><ellipse cx="8.6" cy="15.2" rx="2.2" ry="2.9" transform="rotate(-26 8.6 15.2)"/><ellipse cx="13.1" cy="10.4" rx="2.3" ry="3.1" transform="rotate(-8 13.1 10.4)"/><ellipse cx="18.9" cy="10.4" rx="2.3" ry="3.1" transform="rotate(8 18.9 10.4)"/><ellipse cx="23.4" cy="15.2" rx="2.2" ry="2.9" transform="rotate(26 23.4 15.2)"/></g></svg>Wag Wagon</a>
+ <ul><li><a href="#route">Route</a></li><li><a href="#inside">The wagon</a></li><li><a href="#estimate">Prices</a></li><li><a href="#visit">A visit</a></li><li><a href="#faq">Questions</a></li></ul>
+ <a class="btn ink sm" href="#book">Book a groom <i>→</i></a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div>
+  <p class="eyebrow">Mobile dog grooming · North Denver suburbs</p>
+  <h1><span>The groomer</span><span>that parks in</span><span><span class="u">your driveway.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 3, 90 18, 150 9 S 250 4, 297 12" fill="none" stroke="#F47D26" stroke-width="5" stroke-linecap="round"/></svg></span></span></h1>
+  <p class="lead">One dog at a time, in a warm, self-contained salon on wheels. No cages, no car ride, no afternoon lost. Full grooms from $65, door to door in about 90 minutes.</p>
+  <div class="row"><a class="btn tang" href="#book">Book a driveway groom <i>→</i></a><a class="btn" href="#route">See when we are on your street</a></div>
+  <div class="trust"><div><b>1 : 1</b>one dog, one groomer</div><div><b>50 gal</b>warm water on board</div><div><b>4.9 ★</b>from 212 visits <span class="sample">sample</span></div></div>
+ </div>
+ <div class="stage3d" id="heroStage">
+  <img class="still" src="assets/hero-still.webp" alt="The Wag Wagon grooming van, teal and cream with a tangerine stripe" width="1200" height="900">
+  <canvas id="van3d" tabindex="0" role="button" aria-pressed="false" aria-label="3D model of the Wag Wagon van. Drag or use the arrow keys to turn it. Press Enter to slide the door."></canvas>
+  <div class="call c1" data-p="-1.05,.72,.8" data-n="0,0,1"><span>50 gallons, heated<small>enough for the muddiest retriever</small></span></div>
+  <div class="call c2" data-p=".1,1.5,.82" data-n="0,0,1"><span>One dog at a time<small>the door closes behind yours</small></span></div>
+  <div class="call c3" data-p="-.55,1.95,0" data-n="0,1,.9"><span>Quiet roof vent<small>fresh air, no dryer roar</small></span></div>
+  <div class="doorbtn"><span>Drag to turn</span><button type="button" id="doorBtn">Open the door</button></div>
+ </div>
+</div></header>
+
+<section class="film" id="film" aria-label="Film">
+ <div class="fs">
+  <img class="poster" src="assets/film-poster.webp" alt="" loading="lazy" decoding="async">
+  <video id="filmv" muted loop playsinline preload="none" poster="assets/film-poster.webp" data-hd="assets/film-hd.mp4" data-sd="assets/film-sd.mp4" aria-label="A groomer towel-drying a small terrier after a bath"></video>
+  <div class="knock" id="knock"><span id="kw">fluffy.</span></div>
+  <div class="shade" id="fshade"></div>
+  <div class="fcap" id="fcap"><div class="wrap"><h2>Salon fresh, without <em>leaving home.</em></h2><p>Warm bath, towel, low-heat dry and a full haircut, forty feet from the couch. Your dog walks back in before the kettle has cooled.</p></div></div>
+  <div class="hint" id="fhint">Scroll</div>
+ </div>
+</section>
+
+<section class="reg" id="regulars" aria-label="The regulars">
+ <div class="ss">
+  <div class="wrap head"><div><p class="eyebrow">The regulars</p><h2 style="margin-top:18px">Good dogs, <em>great hair days.</em></h2></div><div class="count"><b id="sn">01</b>/ 06</div></div>
+  <div class="track" id="track">
+   <article class="frame"><span class="no">01</span><div class="ph"><img src="assets/d-pom.webp" alt="A white Pomeranian with a wide open smile" loading="lazy" decoding="async"></div><h3>The cloud</h3><p>Pomeranians and Samoyeds. Bath, low-heat fluff dry, tidy feet. From $80.</p></article>
+   <article class="frame"><span class="no">02</span><div class="ph"><img src="assets/d-doodle.webp" alt="A chocolate doodle with a curly coat, tongue out" loading="lazy" decoding="async"></div><h3>The doodle</h3><p>Curly coats that mat if you blink. Full groom every six weeks. From $125.</p></article>
+   <article class="frame"><span class="no">03</span><div class="ph"><img src="assets/d-couch.webp" alt="A happy tan dog sitting on a couch" loading="lazy" decoding="async"></div><h3>The wash and go</h3><p>Short coats, big shedders. Bath, de-shed and nails in under an hour. From $70.</p></article>
+   <article class="frame"><span class="no">04</span><div class="ph"><img src="assets/d-shaggy.webp" alt="A long-haired brown dog looking at the camera" loading="lazy" decoding="async"></div><h3>The eyebrows</h3><p>Wire and long coats, scissored by hand so they can see the squirrels again.</p></article>
+   <article class="frame"><span class="no">05</span><div class="ph"><img src="assets/d-grass.webp" alt="A fluffy orange dog lying in sunlit grass" loading="lazy" decoding="async"></div><h3>The senior</h3><p>Slow introductions, extra breaks, a non-slip table and nobody else in the room.</p></article>
+   <article class="frame cta"><span class="no">06</span><div class="ph"><div><h3>Yours is next.</h3><a class="btn tang" href="#book">Book a groom <i>→</i></a></div></div></article>
+  </div>
+  <div class="wrap"><div class="bar"><i id="sbar"></i></div><p class="fine">Stock photographs stand in for client dogs in this demo.</p></div>
+ </div>
+</section>
+
+<section class="sec route" id="route">
+ <div class="wrap">
+  <div class="head"><div><p class="eyebrow rv">Where is the wagon</p><h2 class="rv" style="margin-top:20px">One neighbourhood <em>a day.</em></h2></div><p class="lead rv">We work one area each day so nobody pays for our driving. Tap a pin, or pick from the list, and the wagon heads over.</p></div>
+  <div class="grid">
+   <div class="stage3d rv" id="mapStage">
+    <img class="still" src="assets/map-still.webp" alt="Illustrated map of the six neighbourhoods on the Wag Wagon route" loading="lazy" decoding="async">
+    <canvas id="map3d" aria-hidden="true"></canvas>
+    <button class="pin" type="button" data-id="arvada" style="--x:17%;--y:72%"><b>Arvada</b></button>
+    <button class="pin" type="button" data-id="westminster" style="--x:40%;--y:50%"><b>Westminster</b></button>
+    <button class="pin" type="button" data-id="broomfield" style="--x:33%;--y:26%"><b>Broomfield</b></button>
+    <button class="pin" type="button" data-id="erie" style="--x:68%;--y:17%"><b>Erie</b></button>
+    <button class="pin" type="button" data-id="northglenn" style="--x:63%;--y:47%"><b>Northglenn</b></button>
+    <button class="pin" type="button" data-id="thornton" style="--x:83%;--y:60%"><b>Thornton</b></button>
+    <div class="maptools"><button class="btn sm ink" type="button" id="tourBtn">Play the week</button></div>
+   </div>
+   <div class="panel rv" style="--d:.1s">
+    <label for="hoodSel">Your neighbourhood</label>
+    <select id="hoodSel"></select>
+    <h3 id="pName">Westminster</h3>
+    <p class="day" id="pDay">Every Wednesday</p>
+    <div class="week" id="pWeek" aria-hidden="true"><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+    <div class="dates" id="pDates"></div>
+    <p class="fee" id="pFee"></p>
+    <a class="btn tang" href="#book" id="pBook" style="width:100%;justify-content:center">Book Westminster <i>→</i></a>
+    <p style="margin-top:14px;text-align:center"><span class="sample">sample availability</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="inside" id="inside" aria-label="Inside the wagon">
+ <div class="ws"><div class="wrap">
+  <div>
+   <p class="eyebrow">Inside the wagon</p>
+   <h2>A whole salon. <em>Nothing borrowed.</em></h2>
+   <div class="beats" id="beats">
+    <div class="beat on"><span class="n">01 · WATER</span><h3>Fifty gallons, already warm.</h3><p>A fresh tank and an on-board heater ride in the back. We never ask for your hose, your tub or your towels.</p></div>
+    <div class="beat"><span class="n">02 · POWER AND AIR</span><h3>Its own quiet power.</h3><p>A roof vent and a hushed generator run the dryer and the clippers. No extension cord through your window.</p></div>
+    <div class="beat"><span class="n">03 · THE BAY</span><h3>One dog. Door closed.</h3><p>No cages and no barking neighbours. Your dog has the table, the groomer and the whole wagon to themselves.</p></div>
+   </div>
+   <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+  </div>
+  <div class="stage3d" id="inStage"><img class="still" src="assets/inside-still.webp" alt="The Wag Wagon at night with its side door open onto a warmly lit grooming bay" loading="lazy" decoding="async"><canvas id="in3d" aria-hidden="true"></canvas></div>
+ </div></div>
+</section>
+
+<section class="sec est" id="estimate">
+ <div class="wrap">
+  <p class="eyebrow rv">Groom estimator</p>
+  <h2 class="rv" style="margin-top:20px;max-width:11em">A price <em>before we knock.</em></h2>
+  <div class="grid">
+   <div class="photo rv"><img src="assets/d-towel.webp" alt="A small dog wrapped in a white towel after a bath" loading="lazy" decoding="async">
+    <div class="result" aria-live="polite"><span class="lab">Your estimate</span><div class="price" id="ePrice">$125–$140</div><p id="eMeta">Full groom · about 2 h 10 on the table</p></div></div>
+   <form id="estForm" class="rv" style="--d:.1s" novalidate>
+    <fieldset class="q"><legend>How big is your dog?</legend><div class="chips" id="eSize"></div></fieldset>
+    <fieldset class="q"><legend>What is the coat like?</legend><div class="chips" id="eCoat"></div></fieldset>
+    <fieldset class="q"><legend>How is it today?</legend><div class="chips" id="eCond"></div></fieldset>
+    <fieldset class="q"><legend>What are we doing?</legend><div class="chips" id="eSvc"></div></fieldset>
+    <fieldset class="q"><legend>Any extras?</legend><div class="chips" id="eAdds"></div></fieldset>
+    <div class="go"><a class="btn tang" href="#book" id="eBook">Book this groom <i>→</i></a><span style="font-size:14px;color:var(--mut)">The final price is confirmed at the door, before we start.</span></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="sec pk" id="packages">
+ <div class="wrap">
+  <p class="eyebrow rv">Packages</p>
+  <h2 class="rv" style="margin-top:20px">Three ways <em>to ride.</em></h2>
+  <div class="cols">
+   <div class="plan rv"><h3>Rinse &amp; Run</h3><p class="pr">$45<small>and up</small></p><p class="for">Short coats and in-between visits</p><ul><li>Warm bath with oatmeal shampoo</li><li>Blow dry and brush out</li><li>Nail trim and ear clean</li><li>Face, feet and sanitary tidy</li></ul><a class="btn" href="#book" data-svc="bath">Book a bath <i>→</i></a></div>
+   <div class="plan star rv" style="--d:.08s"><span class="tag">Most booked</span><h3>The Full Wag</h3><p class="pr">$65<small>and up</small></p><p class="for">The whole haircut, head to tail</p><ul><li>Everything in Rinse &amp; Run</li><li>Full haircut to breed standard or your photo</li><li>Hand scissoring on face and legs</li><li>Paw balm, cologne spritz and a bandana</li><li>Photo report sent to your phone</li></ul><a class="btn tang" href="#book" data-svc="full">Book a full groom <i>→</i></a></div>
+   <div class="plan rv" style="--d:.16s"><h3>Wag Club</h3><p class="pr">10%<small>off every visit</small></p><p class="for">For dogs on a schedule</p><ul><li>A standing slot every 4, 6 or 8 weeks</li><li>Same groomer, same time, same day</li><li>Free teeth brushing each visit</li><li>Pause or cancel any time</li></ul><a class="btn" href="#book" data-svc="full">Join the club <i>→</i></a></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec steps" id="visit">
+ <div class="wrap">
+  <p class="eyebrow rv">A visit</p>
+  <h2 class="rv" style="margin-top:20px;max-width:12em">Door to door in about <em>90 minutes.</em></h2>
+  <div class="rowg">
+   <div class="step rv"><div class="ph"><img src="assets/s-wash.webp" alt="A groomer in pink gloves washing a small dog in a steel tub" loading="lazy" decoding="async"></div><p class="t">0:10 · Bath</p><h3>Warm bath on board</h3><p>Two shampoos, a conditioner matched to the coat, and water that is already warm.</p></div>
+   <div class="step rv" style="--d:.08s"><div class="ph"><img src="assets/s-dry.webp" alt="A poodle being dried with a low-heat hose" loading="lazy" decoding="async"></div><p class="t">0:30 · Dry</p><h3>Low heat, by hand</h3><p>No cage dryers. A quiet low-heat dryer and a lot of towels.</p></div>
+   <div class="step rv" style="--d:.16s"><div class="ph"><img src="assets/s-brush.webp" alt="A spaniel being brushed on a grooming table" loading="lazy" decoding="async"></div><p class="t">0:50 · Brush</p><h3>Brush out and de-shed</h3><p>Undercoat out, tangles worked through gently, never ripped.</p></div>
+   <div class="step rv" style="--d:.24s"><div class="ph"><img src="assets/s-trim.webp" alt="A groomer scissoring the face of a Yorkshire terrier" loading="lazy" decoding="async"></div><p class="t">1:10 · Trim</p><h3>Scissors, then home</h3><p>Haircut, nails and ears, then we walk them back to your door.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec rev" id="reviews">
+ <div class="wrap"><div class="grid">
+  <div><p class="eyebrow rv">Word on the street</p>
+   <blockquote class="rv">“Biscuit used to shake the whole drive to the salon. Now he sees the teal van from the window and waits at the door.”<cite>Marisol T., Arvada · mini goldendoodle <span class="sample">sample review</span></cite></blockquote></div>
+  <div class="side rv" style="--d:.1s">
+   <div class="score"><b>4.9</b> <span style="color:var(--mut)">from 212 visits</span> <span class="sample">sample</span></div>
+   <p>“My 13-year-old lab can’t do stairs or long car rides. They lifted her in and took breaks.”<cite>Dev P., Broomfield <span class="sample">sample review</span></cite></p>
+   <p>“The estimate said $100 to $115. I paid $105. Same groomer every six weeks.”<cite>Hannah K., Erie <span class="sample">sample review</span></cite></p>
+  </div>
+ </div></div>
+</section>
+
+<section class="sec book" id="book">
+ <div class="wrap"><div class="grid">
+  <div>
+   <p class="eyebrow">Book a driveway groom</p>
+   <h2 style="margin-top:20px">Four short steps. <em>About a minute.</em></h2>
+   <p class="lead">Pick your stop and a slot. We text to confirm within two working hours.</p>
+   <ul class="assure">
+    <li><b>$20 deposit, taken off your total</b>Nothing else is charged until the groom is done.</li>
+    <li><b>Free reschedule up to 24 hours before</b>Snow day or sick pup, just tell us.</li>
+    <li><b>Pay only for what we finish</b>If your dog is too stressed to continue, we stop and charge for the work done.</li>
+   </ul>
+  </div>
+  <div class="card" id="bookCard">
+   <div class="prog" id="prog" role="list"><div role="listitem">1 Where</div><div role="listitem">2 Your dog</div><div role="listitem">3 Slot</div><div role="listitem">4 You</div></div>
+   <div id="stepHost"></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="sec faq" id="faq">
+ <div class="wrap"><div class="grid">
+  <div><p class="eyebrow rv">Fair questions</p><h2 class="rv" style="margin-top:20px">Before you let a van <em>near your dog.</em></h2></div>
+  <div class="rv" style="--d:.1s">
+   <details open><summary>Do you need my water, power or bathroom?</summary><p>No. The wagon carries 50 gallons of fresh water, a water heater, a quiet generator and its own waste tank. We need a flat parking spot and your dog.</p></details>
+   <details><summary>Do I have to be home?</summary><p>Only to hand over and collect your dog. Many owners work from the kitchen table while we work in the driveway.</p></details>
+   <details><summary>My dog is anxious or hates the groomer. Will this work?</summary><p>It usually goes better. There are no other dogs, no cages and no car ride. We go slowly, and we stop if your dog has had enough.</p></details>
+   <details><summary>What if the coat is matted?</summary><p>Light tangles are brushed out. A coat matted to the skin is clipped short for comfort, and costs $15 to $40 more. We show you before we start.</p></details>
+   <details><summary>Which vaccinations do you require?</summary><p>Current rabies for every dog, and bordetella for dogs under one year. A photo of the vet record is fine.</p></details>
+   <details><summary>What happens when it snows?</summary><p>The wagon is heated and we work through most Colorado weather. If roads are unsafe we move your slot at no charge.</p></details>
+   <details><summary>Is there a travel fee?</summary><p>Not on your neighbourhood's regular day. Erie is $15, on alternate Thursdays.</p></details>
+  </div>
+ </div></div>
+</section>
+
+<footer>
+ <div class="wrap top"><h2>Clean dog. <em>Short walk home.</em></h2><a class="btn tang" href="#book">Book a groom <i>→</i></a></div>
+ <div class="wrap cols">
+  <div><b>Service area</b>Arvada · Tuesdays<br>Westminster · Wednesdays<br>Broomfield · Thursdays<br>Erie · alternate Thursdays<br>Northglenn · Fridays<br>Thornton · Saturdays</div>
+  <div><b>Hours</b>Tuesday to Saturday<br>8:30 am to 5:00 pm<br>Texts answered until 7 pm<br>Closed Sunday and Monday</div>
+  <div><b>Based in</b>Westminster, Colorado<br>We come to you. There is no shopfront.</div>
+  <div><b>Instagram</b><span class="handle" id="handle">@wagwagon.denver</span><br><button class="copy" type="button" id="copyBtn">Copy handle</button></div>
+ </div>
+ <div class="mark" aria-hidden="true">Wag Wagon</div>
+ <div class="wrap legal">Demo concept site. Fictional business. Photos and video: Pexels. Reviews, prices and availability are samples.</div>
+</footer>
+
+<div class="mbar" id="mbar"><div><b id="mbName">Full groom from $65</b><span id="mbMeta">Westminster · Wednesdays</span></div><a class="btn tang sm" href="#book">Book <i>→</i></a></div>
+
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+<script type="module" src="assets/app3d.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+/* in-page links scroll by script so they work under any host base URL */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+/* reveals: hide only what is confirmed below the fold, so content shows even if observers never fire */
+if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ $$('.rv').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.9)el.classList.add('pre');io.observe(el)})}
+
+/* ---------- data ---------- */
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const HOODS=[{id:'arvada',name:'Arvada',day:2,fee:0},{id:'westminster',name:'Westminster',day:3,fee:0},{id:'broomfield',name:'Broomfield',day:4,fee:0},{id:'erie',name:'Erie',day:4,fee:15,alt:true},{id:'northglenn',name:'Northglenn',day:5,fee:0},{id:'thornton',name:'Thornton',day:6,fee:0}];
+const TIMES=['8:30 am','10:45 am','1:15 pm','3:30 pm'];
+const SIZES={toy:['Toy','under 10 lb',45,65,50],small:['Small','10 to 25 lb',55,80,65],medium:['Medium','25 to 50 lb',70,100,80],large:['Large','50 to 90 lb',90,130,105],giant:['Giant','over 90 lb',115,165,135]};
+const COATS={short:['Short and smooth',1],double:['Double coat',1.15],curly:['Curly or doodle',1.25],long:['Long and silky',1.2]};
+const CONDS={good:['Brushed most weeks',0,0,0],tangle:['A few tangles',10,10,10],matted:['Matted to the skin',15,40,25]};
+const SVCS={bath:['Bath and tidy'],full:['Full groom']};
+const ADDS={teeth:['Teeth brushing',12,5],deshed:['De-shed treatment',20,15],facial:['Blueberry facial',10,5],grind:['Nail grind',10,5],portrait:['Portrait mini-session',45,15]};
+const st={hood:'westminster',size:'medium',coat:'curly',cond:'good',svc:'full',adds:[],slot:null,step:0,dog:'',name:'',contact:'',ok:false};
+const hood=id=>HOODS.find(h=>h.id===id);
+function nextDates(h,n){const out=[],d=new Date();d.setHours(12,0,0,0);do{d.setDate(d.getDate()+1)}while(d.getDay()!==h.day);for(let i=0;i<n;i++){out.push(new Date(d));d.setDate(d.getDate()+(h.alt?14:7))}return out}
+const fmt=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const taken=(h,di,ti)=>((h.day*3+di*2+ti*5+di*ti)%4)===0;
+
+/* ---------- scroll-driven set pieces (native scroll, values eased in one rAF loop) ---------- */
+const film=$('#film'),kw=$('#kw'),knock=$('#knock'),fcap=$('#fcap'),fshade=$('#fshade'),fhint=$('#fhint'),filmv=$('#filmv');
+const reg=$('#regulars'),track=$('#track'),sbar=$('#sbar'),sn=$('#sn'),frames=$$('.frame'),nav=$('#nav'),mbar=$('#mbar'),bookSec=$('#book'),inside=$('#inside'),beats=$$('.beat'),dots=$$('#dots i');
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
+const darkSecs=[inside,bookSec,document.querySelector('footer')];
+let fp=0,gp=0,lastBeat=0;
+function kwOrigin(){try{const t=kw.firstChild,r=document.createRange();r.setStart(t,1);r.setEnd(t,2);const o=kw.style.transform;kw.style.transform='none';const a=r.getBoundingClientRect(),b=kw.getBoundingClientRect();kw.style.transform=o;if(b.width)kw.style.transformOrigin=((a.left+a.width*.5-b.left)/b.width*100).toFixed(2)+'% 44%'}catch(e){}}
+kwOrigin();addEventListener('resize',kwOrigin);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(kwOrigin);
+function tick(){
+ const desk=innerWidth>920;
+ if(!reduce){fp+=(prog(film)-fp)*.14;
+  const z=Math.pow(Math.min(1,fp/.62),2.6);kw.style.transform='scale('+(1+z*110).toFixed(3)+')';
+  knock.style.opacity=fp<.5?1:Math.max(0,1-(fp-.5)/.14);fshade.style.opacity=clamp((fp-.58)/.16);fcap.classList.toggle('on',fp>.68);fhint.style.opacity=Math.max(0,1-fp*7);
+  const b=Math.min(2,Math.floor(prog(inside)*2.999));if(b!==lastBeat){lastBeat=b;beats.forEach((el,i)=>el.classList.toggle('on',i===b));dots.forEach((el,i)=>el.classList.toggle('on',i<=b))}}
+ if(desk&&!reduce){gp+=(prog(reg)-gp)*.12;const max=track.scrollWidth-innerWidth;track.style.transform='translate3d('+(-gp*max).toFixed(1)+'px,0,0)';sbar.style.width=(gp*100).toFixed(2)+'%';sn.textContent='0'+Math.min(6,1+Math.floor(gp*5.99));
+  frames.forEach(f=>{const im=f.querySelector('img');if(!im)return;const b=f.getBoundingClientRect(),c=(b.left+b.width/2)/innerWidth-.5;im.style.transform='translate3d('+(c*-7).toFixed(2)+'%,0,0)'})}
+ let dark=false;const fr=film.getBoundingClientRect();if(fr.top<40&&fr.bottom>40&&fp>.56)dark=true;
+ for(const s of darkSecs){const r=s.getBoundingClientRect();if(r.top<40&&r.bottom>40){dark=true;break}}nav.classList.toggle('dark',dark);
+ const br=bookSec.getBoundingClientRect();mbar.classList.toggle('show',scrollY>innerHeight*.7&&!(br.top<innerHeight*.8&&br.bottom>0));
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+filmv.src=(innerWidth<=920?filmv.dataset.sd:filmv.dataset.hd);
+new IntersectionObserver(e=>{e[0].isIntersecting&&!reduce?filmv.play().catch(()=>{}):filmv.pause()},{rootMargin:'200px'}).observe(film);
+track.setAttribute('tabindex','0');track.setAttribute('aria-label','Photo gallery, scroll sideways');track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')track.scrollBy({left:(e.key==='ArrowRight'?1:-1)*innerWidth*.8,behavior:'smooth'})});
+
+/* ---------- hero door ---------- */
+const doorBtn=$('#doorBtn');doorBtn.addEventListener('click',()=>dispatchEvent(new CustomEvent('ww:toggleDoor')));
+addEventListener('ww:door',e=>{doorBtn.textContent=e.detail?'Close the door':'Open the door'});
+
+/* ---------- route map ---------- */
+const hoodSel=$('#hoodSel'),pins=$$('.pin');
+hoodSel.innerHTML=HOODS.map(h=>'<option value="'+h.id+'">'+h.name+' ('+DAYS[h.day]+'s'+(h.alt?', alternate':'')+')</option>').join('');
+let touring=null;
+function selectHood(id,drive){const h=hood(id);st.hood=id;st.slot=null;hoodSel.value=id;
+ pins.forEach(p=>p.setAttribute('aria-pressed',p.dataset.id===id?'true':'false'));
+ $('#pName').textContent=h.name;$('#pDay').textContent=(h.alt?'Every other ':'Every ')+DAYS[h.day];
+ $$('#pWeek span').forEach((s,i)=>s.classList.toggle('on',i+2===h.day));
+ $('#pDates').innerHTML=nextDates(h,2).map((d,di)=>{const open=TIMES.filter((t,ti)=>!taken(h,di,ti));return '<div><b>'+fmt(d)+'</b><span>'+(open.length?open.join(' · '):'Fully booked')+'</span></div>'}).join('');
+ $('#pFee').innerHTML=h.fee?'<b>$'+h.fee+' travel fee.</b> Erie is a longer drive, so we visit every other Thursday.':'<b>No travel fee.</b> You are on the regular route.';
+ $('#pBook').firstChild.nodeValue='Book '+h.name+' ';$('#mbMeta').textContent=h.name+' · '+DAYS[h.day]+'s';
+ if(drive)dispatchEvent(new CustomEvent('ww:hood',{detail:id}));
+ if(st.step===3)st.step=2;if(st.step<=2)renderStep()}
+pins.forEach(p=>{p.setAttribute('aria-label',p.textContent+', '+DAYS[hood(p.dataset.id).day]+'s');p.addEventListener('click',()=>{stopTour();selectHood(p.dataset.id,true)})});
+hoodSel.addEventListener('change',()=>{stopTour();selectHood(hoodSel.value,true)});
+function stopTour(){if(touring){clearTimeout(touring);touring=null;$('#tourBtn').textContent='Play the week'}}
+$('#tourBtn').addEventListener('click',()=>{if(touring){stopTour();return}$('#tourBtn').textContent='Stop';let i=0;const order=['arvada','westminster','broomfield','erie','northglenn','thornton'];(function go(){selectHood(order[i%6],true);i++;touring=i<7?setTimeout(go,reduce?1400:3600):(stopTour(),null)})()});
+
+/* ---------- estimator ---------- */
+function chips(host,name,map,multi,html){host.innerHTML=Object.entries(map).map(([k,v])=>'<label class="chip"><input type="'+(multi?'checkbox':'radio')+'" name="'+name+'" id="e-'+name+'-'+k+'" value="'+k+'"'+((multi?st.adds.includes(k):st[name]===k)?' checked':'')+'><span>'+html(k,v)+'</span></label>').join('');
+ host.addEventListener('change',e=>{if(multi){st.adds=[...host.querySelectorAll('input:checked')].map(i=>i.value)}else st[name]=e.target.value;estimate()})}
+chips($('#eSize'),'size',SIZES,false,(k,v)=>v[0]+' <small>'+v[1]+'</small>');
+chips($('#eCoat'),'coat',COATS,false,(k,v)=>v[0]);
+chips($('#eCond'),'cond',CONDS,false,(k,v)=>v[0]);
+chips($('#eSvc'),'svc',SVCS,false,(k,v)=>v[0]);
+chips($('#eAdds'),'adds',ADDS,true,(k,v)=>v[0]+' <small>+$'+v[1]+'</small>');
+const r5=n=>Math.round(n/5)*5;
+function calc(){const s=SIZES[st.size],c=COATS[st.coat],d=CONDS[st.cond],full=st.svc==='full';const add=st.adds.reduce((a,k)=>a+ADDS[k][1],0),addT=st.adds.reduce((a,k)=>a+ADDS[k][2],0);
+ const base=r5((full?s[3]:s[2])*(full?c[1]:1+(c[1]-1)/2));const lo=base+d[1]+add,hi=base+(full?15:10)+d[2]+add;const mins=r5((full?s[4]:s[4]*.6)*c[1])+d[3]+addT;
+ return {lo,hi,mins,label:(full?'Full groom':'Bath and tidy'),time:mins>=60?Math.floor(mins/60)+' h'+(mins%60?' '+mins%60:''):mins+' min'}}
+function estimate(){const e=calc();$('#ePrice').textContent='$'+e.lo+'–$'+e.hi;$('#eMeta').textContent=e.label+' · about '+e.time+' on the table';$('#mbName').textContent=e.label+' $'+e.lo+'–$'+e.hi;if(st.step===1)renderStep()}
+$$('[data-svc]').forEach(a=>a.addEventListener('click',()=>{st.svc=a.dataset.svc;const i=$('#e-svc-'+st.svc);if(i)i.checked=true;estimate()}));
+
+/* ---------- booking ---------- */
+const host=$('#stepHost'),progEls=$$('#prog div');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function dogLine(){const e=calc();return SIZES[st.size][0]+' dog, '+COATS[st.coat][0].toLowerCase()+' coat · '+e.label+(st.adds.length?' + '+st.adds.map(k=>ADDS[k][0].toLowerCase()).join(', '):'')}
+function renderStep(){progEls.forEach((el,i)=>{el.classList.toggle('on',i===st.step);el.classList.toggle('done',i<st.step)});const h=hood(st.hood),e=calc();let html='';
+ if(st.step===0){html='<h3>Where should we park?</h3><div class="field"><label for="bHood">Neighbourhood</label><select id="bHood">'+HOODS.map(x=>'<option value="'+x.id+'"'+(x.id===st.hood?' selected':'')+'>'+x.name+' ('+DAYS[x.day]+'s'+(x.alt?', alternate':'')+')</option>').join('')+'</select></div>'+
+  '<div class="sum">'+(h.fee?'<b>$'+h.fee+' travel fee</b> for Erie, every other Thursday.':'<b>No travel fee</b> in '+h.name+' on '+DAYS[h.day]+'s.')+' The wagon needs a flat spot about 24 feet long, on the driveway or the street.</div>'+
+  '<div class="navrow"><span></span><button class="btn tang" type="button" data-next>Next: your dog <i>→</i></button></div>'}
+ else if(st.step===1){html='<h3>Who are we grooming?</h3><div class="field"><label for="bDog">Dog’s name</label><input type="text" id="bDog" autocomplete="off" value="'+esc(st.dog)+'" placeholder="Biscuit"><p class="err" id="errDog" role="alert"></p></div>'+
+  '<div class="sum"><b>'+dogLine()+'</b><br>Estimate $'+e.lo+'–$'+e.hi+', about '+e.time+'. <a href="#estimate">Change in the estimator</a></div>'+
+  '<div class="navrow"><button class="linkb" type="button" data-back>← Back</button><button class="btn tang" type="button" data-next>Next: pick a slot <i>→</i></button></div>'}
+ else if(st.step===2){html='<h3>Pick a slot in '+h.name+'</h3><p style="margin:-10px 0 6px"><span class="sample">sample availability</span></p>'+nextDates(h,3).map((d,di)=>'<p class="dayrow">'+fmt(d)+'</p><div class="slots">'+TIMES.map((t,ti)=>{const v=fmt(d)+', '+t,x=taken(h,di,ti);return '<button type="button" class="slot" data-slot="'+v+'"'+(x?' disabled aria-label="'+t+', taken"':'')+' aria-pressed="'+(st.slot===v)+'">'+t+'</button>'}).join('')+'</div>').join('')+
+  '<p class="err" id="errSlot" role="alert"></p><div class="navrow"><button class="linkb" type="button" data-back>← Back</button><button class="btn tang" type="button" data-next>Next: your details <i>→</i></button></div>'}
+ else if(st.step===3){html='<h3>Last bit. Who do we text?</h3><div class="field"><label for="bName">Your name</label><input type="text" id="bName" autocomplete="name" value="'+esc(st.name)+'"><p class="err" id="errName" role="alert"></p></div>'+
+  '<div class="field"><label for="bContact">Email</label><input type="email" id="bContact" autocomplete="email" value="'+esc(st.contact)+'" placeholder="you@example.com"><p class="err" id="errContact" role="alert"></p></div>'+
+  '<label class="check" for="bOk"><input type="checkbox" id="bOk"'+(st.ok?' checked':'')+'><span>My dog’s rabies vaccination is current, and I understand a matted coat may need a short clip (+$15 to $40).</span></label><p class="err" id="errOk" role="alert"></p>'+
+  '<div class="sum" style="margin-top:14px"><b>'+esc(st.dog)+'</b> · '+h.name+' · '+esc(st.slot||'')+'<br>'+e.label+', estimate $'+(e.lo+h.fee)+'–$'+(e.hi+h.fee)+(h.fee?' including $'+h.fee+' travel':'')+'. $20 deposit holds the slot.</div>'+
+  '<div class="navrow"><button class="linkb" type="button" data-back>← Back</button><button class="btn tang" type="button" data-next>Request this slot <i>→</i></button></div>'}
+ else{html='<div class="done-note"><b>This is a demo site.</b> Nothing was sent, no slot is held and no payment was taken.</div><h3>That is everything we would need.</h3><dl class="recap"><dt>Dog</dt><dd>'+esc(st.dog)+', '+dogLine()+'</dd><dt>Where</dt><dd>'+h.name+'</dd><dt>When</dt><dd>'+esc(st.slot)+'</dd><dt>Estimate</dt><dd>$'+(e.lo+h.fee)+'–$'+(e.hi+h.fee)+', about '+e.time+'</dd><dt>Deposit</dt><dd>$20, off your total</dd><dt>Reply to</dt><dd>'+esc(st.name)+', '+esc(st.contact)+'</dd></dl><p style="margin-top:18px;color:var(--mut);font-size:14.5px">On a live site you would get a text within two working hours, with a link to pay the deposit.</p><div class="navrow"><button class="btn" type="button" data-restart>Start again</button><span></span></div>';progEls.forEach(el=>{el.classList.remove('on');el.classList.add('done')})}
+ host.innerHTML=html}
+host.addEventListener('change',e=>{if(e.target.id==='bHood'){selectHood(e.target.value,true)}if(e.target.id==='bOk')st.ok=e.target.checked});
+host.addEventListener('input',e=>{if(e.target.id==='bDog')st.dog=e.target.value;if(e.target.id==='bName')st.name=e.target.value;if(e.target.id==='bContact')st.contact=e.target.value});
+host.addEventListener('click',e=>{stopTour();const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.slot){st.slot=t.dataset.slot;host.querySelectorAll('.slot').forEach(b=>b.setAttribute('aria-pressed',b===t?'true':'false'));const er=$('#errSlot');if(er)er.textContent='';return}
+ if('back'in t.dataset){st.step--;renderStep();focusCard();return}
+ if('restart'in t.dataset){Object.assign(st,{step:0,slot:null,dog:'',name:'',contact:'',ok:false});renderStep();focusCard();return}
+ if('next'in t.dataset){let bad=false;const err=(id,msg)=>{$(id).textContent=msg;bad=true};
+  if(st.step===1&&!st.dog.trim())err('#errDog','Tell us your dog’s name so we can say hello properly.');
+  if(st.step===2&&!st.slot)err('#errSlot','Choose one of the open times above.');
+  if(st.step===3){$('#errName').textContent=$('#errContact').textContent=$('#errOk').textContent='';if(!st.name.trim())err('#errName','Add your name.');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.contact.trim()))err('#errContact','That email looks incomplete. It should look like you@example.com.');if(!st.ok)err('#errOk','Please confirm the vaccination and matting note.')}
+  if(bad)return;st.step++;renderStep();focusCard()}});
+function focusCard(){const c=$('#bookCard'),r=c.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)scrollTo({top:scrollY+r.top-90,behavior:reduce?'auto':'smooth'});const f=host.querySelector('h3');if(f){f.setAttribute('tabindex','-1');f.focus({preventScroll:true})}}
+
+/* ---------- footer copy ---------- */
+$('#copyBtn').addEventListener('click',()=>{const b=$('#copyBtn'),done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy handle',1600)};
+ try{navigator.clipboard.writeText('@wagwagon.denver').then(done).catch(sel)}catch(e){sel()}
+ function sel(){const r=document.createRange();r.selectNodeContents($('#handle'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, now copy'}});
+
+selectHood('westminster',false);estimate();renderStep();
+})();
+</script>
+</body>
+</html>

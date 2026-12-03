@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Halden &amp; Spark</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500;1,6..96,600&family=Instrument+Sans:wght@400;500;600&display=swap">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+<style>
+/* Layout concept: a fine jewellery house. Ivory paper, oxblood ink, one gold. Twelve columns, left-aligned, very large serif, three big moments (3D bracelet, film, macro weld) and quiet space between. */
+:root{color-scheme:light;
+--paper:#F4EFE8;--paper2:#FBF8F3;--ink:#2B0F15;--mut:#6F5B58;--line:rgba(43,15,21,.13);
+--gold:#96691A;--gold-hi:#E7C06B;--ox:#170709;--ox2:#2A0D13;--on-ox:#F1E6D6;--on-ox-mut:#B8A294;
+--serif:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--pad:clamp(84px,12vw,176px);--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--ink);color:var(--gold-hi)}
+a{color:inherit}img,canvas,video{display:block}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+.eyebrow{font:600 11.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.022em;line-height:1;text-wrap:balance}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--gold)}
+h2{font-size:clamp(2.5rem,5.6vw,4.9rem)}
+.lead{font-size:clamp(1.05rem,1.35vw,1.2rem);color:var(--mut);max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 28px;border-radius:999px;border:1px solid var(--ink);background:transparent;font:500 15px var(--sans);letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:background .35s,color .35s,transform .5s cubic-bezier(.16,1,.3,1),border-color .35s}
+.btn i{font-style:normal;transition:transform .5s cubic-bezier(.16,1,.3,1)}.btn:hover i{transform:translateX(5px)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0)}
+.btn.fill{background:var(--ink);color:var(--paper)}.btn.fill:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.gold{background:var(--gold-hi);border-color:var(--gold-hi);color:var(--ox)}.btn.gold:hover{background:#fff;border-color:#fff}
+.btn.ghost-light{border-color:rgba(241,230,214,.4);color:var(--on-ox)}.btn.ghost-light:hover{background:var(--on-ox);color:var(--ox)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.sample{display:inline-block;font:500 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:5px 9px;vertical-align:middle}
+.rv{transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.rv.pre{opacity:0;transform:translateY(34px)}
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(244,239,232,.78);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid var(--line);transition:background .4s,color .4s,border-color .4s}
+.nav.dark{background:rgba(23,7,9,.6);color:var(--on-ox);border-color:rgba(241,230,214,.12)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{font:400 23px/1 var(--serif);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}.logo em{font-style:italic;color:var(--gold)}.nav.dark .logo em{color:var(--gold-hi)}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:14px;font-weight:500}.nav ul a{text-decoration:none;opacity:.72;transition:opacity .2s}.nav ul a:hover{opacity:1}
+.nav .btn{min-height:42px;padding:0 20px;font-size:14px}.nav.dark .btn{border-color:var(--on-ox);background:var(--on-ox);color:var(--ox)}
+@media(max-width:900px){.nav ul{display:none}.nav .wrap{height:62px}}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 72% 46%,#fffdf9 0%,var(--paper) 62%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:24px;min-height:min(calc(100vh - 73px),880px);padding-block:48px}
+.hero h1{font-size:clamp(3rem,7.4vw,6.9rem);line-height:.94;margin:26px 0 30px}
+.hero h1 span{display:block}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.trust{display:flex;gap:clamp(22px,4vw,54px);margin-top:54px;padding-top:26px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);flex-wrap:wrap}
+.trust b{display:block;font:400 26px/1.1 var(--serif);color:var(--ink);letter-spacing:-.01em}
+.stage3d{position:relative;height:min(660px,74vh)}
+.hero .stage3d::before{content:"";position:absolute;left:12%;right:12%;bottom:9%;height:11%;background:radial-gradient(closest-side,rgba(60,22,20,.26),rgba(60,22,20,0));filter:blur(6px)}
+.stage3d canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .9s}
+.stage3d canvas.grabbing{cursor:grabbing}
+.stage3d .still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .9s}
+.stage3d.live canvas{opacity:1}.stage3d.live .still{opacity:0}
+.tag{position:absolute;left:0;top:0;pointer-events:none;opacity:0;will-change:transform}
+.tag i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--paper2);border:1.5px solid var(--gold)}
+.tag span{position:absolute;white-space:nowrap;font:500 12.5px/1.35 var(--sans);color:var(--mut)}
+.tag span b{display:block;font:400 17px/1.2 var(--serif);font-style:italic;color:var(--ink)}
+.tag::before{content:"";position:absolute;background:var(--gold);opacity:.55;height:1px;transform-origin:0 50%}
+.tag.t1::before{width:84px;transform:rotate(30deg)}.tag.t1 span{left:82px;top:30px}
+.tag.t2::before{width:78px;transform:rotate(152deg)}.tag.t2 span{right:78px;top:26px;text-align:right}
+.tag.t3::before{width:86px;transform:rotate(-152deg)}.tag.t3 span{right:86px;top:-84px;text-align:right}
+.dragtip{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font:600 10.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mut);opacity:.75;white-space:nowrap}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:34px 26px;gap:0}.stage3d{height:min(86vw,400px);margin-top:10px}.tag{display:none}.trust{margin-top:34px}.hero h1{margin:20px 0 22px}}
+/* film */
+.film{position:relative;height:290vh;background:var(--ox)}
+.film .fs{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--ox)}
+.film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .knock{position:absolute;inset:0;background:var(--ox);mix-blend-mode:multiply;display:grid;place-items:center;will-change:opacity}
+.film .knock span{font:italic 600 min(25vw,48vh)/1 var(--serif);letter-spacing:-.045em;color:#fff;white-space:nowrap;transform-origin:44% 50%;will-change:transform;padding-bottom:.08em}
+.film .shade{position:absolute;inset:0;background:linear-gradient(rgba(23,7,9,.05) 30%,rgba(23,7,9,.78));opacity:0}
+.film .fcap{position:absolute;left:0;right:0;bottom:12vh;color:#fff;opacity:0;transform:translateY(30px);transition:opacity .7s,transform 1s cubic-bezier(.16,1,.3,1)}
+.film .fcap.on{opacity:1;transform:none}
+.film .fcap h2{font-size:clamp(2.6rem,6.2vw,5.6rem);max-width:13em}.film .fcap h2 em{color:var(--gold-hi)}
+.film .fcap p{max-width:30em;margin-top:18px;font-size:18px;color:rgba(255,255,255,.86)}
+.film .hint{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font:600 10.5px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--on-ox-mut)}
+/* pinned gallery */
+.worn{position:relative;height:430vh;background:var(--paper2)}
+.worn .ss{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:72px}
+.worn .head{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:0 6vw;margin-bottom:5vh}
+.worn .head h2{margin-top:18px}
+.count{font:400 14px var(--sans);color:var(--mut);white-space:nowrap}.count b{font:400 46px/1 var(--serif);color:var(--ink);margin-right:4px}
+.track{display:flex;gap:3.2vw;padding:0 6vw;will-change:transform}
+.frame{flex:none;width:min(44vw,600px);position:relative}
+.frame .ph{height:52vh;border-radius:3px;overflow:hidden;position:relative;background:#e8dfd2}
+.frame .ph img{filter:saturate(.86);position:absolute;left:-9%;top:0;width:118%;max-width:none;height:100%;object-fit:cover;will-change:transform}
+.frame .no{position:absolute;top:-.52em;right:14px;font:italic 400 clamp(72px,9vw,128px)/1 var(--serif);color:transparent;-webkit-text-stroke:1.2px var(--gold);opacity:.7;z-index:2;pointer-events:none}
+.frame h3{font-size:clamp(1.5rem,2.4vw,2.1rem);margin:22px 0 6px}.frame p{color:var(--mut);font-size:15.5px;max-width:30em}
+.frame.cta .ph{background:var(--ox);color:var(--on-ox);display:grid;place-items:center;text-align:center;padding:24px}
+.frame.cta h3{font-size:clamp(2rem,3.6vw,3.2rem);margin:0 0 24px}.frame.cta h3 em{color:var(--gold-hi)}
+.sbar{margin:5vh 6vw 0;height:1px;background:var(--line);position:relative}.sbar i{position:absolute;left:0;top:-1px;height:3px;background:var(--gold);width:0}
+@media(max-width:900px){.worn{height:auto}.worn .ss{position:relative;height:auto;padding:var(--pad) 0}.worn .head{padding:0 var(--gut);margin-bottom:34px}.count{display:none}
+ .track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding:26px var(--gut) 12px;gap:16px;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
+ .frame{width:80vw;scroll-snap-align:center}.frame .ph{height:54vh}.frame .ph img{left:0;width:100%;transform:none!important}.sbar{display:none}}
+/* macro weld */
+.weld{position:relative;height:300vh;background:var(--ox);color:var(--on-ox)}
+.weld .ws{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(52% 60% at 68% 50%,#3a121a 0%,var(--ox) 72%)}
+.weld .wrap{height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:20px;padding-top:72px}
+.weld .eyebrow,.cfg .eyebrow{color:var(--gold-hi)}.weld h2 em,.cfg h2 em{color:var(--gold-hi)}
+.weld h2{margin:22px 0 38px}
+.wsteps{position:relative;min-height:150px}
+.wsteps div{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1)}
+.wsteps div.on{opacity:1;transform:none}
+.wsteps b{display:block;font:italic 400 28px/1.15 var(--serif);margin-bottom:10px}.wsteps p{color:var(--on-ox-mut);max-width:26em}
+.wclock{margin-top:22px;font:600 10.5px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--on-ox-mut)}
+.wclock b{font:400 54px/1 var(--serif);letter-spacing:-.02em;color:var(--on-ox);margin-right:8px;font-variant-numeric:tabular-nums}
+.weld .stage3d{height:min(78vh,720px)}.weld .stage3d canvas{cursor:default}
+@media(max-width:900px){.weld .wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:96px;gap:0}.weld h2{margin:16px 0 20px}.weld .stage3d{height:44vh}.wsteps{min-height:128px}.wsteps b{font-size:23px}.wclock b{font-size:40px}.wclock{margin-top:8px}}
+/* configurator */
+.cfg{background:var(--ox);color:var(--on-ox);padding:clamp(40px,6vw,90px) 0 var(--pad)}
+.cfg .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,70px);align-items:start}
+.cfg .head{max-width:780px;margin-bottom:clamp(30px,5vw,64px)}.cfg .head h2{margin:22px 0 22px}.cfg .lead{color:var(--on-ox-mut)}
+.cfg .stage3d{height:min(70vh,640px);border:1px solid rgba(241,230,214,.12);border-radius:3px;background:radial-gradient(60% 60% at 50% 46%,#40141d 0%,#1d080c 76%);position:sticky;top:96px}
+.cfg .state{position:absolute;left:22px;top:20px;font:600 10.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--on-ox-mut);display:flex;align-items:center;gap:10px}
+.cfg .state::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--on-ox-mut)}.cfg .state.done{color:var(--gold-hi)}.cfg .state.done::before{background:var(--gold-hi);box-shadow:0 0 14px var(--gold-hi)}
+.cfg .dragtip{color:var(--on-ox-mut);bottom:18px}
+.opt{border-top:1px solid rgba(241,230,214,.14);padding:24px 0}
+.opt legend,.opt .lg{font:600 10.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--on-ox-mut);margin-bottom:16px;display:flex;justify-content:space-between;width:100%}
+.opt legend span,.opt .lg span{letter-spacing:.02em;text-transform:none;font:italic 400 17px var(--serif);color:var(--on-ox)}
+fieldset{border:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1px solid rgba(241,230,214,.22);border-radius:999px;font-size:14.5px;transition:.25s}
+.chip small{color:var(--on-ox-mut);font-size:12.5px}
+.chip input:hover+span{border-color:rgba(241,230,214,.6)}
+.chip input:checked+span{background:var(--on-ox);border-color:var(--on-ox);color:var(--ox)}.chip input:checked+span small{color:#6b5148}
+.chip input:focus-visible+span{outline:2px solid var(--gold-hi);outline-offset:3px}
+.chip .sw{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2),inset -3px -3px 5px rgba(0,0,0,.22)}
+.ini{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:14px;color:var(--on-ox-mut)}
+.ini input{width:54px;height:46px;text-align:center;font:italic 400 24px var(--serif);background:transparent;border:1px solid rgba(241,230,214,.3);border-radius:3px;color:var(--on-ox);text-transform:uppercase}
+.sum{border-top:1px solid rgba(241,230,214,.14);padding-top:26px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.sum p{font-size:14.5px;color:var(--on-ox-mut);max-width:20em}.sum p b{display:block;font:italic 400 22px/1.2 var(--serif);color:var(--on-ox);margin-bottom:6px}
+.sum .price{font:400 clamp(3rem,5vw,4.2rem)/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right}.sum .price small{display:block;font:500 12.5px var(--sans);letter-spacing:.02em;color:var(--on-ox-mut);margin-top:6px}
+.cfg .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+@media(max-width:900px){.cfg .grid{grid-template-columns:1fr}.cfg .stage3d{height:min(88vw,430px);top:calc(62px + env(safe-area-inset-top,0px));z-index:3}}
+/* sections */
+.sec{padding:var(--pad) 0}
+.sec .head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-bottom:clamp(40px,6vw,84px)}
+.sec .head>div{grid-column:1/8}.sec .head>p{grid-column:9/13;align-self:end}.sec .head h2{margin-top:22px}
+@media(max-width:900px){.sec .head>div,.sec .head>p{grid-column:1/-1}}
+/* packages */
+.packs{display:grid;grid-template-columns:1fr 1.14fr 1fr;border-top:1px solid var(--ink)}
+.pack{padding:38px clamp(20px,2.6vw,40px) 40px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.pack:last-child{border-right:0}
+.pack h3{font-size:clamp(1.6rem,2.3vw,2.1rem);font-style:italic}
+.pack .pr{font:400 clamp(3.2rem,5.6vw,5rem)/1 var(--serif);letter-spacing:-.04em}.pack .pr small{font:500 13px var(--sans);letter-spacing:0;color:var(--mut);margin-right:8px}
+.pack ul{list-style:none;display:grid;gap:10px;font-size:15.5px;color:var(--mut);margin:6px 0 14px}.pack li{padding-left:22px;position:relative}.pack li::before{content:"";position:absolute;left:0;top:.72em;width:11px;height:1px;background:var(--gold)}
+.pack .btn{margin-top:auto;align-self:start}
+.pack.mid{background:var(--ink);color:var(--on-ox);margin-top:-22px;padding-top:60px;position:relative}
+.pack.mid ul{color:var(--on-ox-mut)}.pack.mid .pr small{color:var(--on-ox-mut)}.pack.mid li::before{background:var(--gold-hi)}
+.pack.mid .flag{position:absolute;top:24px;left:clamp(20px,2.6vw,40px);font:600 10.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold-hi)}
+.alacarte{display:flex;flex-wrap:wrap;gap:10px 44px;margin-top:38px;font-size:15px;color:var(--mut)}.alacarte b{color:var(--ink);font-weight:500;margin-left:8px}
+@media(max-width:900px){.packs{grid-template-columns:1fr}.pack{border-right:0;border-bottom:1px solid var(--line)}.pack.mid{margin-top:0}}
+/* bench */
+.bench{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.bench figure{grid-column:1/8;position:relative}.bench figure img{width:100%;height:auto;border-radius:3px}
+.bench figcaption{font-size:12.5px;color:var(--mut);margin-top:10px}
+.bench .txt{grid-column:9/13}
+.steps{list-style:none;counter-reset:s;margin-top:34px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:54px 1fr;gap:6px;padding:20px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s,decimal-leading-zero);font:italic 400 22px var(--serif);color:var(--gold)}
+.steps b{font-weight:600;display:block}.steps span{color:var(--mut);font-size:15.5px}
+@media(max-width:900px){.bench figure,.bench .txt{grid-column:1/-1}}
+/* pop-ups */
+.pops{border-top:1px solid var(--ink)}
+.pop{display:grid;grid-template-columns:150px 1fr auto;gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .5s cubic-bezier(.16,1,.3,1)}
+.pop:hover{padding-left:14px}
+.pop time{font:400 15px var(--sans);color:var(--mut)}.pop time b{font:400 40px/1 var(--serif);color:var(--ink);margin-right:10px;letter-spacing:-.02em}
+.pop h3{font-size:clamp(1.4rem,2.3vw,2rem)}.pop h3 small{display:block;font:400 14.5px var(--sans);letter-spacing:0;color:var(--mut);margin-top:8px}
+.pop .st{font:600 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+@media(max-width:700px){.pop{grid-template-columns:1fr;gap:8px}}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.revs blockquote{grid-column:1/9;font:400 clamp(1.7rem,3.3vw,3rem)/1.16 var(--serif);letter-spacing:-.018em}
+.revs blockquote em{font-style:italic;color:var(--gold)}
+.revs cite{display:block;font:500 14px var(--sans);font-style:normal;letter-spacing:0;color:var(--mut);margin-top:28px}
+.revs aside{grid-column:10/13;display:grid;gap:30px;align-content:end;font-size:15.5px;color:var(--mut)}
+.revs aside p b{display:block;color:var(--ink);font-weight:500;margin-top:8px;font-size:13.5px}
+.score{font:400 64px/1 var(--serif);color:var(--ink);letter-spacing:-.03em}.score small{font:500 13px var(--sans);letter-spacing:0;color:var(--mut);margin-left:10px}
+@media(max-width:900px){.revs blockquote,.revs aside{grid-column:1/-1}}
+/* booking */
+.book{background:var(--paper2);border-block:1px solid var(--line)}
+.book .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,90px);align-items:start}
+.book .side h2{margin:22px 0 26px}
+.book .side img{width:min(100%,360px);aspect-ratio:4/5;object-fit:cover;border-radius:3px;margin-top:40px}
+.terms{list-style:none;margin-top:30px;display:grid;gap:14px;font-size:15px;color:var(--mut)}.terms b{color:var(--ink);font-weight:600}
+.flow{border-top:1px solid var(--ink);padding-top:26px}
+.prog{display:flex;gap:6px;margin-bottom:34px}.prog li{flex:1;list-style:none;font:600 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);padding-top:12px;border-top:2px solid var(--line);transition:.4s}
+.prog li.on{color:var(--ink);border-color:var(--gold)}
+.flow h3{font-size:clamp(1.7rem,2.6vw,2.3rem);font-style:italic;margin-bottom:22px}
+.rows{display:grid}
+.rowopt{position:relative;border-bottom:1px solid var(--line)}
+.rowopt input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.rowopt span{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 14px 18px 0;transition:padding .45s cubic-bezier(.16,1,.3,1),background .3s}
+.rowopt span b{font:400 21px var(--serif)}.rowopt span small{color:var(--mut);font-size:13.5px;margin-left:10px}.rowopt span i{font-style:normal;color:var(--mut);font-size:15px;white-space:nowrap}
+.rowopt input:checked+span{padding-left:18px;background:var(--ink);color:var(--paper)}.rowopt input:checked+span small,.rowopt input:checked+span i{color:var(--on-ox-mut)}
+.rowopt input:focus-visible+span{outline:2px solid var(--gold);outline-offset:-2px}
+.days,.times{display:flex;flex-wrap:wrap;gap:8px}
+.slot{min-width:74px;min-height:48px;padding:6px 14px;border:1px solid var(--line);border-radius:3px;background:transparent;cursor:pointer;font-size:14.5px;transition:.2s;text-align:center}
+.slot small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.slot:hover:not(:disabled){border-color:var(--ink)}.slot.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}.slot.on small{color:var(--on-ox-mut)}
+.slot:disabled{opacity:.38;text-decoration:line-through;cursor:default}
+.sub{font:600 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin:26px 0 12px;display:flex;gap:10px;align-items:center}
+.field{display:grid;gap:6px;margin-bottom:18px}.field label{font-size:13px;font-weight:500;color:var(--mut)}
+.field input,.field textarea{font:400 17px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:10px 0;border-radius:0;width:100%}
+.field input:focus,.field textarea:focus{outline:0;border-bottom:2px solid var(--gold);padding-bottom:9px}
+.field .err{font-size:13px;color:#a3261c;min-height:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}@media(max-width:600px){.two{grid-template-columns:1fr}}
+.review{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;font-size:15.5px}.review dt{color:var(--mut)}.review dd{font-weight:500}
+.note{font-size:14px;color:var(--mut);margin-top:22px;padding:16px 18px;border:1px solid var(--line);border-radius:3px}
+.fnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:34px}
+.back{background:none;border:0;cursor:pointer;font-size:14.5px;color:var(--mut);text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.done h3{font-size:clamp(2rem,3.4vw,3rem)}.done .demo{margin:22px 0;padding:18px 20px;background:var(--ink);color:var(--on-ox);border-radius:3px;font-size:15px}.done .demo b{color:var(--gold-hi)}
+@media(max-width:900px){.book .grid{grid-template-columns:1fr}.book .side img{display:none}}
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.faq .l{grid-column:1/6}.faq .l h2{margin:22px 0 24px}.faq .r{grid-column:7/13;border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font:400 clamp(1.2rem,1.8vw,1.5rem)/1.25 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:13px;height:13px;background:linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1px 100% no-repeat;transition:transform .4s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mut);padding:0 40px 26px 0;max-width:38em}
+@media(max-width:900px){.faq .l,.faq .r{grid-column:1/-1}}
+/* footer */
+footer{background:var(--ox);color:var(--on-ox);padding:clamp(70px,9vw,130px) 0 0;overflow:hidden}
+footer .top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;padding-bottom:clamp(50px,7vw,96px)}
+footer .top h2 em{color:var(--gold-hi)}
+footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;padding:40px 0;border-top:1px solid rgba(241,230,214,.14);font-size:14.5px;color:var(--on-ox-mut)}
+footer .cols b{display:block;font:600 10.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--on-ox);margin-bottom:14px}
+footer .handle{font:italic 400 20px var(--serif);color:var(--on-ox);user-select:all}
+.copy{background:none;border:1px solid rgba(241,230,214,.3);color:var(--on-ox);border-radius:99px;padding:6px 14px;font-size:12.5px;cursor:pointer;margin-top:10px;min-height:36px}
+.word{font:italic 400 clamp(3.2rem,12.4vw,13rem)/.8 var(--serif);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(231,192,107,.42);white-space:nowrap;text-align:center;margin:20px 0 -.14em;user-select:none}
+.fine{font-size:12.5px;color:var(--on-ox-mut);padding:22px 0 30px;position:relative}
+@media(max-width:800px){footer .cols{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.fine{padding-bottom:96px}}
+/* mobile bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--gutr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gut);background:rgba(23,7,9,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--on-ox);transform:translateY(110%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.mbar.show{transform:none}.mbar span{font-size:13px;color:var(--on-ox-mut)}.mbar span b{display:block;font:italic 400 18px var(--serif);color:var(--on-ox)}
+.mbar .btn{min-height:46px;padding:0 22px}
+@media(max-width:900px){.mbar{display:flex}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv.pre{opacity:1;transform:none}.film,.weld{height:auto}.film .fs,.weld .ws{position:relative;height:auto;min-height:100vh}.film .knock,.film .hint{display:none}.film .shade{opacity:1!important}.film .fcap{opacity:1;transform:none;position:relative;padding-top:60vh;padding-bottom:10vh;bottom:auto}
+ .worn{height:auto}.worn .ss{position:relative;height:auto;padding:var(--pad) 0}.track{overflow-x:auto;transform:none!important}.btn,.btn i,.pop{transition:none}}
+</style>
+
+<nav class="nav" id="nav" aria-label="Main"><div class="wrap">
+ <a class="logo" href="#top">Halden <em>&amp;</em> Spark</a>
+ <ul><li><a href="#worn">Worn</a></li><li><a href="#design">Design yours</a></li><li><a href="#menu">Menu</a></li><li><a href="#popups">Pop-ups</a></li><li><a href="#faq">Questions</a></li></ul>
+ <a class="btn fill" href="#book">Book a weld</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div>
+  <p class="eyebrow rv">Permanent jewelry · East Austin</p>
+  <h1><span class="rv" style="--d:.05s">Welded on.</span><span class="rv" style="--d:.14s"><em>Worn for</em></span><span class="rv" style="--d:.2s"><em>years.</em></span></h1>
+  <p class="lead rv" style="--d:.22s">A fine gold chain, fitted to your wrist and closed with a single spark. No clasp, nothing to lose, done in about ten minutes. Bracelets from $65.</p>
+  <div class="row rv" style="--d:.3s"><a class="btn fill" href="#book">Book a weld <i>→</i></a><a class="btn" href="#design">Design yours first</a></div>
+  <div class="trust rv" style="--d:.38s"><div><b>10 min</b>start to finish</div><div><b>14k</b>gold fill or solid</div><div><b>4.9 / 5</b>from 1,260 welds <span class="sample">sample</span></div></div>
+ </div>
+ <div class="stage3d">
+  <img class="still" src="assets/hero-still.webp" alt="A fine gold cable chain bracelet with a small initial charm" width="1200" height="1100">
+  <canvas id="hero3d" tabindex="0" role="img" aria-label="3D gold chain bracelet. Drag or use the arrow keys to turn it."></canvas>
+  <div class="tag t1" data-a="weld"><i></i><span><b>The weld</b>closed with one spark, no clasp</span></div>
+  <div class="tag t2" data-a="charm"><i></i><span><b>Your charm</b>initial, star, heart or diamond</span></div>
+  <div class="tag t3" data-a="link"><i></i><span><b>14k gold fill</b>1.3 mm cable, made to shower in</span></div>
+  <div class="dragtip">Drag to turn</div>
+ </div>
+</div></header>
+
+<section class="film" id="film" aria-label="Film">
+ <div class="fs">
+  <img class="poster" src="assets/film-poster.webp" alt="" loading="lazy" decoding="async">
+  <video id="filmv" muted loop playsinline preload="none" poster="assets/film-poster.webp" data-hd="assets/film-hd.mp4" data-sd="assets/film-sd.mp4" aria-label="A woman in white linen touching a fine gold necklace"></video>
+  <div class="knock" id="knock"><span id="kw">forever.</span></div>
+  <div class="shade" id="fshade"></div>
+  <div class="fcap" id="fcap"><div class="wrap"><h2>Jewelry you never <em>take off.</em></h2><p>Sleep in it, swim in it, forget it is there. The chain is sized to you and sealed shut, so it stays through all of it.</p></div></div>
+  <div class="hint" id="fhint">Scroll</div>
+ </div>
+</section>
+
+<section class="worn" id="worn" aria-label="How it is worn">
+ <div class="ss">
+  <div class="head"><div><p class="eyebrow">Worn, not stored</p><h2>It goes where <em>you go.</em></h2></div><div class="count"><b id="sn">01</b>/ 06</div></div>
+  <div class="track" id="track">
+   <article class="frame"><span class="no">01</span><div class="ph"><img src="assets/g-wrist.webp" alt="A delicate gold chain bracelet on a wrist" loading="lazy" decoding="async"></div><h3>The everyday wrist</h3><p>One fine chain that sits flat under a sleeve and never needs fastening.</p></article>
+   <article class="frame"><span class="no">02</span><div class="ph"><img src="assets/g-stack.webp" alt="Two paperclip chain bracelets stacked on one wrist" loading="lazy" decoding="async"></div><h3>The stack</h3><p>Paperclip over cable. Add a second chain at any visit for $55.</p></article>
+   <article class="frame"><span class="no">03</span><div class="ph"><img src="assets/g-pair.webp" alt="Two people standing side by side, both wearing fine chain bracelets" loading="lazy" decoding="async"></div><h3>The pair</h3><p>Sisters, best friends, mothers and daughters. Two wrists, one sitting.</p></article>
+   <article class="frame"><span class="no">04</span><div class="ph"><img src="assets/g-anklet.webp" alt="Gold anklets on two ankles against dark velvet" loading="lazy" decoding="async"></div><h3>The anklet</h3><p>Measured standing, so it moves with you and clears a shoe strap.</p></article>
+   <article class="frame"><span class="no">05</span><div class="ph"><img src="assets/g-satin.webp" alt="A gold bracelet worn with a green satin dress" loading="lazy" decoding="async"></div><h3>The occasion</h3><p>Bridal parties and birthdays book the bench for an evening.</p></article>
+   <article class="frame cta"><span class="no">06</span><div class="ph"><div><h3>Yours is <em>next.</em></h3><a class="btn gold" href="#book">Book a weld <i>→</i></a></div></div></article>
+  </div>
+  <div class="sbar"><i id="sbar"></i></div>
+ </div>
+</section>
+
+<section class="weld" id="weld" aria-label="The weld in one second">
+ <div class="ws"><div class="wrap">
+  <div>
+   <p class="eyebrow">At the bench</p>
+   <h2>The weld, in <em>one second.</em></h2>
+   <div class="wsteps">
+    <div data-step class="on"><b>The ring is open.</b><p>Your chain is fitted with one finger of slack. A tiny jump ring joins the two ends, still open.</p></div>
+    <div data-step><b>One spark.</b><p>A pulse-arc welder fuses the gold to itself. It is over before you blink, and you feel nothing.</p></div>
+    <div data-step><b>Sealed for good.</b><p>The seam cools to solid gold in seconds. We polish it and you walk out wearing it.</p></div>
+   </div>
+   <p class="wclock"><b>0.00</b>seconds</p>
+  </div>
+  <div class="stage3d"><img class="still" src="assets/weld-still.webp" alt="Close view of a gold jump ring joining two chain links" loading="lazy" decoding="async"><canvas id="weld3d" role="img" aria-label="3D close-up of a gold jump ring closing and welding as you scroll"></canvas></div>
+ </div></div>
+</section>
+
+<section class="cfg" id="design"><div class="wrap">
+ <div class="head"><p class="eyebrow">Design yours</p><h2>Choose the chain. <em>We close it.</em></h2><p class="lead">Pick a chain, a metal and a charm and watch it change. Press weld to seal it. Your design and price carry straight into the booking.</p></div>
+ <div class="grid">
+  <div class="stage3d" id="cfgStage"><img class="still" src="assets/cfg-still.webp" alt="Your chain design" loading="lazy" decoding="async"><canvas id="cfg3d" tabindex="0" role="img" aria-label="3D preview of your chain. Drag or use the arrow keys to turn it."></canvas><div class="state" id="cfgState" aria-live="polite">Jump ring open</div><div class="dragtip">Drag to turn</div></div>
+  <form id="cfgForm" onsubmit="return false">
+   <fieldset class="opt"><legend>Chain <span id="lStyle">Cable</span></legend><div class="chips" id="oStyle"></div></fieldset>
+   <fieldset class="opt"><legend>Metal <span id="lMetal">14k yellow gold fill</span></legend><div class="chips" id="oMetal"></div></fieldset>
+   <fieldset class="opt"><legend>Charm <span id="lCharm">Initial disc</span></legend><div class="chips" id="oCharm"></div>
+    <div class="ini" id="iniRow"><input id="cfgInitial" maxlength="1" value="K" aria-label="Initial for the disc" autocomplete="off"><label for="cfgInitial">Your initial, engraved on the disc</label></div></fieldset>
+   <div class="sum"><p><b id="sName">Cable in yellow gold fill</b><span id="sMeta">with an initial disc · 20 minute visit</span></p><div class="price" id="sPrice">$90<small>fitted, welded and polished</small></div></div>
+   <div class="acts"><button class="btn gold" type="button" id="weldBtn">Weld it <i>✦</i></button><a class="btn ghost-light" href="#book" id="bookDesign">Book this design <i>→</i></a></div>
+  </form>
+ </div>
+</div></section>
+
+<section class="sec" id="menu"><div class="wrap">
+ <div class="head"><div class="rv"><p class="eyebrow">The menu</p><h2>Three ways to get <em>linked.</em></h2></div><p class="lead rv" style="--d:.1s">Every visit includes sizing, the weld, a polish, and free re-welds for a year if your chain ever needs it.</p></div>
+ <div class="packs rv">
+  <div class="pack"><h3>Solo weld</h3><p class="pr"><small>from</small>$65</p><ul><li>One bracelet in gold fill</li><li>Any chain on the wall</li><li>Ten minute appointment</li><li>Charms from $20</li></ul><button class="btn" type="button" data-pick="bracelet">Book solo</button></div>
+  <div class="pack mid"><span class="flag">Most booked</span><h3>The Pair</h3><p class="pr"><small>two for</small>$120</p><ul><li>Two matching bracelets, two wrists</li><li>Back to back, 25 minutes</li><li>One charm each, on us</li><li>Save $50 against two solo visits with charms</li></ul><button class="btn gold" type="button" data-pick="pair">Book The Pair <i>→</i></button></div>
+  <div class="pack"><h3>Weld party</h3><p class="pr"><small>from</small>$350</p><ul><li>We bring the bench to you</li><li>Two hours, up to 12 guests</li><li>Host's bracelet is on us</li><li>Within 40 miles of Austin</li></ul><button class="btn" type="button" data-pick="party">Plan a party</button></div>
+ </div>
+ <p class="alacarte rv"><span>Anklet<b>$85</b></span><span>Necklace<b>$125</b></span><span>Ring<b>$45</b></span><span>Solid 14k upgrade<b>+$110</b></span><span>Re-weld after year one<b>$20</b></span></p>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap bench">
+ <figure class="rv"><img src="assets/bench.webp" alt="A jeweler's bench with a torch heating a small piece of gold" loading="lazy" decoding="async" width="1600" height="1067"><figcaption>The bench on East Cedar Row, where our jump rings and charms are made.</figcaption></figure>
+ <div class="txt rv" style="--d:.12s"><p class="eyebrow">Ten minutes</p><h2 style="font-size:clamp(2.2rem,4vw,3.6rem);margin-top:22px">How a visit <em>works.</em></h2>
+  <ol class="steps"><li><div><b>Choose</b><span>Try chains against your skin under the bench lamp.</span></div></li><li><div><b>Fit</b><span>We measure with one finger of slack so it moves but never slips.</span></div></li><li><div><b>Weld</b><span>One pulse closes the ring. A leather guard sits between you and the spark.</span></div></li><li><div><b>Wear</b><span>No clasp to catch. If it ever has to come off, scissors do it and we re-weld it.</span></div></li></ol></div>
+</div></section>
+
+<section class="sec" id="popups" style="padding-top:0"><div class="wrap">
+ <div class="head"><div class="rv"><p class="eyebrow">Out of the studio</p><h2>Find the bench <em>around town.</em></h2></div><p class="lead rv" style="--d:.1s">Pop-ups are walk-up, first come first welded. Booked slots at a pop-up skip the line. <span class="sample">sample dates</span></p></div>
+ <div class="pops rv" id="pops"></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap revs">
+ <blockquote class="rv">“My mom, my sister and I got matching chains the week before my wedding. Eight months of pools and dishes later, all three <em>still shine.</em>”<cite>Camila R., Zilker <span class="sample">sample review</span></cite></blockquote>
+ <aside class="rv" style="--d:.12s"><div class="score">4.9<small>of 5 · 1,260 welds <span class="sample">sample</span></small></div>
+  <p>“I was nervous about the welder. It was a blink. I did not feel a thing.”<b>Priya N., Mueller</b></p>
+  <p>“They came to our office holiday party and welded 14 people in two hours.”<b>Dana W., Round Rock</b></p></aside>
+</div></section>
+
+<section class="sec book" id="book"><div class="wrap grid">
+ <div class="side"><p class="eyebrow">Book a weld</p><h2>Pick a time. We will <em>light the lamp.</em></h2>
+  <ul class="terms"><li><b>$20 holds your slot.</b> It comes off the price of your piece.</li><li><b>Free reschedule</b> up to 24 hours before.</li><li><b>Re-welds free for a year.</b> Stretched, snagged or cut for a scan: bring it back.</li><li><b>Nickel-free metals.</b> Gold fill and solid 14k only.</li></ul>
+  <img src="assets/hand.webp" alt="A hand holding a fine gold chain against cream linen" loading="lazy" decoding="async"></div>
+ <div class="flow" id="flow">
+  <ol class="prog" id="prog"><li class="on">Service</li><li>Time</li><li>Details</li><li>Confirm</li></ol>
+  <div id="step"></div>
+ </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap faq">
+ <div class="l rv"><p class="eyebrow">Before you book</p><h2>Fair <em>questions.</em></h2><p class="lead">Still unsure? Message us on Instagram and a person answers, usually within the hour during studio time.</p></div>
+ <div class="r rv" style="--d:.1s">
+  <details open><summary>Does the weld hurt?</summary><p>No. The welder touches only the tiny jump ring, for a fraction of a second, and a leather guard sits between the chain and your skin. Most people ask if we have started yet.</p></details>
+  <details><summary>What if I need to take it off?</summary><p>Cut the jump ring with ordinary scissors and keep the chain. Bring it back and we re-weld it, free in the first year and $20 after.</p></details>
+  <details><summary>Airports, MRIs and surgery?</summary><p>Fine jewelry does not set off airport scanners. For an MRI or surgery your care team may ask you to remove it, so cut it at the ring and we will put it back on.</p></details>
+  <details><summary>Will it tarnish or turn my skin green?</summary><p>No. Gold fill has a thick layer of 14k gold bonded over a brass core, far heavier than plating, and solid 14k is gold all the way through. Both are made for showers, pools and sunscreen.</p></details>
+  <details><summary>Can kids get one?</summary><p>Yes, from age eight with a parent present. We size with extra room and re-fit free as they grow.</p></details>
+  <details><summary>I have a pacemaker. Is that a problem?</summary><p>Please do not book a weld if you have a pacemaker or another implanted device. We can fit the same chain with a discreet clasp instead.</p></details>
+  <details><summary>How do weld parties work?</summary><p>We bring the bench, chains and charms to your home, venue or office within 40 miles. The $350 minimum counts toward what your guests choose, and the host's bracelet is on us.</p></details>
+ </div>
+</div></section>
+
+<footer>
+ <div class="wrap">
+  <div class="top"><h2>One spark. <em>No clasp.</em></h2><a class="btn gold" href="#book">Book a weld <i>→</i></a></div>
+  <div class="cols">
+   <div><b>Studio</b>2209 E. Cedar Row<br>Austin, Texas 78702<br>Street parking out front</div>
+   <div><b>Hours</b>Tuesday to Saturday, 11 to 7<br>Sunday, 12 to 5<br>Closed Monday</div>
+   <div><b>Parties travel to</b>Austin, Round Rock, Cedar Park, Lakeway, Dripping Springs, San Marcos</div>
+   <div><b>Instagram</b><span class="handle" id="handle">@haldenandspark</span><br><button class="copy" type="button" id="copyBtn">Copy handle</button></div>
+  </div>
+ </div>
+ <div class="word" aria-hidden="true">Halden &amp; Spark</div>
+ <div class="wrap"><p class="fine">Demo concept site. Fictional business; names, reviews, prices and dates are samples. Photos and video: Pexels.</p></div>
+</footer>
+
+<div class="mbar" id="mbar"><span><b id="mbName">Bracelets from $65</b><span id="mbMeta">Ten minutes, East Austin</span></span><a class="btn gold" href="#book">Book</a></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+/* in-page links: scroll by script so they work under any host base URL */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+/* reveals: only hide what is confirmed below the fold, so content shows even if observers never fire */
+if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ $$('.rv').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.9)el.classList.add('pre');io.observe(el)})}
+
+/* ---------- scroll-driven set pieces (native scroll, values eased in one rAF loop) ---------- */
+const film=$('#film'),kw=$('#kw'),knock=$('#knock'),fcap=$('#fcap'),fshade=$('#fshade'),fhint=$('#fhint'),filmv=$('#filmv');
+const worn=$('#worn'),track=$('#track'),sbar=$('#sbar'),sn=$('#sn'),frames=$$('.frame'),nav=$('#nav'),mbar=$('#mbar'),bookSec=$('#book');
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
+let fp=0,gp=0;
+function tick(){
+ const desk=innerWidth>900;
+ if(!reduce){fp+=(prog(film)-fp)*.14;
+  const z=Math.pow(Math.min(1,fp/.62),2.6);kw.style.transform='scale('+(1+z*46).toFixed(3)+')';
+  knock.style.opacity=fp<.5?1:Math.max(0,1-(fp-.5)/.14);fshade.style.opacity=clamp((fp-.58)/.16);fcap.classList.toggle('on',fp>.68);fhint.style.opacity=Math.max(0,1-fp*7)}
+ if(desk&&!reduce){gp+=(prog(worn)-gp)*.12;const max=track.scrollWidth-innerWidth;track.style.transform='translate3d('+(-gp*max).toFixed(1)+'px,0,0)';sbar.style.width=(gp*100).toFixed(2)+'%';sn.textContent='0'+Math.min(6,1+Math.floor(gp*5.99));
+  frames.forEach(f=>{const im=f.querySelector('img');if(!im)return;const b=f.getBoundingClientRect(),c=(b.left+b.width/2)/innerWidth-.5;im.style.transform='translate3d('+(c*-7).toFixed(2)+'%,0,0)'})}
+ // nav turns dark over dark sections
+ let dark=false;for(const s of darkSecs){const r=s.getBoundingClientRect();if(r.top<40&&r.bottom>40){dark=true;break}}nav.classList.toggle('dark',dark);
+ const br=bookSec.getBoundingClientRect();mbar.classList.toggle('show',scrollY>innerHeight*.7&&!(br.top<innerHeight*.8&&br.bottom>0));
+ requestAnimationFrame(tick)}
+const darkSecs=[film,$('#weld'),$('#design'),document.querySelector('footer')];
+requestAnimationFrame(tick);
+/* film video: phones get the small file; play only while on screen */
+filmv.src=(innerWidth<=900?filmv.dataset.sd:filmv.dataset.hd);
+new IntersectionObserver(e=>{e[0].isIntersecting&&!reduce?filmv.play().catch(()=>{}):filmv.pause()},{rootMargin:'200px'}).observe(film);
+/* gallery keys on touch layout */
+track.setAttribute('tabindex','0');track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){track.scrollBy({left:(e.key==='ArrowRight'?1:-1)*innerWidth*.8,behavior:'smooth'})}});
+
+/* ---------- configurator ---------- */
+const STY={cable:['Cable','Short, even links',65],paperclip:['Paperclip','Long open links',75],figaro:['Figaro','Three short, one long',85],satellite:['Satellite','Fine chain, tiny beads',80]};
+const MET={yellow:['14k yellow gold fill','yellow gold fill',0,'#E9BE62'],white:['14k white gold fill','white gold fill',10,'#E3E0D8'],rose:['14k rose gold fill','rose gold fill',10,'#E8A688'],solid:['Solid 14k gold','solid 14k gold',110,'#FFC04D']};
+const CHA={none:['None','no charm',0],disc:['Initial disc','an initial disc',25],star:['Star','a star charm',20],heart:['Heart','a heart charm',20],diamond:['Bezel diamond','a bezel diamond',45]};
+const cfg={style:'cable',metal:'yellow',charm:'disc',initial:'K'};window.__hsCfg=cfg;let design=null,welded=false;
+function chips(host,name,map,html){host.innerHTML=Object.entries(map).map(([k,v])=>'<label class="chip"><input type="radio" name="'+name+'" id="'+name+'-'+k+'" value="'+k+'"'+(cfg[name]===k?' checked':'')+'><span>'+html(k,v)+'</span></label>').join('');
+ host.addEventListener('change',e=>{cfg[name]=e.target.value;sync(true)})}
+chips($('#oStyle'),'style',STY,(k,v)=>v[0]+' <small>$'+v[2]+'</small>');
+chips($('#oMetal'),'metal',MET,(k,v)=>'<i class="sw" style="background:'+v[3]+'"></i>'+v[0].replace('14k ','').replace(' gold fill',' fill')+(v[2]?' <small>+$'+v[2]+'</small>':''));
+chips($('#oCharm'),'charm',CHA,(k,v)=>v[0]+(v[2]?' <small>+$'+v[2]+'</small>':''));
+const ini=$('#cfgInitial');ini.addEventListener('input',()=>{ini.value=ini.value.replace(/[^a-z]/gi,'').toUpperCase();if(ini.value){cfg.initial=ini.value;sync(true)}});
+function price(){return STY[cfg.style][2]+MET[cfg.metal][2]+CHA[cfg.charm][2]}
+function sync(push){
+ $('#lStyle').textContent=STY[cfg.style][0];$('#lMetal').textContent=MET[cfg.metal][0];$('#lCharm').textContent=CHA[cfg.charm][0];$('#iniRow').hidden=cfg.charm!=='disc';
+ const mins=cfg.charm==='none'?15:20,name=STY[cfg.style][0]+' in '+MET[cfg.metal][1];
+ $('#sName').textContent=name;$('#sMeta').textContent=(cfg.charm==='none'?'no charm':'with '+CHA[cfg.charm][1]+(cfg.charm==='disc'?' “'+cfg.initial+'”':''))+' · '+mins+' minute visit';
+ $('#sPrice').firstChild.nodeValue='$'+price();
+ design={name:name+(cfg.charm==='none'?'':', '+CHA[cfg.charm][0].toLowerCase()+(cfg.charm==='disc'?' “'+cfg.initial+'”':'')),price:price(),mins};
+ if(push){welded=false;$('#cfgState').textContent='Jump ring open';$('#cfgState').classList.remove('done');$('#weldBtn').disabled=false;$('#weldBtn').firstChild.nodeValue='Weld it ';dispatchEvent(new CustomEvent('hs:config',{detail:{...cfg}}))}
+ if(push){$('#mbName').textContent=design.name.split(',')[0];$('#mbMeta').textContent='$'+design.price+' · your design'}
+ if(typeof renderStep==='function'&&state.step===0)renderStep()}
+$('#weldBtn').addEventListener('click',()=>{if(welded)return;$('#weldBtn').disabled=true;$('#cfgState').textContent='Welding';dispatchEvent(new CustomEvent('hs:weld'));
+ setTimeout(()=>{if(!welded)markWelded()},1400)});
+function markWelded(){welded=true;$('#cfgState').textContent='Welded shut';$('#cfgState').classList.add('done');$('#weldBtn').firstChild.nodeValue='Welded ';}
+addEventListener('hs:welded',markWelded);
+$('#bookDesign').addEventListener('click',()=>{state.service='design';state.step=0;renderStep()});
+
+/* ---------- pop-ups (sample dates on real upcoming weekends) ---------- */
+(function(){const V=[['Marigold Makers Market','South Congress · 10am to 4pm','Walk-ups open'],['Lune Wine Bar','East 6th · 5pm to 9pm, a glass with every weld','4 booked slots left'],['The Greenhouse at Mueller','Night market · 6pm to 10pm','Walk-ups open'],['Paloma Vintage','North Loop · 11am to 5pm','Weekend slots full']];
+ const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ $('#pops').innerHTML=V.map((v,i)=>{const x=new Date(d);x.setDate(d.getDate()+[0,1,7,14][i]);return '<article class="pop"><time><b>'+x.getDate()+'</b>'+dn[x.getDay()]+' · '+mo[x.getMonth()]+'</time><h3>'+v[0]+'<small>'+v[1]+'</small></h3><span class="st">'+v[2]+'</span></article>'}).join('')})();
+
+/* ---------- booking flow ---------- */
+const SVC={bracelet:['Bracelet',65,'10 min'],anklet:['Anklet',85,'10 min'],necklace:['Necklace',125,'15 min'],ring:['Ring',45,'10 min'],pair:['The Pair',120,'two people, 25 min'],party:['Weld party',350,'at your place, 2 hrs']};
+const state={step:0,service:'pair',day:null,time:null,name:'',email:'',phone:'',guests:8,notes:''};
+const stepEl=$('#step'),progEl=$$('#prog li'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DAYS=(function(){const out=[],d=new Date(),dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];for(let i=1;out.length<8;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()===1)continue;out.push({k:x.toDateString(),dn:dn[x.getDay()],n:x.getDate(),label:dn[x.getDay()]+' '+x.getDate()+' '+mo[x.getMonth()],sun:x.getDay()===0,full:out.length===1})}return out})();
+const TIMES=['11:00','11:30','12:30','1:00','2:30','3:00','4:30','5:00','6:00','6:30'];
+const taken=(di,ti)=>((di*7+ti*5)%4===0)||(DAYS[di].sun&&(ti<2||ti>7));
+function svcName(){return state.service==='design'&&design?design.name:SVC[state.service][0]}
+function svcPrice(){return state.service==='design'&&design?design.price:SVC[state.service][1]}
+function renderStep(){
+ progEl.forEach((li,i)=>li.classList.toggle('on',i<=Math.min(state.step,3)));const s=state.step;let h='';
+ if(s===0){h='<h3>What are we welding?</h3><div class="rows">'+(design?'<label class="rowopt"><input type="radio" name="svc" id="svc-design" value="design"'+(state.service==='design'?' checked':'')+'><span><b>Your design<small>'+esc(design.name)+'</small></b><i>$'+design.price+'</i></span></label>':'')+
+  Object.entries(SVC).map(([k,v])=>'<label class="rowopt"><input type="radio" name="svc" id="svc-'+k+'" value="'+k+'"'+(state.service===k?' checked':'')+'><span><b>'+v[0]+'<small>'+v[2]+'</small></b><i>from $'+v[1]+'</i></span></label>').join('')+'</div>'+fnav(null,'Choose a time')}
+ else if(s===1){const di=DAYS.findIndex(d=>d.k===state.day);h='<h3>When suits you?</h3><p class="sub">Day <span class="sample">sample availability</span></p><div class="days">'+DAYS.map((d,i)=>'<button type="button" class="slot'+(state.day===d.k?' on':'')+'" data-day="'+i+'"'+(d.full?' disabled aria-label="'+d.label+', fully booked"':'')+'><small>'+d.dn+'</small>'+d.n+'</button>').join('')+'</div>'+
+  (di>=0?'<p class="sub">Time on '+DAYS[di].label+'</p><div class="times">'+TIMES.map((t,i)=>'<button type="button" class="slot'+(state.time===t?' on':'')+'" data-time="'+t+'"'+(taken(di,i)?' disabled aria-label="'+t+', taken"':'')+'>'+t+'</button>').join('')+'</div>':'')+'<p class="field"><span class="err" id="eTime" role="alert"></span></p>'+fnav(1,'Your details')}
+ else if(s===2){h='<h3>Who is coming?</h3><div class="two"><div class="field"><label for="bkName">Name</label><input id="bkName" autocomplete="name" value="'+esc(state.name)+'"><span class="err" id="eName" role="alert"></span></div><div class="field"><label for="bkEmail">Email</label><input id="bkEmail" type="email" autocomplete="email" inputmode="email" value="'+esc(state.email)+'"><span class="err" id="eEmail" role="alert"></span></div></div>'+
+  (state.service==='party'?'<div class="field"><label for="bkGuests">Guests (up to 12)</label><input id="bkGuests" type="number" min="4" max="12" value="'+state.guests+'"></div>':'')+
+  '<div class="field"><label for="bkNotes">Anything we should know? (optional)</label><input id="bkNotes" value="'+esc(state.notes)+'" placeholder="Metal allergy, small wrist, bringing a friend"></div>'+fnav(1,'Review')}
+ else if(s===3){const p=svcPrice();h='<h3>Does this look right?</h3><dl class="review"><dt>Piece</dt><dd>'+esc(svcName())+'</dd><dt>When</dt><dd>'+DAYS.find(d=>d.k===state.day).label+', '+state.time+'</dd><dt>Name</dt><dd>'+esc(state.name)+'</dd><dt>Email</dt><dd>'+esc(state.email)+'</dd>'+(state.service==='party'?'<dt>Guests</dt><dd>'+state.guests+'</dd>':'')+(state.notes?'<dt>Notes</dt><dd>'+esc(state.notes)+'</dd>':'')+'<dt>Price</dt><dd>'+(state.service==='design'?'':'from ')+'$'+p+'</dd><dt>Due today</dt><dd>$20 deposit, off your total</dd></dl><p class="note">Free reschedule up to 24 hours before. Please do not book a weld if you have a pacemaker; ask us about a clasp instead.</p>'+fnav(1,'Confirm booking')}
+ else{h='<div class="done"><p class="eyebrow">Demo complete</p><h3 style="margin-top:20px">That is the whole flow, '+esc(state.name.split(' ')[0])+'.</h3><p class="demo"><b>This is a demo site.</b> Nothing was sent, no slot is held and no payment was taken.</p><p style="color:var(--mut)">On a live site you would now pay the $20 deposit and get a confirmation for '+esc(svcName())+' on '+DAYS.find(d=>d.k===state.day).label+' at '+state.time+'.</p><div class="fnav"><button type="button" class="btn" data-go="restart">Start again</button></div></div>'}
+ stepEl.innerHTML=h}
+function fnav(back,next){return '<div class="fnav">'+(back?'<button type="button" class="back" data-go="back">Back</button>':'<span></span>')+'<button type="button" class="btn fill" data-go="next">'+next+' <i>→</i></button></div>'}
+stepEl.addEventListener('change',e=>{if(e.target.name==='svc')state.service=e.target.value});
+stepEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.day){state.day=DAYS[+b.dataset.day].k;state.time=null;renderStep();return}
+ if(b.dataset.time){state.time=b.dataset.time;renderStep();return}
+ const go=b.dataset.go;if(!go)return;
+ if(go==='back'){state.step--;renderStep();return}
+ if(go==='restart'){Object.assign(state,{step:0,day:null,time:null});renderStep();return}
+ if(state.step===1&&!(state.day&&state.time)){$('#eTime').textContent=state.day?'Choose a time to continue.':'Choose a day, then a time.';return}
+ if(state.step===2){state.name=$('#bkName').value.trim();state.email=$('#bkEmail').value.trim();state.notes=$('#bkNotes').value.trim();const g=$('#bkGuests');if(g)state.guests=clamp(+g.value||8,4,12);
+  let ok=true;$('#eName').textContent=state.name?'':(ok=false,'Please add your name.');$('#eEmail').textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email)?'':(ok=false,'That email does not look right. Check for a missing @ or dot.');if(!ok)return}
+ state.step++;renderStep();$('#flow').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})});
+$$('[data-pick]').forEach(b=>b.addEventListener('click',()=>{state.service=b.dataset.pick;state.step=0;renderStep();bookSec.scrollIntoView({behavior:reduce?'auto':'smooth'})}));
+sync(false);renderStep();
+/* copy handle */
+$('#copyBtn').addEventListener('click',()=>{const b=$('#copyBtn'),t=$('#handle').textContent,ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy handle',1600)};
+ try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}function sel(){const r=document.createRange();r.selectNodeContents($('#handle'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}});
+})();
+</script>
+<script type="module" src="assets/app3d.js"></script>
+</body>
+</html>

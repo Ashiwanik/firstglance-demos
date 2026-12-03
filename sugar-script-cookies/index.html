@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Sugar Script Cookies</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,100;1,9..144,300..700,100&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a modern patisserie. One pastel per section, soft serif set very large, scalloped seams between sections, photos and a real-time iced cookie as the only decoration. */
+:root{
+  color-scheme:light;
+  --vanilla:#FBF4E6; --paper:#FFFBF3; --cocoa:#3A2218; --cocoa-2:#6E5346; --deep:#2A1710;
+  --straw:#F7CBD4; --pist:#D5E2B8; --butter:#F7E3A1; --rasp:#C4365A; --rasp-d:#A32848; --line:rgba(58,34,24,.16);
+  --on-deep:#F8EBDD; --on-deep-mut:rgba(248,235,221,.62);
+  --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif; --sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(84px,11vw,170px); --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--vanilla);color:var(--cocoa);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--rasp);color:#fff}
+img,video{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--rasp);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+@media(min-width:900px){.wrap{padding-left:max(56px,env(safe-area-inset-left,0px));padding-right:max(56px,env(safe-area-inset-right,0px))}}
+h1,h2{font-family:var(--serif);font-weight:400;font-variation-settings:"SOFT" 100;letter-spacing:-.035em;line-height:.96;text-wrap:balance}
+h1{font-size:clamp(3.1rem,8.4vw,8rem)}
+h2{font-size:clamp(2.5rem,6vw,5.6rem)}
+h1 em,h2 em{font-style:italic;font-weight:300;color:var(--rasp)}
+h3{font:500 clamp(1.3rem,1.9vw,1.7rem)/1.15 var(--serif);font-variation-settings:"SOFT" 100;letter-spacing:-.015em}
+.eyebrow{font:600 11.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rasp)}
+.lead{font-size:clamp(1.05rem,1.35vw,1.25rem);line-height:1.55;max-width:31em;color:var(--cocoa-2)}
+.sample{display:inline-block;font:600 9.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:.55;border:1px solid currentColor;border-radius:99px;padding:3px 7px;vertical-align:middle;margin-left:6px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:99px;border:1.5px solid var(--cocoa);background:transparent;color:var(--cocoa);font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .5s var(--ease),background .25s,color .25s,border-color .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.pri{background:var(--rasp);border-color:var(--rasp);color:#fff}
+.btn.pri:hover{background:var(--rasp-d);border-color:var(--rasp-d)}
+.btn.dark{background:var(--cocoa);color:var(--vanilla)}
+.btn.light{border-color:var(--on-deep);color:var(--on-deep)}
+.btn i{font-style:normal;transition:transform .5s var(--ease)}
+.btn:hover i{transform:translateX(4px)}
+.btn[disabled]{opacity:.45;cursor:default;transform:none}
+.rv{transition:opacity 1s var(--ease),transform 1.2s var(--ease);transition-delay:var(--d,0s)}
+.rv.pre{opacity:0;transform:translateY(36px)}
+.sec{padding-block:var(--pad);position:relative}
+/* scalloped seam: the section's own colour bites into the one above */
+.scallop::before{content:"";position:absolute;left:0;right:0;top:-21px;height:22px;background:radial-gradient(circle at 50% 100%,var(--bg) 21px,transparent 22px) 0 0/44px 22px repeat-x}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--vanilla)}
+#nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(251,244,230,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .4s,color .4s}
+#nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{font:italic 400 25px/1 var(--serif);font-variation-settings:"SOFT" 100;letter-spacing:-.02em;text-decoration:none;color:inherit;white-space:nowrap}
+.logo b{font-style:normal;font-weight:500}
+#nav ul{display:none;gap:34px;font-size:14.5px;font-weight:500}
+#nav ul a{color:inherit;text-decoration:none;opacity:.78;transition:opacity .2s}
+#nav ul a:hover{opacity:1}
+#nav .btn{min-height:42px;padding:0 20px;font-size:14px}
+#nav.dark{background:rgba(42,23,16,.82);color:var(--on-deep)}
+#nav.dark .btn{border-color:var(--on-deep);color:var(--on-deep)}
+@media(min-width:980px){#nav ul{display:flex}}
+
+/* hero */
+.hero{position:relative;padding-top:clamp(28px,5vw,70px);padding-bottom:clamp(70px,9vw,130px);overflow:clip}
+.hero .wrap{display:grid;gap:10px;align-items:center}
+.hero h1{margin-bottom:30px}
+.hero .lead{margin-bottom:34px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.proof{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(22px,4vw,56px);margin-top:clamp(40px,5vw,70px);padding-top:26px;border-top:1px solid var(--line);font-size:13px;color:var(--cocoa-2);max-width:560px}
+.proof b{display:block;font:400 clamp(1.5rem,2.3vw,2.1rem)/1 var(--serif);color:var(--cocoa);margin-bottom:8px;letter-spacing:-.02em}
+.stage3d{position:relative}
+.stage3d canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity 1s}
+.stage3d canvas.grabbing{cursor:grabbing}
+.stage3d .still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 1s}
+.stage3d.live canvas{opacity:1}
+.stage3d.live .still{opacity:0}
+.hero .stage3d{height:min(108vw,460px)}
+.hero .plate{position:absolute;left:var(--px,50%);top:50%;width:min(78%,520px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--straw)}
+.tag{position:absolute;left:0;top:0;pointer-events:none;font-size:12px;line-height:1.35;color:var(--cocoa-2);will-change:transform;display:none}
+.tag i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--cocoa);box-shadow:0 0 0 4px rgba(255,251,243,.7)}
+.tag span{position:absolute;white-space:nowrap;padding-left:0}
+.tag span::before{content:"";position:absolute;top:18px;height:1px;background:var(--cocoa);opacity:.55;width:54px}
+.tag.long span{left:186px}.tag.long span::before{width:174px;left:-182px}
+.tag.r span{left:66px;top:-18px}.tag.r span::before{left:-62px}
+.tag.l span{right:66px;top:-18px;text-align:right}.tag.l span::before{right:-62px}
+.tag b{display:block;font:500 15px/1.2 var(--serif);color:var(--cocoa)}
+.dragtip{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:600 10.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--cocoa-2);opacity:.7}
+@media(min-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+  .hero h1{font-size:clamp(3.1rem,7.5vw,7.2rem)}.hero .lead{max-width:27em}
+  .hero .stage3d{height:min(700px,76vh);margin-right:-40px;--px:40%}
+  .dragtip{left:40%}
+  .tag{display:block}
+}
+
+/* film */
+.film{position:relative;height:300vh;background:var(--vanilla)}
+.film .fs{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--deep)}
+.film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .knock{position:absolute;inset:-1px;background:var(--vanilla);mix-blend-mode:screen;display:grid;place-items:center;will-change:opacity}
+.film .knock span{font:600 min(31vw,56vh)/1 var(--serif);font-variation-settings:"SOFT" 100;letter-spacing:-.05em;color:#000;white-space:nowrap;transform-origin:50.5% 54%;will-change:transform;padding-bottom:.1em}
+.film .shade{position:absolute;inset:0;background:linear-gradient(rgba(42,23,16,0) 30%,rgba(42,23,16,.78));opacity:0}
+.film .fcap{position:absolute;left:0;right:0;bottom:11vh;color:#fff;opacity:0;transform:translateY(30px);transition:opacity .7s,transform 1s var(--ease)}
+.film .fcap.on{opacity:1;transform:none}
+.film .fcap h2{max-width:11em}
+.film .fcap h2 em{color:var(--straw)}
+.film .fcap p{max-width:29em;margin-top:20px;font-size:18px;color:rgba(255,255,255,.88)}
+.film .hint{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font:600 10.5px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--cocoa);mix-blend-mode:normal}
+
+/* pinned gallery */
+.bench{--bg:var(--vanilla);background:var(--vanilla);position:relative}
+.bench .ss{padding-block:clamp(70px,9vh,110px) 50px;overflow:hidden}
+.bench .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(28px,4vh,52px)}
+.bench .count{font:300 italic 1.1rem var(--serif);color:var(--cocoa-2);white-space:nowrap}
+.bench .count b{font:400 clamp(2rem,3.4vw,3.2rem)/1 var(--serif);font-style:normal;color:var(--cocoa);margin-right:6px}
+.track{display:flex;gap:clamp(18px,2.4vw,36px);padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:22px;will-change:transform}
+.frame{position:relative;flex:0 0 auto;width:min(76vw,400px)}
+.frame .ph{overflow:hidden;border-radius:200px 200px 26px 26px;aspect-ratio:4/5;background:var(--straw)}
+.frame:nth-child(even) .ph{border-radius:26px}
+.frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);will-change:transform}
+.frame .no{position:absolute;right:-6px;top:-34px;font:italic 300 clamp(4rem,7vw,6.4rem)/1 var(--serif);color:transparent;-webkit-text-stroke:1px var(--rasp);z-index:2;pointer-events:none}
+.frame h3{margin-top:22px}
+.frame p{font-size:15px;color:var(--cocoa-2);margin-top:6px;max-width:26em}
+.frame.end{display:grid;place-content:center;justify-items:start;gap:22px;background:var(--pist);border-radius:26px;padding:40px;aspect-ratio:auto;min-height:320px;align-self:stretch}
+.frame.end h3{font-size:clamp(1.9rem,3vw,2.8rem);margin:0;font-weight:400}
+.sline{height:1px;background:var(--line);margin-top:44px;position:relative}
+.sline i{position:absolute;left:0;top:-1px;height:3px;border-radius:3px;width:0;background:var(--rasp)}
+@media(max-width:899px){.track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;padding-top:40px;scrollbar-width:none}.track::-webkit-scrollbar{display:none}.frame{scroll-snap-align:center}.sline,.bench .count{display:none}}
+@media(min-width:900px){
+  .bench{height:360vh}
+  .bench .ss{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:90px 30px}
+  .track{padding-left:max(56px,calc((100vw - 1320px)/2 + 56px));padding-top:38px}
+  .frame{width:min(31vw,46vh,440px)}
+}
+
+/* configurator */
+.ice{--bg:var(--straw);background:var(--straw)}
+.ice .top{display:grid;gap:26px;margin-bottom:clamp(36px,5vw,70px)}
+.ice h2 em{color:var(--cocoa);font-weight:300}
+.cfg{display:grid;gap:26px}
+.cfg .stage3d{background:var(--paper);border-radius:34px;height:min(96vw,380px);position:sticky;top:calc(80px + env(safe-area-inset-top,0px));z-index:3;box-shadow:0 30px 60px -40px rgba(120,40,60,.5)}
+.cfg .stage3d .hintline{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:600 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cocoa-2);pointer-events:none}
+.cfg .stage3d .price{position:absolute;left:20px;top:16px;font-size:13px!important;font:400 15px var(--sans);color:var(--cocoa-2)}
+.cfg .stage3d .price b{font:400 1.9rem/1 var(--serif);color:var(--cocoa);display:block;letter-spacing:-.02em}
+.opts{display:grid;gap:30px;align-content:start}
+.grp>label,.grp>span.l{display:flex;justify-content:space-between;align-items:baseline;font:600 11.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;margin-bottom:14px}
+.grp .v{font:italic 400 17px var(--serif);letter-spacing:0;text-transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:99px;border:1.5px solid rgba(58,34,24,.3);font-size:14.5px;font-weight:500;transition:background .25s,color .25s,border-color .25s}
+.chip input:checked+span{background:var(--cocoa);color:var(--vanilla);border-color:var(--cocoa)}
+.chip input:focus-visible+span{outline:2px solid var(--rasp);outline-offset:3px}
+.sw .chip span{width:46px;padding:0;justify-content:center;border-color:transparent}
+.sw .chip span i{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(58,34,24,.2);transition:transform .3s var(--ease)}
+.sw .chip input:checked+span{background:transparent;border-color:var(--cocoa)}
+.field{width:100%;min-height:54px;border-radius:16px;border:1.5px solid rgba(58,34,24,.3);background:var(--paper);padding:0 18px;font-size:17px}
+.field:focus{outline:none;border-color:var(--cocoa);box-shadow:0 0 0 3px rgba(196,54,90,.2)}
+.note{font-size:13px;color:var(--cocoa-2);margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn.sm{min-height:44px;padding:0 18px;font-size:14px}
+.boxp{margin-top:clamp(30px,4vw,56px);background:var(--paper);border-radius:34px;display:grid;overflow:hidden}
+.boxp .stage3d{height:min(78vw,430px)}
+.boxp .stage3d canvas{cursor:default}
+.boxp .info{padding:30px 26px 34px;display:grid;gap:18px;align-content:center}
+.meter{height:6px;border-radius:6px;background:rgba(58,34,24,.12);overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:6px;background:var(--rasp);transition:width .8s var(--ease)}
+.boxp .tot{font:400 clamp(2.4rem,4vw,3.4rem)/1 var(--serif);letter-spacing:-.03em}
+.boxp .tot small{font:400 14px var(--sans);color:var(--cocoa-2);letter-spacing:0;margin-left:8px}
+.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:330px}
+.slots button{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(58,34,24,.3);background:none;cursor:pointer;padding:0;position:relative}
+.slots button.on{border:1.5px solid rgba(58,34,24,.25);background:var(--c)}
+.slots button.on::after{content:"";position:absolute;inset:22%;border-radius:50%;border:1.5px dotted var(--p)}
+@media(min-width:900px){
+  .ice .top{grid-template-columns:7fr 5fr;align-items:end}
+  .cfg{grid-template-columns:minmax(0,6.5fr) minmax(0,5.5fr);gap:clamp(30px,5vw,80px);align-items:start}
+  .cfg .stage3d{height:min(72vh,640px);top:100px}
+  .boxp{grid-template-columns:7fr 5fr}
+  .boxp .stage3d{height:500px}
+  .boxp .info{padding:50px 56px 50px 20px}
+}
+
+/* packages */
+.sets{--bg:var(--pist);background:var(--pist)}
+.sets .top{display:grid;gap:22px;margin-bottom:clamp(40px,6vw,84px)}
+.plans{display:grid;gap:18px}
+.plan{padding:34px 30px 36px;border-top:1.5px solid var(--cocoa);display:grid;gap:16px;align-content:start}
+.plan .k{font:600 11.5px var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.plan .p{font:400 clamp(3.2rem,5vw,4.6rem)/.9 var(--serif);letter-spacing:-.04em}
+.plan .p small{font:400 14px var(--sans);letter-spacing:0;margin-left:8px;opacity:.75}
+.plan li{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.plan.mid{background:var(--cocoa);color:var(--vanilla);border-radius:30px;border-top:0;position:relative}
+.plan.mid li{border-color:rgba(251,244,230,.18)}
+.plan.mid .badge{position:absolute;top:-13px;left:30px;background:var(--rasp);color:#fff;font:600 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:8px 12px;border-radius:99px}
+.plan.mid .btn{border-color:var(--vanilla);background:var(--vanilla);color:var(--cocoa)}
+.extras{margin-top:44px;display:flex;flex-wrap:wrap;gap:10px 44px;font-size:15px}
+.extras b{font:500 1.15rem var(--serif);margin-left:10px}
+@media(min-width:900px){.sets .top{grid-template-columns:7fr 5fr;align-items:end}.plans{grid-template-columns:1fr 1.12fr 1fr;align-items:center;gap:26px}.plan.mid{padding:54px 40px 50px}}
+
+/* dark interlude: sketch to ribbon */
+.make{background:var(--deep);color:var(--on-deep);position:relative}
+.make .ms{padding-block:var(--pad) 40px}
+.make .eyebrow::before{background:var(--butter)}
+.make h2 em{color:var(--straw)}
+.make .grid{display:grid;gap:10px}
+.make .stage3d{height:min(86vw,420px)}
+.make .stage3d canvas{cursor:default}
+.stagelist{display:grid;gap:0;margin-top:34px}
+.stagelist li{padding:20px 0;border-top:1px solid rgba(248,235,221,.16);display:grid;grid-template-columns:54px 1fr;gap:6px;opacity:.38;transition:opacity .6s}
+.stagelist li.on{opacity:1}
+.stagelist .n{font:italic 300 1.7rem/1 var(--serif);color:var(--straw)}
+.stagelist h3{color:var(--on-deep)}
+.stagelist p{font-size:15px;color:var(--on-deep-mut);margin-top:6px;max-width:28em;grid-column:2}
+@media(min-width:900px){
+  .make{height:330vh}
+  .make .ms{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding-block:90px 30px}
+  .make .grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:30px;width:100%}
+  .make .stage3d{height:min(78vh,720px)}
+}
+.plan2{background:var(--deep);color:var(--on-deep);padding-bottom:var(--pad)}
+.plan2 .cols{display:grid;gap:26px}
+.card{border:1px solid rgba(248,235,221,.18);border-radius:30px;padding:clamp(26px,3.4vw,46px)}
+.card h3{font-size:clamp(1.6rem,2.6vw,2.3rem);font-weight:400;color:var(--on-deep);margin-bottom:10px}
+.card>p{color:var(--on-deep-mut);font-size:15.5px;max-width:30em}
+.lt{display:grid;gap:14px;margin-top:26px}
+.lt label{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--on-deep-mut);display:block;margin-bottom:8px}
+.lt .field{background:transparent;color:var(--on-deep);border-color:rgba(248,235,221,.35);color-scheme:dark}
+.lt .field:focus{border-color:var(--straw)}
+.lt .two{display:grid;gap:12px}
+@media(min-width:560px){.lt .two{grid-template-columns:1fr 1fr}}
+.ltout{margin-top:6px;padding:20px 22px;border-radius:20px;background:rgba(248,235,221,.07);font-size:15.5px;line-height:1.5}
+.ltout b{font:400 1.5rem/1.2 var(--serif);display:block;color:var(--butter);margin-bottom:6px}
+.drops{display:grid;gap:0;margin-top:22px}
+.drop{display:grid;grid-template-columns:1fr auto;gap:10px 18px;align-items:center;padding:18px 0;border-top:1px solid rgba(248,235,221,.16)}
+.drop .d{font:400 1.25rem var(--serif)}
+.drop .d small{display:block;font:400 13px var(--sans);color:var(--on-deep-mut)}
+.tray{display:flex;gap:5px;grid-column:1/-1;grid-row:2}
+@media(min-width:560px){.drop{grid-template-columns:1fr auto 92px}.tray{grid-column:2;grid-row:1}.drop .left{text-align:right}}
+.tray i{width:17px;height:17px;border-radius:50%;background:var(--butter);box-shadow:inset 0 0 0 3px rgba(42,23,16,.25)}
+.tray i.gone{background:none;box-shadow:inset 0 0 0 1.5px rgba(248,235,221,.28)}
+.drop .left{font-size:13px;color:var(--on-deep-mut);white-space:nowrap}
+@media(min-width:900px){.plan2 .cols{grid-template-columns:1fr 1fr}}
+
+/* process photos */
+.how{--bg:var(--vanilla);background:var(--vanilla)}
+.how .grid{display:grid;gap:34px}
+.how .pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.how .pics img{border-radius:26px;width:100%;height:100%;object-fit:cover}
+.how .pics img:first-child{grid-row:span 2;border-radius:200px 200px 26px 26px}
+.how ol{margin-top:34px}
+.how ol li{display:grid;grid-template-columns:54px 1fr;padding:22px 0;border-top:1px solid var(--line)}
+.how ol .n{font:italic 300 1.7rem/1 var(--serif);color:var(--rasp)}
+.how ol p{font-size:15.5px;color:var(--cocoa-2);margin-top:6px;max-width:30em}
+@media(min-width:900px){.how .grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,7vw,110px);align-items:center}}
+
+/* reviews */
+.said{--bg:var(--butter);background:var(--butter)}
+.said .big{font:300 clamp(1.9rem,4.4vw,4rem)/1.12 var(--serif);font-variation-settings:"SOFT" 100;letter-spacing:-.03em;max-width:19em;text-wrap:balance}
+.said .big em{color:var(--rasp)}
+.said .who{margin-top:26px;font-size:14.5px}
+.said .more{display:grid;gap:30px;margin-top:clamp(50px,7vw,90px);padding-top:34px;border-top:1px solid var(--line)}
+.said .more blockquote{margin:0;font:400 1.2rem/1.4 var(--serif);max-width:24em}
+.said .more cite{display:block;font:400 13.5px var(--sans);font-style:normal;margin-top:12px;color:var(--cocoa-2)}
+.said .score{font:400 clamp(3rem,5vw,4.4rem)/1 var(--serif);letter-spacing:-.04em}
+.said .score small{display:block;font:400 13.5px/1.5 var(--sans);letter-spacing:0;color:var(--cocoa-2);margin-top:10px}
+@media(min-width:900px){.said .more{grid-template-columns:auto 1fr 1fr;gap:70px}}
+
+/* order */
+.order{--bg:var(--paper);background:var(--paper)}
+.order .grid{display:grid;gap:40px}
+.assure{margin-top:34px;display:grid;gap:0}
+.assure li{padding:16px 0;border-top:1px solid var(--line);font-size:15px;color:var(--cocoa-2)}
+.assure b{display:block;color:var(--cocoa);font:500 1.1rem var(--serif)}
+.flow{background:var(--vanilla);border-radius:34px;padding:clamp(24px,3.4vw,46px)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:30px}
+.steps li{font:600 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--cocoa-2);padding-top:12px;border-top:3px solid rgba(58,34,24,.14);transition:border-color .5s,color .5s}
+.steps li.on{border-color:var(--rasp);color:var(--cocoa)}
+.flow h3{font-size:clamp(1.6rem,2.4vw,2.1rem);font-weight:400;margin-bottom:20px}
+.pick{display:grid;gap:10px}
+.pick label{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:18px 20px;border-radius:20px;border:1.5px solid rgba(58,34,24,.2);cursor:pointer;transition:border-color .25s,background .25s}
+.pick input{position:absolute;opacity:0}
+.pick label:has(input:checked){border-color:var(--cocoa);background:var(--paper)}
+.pick label:has(input:focus-visible){outline:2px solid var(--rasp);outline-offset:3px}
+.pick b{font:500 1.15rem var(--serif)}
+.pick small{grid-column:1;font-size:13.5px;color:var(--cocoa-2)}
+.pick .pr{grid-row:1/3;grid-column:2;align-self:center;font:400 1.3rem var(--serif)}
+.fg{display:grid;gap:16px}
+.fg label.t{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cocoa-2);display:block;margin-bottom:8px}
+.fg .two{display:grid;gap:14px}
+@media(min-width:560px){.fg .two{grid-template-columns:1fr 1fr}}
+.err{color:var(--rasp-d);font-size:13.5px;margin-top:6px;min-height:0}
+.okmsg{font-size:14px;margin-top:8px;color:#4e6b2f}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.45;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--rasp);margin:1px 0 0;flex:none}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+.mini{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.mini i{width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(58,34,24,.2);position:relative}
+.mini i::after{content:"";position:absolute;inset:22%;border-radius:50%;border:1.5px dotted var(--p)}
+.sum{display:grid;gap:0;margin:8px 0 0}
+.sum div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.sum dt,.sum span:first-child{color:var(--cocoa-2);font-size:13px}
+.demo{background:var(--butter);border-radius:16px;padding:14px 18px;font-size:14.5px;margin-bottom:18px}
+@media(min-width:900px){.order .grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,100px);align-items:start}}
+
+/* faq + footer */
+.faq{background:var(--vanilla);--bg:var(--vanilla)}
+.faq .grid{display:grid;gap:36px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font:400 clamp(1.15rem,1.7vw,1.45rem)/1.25 var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 1.8rem/1 var(--serif);color:var(--rasp);transition:transform .4s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 26px;max-width:38em;color:var(--cocoa-2);font-size:16px}
+@media(min-width:900px){.faq .grid{grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,100px)}}
+footer{background:var(--deep);color:var(--on-deep);--bg:var(--deep);position:relative;padding-top:var(--pad);overflow:hidden}
+footer .lastcta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:30px;padding-bottom:clamp(50px,7vw,90px)}
+footer h2 em{color:var(--straw)}
+footer .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 24px;padding-block:44px;border-top:1px solid rgba(248,235,221,.16);font-size:14.5px;color:var(--on-deep-mut)}
+footer .cols b{display:block;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--on-deep);margin-bottom:12px}
+.handle{color:var(--on-deep);font-weight:500;user-select:all}
+.copy{background:none;border:1px solid rgba(248,235,221,.35);border-radius:99px;color:var(--on-deep);font-size:12px;padding:6px 12px;min-height:32px;margin-top:10px;cursor:pointer}
+.wordmark{font:italic 300 clamp(4.4rem,19.5vw,19rem)/.8 var(--serif);font-variation-settings:"SOFT" 100;letter-spacing:-.05em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(247,203,212,.5);text-align:center;margin-bottom:-.06em;user-select:none}
+.fine{font-size:12px;color:var(--on-deep-mut);padding-block:20px 26px}
+@media(min-width:900px){footer .cols{grid-template-columns:repeat(4,1fr)}}
+
+/* mobile order bar */
+#mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(42,23,16,.94);color:var(--on-deep);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transform:translateY(110%);transition:transform .5s var(--ease)}
+#mbar.show{transform:none}
+#mbar b{display:block;font:400 1.05rem var(--serif)}
+#mbar small{font-size:12px;color:var(--on-deep-mut)}
+#mbar .btn{min-height:46px;padding:0 20px}
+@media(min-width:900px){#mbar{display:none}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv.pre{opacity:1;transform:none}
+  .film,.bench,.make{height:auto}
+  .film .fs,.bench .ss,.make .ms{position:relative;height:auto;min-height:0}
+  .film .fs{min-height:90vh}
+  .film .knock,.film .hint{display:none}
+  .film .shade{opacity:1!important}
+  .film .fcap{opacity:1;transform:none;position:relative;padding-top:52vh;padding-bottom:9vh;bottom:auto}
+  .track{overflow-x:auto;transform:none!important}
+  .stagelist li{opacity:1}
+  *{transition-duration:.01s!important}
+}
+</style>
+
+<nav id="nav" aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top"><b>Sugar</b> Script</a>
+  <ul><li><a href="#ice">Ice a cookie</a></li><li><a href="#sets">Sets and prices</a></li><li><a href="#make">How we make them</a></li><li><a href="#drops">Drops</a></li><li><a href="#faq">Questions</a></li></ul>
+  <a class="btn" href="#order">Start an order</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="eyebrow rv">Custom iced cookies · Brunswick, Melbourne</p>
+    <h1 class="rv" style="--d:.06s">Your name, <em>piped</em> in sugar.</h1>
+    <p class="lead rv" style="--d:.14s">Vanilla bean shortbread, flooded and lettered by hand for birthdays, baby showers, weddings and brand launches. From $72 a dozen, ready for pickup Thursday to Saturday.</p>
+    <div class="cta rv" style="--d:.22s"><a class="btn pri" href="#order">Start an order <i>→</i></a><a class="btn" href="#ice">Ice one yourself</a></div>
+    <div class="proof rv" style="--d:.3s"><div><b>$72</b>a custom dozen</div><div><b>14 days</b>notice we need</div><div><b>4.9 / 5</b>from 212 orders <span class="sample">sample</span></div></div>
+  </div>
+  <div class="stage3d">
+    <div class="plate" aria-hidden="true"></div>
+    <img class="still" src="assets/hero-still.webp" alt="A scalloped shortbread cookie flooded in pink royal icing with the name Mabel piped in white" width="1200" height="1200">
+    <canvas id="hero3d" tabindex="0" role="img" aria-label="3D iced cookie. Drag or use the arrow keys to turn it."></canvas>
+    <div class="tag r long" data-a="text"><i></i><span><b>Piped by hand</b>up to 12 letters</span></div>
+    <div class="tag r" data-a="bead"><i></i><span><b>Bead border</b>one dot at a time</span></div>
+    <div class="tag r" data-a="edge"><i></i><span><b>Vanilla shortbread</b>6 mm, golden rim</span></div>
+    <div class="dragtip">Drag to turn</div>
+  </div>
+</div></header>
+
+<section class="film" id="film" aria-label="Film">
+  <div class="fs">
+    <img class="poster" src="assets/film-poster.webp" alt="" loading="lazy" decoding="async">
+    <video id="filmv" muted loop playsinline preload="none" poster="assets/film-poster.webp" data-hd="assets/film-hd.mp4" data-sd="assets/film-sd.mp4" aria-label="Hands piping white lettering onto a round cookie"></video>
+    <div class="knock" id="knock"><span id="kw">sweet.</span></div>
+    <div class="shade" id="fshade"></div>
+    <div class="fcap" id="fcap"><div class="wrap"><h2>Every letter is <em>piped by one pair of hands.</em></h2><p>No printers and no stencils. A steady wrist, a bag of royal icing and about four minutes a cookie.</p></div></div>
+    <div class="hint" id="fhint">Scroll</div>
+  </div>
+</section>
+
+<section class="bench" id="bench" aria-label="From the bench">
+  <div class="ss">
+    <div class="wrap head"><div><p class="eyebrow">From the bench</p><h2>Flour first, <em>ribbon last.</em></h2></div><div class="count"><b id="sn">01</b>/ 06</div></div>
+    <div class="track" id="track">
+      <article class="frame"><span class="no">01</span><div class="ph"><img src="assets/g-piping.webp" alt="A hand piping pink icing onto cut-out cookies on a wooden board" loading="lazy" decoding="async" width="1200" height="1500"></div><h3>The flood</h3><p>Outline first, then a thinner icing that settles flat inside it.</p></article>
+      <article class="frame"><span class="no">02</span><div class="ph"><img src="assets/g-hearts.webp" alt="Pink iced heart cookies, one lettered Be my Valentine in white" loading="lazy" decoding="async" width="1200" height="1500"></div><h3>The lettering</h3><p>Names, dates and short messages in white script.</p></article>
+      <article class="frame"><span class="no">03</span><div class="ph"><img src="assets/g-tray.webp" alt="A tray of small decorated cookies with clouds, bears and balloons" loading="lazy" decoding="async" width="1200" height="1500"></div><h3>The themed set</h3><p>A tray built around one idea, here a first birthday.</p></article>
+      <article class="frame"><span class="no">04</span><div class="ph"><img src="assets/g-stack.webp" alt="White icing being piped onto the top cookie of a stack" loading="lazy" decoding="async" width="1200" height="1500"></div><h3>The finishing line</h3><p>Fine white detail goes on last, when the flood has set.</p></article>
+      <article class="frame"><span class="no">05</span><div class="ph"><img src="assets/g-cake.webp" alt="A small pink cake with piped mint green borders on a stand" loading="lazy" decoding="async" width="1200" height="1500"></div><h3>The small cake</h3><p>Six-inch celebration cakes, piped to match your cookies.</p></article>
+      <article class="frame end"><span class="no">06</span><h3>Yours could be the next tray out.</h3><a class="btn dark" href="#order">Start an order <i>→</i></a></article>
+    </div>
+    <div class="wrap"><div class="sline"><i id="sbar"></i></div></div>
+  </div>
+</section>
+
+<section class="sec ice scallop" id="ice"><div class="wrap">
+  <div class="top"><div><p class="eyebrow rv">Try it</p><h2 class="rv" style="--d:.06s">Ice a cookie. <em>Then fill the box.</em></h2></div>
+  <p class="lead rv" style="--d:.12s;color:var(--cocoa)">Pick a cutter and colours, type a name, and tap the icing to drop sprinkles. Add each design to your dozen and it follows you into the order form.</p></div>
+  <div class="cfg">
+    <div class="stage3d rv">
+      <img class="still" src="assets/cfg-still.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async">
+      <canvas id="cfg3d" tabindex="0" role="img" aria-label="Your cookie in 3D. Drag to turn it, tap the icing to add sprinkles."></canvas>
+      <div class="price"><b>$6.00</b>each, hand-iced</div>
+      <div class="hintline">Tap the icing to sprinkle · drag to turn</div>
+    </div>
+    <div class="opts rv" style="--d:.1s">
+      <div class="grp"><span class="l">Cutter <span class="v" id="lShape">Scalloped plaque</span></span><div class="chips" id="oShape" role="radiogroup" aria-label="Cutter shape"></div>
+        <div id="digRow" hidden style="margin-top:12px"><label class="note" for="cfgDigit" style="display:block;margin:0 0 6px">Which number?</label><select class="field" id="cfgDigit" style="max-width:120px"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div></div>
+      <div class="grp"><span class="l">Flood icing <span class="v" id="lFlood">Strawberry milk</span></span><div class="chips sw" id="oFlood" role="radiogroup" aria-label="Flood icing colour"></div></div>
+      <div class="grp"><span class="l">Piping <span class="v" id="lPipe">Vanilla white</span></span><div class="chips sw" id="oPipe" role="radiogroup" aria-label="Piping colour"></div></div>
+      <div class="grp" id="msgGrp"><label for="cfgText">Name or message <span class="v" id="lLen">10 / 12</span></label><input class="field" id="cfgText" maxlength="12" value="Happy 30th" autocomplete="off" spellcheck="false"><p class="note">Up to 12 characters, piped in script.</p></div>
+      <div class="grp"><span class="l">Sprinkles <span class="v" id="lSpr">a few</span></span><div class="row"><button class="btn sm" type="button" id="bScatter">Scatter some</button><button class="btn sm" type="button" id="bClear">Clear</button></div></div>
+      <div class="row" style="margin-top:6px"><button class="btn pri" type="button" id="bAdd">Add to box <i>→</i></button><span class="note" id="addNote" style="margin:0" aria-live="polite"></span></div>
+    </div>
+  </div>
+  <div class="boxp rv">
+    <div class="stage3d"><img class="still" src="assets/box-still.webp" alt="" width="1400" height="1000" loading="lazy" decoding="async"><canvas id="box3d" role="img" aria-label="Your dozen box in 3D, filling as you add cookies"></canvas></div>
+    <div class="info">
+      <p class="eyebrow" style="margin:0">Your dozen <span class="sample" id="exTag">3 examples inside</span></p>
+      <div class="tot"><span id="bTot">$18.00</span><small id="bCount">3 of 12 cookies</small></div>
+      <div class="meter" aria-hidden="true"><i id="bMeter"></i></div>
+      <div class="slots" id="bSlots" aria-label="Box slots. Select a filled slot to remove that cookie."></div>
+      <p class="note" id="bNote" style="margin:0">Nine to go. Minimum order is one dozen at $72.</p>
+      <div class="row"><button class="btn sm" type="button" id="bFill">Fill the rest with this design</button><button class="btn sm" type="button" id="bEmpty">Empty box</button></div>
+      <a class="btn dark" href="#order" id="bOrder">Order this box <i>→</i></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec sets scallop" id="sets"><div class="wrap">
+  <div class="top"><div><p class="eyebrow rv">Sets and prices</p><h2 class="rv" style="--d:.06s">Three ways to fill <em>a table.</em></h2></div>
+  <p class="lead rv" style="--d:.12s;color:var(--cocoa)">Prices are in Australian dollars with GST included. Every cookie is vanilla bean shortbread unless you ask for cocoa or gingerbread, and each one arrives heat-sealed in its own bag.</p></div>
+  <div class="plans">
+    <div class="plan rv"><p class="k">The Dozen</p><p class="p">$72<small>12 cookies</small></p><ul><li>Up to 3 designs</li><li>2 icing colours</li><li>Boxed with tissue and ribbon</li></ul><a class="btn" href="#order" data-type="dozen">Choose The Dozen</a></div>
+    <div class="plan mid rv" style="--d:.08s"><span class="badge">Most ordered</span><p class="k">The Party Set</p><p class="p">$135<small>24 cookies</small></p><ul><li>Up to 5 designs, colour matched to your invite</li><li>Names piped on every cookie, no extra charge</li><li>Individually sealed, ready to hand out</li><li>Saves $9 on two single dozens</li></ul><a class="btn" href="#order" data-type="party">Choose The Party Set <i>→</i></a></div>
+    <div class="plan rv" style="--d:.16s"><p class="k">The Full Table</p><p class="p">$290<small>48 cookies + cake</small></p><ul><li>Four dozen in your theme</li><li>6-inch celebration cake, serves 12</li><li>Delivery included within 15 km</li></ul><a class="btn" href="#order" data-type="table">Choose The Full Table</a></div>
+  </div>
+  <div class="extras rv"><span>Monthly drop box, 8 cookies<b>$48</b></span><span>6-inch celebration cake<b>from $120</b></span><span>Decorating class, 2 hours<b>$85 a seat</b></span></div>
+</div></section>
+
+<section class="make" id="make" aria-label="How a cookie is made">
+  <div class="ms"><div class="wrap grid">
+    <div>
+      <p class="eyebrow">How we make them</p>
+      <h2>From sketch <em>to ribbon.</em></h2>
+      <ol class="stagelist" id="stages">
+        <li class="on"><span class="n">01</span><h3>Sketch and bake</h3><p>You approve a drawing. We cut and bake the shortbread four days before pickup so it stays crisp.</p></li>
+        <li><span class="n">02</span><h3>Flood</h3><p>Royal icing goes on in one smooth layer and rests overnight until it sets to a soft sheen.</p></li>
+        <li><span class="n">03</span><h3>Pipe and finish</h3><p>Bead border, your lettering, then sprinkles. Sealed, boxed and tied with ribbon.</p></li>
+      </ol>
+    </div>
+    <div class="stage3d"><img class="still" src="assets/make-still.webp" alt="A heart-shaped cookie shown in layers: biscuit, pink icing, piped name and sprinkles" width="1200" height="1000" loading="lazy" decoding="async"><canvas id="make3d" role="img" aria-label="A cookie assembling layer by layer as you scroll"></canvas></div>
+  </div></div>
+</section>
+<section class="plan2" id="drops"><div class="wrap cols">
+  <div class="card rv">
+    <h3>Will it be ready in time?</h3>
+    <p>Custom orders need 14 days. Pickup is Thursday to Saturday, and we reply Tuesday to Saturday. Tell us the day of your event and we will work backwards.</p>
+    <div class="lt">
+      <div class="two">
+        <div><label for="ltType">I want</label><select class="field" id="ltType"><option value="14">Custom cookies</option><option value="21">Cookies and a cake</option><option value="0">A drop box</option></select></div>
+        <div><label for="ltDate">Event date</label><input class="field" type="date" id="ltDate"></div>
+      </div>
+      <div class="ltout" id="ltOut" aria-live="polite"></div>
+      <button class="btn light sm" type="button" id="ltUse" style="justify-self:start">Use this date in my order</button>
+    </div>
+  </div>
+  <div class="card rv" style="--d:.1s">
+    <h3>No event? Catch a drop.</h3>
+    <p>Once a month there is a small ready-designed box of eight. No lead time and no minimum. <span class="sample">sample dates</span></p>
+    <div class="drops" id="dropList"></div>
+  </div>
+</div></section>
+
+<section class="sec how scallop" id="how"><div class="wrap grid">
+  <div class="pics rv"><img src="assets/s-detail.webp" alt="A cocktail stick easing pink icing into the corner of a cookie" loading="lazy" decoding="async" width="1200" height="1500"><img src="assets/s-cut.webp" alt="Hands pressing a flower cutter into rolled dough" loading="lazy" decoding="async" width="1400" height="1000"><img src="assets/s-ice.webp" alt="Outlines being piped on a row of cookies" loading="lazy" decoding="async" width="1400" height="1000"></div>
+  <div>
+    <p class="eyebrow rv">Ordering</p>
+    <h2 class="rv" style="--d:.06s">Three steps, <em>one of them yours.</em></h2>
+    <ol>
+      <li class="rv"><span class="n">01</span><div><h3>Send your design</h3><p>Use the builder above or tell us the theme, colours and names. You get a sketch and a firm quote within one working day.</p></div></li>
+      <li class="rv" style="--d:.06s"><span class="n">02</span><div><h3>Hold the date with 50%</h3><p>A half deposit books your spot on the bench. Move your date free of charge up to 7 days before.</p></div></li>
+      <li class="rv" style="--d:.12s"><span class="n">03</span><div><h3>Pick up or have it delivered</h3><p>Collect from Brunswick, Thursday to Saturday, 10 am to 4 pm. Delivery within 15 km is a flat $15.</p></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="sec said scallop" id="said"><div class="wrap">
+  <p class="eyebrow rv">Kind words <span class="sample">sample reviews</span></p>
+  <p class="big rv" style="--d:.06s">“Thirty name cookies for my daughter’s fifth. Every spelling right, every one sealed. The kids used them as place cards <em>and then ate the evidence.</em>”</p>
+  <p class="who rv" style="--d:.12s">Priya, Coburg · The Party Set</p>
+  <div class="more">
+    <div class="score rv">4.9<small>out of 5, from 212 orders<br>since 2021</small></div>
+    <blockquote class="rv" style="--d:.06s">“She matched our logo pink from a photo of our packaging. Clients posted the cookies before they posted the product.”<cite>Tom, studio launch in Fitzroy</cite></blockquote>
+    <blockquote class="rv" style="--d:.12s">“I left it late and missed the custom window. The drop box saved my Friday dinner. Booked properly for the baby shower this time.”<cite>Hannah, Northcote</cite></blockquote>
+  </div>
+</div></section>
+
+<section class="sec order scallop" id="order"><div class="wrap grid">
+  <div>
+    <p class="eyebrow rv">Order request</p>
+    <h2 class="rv" style="--d:.06s">Start an order <em>in two minutes.</em></h2>
+    <p class="lead rv" style="--d:.12s;margin-top:26px">Four short steps. You pay nothing now. We reply with a sketch and a quote, and your date is held once the deposit is in.</p>
+    <ul class="assure rv" style="--d:.18s">
+      <li><b>50% deposit, balance at pickup</b>Deposits move to a new date free up to 7 days before.</li>
+      <li><b>Contains wheat, egg and dairy</b>Made in a home kitchen that also handles tree nuts and peanuts.</li>
+      <li><b>Remade or refunded</b>If we get a name wrong, we fix it before your event or refund that cookie.</li>
+    </ul>
+  </div>
+  <div class="flow rv" style="--d:.1s" id="flow">
+    <ol class="steps" id="steps"><li>Type</li><li>Date</li><li>Design</li><li>Details</li></ol>
+    <div id="pane" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="sec faq" id="faq"><div class="wrap grid">
+  <div><p class="eyebrow rv">Questions</p><h2 class="rv" style="--d:.06s">Before you <em>order.</em></h2><p class="lead rv" style="--d:.12s;margin-top:26px">Still unsure? Message <b>@sugarscript.cookies</b> on Instagram and you will hear back the same day, Tuesday to Saturday.</p></div>
+  <div class="rv" style="--d:.1s">
+    <details open><summary>Can you make them allergy friendly?</summary><p>Everything contains wheat, egg and dairy and is made in a home kitchen that also handles nuts and peanuts. A gluten-free dough is available for an extra $8 a dozen, but it is rolled on shared equipment, so it is not suitable for coeliac guests. Tell us about any allergy and we will be straight about what is safe.</p></details>
+    <details><summary>How far ahead should I order?</summary><p>Fourteen days for custom cookies and twenty-one if you want a cake as well. December and May book out early. If you are inside that window, the monthly drop box needs no notice.</p></details>
+    <details><summary>How long do the cookies keep?</summary><p>Each cookie is heat-sealed as soon as the icing has cured. Sealed, they stay fresh for three weeks at room temperature, and they freeze well for three months.</p></details>
+    <details><summary>Can you match a colour or a logo?</summary><p>Yes. Send a photo, a Pantone or a paint chip and we mix icing to match. Logos are piped by hand, so very fine type is simplified. You approve the sketch first.</p></details>
+    <details><summary>Do you deliver or post?</summary><p>Delivery within 15 km of Brunswick is a flat $15, Thursday to Saturday. We post sealed cookies within Victoria by express for $22, packed so they arrive whole. Cakes are pickup or local delivery only.</p></details>
+    <details><summary>What if my plans change?</summary><p>Move your date free of charge up to 7 days before pickup. Inside 7 days the dough is cut and baked, so the deposit covers the work already done.</p></details>
+    <details><summary>Is a home kitchen allowed to sell food?</summary><p>Yes. The kitchen is registered with the local council as a home food business and is inspected like any other.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="lastcta"><h2>Something to celebrate? <em>We will write it down.</em></h2><a class="btn pri" href="#order">Start an order <i>→</i></a></div>
+  <div class="cols">
+    <div><b>Pickup hours</b>Thursday to Saturday<br>10 am to 4 pm<br>Address sent with your confirmation</div>
+    <div><b>Service area</b>Brunswick, Coburg, Northcote, Fitzroy, Carlton and anywhere within 15 km. Express post across Victoria.</div>
+    <div><b>Find us</b>Instagram <span class="handle" id="handle">@sugarscript.cookies</span><br>Replies Tuesday to Saturday<br><button class="copy" type="button" id="copyBtn">Copy handle</button></div>
+    <div><b>Good to know</b>Contains wheat, egg and dairy. Kitchen also handles nuts. Registered home food business.</div>
+  </div>
+</div>
+<div class="wordmark" aria-hidden="true">Sugar Script</div>
+<div class="wrap fine">Demo concept site. Fictional business. Photos and video: Pexels. Reviews, ratings, dates and availability are samples.</div>
+</footer>
+
+<div id="mbar"><div><b id="mbName">Your dozen</b><small id="mbMeta">3 of 12 cookies · $18.00</small></div><a class="btn pri" href="#order">Start an order</a></div>
+
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),money=n=>'$'+n.toFixed(2),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* in-page links scroll by script so they work under any host base URL */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+/* reveals: hide only what is confirmed below the fold */
+if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ $$('.rv').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.92)el.classList.add('pre');io.observe(el)})}
+
+/* ---------- scroll-driven set pieces: native scroll, eased in one rAF loop ---------- */
+const film=$('#film'),kw=$('#kw'),knock=$('#knock'),fcap=$('#fcap'),fshade=$('#fshade'),fhint=$('#fhint'),filmv=$('#filmv');
+const bench=$('#bench'),track=$('#track'),sbar=$('#sbar'),sn=$('#sn'),frames=$$('.frame'),nav=$('#nav'),mbar=$('#mbar'),orderSec=$('#order'),make=$('#make'),stages=$$('#stages li');
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
+const darkSecs=[make,$('#drops'),document.querySelector('footer')];
+let fp=0,gp=0;
+function tick(){
+ const desk=innerWidth>=900;
+ if(!reduce){fp+=(prog(film)-fp)*.14;
+  const z=Math.pow(Math.min(1,fp/.6),2.7);kw.style.transform='scale('+(1+z*70).toFixed(3)+')';
+  knock.style.opacity=fp<.5?1:Math.max(0,1-(fp-.5)/.12);fshade.style.opacity=clamp((fp-.56)/.16);fcap.classList.toggle('on',fp>.66);fhint.style.opacity=Math.max(0,1-fp*8)}
+ if(desk&&!reduce){gp+=(prog(bench)-gp)*.12;const max=track.scrollWidth-innerWidth;track.style.transform='translate3d('+(-gp*max).toFixed(1)+'px,0,0)';sbar.style.width=(gp*100).toFixed(2)+'%';sn.textContent='0'+Math.min(6,1+Math.floor(gp*5.99));
+  frames.forEach(f=>{const im=f.querySelector('img');if(!im)return;const b=f.getBoundingClientRect(),c=(b.left+b.width/2)/innerWidth-.5;im.style.transform='scale(1.14) translate3d('+(c*-6).toFixed(2)+'%,0,0)'})}
+ else if(!desk){track.style.transform=''}
+ const mp=desk&&!reduce?prog(make):(()=>{const r=make.getBoundingClientRect();return clamp((innerHeight*.75-r.top)/(r.height*.7))})();window.__ssMake=mp;
+ const si=mp<.36?0:mp<.64?1:2;stages.forEach((s,i)=>s.classList.toggle('on',reduce||i===si||(!desk&&i<=si)));
+ let dark=false;for(const s of darkSecs){const r=s.getBoundingClientRect();if(r.top<40&&r.bottom>40){dark=true;break}}
+ const fr=film.getBoundingClientRect();if(fr.top<40&&fr.bottom>40&&fp>.56)dark=true;nav.classList.toggle('dark',dark);
+ const br=orderSec.getBoundingClientRect();mbar.classList.toggle('show',scrollY>innerHeight*.7&&!(br.top<innerHeight*.8&&br.bottom>0));
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+filmv.src=(innerWidth<900?filmv.dataset.sd:filmv.dataset.hd);
+new IntersectionObserver(e=>{e[0].isIntersecting&&!reduce?filmv.play().catch(()=>{}):filmv.pause()},{rootMargin:'200px'}).observe(film);
+track.setAttribute('tabindex','0');track.setAttribute('aria-label','Photo gallery');track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')track.scrollBy({left:(e.key==='ArrowRight'?1:-1)*innerWidth*.8,behavior:'smooth'})});
+
+/* ---------- configurator ---------- */
+const SH={round:'Round',heart:'Heart',star:'Star',plaque:'Scalloped plaque',number:'Number'};
+const FL={'#f2a3b7':'Strawberry milk','#c5d9a0':'Pistachio','#f6dc8c':'Butter','#fff8ee':'Vanilla','#bfddea':'Sky','#d9c6ec':'Lilac','#6b4630':'Cocoa'};
+const PI={'#fff8ee':'Vanilla white','#c4365a':'Raspberry','#4a2a1c':'Cocoa','#d9a441':'Honey gold','#7fa05a':'Pistachio green'};
+const EACH=6,cfg={shape:'plaque',digit:'5',flood:'#f2a3b7',pipe:'#fff8ee',text:'Happy 30th'};window.__ssCfg=cfg;let sprN=18;
+const ex=(shape,flood,pipe,text,spr)=>({shape,digit:'5',flood,pipe,text,spr,example:true});
+let box=[ex('heart','#f2a3b7','#fff8ee','Ivy',8),ex('star','#f6dc8c','#c4365a','',12),ex('round','#c5d9a0','#fff8ee','Leo',0)];window.__ssBox=box;
+function radios(host,name,map,html){host.innerHTML=Object.entries(map).map(([k,v],i)=>'<label class="chip"><input type="radio" name="'+name+'" id="'+name+i+'" value="'+k+'"'+(cfg[name]===k?' checked':'')+' aria-label="'+v+'"><span>'+html(k,v)+'</span></label>').join('');
+ host.addEventListener('change',e=>{cfg[name]=e.target.value;sync()})}
+radios($('#oShape'),'shape',SH,(k,v)=>v);radios($('#oFlood'),'flood',FL,k=>'<i style="--c:'+k+'"></i>');radios($('#oPipe'),'pipe',PI,k=>'<i style="--c:'+k+'"></i>');
+const txt=$('#cfgText');txt.addEventListener('input',()=>{cfg.text=txt.value;sync()});$('#cfgDigit').addEventListener('change',e=>{cfg.digit=e.target.value;sync()});
+function sync(){$('#lShape').textContent=SH[cfg.shape]+(cfg.shape==='number'?' '+cfg.digit:'');$('#lFlood').textContent=FL[cfg.flood];$('#lPipe').textContent=PI[cfg.pipe];$('#lLen').textContent=cfg.text.length+' / 12';
+ $('#digRow').hidden=cfg.shape!=='number';$('#msgGrp').hidden=cfg.shape==='number';dispatchEvent(new CustomEvent('ss:config',{detail:{...cfg}}))}
+addEventListener('ss:sprinkles',e=>{sprN=e.detail.n;$('#lSpr').textContent=sprN===0?'none':sprN<12?'a few':sprN<40?'a good scatter':'plenty'});
+$('#bScatter').addEventListener('click',()=>dispatchEvent(new Event('ss:scatter')));$('#bClear').addEventListener('click',()=>dispatchEvent(new Event('ss:clear')));
+const snap=()=>({...cfg,text:cfg.shape==='number'?'':cfg.text.trim(),spr:sprN});
+function pushBox(fresh){window.__ssBox=box;dispatchEvent(new CustomEvent('ss:box',{detail:{items:box.map((b,i)=>({...b,fresh:fresh&&fresh.includes(i)}))}}));renderBox()}
+function renderBox(){const n=box.length,left=12-n,exn=box.filter(b=>b.example).length;
+ $('#bSlots').innerHTML=Array.from({length:12},(_,i)=>{const b=box[i];return b?'<button type="button" class="on" data-i="'+i+'" style="--c:'+b.flood+';--p:'+b.pipe+'" aria-label="Remove cookie '+(i+1)+': '+SH[b.shape]+(b.text?', '+esc(b.text):'')+'"></button>':'<button type="button" disabled aria-label="Empty slot '+(i+1)+'"></button>'}).join('');
+ $('#bTot').textContent=money(n*EACH);$('#bCount').textContent=n+' of 12 cookies';$('#bMeter').style.width=(n/12*100)+'%';
+ $('#bNote').textContent=n>=12?'Your dozen is full. Select a slot to swap a cookie out.':(['Twelve','Eleven','Ten','Nine','Eight','Seven','Six','Five','Four','Three','Two','One'][n])+' to go. Minimum order is one dozen at $72.';
+ $('#exTag').hidden=!exn;$('#exTag').textContent=exn+' example'+(exn>1?'s':'')+' inside';$('#bFill').disabled=n>=12;$('#bAdd').disabled=n>=12;$('#bEmpty').disabled=!n;
+ $('#mbMeta').textContent=n+' of 12 cookies · '+money(n*EACH);if(window.state&&!window.state.done&&window.state.step===2)window.renderStep()}
+$('#bAdd').addEventListener('click',()=>{if(box.length>=12)return;box.push(snap());dispatchEvent(new Event('ss:add'));setTimeout(()=>pushBox([box.length-1]),reduce?0:260);$('#addNote').textContent='Added. '+(12-box.length)+' slots left.'});
+$('#bFill').addEventListener('click',()=>{const from=box.length,fresh=[];while(box.length<12){fresh.push(box.length);box.push(snap())}pushBox(fresh);$('#addNote').textContent='Box filled.'});
+$('#bEmpty').addEventListener('click',()=>{box=[];pushBox();$('#addNote').textContent=''});
+$('#bSlots').addEventListener('click',e=>{const b=e.target.closest('button.on');if(!b)return;box.splice(+b.dataset.i,1);pushBox()});
+$('#bOrder').addEventListener('click',()=>{state.type='dozen';state.step=0;state.done=false;renderStep()});
+sync();renderBox();
+
+/* ---------- dates ---------- */
+const DAY=864e5,fmt=d=>d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'}),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=new Date();today.setHours(0,0,0,0);const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const isPick=d=>[4,5,6].includes(d.getDay()),isReply=d=>d.getDay()>=2; // Thu-Sat pickup; replies Tue-Sat
+// work back from an event: pickup is the last Thu-Sat on or before the day before; order-by is `lead` days earlier, moved back to a day we answer messages
+function leadTime(eventDate,lead){
+ if(lead===0){return{drop:true}}
+ let earliest=addD(today,lead);while(!isPick(earliest))earliest=addD(earliest,1);
+ let pick=addD(eventDate,-1);while(!isPick(pick))pick=addD(pick,-1);
+ let by=addD(pick,-lead);while(!isReply(by))by=addD(by,-1);
+ return{pick,by,earliest,ok:by>=today}}
+const ltDate=$('#ltDate'),ltType=$('#ltType'),ltOut=$('#ltOut');ltDate.min=iso(addD(today,1));ltDate.value=iso(addD(today,31));
+function renderLT(){const ev=ltDate.value?new Date(ltDate.value+'T00:00'):null,lead=+ltType.value;
+ if(lead===0){ltOut.innerHTML='<b>No wait at all.</b>Drop boxes are ready-made. Pick a drop day from the list and collect it that Saturday.';$('#ltUse').hidden=true;return}
+ if(!ev||isNaN(ev)||ev<=today){ltOut.innerHTML='<b>Pick a date after today.</b>Then we can tell you the pickup day and when to order by.';$('#ltUse').hidden=true;return}
+ const r=leadTime(ev,lead);$('#ltUse').hidden=!r.ok;
+ ltOut.innerHTML=r.ok?'<b>Yes. Order by '+fmt(r.by)+'.</b>Pick up on '+fmt(r.pick)+', '+Math.round((ev-r.pick)/DAY)+' day'+(Math.round((ev-r.pick)/DAY)>1?'s':'')+' before your event. Sealed cookies stay fresh for three weeks.'
+  :'<b>That is too soon for custom work.</b>The earliest custom pickup is '+fmt(r.earliest)+'. For '+fmt(ev)+', a drop box is the way to go.'}
+ltDate.addEventListener('input',renderLT);ltType.addEventListener('change',renderLT);renderLT();
+$('#ltUse').addEventListener('click',()=>{state.date=ltDate.value;state.type=ltType.value==='21'?'table':state.type;state.step=1;renderStep();orderSec.scrollIntoView({behavior:reduce?'auto':'smooth'})});
+/* drops: first Saturday of the next three months (sample) */
+(function(){const names=[['Gingham picnic','8 cookies · strawberry and butter'],['Garden party','8 cookies · pistachio florals'],['Little letters','8 cookies · an alphabet in pastels']],left=[2,5,8];let d=new Date(today.getFullYear(),today.getMonth(),1),out=[];
+ while(out.length<3){d=new Date(d.getFullYear(),d.getMonth()+1,1);let s=new Date(d);while(s.getDay()!==6)s=addD(s,1);out.push(s)}
+ $('#dropList').innerHTML=out.map((s,i)=>'<div class="drop"><div class="d">'+fmt(s)+'<small>'+names[i][0]+' · '+names[i][1]+'</small></div><div class="tray" aria-hidden="true">'+Array.from({length:8},(_,k)=>'<i'+(k>=left[i]?' class="gone"':'')+'></i>').join('')+'</div><div class="left">'+left[i]+' of 8 left</div></div>').join('')})();
+
+/* ---------- order flow ---------- */
+const TYPES={dozen:['Custom dozen','Your designs, 12 cookies','$72',14],party:['The Party Set','24 cookies, names on every one','$135',14],table:['The Full Table','48 cookies and a 6-inch cake','$290',21],drop:['Monthly drop box','8 ready-designed cookies, no lead time','$48',0],klass:['Decorating class','2 hours, one seat','$85',0]};
+const state={step:0,type:'dozen',date:'',dozens:1,name:'',email:'',how:'pickup',suburb:'',notes:'',allergen:false,done:false};
+const pane=$('#pane'),stepEls=$$('#steps li');
+function boxSummary(){if(!box.length)return'<p class="note">Your box is empty. You can still send the request and describe your design in the notes, or <a href="#ice">ice a cookie first</a>.</p>';
+ return'<div class="mini">'+box.map(b=>'<i style="--c:'+b.flood+';--p:'+b.pipe+'" title="'+SH[b.shape]+'"></i>').join('')+'</div><p class="note">'+box.length+' cookie'+(box.length>1?'s':'')+' from the builder'+(box.some(b=>b.text)?', lettered '+[...new Set(box.filter(b=>b.text).map(b=>'“'+esc(b.text)+'”'))].slice(0,4).join(', '):'')+'. We repeat or vary these to fill your order.</p>'}
+function estimate(){const t=state.type;if(t==='dozen')return 72*state.dozens;if(t==='party')return 135;if(t==='table')return 290;if(t==='drop')return 48;return 85}
+function renderStep(){
+ stepEls.forEach((li,i)=>li.classList.toggle('on',i<=state.step||state.done));
+ if(state.done){const lt=state.date&&TYPES[state.type][3]?leadTime(new Date(state.date+'T00:00'),TYPES[state.type][3]):null,est=estimate()+(state.how==='delivery'?15:0);
+  pane.innerHTML='<h3>That is how the request would look.</h3><p class="demo"><b>Demo only.</b> Nothing was sent and no order exists.</p><div class="sum">'+
+   [['Order',TYPES[state.type][0]+(state.type==='dozen'?' × '+state.dozens:'')],['When',lt&&lt.ok?'Pickup '+fmt(lt.pick)+' for an event on '+fmt(new Date(state.date+'T00:00')):state.date?fmt(new Date(state.date+'T00:00')):'To be arranged'],['Collection',state.how==='delivery'?'Delivery to '+esc(state.suburb)+' (+$15)':'Pickup in Brunswick'],['Design',box.length?box.length+' cookies from your box':'Described in notes'],['Notes',esc(state.notes)||'None'],['Estimate',money(est)+', deposit '+money(est/2)],['Reply to',esc(state.name)+', '+esc(state.email)],['Allergens','Acknowledged']].map(r=>'<div><span>'+r[0]+'</span><span>'+r[1]+'</span></div>').join('')+
+   '</div><p class="note" style="margin-top:16px">On a live site you would get a sketch and a quote within one working day, with a link to pay the 50% deposit.</p><div class="nav2"><button class="btn" type="button" id="again">Start again</button></div>';
+  $('#again').onclick=()=>{Object.assign(state,{step:0,done:false,name:'',email:'',suburb:'',notes:'',allergen:false,date:'',dozens:1,how:'pickup'});renderStep()};return}
+ const s=state.step;let h='';
+ if(s===0){h='<h3>What are we making?</h3><div class="pick" role="radiogroup" aria-label="Order type">'+Object.entries(TYPES).map(([k,v])=>'<label><input type="radio" name="otype" id="ot-'+k+'" value="'+k+'"'+(state.type===k?' checked':'')+'><b>'+v[0]+'</b><small>'+v[1]+'</small><span class="pr">'+v[2]+'</span></label>').join('')+'</div>'}
+ if(s===1){const lead=TYPES[state.type][3];h='<h3>'+(lead?'When is the event?':'Which day suits you?')+'</h3><div class="fg"><div class="two"><div><label class="t" for="oDate">'+(lead?'Event date':'Preferred date')+'</label><input class="field" type="date" id="oDate" min="'+iso(addD(today,1))+'" value="'+state.date+'"><p class="err" id="eDate"></p></div>'+
+  (state.type==='dozen'?'<div><label class="t" for="oQty">How many dozen</label><select class="field" id="oQty">'+[1,2,3,4,5,6].map(n=>'<option'+(n===state.dozens?' selected':'')+'>'+n+'</option>').join('')+'</select></div>':'<div></div>')+'</div><p class="okmsg" id="okDate"></p></div>'}
+ if(s===2){h='<h3>Your design</h3>'+boxSummary()+'<div class="fg" style="margin-top:18px"><div><label class="t" for="oNotes">Theme, colours, names (optional)</label><input class="field" id="oNotes" maxlength="140" value="'+esc(state.notes)+'" placeholder="Sage and blush, 14 names, gold details"></div></div>'}
+ if(s===3){h='<h3>Where do we send the sketch?</h3><div class="fg"><div class="two"><div><label class="t" for="oName">Your name</label><input class="field" id="oName" autocomplete="name" value="'+esc(state.name)+'"><p class="err" id="eName"></p></div><div><label class="t" for="oEmail">Email</label><input class="field" id="oEmail" type="email" autocomplete="email" value="'+esc(state.email)+'"><p class="err" id="eEmail"></p></div></div>'+
+  '<div class="two"><div><label class="t" for="oHow">Collection</label><select class="field" id="oHow"><option value="pickup"'+(state.how==='pickup'?' selected':'')+'>Pickup, Brunswick</option><option value="delivery"'+(state.how==='delivery'?' selected':'')+'>Delivery within 15 km (+$15)</option></select></div><div id="subWrap"'+(state.how==='delivery'?'':' hidden')+'><label class="t" for="oSub">Delivery suburb</label><input class="field" id="oSub" value="'+esc(state.suburb)+'"><p class="err" id="eSub"></p></div></div>'+
+  '<label class="check" for="oAll"><input type="checkbox" id="oAll"'+(state.allergen?' checked':'')+'><span>I understand these cookies contain wheat, egg and dairy and are made in a kitchen that handles nuts.</span></label><p class="err" id="eAll"></p></div>'}
+ pane.innerHTML=h+'<div class="nav2">'+(s?'<button class="btn" type="button" id="back">Back</button>':'<span></span>')+'<button class="btn pri" type="button" id="next">'+(s===3?'Send request':'Next')+' <i>→</i></button></div>';
+ if(s===0)pane.querySelectorAll('input[name=otype]').forEach(i=>i.onchange=()=>state.type=i.value);
+ if(s===1){const d=$('#oDate'),q=$('#oQty'),chk=()=>{state.date=d.value;const lead=TYPES[state.type][3];$('#eDate').textContent='';$('#okDate').textContent='';if(!d.value)return;const ev=new Date(d.value+'T00:00');if(!lead){$('#okDate').textContent='No lead time needed. We will confirm the nearest available day.';return}
+   const r=leadTime(ev,lead);if(r.ok)$('#okDate').textContent='That works. Pickup '+fmt(r.pick)+', order by '+fmt(r.by)+'.';else $('#eDate').textContent='Too soon for custom work. Earliest pickup is '+fmt(r.earliest)+'.'};d.oninput=chk;chk();if(q)q.onchange=()=>state.dozens=+q.value}
+ if(s===2)$('#oNotes').oninput=e=>state.notes=e.target.value;
+ if(s===3){$('#oName').oninput=e=>state.name=e.target.value;$('#oEmail').oninput=e=>state.email=e.target.value;$('#oHow').onchange=e=>{state.how=e.target.value;$('#subWrap').hidden=state.how!=='delivery'};$('#oSub').oninput=e=>state.suburb=e.target.value;$('#oAll').onchange=e=>state.allergen=e.target.checked}
+ if(s)$('#back').onclick=()=>{state.step--;renderStep()};
+ $('#next').onclick=()=>{
+  if(s===1){const lead=TYPES[state.type][3];if(!state.date){$('#eDate').textContent='Choose a date so we can check the bench.';$('#oDate').focus();return}if(lead&&!leadTime(new Date(state.date+'T00:00'),lead).ok){$('#oDate').focus();return}}
+  if(s===3){let bad=null;const set=(id,msg,el)=>{$(id).textContent=msg;if(msg&&!bad)bad=el};
+   set('#eName',state.name.trim()?'':'Add your name.',$('#oName'));set('#eEmail',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email.trim())?'':'That email does not look right. Check for a missing @ or dot.',$('#oEmail'));
+   set('#eSub',state.how==='delivery'&&!state.suburb.trim()?'Tell us the suburb so we can check it is within 15 km.':'',$('#oSub'));set('#eAll',state.allergen?'':'Please tick the allergen statement to continue.',$('#oAll'));
+   if(bad){bad.focus();return}state.done=true;renderStep();return}
+  state.step++;renderStep()}}
+window.renderStep=renderStep;window.state=state;renderStep();
+$$('[data-type]').forEach(a=>a.addEventListener('click',()=>{state.type=a.dataset.type;state.step=0;state.done=false;renderStep()}));
+$('#copyBtn').addEventListener('click',()=>{const t=$('#handle').textContent,b=$('#copyBtn');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied'}).catch(()=>{const r=document.createRange();r.selectNodeContents($('#handle'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, now copy'})});
+})();
+</script>
+<script type="module" src="assets/app3d.js"></script>
+</content>
+</invoke>
+</body>
+</html>

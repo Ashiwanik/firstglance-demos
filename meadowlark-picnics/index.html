@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Meadowlark Picnics</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&display=swap">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+<style>
+/* Layout concept: a sun-bleached lookbook. One huge serif line per section on linen, a clay-model picnic you can turn, and a single strip of light control that tints the page. */
+:root{
+  color-scheme:light;
+  --linen:#F6F2E7; --linen2:#EEE8D8; --ink:#27301F; --mut:#5E6853; --moss:#5C7848; --sage:#A3B790; --sage-t:#E2E8D6;
+  --butter:#F1CF74; --butter-hi:#F8E4A8; --dusk:#141D17; --dusk2:#1E2A22; --on-dusk:#EFE9DA; --on-dusk-mut:#A9B3A2; --line:rgba(39,48,31,.16); --line-d:rgba(239,233,218,.16);
+  --serif:"Instrument Serif","Cormorant Garamond",Georgia,"Times New Roman",serif; --sans:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --gut:max(16px,env(safe-area-inset-left,0px)); --gutr:max(16px,env(safe-area-inset-right,0px)); --pad:clamp(84px,12vw,176px);
+  --sky:#F7E3B4; --sunc:rgba(255,206,120,.75); --sunx:74%; --suny:30%;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--linen);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--linen)}
+::selection{background:var(--butter);color:var(--ink)}
+img,video{display:block}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.018em;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(3.1rem,7.4vw,7.4rem);line-height:.95;letter-spacing:-.028em}
+h2{font-size:clamp(2.5rem,5.4vw,5.2rem)}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--moss)}
+.dk h2 em,.dk h3 em{color:var(--butter)}
+.wrap{max-width:1380px;margin:0 auto;padding-left:max(clamp(16px,5vw,72px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,5vw,72px),env(safe-area-inset-right,0px))}
+.eyebrow{font:600 11.5px/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 1px rgba(39,48,31,.25)}
+.dk .eyebrow{color:var(--on-dusk-mut)}
+.lede{font-size:clamp(1.02rem,1.25vw,1.2rem);color:var(--mut);max-width:34em}
+.dk .lede{color:var(--on-dusk-mut)}
+:focus-visible{outline:2px solid var(--moss);outline-offset:3px;border-radius:4px}
+.dk :focus-visible{outline-color:var(--butter)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 28px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 15px var(--sans);text-decoration:none;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,box-shadow .35s}
+.btn i{font-style:normal;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -16px rgba(39,48,31,.55)}.btn:hover i{transform:translateX(5px)}.btn:active{transform:none}
+.btn.fill{background:var(--ink);color:var(--linen)}
+.btn.sun{background:var(--butter);border-color:var(--butter)}
+.dk .btn{border-color:var(--on-dusk);color:var(--on-dusk)}.dk .btn.sun{color:var(--ink);border-color:var(--butter)}
+.link{font:600 15px var(--sans);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px;min-height:44px;display:inline-flex;align-items:center}
+.sample{font:600 9.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);opacity:.75;white-space:nowrap}
+.dk .sample{color:var(--on-dusk-mut)}
+.rv{transition:opacity .9s,transform 1.1s cubic-bezier(.16,1,.3,1)}.rv.pre{opacity:0;transform:translateY(34px)}
+.sec{padding-block:var(--pad)}
+
+/* nav */
+.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;transition:background .4s,color .4s,box-shadow .4s;color:var(--ink)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:74px}
+.nav.solid{background:rgba(246,242,231,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav.dark{color:var(--on-dusk);background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.logo{font:italic 400 30px/1 var(--serif);text-decoration:none;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;min-height:44px}
+.logo svg{width:22px;height:22px}
+.nav ul{display:flex;gap:34px}.nav ul a{font:500 14px var(--sans);text-decoration:none;opacity:.8;padding:12px 0}.nav ul a:hover{opacity:1}
+.nav .btn{min-height:44px;padding:0 20px;font-size:14px;border-color:currentColor;color:inherit}
+@media(max-width:900px){.nav ul{display:none}.nav .wrap{height:62px}.logo{font-size:26px}}
+
+/* hero */
+.hero{position:relative;padding-top:calc(74px + env(safe-area-inset-top,0px));background:linear-gradient(180deg,var(--sky) 0%,var(--linen) 82%);overflow:hidden}
+.hero::before{content:"";position:absolute;left:var(--sunx);top:var(--suny);width:min(60vw,820px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,var(--sunc),rgba(255,255,255,0) 70%);pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center;min-height:min(86vh,860px)}
+.htext{grid-column:1/7;grid-row:1;padding-block:48px 24px;position:relative;z-index:2}
+.htext h1{margin:26px 0 30px}
+.htext .cta{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:36px}
+.stage3d{position:relative}
+.stage3d canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity 1s}
+.stage3d canvas.grabbing{cursor:grabbing}
+.stage3d .still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 1s}
+.stage3d.live canvas{opacity:1}.stage3d.live .still{opacity:0}
+#heroStage{grid-column:6/13;grid-row:1;height:min(74vh,720px);margin-right:-4vw}
+#heroStage::before{content:"";position:absolute;left:14%;right:14%;bottom:10%;height:10%;background:radial-gradient(closest-side,rgba(39,48,31,.3),rgba(39,48,31,0));filter:blur(10px)}
+.tag{position:absolute;left:0;top:0;opacity:0;transition:opacity .6s;pointer-events:none;z-index:3}
+.tag i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px rgba(246,242,231,.6)}
+.tag span{text-shadow:0 0 6px var(--linen),0 0 12px var(--linen);position:absolute;left:18px;bottom:16px;white-space:nowrap;font:500 12.5px/1.35 var(--sans);color:var(--ink);padding-left:46px}
+.tag span::before{content:"";position:absolute;left:-18px;bottom:-16px;width:60px;height:1px;background:var(--ink);transform-origin:0 100%;transform:rotate(-28deg);opacity:.55}
+.tag small{display:block;font-size:11px;color:var(--mut)}
+.tag.l span{left:auto;right:18px;padding-left:0;padding-right:46px;text-align:right}.tag.l span::before{left:auto;right:-18px;transform-origin:100% 100%;transform:rotate(28deg)}
+.draghint{position:absolute;right:12%;bottom:2%;font:600 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+/* light strip */
+.light{position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(220px,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,64px);align-items:center;border-top:1px solid var(--line);padding-block:26px 34px}
+.light .now{display:flex;align-items:baseline;gap:16px}.light .now b{font:400 clamp(2.2rem,3.6vw,3.3rem)/1 var(--serif);font-variant-numeric:tabular-nums;min-width:4.6em}
+.light label{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.dial{position:relative;padding-top:6px}
+.dial .ticks{display:flex;justify-content:space-between;font:500 12px var(--sans);color:var(--mut);margin-top:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#b9cbd6,#f1cf74 62%,#e08a5c 86%,#6c6aa0)}
+input[type=range]::-moz-range-track{height:2px;background:linear-gradient(90deg,#b9cbd6,#f1cf74 62%,#e08a5c 86%,#6c6aa0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--butter);border:1px solid var(--ink);margin-top:-14px;box-shadow:0 0 0 7px rgba(241,207,116,.3)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--butter);border:1px solid var(--ink);box-shadow:0 0 0 7px rgba(241,207,116,.3)}
+.light .tip{font-size:15.5px;color:var(--mut);max-width:30em;min-height:3.2em}
+.proof{display:flex;gap:clamp(24px,4vw,56px);margin-top:44px;flex-wrap:wrap}
+.proof div{font-size:13px;color:var(--mut);line-height:1.35}.proof b{display:block;font:400 30px/1 var(--serif);color:var(--ink);margin-bottom:6px}
+@media(max-width:900px){.hgrid{display:block;min-height:0}.htext{padding-block:34px 0}.htext h1{margin:20px 0 22px}#heroStage{height:min(92vw,430px);margin:6px -4vw 0}.tag,.draghint{display:none}
+ .light{grid-template-columns:1fr;gap:10px;padding-block:20px 30px}.light .tip{min-height:4.8em}.proof{margin-top:30px;gap:22px}.proof b{font-size:26px}}
+
+/* film */
+.film{position:relative;height:290vh;background:var(--linen)}
+.film .fs{position:sticky;top:0;height:100vh;overflow:hidden;background:#000;isolation:isolate}
+.film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .knock{position:absolute;inset:0;background:#fff;mix-blend-mode:screen;display:grid;place-items:center;will-change:opacity}
+.film .knock span{font:italic 400 min(31vw,60vh)/1 var(--serif);letter-spacing:-.04em;color:#000;white-space:nowrap;transform-origin:39.2% 46%;will-change:transform;padding:0 .08em .12em}
+.film .wash{position:absolute;inset:0;background:var(--linen);mix-blend-mode:multiply;pointer-events:none}
+.film .shade{position:absolute;inset:0;background:linear-gradient(rgba(20,29,23,0) 35%,rgba(20,29,23,.72));opacity:0}
+.film .fcap{position:absolute;left:0;right:0;bottom:11vh;color:#fff;opacity:0;transform:translateY(30px);transition:opacity .7s,transform 1s cubic-bezier(.16,1,.3,1)}
+.film .fcap.on{opacity:1;transform:none}
+.film .fcap h2{font-size:clamp(2.7rem,6.4vw,6rem);max-width:12em}.film .fcap h2 em{color:var(--butter-hi)}
+.film .fcap p{max-width:31em;margin-top:18px;font-size:18px;color:rgba(255,255,255,.88)}
+.film .hint{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font:600 10.5px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+
+/* pinned gallery */
+.tables{position:relative;height:440vh;background:var(--linen)}
+.tables .ss{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:74px}
+.tables .head{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:0 max(clamp(16px,5vw,72px),env(safe-area-inset-left,0px));margin-bottom:4.5vh}
+.tables .head h2{margin-top:18px;font-size:clamp(2.3rem,4.6vw,4.4rem)}
+.count{font:400 14px var(--sans);color:var(--mut);white-space:nowrap}.count b{font:400 50px/1 var(--serif);color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
+.track{display:flex;align-items:flex-start;gap:2.6vw;padding:0 max(clamp(16px,5vw,72px),env(safe-area-inset-left,0px));will-change:transform}
+.card{flex:none;width:min(31vw,470px);position:relative}
+.card:nth-child(even){margin-top:5.5vh}.card.wide{width:min(46vw,700px)}
+.card .ph{height:50vh;border-radius:999px 999px 6px 6px;overflow:hidden;position:relative;background:var(--linen2)}
+.card.wide .ph{border-radius:6px}
+.card .ph img{position:absolute;left:-9%;top:0;width:118%;max-width:none;height:100%;object-fit:cover;will-change:transform}
+.card .no{position:absolute;top:-.36em;left:-.06em;font:italic 400 clamp(70px,8vw,120px)/1 var(--serif);color:transparent;-webkit-text-stroke:1.1px var(--moss);z-index:2;pointer-events:none}
+.card h3{font-size:clamp(1.5rem,2.2vw,2.1rem);margin:20px 0 6px}.card p{color:var(--mut);font-size:15px;max-width:28em}
+.card.cta .ph{background:var(--butter);display:grid;place-items:center;text-align:center;padding:24px}
+.card.cta h3{font-size:clamp(2.2rem,3.6vw,3.4rem);margin:0 0 26px}.card.cta h3 em{color:var(--ink)}
+.sbar{margin:4.5vh max(clamp(16px,5vw,72px),env(safe-area-inset-left,0px)) 0;height:1px;background:var(--line);position:relative}.sbar i{position:absolute;left:0;top:-1px;height:3px;background:var(--ink);width:0}
+.stock{margin:14px max(clamp(16px,5vw,72px),env(safe-area-inset-left,0px)) 0;font-size:12px;color:var(--mut)}
+@media(max-width:900px){.tables{height:auto}.tables .ss{position:relative;height:auto;padding:var(--pad) 0 64px}.count{display:none}.tables .head{margin-bottom:26px}
+ .track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-top:34px;padding-bottom:12px;gap:16px;scrollbar-width:none;padding-left:var(--gut);padding-right:var(--gutr)}.track::-webkit-scrollbar{display:none}
+ .card,.card.wide{width:78vw;scroll-snap-align:center;margin-top:0!important}.card .ph{height:52vh}.card .ph img{left:0;width:100%;transform:none!important}.sbar{display:none}.tables .head,.stock{padding:0;margin-left:var(--gut);margin-right:var(--gutr)}}
+
+/* configurator */
+.cfg{background:var(--sage-t)}
+.cfg .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,84px);align-items:start;margin-top:clamp(40px,6vw,84px)}
+.cfg .intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,84px);align-items:end}
+.cfg .intro h2{margin-top:22px}
+#cfgStage{height:min(72vh,680px);border-radius:28px;background:radial-gradient(70% 60% at 50% 38%,#f4f2df 0%,#d5dfc6 100%);position:sticky;top:96px;overflow:hidden}
+#cfgStage .gtoggle{position:absolute;left:18px;bottom:18px;z-index:3;display:flex;background:rgba(246,242,231,.86);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.gtoggle label{cursor:pointer}.gtoggle input{position:absolute;opacity:0}.gtoggle span{display:block;padding:11px 20px;border-radius:999px;font:600 13px var(--sans);min-width:44px;text-align:center}
+.gtoggle input:checked+span{background:var(--ink);color:var(--linen)}.gtoggle input:focus-visible+span{outline:2px solid var(--moss);outline-offset:2px}
+#cfgStage .cap{position:absolute;right:20px;bottom:24px;font:600 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.opts .row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.opts .row:last-of-type{border-bottom:1px solid var(--line)}
+.opts .row b{font:400 24px/1.1 var(--serif);display:block}.opts .row small{font-size:13.5px;color:var(--mut)}
+.opts .pr{font:500 14px var(--sans);color:var(--mut);white-space:nowrap;margin-left:auto}
+.sw{position:relative;flex:none;width:52px;height:44px;cursor:pointer;display:grid;place-items:center}
+.sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.sw i{width:50px;height:28px;border-radius:999px;border:1px solid var(--ink);position:relative;transition:background .25s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:transform .3s cubic-bezier(.2,.8,.2,1),background .25s}
+.sw input:checked+i{background:var(--ink)}.sw input:checked+i::after{transform:translateX(22px);background:var(--butter)}
+.sw input:focus-visible+i{outline:2px solid var(--moss);outline-offset:3px}
+.stepper{display:flex;align-items:center;gap:6px}.stepper button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:transparent;font:400 22px/1 var(--sans);color:var(--ink);cursor:pointer}
+.stepper button:hover{background:var(--ink);color:var(--linen)}.stepper button:disabled{opacity:.3;pointer-events:none}.stepper output{font:400 34px/1 var(--serif);min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
+.neonrow{padding:0 0 16px}.neonrow label{font-size:13px;color:var(--mut);display:block;margin-bottom:6px}
+.inp{width:100%;min-height:50px;border:0;border-bottom:1px solid var(--ink);background:transparent;font:400 17px var(--sans);color:var(--ink);padding:10px 0;border-radius:0}
+.inp:focus{outline:none;border-bottom-width:2px;border-color:var(--moss)}
+.quote{margin-top:30px}.quote dl{display:grid;grid-template-columns:1fr auto;gap:7px 16px;font-size:14.5px;color:var(--mut)}.quote dd{text-align:right;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;align-items:end;margin:22px 0 8px;padding-top:20px;border-top:1px solid var(--ink)}.total span{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.total b{font:400 clamp(3rem,5vw,4.4rem)/.9 var(--serif);font-variant-numeric:tabular-nums}
+.quote .fine{font-size:13px;color:var(--mut);margin-bottom:24px}
+@media(max-width:900px){.cfg .grid,.cfg .intro{grid-template-columns:1fr}#cfgStage{height:min(68vw,300px);top:calc(62px + env(safe-area-inset-top,0px));z-index:5;border-radius:20px}#cfgStage .cap{display:none}}
+
+/* dusk */
+.dk{background:var(--dusk);color:var(--on-dusk)}
+.dusk{position:relative;height:300vh}
+.dusk .ds{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(60% 55% at 66% 58%,#2b3a33 0%,var(--dusk) 70%)}
+.dusk .wrap{height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center}
+.dusk h2{margin:22px 0 40px}
+.dsteps{position:relative;min-height:150px}.dsteps li{position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1)}
+.dsteps li.on{opacity:1;transform:none}.dsteps b{font:italic 400 30px/1.1 var(--serif);display:block;margin-bottom:10px;color:var(--butter)}.dsteps p{color:var(--on-dusk-mut);max-width:26em}
+.dclock{margin-top:34px;display:flex;align-items:baseline;gap:14px;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--on-dusk-mut)}.dclock b{font:400 54px/1 var(--serif);letter-spacing:0;color:var(--on-dusk);font-variant-numeric:tabular-nums;text-transform:none}
+#duskStage{height:min(80vh,740px)}#duskStage canvas{cursor:default}
+.prop{padding-block:clamp(40px,7vw,110px) var(--pad)}
+.prop .cols{display:grid;grid-template-columns:5fr 3fr 4fr;gap:clamp(16px,2.4vw,36px);align-items:end}
+.prop figure{overflow:hidden;border-radius:6px}.prop img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.prop .a{aspect-ratio:5/4}.prop .b{aspect-ratio:3/4.4;border-radius:999px 999px 6px 6px}.prop .c{aspect-ratio:4/5}
+.prop .txt{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,84px);margin-top:clamp(40px,6vw,84px);align-items:start}
+.prop .txt p{color:var(--on-dusk-mut)}.prop .txt p+p{margin-top:16px}.prop .txt .btn{margin-top:30px}
+@media(max-width:900px){.dusk .wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:92px;gap:0}.dusk h2{margin:14px 0 20px}.dsteps{min-height:132px}.dsteps b{font-size:24px}.dclock{margin-top:8px}.dclock b{font-size:38px}#duskStage{height:44vh}
+ .prop .cols{grid-template-columns:1fr 1fr}.prop .a{grid-column:1/3}.prop .txt{grid-template-columns:1fr}}
+
+/* packages */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(44px,6vw,90px);border-top:1px solid var(--ink)}
+.pack{padding:38px clamp(18px,2.6vw,44px) 44px;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.pack:first-child{border-left:0;padding-left:0}
+.pack.mid{background:var(--butter);border-left:0;margin-top:-28px;padding-top:66px;border-radius:0 0 999px 999px/0 0 80px 80px;position:relative}
+.pack .flag{position:absolute;top:24px;left:clamp(18px,2.6vw,44px);font:600 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.pack h3{font-size:clamp(1.9rem,2.8vw,2.6rem)}
+.pack .price{font:400 clamp(3.6rem,6vw,5.6rem)/.9 var(--serif);margin:26px 0 6px;font-variant-numeric:tabular-nums}.pack .per{font-size:13.5px;color:var(--mut)}.pack.mid .per,.pack.mid li{color:#4b4a2c}
+.pack ul{margin:26px 0 34px;display:grid;gap:11px;font-size:15px;color:var(--mut)}.pack li{padding-left:20px;position:relative}.pack li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:1px;background:currentColor}
+.pack .btn{margin-top:auto;align-self:flex-start}
+.packhead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,84px);align-items:end}.packhead h2{margin-top:22px}
+@media(max-width:900px){.packs{grid-template-columns:1fr;border-top:0}.pack,.pack:first-child{border-left:0;border-top:1px solid var(--line);padding:34px 0 38px}.pack.mid{margin:0;padding:62px 22px 54px;border-radius:0 0 40px 40px}.pack.mid .flag{left:22px}.packhead{grid-template-columns:1fr}}
+
+/* how + spots */
+.how{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,6vw,110px);align-items:center}
+.how figure{border-radius:6px 6px 999px 999px/6px 6px 46% 46%;overflow:hidden;aspect-ratio:4/5}.how img{width:100%;height:100%;object-fit:cover}
+.how h2{margin:22px 0 44px}
+.steps{counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:8px;padding:22px 0;border-top:1px solid var(--line)}
+.steps li::before{content:"0" counter(s);font:italic 400 28px/1 var(--serif);color:var(--moss)}
+.steps b{font:400 25px/1.1 var(--serif);display:block;margin-bottom:6px}.steps p{color:var(--mut);font-size:15.5px}
+.spots{margin-top:var(--pad);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,84px)}
+.spots h3{font-size:clamp(2rem,3.4vw,3.2rem);margin-top:22px}
+.spots ul{columns:2;column-gap:clamp(24px,4vw,64px)}.spots li{break-inside:avoid;display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line);font:400 24px/1.15 var(--serif)}
+.spots li small{font:400 13px var(--sans);color:var(--mut);text-align:right}
+.spots .fine{font-size:14px;color:var(--mut);margin-top:20px}
+@media(max-width:900px){.how,.spots{grid-template-columns:1fr}.spots ul{columns:1}.how figure{aspect-ratio:1}}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,6vw,110px);align-items:start}
+.revs blockquote{margin:0}.revs .big p{font:400 clamp(1.8rem,3.4vw,3.2rem)/1.08 var(--serif);letter-spacing:-.012em;text-wrap:balance}
+.revs footer,.revs cite{display:block;margin-top:18px;font:500 13.5px var(--sans);font-style:normal;color:var(--mut);background:none;padding:0}
+.revs .side{display:grid;gap:34px}.revs .side p{font:400 22px/1.25 var(--serif)}
+.rate{display:flex;align-items:baseline;gap:14px;margin-bottom:44px}.rate b{font:400 64px/1 var(--serif)}.rate span{font-size:13.5px;color:var(--mut)}
+@media(max-width:900px){.revs{grid-template-columns:1fr}}
+
+/* booking */
+.book{background:var(--sage-t)}
+.book .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,110px);align-items:start}
+.book h2{margin:22px 0 26px}
+.assure{margin-top:34px;display:grid;gap:0}.assure li{padding:16px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}.assure b{color:var(--ink);font-weight:600;display:block}
+.flow{background:var(--linen);border-radius:28px;padding:clamp(24px,3.6vw,52px)}
+.prog{display:flex;gap:8px;margin-bottom:34px}.prog li{flex:1;font:600 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);opacity:.5;padding-top:12px;border-top:2px solid var(--line);transition:opacity .3s,border-color .3s}
+.prog li.on{opacity:1;border-color:var(--ink)}
+.flow h3{font-size:clamp(1.9rem,2.8vw,2.5rem);margin-bottom:22px}
+.flow .sub{font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:24px 0 12px;display:flex;gap:12px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip,.gtoggle label{position:relative}.chip input{position:absolute;opacity:0}.chip span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font:500 14.5px var(--sans);cursor:pointer;transition:background .2s,border-color .2s}
+.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--linen)}.chip input:focus-visible+span{outline:2px solid var(--moss);outline-offset:2px}.chip span:hover{border-color:var(--ink)}
+select.inp{appearance:none;-webkit-appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2327301F' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 4px center;padding-right:28px}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{min-height:58px;border:1px solid var(--line);border-radius:14px;background:transparent;font:500 15px var(--sans);color:var(--ink);cursor:pointer;padding:8px;line-height:1.25}
+.slot small{display:block;font-size:11.5px;color:var(--mut);font-weight:400}.slot:hover{border-color:var(--ink)}.slot.on{background:var(--ink);color:var(--linen);border-color:var(--ink)}.slot.on small{color:var(--butter)}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.field{margin-top:18px}.field label{font-size:13px;color:var(--mut);display:block}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.err{display:block;color:#9a3d22;font-size:13.5px;min-height:1.3em;margin-top:6px}
+.fnav{display:flex;justify-content:space-between;align-items:center;margin-top:34px}.back{background:none;border:0;font:600 14.5px var(--sans);color:var(--mut);cursor:pointer;min-height:44px;padding:0 6px}
+.review{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;font-size:15.5px}.review dt{color:var(--mut)}.review dd{text-align:right}
+.note{font-size:13.5px;color:var(--mut);margin-top:20px}
+.pic{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.pic p{font-size:14.5px;color:var(--mut)}.pic b{font:400 24px var(--serif);color:var(--ink);display:block}
+.demo{background:var(--butter-hi);border-radius:14px;padding:16px 18px;font-size:15px;margin:18px 0}
+@media(max-width:900px){.book .grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.times{grid-template-columns:repeat(2,1fr)}.flow{border-radius:20px;margin-left:-4px;margin-right:-4px}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,110px)}
+.faq h2{margin-top:22px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:400 clamp(1.3rem,2vw,1.7rem)/1.15 var(--serif);min-height:44px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font:300 26px/1 var(--sans);transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);padding:0 40px 24px 0;max-width:38em}
+@media(max-width:900px){.faq{grid-template-columns:1fr}}
+
+/* footer */
+footer.dk{padding-top:var(--pad);overflow:hidden}
+.endcta{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap}
+.endcta h2{font-size:clamp(2.8rem,6.6vw,6.4rem)}
+.fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:clamp(56px,8vw,120px);font-size:14.5px;color:var(--on-dusk-mut)}
+.fcols h4{font:600 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;margin:0 0 14px;color:var(--on-dusk)}
+.fcols .h{font:400 22px var(--serif);color:var(--on-dusk);user-select:all}
+.copy{margin-top:10px;background:none;border:1px solid var(--line-d);color:var(--on-dusk);border-radius:999px;min-height:44px;padding:0 16px;font:500 13px var(--sans);cursor:pointer}
+.wordmark{font:italic 400 clamp(5rem,21.5vw,25rem)/.8 var(--serif);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(239,233,218,.28);white-space:nowrap;margin:clamp(40px,6vw,90px) 0 -.06em;text-align:center;user-select:none}
+.legal{border-top:1px solid var(--line-d);padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));font-size:12.5px;color:var(--on-dusk-mut);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.fcols{grid-template-columns:1fr 1fr}.legal{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
+
+/* mobile bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;align-items:center;justify-content:space-between;gap:12px;background:rgba(246,242,231,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);
+ padding:10px var(--gutr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gut);transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.mbar.show{transform:none}.mbar b{font:400 22px/1 var(--serif);display:block}.mbar small{font-size:12px;color:var(--mut)}.mbar .btn{min-height:48px;padding:0 22px}
+@media(max-width:900px){.mbar{display:flex}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv.pre{opacity:1;transform:none}.film,.dusk{height:auto}.film .fs,.dusk .ds{position:relative;height:auto;min-height:100vh}.film .knock,.film .wash,.film .hint{display:none}.film .shade{opacity:1!important}.film .fcap{opacity:1;transform:none}
+ .dsteps{min-height:0}.dsteps li{position:relative;opacity:1;transform:none;margin-bottom:22px}.dusk .wrap{padding-block:110px 40px}.tables{height:auto}.tables .ss{position:relative;height:auto;padding:var(--pad) 0 64px}.track{overflow-x:auto;transform:none!important}.btn,.btn i{transition:none}}
+</style>
+
+<nav class="nav" id="nav" aria-label="Main"><div class="wrap">
+ <a class="logo" href="#top" aria-label="Meadowlark Picnics, home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="13" r="4.2"/><path d="M12 2.5v3M4.2 6.2l2.1 2.1M19.8 6.2l-2.1 2.1M1.5 14h3M19.5 14h3M3 20h18"/></svg>Meadowlark</a>
+ <ul><li><a href="#tables">Tables</a></li><li><a href="#set">Set yours</a></li><li><a href="#dusk">Proposals</a></li><li><a href="#packages">Packages</a></li><li><a href="#faq">Questions</a></li></ul>
+ <a class="btn" href="#book">Book a date</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div class="hgrid">
+  <div class="htext">
+   <p class="eyebrow">Styled picnics and proposals · Sydney beaches and parks</p>
+   <h1>You bring the person. We lay the <em>table.</em></h1>
+   <p class="lede">Meadowlark sets a full picnic at your spot, from Balmoral to Centennial Park: linen, cushions, flowers and a low table. You arrive, stay two unhurried hours, and walk away while we pack it down. From $250 for two.</p>
+   <div class="cta"><a class="btn fill" href="#book">Book a date <i>→</i></a><a class="link" href="#set">Set your picnic first</a></div>
+   <div class="proof"><div><b>2 hrs</b>yours, unhurried</div><div><b>45 min</b>we set up before you arrive</div><div><b>4.9</b>from 212 picnics <span class="sample">sample</span></div></div>
+  </div>
+  <div class="stage3d" id="heroStage">
+   <img class="still" src="assets/hero-still.webp" alt="A miniature model of a styled picnic: gingham blanket, low timber table set for four, cushions, a wicker basket and a striped parasol" width="1300" height="1126">
+   <canvas id="hero3d" tabindex="0" aria-label="3D model of a styled picnic. Drag or use the arrow keys to turn it."></canvas>
+   <div class="tag l" data-key="parasol" data-off="0.2,2.25,0"><i></i><span>Tasselled parasol<small>shade until the light turns</small></span></div>
+   <div class="tag l" data-key="florF" data-off="0,0.3,0"><i></i><span>Fresh florals<small>Flemington markets, that morning</small></span></div>
+   <div class="tag" data-key="basket" data-off="0,0.5,0"><i></i><span>The basket<small>bread, cheese, two glasses</small></span></div>
+   <p class="draghint">Drag to turn</p>
+  </div>
+ </div>
+ <div class="light" id="light">
+  <div class="now"><div><label for="tod">Choose your light</label><br><b id="todOut">6:40 pm</b></div></div>
+  <div class="dial"><input type="range" id="tod" min="0" max="450" step="5" value="380" aria-describedby="todTip"><div class="ticks"><span>Midday</span><span>Golden hour</span><span>Dusk</span></div></div>
+  <p class="tip" id="todTip" aria-live="polite"></p>
+ </div>
+</div></header>
+
+<section class="film" id="film" aria-label="Film">
+ <div class="fs">
+  <img class="poster" src="assets/film-poster.webp" alt="" loading="lazy" decoding="async">
+  <video id="filmv" muted loop playsinline preload="none" poster="assets/film-poster.webp" data-hd="assets/film-hd.mp4" data-sd="assets/film-sd.mp4" aria-label="A couple on a white picnic blanket in a meadow at golden hour"></video>
+  <div class="knock" id="knock"><span id="kw">golden.</span></div>
+  <div class="wash" id="wash"></div>
+  <div class="shade" id="fshade"></div>
+  <div class="fcap" id="fcap"><div class="wrap"><h2>The best table in Sydney has <em>no walls.</em></h2><p>We time every picnic to the light. Start an hour and three quarters before sunset and the last half hour turns gold on its own.</p></div></div>
+  <div class="hint" id="fhint">Scroll</div>
+ </div>
+</section>
+
+<section class="tables" id="tables" aria-label="Recent tables">
+ <div class="ss">
+  <div class="head"><div><p class="eyebrow">The look</p><h2>Linen, fruit and <em>long shadows.</em></h2></div><div class="count"><b id="sn">01</b>/ 06</div></div>
+  <div class="track" id="track">
+   <article class="card wide"><span class="no">01</span><div class="ph"><img src="assets/g-beach.webp" alt="A low table set for two on a woven rug on the sand, with rattan poufs, cushions and pampas grass at sunset" loading="lazy" decoding="async"></div><h3>A table for two on the sand</h3><p>Rattan poufs, a woven rug and pampas, set 45 minutes before the sun goes.</p></article>
+   <article class="card"><span class="no">02</span><div class="ph"><img src="assets/g-low.webp" alt="A low picnic table by the water with candles, stoneware and cushions" loading="lazy" decoding="async"></div><h3>The low table</h3><p>Stoneware, candles and cushions, a few metres from the tide line.</p></article>
+   <article class="card"><span class="no">03</span><div class="ph"><img src="assets/g-board.webp" alt="A board of melon, figs and stone fruit beside a straw hat and a basket of flowers" loading="lazy" decoding="async"></div><h3>The grazing board</h3><p>Melon, figs and soft cheese, bought at the markets that morning.</p></article>
+   <article class="card"><span class="no">04</span><div class="ph"><img src="assets/g-rose.webp" alt="Croissants, grapes, berries and two glasses of rosé on a linen cloth" loading="lazy" decoding="async"></div><h3>Rosé and pastry</h3><p>For slow mornings. Bring your own bottle and we bring the ice.</p></article>
+   <article class="card wide"><span class="no">05</span><div class="ph"><img src="assets/g-spread.webp" alt="An overhead view of a picnic spread with pastries, fruit and rosé on white linen" loading="lazy" decoding="async"></div><h3>The long lunch</h3><p>A spread for six, laid out so nobody has to reach.</p></article>
+   <article class="card cta"><span class="no">06</span><div class="ph"><div><h3>Yours is <em>next.</em></h3><a class="btn fill" href="#book">Book a date <i>→</i></a></div></div></article>
+  </div>
+  <div class="sbar"><i id="sbar"></i></div>
+  <p class="stock">Stock photography stands in for client picnics in this demo.</p>
+ </div>
+</section>
+
+<section class="sec cfg" id="set"><div class="wrap">
+ <div class="intro"><div><p class="eyebrow">Set your picnic</p><h2 class="rv">Lay it out the way <em>you picture it.</em></h2></div><p class="lede rv">Add guests and pieces and watch them land on the blanket. The price keeps up as you go, and your layout carries straight into the booking.</p></div>
+ <div class="grid">
+  <div class="stage3d" id="cfgStage">
+   <img class="still" src="assets/cfg-still.webp" alt="" width="1300" height="1126" loading="lazy" decoding="async">
+   <canvas id="cfg3d" tabindex="0" aria-label="3D preview of your picnic layout. Drag or use the arrow keys to turn it."></canvas>
+   <div class="gtoggle" role="radiogroup" aria-label="Ground"><label><input type="radio" name="ground" id="g-park" value="park" checked><span>Park</span></label><label><input type="radio" name="ground" id="g-beach" value="beach"><span>Beach</span></label></div>
+   <span class="cap">Drag to turn</span>
+  </div>
+  <div class="opts">
+   <div class="row" style="border-top:1px solid var(--ink)"><div><b>Guests</b><small>$35 each, two to twelve</small></div><div class="stepper"><button type="button" id="gMinus" aria-label="One guest fewer">−</button><output id="gOut" aria-live="polite">2</output><button type="button" id="gPlus" aria-label="One guest more">+</button></div></div>
+   <div id="addRows"></div>
+   <div class="neonrow" id="neonRow" hidden><label for="neonText">What should the sign say? Up to 14 letters.</label><input class="inp" id="neonText" maxlength="14" value="Marry me" autocomplete="off"></div>
+   <div class="quote"><dl id="qRows"></dl>
+    <div class="total"><span>Your picnic</span><b id="qTotal">$0</b></div>
+    <p class="fine">Includes delivery within 15 km of the CBD, styling, two hours on site and pack-down. A 30% deposit holds the date.</p>
+    <a class="btn fill" href="#book" id="bookThis">Book this picnic <i>→</i></a>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="dusk dk" id="dusk" aria-label="Proposals at dusk">
+ <div class="ds"><div class="wrap">
+  <div>
+   <p class="eyebrow">Proposals</p>
+   <h2>At dusk, we <em>disappear.</em></h2>
+   <ol class="dsteps" id="dsteps">
+    <li class="on"><b>The table is set</b><p>We style the spot 45 minutes early, send you a pin, and leave before you arrive.</p></li>
+    <li><b>Golden hour</b><p>You walk in together. Our photographer is out of sight, thirty metres back, with a long lens.</p></li>
+    <li><b>Lanterns on</b><p>The sign lights as the sun goes. The next ten minutes are the ones most people choose.</p></li>
+   </ol>
+   <div class="dclock"><b id="dclock">6:10</b>pm, a sample evening</div>
+  </div>
+  <div class="stage3d" id="duskStage"><img class="still" src="assets/dusk-still.webp" alt="A miniature picnic at dusk with lit lanterns, string lights, a heart of petals and a glowing sign that reads Marry me" width="1300" height="1126" loading="lazy" decoding="async"><canvas id="dusk3d" aria-hidden="true"></canvas></div>
+ </div></div>
+</section>
+<section class="prop dk" aria-label="The proposal service"><div class="wrap">
+ <div class="cols">
+  <figure class="a rv"><img src="assets/d-ring.webp" alt="A man holding a ring box behind his back on a beach as a woman in a pink dress walks toward him" loading="lazy" decoding="async"></figure>
+  <figure class="b rv"><img src="assets/d-candles.webp" alt="Hands lighting candles along an outdoor table at dusk" loading="lazy" decoding="async"></figure>
+  <figure class="c rv"><img src="assets/d-couple.webp" alt="A couple embracing above the sea at sunset" loading="lazy" decoding="async"></figure>
+ </div>
+ <div class="txt"><h3 class="rv" style="font-size:clamp(2rem,3.8vw,3.6rem)">Nobody sees us. <em>They only see the table.</em></h3>
+  <div class="rv"><p>The Proposal adds a planning call, a sign in your words, a hidden photographer for an hour and a decoy story if you need one. We have a code word for "not today" and nobody will ever know.</p><p>From $890. Forty edited photos in your inbox within five days.</p><a class="btn sun" href="#book" data-pick="proposal">Plan a proposal <i>→</i></a></div>
+ </div>
+</div></section>
+
+<section class="sec" id="packages"><div class="wrap">
+ <div class="packhead"><div><p class="eyebrow">Packages</p><h2 class="rv">Three ways to spend <em>an afternoon.</em></h2></div><p class="lede rv">Every package covers setup, styling, two hours on site and pack-down. Prices are in Australian dollars and include GST.</p></div>
+ <div class="packs">
+  <article class="pack rv"><h3>The Meadow</h3><p class="price">$295</p><p class="per">for two · $35 each extra guest</p><ul><li>Linen blanket, low table and cushions</li><li>Tableware, glasses and napkins</li><li>A posy of seasonal flowers</li><li>Two hours at any listed spot</li></ul><a class="btn" href="#book" data-pick="meadow">Start with The Meadow</a></article>
+  <article class="pack mid rv"><span class="flag">Most booked</span><h3>The Golden Hour</h3><p class="price">$545</p><p class="per">for two · up to six guests</p><ul><li>Everything in The Meadow</li><li>Grazing board for the table</li><li>Full florals and a parasol</li><li>Timed to finish with the sunset</li><li>An extra half hour on site</li></ul><a class="btn fill" href="#book" data-pick="golden">Start with Golden Hour <i>→</i></a></article>
+  <article class="pack rv"><h3>The Proposal</h3><p class="price">$890</p><p class="per">for two</p><ul><li>Everything in The Golden Hour</li><li>Sign in your words</li><li>Hidden photographer for one hour</li><li>Planning call and a decoy story</li></ul><a class="btn" href="#book" data-pick="proposal">Start with The Proposal</a></article>
+ </div>
+</div></section>
+
+<section class="sec" id="how" style="padding-top:0"><div class="wrap">
+ <div class="how">
+  <figure class="rv"><img src="assets/field.webp" alt="A couple sitting on a picnic blanket in a field at sunset, bicycles resting behind them" loading="lazy" decoding="async"></figure>
+  <div><p class="eyebrow">How it works</p><h2 class="rv">Four steps. Only one <em>is yours.</em></h2>
+   <ol class="steps">
+    <li><div><b>Pick a spot and a date</b><p>Choose from seven beaches and parks, or tell us yours. A 30% deposit holds it.</p></div></li>
+    <li><div><b>We check the light and the rules</b><p>We time your start to the sunset and confirm what the council allows at your spot.</p></div></li>
+    <li><div><b>Arrive to a laid table</b><p>We set up 45 minutes ahead and send a pin to the exact place. A stylist hands over and leaves.</p></div></li>
+    <li><div><b>Walk away</b><p>When your time is up, we come back and pack everything down. No dishes, no sand in the car.</p></div></li>
+   </ol>
+  </div>
+ </div>
+ <div class="spots" id="spots">
+  <div><p class="eyebrow">Where we set up</p><h3>Seven spots, <em>harbour to ocean.</em></h3><p class="fine">Open seven days, first setup 10 am, last pack-down 30 minutes after sunset. Delivery is included within 15 km of the Sydney CBD. Further out is $2.50 per extra kilometre.</p></div>
+  <ul><li>Balmoral Beach<small>Mosman · beach</small></li><li>Bronte Park<small>Bronte · park by the sea</small></li><li>Centennial Park<small>Paddington · park</small></li><li>Observatory Hill<small>Millers Point · harbour view</small></li><li>Shelly Beach<small>Manly · beach</small></li><li>Mrs Macquaries Point<small>Botanic Garden · harbour view</small></li><li>Robertson Park<small>Watsons Bay · park</small></li></ul>
+ </div>
+</div></section>
+
+<section class="sec" id="reviews" style="padding-top:0"><div class="wrap revs">
+ <div class="big"><div class="rate"><b>4.9</b><span>from 212 picnics since 2021 <span class="sample">sample rating</span></span></div>
+  <blockquote class="rv"><p>“She thought we were going for a walk. The table was waiting on the grass at Bronte with her favourite peonies, and the photographer got the exact second.”</p><footer>Daniel · proposal at Bronte Park <span class="sample">sample review</span></footer></blockquote></div>
+ <div class="side">
+  <blockquote class="rv"><p>“Six of us for Mum's seventieth. Nobody carried a thing, and the timing meant the cake came out right as the sky went pink.”</p><footer>Priya · birthday at Balmoral <span class="sample">sample review</span></footer></blockquote>
+  <blockquote class="rv"><p>“It rained that morning. They moved us to the next Saturday in one text, no fee, no fuss.”</p><footer>Hannah · anniversary at Centennial Park <span class="sample">sample review</span></footer></blockquote>
+ </div>
+</div></section>
+
+<section class="sec book" id="book"><div class="wrap grid">
+ <div><p class="eyebrow">Book a date</p><h2>Hold your afternoon in <em>two minutes.</em></h2><p class="lede">Four short steps. You pay nothing here. We reply with a confirmed time and a deposit link.</p>
+  <ul class="assure"><li><b>30% deposit holds the date</b>The balance is due three days before your picnic.</li><li><b>Free reschedule up to 48 hours before</b>For any reason.</li><li><b>Rain plan built in</b>If the forecast at 9 am shows a 60% chance of rain, we move your date at no cost, or shift you under cover nearby for $90.</li></ul></div>
+ <div class="flow" id="flow"><ol class="prog" id="prog" aria-hidden="true"><li>Occasion</li><li>Date</li><li>Picnic</li><li>Details</li></ol><div id="step" aria-live="polite"></div></div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap faq">
+ <div><p class="eyebrow">Questions</p><h2>Before <em>you ask.</em></h2></div>
+ <div>
+  <details open><summary>What happens if it rains?</summary><p>We watch the forecast for you. If there is a 60% or higher chance of rain at 9 am on the day, we message you and move the picnic to your next free date at no cost. You can also add a covered spot nearby for $90.</p></details>
+  <details><summary>Is food included?</summary><p>The Meadow is styling only, so bring your own food or add a grazing board at $28 a guest. The Golden Hour and The Proposal include a grazing board with cheese, fruit and cured meats. Tell us about allergies when you book.</p></details>
+  <details><summary>Can we bring wine?</summary><p>Yes, where the council allows it. Some Sydney beaches and parks are alcohol-free zones, and we tell you which before you book. We bring glasses, ice and a bucket either way.</p></details>
+  <details><summary>How do you keep a proposal secret?</summary><p>We send every message to you alone and label the booking as a birthday if anyone asks. The photographer stays out of sight until you give the signal you agree on the planning call.</p></details>
+  <details><summary>How windy is too windy for the beach?</summary><p>Above 30 km/h we move beach picnics to the nearest sheltered park and tell you by 9 am. Parasols come down at 25 km/h.</p></details>
+  <details><summary>Can we stay longer than two hours?</summary><p>Extra time is $60 per half hour if the spot is free after you. Ask when you book, as sunset slots are usually back to back.</p></details>
+  <details><summary>Is it accessible?</summary><p>Centennial Park, Robertson Park and Observatory Hill have step-free access within 50 metres of where we set up. We can swap the low table for a standard-height table and chairs at no charge.</p></details>
+ </div>
+</div></section>
+
+<footer class="dk">
+ <div class="wrap">
+  <div class="endcta"><h2>The light is <em>booked.</em><br>Are you?</h2><a class="btn sun" href="#book">Book a date <i>→</i></a></div>
+  <div class="fcols">
+   <div><h4>Service area</h4>Eastern Suburbs, Lower North Shore, Inner West and Northern Beaches as far as Manly. Further by request.</div>
+   <div><h4>Hours</h4>Every day, 10 am to sunset.<br>Messages answered 8 am to 7 pm.</div>
+   <div><h4>How to book</h4>Use the form on this page, or message us on Instagram. We reply the same day.</div>
+   <div><h4>Instagram</h4><span class="h" id="handle">@meadowlarkpicnics</span><br><button type="button" class="copy" id="copyBtn">Copy handle</button></div>
+  </div>
+ </div>
+ <div class="wordmark" aria-hidden="true">Meadowlark</div>
+ <div class="wrap"><div class="legal"><span>Demo concept site. Fictional business. Photos and video: Pexels.</span><span>Ratings, reviews, prices and availability are samples.</span></div></div>
+</footer>
+
+<div class="mbar" id="mbar"><div><b id="mbPrice">$250</b><small id="mbMeta">Picnic for two</small></div><a class="btn fill" href="#book">Book a date</a></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+const money=n=>'$'+Math.round(n).toLocaleString('en-AU'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=m=>{m=Math.round(m);let h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+':'+(mm<10?'0':'')+mm+' '+ap};
+/* in-page links scroll by script so they work under any host base URL */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+/* reveals: only hide what is confirmed below the fold */
+if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ $$('.rv').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.9)el.classList.add('pre');io.observe(el)})}
+
+/* ---------- light: one slider tints the hero and moves the sun in the 3D scenes ---------- */
+const SUNSET=[1205,1185,1150,1050,1020,1015,1025,1045,1070,1150,1180,1200]; /* approximate Sydney sunset by month, minutes after midnight */
+const sunset=SUNSET[new Date().getMonth()],tod=$('#tod'),hero=$('#top');
+const SKY=[[[226,236,232],[255,246,214,.55],70,16],[[248,226,176],[255,196,104,.8],74,30],[[201,194,220],[240,150,120,.5],80,62]];
+const mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),rgb=a=>a.length>3?'rgba('+a.slice(0,3).map(Math.round)+','+a[3].toFixed(2)+')':'rgb('+a.map(Math.round)+')';
+tod.min=sunset-420;tod.max=sunset+30;tod.value=sunset-70;
+function setLight(){
+ const v=+tod.value,m=sunset-v,t=m>=240?0:m>=60?.55*(240-m)/180:.55+.45*clamp((60-m)/90);
+ const seg=t<.55?0:1,k=seg?sm(.55,1,t):sm(0,.55,t),A=SKY[seg],B=SKY[seg+1],s=hero.style;
+ s.setProperty('--sky',rgb(mix(A[0],B[0],k)));s.setProperty('--sunc',rgb(mix(A[1],B[1],k)));s.setProperty('--sunx',(A[2]+(B[2]-A[2])*k)+'%');s.setProperty('--suny',(A[3]+(B[3]-A[3])*k)+'%');
+ $('#todOut').textContent=fmt(v);const best=sunset-105;
+ $('#todTip').textContent=m>150?'Bright and warm, good for a long lunch. Add a parasol and we will find you some shade.':m>100?'The light is starting to soften. Start around '+fmt(best)+' and your last half hour is golden.':m>25?'Golden hour. Start at '+fmt(best)+' for a two-hour picnic that ends as the sun sets, about '+fmt(sunset)+' this month.':m>-5?'Sunset, about '+fmt(sunset)+' this month. Most proposals are timed for these ten minutes.':'Dusk. We light the lanterns and start packing down by '+fmt(sunset+30)+'.';
+ window.__mlLight=t;dispatchEvent(new CustomEvent('ml:light',{detail:{t}}))}
+tod.addEventListener('input',setLight);setLight();
+
+/* ---------- scroll-driven set pieces: native scroll, values eased in one rAF loop ---------- */
+const film=$('#film'),kw=$('#kw'),knock=$('#knock'),wash=$('#wash'),fcap=$('#fcap'),fshade=$('#fshade'),fhint=$('#fhint'),filmv=$('#filmv');
+const tables=$('#tables'),track=$('#track'),sbar=$('#sbar'),sn=$('#sn'),cards=$$('.card'),nav=$('#nav'),mbar=$('#mbar'),bookSec=$('#book'),dusk=$('#dusk'),dsteps=$$('#dsteps li'),dclock=$('#dclock');
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
+const darkSecs=[dusk,$('.prop'),$('footer.dk')];let fp=0,gp=0,dp=0;
+function tick(){
+ const desk=innerWidth>900;
+ if(!reduce){fp+=(prog(film)-fp)*.14;
+  const z=Math.pow(Math.min(1,fp/.62),2.7);kw.style.transform='scale('+(1+z*70).toFixed(3)+')';
+  const o=fp<.5?1:Math.max(0,1-(fp-.5)/.12);knock.style.opacity=o;wash.style.opacity=o;fshade.style.opacity=clamp((fp-.58)/.16);fcap.classList.toggle('on',fp>.68);fhint.style.opacity=Math.max(0,1-fp*7);
+  dp+=(prog(dusk)-dp)*.12;const st=dp<.3?0:dp<.62?1:2;dsteps.forEach((li,i)=>li.classList.toggle('on',i===st));const mins=370+Math.round(sm(.05,.8,dp)*70);dclock.textContent=Math.floor(mins/60)+':'+String(mins%60).padStart(2,'0')}
+ if(desk&&!reduce){gp+=(prog(tables)-gp)*.12;const max=track.scrollWidth-innerWidth;track.style.transform='translate3d('+(-gp*max).toFixed(1)+'px,0,0)';sbar.style.width=(gp*100).toFixed(2)+'%';sn.textContent='0'+Math.min(6,1+Math.floor(gp*5.99));
+  cards.forEach(f=>{const im=f.querySelector('img');if(!im)return;const b=f.getBoundingClientRect(),c=(b.left+b.width/2)/innerWidth-.5;im.style.transform='translate3d('+(c*-7).toFixed(2)+'%,0,0)'})}
+ let dark=false;for(const s of darkSecs){const r=s.getBoundingClientRect();if(r.top<40&&r.bottom>40){dark=true;break}}
+ const fr=film.getBoundingClientRect();if(fr.top<40&&fr.bottom>40&&fp>.55)dark=true;
+ nav.classList.toggle('dark',dark);nav.classList.toggle('solid',!dark&&scrollY>40);
+ const br=bookSec.getBoundingClientRect();mbar.classList.toggle('show',scrollY>innerHeight*.7&&!(br.top<innerHeight*.8&&br.bottom>0));
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+filmv.src=(innerWidth<=900?filmv.dataset.sd:filmv.dataset.hd);
+new IntersectionObserver(e=>{e[0].isIntersecting&&!reduce?filmv.play().catch(()=>{}):filmv.pause()},{rootMargin:'200px'}).observe(film);
+track.setAttribute('tabindex','0');track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')track.scrollBy({left:(e.key==='ArrowRight'?1:-1)*innerWidth*.8,behavior:'smooth'})});
+
+/* ---------- configurator ---------- */
+const ADD=[['table','Low table','Whitewashed timber',60,0],['cushions','Cushions','One for every guest',8,1],['florals','Fresh florals','Seasonal, from Flemington markets',85,0],['grazing','Grazing board','Cheese, fruit, cured meats',28,1],['parasol','Parasol','Shade for the midday sun',45,0],['neon','Sign in your words','Lit as the sun goes down',70,0],['photo','Photographer','One hour, 40 edited photos',280,0]];
+const BASE=180,PER=35,MIN=2,MAX=12;
+const S={guests:2,add:{table:1,cushions:1,florals:1},ground:'park',neon:'Marry me'};
+$('#addRows').innerHTML=ADD.map(a=>'<div class="row"><div><b>'+a[1]+'</b><small>'+a[2]+'</small></div><span class="pr">+$'+a[3]+(a[4]?' each':'')+'</span><label class="sw"><input type="checkbox" id="add-'+a[0]+'" data-k="'+a[0]+'"'+(S.add[a[0]]?' checked':'')+' aria-label="'+a[1]+'"><i></i></label></div>').join('');
+function total(){let t=BASE+PER*S.guests;ADD.forEach(a=>{if(S.add[a[0]])t+=a[4]?a[3]*S.guests:a[3]});return t}
+function addNames(){return ADD.filter(a=>S.add[a[0]]).map(a=>a[1])}
+function sync(push){
+ $('#gOut').textContent=S.guests;$('#gMinus').disabled=S.guests<=MIN;$('#gPlus').disabled=S.guests>=MAX;$('#neonRow').hidden=!S.add.neon;
+ let h='<dt>Styling and setup</dt><dd>'+money(BASE)+'</dd><dt>'+S.guests+' guests × $35</dt><dd>'+money(PER*S.guests)+'</dd>';
+ ADD.forEach(a=>{if(S.add[a[0]])h+='<dt>'+a[1]+(a[4]?' × '+S.guests:'')+'</dt><dd>'+money(a[4]?a[3]*S.guests:a[3])+'</dd>'});
+ $('#qRows').innerHTML=h;$('#qTotal').textContent=money(total());$('#mbPrice').textContent=money(total());$('#mbMeta').textContent='Picnic for '+S.guests+' · '+(S.ground==='beach'?'on the sand':'on the grass');
+ window.__mlCfg={guests:S.guests,add:{...S.add},ground:S.ground,neon:S.neon};if(push)dispatchEvent(new CustomEvent('ml:config',{detail:window.__mlCfg}));
+ if(typeof renderStep==='function'&&state.step===2)renderStep()}
+$('#gMinus').addEventListener('click',()=>{S.guests=Math.max(MIN,S.guests-1);sync(true)});$('#gPlus').addEventListener('click',()=>{S.guests=Math.min(MAX,S.guests+1);sync(true)});
+$('#addRows').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)S.add[k]=1;else delete S.add[k];sync(true)});
+$$('input[name=ground]').forEach(r=>r.addEventListener('change',()=>{S.ground=r.value;sync(true)}));
+$('#neonText').addEventListener('input',e=>{S.neon=e.target.value.replace(/[<>&]/g,'').slice(0,14)||'Yes';sync(true)});
+const PACK={meadow:{table:1,cushions:1,florals:1},golden:{table:1,cushions:1,florals:1,grazing:1,parasol:1},proposal:{table:1,cushions:1,florals:1,grazing:1,parasol:1,neon:1,photo:1}};
+function applyPack(k){S.add={...PACK[k]};S.guests=2;$$('#addRows input').forEach(i=>i.checked=!!S.add[i.dataset.k]);sync(true)}
+
+/* ---------- booking flow ---------- */
+const OCC=['Date or anniversary','Proposal','Birthday','Bridal or baby shower','Just because'];
+const SPOTS=['Balmoral Beach','Bronte Park','Centennial Park','Observatory Hill','Shelly Beach','Mrs Macquaries Point','Robertson Park'],BEACH=[0,4];
+const state={step:0,occ:OCC[0],spot:0,day:null,time:null,name:'',email:'',notes:''};
+const stepEl=$('#step'),progEl=$$('#prog li');
+const DAYS=(function(){const out=[],d=new Date(),dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];for(let i=4;out.length<8;i++){const x=new Date(d);x.setDate(d.getDate()+i);out.push({k:x.toDateString(),dn:dn[x.getDay()],n:x.getDate(),label:dn[x.getDay()]+' '+x.getDate()+' '+mo[x.getMonth()],full:out.length===2||out.length===5,ss:SUNSET[x.getMonth()]})}return out})();
+function times(d){return [['10:30 am','Morning'],['1:00 pm','Long lunch'],[fmt(Math.round((d.ss-105)/5)*5),'Golden hour'],[fmt(Math.round((d.ss-165)/5)*5),'Late afternoon']]}
+const taken=(di,ti)=>(di*3+ti*5)%7===0;
+function fnav(back,next){return '<div class="fnav">'+(back?'<button type="button" class="back" data-go="back">Back</button>':'<span></span>')+'<button type="button" class="btn fill" data-go="next">'+next+' <i>→</i></button></div>'}
+function renderStep(){
+ progEl.forEach((li,i)=>li.classList.toggle('on',i<=Math.min(state.step,3)));const s=state.step;let h='';
+ if(s===0){h='<h3>What is the occasion?</h3><div class="chips" role="radiogroup" aria-label="Occasion">'+OCC.map((o,i)=>'<label class="chip"><input type="radio" name="occ" id="occ-'+i+'" value="'+o+'"'+(state.occ===o?' checked':'')+'><span>'+o+'</span></label>').join('')+'</div>'+
+  '<div class="field"><label for="bkSpot">Where would you like it?</label><select class="inp" id="bkSpot">'+SPOTS.map((p,i)=>'<option value="'+i+'"'+(state.spot===i?' selected':'')+'>'+p+'</option>').join('')+'<option value="-1"'+(state.spot===-1?' selected':'')+'>Somewhere else, I will tell you</option></select></div>'+fnav(null,'Pick a date')}
+ else if(s===1){const di=DAYS.findIndex(d=>d.k===state.day);h='<h3>When suits you?</h3><p class="sub">Day <span class="sample">sample availability</span></p><div class="days">'+DAYS.map((d,i)=>'<button type="button" class="slot'+(state.day===d.k?' on':'')+'" data-day="'+i+'"'+(d.full?' disabled aria-label="'+d.label+', fully booked"':'')+'><small>'+d.dn+'</small>'+d.n+'</button>').join('')+'</div>'+
+  (di>=0?'<p class="sub">Start time on '+DAYS[di].label+'</p><div class="times">'+times(DAYS[di]).map((t,i)=>'<button type="button" class="slot'+(state.time===t[0]?' on':'')+'" data-time="'+t[0]+'"'+(taken(di,i)?' disabled aria-label="'+t[0]+', taken"':'')+'><small>'+t[1]+'</small>'+t[0]+'</button>').join('')+'</div><p class="note">Golden hour starts 1 hour 45 minutes before sunset, which is about '+fmt(DAYS[di].ss)+' that day.</p>':'')+'<span class="err" id="eTime" role="alert"></span>'+fnav(1,'Your picnic')}
+ else if(s===2){const names=addNames();h='<h3>Your picnic</h3><div class="pic"><p><b>For '+S.guests+', '+(S.ground==='beach'?'on the sand':'on the grass')+'</b>'+(names.length?esc(names.join(', '))+(S.add.neon?' (“'+esc(S.neon)+'”)':''):'Blanket and place settings only')+'</p><div class="stepper"><button type="button" data-g="-1" aria-label="One guest fewer"'+(S.guests<=MIN?' disabled':'')+'>−</button><output>'+S.guests+'</output><button type="button" data-g="1" aria-label="One guest more"'+(S.guests>=MAX?' disabled':'')+'>+</button></div></div>'+
+  '<div class="total"><span>Estimate</span><b>'+money(total())+'</b></div><p class="note">Deposit today would be '+money(total()*.3)+'. <a class="link" href="#set" style="min-height:0;border-bottom-width:1px">Change the layout</a></p>'+fnav(1,'Your details')}
+ else if(s===3){h='<h3>Who should we reply to?</h3><div class="two"><div class="field"><label for="bkName">Name</label><input class="inp" id="bkName" autocomplete="name" value="'+esc(state.name)+'"><span class="err" id="eName" role="alert"></span></div><div class="field"><label for="bkEmail">Email</label><input class="inp" id="bkEmail" type="email" autocomplete="email" inputmode="email" value="'+esc(state.email)+'"><span class="err" id="eEmail" role="alert"></span></div></div>'+
+  '<div class="field"><label for="bkNotes">Anything we should know? (optional)</label><input class="inp" id="bkNotes" value="'+esc(state.notes)+'" placeholder="Allergies, a surprise, a favourite flower"></div>'+fnav(1,'Review')}
+ else if(s===4){const d=DAYS.find(d=>d.k===state.day);h='<h3>Does this look right?</h3><dl class="review"><dt>Occasion</dt><dd>'+esc(state.occ)+'</dd><dt>Spot</dt><dd>'+(state.spot<0?'To be agreed':SPOTS[state.spot])+'</dd><dt>When</dt><dd>'+d.label+', '+state.time+'</dd><dt>Picnic</dt><dd>For '+S.guests+(addNames().length?': '+esc(addNames().join(', ')):'')+'</dd><dt>Reply to</dt><dd>'+esc(state.name)+', '+esc(state.email)+'</dd>'+(state.notes?'<dt>Notes</dt><dd>'+esc(state.notes)+'</dd>':'')+'<dt>Estimate</dt><dd>'+money(total())+'</dd><dt>Deposit (30%)</dt><dd>'+money(total()*.3)+'</dd></dl><p class="note">If it rains we move your date free of charge. Free reschedule up to 48 hours before.</p>'+fnav(1,'Send request')}
+ else{const d=DAYS.find(d=>d.k===state.day);h='<p class="eyebrow">Demo complete</p><h3 style="margin-top:20px">That is everything we would need, '+esc(state.name.split(' ')[0])+'.</h3><p class="demo"><b>This is a demo site.</b> Nothing was sent, no date was held and no payment was taken.</p><p style="color:var(--mut)">On a live site you would now get a confirmation for '+d.label+' at '+state.time+(state.spot<0?'':' at '+SPOTS[state.spot])+', with a link to pay the '+money(total()*.3)+' deposit.</p><div class="fnav"><button type="button" class="btn" data-go="restart">Start again</button></div>'}
+ stepEl.innerHTML=h}
+stepEl.addEventListener('change',e=>{if(e.target.name==='occ')state.occ=e.target.value;if(e.target.id==='bkSpot'){state.spot=+e.target.value;if(state.spot>=0){S.ground=BEACH.includes(state.spot)?'beach':'park';$('#g-'+S.ground).checked=true;sync(true)}}});
+stepEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.day){state.day=DAYS[+b.dataset.day].k;state.time=null;renderStep();return}
+ if(b.dataset.time){state.time=b.dataset.time;renderStep();return}
+ if(b.dataset.g){S.guests=clamp(S.guests+ +b.dataset.g,MIN,MAX);sync(true);return}
+ const go=b.dataset.go;if(!go)return;
+ if(go==='back'){state.step--;renderStep();return}
+ if(go==='restart'){Object.assign(state,{step:0,day:null,time:null,name:'',email:'',notes:''});renderStep();return}
+ if(state.step===1&&!(state.day&&state.time)){$('#eTime').textContent=state.day?'Choose a start time to continue.':'Choose a day, then a start time.';return}
+ if(state.step===3){state.name=$('#bkName').value.trim();state.email=$('#bkEmail').value.trim();state.notes=$('#bkNotes').value.trim();let ok=true;
+  $('#eName').textContent=state.name?'':(ok=false,'Please add your name.');$('#eEmail').textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email)?'':(ok=false,'That email does not look right. Check for a missing @ or dot.');if(!ok)return}
+ state.step++;renderStep();$('#flow').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})});
+$$('[data-pick]').forEach(b=>b.addEventListener('click',()=>{applyPack(b.dataset.pick);if(b.dataset.pick==='proposal')state.occ='Proposal';state.step=0;renderStep()}));
+sync(false);renderStep();
+/* copy handle */
+$('#copyBtn').addEventListener('click',()=>{const b=$('#copyBtn'),t=$('#handle').textContent,ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy handle',1600)};
+ function sel(){const r=document.createRange();r.selectNodeContents($('#handle'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}
+ try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
+})();
+</script>
+<script type="module" src="assets/app3d.js"></script>
+</body>
+</html>
