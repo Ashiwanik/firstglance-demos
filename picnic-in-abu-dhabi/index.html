@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Picnic in Abu Dhabi · Picnics, art picnics and celebrations</title>
+<meta name="description" content="Styled picnics, sunset art picnics, gender reveals and celebrations across Abu Dhabi. From AED 800 for 8 guests.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<div class="ml-unfold" aria-hidden="true"><div class="ml-sunrise"></div><div class="ml-cloth"><i></i><i></i><i></i><i></i></div><div class="ml-name">Picnic</div><small class="ml-sub">in Abu Dhabi · بيكنك في أبوظبي</small><svg class="ml-ibird" viewBox="0 0 60 30"><path d="M2 18 Q16 4 30 16 Q44 4 58 18" fill="none" stroke="#27301F" stroke-width="3" stroke-linecap="round"/></svg></div>
+<button type="button" class="ml-bird" id="mlBird" aria-label="A meadowlark. Tap to hear it sing."><svg viewBox="0 0 64 40"><g class="w1"><path d="M30 20 Q18 2 2 8 Q16 14 26 22Z" fill="#5C7848"/></g><ellipse cx="34" cy="23" rx="14" ry="8" fill="#8C6A3E"/><path d="M34 27 Q40 31 46 26 Q42 23 34 24Z" fill="#F1CF74"/><circle cx="45" cy="19" r="6" fill="#8C6A3E"/><circle cx="47" cy="18" r="1.4" fill="#141D17"/><path d="M50.5 19 L58 20.5 L50.5 21.5Z" fill="#E9B44C"/><path d="M21 22 L8 26 L20 26Z" fill="#6E5330"/><g class="w2"><path d="M32 21 Q26 0 10 2 Q22 12 30 24Z" fill="#7A9862"/></g></svg></button>
+<canvas class="ml-seeds" id="mlSeeds" aria-hidden="true"></canvas>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&family=Tajawal:wght@400;500;700&family=Amiri:ital@0;1&display=swap">
+<script>
+/* Picnic in Abu Dhabi: exact Abu Dhabi sunset for today (NOAA approximation), minutes after local midnight */
+window.mlSunset=function(d){d=d||new Date();try{
+ const p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Dubai',year:'numeric',month:'numeric',day:'numeric',timeZoneName:'shortOffset'}).formatToParts(d),g=k=>(p.find(x=>x.type===k)||{}).value;
+ const Y=+g('year'),Mo=+g('month'),D=+g('day'),off=(g('timeZoneName')||'GMT+4').match(/([+-]\d+)(?::(\d+))?/),offm=off?(+off[1])*60+(off[2]?(+off[1]<0?-1:1)*+off[2]:0):240;
+ const n=Math.round((Date.UTC(Y,Mo-1,D)-Date.UTC(Y,0,0))/864e5),G=2*Math.PI/365*(n-1),r=Math.PI/180;
+ const eq=229.18*(.000075+.001868*Math.cos(G)-.032077*Math.sin(G)-.014615*Math.cos(2*G)-.040849*Math.sin(2*G));
+ const de=.006918-.399912*Math.cos(G)+.070257*Math.sin(G)-.006758*Math.cos(2*G)+.000907*Math.sin(2*G)-.002697*Math.cos(3*G)+.00148*Math.sin(3*G);
+ const lat=24.4539*r,lon=54.3773,ha=Math.acos(Math.cos(90.833*r)/(Math.cos(lat)*Math.cos(de))-Math.tan(lat)*Math.tan(de))/r;
+ return Math.round(720-4*(lon-ha)-eq+offm)}catch(e){return null}};
+try{if(!sessionStorage.getItem('mlIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('ml-intro');sessionStorage.setItem('mlIntro','1')}}catch(e){}
+</script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+<style>
+/* Layout concept: a sun-bleached lookbook. One huge serif line per section on linen, a clay-model picnic you can turn, and a single strip of light control that tints the page. */
+:root{
+  color-scheme:light;
+  --linen:#F6F2E7; --linen2:#EEE8D8; --ink:#27301F; --mut:#5E6853; --moss:#5C7848; --sage:#A3B790; --sage-t:#E2E8D6;
+  --butter:#F1CF74; --butter-hi:#F8E4A8; --dusk:#141D17; --dusk2:#1E2A22; --on-dusk:#EFE9DA; --on-dusk-mut:#A9B3A2; --line:rgba(39,48,31,.16); --line-d:rgba(239,233,218,.16);
+  --serif:"Instrument Serif","Cormorant Garamond",Georgia,"Times New Roman",serif; --sans:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --gut:max(16px,env(safe-area-inset-left,0px)); --gutr:max(16px,env(safe-area-inset-right,0px)); --pad:clamp(84px,12vw,176px);
+  --sky:#F7E3B4; --sunc:rgba(255,206,120,.75); --sunx:74%; --suny:30%;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--linen);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--linen)}
+::selection{background:var(--butter);color:var(--ink)}
+img,video{display:block}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.018em;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(3.1rem,7.4vw,7.4rem);line-height:.95;letter-spacing:-.028em}
+h2{font-size:clamp(2.5rem,5.4vw,5.2rem)}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--moss)}
+.dk h2 em,.dk h3 em{color:var(--butter)}
+.wrap{max-width:1380px;margin:0 auto;padding-left:max(clamp(16px,5vw,72px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,5vw,72px),env(safe-area-inset-right,0px))}
+.eyebrow{font:600 11.5px/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 1px rgba(39,48,31,.25)}
+.dk .eyebrow{color:var(--on-dusk-mut)}
+.lede{font-size:clamp(1.02rem,1.25vw,1.2rem);color:var(--mut);max-width:34em}
+.dk .lede{color:var(--on-dusk-mut)}
+:focus-visible{outline:2px solid var(--moss);outline-offset:3px;border-radius:4px}
+.dk :focus-visible{outline-color:var(--butter)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 28px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 15px var(--sans);text-decoration:none;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,box-shadow .35s}
+.btn i{font-style:normal;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -16px rgba(39,48,31,.55)}.btn:hover i{transform:translateX(5px)}.btn:active{transform:none}
+.btn.fill{background:var(--ink);color:var(--linen)}
+.btn.sun{background:var(--butter);border-color:var(--butter)}
+.dk .btn{border-color:var(--on-dusk);color:var(--on-dusk)}.dk .btn.sun{color:var(--ink);border-color:var(--butter)}
+.link{font:600 15px var(--sans);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px;min-height:44px;display:inline-flex;align-items:center}
+.sample{font:600 9.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);opacity:.75;white-space:nowrap}
+.dk .sample{color:var(--on-dusk-mut)}
+.rv{transition:opacity .9s,transform 1.1s cubic-bezier(.16,1,.3,1)}.rv.pre{opacity:0;transform:translateY(34px)}
+.sec{padding-block:var(--pad)}
+
+/* nav */
+.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;transition:background .4s,color .4s,box-shadow .4s;color:var(--ink)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:74px}
+.nav.solid{background:rgba(246,242,231,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav.dark{color:var(--on-dusk);background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.logo{font:italic 400 30px/1 var(--serif);text-decoration:none;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;min-height:44px}
+.logo svg{width:22px;height:22px}
+.nav ul{display:flex;gap:34px}.nav ul a{font:500 14px var(--sans);text-decoration:none;opacity:.8;padding:12px 0}.nav ul a:hover{opacity:1}
+.nav .btn{min-height:44px;padding:0 20px;font-size:14px;border-color:currentColor;color:inherit}
+@media(max-width:900px){.nav ul{display:none}.nav .wrap{height:62px}.logo{font-size:26px}}
+
+/* hero */
+.hero{position:relative;padding-top:calc(74px + env(safe-area-inset-top,0px));background:radial-gradient(90% 38% at 70% 100%,rgba(150,200,110,.55),rgba(150,200,110,0) 72%),radial-gradient(60% 30% at 10% 96%,rgba(190,222,150,.5),rgba(190,222,150,0) 70%),linear-gradient(180deg,var(--sky) 0%,color-mix(in srgb,var(--sky) 45%,#F4FAF6) 52%,#E6F2D8 84%,#DCEDC8 100%);overflow:hidden}
+.hero::before{content:"";position:absolute;left:var(--sunx);top:var(--suny);width:min(60vw,820px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,var(--sunc),rgba(255,255,255,0) 70%);pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center;min-height:min(86vh,860px)}
+.htext{grid-column:1/7;grid-row:1;padding-block:48px 24px;position:relative;z-index:2}
+.htext h1{margin:26px 0 30px}
+.htext .cta{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:36px}
+.stage3d{position:relative}
+.stage3d canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity 1s}
+.stage3d canvas.grabbing{cursor:grabbing}
+.stage3d .still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 1s}
+.stage3d.live canvas{opacity:1}#heroStage canvas,#heroStage .still{filter:saturate(1.15) contrast(1.04)}#heroStage .tag.l{visibility:hidden}.hero .htext{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.75);border-radius:28px;padding:clamp(22px,3vw,40px);margin-block:28px 20px;box-shadow:0 24px 60px -34px rgba(52,96,60,.4)}.stage3d.live .still{opacity:0}
+#heroStage{grid-column:6/13;grid-row:1;height:min(74vh,720px);margin-right:-4vw}
+#heroStage::before{content:"";position:absolute;left:14%;right:14%;bottom:10%;height:10%;background:radial-gradient(closest-side,rgba(39,48,31,.3),rgba(39,48,31,0));filter:blur(10px)}
+.tag{position:absolute;left:0;top:0;opacity:0;transition:opacity .6s;pointer-events:none;z-index:3}
+.tag i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px rgba(246,242,231,.6)}
+.tag span{text-shadow:0 0 6px var(--linen),0 0 12px var(--linen);position:absolute;left:18px;bottom:16px;white-space:nowrap;font:500 12.5px/1.35 var(--sans);color:var(--ink);padding-left:46px}
+.tag span::before{content:"";position:absolute;left:-18px;bottom:-16px;width:60px;height:1px;background:var(--ink);transform-origin:0 100%;transform:rotate(-28deg);opacity:.55}
+.tag small{display:block;font-size:11px;color:var(--mut)}
+.tag.l span{left:auto;right:18px;padding-left:0;padding-right:46px;text-align:right}.tag.l span::before{left:auto;right:-18px;transform-origin:100% 100%;transform:rotate(28deg)}
+.draghint{position:absolute;right:12%;bottom:2%;font:600 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+/* light strip */
+.light{position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(220px,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,64px);align-items:center;border-top:1px solid var(--line);padding-block:26px 34px}
+.light .now{display:flex;align-items:baseline;gap:16px}.light .now b{font:400 clamp(2.2rem,3.6vw,3.3rem)/1 var(--serif);font-variant-numeric:tabular-nums;min-width:4.6em}
+.light label{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.dial{position:relative;padding-top:6px}
+.dial .ticks{display:flex;justify-content:space-between;font:500 12px var(--sans);color:var(--mut);margin-top:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#b9cbd6,#f1cf74 62%,#e08a5c 86%,#6c6aa0)}
+input[type=range]::-moz-range-track{height:2px;background:linear-gradient(90deg,#b9cbd6,#f1cf74 62%,#e08a5c 86%,#6c6aa0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--butter);border:1px solid var(--ink);margin-top:-14px;box-shadow:0 0 0 7px rgba(241,207,116,.3)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--butter);border:1px solid var(--ink);box-shadow:0 0 0 7px rgba(241,207,116,.3)}
+.light .tip{font-size:15.5px;color:var(--mut);max-width:30em;min-height:3.2em}
+.proof{display:flex;gap:clamp(24px,4vw,56px);margin-top:44px;flex-wrap:wrap}
+.proof div{font-size:13px;color:var(--mut);line-height:1.35}.proof b{display:block;font:400 30px/1 var(--serif);color:var(--ink);margin-bottom:6px}
+@media(max-width:900px){.hgrid{display:block;min-height:0}.htext{padding-block:34px 0}.htext h1{margin:20px 0 22px}#heroStage{height:min(92vw,430px);margin:6px -4vw 0}.tag,.draghint{display:none}
+ .light{grid-template-columns:1fr;gap:10px;padding-block:20px 30px}.light .tip{min-height:4.8em}.proof{margin-top:30px;gap:22px}.proof b{font-size:26px}}
+
+/* film */
+.film{position:relative;height:290vh;background:var(--linen)}
+.film .fs{position:sticky;top:0;height:100vh;overflow:hidden;background:#000;isolation:isolate}
+.film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .knock{position:absolute;inset:0;background:#fff;mix-blend-mode:screen;display:grid;place-items:center;will-change:opacity}
+.film .knock span{font:italic 400 min(31vw,60vh)/1 var(--serif);letter-spacing:-.04em;color:#000;white-space:nowrap;transform-origin:39.2% 46%;will-change:transform;padding:0 .08em .12em}
+.film .wash{position:absolute;inset:0;background:var(--linen);mix-blend-mode:multiply;pointer-events:none}
+.film .shade{position:absolute;inset:0;background:linear-gradient(rgba(20,29,23,0) 35%,rgba(20,29,23,.72));opacity:0}
+.film .fcap{position:absolute;left:0;right:0;bottom:11vh;color:#fff;opacity:0;transform:translateY(30px);transition:opacity .7s,transform 1s cubic-bezier(.16,1,.3,1)}
+.film .fcap.on{opacity:1;transform:none}
+.film .fcap h2{font-size:clamp(2.7rem,6.4vw,6rem);max-width:12em}.film .fcap h2 em{color:var(--butter-hi)}
+.film .fcap p{max-width:31em;margin-top:18px;font-size:18px;color:rgba(255,255,255,.88)}
+.film .hint{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font:600 10.5px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+
+/* pinned gallery */
+.tables{position:relative;height:440vh;background:var(--linen)}
+.tables .ss{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:74px}
+.tables .head{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:0 max(clamp(16px,5vw,72px),env(safe-area-inset-left,0px));margin-bottom:4.5vh}
+.tables .head h2{margin-top:18px;font-size:clamp(2.3rem,4.6vw,4.4rem)}
+.count{font:400 14px var(--sans);color:var(--mut);white-space:nowrap}.count b{font:400 50px/1 var(--serif);color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
+.track{display:flex;align-items:flex-start;gap:2.6vw;padding:0 max(clamp(16px,5vw,72px),env(safe-area-inset-left,0px));will-change:transform}
+.card{flex:none;width:min(31vw,470px);position:relative}
+.card:nth-child(even){margin-top:5.5vh}.card.wide{width:min(46vw,700px)}
+.card .ph{height:50vh;border-radius:999px 999px 6px 6px;overflow:hidden;position:relative;background:var(--linen2)}
+.card.wide .ph{border-radius:6px}
+.card .ph img{position:absolute;left:-9%;top:0;width:118%;max-width:none;height:100%;object-fit:cover;will-change:transform}
+.card .no{position:absolute;top:-.36em;left:-.06em;font:italic 400 clamp(70px,8vw,120px)/1 var(--serif);color:transparent;-webkit-text-stroke:1.1px var(--moss);z-index:2;pointer-events:none}
+.card h3{font-size:clamp(1.5rem,2.2vw,2.1rem);margin:20px 0 6px}.card p{color:var(--mut);font-size:15px;max-width:28em}
+.card.cta .ph{background:var(--butter);display:grid;place-items:center;text-align:center;padding:24px}
+.card.cta h3{font-size:clamp(2.2rem,3.6vw,3.4rem);margin:0 0 26px}.card.cta h3 em{color:var(--ink)}
+.sbar{margin:4.5vh max(clamp(16px,5vw,72px),env(safe-area-inset-left,0px)) 0;height:1px;background:var(--line);position:relative}.sbar i{position:absolute;left:0;top:-1px;height:3px;background:var(--ink);width:0}
+.stock{margin:14px max(clamp(16px,5vw,72px),env(safe-area-inset-left,0px)) 0;font-size:12px;color:var(--mut)}
+@media(max-width:900px){.tables{height:auto}.tables .ss{position:relative;height:auto;padding:var(--pad) 0 64px}.count{display:none}.tables .head{margin-bottom:26px}
+ .track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-top:34px;padding-bottom:12px;gap:16px;scrollbar-width:none;padding-left:var(--gut);padding-right:var(--gutr)}.track::-webkit-scrollbar{display:none}
+ .card,.card.wide{width:78vw;scroll-snap-align:center;margin-top:0!important}.card .ph{height:52vh}.card .ph img{left:0;width:100%;transform:none!important}.sbar{display:none}.tables .head,.stock{padding:0;margin-left:var(--gut);margin-right:var(--gutr)}}
+
+/* configurator */
+.cfg{background:var(--sage-t)}
+.cfg .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,84px);align-items:start;margin-top:clamp(40px,6vw,84px)}
+.cfg .intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,84px);align-items:end}
+.cfg .intro h2{margin-top:22px}
+#cfgStage{height:min(72vh,680px);border-radius:28px;background:radial-gradient(70% 60% at 50% 38%,#f4f2df 0%,#d5dfc6 100%);position:sticky;top:96px;overflow:hidden}
+#cfgStage .gtoggle{position:absolute;left:18px;bottom:18px;z-index:3;display:flex;background:rgba(246,242,231,.86);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.gtoggle label{cursor:pointer}.gtoggle input{position:absolute;opacity:0}.gtoggle span{display:block;padding:11px 20px;border-radius:999px;font:600 13px var(--sans);min-width:44px;text-align:center}
+.gtoggle input:checked+span{background:var(--ink);color:var(--linen)}.gtoggle input:focus-visible+span{outline:2px solid var(--moss);outline-offset:2px}
+#cfgStage .cap{position:absolute;right:20px;bottom:24px;font:600 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.opts .row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.opts .row:last-of-type{border-bottom:1px solid var(--line)}
+.opts .row b{font:400 24px/1.1 var(--serif);display:block}.opts .row small{font-size:13.5px;color:var(--mut)}
+.opts .pr{font:500 14px var(--sans);color:var(--mut);white-space:nowrap;margin-left:auto}
+.sw{position:relative;flex:none;width:52px;height:44px;cursor:pointer;display:grid;place-items:center}
+.sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.sw i{width:50px;height:28px;border-radius:999px;border:1px solid var(--ink);position:relative;transition:background .25s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:transform .3s cubic-bezier(.2,.8,.2,1),background .25s}
+.sw input:checked+i{background:var(--ink)}.sw input:checked+i::after{transform:translateX(22px);background:var(--butter)}
+.sw input:focus-visible+i{outline:2px solid var(--moss);outline-offset:3px}
+.stepper{display:flex;align-items:center;gap:6px}.stepper button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:transparent;font:400 22px/1 var(--sans);color:var(--ink);cursor:pointer}
+.stepper button:hover{background:var(--ink);color:var(--linen)}.stepper button:disabled{opacity:.3;pointer-events:none}.stepper output{font:400 34px/1 var(--serif);min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
+.neonrow{padding:0 0 16px}.neonrow label{font-size:13px;color:var(--mut);display:block;margin-bottom:6px}
+.inp{width:100%;min-height:50px;border:0;border-bottom:1px solid var(--ink);background:transparent;font:400 17px var(--sans);color:var(--ink);padding:10px 0;border-radius:0}
+.inp:focus{outline:none;border-bottom-width:2px;border-color:var(--moss)}
+.quote{margin-top:30px}.quote dl{display:grid;grid-template-columns:1fr auto;gap:7px 16px;font-size:14.5px;color:var(--mut)}.quote dd{text-align:right;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;align-items:end;margin:22px 0 8px;padding-top:20px;border-top:1px solid var(--ink)}.total span{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.total b{font:400 clamp(3rem,5vw,4.4rem)/.9 var(--serif);font-variant-numeric:tabular-nums}
+.quote .fine{font-size:13px;color:var(--mut);margin-bottom:24px}
+@media(max-width:900px){.cfg .grid,.cfg .intro{grid-template-columns:1fr}#cfgStage{height:min(68vw,300px);top:calc(62px + env(safe-area-inset-top,0px));z-index:5;border-radius:20px}#cfgStage .cap{display:none}}
+
+/* dusk */
+.dk{background:var(--dusk);color:var(--on-dusk)}
+.dusk{position:relative;height:300vh}
+.dusk .ds{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(60% 55% at 66% 58%,#2b3a33 0%,var(--dusk) 70%)}
+.dusk .wrap{height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center}
+.dusk h2{margin:22px 0 40px}
+.dsteps{position:relative;min-height:150px}.dsteps li{position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1)}
+.dsteps li.on{opacity:1;transform:none}.dsteps b{font:italic 400 30px/1.1 var(--serif);display:block;margin-bottom:10px;color:var(--butter)}.dsteps p{color:var(--on-dusk-mut);max-width:26em}
+.dclock{margin-top:34px;display:flex;align-items:baseline;gap:14px;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--on-dusk-mut)}.dclock b{font:400 54px/1 var(--serif);letter-spacing:0;color:var(--on-dusk);font-variant-numeric:tabular-nums;text-transform:none}
+#duskStage{height:min(80vh,740px)}#duskStage canvas{cursor:default}
+.prop{padding-block:clamp(40px,7vw,110px) var(--pad)}
+.prop .cols{display:grid;grid-template-columns:5fr 3fr 4fr;gap:clamp(16px,2.4vw,36px);align-items:end}
+.prop figure{overflow:hidden;border-radius:6px}.prop img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.prop .a{aspect-ratio:5/4}.prop .b{aspect-ratio:3/4.4;border-radius:999px 999px 6px 6px}.prop .c{aspect-ratio:4/5}
+.prop .txt{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,84px);margin-top:clamp(40px,6vw,84px);align-items:start}
+.prop .txt p{color:var(--on-dusk-mut)}.prop .txt p+p{margin-top:16px}.prop .txt .btn{margin-top:30px}
+@media(max-width:900px){.dusk .wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:92px;gap:0}.dusk h2{margin:14px 0 20px}.dsteps{min-height:132px}.dsteps b{font-size:24px}.dclock{margin-top:8px}.dclock b{font-size:38px}#duskStage{height:44vh}
+ .prop .cols{grid-template-columns:1fr 1fr}.prop .a{grid-column:1/3}.prop .txt{grid-template-columns:1fr}}
+
+/* packages */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(44px,6vw,90px);border-top:1px solid var(--ink)}
+.pack{padding:38px clamp(18px,2.6vw,44px) 44px;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.pack:first-child{border-left:0;padding-left:0}
+.pack.mid{background:var(--butter);border-left:0;margin-top:-28px;padding-top:66px;border-radius:0 0 999px 999px/0 0 80px 80px;position:relative}
+.pack .flag{position:absolute;top:24px;left:clamp(18px,2.6vw,44px);font:600 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.pack h3{font-size:clamp(1.9rem,2.8vw,2.6rem)}
+.pack .price{font:400 clamp(3.6rem,6vw,5.6rem)/.9 var(--serif);margin:26px 0 6px;font-variant-numeric:tabular-nums}.pack .per{font-size:13.5px;color:var(--mut)}.pack.mid .per,.pack.mid li{color:#4b4a2c}
+.pack ul{margin:26px 0 34px;display:grid;gap:11px;font-size:15px;color:var(--mut)}.pack li{padding-left:20px;position:relative}.pack li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:1px;background:currentColor}
+.pack .btn{margin-top:auto;align-self:flex-start}
+.packhead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,84px);align-items:end}.packhead h2{margin-top:22px}
+@media(max-width:900px){.packs{grid-template-columns:1fr;border-top:0}.pack,.pack:first-child{border-left:0;border-top:1px solid var(--line);padding:34px 0 38px}.pack.mid{margin:0;padding:62px 22px 54px;border-radius:0 0 40px 40px}.pack.mid .flag{left:22px}.packhead{grid-template-columns:1fr}}
+
+/* how + spots */
+.how{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,6vw,110px);align-items:center}
+.how figure{border-radius:6px 6px 999px 999px/6px 6px 46% 46%;overflow:hidden;aspect-ratio:4/5}.how img{width:100%;height:100%;object-fit:cover}
+.how h2{margin:22px 0 44px}
+.steps{counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:8px;padding:22px 0;border-top:1px solid var(--line)}
+.steps li::before{content:"0" counter(s);font:italic 400 28px/1 var(--serif);color:var(--moss)}
+.steps b{font:400 25px/1.1 var(--serif);display:block;margin-bottom:6px}.steps p{color:var(--mut);font-size:15.5px}
+.spots{margin-top:var(--pad);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,84px)}
+.spots h3{font-size:clamp(2rem,3.4vw,3.2rem);margin-top:22px}
+.spots ul{columns:2;column-gap:clamp(24px,4vw,64px)}.spots li{break-inside:avoid;display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line);font:400 24px/1.15 var(--serif)}
+.spots li small{font:400 13px var(--sans);color:var(--mut);text-align:right}
+.spots .fine{font-size:14px;color:var(--mut);margin-top:20px}
+@media(max-width:900px){.how,.spots{grid-template-columns:1fr}.spots ul{columns:1}.how figure{aspect-ratio:1}}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,6vw,110px);align-items:start}
+.revs blockquote{margin:0}.revs .big p{font:400 clamp(1.8rem,3.4vw,3.2rem)/1.08 var(--serif);letter-spacing:-.012em;text-wrap:balance}
+.revs footer,.revs cite{display:block;margin-top:18px;font:500 13.5px var(--sans);font-style:normal;color:var(--mut);background:none;padding:0}
+.revs .side{display:grid;gap:34px}.revs .side p{font:400 22px/1.25 var(--serif)}
+.rate{display:flex;align-items:baseline;gap:14px;margin-bottom:44px}.rate b{font:400 64px/1 var(--serif)}.rate span{font-size:13.5px;color:var(--mut)}
+@media(max-width:900px){.revs{grid-template-columns:1fr}}
+
+/* booking */
+.book{background:var(--sage-t)}
+.book .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,110px);align-items:start}
+.book h2{margin:22px 0 26px}
+.assure{margin-top:34px;display:grid;gap:0}.assure li{padding:16px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}.assure b{color:var(--ink);font-weight:600;display:block}
+.flow{background:var(--linen);border-radius:28px;padding:clamp(24px,3.6vw,52px)}
+.prog{display:flex;gap:8px;margin-bottom:34px}.prog li{flex:1;font:600 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);opacity:.5;padding-top:12px;border-top:2px solid var(--line);transition:opacity .3s,border-color .3s}
+.prog li.on{opacity:1;border-color:var(--ink)}
+.flow h3{font-size:clamp(1.9rem,2.8vw,2.5rem);margin-bottom:22px}
+.flow .sub{font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:24px 0 12px;display:flex;gap:12px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip,.gtoggle label{position:relative}.chip input{position:absolute;opacity:0}.chip span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font:500 14.5px var(--sans);cursor:pointer;transition:background .2s,border-color .2s}
+.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--linen)}.chip input:focus-visible+span{outline:2px solid var(--moss);outline-offset:2px}.chip span:hover{border-color:var(--ink)}
+select.inp{appearance:none;-webkit-appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2327301F' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 4px center;padding-right:28px}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{min-height:58px;border:1px solid var(--line);border-radius:14px;background:transparent;font:500 15px var(--sans);color:var(--ink);cursor:pointer;padding:8px;line-height:1.25}
+.slot small{display:block;font-size:11.5px;color:var(--mut);font-weight:400}.slot:hover{border-color:var(--ink)}.slot.on{background:var(--ink);color:var(--linen);border-color:var(--ink)}.slot.on small{color:var(--butter)}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.field{margin-top:18px}.field label{font-size:13px;color:var(--mut);display:block}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.err{display:block;color:#9a3d22;font-size:13.5px;min-height:1.3em;margin-top:6px}
+.fnav{display:flex;justify-content:space-between;align-items:center;margin-top:34px}.back{background:none;border:0;font:600 14.5px var(--sans);color:var(--mut);cursor:pointer;min-height:44px;padding:0 6px}
+.review{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;font-size:15.5px}.review dt{color:var(--mut)}.review dd{text-align:right}
+.note{font-size:13.5px;color:var(--mut);margin-top:20px}
+.pic{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.pic p{font-size:14.5px;color:var(--mut)}.pic b{font:400 24px var(--serif);color:var(--ink);display:block}
+.demo{background:var(--butter-hi);border-radius:14px;padding:16px 18px;font-size:15px;margin:18px 0}
+@media(max-width:900px){.book .grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.times{grid-template-columns:repeat(2,1fr)}.flow{border-radius:20px;margin-left:-4px;margin-right:-4px}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,110px)}
+.faq h2{margin-top:22px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:400 clamp(1.3rem,2vw,1.7rem)/1.15 var(--serif);min-height:44px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font:300 26px/1 var(--sans);transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);padding:0 40px 24px 0;max-width:38em}
+@media(max-width:900px){.faq{grid-template-columns:1fr}}
+
+/* footer */
+footer.dk{padding-top:var(--pad);overflow:hidden}
+.endcta{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap}
+.endcta h2{font-size:clamp(2.8rem,6.6vw,6.4rem)}
+.fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:clamp(56px,8vw,120px);font-size:14.5px;color:var(--on-dusk-mut)}
+.fcols h4{font:600 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;margin:0 0 14px;color:var(--on-dusk)}
+.fcols .h{font:400 22px var(--serif);color:var(--on-dusk);user-select:all}
+.copy{margin-top:10px;background:none;border:1px solid var(--line-d);color:var(--on-dusk);border-radius:999px;min-height:44px;padding:0 16px;font:500 13px var(--sans);cursor:pointer}
+.wordmark{font:italic 400 clamp(5rem,21.5vw,25rem)/.8 var(--serif);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(239,233,218,.28);white-space:nowrap;margin:clamp(40px,6vw,90px) 0 -.06em;text-align:center;user-select:none}
+.legal{border-top:1px solid var(--line-d);padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));font-size:12.5px;color:var(--on-dusk-mut);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.fcols{grid-template-columns:1fr 1fr}.legal{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
+
+/* mobile bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;align-items:center;justify-content:space-between;gap:12px;background:rgba(246,242,231,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);
+ padding:10px var(--gutr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gut);transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.mbar.show{transform:none}.mbar b{font:400 22px/1 var(--serif);display:block}.mbar small{font-size:12px;color:var(--mut)}.mbar .btn{min-height:48px;padding:0 22px}
+@media(max-width:900px){.mbar{display:flex}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv.pre{opacity:1;transform:none}.film,.dusk{height:auto}.film .fs,.dusk .ds{position:relative;height:auto;min-height:100vh}.film .knock,.film .wash,.film .hint{display:none}.film .shade{opacity:1!important}.film .fcap{opacity:1;transform:none}
+ .dsteps{min-height:0}.dsteps li{position:relative;opacity:1;transform:none;margin-bottom:22px}.dusk .wrap{padding-block:110px 40px}.tables{height:auto}.tables .ss{position:relative;height:auto;padding:var(--pad) 0 64px}.track{overflow-x:auto;transform:none!important}.btn,.btn i{transition:none}}
+</style>
+
+<nav class="nav" id="nav" aria-label="Main"><div class="wrap">
+ <a class="logo" href="#top" aria-label="Picnic in Abu Dhabi, home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="13" r="4.2"/><path d="M12 2.5v3M4.2 6.2l2.1 2.1M19.8 6.2l-2.1 2.1M1.5 14h3M19.5 14h3M3 20h18"/></svg><span>Picnic <i>in Abu Dhabi</i></span></a>
+ <ul><li><a href="#tables" data-ar="جلساتنا">Setups</a></li><li><a href="#set" data-ar="صمّم جلستك">Set yours</a></li><li><a href="#dusk" data-ar="الغروب">Sunset</a></li><li><a href="#packages" data-ar="الباقات">Packages</a></li><li><a href="#faq" data-ar="الأسئلة">Questions</a></li></ul>
+ <div class="navr"><button type="button" class="lang" id="langBtn" aria-label="Switch language">عربي</button><a class="btn" href="#book" data-ar="احجز موعدك">Book a date</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div class="hgrid">
+  <div class="htext">
+   <p class="eyebrow" data-ar="جلسات بيكنك ورسم ومناسبات · أبوظبي">Picnics, art picnics and celebrations · Abu Dhabi</p>
+   <h1 data-ar="أنتم تجمعون الأحبة، ونحن &lt;em&gt;نجهّز الجلسة.&lt;/em&gt;">You bring your people. We lay the <em>table.</em></h1>
+   <p class="lede" data-ar="نجهّز لكم جلسة بيكنك كاملة أينما كنتم، من الكورنيش إلى حديقة منزلكم: طاولة منخفضة، وسائد، ورود طبيعية وأطباق أنيقة. تصلون وتستمتعون بساعتين بلا استعجال، ونحن نرتّب كل شيء بعدها. تبدأ من ٨٠٠ درهم لثمانية أشخاص شامل التوصيل.">We set a full picnic wherever you are, from the Corniche to your own garden: low table, cushions, fresh flowers and pretty tableware. You arrive, enjoy two unhurried hours, and we pack it all away. From AED 800 for 8 guests, delivery included.</p>
+   <div class="cta"><a class="btn fill" href="#book" data-ar="احجز موعدك &lt;i&gt;←&lt;/i&gt;">Book a date <i>→</i></a><a class="link" href="#set" data-ar="صمّم جلستك أولاً">Set your picnic first</a></div>
+   <div class="proof"><div><b>2 hrs</b>yours, unhurried</div><div><b>45 min</b>we set up before you arrive</div><div><b>4.9</b>from 120 picnics <span class="sample">sample</span></div></div>
+   <div class="ml-sun" id="mlSun" hidden><span class="ml-sunic" aria-hidden="true"></span><span><b id="mlSunT">Sunset in Abu Dhabi today</b><small id="mlSunS"></small></span></div>
+  </div>
+  <div class="stage3d" id="heroStage">
+   <img class="still" src="assets/hero-still.webp" alt="A miniature model of a styled picnic: blanket, low timber table, cushions, flowers, a basket and a parasol" width="1300" height="1126">
+   <canvas id="hero3d" tabindex="0" aria-label="3D model of a styled picnic. Drag or use the arrow keys to turn it."></canvas>
+   <div class="tag l" data-key="parasol" data-off="0.2,2.25,0"><i></i><span>Parasol<small>shade for the afternoon</small></span></div>
+   <div class="tag l" data-key="florF" data-off="0,0.3,0"><i></i><span>Fresh florals<small>picked that morning</small></span></div>
+   <div class="tag" data-key="basket" data-off="0,0.5,0"><i></i><span>The basket<small>pastries, fruit, karak</small></span></div>
+   <p class="draghint">Drag to turn</p>
+  </div>
+ </div>
+ <div class="light" id="light">
+  <div class="now"><div><label for="tod">Choose your light</label><br><b id="todOut">6:40 pm</b></div></div>
+  <div class="dial"><input type="range" id="tod" min="0" max="450" step="5" value="380" aria-describedby="todTip"><div class="ticks"><span>Midday</span><span>Golden hour</span><span>Dusk</span></div></div>
+  <p class="tip" id="todTip" aria-live="polite"></p>
+ </div>
+</div></header>
+
+<section class="film" id="film" aria-label="Film">
+ <div class="fs">
+  <img class="poster" src="assets/film-poster.webp" alt="" loading="lazy" decoding="async">
+  <video id="filmv" muted loop playsinline preload="none" poster="assets/film-poster.webp" data-hd="assets/film-hd.mp4" data-sd="assets/film-sd.mp4" aria-label="A couple on a white picnic blanket in a meadow at golden hour"></video>
+  <div class="knock" id="knock"><span id="kw">golden.</span></div>
+  <div class="wash" id="wash"></div>
+  <div class="shade" id="fshade"></div>
+  <div class="fcap" id="fcap"><div class="wrap"><h2 data-ar="أجمل جلسة في أبوظبي &lt;em&gt;بلا جدران.&lt;/em&gt;">The best table in Abu Dhabi has <em>no walls.</em></h2><p data-ar="نوقّت كل جلسة مع الضوء. ابدأوا قبل الغروب بساعة وثلاثة أرباع، وتصبح آخر نصف ساعة ذهبية من تلقاء نفسها.">We time every picnic to the light. Start an hour and three quarters before sunset and the last half hour turns gold on its own.</p></div></div>
+  <div class="hint" id="fhint">Scroll</div>
+ </div>
+</section>
+
+<section class="tables" id="tables" aria-label="Recent tables">
+ <div class="ss">
+  <div class="head"><div><p class="eyebrow" data-ar="الطابع">The look</p><h2 data-ar="ورود، شموع، &lt;em&gt;وطاولات طويلة.&lt;/em&gt;">Florals, candles and <em>long tables.</em></h2></div><div class="count"><b id="sn">01</b>/ 06</div></div>
+  <div class="track" id="track">
+   <article class="card wide"><span class="no">01</span><div class="ph"><img src="assets/g-beach.webp" alt="A low table set by the sea with poufs, cushions and pampas grass at sunset" loading="lazy" decoding="async"></div><h3>A table by the water</h3><p>Cushions, a woven rug and flowers, set 45 minutes before the sun goes.</p></article>
+   <article class="card"><span class="no">02</span><div class="ph"><img src="assets/g-low.webp" alt="A low picnic table by the water with candles, stoneware and cushions" loading="lazy" decoding="async"></div><h3>The low table</h3><p>Pretty plates, candles and floor cushions for everyone.</p></article>
+   <article class="card"><span class="no">03</span><div class="ph"><img src="assets/g-board.webp" alt="A board of melon, figs and fruit beside a straw hat and a basket of flowers" loading="lazy" decoding="async"></div><h3>The breakfast spread</h3><p>Pastries, fruit and cheese, laid out so nobody has to reach.</p></article>
+   <article class="card"><span class="no">04</span><div class="ph"><img src="assets/d-candles.webp" alt="Hands lighting candles along an outdoor table at dusk" loading="lazy" decoding="async"></div><h3>Candles at sunset</h3><p>The table glows as the light goes. The best photos happen now.</p></article>
+   <article class="card wide"><span class="no">05</span><div class="ph"><img src="assets/field.webp" alt="Friends on a picnic blanket in a park at sunset" loading="lazy" decoding="async"></div><h3>Out in the park</h3><p>Umm Al Emarat, Reem Central Park or your own garden.</p></article>
+   <article class="card cta"><span class="no">06</span><div class="ph"><div><h3>Yours is <em>next.</em></h3><a class="btn fill" href="#book">Book a date <i>→</i></a></div></div></article>
+  </div>
+  <div class="sbar"><i id="sbar"></i></div>
+  <p class="stock">Placeholder photos. Your own setups go here.</p>
+ </div>
+</section>
+
+<section class="sec cfg" id="set"><div class="wrap">
+ <div class="intro"><div><p class="eyebrow" data-ar="صمّم جلستك">Set your picnic</p><h2 class="rv" data-ar="رتّبوها &lt;em&gt;كما تتخيّلونها.&lt;/em&gt;">Lay it out the way <em>you picture it.</em></h2></div><p class="lede rv" data-ar="أضيفوا الضيوف والتفاصيل وشاهدوها على المفرش. السعر يتحدّث معكم، وتنتقل جلستكم مباشرة إلى الحجز.">Add guests and pieces and watch them land on the blanket. The price keeps up as you go, and your layout carries straight into the booking.</p></div>
+ <div class="grid">
+  <div class="stage3d" id="cfgStage">
+   <img class="still" src="assets/cfg-still.webp" alt="" width="1300" height="1126" loading="lazy" decoding="async">
+   <canvas id="cfg3d" tabindex="0" aria-label="3D preview of your picnic layout. Drag or use the arrow keys to turn it."></canvas>
+   <div class="gtoggle" role="radiogroup" aria-label="Ground"><label><input type="radio" name="ground" id="g-park" value="park" checked><span>Park</span></label><label><input type="radio" name="ground" id="g-beach" value="beach"><span>Beach</span></label></div>
+   <span class="cap">Drag to turn</span>
+  </div>
+  <div class="opts">
+   <div class="row" style="border-top:1px solid var(--ink)"><div><b>Guests</b><small>AED 100 each, four to twenty</small></div><div class="stepper"><button type="button" id="gMinus" aria-label="One guest fewer">−</button><output id="gOut" aria-live="polite">8</output><button type="button" id="gPlus" aria-label="One guest more">+</button></div></div>
+   <div id="addRows"></div>
+   <div class="neonrow" id="neonRow" hidden><label for="neonText">What should the sign say? Up to 14 letters.</label><input class="inp" id="neonText" maxlength="14" value="Mabrouk" autocomplete="off"></div>
+   <div class="quote"><dl id="qRows"></dl>
+    <div class="total"><span>Your picnic</span><b id="qTotal">AED 0</b></div>
+    <p class="fine">Includes styling, two hours on site, pack-down and delivery within Abu Dhabi city. A deposit holds the date. Add-on prices are samples.</p>
+    <a class="btn fill" href="#book" id="bookThis">Book this picnic <i>→</i></a>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="dusk dk" id="dusk" aria-label="Sunset picnics">
+ <div class="ds"><div class="wrap">
+  <div>
+   <p class="eyebrow" data-ar="الغروب">Sunset</p>
+   <h2 data-ar="عند الغروب، &lt;em&gt;نترك المكان لكم.&lt;/em&gt;">At sunset, we <em>step back.</em></h2>
+   <ol class="dsteps" id="dsteps">
+    <li class="on" data-ar="&lt;b&gt;الطاولة جاهزة&lt;/b&gt;&lt;p&gt;نجهّز المكان قبل ٤٥ دقيقة، نرسل لكم الموقع، ونغادر قبل وصول ضيوفكم.&lt;/p&gt;"><b>The table is set</b><p>We style the spot 45 minutes early, send you the location, and leave before your guests arrive.</p></li>
+    <li data-ar="&lt;b&gt;الساعة الذهبية&lt;/b&gt;&lt;p&gt;يصل ضيوفكم إلى الورود والشموع وحوامل الرسم، والبحر يتحوّل إلى ذهبي.&lt;/p&gt;"><b>Golden hour</b><p>Your guests arrive to flowers, candles and easels, with the sea turning gold.</p></li>
+    <li data-ar="&lt;b&gt;إضاءة الشموع&lt;/b&gt;&lt;p&gt;تضيء اللوحة مع غياب الشمس. أجمل الصور تُلتقط في هذه الدقائق العشر.&lt;/p&gt;"><b>Candles on</b><p>The sign lights as the sun goes. The best photos happen in these ten minutes.</p></li>
+   </ol>
+   <div class="dclock"><b id="dclock">5:10</b>pm, a sample evening</div>
+  </div>
+  <div class="stage3d" id="duskStage"><img class="still" src="assets/dusk-still.webp" alt="A miniature picnic at dusk with lit lanterns, string lights, a heart of petals and a glowing sign" width="1300" height="1126" loading="lazy" decoding="async"><canvas id="dusk3d" aria-hidden="true"></canvas></div>
+ </div></div>
+</section>
+<section class="prop dk" aria-label="Celebrations"><div class="wrap">
+ <div class="cols">
+  <figure class="a rv"><img src="assets/g-low.webp" alt="A low table by the water with candles and cushions" loading="lazy" decoding="async"></figure>
+  <figure class="b rv"><img src="assets/d-candles.webp" alt="Hands lighting candles along an outdoor table at dusk" loading="lazy" decoding="async"></figure>
+  <figure class="c rv"><img src="assets/g-board.webp" alt="A breakfast board of fruit and flowers" loading="lazy" decoding="async"></figure>
+ </div>
+ <div class="txt"><h3 class="rv" style="font-size:clamp(2rem,3.8vw,3.6rem)" data-ar="مناسباتكم، &lt;em&gt;بالألوان التي تحبونها.&lt;/em&gt;">Celebrations, <em>styled to match.</em></h3>
+  <div class="rv"><p data-ar="حفلات كشف الجنس، التخرّج، حفلات العروس، جلسات رمضان، وعربة Beloves للإكسسوارات. أخبرونا بالمناسبة ونجهّز الألوان واللوحة والطاولة لتناسبها.">Gender reveals, graduations, bridal showers, Ramadan gatherings and the Beloves charm cart. Tell us the occasion and we style the colours, the sign and the table to suit.</p><p>Gender reveal from AED 1,200 for 10 guests. Beloves cart from AED 800 for 8.</p><a class="btn sun" href="#book" data-pick="proposal" data-ar="خطّطوا لمناسبتكم &lt;i&gt;←&lt;/i&gt;">Plan a celebration <i>→</i></a></div>
+ </div>
+</div></section>
+
+<section class="sec" id="packages"><div class="wrap">
+ <div class="packhead"><div><p class="eyebrow" data-ar="الباقات">Packages</p><h2 class="rv" data-ar="ثلاث طرق &lt;em&gt;للّمة.&lt;/em&gt;">Three ways to <em>gather.</em></h2></div><p class="lede rv" data-ar="الأسعار بالدرهم الإماراتي. التجهيز والتنسيق وساعتان في المكان والترتيب بعدها مشمولة دائماً.">Prices in UAE dirhams. Setup, styling, two hours on site and pack-down are always included.</p></div>
+ <div class="packs">
+  <article class="pack rv"><h3 data-ar="البيكنك الكلاسيكي">Classic Picnic</h3><p class="price">AED 800</p><p class="per" data-ar="لثمانية أشخاص · شامل التوصيل">for 8 guests · delivery included</p><ul><li data-ar="طاولة منخفضة، وسائد أرضية ومفارش">Low table, floor cushions and linen</li><li data-ar="أطباق وكاسات ومناديل">Tableware, glasses and napkins</li><li data-ar="ورود طبيعية وشموع">Fresh florals and candles</li><li data-ar="حديقة عامة أو شاطئ أو حديقة منزلكم">Park, beach or your own garden</li></ul><a class="btn" href="#book" data-pick="meadow" data-ar="ابدأوا بالكلاسيكي">Start with Classic</a></article>
+  <article class="pack mid rv"><span class="flag">Sunset favourite</span><h3 data-ar="بيكنك الرسم">Art Picnic</h3><p class="price">AED 800</p><p class="per" data-ar="لثمانية أشخاص · التوصيل إضافي">for 8 guests · plus delivery</p><ul><li data-ar="كل ما في الباقة الكلاسيكية">Everything in the Classic</li><li data-ar="حامل لوحة وقماش وألوان لكل شخص">Easel, canvas and paints for everyone</li><li data-ar="فرش، لوحات ألوان ومرايل">Brushes, palettes and aprons</li><li data-ar="على الشاطئ أو في الحديقة، مع وقت الغروب">Beach or garden, timed to the sunset</li></ul><a class="btn fill" href="#book" data-pick="golden" data-ar="ابدأوا ببيكنك الرسم &lt;i&gt;←&lt;/i&gt;">Start with Art Picnic <i>→</i></a></article>
+  <article class="pack rv"><h3 data-ar="كشف الجنس">Gender Reveal</h3><p class="price">AED 1,200</p><p class="per" data-ar="لعشرة أشخاص · التوصيل إضافي">for 10 guests · plus delivery</p><ul><li data-ar="طاولة كاملة بألوانكم المفضلة">Full styled table in your colours</li><li data-ar="لحظة الكشف، نخطط لها معكم">The reveal moment, planned with you</li><li data-ar="ورود وشموع ولوحة">Florals, candles and a sign</li><li data-ar="الحديقة أو المجلس أو منزلكم">Garden, majlis or your home</li></ul><a class="btn" href="#book" data-pick="proposal" data-ar="ابدأوا بكشف الجنس">Start with Gender Reveal</a></article>
+ </div>
+</div></section>
+
+<section class="sec" id="how" style="padding-top:0"><div class="wrap">
+ <div class="how">
+  <figure class="rv"><img src="assets/field.webp" alt="Friends on a picnic blanket in a park at sunset" loading="lazy" decoding="async"></figure>
+  <div><p class="eyebrow" data-ar="كيف نعمل">How it works</p><h2 class="rv" data-ar="أربع خطوات، &lt;em&gt;واحدة فقط عليكم.&lt;/em&gt;">Four steps. Only one <em>is yours.</em></h2>
+   <ol class="steps">
+    <li data-ar="&lt;div&gt;&lt;b&gt;اختاروا المكان والموعد&lt;/b&gt;&lt;p&gt;حديقة أو شاطئ أو حديقة منزلكم. العربون يثبّت الموعد.&lt;/p&gt;&lt;/div&gt;"><div><b>Pick a spot and a date</b><p>Choose a park, a beach or your own garden. A deposit holds it.</p></div></li>
+    <li data-ar="&lt;div&gt;&lt;b&gt;نتابع الضوء والطقس&lt;/b&gt;&lt;p&gt;نوقّت بدايتكم مع الغروب ونراقب الحرارة والرياح والغبار.&lt;/p&gt;&lt;/div&gt;"><div><b>We check the light and the weather</b><p>We time your start to the sunset and keep an eye on heat, wind and dust.</p></div></li>
+    <li data-ar="&lt;div&gt;&lt;b&gt;تصلون والطاولة جاهزة&lt;/b&gt;&lt;p&gt;نجهّز قبل ٤٥ دقيقة ونرسل لكم الموقع، ثم نترك الجلسة لكم.&lt;/p&gt;&lt;/div&gt;"><div><b>Arrive to a laid table</b><p>We set up 45 minutes ahead and send you the location. Then we leave you to it.</p></div></li>
+    <li data-ar="&lt;div&gt;&lt;b&gt;وتغادرون براحة&lt;/b&gt;&lt;p&gt;عند انتهاء الوقت نعود ونرتّب كل شيء. لا صحون ولا رمل في السيارة.&lt;/p&gt;&lt;/div&gt;"><div><b>Walk away</b><p>When your time is up, we come back and pack everything down. No dishes, no sand in the car.</p></div></li>
+   </ol>
+  </div>
+ </div>
+ <div class="spots" id="spots">
+  <div><p class="eyebrow" data-ar="أين نجهّز">Where we set up</p><h3 data-ar="حدائق، شواطئ، &lt;em&gt;وحديقة منزلكم.&lt;/em&gt;">Parks, beaches <em>and your garden.</em></h3><p class="fine">Outdoor picnics from October to April, indoor setups all year. Delivery is included within Abu Dhabi city for the Classic Picnic. Further out, we quote before you book.</p></div>
+  <ul><li>Umm Al Emarat Park<small>Al Mushrif · park</small></li><li>Al Bateen Beach<small>Al Bateen · beach</small></li><li>Corniche Beach<small>Corniche · beach</small></li><li>Saadiyat Public Beach<small>Saadiyat · beach</small></li><li>Yas Bay Waterfront<small>Yas Island · by the water</small></li><li>Reem Central Park<small>Al Reem Island · park</small></li><li>Your home or majlis<small>indoors or in the garden</small></li></ul>
+ </div>
+</div></section>
+
+<section class="sec" id="reviews" style="padding-top:0"><div class="wrap revs">
+ <div class="big"><div class="rate"><b>4.9</b><span>from 120 picnics <span class="sample">sample rating</span></span></div>
+  <blockquote class="rv"><p data-ar="«أختي لم تكن تعرف شيئاً. كانت الطاولة تنتظرها على البحر بوردها المفضل، والغروب أكمل الباقي.»">“My sister had no idea. The table was waiting by the water with her favourite flowers, and the sunset did the rest.”</p><footer>Mariam · birthday at Al Bateen Beach <span class="sample">sample review</span></footer></blockquote></div>
+ <div class="side">
+  <blockquote class="rv"><p data-ar="«ثمانية منّا نرسم وقت الغروب. لم نحمل شيئاً، والصور كأنها من مجلة.»">“Eight of us painting at sunset. Nobody carried a thing, and the photos look like a magazine.”</p><footer>Noura · art picnic at Saadiyat <span class="sample">sample review</span></footer></blockquote>
+  <blockquote class="rv"><p data-ar="«كانت الرياح قوية ذلك الصباح. نقلونا إلى حديقتي برسالة واحدة وبكل سهولة.»">“It was too windy that morning. They moved us into my garden in one message, no fuss.”</p><footer>Sara · gender reveal at home <span class="sample">sample review</span></footer></blockquote>
+ </div>
+</div></section>
+
+<section class="sec book" id="book"><div class="wrap grid">
+ <div><p class="eyebrow" data-ar="احجز موعدك">Book a date</p><h2 data-ar="احجزوا جلستكم &lt;em&gt;في دقيقتين.&lt;/em&gt;">Hold your afternoon in <em>two minutes.</em></h2><p class="lede" data-ar="أربع خطوات قصيرة، ولا تدفعون شيئاً هنا. نرد عليكم عبر واتساب بالموعد المؤكد وطريقة دفع العربون.">Four short steps. You pay nothing here. We reply on WhatsApp with a confirmed time and how to pay the deposit.</p>
+  <ul class="assure"><li data-ar="&lt;b&gt;العربون يثبّت الموعد&lt;/b&gt;والمبلغ المتبقي قبل الجلسة."><b>A deposit holds the date</b>The balance is due before your picnic.</li><li data-ar="&lt;b&gt;تغيير الموعد مجاناً قبل ٤٨ ساعة&lt;/b&gt;لأي سبب."><b>Free reschedule up to 48 hours before</b>For any reason.</li><li data-ar="&lt;b&gt;خطة للطقس&lt;/b&gt;إذا توقّعنا حرارة أو رياحاً أو غباراً، ننقلكم للداخل أو لموعد جديد دون رسوم."><b>Weather plan built in</b>If heat, wind or dust are forecast, we move you indoors or to a new date at no cost.</li></ul></div>
+ <div class="flow" id="flow"><ol class="prog" id="prog" aria-hidden="true"><li>Occasion</li><li>Date</li><li>Picnic</li><li>Details</li></ol><div id="step" aria-live="polite"></div></div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap faq">
+ <div><p class="eyebrow" data-ar="الأسئلة">Questions</p><h2 data-ar="قبل أن &lt;em&gt;تسألوا.&lt;/em&gt;">Before <em>you ask.</em></h2></div>
+ <div>
+  <details open><summary data-ar="ماذا لو كان الجو حاراً أو فيه رياح أو غبار؟">What if it is too hot, windy or dusty?</summary><p data-ar="نتابع الطقس عنكم. إذا كان الجو حاراً أو فيه رياح أو غبار يوم الجلسة، نرسل لكم قبل الساعة ٩ صباحاً وننقل الجلسة إلى الداخل أو إلى المساء أو إلى أقرب موعد متاح دون أي رسوم.">We watch the forecast for you. If it looks too hot, windy or dusty on the day, we message you by 9 am and move the picnic indoors, to the evening, or to your next free date at no cost.</p></details>
+  <details><summary data-ar="هل الأكل مشمول؟">Is food included?</summary><p data-ar="الجلسات تشمل التنسيق فقط، يمكنكم إحضار أكلكم أو إضافة صينية الفطور لدينا. أخبرونا عن أي حساسية عند الحجز. ونستطيع ترتيب الكرك والقهوة أيضاً.">Setups are styling only, so bring your own food or add our breakfast spread. Tell us about allergies when you book. We can also arrange karak and coffee.</p></details>
+  <details><summary data-ar="هل تجهّزون في البيت؟">Can you set up at home?</summary><p data-ar="نعم. الحديقة، المجلس، السطح أو الصالة، كلها مناسبة. نحضر كل شيء بما في ذلك الطاولة المنخفضة والوسائد.">Yes. Gardens, majlis, rooftops and living rooms all work. We bring everything, including the low table and cushions.</p></details>
+  <details><summary data-ar="هل تجهّزون جلسات رمضان والعيد؟">Do you do Ramadan and Eid gatherings?</summary><p data-ar="نعم. موائد الإفطار والسحور، جلسات العيد العائلية وليالي رمضان، بالفوانيس والتمر. احجزوا مبكراً لأن هذه الأسابيع تمتلئ بسرعة.">Yes. Iftar and suhoor tables, Eid family picnics and Ramadan nights, styled with lanterns and dates. Book early, these weeks fill fast.</p></details>
+  <details><summary data-ar="ما هي عربة Beloves؟">What is the Beloves cart?</summary><p data-ar="ركن إكسسوارات لضيوفكم: كل شخص يصمّم سواره أو قلادته من التعليقات الذهبية. من ٨٠٠ درهم لثمانية أشخاص، والتوصيل إضافي.">A charm bar for your guests: everyone builds their own bracelet or necklace from gold charms. From AED 800 for 8 guests, delivery extra.</p></details>
+  <details><summary data-ar="هل تقدّمون ورش عمل؟">Do you run workshops?</summary><p data-ar="نعم، ورش رسم على الحقائب وجلسات رسم للأصدقاء والمدارس والشركات. راسلونا بعدد الأشخاص والتاريخ.">Yes, bag-painting workshops and art picnics for friends, schools and companies. Message us with your numbers and date.</p></details>
+  <details><summary data-ar="هل يمكن أن نبقى أكثر من ساعتين؟">Can we stay longer than two hours?</summary><p data-ar="نعم، إذا كان المكان متاحاً بعدكم. اسألونا عند الحجز لأن مواعيد الغروب عادة متتالية.">Yes, if the spot is free after you. Ask when you book, as sunset slots are usually back to back.</p></details>
+ </div>
+</div></section>
+
+<footer class="dk">
+ <div class="wrap">
+  <div class="endcta"><h2 data-ar="الغروب &lt;em&gt;محجوز.&lt;/em&gt;&lt;br&gt;وأنتم؟">The sunset is <em>booked.</em><br>Are you?</h2><a class="btn sun" href="#book" data-ar="احجز موعدك &lt;i&gt;←&lt;/i&gt;">Book a date <i>→</i></a></div>
+  <div class="fcols">
+   <div><h4>Service area</h4>Abu Dhabi city, Yas, Saadiyat, Al Reem and Khalifa City. Al Ain and Dubai by request.</div>
+   <div><h4>Hours</h4>Every day, 10 am to after sunset.<br>Messages answered 9 am to 10 pm.</div>
+   <div><h4>How to book</h4>Use the form on this page, or send us a DM on Instagram. We reply the same day.</div>
+   <div><h4>Instagram</h4><span class="h" id="handle">@picnicinad</span><br><button type="button" class="copy" id="copyBtn">Copy handle</button></div>
+  </div>
+ </div>
+ <div class="wordmark" aria-hidden="true">Picnic</div>
+ <div class="wrap"><div class="legal"><span>Sample site made for Picnic in Abu Dhabi by FirstGlance Studio. Placeholder photos and video: Pexels.</span><span>Ratings, reviews, add-on prices and availability are samples.</span></div></div>
+</footer>
+
+<div class="mbar" id="mbar"><div><b id="mbPrice">AED 800</b><small id="mbMeta">Picnic for 8</small></div><a class="btn fill" href="#book">Book a date</a></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+const money=n=>'AED '+Math.round(n).toLocaleString('en-US'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=m=>{m=Math.round(m);let h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+':'+(mm<10?'0':'')+mm+' '+ap};
+/* in-page links scroll by script so they work under any host base URL */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+/* reveals: only hide what is confirmed below the fold */
+if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ $$('.rv').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.9)el.classList.add('pre');io.observe(el)})}
+
+/* ---------- light: one slider tints the hero and moves the sun in the 3D scenes ---------- */
+const SUNSET=[1065,1085,1100,1110,1125,1140,1145,1130,1105,1080,1060,1055]; /* approximate Abu Dhabi sunset by month, minutes after midnight */
+const sunset=(window.mlSunset&&window.mlSunset())||SUNSET[new Date().getMonth()],tod=$('#tod'),hero=$('#top');
+const SKY=[[[164,210,240],[255,252,226,.85],72,14],[[255,208,140],[255,160,70,.95],74,30],[[190,170,222],[248,128,104,.7],80,62]];
+const mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),rgb=a=>a.length>3?'rgba('+a.slice(0,3).map(Math.round)+','+a[3].toFixed(2)+')':'rgb('+a.map(Math.round)+')';
+tod.min=sunset-420;tod.max=sunset+30;tod.value=sunset-300;
+function setLight(){
+ const v=+tod.value,m=sunset-v,t=m>=240?0:m>=60?.55*(240-m)/180:.55+.45*clamp((60-m)/90);
+ const seg=t<.55?0:1,k=seg?sm(.55,1,t):sm(0,.55,t),A=SKY[seg],B=SKY[seg+1],s=hero.style;
+ s.setProperty('--sky',rgb(mix(A[0],B[0],k)));s.setProperty('--sunc',rgb(mix(A[1],B[1],k)));s.setProperty('--sunx',(A[2]+(B[2]-A[2])*k)+'%');s.setProperty('--suny',(A[3]+(B[3]-A[3])*k)+'%');
+ $('#todOut').textContent=fmt(v);const best=sunset-105;
+ $('#todTip').textContent=m>150?'Bright and warm, good for a long lunch. Add a parasol and we will find you some shade.':m>100?'The light is starting to soften. Start around '+fmt(best)+' and your last half hour is golden.':m>25?'Golden hour. Start at '+fmt(best)+' for a two-hour picnic that ends as the sun sets, about '+fmt(sunset)+' this month.':m>-5?'Sunset, about '+fmt(sunset)+' this month. Most proposals are timed for these ten minutes.':'Dusk. We light the lanterns and start packing down by '+fmt(sunset+30)+'.';
+ window.__mlLight=t;dispatchEvent(new CustomEvent('ml:light',{detail:{t}}))}
+tod.addEventListener('input',setLight);setLight();
+
+/* ---------- scroll-driven set pieces: native scroll, values eased in one rAF loop ---------- */
+const film=$('#film'),kw=$('#kw'),knock=$('#knock'),wash=$('#wash'),fcap=$('#fcap'),fshade=$('#fshade'),fhint=$('#fhint'),filmv=$('#filmv');
+const tables=$('#tables'),track=$('#track'),sbar=$('#sbar'),sn=$('#sn'),cards=$$('.card'),nav=$('#nav'),mbar=$('#mbar'),bookSec=$('#book'),dusk=$('#dusk'),dsteps=$$('#dsteps li'),dclock=$('#dclock');
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
+const darkSecs=[dusk,$('.prop'),$('footer.dk')];let fp=0,gp=0,dp=0;
+function tick(){
+ const desk=innerWidth>900;
+ if(!reduce){fp+=(prog(film)-fp)*.14;
+  const z=Math.pow(Math.min(1,fp/.62),2.7);kw.style.transform='scale('+(1+z*70).toFixed(3)+')';
+  const o=fp<.5?1:Math.max(0,1-(fp-.5)/.12);knock.style.opacity=o;wash.style.opacity=o;fshade.style.opacity=clamp((fp-.58)/.16);fcap.classList.toggle('on',fp>.68);fhint.style.opacity=Math.max(0,1-fp*7);
+  dp+=(prog(dusk)-dp)*.12;const st=dp<.3?0:dp<.62?1:2;dsteps.forEach((li,i)=>li.classList.toggle('on',i===st));const mins=310+Math.round(sm(.05,.8,dp)*70);dclock.textContent=Math.floor(mins/60)+':'+String(mins%60).padStart(2,'0')}
+ if(desk&&!reduce){gp+=(prog(tables)-gp)*.12;const max=track.scrollWidth-innerWidth;track.style.transform='translate3d('+(-gp*max).toFixed(1)+'px,0,0)';sbar.style.width=(gp*100).toFixed(2)+'%';sn.textContent='0'+Math.min(6,1+Math.floor(gp*5.99));
+  cards.forEach(f=>{const im=f.querySelector('img');if(!im)return;const b=f.getBoundingClientRect(),c=(b.left+b.width/2)/innerWidth-.5;im.style.transform='translate3d('+(c*-7).toFixed(2)+'%,0,0)'})}
+ let dark=false;for(const s of darkSecs){const r=s.getBoundingClientRect();if(r.top<40&&r.bottom>40){dark=true;break}}
+ const fr=film.getBoundingClientRect();if(fr.top<40&&fr.bottom>40&&fp>.55)dark=true;
+ nav.classList.toggle('dark',dark);nav.classList.toggle('solid',!dark&&scrollY>40);
+ const br=bookSec.getBoundingClientRect();mbar.classList.toggle('show',scrollY>innerHeight*.7&&!(br.top<innerHeight*.8&&br.bottom>0));
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+filmv.src=(innerWidth<=900?filmv.dataset.sd:filmv.dataset.hd);
+new IntersectionObserver(e=>{e[0].isIntersecting&&!reduce?filmv.play().catch(()=>{}):filmv.pause()},{rootMargin:'200px'}).observe(film);
+track.setAttribute('tabindex','0');track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')track.scrollBy({left:(e.key==='ArrowRight'?1:-1)*innerWidth*.8,behavior:'smooth'})});
+
+/* ---------- configurator ---------- */
+const ADD=[['table','Low table','Included in every setup',0,0],['cushions','Floor cushions','One for every guest',0,1],['florals','Fresh florals','Seasonal flowers on the table',0,0],['art','Art kit','Easel, canvas and paints each',35,1],['grazing','Breakfast spread','Pastries, fruit, cheese and karak',45,1],['parasol','Parasol','Shade for the afternoon',60,0],['neon','Sign in your words','Arabic or English, lit at sunset',120,0]];
+const BASE=0,PER=100,MIN=4,MAX=20;
+const S={guests:8,add:{table:1,cushions:1,florals:1},ground:'park',neon:'Mabrouk'};
+$('#addRows').innerHTML=ADD.map(a=>'<div class="row"><div><b>'+a[1]+'</b><small>'+a[2]+'</small></div><span class="pr">'+(a[3]?'+AED '+a[3]+(a[4]?' each':''):'Included')+'</span><label class="sw"><input type="checkbox" id="add-'+a[0]+'" data-k="'+a[0]+'"'+(S.add[a[0]]?' checked':'')+' aria-label="'+a[1]+'"><i></i></label></div>').join('');
+function total(){let t=BASE+PER*S.guests;if(S.add.neon&&S.guests>=10&&S.add.grazing)t+=0;ADD.forEach(a=>{if(S.add[a[0]])t+=a[4]?a[3]*S.guests:a[3]});return t}
+function addNames(){return ADD.filter(a=>S.add[a[0]]).map(a=>a[1])}
+function sync(push){
+ $('#gOut').textContent=S.guests;$('#gMinus').disabled=S.guests<=MIN;$('#gPlus').disabled=S.guests>=MAX;$('#neonRow').hidden=!S.add.neon;
+ let h='<dt>'+S.guests+' guests × AED 100</dt><dd>'+money(PER*S.guests)+'</dd><dt>Styling, setup, pack-down</dt><dd>Included</dd>';
+ ADD.forEach(a=>{if(S.add[a[0]]&&a[3])h+='<dt>'+a[1]+(a[4]?' × '+S.guests:'')+'</dt><dd>'+money(a[4]?a[3]*S.guests:a[3])+'</dd>'});
+ $('#qRows').innerHTML=h;$('#qTotal').textContent=money(total());$('#mbPrice').textContent=money(total());$('#mbMeta').textContent=(S.add.art?'Art picnic for ':'Picnic for ')+S.guests+' · '+(S.ground==='beach'?'on the sand':'on the grass');
+ window.__mlCfg={guests:S.guests,add:{...S.add},ground:S.ground,neon:S.neon};if(push)dispatchEvent(new CustomEvent('ml:config',{detail:window.__mlCfg}));
+ if(typeof renderStep==='function'&&state.step===2)renderStep()}
+$('#gMinus').addEventListener('click',()=>{S.guests=Math.max(MIN,S.guests-1);sync(true)});$('#gPlus').addEventListener('click',()=>{S.guests=Math.min(MAX,S.guests+1);sync(true)});
+$('#addRows').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)S.add[k]=1;else delete S.add[k];sync(true)});
+$$('input[name=ground]').forEach(r=>r.addEventListener('change',()=>{S.ground=r.value;sync(true)}));
+$('#neonText').addEventListener('input',e=>{S.neon=e.target.value.replace(/[<>&]/g,'').slice(0,14)||'Yes';sync(true)});
+const PACK={meadow:{table:1,cushions:1,florals:1},golden:{table:1,cushions:1,florals:1,art:1},proposal:{table:1,cushions:1,florals:1,grazing:1,neon:1}};
+function applyPack(k){S.add={...PACK[k]};S.guests=k==='proposal'?10:8;$$('#addRows input').forEach(i=>i.checked=!!S.add[i.dataset.k]);sync(true)}
+
+/* ---------- booking flow ---------- */
+const OCC=['Birthday','Art picnic','Gender reveal','Graduation','Bridal or baby shower','Ramadan or Eid','Just because'];
+const SPOTS=['Umm Al Emarat Park','Al Bateen Beach','Corniche Beach','Saadiyat Public Beach','Yas Bay Waterfront','Reem Central Park','Your home or majlis'],BEACH=[1,2,3];
+const state={step:0,occ:OCC[0],spot:0,day:null,time:null,name:'',email:'',notes:''};
+const stepEl=$('#step'),progEl=$$('#prog li');
+const DAYS=(function(){const out=[],d=new Date(),dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];for(let i=4;out.length<8;i++){const x=new Date(d);x.setDate(d.getDate()+i);out.push({k:x.toDateString(),dn:dn[x.getDay()],n:x.getDate(),label:dn[x.getDay()]+' '+x.getDate()+' '+mo[x.getMonth()],full:out.length===2||out.length===5,ss:SUNSET[x.getMonth()]})}return out})();
+function times(d){return [['10:30 am','Morning'],['1:00 pm','Long lunch'],[fmt(Math.round((d.ss-105)/5)*5),'Golden hour'],[fmt(Math.round((d.ss-165)/5)*5),'Late afternoon']]}
+const taken=(di,ti)=>(di*3+ti*5)%7===0;
+function fnav(back,next){return '<div class="fnav">'+(back?'<button type="button" class="back" data-go="back">Back</button>':'<span></span>')+'<button type="button" class="btn fill" data-go="next">'+next+' <i>→</i></button></div>'}
+function renderStep(){
+ progEl.forEach((li,i)=>li.classList.toggle('on',i<=Math.min(state.step,3)));const s=state.step;let h='';
+ if(s===0){h='<h3>What is the occasion?</h3><div class="chips" role="radiogroup" aria-label="Occasion">'+OCC.map((o,i)=>'<label class="chip"><input type="radio" name="occ" id="occ-'+i+'" value="'+o+'"'+(state.occ===o?' checked':'')+'><span>'+o+'</span></label>').join('')+'</div>'+
+  '<div class="field"><label for="bkSpot">Where would you like it?</label><select class="inp" id="bkSpot">'+SPOTS.map((p,i)=>'<option value="'+i+'"'+(state.spot===i?' selected':'')+'>'+p+'</option>').join('')+'<option value="-1"'+(state.spot===-1?' selected':'')+'>Somewhere else, I will tell you</option></select></div>'+fnav(null,'Pick a date')}
+ else if(s===1){const di=DAYS.findIndex(d=>d.k===state.day);h='<h3>When suits you?</h3><p class="sub">Day <span class="sample">sample availability</span></p><div class="days">'+DAYS.map((d,i)=>'<button type="button" class="slot'+(state.day===d.k?' on':'')+'" data-day="'+i+'"'+(d.full?' disabled aria-label="'+d.label+', fully booked"':'')+'><small>'+d.dn+'</small>'+d.n+'</button>').join('')+'</div>'+
+  (di>=0?'<p class="sub">Start time on '+DAYS[di].label+'</p><div class="times">'+times(DAYS[di]).map((t,i)=>'<button type="button" class="slot'+(state.time===t[0]?' on':'')+'" data-time="'+t[0]+'"'+(taken(di,i)?' disabled aria-label="'+t[0]+', taken"':'')+'><small>'+t[1]+'</small>'+t[0]+'</button>').join('')+'</div><p class="note">Golden hour starts 1 hour 45 minutes before sunset, which is about '+fmt(DAYS[di].ss)+' that day.</p>':'')+'<span class="err" id="eTime" role="alert"></span>'+fnav(1,'Your picnic')}
+ else if(s===2){const names=addNames();h='<h3>Your picnic</h3><div class="pic"><p><b>For '+S.guests+', '+(S.ground==='beach'?'on the sand':'on the grass')+'</b>'+(names.length?esc(names.join(', '))+(S.add.neon?' (“'+esc(S.neon)+'”)':''):'Blanket and place settings only')+'</p><div class="stepper"><button type="button" data-g="-1" aria-label="One guest fewer"'+(S.guests<=MIN?' disabled':'')+'>−</button><output>'+S.guests+'</output><button type="button" data-g="1" aria-label="One guest more"'+(S.guests>=MAX?' disabled':'')+'>+</button></div></div>'+
+  '<div class="total"><span>Estimate</span><b>'+money(total())+'</b></div><p class="note">Deposit today would be '+money(total()*.3)+'. <a class="link" href="#set" style="min-height:0;border-bottom-width:1px">Change the layout</a></p>'+fnav(1,'Your details')}
+ else if(s===3){h='<h3>Who should we reply to?</h3><div class="two"><div class="field"><label for="bkName">Name</label><input class="inp" id="bkName" autocomplete="name" value="'+esc(state.name)+'"><span class="err" id="eName" role="alert"></span></div><div class="field"><label for="bkEmail">WhatsApp number</label><input class="inp" id="bkEmail" type="tel" autocomplete="tel" inputmode="tel" placeholder="+971 50 123 4567" value="'+esc(state.email)+'"><span class="err" id="eEmail" role="alert"></span></div></div>'+
+  '<div class="field"><label for="bkNotes">Anything we should know? (optional)</label><input class="inp" id="bkNotes" value="'+esc(state.notes)+'" placeholder="Allergies, a surprise, a favourite flower"></div>'+fnav(1,'Review')}
+ else if(s===4){const d=DAYS.find(d=>d.k===state.day);h='<h3>Does this look right?</h3><dl class="review"><dt>Occasion</dt><dd>'+esc(state.occ)+'</dd><dt>Spot</dt><dd>'+(state.spot<0?'To be agreed':SPOTS[state.spot])+'</dd><dt>When</dt><dd>'+d.label+', '+state.time+'</dd><dt>Picnic</dt><dd>For '+S.guests+(addNames().length?': '+esc(addNames().join(', ')):'')+'</dd><dt>WhatsApp</dt><dd>'+esc(state.name)+', '+esc(state.email)+'</dd>'+(state.notes?'<dt>Notes</dt><dd>'+esc(state.notes)+'</dd>':'')+'<dt>Estimate</dt><dd>'+money(total())+'</dd><dt>Deposit (30%)</dt><dd>'+money(total()*.3)+'</dd></dl><p class="note">If the weather turns, we move you indoors or to a new date free of charge. Free reschedule up to 48 hours before.</p>'+fnav(1,'Send request')}
+ else{const d=DAYS.find(d=>d.k===state.day);h='<p class="eyebrow">Demo complete</p><h3 style="margin-top:20px">That is everything we would need, '+esc(state.name.split(' ')[0])+'.</h3><p class="demo"><b>This is a demo site.</b> Nothing was sent, no date was held and no payment was taken.</p><p style="color:var(--mut)">On a live site you would now get a confirmation for '+d.label+' at '+state.time+(state.spot<0?'':' at '+SPOTS[state.spot])+', on WhatsApp, with how to pay the '+money(total()*.3)+' deposit.</p><div class="fnav"><button type="button" class="btn" data-go="restart">Start again</button></div>'}
+ stepEl.innerHTML=h}
+stepEl.addEventListener('change',e=>{if(e.target.name==='occ')state.occ=e.target.value;if(e.target.id==='bkSpot'){state.spot=+e.target.value;if(state.spot>=0){S.ground=BEACH.includes(state.spot)?'beach':'park';$('#g-'+S.ground).checked=true;sync(true)}}});
+stepEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.day){state.day=DAYS[+b.dataset.day].k;state.time=null;renderStep();return}
+ if(b.dataset.time){state.time=b.dataset.time;renderStep();return}
+ if(b.dataset.g){S.guests=clamp(S.guests+ +b.dataset.g,MIN,MAX);sync(true);return}
+ const go=b.dataset.go;if(!go)return;
+ if(go==='back'){state.step--;renderStep();return}
+ if(go==='restart'){Object.assign(state,{step:0,day:null,time:null,name:'',email:'',notes:''});renderStep();return}
+ if(state.step===1&&!(state.day&&state.time)){$('#eTime').textContent=state.day?'Choose a start time to continue.':'Choose a day, then a start time.';return}
+ if(state.step===3){state.name=$('#bkName').value.trim();state.email=$('#bkEmail').value.trim();state.notes=$('#bkNotes').value.trim();let ok=true;
+  $('#eName').textContent=state.name?'':(ok=false,'Please add your name.');$('#eEmail').textContent=(state.email.replace(/\D/g,'').length>=9)?'':(ok=false,'Please add a WhatsApp number we can reply on.');if(!ok)return}
+ state.step++;renderStep();$('#flow').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})});
+$$('[data-pick]').forEach(b=>b.addEventListener('click',()=>{applyPack(b.dataset.pick);if(b.dataset.pick==='proposal')state.occ='Gender reveal';if(b.dataset.pick==='golden')state.occ='Art picnic';state.step=0;renderStep()}));
+sync(false);renderStep();
+/* copy handle */
+$('#copyBtn').addEventListener('click',()=>{const b=$('#copyBtn'),t=$('#handle').textContent,ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy handle',1600)};
+ function sel(){const r=document.createRange();r.selectNodeContents($('#handle'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}
+ try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
+})();
+</script>
+
+<style id="pad-lang">
+.logo span{font:400 1.18em/1 'Instrument Serif',serif;letter-spacing:-.01em}.logo span i{font-size:.62em;opacity:.75;margin-left:3px}
+.navr{display:flex;align-items:center;gap:10px}
+.lang{font:500 14px/1 'Tajawal',system-ui,sans-serif;border:1px solid currentColor;background:transparent;color:inherit;border-radius:99px;padding:9px 14px;min-height:40px;cursor:pointer;opacity:.85}
+.lang:hover{opacity:1}
+html[lang=ar] [data-ar]{direction:rtl;font-family:'Tajawal',system-ui,sans-serif;letter-spacing:0}
+html[lang=ar] h1[data-ar],html[lang=ar] h2[data-ar],html[lang=ar] h3[data-ar]{font-family:'Tajawal',sans-serif;font-weight:700;line-height:1.25;letter-spacing:0}
+html[lang=ar] [data-ar] em{font-family:'Amiri',serif;font-style:normal;font-weight:400}
+html[lang=ar] .htext,html[lang=ar] .faq details,html[lang=ar] .packs .pack>h3,html[lang=ar] .packs .per{text-align:right}
+html[lang=ar] .eyebrow[data-ar]{letter-spacing:0;text-transform:none;font-size:13px}
+@media(max-width:900px){.navr .btn{display:none}}
+</style>
+<script>
+(()=>{const b=document.getElementById('langBtn');if(!b)return;
+ function set(ar){document.documentElement.lang=ar?'ar':'en';document.querySelectorAll('[data-ar]').forEach(el=>{if(el.dataset.en==null)el.dataset.en=el.innerHTML;el.innerHTML=ar?el.dataset.ar:el.dataset.en;if(ar)el.setAttribute('dir','rtl');else el.removeAttribute('dir')});b.textContent=ar?'English':'عربي';try{localStorage.setItem('padLang',ar?'ar':'en')}catch(e){}}
+ b.addEventListener('click',()=>set(document.documentElement.lang!=='ar'));
+ let pref=null;try{pref=localStorage.getItem('padLang')}catch(e){}
+ if(pref==='ar'||(!pref&&/^ar/i.test(navigator.language||'')))set(true);})();
+</script>
+<script type="module" src="assets/app3d.js?v=2"></script>
+<style>
+/* ===== Picnic in Abu Dhabi artistic layer ===== */
+html{scrollbar-width:thin;scrollbar-color:var(--sage) var(--linen)}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:var(--linen)}::-webkit-scrollbar-thumb{background:linear-gradient(var(--butter),var(--sage));border-radius:9px}
+.eyebrow::before{width:12px;height:12px;border-radius:3px;box-shadow:none;background:conic-gradient(var(--butter) 25%,#fff8e3 0 50%,var(--butter) 0 75%,#fff8e3 0) 0 0/6px 6px;outline:1px solid rgba(39,48,31,.22);transform:rotate(45deg)}
+/* intro */
+.ml-unfold{display:none}
+html.ml-intro .ml-unfold{display:grid;place-items:center;align-content:center;gap:6px;position:fixed;inset:0;z-index:300;background:radial-gradient(70% 60% at 50% 45%,#FBF6EA,var(--linen) 70%);animation:mlOut .9s ease 2.7s forwards;pointer-events:none}
+.ml-sunrise{position:absolute;left:50%;top:44%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,130,.95),rgba(255,206,120,.35) 45%,rgba(255,206,120,0) 70%);transform:translateY(90px) scale(.6);opacity:0;animation:mlRise 1.6s cubic-bezier(.2,.8,.2,1) .1s forwards}
+.ml-cloth{position:relative;width:150px;height:150px;display:grid;grid-template-columns:1fr 1fr;perspective:600px}
+.ml-cloth i{background:conic-gradient(var(--butter) 25%,#FFF8E3 0 50%,var(--butter) 0 75%,#FFF8E3 0) 0 0/30px 30px;box-shadow:inset 0 0 0 1px rgba(39,48,31,.12);backface-visibility:hidden}
+.ml-cloth i:nth-child(1){transform-origin:100% 100%;animation:mlF1 .55s cubic-bezier(.3,.7,.2,1) .35s both}
+.ml-cloth i:nth-child(2){transform-origin:0 100%;animation:mlF2 .55s cubic-bezier(.3,.7,.2,1) .55s both}
+.ml-cloth i:nth-child(3){transform-origin:100% 0;animation:mlF3 .55s cubic-bezier(.3,.7,.2,1) .75s both}
+.ml-cloth i:nth-child(4){transform-origin:0 0;animation:mlF4 .55s cubic-bezier(.3,.7,.2,1) .95s both}
+@keyframes mlF1{from{transform:rotateY(180deg)}to{transform:none}}@keyframes mlF2{from{transform:rotateX(-180deg)}to{transform:none}}@keyframes mlF3{from{transform:rotateX(180deg)}to{transform:none}}@keyframes mlF4{from{transform:rotateY(-180deg)}to{transform:none}}
+.ml-name{font:italic 400 64px/1 var(--serif);color:var(--ink);margin-top:20px;clip-path:inset(0 100% 0 0);animation:mlWrite 1s cubic-bezier(.6,0,.2,1) 1.35s forwards;position:relative}
+.ml-sub{font:600 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mut);opacity:0;animation:mlFade .6s ease 2s forwards;position:relative}
+.ml-ibird{position:absolute;width:46px;left:-60px;top:30%;animation:mlFly 2.2s cubic-bezier(.4,0,.3,1) .6s forwards}
+@keyframes mlRise{to{transform:none;opacity:1}}@keyframes mlWrite{to{clip-path:inset(0 0 0 0)}}@keyframes mlFade{to{opacity:1}}
+@keyframes mlFly{0%{transform:translate(0,0) scaleY(1)}25%{transform:translate(30vw,-40px) scaleY(.4)}50%{transform:translate(60vw,-10px) scaleY(1)}75%{transform:translate(90vw,-50px) scaleY(.4)}100%{transform:translate(115vw,-30px)}}
+@keyframes mlOut{to{opacity:0;visibility:hidden}}
+/* sunset chip */
+.ml-sun{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:10px 18px 10px 10px;border-radius:999px;background:rgba(255,252,243,.82);border:1px solid var(--line);box-shadow:0 14px 30px -20px rgba(39,48,31,.45);backdrop-filter:blur(6px)}
+.ml-sunic{width:34px;height:34px;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 60%,#FFE8A8,#F1A64A 62%,#D9772F);box-shadow:0 0 0 6px rgba(241,207,116,.25);animation:mlGlow 3.2s ease-in-out infinite}
+@keyframes mlGlow{50%{box-shadow:0 0 0 12px rgba(241,207,116,.12)}}
+.ml-sun b{font:600 14px var(--sans);display:block;color:var(--ink)}.ml-sun small{display:block;font:400 12.5px var(--sans);color:var(--mut)}
+/* bird */
+.ml-bird{position:fixed;left:0;top:0;z-index:70;width:64px;height:40px;padding:0;border:0;background:none;cursor:pointer;opacity:0;pointer-events:none;will-change:transform}
+.ml-bird.fly{opacity:1;pointer-events:auto}
+.ml-bird svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 6px rgba(39,48,31,.18))}
+.ml-bird .w1,.ml-bird .w2{transform-origin:30px 22px;animation:mlFlap .32s ease-in-out infinite alternate}.ml-bird .w2{animation-delay:.05s}
+@keyframes mlFlap{to{transform:scaleY(-.7)}}
+.ml-bird.l svg{transform:scaleX(-1)}
+.ml-note{position:fixed;z-index:71;pointer-events:none;font:20px var(--serif);color:var(--moss);animation:mlNote 1.4s ease-out forwards}
+@keyframes mlNote{to{transform:translate(var(--x),-70px) rotate(var(--r));opacity:0}}
+/* seeds */
+.ml-seeds{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+/* petals */
+.ml-pet{position:fixed;z-index:120;pointer-events:none;width:12px;height:16px;border-radius:70% 0 70% 0;background:var(--c);animation:mlPet 1.3s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes mlPet{0%{transform:translate(0,0) rotate(0) scale(.4)}30%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1);opacity:0}}
+/* ants */
+.ml-ants{position:relative;height:26px;margin:46px max(clamp(16px,5vw,72px),env(safe-area-inset-left,0px)) 0;overflow:hidden}
+.ml-ants::before{content:"";position:absolute;left:0;right:0;top:20px;border-top:1px dashed rgba(39,48,31,.18)}
+.ml-ants span{position:absolute;left:-30px;top:6px;width:18px;height:12px;animation:mlMarch 30s linear infinite;animation-delay:calc(var(--i)*-1.1s - 8s)}
+.ml-ants span svg{width:100%;height:100%;animation:mlBob .22s steps(2) infinite}
+.ml-ants span:nth-child(3) svg::after{content:""}
+.ml-ants:hover span,.ml-ants.run span{animation-duration:6s}
+.ml-ants .crumb{position:absolute;right:8%;top:6px;width:9px;height:7px;border-radius:3px;background:#E8C98A;animation:none}
+@keyframes mlMarch{from{left:-30px}to{left:calc(100% + 30px)}}
+@keyframes mlBob{50%{transform:translateY(-1px)}}
+/* footer wildflowers */
+.ml-flowers{position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none;z-index:0}
+.ml-flowers path.stem{fill:none;stroke:#5C7848;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
+.ml-flowers .bloom{transform-box:fill-box;transform-origin:50% 50%;transform:scale(0);transition:transform .7s cubic-bezier(.3,1.6,.4,1)}
+.ml-flowers.grow path.stem{stroke-dashoffset:0}.ml-flowers.grow .bloom{transform:none}
+footer.dk{position:relative}footer.dk>*{position:relative;z-index:1}footer.dk>svg.ml-flowers{position:absolute;z-index:0}
+@media(max-width:700px){.ml-flowers{height:96px}.ml-name{font-size:50px}}
+@media(prefers-reduced-motion:reduce){html.ml-intro .ml-unfold{display:none}.ml-seeds,.ml-bird,.ml-pet{display:none}.ml-ants span{animation:none}.ml-sunic{animation:none}}
+</style>
+<script>
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,HOV=matchMedia('(hover:hover)').matches,SM=innerWidth<760;
+const fmt=m=>{m=((Math.round(m)%1440)+1440)%1440;let h=Math.floor(m/60),mi=m%60;const ap=h>=12?'pm':'am';h=(h+11)%12+1;return h+':'+String(mi).padStart(2,'0')+' '+ap};
+/* live Abu Dhabi sunset chip */
+const ss=window.mlSunset&&window.mlSunset(),box=document.getElementById('mlSun');
+function sunTick(){if(ss==null||!box)return;box.hidden=false;let now;try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());now=+p.find(x=>x.type==='hour').value*60+ +p.find(x=>x.type==='minute').value}catch(e){now=0}
+ const gh=ss-45,d=ss-now,t=document.getElementById('mlSunT'),s=document.getElementById('mlSunS');
+ t.textContent=(document.documentElement.lang==='ar'?'غروب الشمس في أبوظبي اليوم: ':'Sunset in Abu Dhabi today: ')+fmt(ss);
+ s.textContent=d>105?'Golden hour from '+fmt(gh)+'. Start your picnic at '+fmt(ss-105)+'.':d>45?'Start now and you will catch golden hour from '+fmt(gh)+'.':d>0?'Golden hour is happening right now, '+d+' minutes of it left.':d>-30?'The sun is down. Lanterns on, pack-down by '+fmt(ss+30)+'.':'Tomorrow\'s light is about the same. Book a sunset slot.'}
+sunTick();setInterval(sunTick,60000);
+/* dandelion seeds */
+const cv=document.getElementById('mlSeeds');if(cv&&!RM){const g=cv.getContext('2d');let W,H,dpr=Math.min(2,devicePixelRatio||1);const N=SM?5:9;const P=[...Array(N)].map(()=>({x:Math.random(),y:Math.random(),s:.45+Math.random()*.5,v:.15+Math.random()*.25,ph:Math.random()*6,r:Math.random()*6}));
+ const rs=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)};rs();addEventListener('resize',rs);
+ let last=performance.now(),run=true;document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run){last=performance.now();requestAnimationFrame(lp)}});
+ function seed(x,y,s,rot){g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);g.globalAlpha=.75;g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=.7;g.shadowColor='rgba(39,48,31,.25)';g.shadowBlur=2;g.beginPath();g.moveTo(0,0);g.lineTo(0,14);g.stroke();for(let i=0;i<9;i++){const a=-Math.PI/2+(i-4)*.32;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*9,Math.sin(a)*9);g.stroke();g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(Math.cos(a)*9,Math.sin(a)*9,1.1,0,7);g.fill()}g.fillStyle='rgba(140,106,62,.85)';g.beginPath();g.ellipse(0,15,1.4,3,0,0,7);g.fill();g.restore()}
+ function lp(t){if(!run)return;const dt=Math.min(.05,(t-last)/1000);last=t;g.clearRect(0,0,W,H);P.forEach(p=>{p.x+=p.v*dt*.06;p.y-=p.v*dt*.03+Math.sin(t/1400+p.ph)*.0004;if(p.x>1.05){p.x=-.05;p.y=.2+Math.random()*.8}if(p.y<-.05)p.y=1.05;seed(p.x*W+Math.sin(t/900+p.ph)*10,p.y*H,p.s,Math.sin(t/1100+p.ph)*.4)});requestAnimationFrame(lp)}requestAnimationFrame(lp)}
+/* the meadowlark */
+const bird=document.getElementById('mlBird');let AC;
+function chirp(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;[0,.16,.3,.52].forEach((d,i)=>{const o=AC.createOscillator(),gn=AC.createGain();o.type='sine';const f0=[2600,3200,2900,3500][i];o.frequency.setValueAtTime(f0,t0+d);o.frequency.exponentialRampToValueAtTime(f0*1.45,t0+d+.07);o.frequency.exponentialRampToValueAtTime(f0*.9,t0+d+.13);gn.gain.setValueAtTime(0,t0+d);gn.gain.linearRampToValueAtTime(.06,t0+d+.015);gn.gain.exponentialRampToValueAtTime(.0005,t0+d+.15);o.connect(gn).connect(AC.destination);o.start(t0+d);o.stop(t0+d+.17)})}catch(e){}}
+let flying=false;
+function fly(){if(RM||flying||document.hidden)return;flying=true;const ltr=Math.random()>.4,y0=innerHeight*(.18+Math.random()*.4),dur=SM?7000:9500,t0=performance.now();bird.classList.toggle('l',!ltr);bird.classList.add('fly');
+ (function f(t){const k=(t-t0)/dur;if(k>=1){bird.classList.remove('fly');flying=false;return}const x=ltr?-80+k*(innerWidth+160):innerWidth+80-k*(innerWidth+160),y=y0+Math.sin(k*Math.PI*2.2)*40-Math.sin(k*Math.PI)*60;bird.style.transform='translate('+x+'px,'+y+'px)';requestAnimationFrame(f)})(t0)}
+bird.addEventListener('click',e=>{chirp();for(let i=0;i<3;i++){const n=document.createElement('span');n.className='ml-note';n.textContent=['♪','♫','♪'][i];n.style.cssText='left:'+e.clientX+'px;top:'+e.clientY+'px;--x:'+((i-1)*30)+'px;--r:'+((i-1)*20)+'deg;animation-delay:'+(i*.12)+'s';document.body.appendChild(n);setTimeout(()=>n.remove(),1800)}});
+if(!RM){setTimeout(fly,document.documentElement.classList.contains('ml-intro')?7000:4500);setInterval(fly,32000)}
+/* petals on tap */
+const PC=['#F1CF74','#A3B790','#F6D5CF','#FFF8E3','#E9B44C'];
+if(!RM)addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('canvas,input,select,textarea,.ml-bird,label'))return;for(let i=0;i<7;i++){const p=document.createElement('span');p.className='ml-pet';const a=Math.random()*6.28,d=30+Math.random()*60;p.style.cssText='left:'+e.clientX+'px;top:'+e.clientY+'px;--c:'+PC[i%5]+';--x:'+(Math.cos(a)*d)+'px;--y:'+(Math.sin(a)*d+50)+'px;--r:'+(Math.random()*400-200)+'deg';document.body.appendChild(p);setTimeout(()=>p.remove(),1400)}},{passive:true});
+/* ants along the booking section */
+const book=document.getElementById('book');if(book){const wrap=book;const a=document.createElement('div');a.className='ml-ants';a.setAttribute('aria-hidden','true');
+ const ant='<svg viewBox="0 0 18 12"><ellipse cx="4" cy="7" rx="3.2" ry="2.6" fill="#3A2A1E"/><ellipse cx="9" cy="7" rx="2" ry="1.8" fill="#3A2A1E"/><circle cx="13.5" cy="6.4" r="2.2" fill="#3A2A1E"/><path d="M15 4.6 L17.5 2.5 M15.2 5 L17.8 4.4 M6 8.5 L4.5 11.5 M9 8.5 L9 11.6 M10.5 8.5 L12.5 11.4" stroke="#3A2A1E" stroke-width=".8" stroke-linecap="round"/></svg>';
+ let h='';for(let i=0;i<7;i++)h+='<span style="--i:'+i+'">'+ant+'</span>';a.innerHTML=h;wrap.appendChild(a);
+ a.addEventListener('pointerenter',()=>a.classList.add('run'));a.addEventListener('pointerleave',()=>setTimeout(()=>a.classList.remove('run'),1500));a.addEventListener('touchstart',()=>{a.classList.add('run');setTimeout(()=>a.classList.remove('run'),2500)},{passive:true})}
+/* wildflowers in the footer */
+const ft=document.querySelector('footer.dk');if(ft){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','ml-flowers');svg.setAttribute('viewBox','0 0 1200 150');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+ const cols=['#F1CF74','#FFF8E3','#F6D5CF','#A3B790','#F1CF74','#FFF8E3'];let h='';for(let i=0;i<16;i++){const x=40+i*75+(i%3)*12,hh=60+((i*37)%70),c=cols[i%6],bend=(i%2?14:-14);
+  h+='<path class="stem" d="M'+x+' 150 Q'+(x+bend)+' '+(150-hh/2)+' '+x+' '+(150-hh)+'" style="transition-delay:'+(i*.07)+'s"/>';
+  h+='<g class="bloom" style="transition-delay:'+(1+i*.07)+'s">';for(let k=0;k<5;k++){const a=k/5*6.283;h+='<ellipse cx="'+(x+Math.cos(a)*6)+'" cy="'+(150-hh+Math.sin(a)*6)+'" rx="5" ry="3.2" transform="rotate('+(k*72)+' '+(x+Math.cos(a)*6)+' '+(150-hh+Math.sin(a)*6)+')" fill="'+c+'"/>'}h+='<circle cx="'+x+'" cy="'+(150-hh)+'" r="3" fill="#E9B44C"/></g>'}
+ svg.innerHTML=h;ft.insertBefore(svg,ft.firstChild);new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){svg.classList.add('grow');o.disconnect()}}),{threshold:.25}).observe(ft)}
+/* a soft call back */
+const T=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'Your picnic is waiting 🧺 · Picnic in Abu Dhabi':T});
+})();
+</script>
+</body>
+</html>
