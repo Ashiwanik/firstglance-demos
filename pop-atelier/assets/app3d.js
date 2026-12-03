@@ -51,11 +51,15 @@ export function dragRotate(canvas, st, onTap) {
   canvas.addEventListener('pointerleave', () => { st.hover = false; });
   return () => down;
 }
-function studioEnv() {            // a soft photo studio: bright ceiling, two softboxes, faint colour cards for chrome to pick up
+function studioEnv() {            // photo studio: big paned window, strip light, dark floor and colour cards so chrome and gloss read as real
   const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; const x = cv.getContext('2d');
-  const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#ffffff'); g.addColorStop(.42, '#eef1fb'); g.addColorStop(.56, '#d9def2'); g.addColorStop(1, '#aab3da'); x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
+  const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#e4e7f4'); g.addColorStop(.36, '#d2d7ec'); g.addColorStop(.49, '#bcc3e3'); g.addColorStop(.52, '#7880ad'); g.addColorStop(.7, '#3a4072'); g.addColorStop(1, '#1c2048'); x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
   const box = (cx, cy, w, h, col, a) => { const q = x.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h)); q.addColorStop(0, col); q.addColorStop(1, 'rgba(255,255,255,0)'); x.globalAlpha = a; x.fillStyle = q; x.fillRect(cx - w, cy - h, w * 2, h * 2); x.globalAlpha = 1; };
-  box(260, 120, 190, 110, '#ffffff', 1); box(760, 150, 150, 90, '#ffffff', .95); box(520, 300, 120, 60, '#ff7fb2', .5); box(60, 290, 130, 70, '#5a78ff', .55); box(900, 330, 110, 60, '#5a78ff', .35);
+  box(300, 150, 300, 200, '#ffffff', .75);
+  x.save(); x.shadowColor = '#ffffff'; x.shadowBlur = 18; x.fillStyle = '#ffffff'; x.fillRect(190, 55, 230, 185); x.restore();     // the window
+  x.fillStyle = 'rgba(150,160,200,.85)'; x.fillRect(301, 55, 9, 185); x.fillRect(190, 142, 230, 8);                                   // mullions
+  x.save(); x.shadowColor = '#fff'; x.shadowBlur = 14; x.fillStyle = '#fff'; x.fillRect(742, 60, 34, 170); x.restore();             // strip light
+  box(80, 300, 150, 70, '#2346ff', .9); box(1000, 300, 110, 60, '#2346ff', .7); box(560, 330, 140, 60, '#ff3d8b', .75); box(880, 200, 80, 60, '#ffd9b0', .6);
   const t = new THREE.CanvasTexture(cv); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 function shadowDisc(size, alpha) {
@@ -67,15 +71,42 @@ function shadowDisc(size, alpha) {
 }
 
 /* ---------- balloon geometry and materials ---------- */
-let _geo;
-function balloonGeo() {            // unit balloon: widest radius 1, knot at the bottom, origin at the body centre
+let _geo, _nz;
+function balloonGeo() {            // unit balloon: widest radius 1, pinched neck and rolled knot at the bottom, origin at the body centre
   if (_geo) return _geo;
-  const pts = [[0, -1.36], [.085, -1.35], [.07, -1.3], [.035, -1.26]].map(p => new THREE.Vector2(p[0], p[1]));
-  for (let i = 1; i <= 40; i++) { const a = i / 40 * Math.PI, c = Math.cos(a); const y = -c * (1 + .2 * Math.pow(Math.max(0, c), 2.2)); const x = Math.sin(a) * (.9 - .1 * c) * (1 - .1 * Math.pow(Math.max(0, c), 3)); pts.push(new THREE.Vector2(Math.max(x, .0001), y)); }
-  _geo = new THREE.LatheGeometry(pts, 48); _geo.computeVertexNormals(); return _geo;
+  const pts = [[0, -1.47], [.05, -1.465], [.095, -1.45], [.118, -1.42], [.12, -1.38], [.105, -1.345], [.07, -1.325], [.05, -1.31], [.046, -1.27], [.05, -1.23]].map(p => new THREE.Vector2(p[0], p[1]));
+  for (let i = 3; i <= 56; i++) { const a = i / 56 * Math.PI, c = Math.cos(a); const y = -c * (1 + .2 * Math.pow(Math.max(0, c), 2.2)); let x = Math.sin(a) * (.9 - .1 * c) * (1 - .1 * Math.pow(Math.max(0, c), 3)); if (y < -1.08) x = Math.max(x, .05 + (y + 1.23) * .55); pts.push(new THREE.Vector2(Math.max(x, .0001), y)); }
+  _geo = new THREE.LatheGeometry(pts, 64); _geo.computeVertexNormals(); return _geo;
 }
-const latex = (col) => new THREE.MeshPhysicalMaterial({color: col, roughness: .3, metalness: 0, clearcoat: 1, clearcoatRoughness: .12, sheen: .25, sheenRoughness: .6, sheenColor: new THREE.Color(col).lerp(new THREE.Color('#fff'), .4), envMapIntensity: .55});
-const chrome = (col = '#e9ecf5') => new THREE.MeshPhysicalMaterial({color: col, roughness: .06, metalness: 1, clearcoat: .6, clearcoatRoughness: .05, envMapIntensity: 1.25});
+function noiseNormal() {           // soft low-frequency undulation, the way a real chrome balloon's surface is never perfectly smooth
+  if (_nz) return _nz;
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256; const x = cv.getContext('2d'); x.fillStyle = 'rgb(128,128,255)'; x.fillRect(0, 0, 256, 256);
+  const R = rng(99); for (let i = 0; i < 260; i++) { const px = R() * 256, py = R() * 256, rr = 10 + R() * 34, dx = (R() - .5) * 60, dy = (R() - .5) * 60; const q = x.createRadialGradient(px, py, 0, px, py, rr); q.addColorStop(0, `rgba(${128 + dx | 0},${128 + dy | 0},255,.35)`); q.addColorStop(1, 'rgba(128,128,255,0)'); x.fillStyle = q; for (const ox of [-256, 0, 256]) for (const oy of [-256, 0, 256]) { x.save(); x.translate(ox, oy); x.fillRect(px - rr, py - rr, rr * 2, rr * 2); x.restore(); } }
+  _nz = new THREE.CanvasTexture(cv); _nz.wrapS = _nz.wrapT = THREE.RepeatWrapping; _nz.repeat.set(2, 1); return _nz;
+}
+function skin(m, glow, neck) {     // latex: light glows through the thin body, colour deepens toward the rim and in the thick neck
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uGlow = {value: glow}; sh.uniforms.uNeck = {value: neck};
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vLy;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLy = position.y;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vLy; uniform float uGlow; uniform float uNeck;').replace('#include <opaque_fragment>', `{
+      float fv = clamp(dot(normalize(normal), normalize(vViewPosition)), 0., 1.);
+      vec3 base = diffuseColor.rgb;
+      outgoingLight += base * pow(fv, 2.6) * uGlow;
+      float rim = pow(1. - fv, 2.2);
+      outgoingLight = mix(outgoingLight, outgoingLight * (base * .75 + .25), rim * .4);
+      float nk = 1. - smoothstep(-1.32, -1.02, vLy);
+      outgoingLight = mix(outgoingLight, outgoingLight * (base * .9 + .1) * .85, nk * uNeck);
+    }
+    #include <opaque_fragment>`);
+  };
+  m.customProgramCacheKey = () => 'skin' + glow + '_' + neck; return m;
+}
+const latex = (col, glow = .2) => skin(new THREE.MeshPhysicalMaterial({color: col, roughness: .38, metalness: 0, clearcoat: 1, clearcoatRoughness: .08, sheen: .35, sheenRoughness: .5, sheenColor: new THREE.Color(col).lerp(new THREE.Color('#fff'), .5), envMapIntensity: .85}), glow, .55);
+const chrome = (col = '#e9ecf5') => skin(new THREE.MeshPhysicalMaterial({color: col, roughness: .1, metalness: 1, clearcoat: .8, clearcoatRoughness: .04, envMapIntensity: 1.35, normalMap: noiseNormal(), normalScale: new THREE.Vector2(.18, .18)}), 0, .35);
+function ribbonGeo(len, turns, rad, seed) {   // a curling-ribbon string: tight curls near the knot that open as it falls
+  const R = rng(seed), pts = []; for (let i = 0; i <= 160; i++) { const u = i / 160, a = u * turns * 6.283 + R() * .05; const rr = rad * (.35 + .65 * Math.sin(Math.min(1, u * 2.5) * 1.5708)) * (1 - u * .25); pts.push(new THREE.Vector3(Math.cos(a) * rr, -u * len, Math.sin(a) * rr)); }
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 320, .017, 6, false);
+}
 const UP = new THREE.Vector3(0, 1, 0);
 
 /* ---------- 1. hero cluster ---------- */
@@ -99,6 +130,12 @@ function hero(canvas) {
     g.add(b.mesh);
   });
   const maxR = Math.max(...B.map(b => b.home.length() + b.r));
+  const RIBC = ['#ff3d8b', '#2346ff', '#f5efe4', '#ff3d8b', '#e9ecf5'];
+  const ribs = B.map((b, i) => i).sort((p, q) => B[p].home.y - B[q].home.y).filter((bi, j) => j % 2 === 0).slice(0, 5).map((bi, k) => {
+    const len = 2.4, m = new THREE.Mesh(ribbonGeo(len, 6 + k, .15 + k * .025, 40 + k), new THREE.MeshPhysicalMaterial({color: RIBC[k], roughness: .32, metalness: k === 4 ? .9 : 0, sheen: 1, sheenColor: new THREE.Color('#ffffff'), clearcoat: .4, envMapIntensity: .8}));
+    s.add(m); return {m, b: B[bi], len, ph: k * 1.7};
+  });
+  const knotW = new THREE.Vector3(); let chromeVis = true;
   const sh = shadowDisc(maxR * 2.4, .3); sh.position.y = -(maxR + .35); s.add(sh);
   const fitCam = () => { const a = Math.min(1, c.aspect || 1); c.position.z = (maxR + .75) / Math.tan(c.fov * Math.PI / 360) / a * 1.02; c.lookAt(0, -.35, 0); c.updateProjectionMatrix(); }; fitCam(); new ResizeObserver(() => requestAnimationFrame(fitCam)).observe(canvas);
   // confetti pool
@@ -143,9 +180,12 @@ function hero(canvas) {
     }
     for (let i = 0; i < CN; i++) { const q = P[i]; if (q.life <= 0) continue; q.life -= dt; q.v.y -= 9 * dt; q.v.multiplyScalar(Math.pow(.25, dt)); q.p.addScaledVector(q.v, dt); q.e.x += q.w.x * dt; q.e.y += q.w.y * dt; q.e.z += q.w.z * dt; S.setScalar(q.life > 0 ? Math.min(1, q.life * 2) : 0); cm.setMatrixAt(i, M.compose(q.p, Q.setFromEuler(q.e), S)); }
     cm.instanceMatrix.needsUpdate = true;
+    const floorY = sh.position.y + .45;
+    for (const rb of ribs) { const b = rb.b; rb.m.visible = b.state === 'live' && b.sc > .85; if (!rb.m.visible) continue; b.mesh.localToWorld(knotW.set(0, -1.4, 0)); rb.m.position.copy(knotW); rb.m.scale.set(1, Math.max(.15, (knotW.y - floorY) / rb.len), 1); rb.m.rotation.set(Math.sin(t * .7 + rb.ph) * .05, t * .25 + rb.ph, Math.cos(t * .6 + rb.ph) * .05); }
     r.render(s, c);
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    tags.forEach((el, k) => { const b = B[tagOf[k] % N]; b.mesh.getWorldPosition(tv); tv.project(c); el.style.transform = `translate(${((tv.x + 1) / 2 * w).toFixed(1)}px,${((1 - tv.y) / 2 * h).toFixed(1)}px)`; el.style.opacity = b.state === 'live' ? 1 : 0; });
+    if (!(Math.round(t * 30) % 6)) { let fc = -1, fz = 1e9; const live = B.filter(o => o.state === 'live').map(o => o.mesh); for (const ci of chromeIdx) { if (ci >= N || B[ci].state !== 'live') continue; B[ci].mesh.getWorldPosition(tv); ray.set(c.position, tv.clone().sub(c.position).normalize()); const h = ray.intersectObjects(live, false)[0]; if (h && h.object === B[ci].mesh) { const dz = tv.distanceTo(c.position); if (dz < fz) { fz = dz; fc = ci; } } } chromeVis = fc >= 0; if (fc >= 0) tagOf[1] = fc; }
+    tags.forEach((el, k) => { const b = B[tagOf[k] % N]; b.mesh.getWorldPosition(tv); tv.project(c); const tx = (tv.x + 1) / 2 * w; if (el.dataset.l0 == null) el.dataset.l0 = el.classList.contains('l') ? 1 : 0; el.classList.toggle('l', el.dataset.l0 === '1' ? tx > 230 : tx > w - 250); el.style.transform = `translate(${tx.toFixed(1)}px,${((1 - tv.y) / 2 * h).toFixed(1)}px)`; el.style.opacity = b.state === 'live' && (k !== 1 || chromeVis) ? 1 : 0; });
   });
   loop.once();
 }
