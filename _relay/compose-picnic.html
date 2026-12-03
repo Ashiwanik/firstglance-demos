@@ -1,0 +1,89 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · Picnic</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,SER='Instrument Serif',SAN='DM Sans',HAND='Caveat';
+const CREAM='#F4F8EE',INK='#24301E',MUT='#5E6853',RASP='#5C7848',CRUST='#D9952F',BUTTER='#F1CF74',DUSK='#17211B';
+const SPR=['#5C7848','#F1CF74','#E89A6C','#8CC0E0','#F0AE94'];
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src});
+const S=n=>load('media/picnic/'+n+'.jpg?v=1');
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(c,sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function wrap(c,t,x,y,mw,lh,align='left'){const words=t.split(' ');let line='',lines=[];for(const w of words){const tt=line?line+' '+w:w;if(c.measureText(tt).width>mw&&line){lines.push(line);line=w}else line=tt}lines.push(line);c.textAlign=align;lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));c.textAlign='left';return y+lines.length*lh}
+function warm(c,x,w){const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,RASP);g.addColorStop(1,CRUST);return g}
+let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function bg(c,dark=false){if(dark){c.fillStyle=DUSK;c.fillRect(0,0,W,H)}else{const L=c.createLinearGradient(0,0,0,H);L.addColorStop(0,'#CFE6F3');L.addColorStop(.45,'#F4F8EE');L.addColorStop(1,'#DDEDC9');c.fillStyle=L;c.fillRect(0,0,W,H)}
+ const g=c.createRadialGradient(W*.8,H*.15,0,W*.8,H*.15,820);g.addColorStop(0,dark?'rgba(241,207,116,.14)':'rgba(255,252,226,.75)');g.addColorStop(1,'rgba(255,252,226,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ const id=c.getImageData(0,0,W,H),d=id.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*9;d[i]+=n;d[i+1]+=n;d[i+2]+=n}c.putImageData(id,0,0)}
+function sprinkles(c,n,area){for(let i=0;i<n;i++){const x=area[0]+rnd()*area[2],y=area[1]+rnd()*area[3];c.save();c.translate(x,y);c.rotate(rnd()*Math.PI);c.fillStyle=SPR[i%5];rr(c,-9,-3.5,18,7,3.5);c.fill();c.restore()}}
+function brand(c,dark){font(c,21,SAN,700);c.fillStyle=dark?'rgba(244,248,238,.85)':INK;c.letterSpacing='5px';c.fillText('FIRSTGLANCE STUDIO',70,92);c.letterSpacing='0px'}
+function pager(c,i,dark,n=7){for(let k=0;k<n;k++){c.fillStyle=k===i?RASP:(dark?'rgba(244,248,238,.25)':'rgba(36,48,30,.18)');rr(c,W-70-(n-k)*26,82,k===i?20:10,10,5);c.fill()}}
+function eyebrow(c,t,x,y){font(c,22,SAN,700);c.fillStyle=CRUST;c.letterSpacing='5px';c.fillText(t.toUpperCase(),x,y);c.letterSpacing='0px'}
+function mixed(c,parts,x,y,sz,col=INK){font(c,sz,SER,400);const tot=parts.reduce((a,[t])=>a+c.measureText(t).width,0)+sz*.12;if(tot>940)sz=Math.floor(sz*940/tot);let cx=x;parts.forEach(([t,it])=>{font(c,sz,SER,400,false);if(it){c.save();c.font=`400 ${sz}px "${SER}"`;c.fillStyle=warm(c,cx,c.measureText(t).width);c.setTransform(1,0,-.18,1,0,0);c.fillText(t,cx+y*.18,y);c.restore()}else{c.fillStyle=col;c.fillText(t,cx,y)}cx+=c.measureText(t).width});}
+function browser(c,img,x,y,w,{sx=0,sy=0,sw=img.width,sh=img.height,tilt=0}={}){const h=w*sh/sw+46;c.save();c.translate(x+w/2,y+h/2);c.rotate(tilt);c.translate(-w/2,-h/2);
+ c.shadowColor='rgba(43,26,18,.35)';c.shadowBlur=60;c.shadowOffsetY=30;c.fillStyle='#fff';rr(c,0,0,w,h,22);c.fill();c.shadowColor='transparent';
+ c.strokeStyle='rgba(43,26,18,.12)';c.lineWidth=1.5;rr(c,.5,.5,w-1,h-1,22);c.stroke();
+ ['#ff5f57','#febc2e','#28c840'].forEach((col,i)=>{c.fillStyle=col;c.beginPath();c.arc(26+i*22,23,6.5,0,7);c.fill()});
+ c.fillStyle='#F3EBDF';rr(c,w/2-170,11,340,24,12);c.fill();font(c,15,SAN,500);c.fillStyle=MUT;c.textAlign='center';c.fillText('yourpicnics.com',w/2,28);c.textAlign='left';
+ c.save();rr(c,0,46,w,h-46,[0,0,22,22]);c.clip();c.drawImage(img,sx,sy,sw,sh,0,46,w,h-46);c.restore();c.restore();return h}
+function phone(c,img,x,y,w){const h=w*img.height/img.width;c.save();c.shadowColor='rgba(43,26,18,.4)';c.shadowBlur=60;c.shadowOffsetY=30;c.fillStyle=INK;rr(c,x-16,y-16,w+32,h+32,58);c.fill();c.restore();
+ c.save();rr(c,x,y,w,h,44);c.clip();c.drawImage(img,x,y,w,h);c.restore();c.fillStyle=INK;rr(c,x+w/2-60,y+2,120,26,13);c.fill();return h}
+function hand(c,t,x,y,sz=44,col=RASP,rot=-.04){c.save();c.translate(x,y);c.rotate(rot);font(c,sz,HAND,700);c.fillStyle=col;c.fillText(t,0,0);c.restore()}
+function body(c,t,y,dark){font(c,33,SAN,400);c.fillStyle=dark?'#E8D9C6':MUT;return wrap(c,t,70,y,930,48)}
+function foot(c,t,dark){font(c,20,SAN,500);c.fillStyle=dark?'rgba(251,243,231,.55)':'rgba(122,101,88,.8)';c.fillText(t,70,H-60)}
+
+function gingham(c,x,y,w,h,s=26,col='rgba(241,207,116,.55)'){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle='#FFFDF6';c.fillRect(x,y,w,h);c.fillStyle=col;for(let i=0;i<w/s;i+=2)c.fillRect(x+i*s,y,s,h);for(let j=0;j<h/s;j+=2)c.fillRect(x,y+j*s,w,s);c.restore()}
+function stripe(c,y){gingham(c,0,y,W,26,13)}
+function seeds(c,n,area,dark){for(let i=0;i<n;i++){const x=area[0]+rnd()*area[2],y=area[1]+rnd()*area[3],r=8+rnd()*10;c.save();c.translate(x,y);c.strokeStyle=dark?'rgba(244,248,238,.45)':'rgba(36,48,30,.35)';c.lineWidth=1.4;for(let k=0;k<9;k++){const a=k/9*Math.PI*2;c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(a)*r,Math.sin(a)*r);c.stroke()}c.beginPath();c.moveTo(0,0);c.lineTo(0,r*1.8);c.stroke();c.restore()}}
+const slides=[
+async c=>{seed=5;bg(c);brand(c);pager(c,0);seeds(c,10,[640,130,400,260]);
+ eyebrow(c,'For picnic & proposal companies',70,200);
+ font(c,104,SER,400);c.fillStyle=INK;c.fillText('Your setups look like',70,320);
+ mixed(c,[['magazine covers. ',false]],70,420,104);
+ mixed(c,[['Does your ',false],['booking page?',true]],70,520,104);
+ const im=await S('hero');browser(c,im,90,610,900,{tilt:-.012});stripe(c,H-26);
+ foot(c,'Concept site “Meadowlark Picnics” · swipe →')},
+async c=>{seed=7;bg(c);brand(c);pager(c,1);eyebrow(c,'01 · Set your picnic',70,200);
+ mixed(c,[['They lay it out. ',false],['You set it up.',true]],70,310,92);
+ body(c,'Guests add people, a low table, cushions, florals and a parasol, and watch each piece land on a 3D blanket.',380);
+ const im=await S('cfg');browser(c,im,70,560,940);
+ hand(c,'drag it to turn!',640,1300,48,RASP,-.05)},
+async c=>{seed=9;bg(c);brand(c);pager(c,2);eyebrow(c,'02 · Timed to the light',70,200);
+ mixed(c,[['Today’s sunset, ',false],['built in.',true]],70,310,92);
+ body(c,'The page works out the real sunset for your city every day, and tells guests the perfect start time for golden hour.',380);
+ const im=await S('sun');browser(c,im,70,590,940);
+ const im2=await S('hero');c.save();c.globalAlpha=1;browser(c,im2,560,1000,380,{sx:500,sy:60,sw:500,sh:420,tilt:.03});c.restore();
+ hand(c,'slide from midday to dusk ☀',70,1210,48,CRUST,-.04)},
+async c=>{seed=11;bg(c,true);brand(c,true);pager(c,3,true);seeds(c,14,[60,140,960,200],true);eyebrow(c,'03 · Proposals',70,200);
+ font(c,92,SER,400);c.fillStyle=CREAM;c.fillText('“Marry me”,',70,310);
+ font(c,92,SER,400);const tw=c.measureText('lit up in 3D.').width;c.save();c.fillStyle=warm(c,70,tw);c.setTransform(1,0,-.18,1,0,0);c.fillText('lit up in 3D.',70+400*.18,400);c.restore();
+ font(c,33,SAN,400);c.fillStyle='#CFD9C4';wrap(c,'A dusk scene with string lights, lanterns and a rose-petal heart, so couples can picture the moment before they book.',70,480,930,48);
+ const im=await S('dusk');browser(c,im,70,660,940);
+ hand(c,'the lanterns flicker ✨',600,1300,48,BUTTER,-.05)},
+async c=>{seed=13;bg(c);brand(c);pager(c,4);eyebrow(c,'04 · Booking in 4 steps',70,200);
+ mixed(c,[['No more ',false],['Google Forms.',true]],70,310,92);
+ body(c,'Occasion, date, picnic, details. Every request arrives with the spot, guests and add-ons already filled in.',380);
+ const im=await S('book');browser(c,im,70,560,940);
+ hand(c,'only real dates shown',600,1300,46,RASP,-.04)},
+async c=>{seed=15;bg(c);brand(c);pager(c,5);eyebrow(c,'05 · Made for phones',70,200);
+ mixed(c,[['Most dates are ',false],['planned on a phone.',true]],70,310,84);
+ const im=await S('phone');const pw=400;phone(c,im,W-70-pw-10,420,pw);
+ const pts=['Fast, even on mobile data','Your packages, add-ons and parks','Proposals, birthdays, showers','Your photos, your prices, your rules'];
+ pts.forEach((p,i)=>{const y=480+i*150;c.fillStyle=SPR[i%5];c.beginPath();c.arc(96,y-12,14,0,7);c.fill();font(c,32,SAN,600);c.fillStyle=INK;wrap(c,p,130,y,400,42)});
+ hand(c,'link in bio ready',70,1170,54,RASP,-.05);stripe(c,H-26)},
+async c=>{seed=17;bg(c,true);brand(c,true);pager(c,6,true);seeds(c,22,[60,140,960,240],true);
+ gingham(c,W/2-130,300,260,90,22,'rgba(241,207,116,.6)');
+ c.textAlign='center';font(c,22,SAN,700);c.fillStyle=BUTTER;c.letterSpacing='5px';c.fillText('YOUR PICNICS, ONLINE',W/2,480);c.letterSpacing='0px';
+ font(c,104,SER,400);c.fillStyle=CREAM;c.fillText('Want one made',W/2,600);c.textAlign='left';
+ font(c,104,SER,400);const tw=c.measureText('for your picnics?').width;c.save();c.fillStyle=warm(c,W/2-tw/2,tw);c.setTransform(1,0,-.18,1,0,0);c.fillText('for your picnics?',W/2-tw/2+710*.18,710);c.restore();
+ c.textAlign='center';font(c,34,SAN,400);c.fillStyle='#CFD9C4';wrap(c,'Comment “PICNIC” or DM me and I’ll design a free homepage concept with your own setups. 🧺',W/2,800,820,50,'center');c.textAlign='center';
+ const bw=520;c.fillStyle=BUTTER;rr(c,W/2-bw/2,960,bw,96,48);c.fill();font(c,38,SAN,700);c.fillStyle=INK;c.fillText('Comment PICNIC',W/2,1021);
+ font(c,26,SAN,500);c.fillStyle='rgba(244,248,238,.7)';c.fillText('Agreement first · nothing to pay upfront',W/2,1120);
+ font(c,20,SAN,500);c.fillStyle='rgba(244,248,238,.5)';c.fillText('Concept design, not a real company. Photos and films: Pexels.',W/2,H-60);c.textAlign='left'}
+];
+(async()=>{for(const f of ['400 40px "Instrument Serif"','700 40px "DM Sans"','600 40px "DM Sans"','500 40px "DM Sans"','400 40px "DM Sans"','700 40px "Caveat"'])await document.fonts.load(f);
+ const files=[];for(let i=0;i<slides.length;i++){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e});
+</script></body></html>
