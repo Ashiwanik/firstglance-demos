@@ -632,21 +632,21 @@ html.ml-intro .ml-unfold{display:grid;place-items:center;align-content:center;ga
 .ml-pet{position:fixed;z-index:120;pointer-events:none;width:12px;height:16px;border-radius:70% 0 70% 0;background:var(--c);animation:mlPet 1.3s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes mlPet{0%{transform:translate(0,0) rotate(0) scale(.4)}30%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1);opacity:0}}
 /* ants */
-.ml-ants{position:relative;height:26px;margin-top:40px;overflow:hidden}
+.ml-ants{position:relative;height:26px;margin:46px max(clamp(16px,5vw,72px),env(safe-area-inset-left,0px)) 0;overflow:hidden}
 .ml-ants::before{content:"";position:absolute;left:0;right:0;top:20px;border-top:1px dashed rgba(39,48,31,.18)}
-.ml-ants span{position:absolute;left:-60px;top:6px;width:18px;height:12px;animation:mlMarch 26s linear infinite;animation-delay:calc(var(--i)*-1.6s)}
+.ml-ants span{position:absolute;left:-30px;top:6px;width:18px;height:12px;animation:mlMarch 30s linear infinite;animation-delay:calc(var(--i)*-1.1s - 8s)}
 .ml-ants span svg{width:100%;height:100%;animation:mlBob .22s steps(2) infinite}
 .ml-ants span:nth-child(3) svg::after{content:""}
 .ml-ants:hover span,.ml-ants.run span{animation-duration:6s}
 .ml-ants .crumb{position:absolute;right:8%;top:6px;width:9px;height:7px;border-radius:3px;background:#E8C98A;animation:none}
-@keyframes mlMarch{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 120px))}}
+@keyframes mlMarch{from{left:-30px}to{left:calc(100% + 30px)}}
 @keyframes mlBob{50%{transform:translateY(-1px)}}
 /* footer wildflowers */
 .ml-flowers{position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none;z-index:0}
 .ml-flowers path.stem{fill:none;stroke:#5C7848;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
 .ml-flowers .bloom{transform-box:fill-box;transform-origin:50% 50%;transform:scale(0);transition:transform .7s cubic-bezier(.3,1.6,.4,1)}
 .ml-flowers.grow path.stem{stroke-dashoffset:0}.ml-flowers.grow .bloom{transform:none}
-footer.dk{position:relative}footer.dk>*{position:relative;z-index:1}
+footer.dk{position:relative}footer.dk>*{position:relative;z-index:1}footer.dk>svg.ml-flowers{position:absolute;z-index:0}
 @media(max-width:700px){.ml-flowers{height:96px}.ml-name{font-size:50px}}
 @media(prefers-reduced-motion:reduce){html.ml-intro .ml-unfold{display:none}.ml-seeds,.ml-bird,.ml-pet{display:none}.ml-ants span{animation:none}.ml-sunic{animation:none}}
 </style>
@@ -678,7 +678,7 @@ if(!RM){setTimeout(fly,document.documentElement.classList.contains('ml-intro')?7
 const PC=['#F1CF74','#A3B790','#F6D5CF','#FFF8E3','#E9B44C'];
 if(!RM)addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('canvas,input,select,textarea,.ml-bird,label'))return;for(let i=0;i<7;i++){const p=document.createElement('span');p.className='ml-pet';const a=Math.random()*6.28,d=30+Math.random()*60;p.style.cssText='left:'+e.clientX+'px;top:'+e.clientY+'px;--c:'+PC[i%5]+';--x:'+(Math.cos(a)*d)+'px;--y:'+(Math.sin(a)*d+50)+'px;--r:'+(Math.random()*400-200)+'deg';document.body.appendChild(p);setTimeout(()=>p.remove(),1400)}},{passive:true});
 /* ants along the booking section */
-const book=document.getElementById('book');if(book){const wrap=book.querySelector('.wrap')||book;const a=document.createElement('div');a.className='ml-ants';a.setAttribute('aria-hidden','true');
+const book=document.getElementById('book');if(book){const wrap=book;const a=document.createElement('div');a.className='ml-ants';a.setAttribute('aria-hidden','true');
  const ant='<svg viewBox="0 0 18 12"><ellipse cx="4" cy="7" rx="3.2" ry="2.6" fill="#3A2A1E"/><ellipse cx="9" cy="7" rx="2" ry="1.8" fill="#3A2A1E"/><circle cx="13.5" cy="6.4" r="2.2" fill="#3A2A1E"/><path d="M15 4.6 L17.5 2.5 M15.2 5 L17.8 4.4 M6 8.5 L4.5 11.5 M9 8.5 L9 11.6 M10.5 8.5 L12.5 11.4" stroke="#3A2A1E" stroke-width=".8" stroke-linecap="round"/></svg>';
  let h='';for(let i=0;i<7;i++)h+='<span style="--i:'+i+'">'+ant+'</span>';a.innerHTML=h;wrap.appendChild(a);
  a.addEventListener('pointerenter',()=>a.classList.add('run'));a.addEventListener('pointerleave',()=>setTimeout(()=>a.classList.remove('run'),1500));a.addEventListener('touchstart',()=>{a.classList.add('run');setTimeout(()=>a.classList.remove('run'),2500)},{passive:true})}
