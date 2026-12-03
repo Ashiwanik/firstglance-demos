@@ -7,218 +7,180 @@
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Sunsmith</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-/* Layout: classic recycling-business site, as on the reference sites. Contact bar, logo header,
-   white nav, image hero with quote form, then alternating white and pale-blue bands (light, AX-style). */
+/* Layout: light, airy recycling-business site in the AX Recycling palette.
+   One header, a split hero, then a few calm sections on white and pale blue. */
 :root{
-  --white:#FFFFFF; --soft:#F1F9FE; --soft-2:#E3F2FB; --line:#D9E8F2; --text:#5E6478; --head:#080337;
-  --navy:#0F3047; --navy-2:#174260; --on-navy:#E9EEF8; --on-navy-muted:#A9B6D2;
-  --lime:#8DC63F; --lime-d:#6FA52A; --on-lime:#0F2A12; --lime-ink:#4E7F17; --yellow:#FFC21A; --on-yellow:#231A00;
-  --head-font:"Raleway",Arial,sans-serif; --body-font:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --white:#FFFFFF; --soft:#F1F9FE; --soft-2:#E4F2FB; --line:#DCEAF3;
+  --text:#5B6276; --head:#0B1A3A; --navy:#0F3047; --navy-2:#174260;
+  --green:#8DC63F; --green-d:#76AE2B; --green-ink:#4B7C14; --on-green:#0F2A12;
+  --yellow:#FFC21A; --on-yellow:#231A00;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --r:16px; --shadow:0 18px 40px -24px rgba(15,48,71,.35);
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--white);color:var(--text);font-family:var(--body-font);font-size:16px;line-height:1.65}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--soft)}
+body{background:var(--white);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.7}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--white)}
 a{color:inherit}
-img,canvas{max-width:100%;display:block}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-h1,h2,h3,h4{font-family:var(--head-font);color:var(--head);line-height:1.2;margin:0;text-wrap:balance}
-h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800}
-h3{font-size:1.2rem;font-weight:700}
+canvas{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:6px}
+h1,h2,h3{color:var(--head);line-height:1.15;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800}
+h3{font-size:1.12rem;font-weight:700;letter-spacing:-.01em}
 p{margin:0}
-.wrap{max-width:1200px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.sec{padding-block:clamp(3.5rem,7vw,5.5rem)}
+.wrap{max-width:1160px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.sec{padding-block:clamp(4rem,9vw,7rem)}
 .soft{background:var(--soft)}
-.navy{background:var(--soft-2);color:var(--text)}
-.title{text-align:center;max-width:760px;margin:0 auto clamp(2rem,4vw,3rem);display:grid;gap:.8rem;justify-items:center}
-.title.left{text-align:left;justify-items:start;margin-left:0}
-.kicker{font-family:var(--head-font);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime-ink)}
-.bar{width:60px;height:4px;background:var(--lime);border-radius:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--head-font);font-weight:700;font-size:.92rem;letter-spacing:.04em;text-transform:uppercase;padding:.95em 1.8em;border-radius:4px;border:0;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.head{display:grid;gap:.9rem;max-width:640px;margin:0 auto clamp(2.5rem,5vw,3.5rem);text-align:center;justify-items:center}
+.head.left{text-align:left;justify-items:start;margin-left:0}
+.head p{font-size:1.05rem}
+.tag{display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:700;color:var(--green-ink);background:#8DC63F24;padding:.35rem .85rem;border-radius:99px}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--font);font-weight:700;font-size:.95rem;padding:.95em 1.6em;border-radius:99px;border:0;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
-.btn-lime{background:var(--lime);color:var(--on-lime)}.btn-lime:hover{background:var(--lime-d)}
+.btn-green{background:var(--green);color:var(--on-green);box-shadow:0 10px 24px -12px #6fa52aaa}.btn-green:hover{background:var(--green-d)}
 .btn-navy{background:var(--navy);color:var(--white)}.btn-navy:hover{background:var(--navy-2)}
-.btn-yellow{background:var(--yellow);color:var(--on-yellow)}
-.btn-line{background:transparent;color:var(--white);box-shadow:inset 0 0 0 2px var(--white)}
-.ic{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-ghost{background:var(--white);color:var(--head);box-shadow:inset 0 0 0 1.5px var(--line)}
+.ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* top bar + header + nav */
-.topbar{background:var(--soft);color:var(--text);font-size:.82rem;border-bottom:1px solid var(--line)}
-.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;padding-block:.5rem;flex-wrap:wrap}
-.topbar span{display:inline-flex;align-items:center;gap:.4rem}
-.brand{background:var(--white)}
-.brand .btn{white-space:nowrap}
-@media (max-width:420px){.brand .btn{padding:.8em 1em;font-size:.8rem}.logo{font-size:1.5rem}}
-.brand .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.3rem}
-.logo{display:inline-flex;align-items:center;text-decoration:none;font-family:var(--head-font);font-weight:800;font-size:1.9rem;letter-spacing:.02em;line-height:1}
-.logo b{background:var(--lime);color:var(--white);padding:.18em .25em .18em .35em}
-.logo i{font-style:normal;background:var(--head);color:var(--white);padding:.18em .35em .18em .25em}
-.contacts{display:flex;gap:2rem}
-.cbox{display:flex;align-items:center;gap:.8rem;text-decoration:none}
-.cbox .sq{width:46px;height:46px;border:2px solid var(--lime);display:grid;place-items:center;color:var(--lime-d)}
-.cbox small{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text)}
-.cbox strong{font-family:var(--head-font);font-size:1.1rem;color:var(--head)}
-nav.main{background:var(--white);border-top:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:50;box-shadow:0 2px 10px #0e1b3d1f}
-nav.main .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-nav.main ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
-nav.main li a{display:block;padding:1.05rem 1.05rem;font-family:var(--head-font);font-weight:700;font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--head)}
-nav.main li a:hover{color:var(--lime-d)}
-nav.main li:first-child a{color:var(--lime-d)}
-nav.main .call{font-family:var(--head-font);font-weight:800;color:var(--on-yellow);background:var(--yellow);padding:.6rem 1.1rem;border-radius:99px;text-decoration:none;display:inline-flex;gap:.4rem;align-items:center;white-space:nowrap}
-.menu-btn{display:none;background:transparent;border:2px solid var(--head);color:var(--head);font-family:var(--head-font);font-weight:800;padding:.45rem .8rem;border-radius:4px;margin-block:.55rem;cursor:pointer}
-@media (max-width:1060px){.contacts .cbox:last-child{display:none}}
-@media (max-width:900px){
-  .contacts{display:none}
-  .menu-btn{display:inline-block}
-  nav.main ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--white);padding-bottom:.5rem;box-shadow:0 10px 20px #0e1b3d26}
-  nav.main ul.open{display:flex}
-  nav.main li a{padding:.8rem max(16px,env(safe-area-inset-left,0px))}
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:#ffffffe6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:74px}
+.logo{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;font-weight:800;font-size:1.35rem;color:var(--head);letter-spacing:-.02em}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:var(--green);display:grid;place-items:center;color:var(--white)}
+.logo .mark svg{width:20px;height:20px}
+.logo em{font-style:normal;color:var(--green-d)}
+header nav ul{list-style:none;margin:0;padding:0;display:flex;gap:2rem}
+header nav a{text-decoration:none;font-weight:600;font-size:.94rem;color:var(--head)}
+header nav a:hover{color:var(--green-d)}
+.hdr-cta{display:flex;align-items:center;gap:.8rem}
+.hdr-cta .phone{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;color:var(--head);text-decoration:none;font-size:.95rem}
+.hdr-cta .phone .ic{color:var(--green-d)}
+.hdr-cta .btn{padding:.7em 1.3em;font-size:.9rem}
+.menu-btn{display:none;background:var(--soft);border:0;border-radius:10px;width:44px;height:44px;cursor:pointer;color:var(--head)}
+@media (max-width:980px){.hdr-cta .phone{display:none}}
+@media (max-width:820px){
+  .menu-btn{display:grid;place-items:center}
+  header nav ul{display:none;position:absolute;left:0;right:0;top:74px;flex-direction:column;gap:0;background:var(--white);border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px #0f304755}
+  header nav ul.open{display:flex}
+  header nav a{display:block;padding:.9rem max(20px,env(safe-area-inset-left,0px))}
 }
+@media (max-width:420px){.hdr-cta .btn{display:none}}
 
 /* hero */
-.hero{position:relative;color:var(--white);overflow:hidden;background:#5d636b}
-.hero canvas.bg{position:absolute;inset:0;width:100%;height:100%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#3a404acc 0%,#3a404a99 55%,#3a404a55 100%)}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(2rem,5vw,4rem);align-items:center;padding-block:clamp(3.5rem,7vw,5.5rem)}
-.hero h1{color:var(--white);font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;margin:.8rem 0 1.2rem}
-.hero h1 span{color:#B5E46A}
-.hero p.lead{font-size:1.08rem;color:#DCE3F2;max-width:58ch}
-.hero .btns{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
-.hero .pre{font-family:var(--head-font);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;color:#D8F0B4;display:inline-block;border-left:4px solid var(--lime);padding-left:.8rem}
-.quote{background:var(--white);color:var(--text);border-radius:8px;padding:clamp(1.4rem,3vw,2rem);box-shadow:0 25px 50px -20px #000a;display:grid;gap:.9rem;min-width:0}
-.quote h2{font-size:1.7rem}
-.quote p.sm{font-size:.88rem;margin-top:-.4rem}
-.fld{display:grid;gap:.25rem}
-.fld label{font-size:.78rem;font-weight:700;color:var(--head);text-transform:uppercase;letter-spacing:.06em}
-.fld input,.fld select,.fld textarea{font:inherit;font-size:.95rem;color:var(--head);background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:.7rem .8rem;width:100%}
-.fld textarea{min-height:4.5rem;resize:vertical}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-.msg{background:var(--soft);border-left:4px solid var(--lime-d);padding:.8rem 1rem;font-size:.9rem;color:var(--head)}
-.err{color:#B3261E;font-size:.88rem}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
-@media (max-width:420px){.two{grid-template-columns:1fr}}
-
-/* trust strip */
-.trust{background:var(--soft);border-bottom:1px solid var(--line)}
-.trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem;padding-block:2rem}
-.trust div{display:flex;gap:.9rem;align-items:flex-start}
-.trust .ico{width:48px;height:48px;border-radius:50%;background:var(--white);border:2px solid var(--lime);display:grid;place-items:center;color:var(--navy);flex:none}
-.trust h3{font-size:1.02rem}
-.trust p{font-size:.88rem}
-@media (max-width:900px){.trust .wrap{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.trust .wrap{grid-template-columns:1fr}}
-
-.qbar{background:var(--lime);border-radius:8px;padding:1.3rem 1.8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:2.5rem}
-.qbar h3{color:var(--on-lime);font-size:1.3rem}
+.hero{background:linear-gradient(180deg,var(--soft) 0%,var(--white) 100%);padding-block:clamp(3rem,7vw,5.5rem) clamp(3.5rem,7vw,6rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2.5rem,6vw,5rem);align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4rem);font-weight:800;letter-spacing:-.035em;margin:1.1rem 0 1.2rem}
+.hero h1 span{color:var(--green-d)}
+.hero p.lead{font-size:1.12rem;max-width:50ch}
+.hero .btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.ticks{list-style:none;padding:0;margin:2rem 0 0;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;font-size:.92rem;font-weight:600;color:var(--head)}
+.ticks li{display:inline-flex;align-items:center;gap:.45rem}
+.ticks .ic{color:var(--green-d)}
+.visual{position:relative;min-width:0}
+.visual canvas{width:100%;aspect-ratio:5/4;height:auto;border-radius:28px;box-shadow:0 40px 80px -40px rgba(15,48,71,.55)}
+.float{position:absolute;background:var(--white);border-radius:14px;box-shadow:var(--shadow);padding:.8rem 1rem;display:flex;align-items:center;gap:.7rem;font-size:.85rem;line-height:1.35}
+.float b{display:block;color:var(--head);font-size:.95rem}
+.float .dot{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
+.f1{left:-18px;bottom:28px}.f1 .dot{background:#8DC63F2e;color:var(--green-ink)}
+.f2{right:-14px;top:26px}.f2 .dot{background:#C8743A26;color:#A85722}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.f1{left:12px}.f2{right:12px}}
 
 /* services */
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
 @media (max-width:900px){.cards{grid-template-columns:1fr 1fr}}
 @media (max-width:580px){.cards{grid-template-columns:1fr}}
-.card{background:var(--white);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
-.card:hover{box-shadow:0 18px 35px -18px #0e1b3d66;transform:translateY(-3px)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .card canvas{width:100%;aspect-ratio:16/10;height:auto}
-.card .body{padding:1.4rem;display:grid;gap:.7rem;align-content:start;flex:1}
-.card .body p{font-size:.94rem}
-.more{font-family:var(--head-font);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--navy);text-decoration:none;border-bottom:2px solid var(--lime);justify-self:start;margin-top:auto}
-.center{text-align:center;margin-top:2.5rem}
-
-/* yellow cta */
-.ybar{background:var(--yellow);color:var(--on-yellow)}
-.ybar .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;padding-block:2.4rem}
-.ybar h2{color:var(--on-yellow);font-size:clamp(1.5rem,3vw,2rem)}
-.ybar p{max-width:60ch;margin-top:.4rem}
+.card .body{padding:1.3rem 1.4rem 1.5rem;display:grid;gap:.45rem}
+.card p{font-size:.94rem}
 
 /* prices */
-.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
-@media (max-width:900px){.prices{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.prices{grid-template-columns:1fr}}
-.price{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:1.4rem;display:grid;gap:.35rem}
-.price .dot{width:38px;height:38px;border-radius:50%;margin-bottom:.4rem}
-.price p{font-size:.9rem}
-.price strong{font-family:var(--head-font);font-size:1.35rem;color:var(--navy);font-variant-numeric:tabular-nums;margin-top:.4rem}
-.price strong small{font-size:.85rem;font-weight:600;color:var(--text)}
-.note{text-align:center;font-size:.88rem;margin-top:1.4rem}
+.prices{max-width:860px;margin:0 auto;background:var(--white);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.prow{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;padding:1.05rem 1.6rem;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.prow .sw{width:36px;height:36px;border-radius:10px}
+.prow b{color:var(--head);font-weight:700}
+.prow small{display:block;font-size:.84rem}
+.prow strong{color:var(--head);font-size:1.05rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prow strong em{font-style:normal;font-weight:500;font-size:.8rem;color:var(--text)}
+@media (max-width:480px){.prow{grid-template-columns:auto 1fr;padding:1rem 1.1rem}.prow strong{grid-column:2}}
+.note{text-align:center;font-size:.88rem;margin-top:1.3rem}
 
-/* process */
-.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem;counter-reset:s}
-@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+/* steps */
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;position:relative}
+.steps::before{content:"";position:absolute;top:30px;left:12%;right:12%;border-top:2px dashed var(--line)}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}.steps::before{display:none}}
 @media (max-width:520px){.steps{grid-template-columns:1fr}}
-.steps>li{counter-increment:s;display:grid;gap:.6rem;align-content:start}
-.steps>li::before{content:"0" counter(s);font-family:var(--head-font);font-weight:800;font-size:4.2rem;line-height:1;color:transparent;-webkit-text-stroke:2px var(--line)}
-.steps>li h3::after{content:"";display:block;width:40px;height:3px;background:var(--lime);margin-top:.6rem}
-.steps ul{margin:0;padding-left:1.1rem;font-size:.92rem}
+.steps li{text-align:center;display:grid;gap:.6rem;justify-items:center;position:relative}
+.steps .num{width:60px;height:60px;border-radius:50%;background:var(--white);border:2px solid var(--green);color:var(--green-ink);display:grid;place-items:center;font-weight:800;font-size:1.1rem;box-shadow:0 0 0 8px var(--white)}
+.steps p{font-size:.94rem;max-width:26ch}
 
-/* upcycling */
-.up{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,4rem);align-items:center}
-@media (max-width:900px){.up{grid-template-columns:1fr}}
-.up canvas{width:100%;aspect-ratio:1/1;height:auto;border-radius:6px}
-.up p{color:var(--text)}
-.matgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.6rem}
-.matgrid figure{margin:0;display:grid;gap:.45rem;text-align:center}
-.matgrid canvas{aspect-ratio:4/3;border-radius:4px}
-.matgrid figcaption{font-family:var(--head-font);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--head)}
+/* solar */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,6vw,5rem);align-items:center}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.split canvas{width:100%;aspect-ratio:1/1;height:auto;border-radius:28px}
+.comp{display:grid;gap:.9rem}
+.comp .barline{display:flex;height:14px;border-radius:99px;overflow:hidden}
+.comp ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem 1rem;font-size:.88rem}
+.comp li{display:flex;align-items:center;gap:.5rem}
+.comp li i{width:10px;height:10px;border-radius:3px;flex:none}
+@media (max-width:420px){.comp ul{grid-template-columns:1fr 1fr}}
+.law{margin-top:1.8rem;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.3rem;display:flex;gap:.9rem;align-items:flex-start;font-size:.93rem}
+.law .ic{color:var(--green-d);width:1.5em;height:1.5em;margin-top:.1rem}
+.law b{color:var(--head)}
 
 /* why */
-.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:start}
-@media (max-width:900px){.why{grid-template-columns:1fr}}
-.why canvas{width:100%;aspect-ratio:4/5;height:auto;border-radius:6px}
-.pts{display:grid;gap:1.5rem;margin-top:1.6rem}
-.pts div{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start}
-.pts b{width:48px;height:48px;border-radius:50%;background:var(--lime);color:var(--on-lime);font-family:var(--head-font);font-weight:800;display:grid;place-items:center}
-.pts p{font-size:.95rem;margin-top:.3rem}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem}
+@media (max-width:900px){.feats{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.feats{grid-template-columns:1fr}}
+.feat{display:grid;gap:.6rem;align-content:start}
+.feat .ib{width:52px;height:52px;border-radius:14px;background:var(--soft-2);color:var(--navy);display:grid;place-items:center}
+.feat .ib .ic{width:24px;height:24px}
+.feat p{font-size:.94rem}
 
-/* who */
-.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
-@media (max-width:900px){.who{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.who{grid-template-columns:1fr}}
-.who div{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--lime);border-radius:6px;padding:1.4rem;display:grid;gap:.5rem;align-content:start}
-.who p{font-size:.93rem}
-
-/* laws */
-.laws{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem)}
-@media (max-width:900px){.laws{grid-template-columns:1fr}}
-.laws ul{margin:1rem 0 0;padding:0;list-style:none;display:grid;gap:.7rem}
-.laws li{display:flex;gap:.7rem;align-items:flex-start}
-.laws li::before{content:"";width:18px;height:18px;flex:none;margin-top:.25rem;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' stroke='%2317200A' stroke-width='3' fill='none'/%3E%3C/svg%3E") center/12px no-repeat}
-.box{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1.6rem;display:grid;gap:.8rem}
-.box table{width:100%;border-collapse:collapse;font-size:.93rem;font-variant-numeric:tabular-nums}
-.box td{padding:.45rem 0;border-bottom:1px dashed var(--line)}
-.box td:last-child{text-align:right;font-weight:600;color:var(--head)}
-.box small{font-size:.8rem}
-
-/* faq */
-.faq{max-width:860px;margin:0 auto}
-details{background:var(--white);border:1px solid var(--line);border-radius:6px;margin-bottom:.8rem}
-summary{font-family:var(--head-font);font-weight:700;color:var(--head);padding:1rem 1.2rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
-summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--lime-d)}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2.5rem,6vw,5rem);align-items:start}
+@media (max-width:900px){.contact{grid-template-columns:1fr}}
+.info{display:grid;gap:1rem}
+.info div{display:flex;gap:.9rem;align-items:center}
+.info .ib{width:46px;height:46px;border-radius:12px;background:var(--white);border:1px solid var(--line);display:grid;place-items:center;color:var(--green-d);flex:none}
+.info b{display:block;color:var(--head)}
+.info span{font-size:.93rem}
+.ph{color:#A35F00;font-weight:600}
+details{border-bottom:1px solid var(--line);padding:1rem 0}
+details:first-of-type{border-top:1px solid var(--line);margin-top:2rem}
+summary{font-weight:700;color:var(--head);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--green-d);font-size:1.3rem;line-height:1}
 details[open] summary::after{content:"–"}
-details p{padding:0 1.2rem 1.1rem;font-size:.95rem}
+details p{margin-top:.5rem;font-size:.94rem}
+form.quote{background:var(--white);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:clamp(1.5rem,4vw,2.5rem);display:grid;gap:1rem;min-width:0}
+form.quote h3{font-size:1.5rem;font-weight:800}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:460px){.two{grid-template-columns:1fr}}
+.fld{display:grid;gap:.35rem;min-width:0}
+.fld label{font-size:.85rem;font-weight:600;color:var(--head)}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:.95rem;color:var(--head);background:var(--soft);border:1.5px solid transparent;border-radius:12px;padding:.8rem .95rem;width:100%;transition:border-color .2s,background .2s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--green);background:var(--white)}
+.fld textarea{min-height:6rem;resize:vertical}
+.err{color:#B3261E;font-size:.88rem}
+.ok{background:#8DC63F1f;color:var(--on-green);border-radius:12px;padding:.9rem 1.1rem;font-size:.92rem}
 
-/* help band + contact */
-.help{background:var(--lime)}
-.help .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-block:2rem}
-.help h2{color:var(--on-lime);font-size:clamp(1.3rem,2.6vw,1.8rem);text-transform:uppercase}
-.ccards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
-@media (max-width:800px){.ccards{grid-template-columns:1fr}}
-.ccards div{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:1.6rem;display:flex;gap:1rem;align-items:flex-start;box-shadow:0 10px 30px -20px #0e1b3d55}
-.ccards .sq{width:48px;height:48px;border:2px solid var(--lime);display:grid;place-items:center;color:var(--lime-d);flex:none}
-.ccards h3{font-size:.95rem;text-transform:uppercase;letter-spacing:.06em}
-.ccards p{font-size:.93rem}
-
-footer{background:var(--soft-2);color:var(--text);font-size:.92rem}
-footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2rem;padding-block:3.5rem 2.5rem}
-@media (max-width:900px){footer .cols{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){footer .cols{grid-template-columns:1fr}}
-footer h4{color:var(--head);font-size:1rem;margin-bottom:.9rem;text-transform:uppercase;letter-spacing:.06em}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
-footer a{text-decoration:none}footer a:hover{color:var(--lime-d)}
-footer .base{border-top:1px solid var(--line)}
-footer .base .wrap{padding-block:1.2rem calc(1.2rem + env(safe-area-inset-bottom,0px));font-size:.82rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
-.ph{color:#B26A00;font-weight:600}
+/* cta + footer */
+.cta{background:var(--green);border-radius:28px;padding:clamp(2rem,5vw,3.2rem);display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:#ffffff26}
+.cta h2{color:var(--on-green);font-size:clamp(1.6rem,3.2vw,2.3rem);max-width:22ch}
+.cta p{color:var(--on-green);margin-top:.5rem;opacity:.85}
+.cta .btn{position:relative;z-index:1}
+footer{border-top:1px solid var(--line);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-block:2rem calc(2rem + env(safe-area-inset-bottom,0px))}
+footer nav{display:flex;flex-wrap:wrap;gap:1.4rem}
+footer nav a{text-decoration:none}footer nav a:hover{color:var(--green-d)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -226,67 +188,170 @@ footer .base .wrap{padding-block:1.2rem calc(1.2rem + env(safe-area-inset-bottom
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
   <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7l-3 7a3 3 0 0 0 6 0L6 7zm12 0-3 7a3 3 0 0 0 6 0l-3-7zM6 7h12"/></symbol>
   <symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-6 6-10 16-10 0 10-4 17-9 17z"/><path d="M4 21c4-6 7-9 11-11"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 </svg>
 
-<div class="topbar">
+<header>
   <div class="wrap">
-    <span><svg class="ic"><use href="#i-pin"/></svg>Yard address: <b class="ph">add yours</b>, Melbourne VIC</span>
-    <span><svg class="ic"><use href="#i-clock"/></svg>Mon–Fri 7:00am–4:30pm · Sat 8:00am–12:00pm</span>
-  </div>
-</div>
-
-<div class="brand">
-  <div class="wrap">
-    <a class="logo" href="#home" aria-label="Sunsmith home"><b>SUN</b><i>SMITH</i></a>
-    <div class="contacts">
-      <a class="cbox" href="#contact"><span class="sq"><svg class="ic"><use href="#i-phone"/></svg></span><span><small>Call us</small><strong>03 0000 0000</strong></span></a>
-      <a class="cbox" href="#contact"><span class="sq"><svg class="ic"><use href="#i-mail"/></svg></span><span><small>Email us</small><strong>info@sunsmith.com.au</strong></span></a>
+    <a class="logo" href="#home" aria-label="Sunsmith home"><span class="mark"><svg class="ic"><use href="#i-sun"/></svg></span><span>Sun<em>smith</em></span></a>
+    <nav aria-label="Main">
+      <ul id="menu">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#prices">Prices</a></li>
+        <li><a href="#solar">Solar panels</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="hdr-cta">
+      <a class="phone" href="#contact"><svg class="ic"><use href="#i-phone"/></svg>03 0000 0000</a>
+      <a class="btn btn-green" href="#contact">Get a quote</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg class="ic"><use href="#i-menu"/></svg></button>
     </div>
-    <a class="btn btn-navy" href="#quote">Get a quote</a>
   </div>
-</div>
-
-<nav class="main" aria-label="Main">
-  <div class="wrap">
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">☰ MENU</button>
-    <ul id="menu">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#prices">Scrap Prices</a></li>
-      <li><a href="#solar">Solar Panels</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#about">About Us</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a class="call" href="#contact"><svg class="ic"><use href="#i-phone"/></svg>03 0000 0000</a>
-  </div>
-</nav>
+</header>
 
 <section class="hero" id="home">
-  <canvas class="bg" id="heroCanvas" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <span class="pre">Dispose of old, damaged or end-of-life panels responsibly</span>
-      <h1>Solar Panel &amp; Scrap Metal Recycling <span>Melbourne</span></h1>
-      <p class="lead">At Sunsmith we make it easy to turn unwanted solar panels and scrap metal into value. We collect from your site, weigh every load in front of you, pay fair market rates for metal and give you a recovery certificate that shows none of it went to landfill.</p>
+      <span class="tag">Solar panel &amp; scrap metal recycling · Melbourne</span>
+      <h1>Turn old panels and scrap into <span>value.</span></h1>
+      <p class="lead">We collect your end-of-life solar panels and scrap metal, pay fair rates for what's valuable, and keep everything out of landfill.</p>
       <div class="btns">
-        <a class="btn btn-lime" href="#quote">Arrange a pickup</a>
-        <a class="btn btn-line" href="#prices">View scrap prices</a>
+        <a class="btn btn-green" href="#contact">Arrange a pickup</a>
+        <a class="btn btn-ghost" href="#prices">See scrap prices</a>
       </div>
+      <ul class="ticks">
+        <li><svg class="ic"><use href="#i-check"/></svg>Free quotes</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Pickup or drop-off</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Recovery certificate</li>
+      </ul>
+    </div>
+    <div class="visual">
+      <canvas data-art="solar" width="1000" height="800" aria-label="Illustration of a solar farm"></canvas>
+      <div class="float f1"><span class="dot"><svg class="ic"><use href="#i-doc"/></svg></span><span><b>2,000 kg recovered</b>Certificate issued</span></div>
+      <div class="float f2"><span class="dot"><svg class="ic"><use href="#i-scale"/></svg></span><span><b>Copper $7–$11/kg</b>Sample rate</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">What we recycle</span>
+      <h2>Simple recycling for every kind of load</h2>
+      <p>From one old panel to a full site clear-out, we handle the sorting so you don't have to.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><canvas data-art="solarClose" width="640" height="400"></canvas><div class="body"><h3>Solar panels</h3><p>Any brand, any condition. Glass, frames and cells are separated and reused.</p></div></article>
+      <article class="card"><canvas data-art="copper" width="640" height="400"></canvas><div class="body"><h3>Copper</h3><p>Pipe, tube, bright wire and offcuts. One of the highest-value metals we buy.</p></div></article>
+      <article class="card"><canvas data-art="alu" width="640" height="400"></canvas><div class="body"><h3>Aluminium</h3><p>Panel frames, racking, extrusions and sheet. Clean metal earns a better rate.</p></div></article>
+      <article class="card"><canvas data-art="steel" width="640" height="400"></canvas><div class="body"><h3>Steel &amp; stainless</h3><p>Structural steel, sheet, posts and appliances. Small loads to bulk.</p></div></article>
+      <article class="card"><canvas data-art="cable" width="640" height="400"></canvas><div class="body"><h3>Cable &amp; wire</h3><p>Building cable, PV cable and leads, graded by copper content.</p></div></article>
+      <article class="card"><canvas data-art="brass" width="640" height="400"></canvas><div class="body"><h3>Brass &amp; batteries</h3><p>Taps, valves and fittings, plus lead-acid and inverter batteries.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft" id="prices">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Transparent pricing</span>
+      <h2>Scrap metal prices</h2>
+      <p>Every quote starts from current market rates, then reflects the weight, grade and cleanliness of your load.</p>
+    </div>
+    <div class="prices" id="priceList"></div>
+    <p class="note">Sample rates per kg. Final price is confirmed on the weighbridge.</p>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">How it works</span>
+      <h2>Four easy steps</h2>
+    </div>
+    <ol class="steps">
+      <li><span class="num">1</span><h3>Get a quote</h3><p>Tell us what you have, or send a photo.</p></li>
+      <li><span class="num">2</span><h3>We collect</h3><p>Pickup, bin on site or drop off at our yard.</p></li>
+      <li><span class="num">3</span><h3>Weigh &amp; sort</h3><p>Weighed in front of you, then separated by material.</p></li>
+      <li><span class="num">4</span><h3>Get paid</h3><p>Fast payment for metal, plus your recovery certificate.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec soft" id="solar">
+  <div class="wrap split">
+    <canvas data-art="panelBig" width="800" height="800" aria-label="Illustration of a solar panel"></canvas>
+    <div>
+      <div class="head left">
+        <span class="tag">Solar panel recycling</span>
+        <h2>Nearly every part of a panel can be reused</h2>
+        <p>We recover the glass, aluminium, silicon, copper and silver from old panels, and supply them back to construction and manufacturing.</p>
+      </div>
+      <div class="comp">
+        <div class="barline" aria-hidden="true">
+          <span style="width:75%;background:#9FD3E6"></span><span style="width:10%;background:#7C86A6"></span><span style="width:8%;background:#C9CFD8"></span><span style="width:5%;background:#3E67E0"></span><span style="width:2%;background:#D07A3E"></span>
+        </div>
+        <ul>
+          <li><i style="background:#9FD3E6"></i>Glass 75%</li>
+          <li><i style="background:#7C86A6"></i>Polymers 10%</li>
+          <li><i style="background:#C9CFD8"></i>Aluminium 8%</li>
+          <li><i style="background:#3E67E0"></i>Silicon 5%</li>
+          <li><i style="background:#D07A3E"></i>Copper &amp; silver 2%</li>
+        </ul>
+      </div>
+      <div class="law"><svg class="ic"><use href="#i-leaf"/></svg><p><b>Panels can't go to landfill in Victoria.</b> They're classed as e-waste. Every load we take comes with a chain-of-custody record for your compliance.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Why Sunsmith</span>
+      <h2>Recycling made easy</h2>
+    </div>
+    <div class="feats">
+      <div class="feat"><span class="ib"><svg class="ic"><use href="#i-scale"/></svg></span><h3>Fair, clear prices</h3><p>Weighed and graded in front of you, with every rate on the docket.</p></div>
+      <div class="feat"><span class="ib"><svg class="ic"><use href="#i-truck"/></svg></span><h3>One pickup</h3><p>Panels, racking, inverters and cable leave on one truck.</p></div>
+      <div class="feat"><span class="ib"><svg class="ic"><use href="#i-doc"/></svg></span><h3>Compliance sorted</h3><p>Recovery certificates for owners, insurers and regulators.</p></div>
+      <div class="feat"><span class="ib"><svg class="ic"><use href="#i-clock"/></svg></span><h3>Quick replies</h3><p>Quotes the same business day and no minimum for drop-offs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft" id="contact">
+  <div class="wrap contact">
+    <div>
+      <div class="head left">
+        <span class="tag">Contact</span>
+        <h2>Get a free quote</h2>
+        <p>Tell us what you'd like to recycle and we'll get back to you the same business day.</p>
+      </div>
+      <div class="info">
+        <div><span class="ib"><svg class="ic"><use href="#i-phone"/></svg></span><span><b>03 0000 0000</b>Mon–Fri 7:00am–4:30pm</span></div>
+        <div><span class="ib"><svg class="ic"><use href="#i-mail"/></svg></span><span><b>info@sunsmith.com.au</b>Reply within one business day</span></div>
+        <div><span class="ib"><svg class="ic"><use href="#i-pin"/></svg></span><span><b class="ph">Add your yard address</b>Melbourne VIC</span></div>
+      </div>
+      <details><summary>Do you pay for solar panels?</summary><p>Panels are mostly glass, so they usually carry a small fee per panel. Frames, cable and racking have value, and we credit that against the fee.</p></details>
+      <details><summary>How do I get the best price?</summary><p>Keep metals separated. Copper, brass and clean aluminium each grade higher on their own.</p></details>
+      <details><summary>What's the smallest load you take?</summary><p>One panel or a bucket of fittings at drop-off. Pickups suit a ute load and up.</p></details>
     </div>
     <form class="quote" id="quote" novalidate>
-      <h2>Get a quote for your load</h2>
-      <p class="sm">Tell us what you have. We reply the same business day.</p>
+      <h3>Request a quote</h3>
       <div class="two">
-        <div class="fld"><label for="q-name">Your name *</label><input id="q-name" autocomplete="name"></div>
-        <div class="fld"><label for="q-phone">Phone *</label><input id="q-phone" type="tel" autocomplete="tel"></div>
+        <div class="fld"><label for="q-name">Name</label><input id="q-name" autocomplete="name"></div>
+        <div class="fld"><label for="q-phone">Phone</label><input id="q-phone" type="tel" autocomplete="tel"></div>
       </div>
       <div class="two">
         <div class="fld"><label for="q-type">Material</label>
@@ -294,314 +359,98 @@ footer .base .wrap{padding-block:1.2rem calc(1.2rem + env(safe-area-inset-bottom
         <div class="fld"><label for="q-how">Service</label>
           <select id="q-how"><option>Pickup</option><option>Drop-off</option><option>Bin hire</option></select></div>
       </div>
-      <div class="fld"><label for="q-msg">Message</label><textarea id="q-msg" placeholder="e.g. 40 panels plus racking from a rooftop in Dandenong"></textarea></div>
+      <div class="fld"><label for="q-msg">Tell us about your load</label><textarea id="q-msg" placeholder="e.g. 40 panels plus racking from a rooftop in Dandenong"></textarea></div>
       <p class="err" id="q-err" hidden>Please add your name and phone number so we can call you back.</p>
-      <button class="btn btn-navy" type="submit">Send enquiry</button>
-      <div class="msg" id="q-ok" hidden></div>
+      <button class="btn btn-green" type="submit">Send request</button>
+      <div class="ok" id="q-ok" hidden></div>
     </form>
   </div>
 </section>
 
-<div class="trust">
+<section class="sec" style="padding-block:clamp(3rem,6vw,4.5rem)">
   <div class="wrap">
-    <div><span class="ico"><svg class="ic"><use href="#i-scale"/></svg></span><span><h3>Transparent prices</h3><p>Per kg rates for common metals, weighed in front of you.</p></span></div>
-    <div><span class="ico"><svg class="ic"><use href="#i-truck"/></svg></span><span><h3>Pickup, bin or drop-off</h3><p>Choose what suits your load and your site.</p></span></div>
-    <div><span class="ico"><svg class="ic"><use href="#i-sun"/></svg></span><span><h3>Solar panels accepted</h3><p>Any brand, any condition, from one panel to a solar farm.</p></span></div>
-    <div><span class="ico"><svg class="ic"><use href="#i-doc"/></svg></span><span><h3>Recovery certificates</h3><p>Chain-of-custody records for every load.</p></span></div>
-  </div>
-</div>
-
-<section class="sec" id="services">
-  <div class="wrap">
-    <div class="title">
-      <span class="kicker">What we do</span>
-      <h2>Fast Recycling Services in Melbourne</h2>
-      <span class="bar"></span>
-      <p>We offer a wide range of services, from solar panel recycling and scrap metal buying to bin collection and full system decommissioning. Our most-used services include:</p>
-    </div>
-    <div class="cards">
-      <article class="card"><canvas data-art="solar" width="640" height="400"></canvas><div class="body"><h3>Solar Panel Recycling</h3><p>End-of-life, storm-damaged and warranty-return panels. Frames, glass, cable and cells are separated so each material can be reused instead of landfilled.</p><a class="more" href="#solar">Read more</a></div></article>
-      <article class="card"><canvas data-art="copper" width="640" height="400"></canvas><div class="body"><h3>Copper Recycling</h3><p>Copper pipe, tube, bright wire and offcuts from electrical, plumbing and building work. One of the highest-value metals we buy.</p><a class="more" href="#prices">Read more</a></div></article>
-      <article class="card"><canvas data-art="alu" width="640" height="400"></canvas><div class="body"><h3>Aluminium Recycling</h3><p>Panel frames, racking and rail, extrusions, window frames, sheet and castings. Clean, sorted aluminium earns a better rate.</p><a class="more" href="#prices">Read more</a></div></article>
-      <article class="card"><canvas data-art="steel" width="640" height="400"></canvas><div class="body"><h3>Steel Recycling</h3><p>Structural steel, sheet metal, mounting posts, appliances and offcuts. We handle everything from small loads to bulk quantities.</p><a class="more" href="#prices">Read more</a></div></article>
-      <article class="card"><canvas data-art="cable" width="640" height="400"></canvas><div class="body"><h3>Cable &amp; Wire Recycling</h3><p>Insulated building cable, PV string cable, data and power leads. Graded by copper content for a fair price.</p><a class="more" href="#prices">Read more</a></div></article>
-      <article class="card"><canvas data-art="brass" width="640" height="400"></canvas><div class="body"><h3>Brass &amp; Battery Recycling</h3><p>Taps, valves and fittings, plus lead-acid and inverter batteries. Separate your brass so it doesn't ride to the tip in a mixed skip.</p><a class="more" href="#prices">Read more</a></div></article>
-    </div>
-    <div class="qbar"><h3>Have questions about our recycling services?</h3><a class="btn btn-navy" href="#contact">Contact us</a></div>
-  </div>
-</section>
-
-<div class="ybar">
-  <div class="wrap">
-    <div><h2>Before You Throw It Out, Find Out What It's Worth</h2><p>That old copper, aluminium or steel could be worth more than you think. Get it assessed and turn unwanted scrap into value.</p></div>
-    <a class="btn btn-navy" href="#quote"><svg class="ic"><use href="#i-phone"/></svg>Call now</a>
-  </div>
-</div>
-
-<section class="sec soft" id="prices">
-  <div class="wrap">
-    <div class="title">
-      <span class="kicker">Updated regularly</span>
-      <h2>Scrap Metal Prices in Melbourne</h2>
-      <span class="bar"></span>
-      <p>Scrap prices move with the market, and so do ours. Every quote starts from current rates, then reflects the weight, type and cleanliness of what you bring.</p>
-    </div>
-    <div class="prices" id="priceGrid"></div>
-    <p class="note">Indicative sample rates only. Final price depends on grade, cleanliness and weight.</p>
-    <div class="center"><a class="btn btn-lime" href="#quote">Get a price for my scrap</a></div>
-  </div>
-</section>
-
-<section class="sec" id="process">
-  <div class="wrap">
-    <div class="title">
-      <span class="kicker">Simple and fast</span>
-      <h2>How Our Recycling Process Works</h2>
-      <span class="bar"></span>
-    </div>
-    <ol class="steps">
-      <li><h3>Collection</h3><ul><li>Scheduled pickup</li><li>Drop-off at our yard</li><li>Bins left on site</li></ul></li>
-      <li><h3>Weigh &amp; Grade</h3><ul><li>Certified weighbridge</li><li>Material graded in front of you</li><li>Clear docket for every load</li></ul></li>
-      <li><h3>Sort &amp; Separate</h3><ul><li>Frames and junction boxes removed</li><li>Glass, cells and metals separated</li><li>No heat or toxic chemicals</li></ul></li>
-      <li><h3>Payment &amp; Reuse</h3><ul><li>Fast payment for metal</li><li>Recovery certificate issued</li><li>Materials supplied to manufacturers</li></ul></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec navy" id="solar">
-  <div class="wrap up">
-    <canvas data-art="panelBig" width="800" height="800" aria-hidden="true"></canvas>
-    <div>
-      <div class="title left">
-        <span class="kicker">Solar panel recycling</span>
-        <h2>What Is Upcycling of Solar Panels?</h2>
-        <span class="bar"></span>
-      </div>
-      <p>End-of-life solar panel upcycling recovers components such as glass, silicon, polymers, aluminium, copper and silver, and turns them into raw materials for construction and manufacturing. It gives old panels a better outcome than landfill or simple shredding.</p>
-      <p style="margin-top:1rem">A typical panel is about 75% glass, 10% polymers, 8% aluminium and 5% silicon, with small amounts of copper and silver.</p>
-      <div class="matgrid">
-        <figure><canvas data-art="glass" width="320" height="240"></canvas><figcaption>Glass</figcaption></figure>
-        <figure><canvas data-art="alu" width="320" height="240"></canvas><figcaption>Aluminium</figcaption></figure>
-        <figure><canvas data-art="silicon" width="320" height="240"></canvas><figcaption>Silicon</figcaption></figure>
-        <figure><canvas data-art="copper" width="320" height="240"></canvas><figcaption>Copper</figcaption></figure>
-        <figure><canvas data-art="silver" width="320" height="240"></canvas><figcaption>Silver</figcaption></figure>
-        <figure><canvas data-art="poly" width="320" height="240"></canvas><figcaption>Polymers</figcaption></figure>
-      </div>
-      <div style="margin-top:2rem"><a class="btn btn-lime" href="#quote">Arrange a panel pickup</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="about">
-  <div class="wrap why">
-    <canvas data-art="yard" width="800" height="1000" aria-hidden="true"></canvas>
-    <div>
-      <div class="title left">
-        <span class="kicker">Let Sunsmith handle your recycling</span>
-        <h2>Why Choose Sunsmith for Recycling in Melbourne</h2>
-        <span class="bar"></span>
-      </div>
-      <p>Installers, builders, factories and homeowners bring their panels and scrap to Sunsmith for a clear rate, a fair weigh-in and a straight answer on what their load is worth.</p>
-      <div class="pts">
-        <div><b>01</b><span><h3>Solar and metal in one place</h3><p>Panels, racking, inverters and cable leave your site on one truck with one set of paperwork.</p></span></div>
-        <div><b>02</b><span><h3>Transparency every time</h3><p>Your load is weighed and graded in front of you, and the docket shows every rate.</p></span></div>
-        <div><b>03</b><span><h3>Compliance made simple</h3><p>Chain-of-custody records and recovery certificates for owners, insurers and regulators.</p></span></div>
-        <div><b>04</b><span><h3>Friendly, quick service</h3><p>Same-day replies, flexible pickups and no minimum for drop-offs.</p></span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec soft">
-  <div class="wrap">
-    <div class="title">
-      <span class="kicker">Who we work with</span>
-      <h2>Recycling for Every Kind of Customer</h2>
-      <span class="bar"></span>
-    </div>
-    <div class="who">
-      <div><h3>Solar installers</h3><p>Bins at your depot, per-panel pricing agreed up front and a certificate for every job.</p></div>
-      <div><h3>Solar farms &amp; EPCs</h3><p>Decommissioning and storm-damage loads collected by the truck, with full reporting.</p></div>
-      <div><h3>Builders &amp; demolition</h3><p>Separate bins for steel, copper and aluminium to keep your site clear.</p></div>
-      <div><h3>Electricians &amp; plumbers</h3><p>Turn cable offcuts, pipe and fittings into cash on the way home.</p></div>
-      <div><h3>Factories &amp; workshops</h3><p>Scheduled bin swaps and a monthly statement of weights and payments.</p></div>
-      <div><h3>Households</h3><p>One old panel or a garage of scrap. Drop off with no minimum.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap laws">
-    <div>
-      <div class="title left">
-        <span class="kicker">Laws &amp; regulations</span>
-        <h2>No More Excuses for Poor Management of Old Panels</h2>
-        <span class="bar"></span>
-      </div>
-      <p>Solar panels are classed as e-waste. Victoria has banned e-waste from landfill since 1 July 2019, and since 1 July 2021 the General Environmental Duty requires businesses to make sure their waste goes to a lawful place.</p>
-      <ul>
-        <li>Chain-of-custody record from your site to our yard</li>
-        <li>Recovery certificate showing where each material went</li>
-        <li>Records suitable for EPA, insurer and client reporting</li>
-        <li>Safe handling and transport of damaged panels</li>
-      </ul>
-    </div>
-    <div class="box">
-      <h3>Sample recovery certificate</h3>
-      <small>Example for 100 panels at about 20 kg each, using typical panel composition.</small>
-      <table>
-        <tr><td>Glass</td><td>1,500 kg</td></tr>
-        <tr><td>Polymers</td><td>200 kg</td></tr>
-        <tr><td>Aluminium</td><td>160 kg</td></tr>
-        <tr><td>Silicon</td><td>100 kg</td></tr>
-        <tr><td>Copper</td><td>20 kg</td></tr>
-        <tr><td>Silver</td><td>under 2 kg</td></tr>
-        <tr><td><b>Total diverted from landfill</b></td><td>2,000 kg</td></tr>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="sec soft">
-  <div class="wrap">
-    <div class="title">
-      <span class="kicker">FAQ</span>
-      <h2>Frequently Asked Questions</h2>
-      <span class="bar"></span>
-    </div>
-    <div class="faq">
-      <details open><summary>Do you pay for solar panels?</summary><p>Panels are mostly glass, so they usually carry a small recycling fee per panel. Aluminium frames, cable and racking do have value, and we credit that against the fee.</p></details>
-      <details><summary>How do I get the best price for my scrap?</summary><p>Separate it. Keep copper away from brass, clean aluminium away from painted, and cable in its own pile. Sorted loads grade higher.</p></details>
-      <details><summary>What is the smallest load you take?</summary><p>One panel or one bucket of fittings at drop-off. Pickups suit a ute load and up.</p></details>
-      <details><summary>Can you remove a whole solar system?</summary><p>Yes. Panels, racking, inverter and cable can leave on one truck with one certificate.</p></details>
-    </div>
-  </div>
-</section>
-
-<div class="help">
-  <div class="wrap">
-    <h2>Need help with recycling solar panels or scrap?</h2>
-    <a class="btn btn-yellow" href="#quote"><svg class="ic"><use href="#i-phone"/></svg>Call 03 0000 0000</a>
-  </div>
-</div>
-
-<section class="sec" id="contact">
-  <div class="wrap">
-    <div class="title">
-      <span class="kicker">Connect with us</span>
-      <h2>Get in Touch</h2>
-      <span class="bar"></span>
-      <p>Do you have questions about recycling solar panels or scrap metal? Feel free to contact us.</p>
-    </div>
-    <div class="ccards">
-      <div><span class="sq"><svg class="ic"><use href="#i-pin"/></svg></span><span><h3>Office address</h3><p><span class="ph">Add your yard address</span><br>Melbourne VIC</p></span></div>
-      <div><span class="sq"><svg class="ic"><use href="#i-phone"/></svg></span><span><h3>Call us</h3><p>03 0000 0000<br>Mon–Fri 7:00am–4:30pm</p></span></div>
-      <div><span class="sq"><svg class="ic"><use href="#i-mail"/></svg></span><span><h3>Email us</h3><p>info@sunsmith.com.au<br>Reply within one business day</p></span></div>
+    <div class="cta">
+      <div><h2>Have a load ready to go?</h2><p>Call us now and we'll tell you what it's worth.</p></div>
+      <a class="btn btn-navy" href="#contact"><svg class="ic"><use href="#i-phone"/></svg>03 0000 0000</a>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap cols">
-    <div><a class="logo" href="#home" style="font-size:1.5rem"><b>SUN</b><i>SMITH</i></a><p style="margin-top:1rem">Solar panel and scrap metal recycling in Melbourne. Nothing the sun made goes to waste.</p></div>
-    <div><h4>Services</h4><ul><li><a href="#solar">Solar panel recycling</a></li><li><a href="#services">Copper recycling</a></li><li><a href="#services">Aluminium recycling</a></li><li><a href="#services">Steel recycling</a></li><li><a href="#services">Bin collection</a></li></ul></div>
-    <div><h4>Quick links</h4><ul><li><a href="#prices">Scrap prices</a></li><li><a href="#process">Our process</a></li><li><a href="#about">About us</a></li><li><a href="#quote">Get a quote</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li>03 0000 0000</li><li>info@sunsmith.com.au</li><li class="ph">Add yard address</li></ul></div>
+  <div class="wrap">
+    <a class="logo" href="#home"><span class="mark"><svg class="ic"><use href="#i-sun"/></svg></span><span>Sun<em>smith</em></span></a>
+    <nav aria-label="Footer"><a href="#services">Services</a><a href="#prices">Prices</a><a href="#solar">Solar panels</a><a href="#contact">Contact</a></nav>
+    <span>© 2026 Sunsmith · Concept site, details are placeholders</span>
   </div>
-  <div class="base"><div class="wrap"><span>© 2026 Sunsmith. All rights reserved.</span><span>Concept site: phone, email, address and rates are placeholders.</span></div></div>
 </footer>
 
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  // mobile menu
   var mb=$('menuBtn'),menu=$('menu');
   mb.addEventListener('click',function(){var o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
   menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
 
-  // prices
-  var P=[['Aluminium Scrap Price','Current rates for aluminium scrap','$0.70 – $1.50','#C9CFD8'],
-    ['Brass Scrap Price','Taps, valves and fittings','$3.50 – $6.00','#D9B45A'],
-    ['Scrap Copper Price','Rates for different grades of copper','$7.00 – $11.00','#C8743A'],
-    ['Stainless Steel Price','Pricing for stainless steel scrap','$0.75 – $2.00','#A7AFBB'],
-    ['Steel – Heavy','Heavy steel scrap materials','$0.25 – $0.34','#6E7684'],
-    ['Scrap Cable Price','Recyclable electrical cables','$2.00 – $7.00','#2F3B52'],
-    ['Lead-Acid Batteries','Car, UPS and off-grid batteries','$0.30 – $0.40','#3D7A4C'],
-    ['Insulated Copper Wire','Priced on wire type and quality','$1.00 – $7.00','#D35A3A'],
-    ['Solar Panels','Per-panel fee, frames credited','Quote per panel','#1E3F9A']];
-  $('priceGrid').innerHTML=P.map(function(p){return '<div class="price"><span class="dot" style="background:'+p[3]+'"></span><h3>'+p[0]+'</h3><p>'+p[1]+'</p><strong>'+p[2]+(p[2].charAt(0)==='$'?' <small>per kg</small>':'')+'</strong></div>'}).join('');
+  var P=[['Copper','Pipe, tube and bright wire','$7.00 – $11.00','#C8743A'],
+    ['Brass','Taps, valves and fittings','$3.50 – $6.00','#D9B45A'],
+    ['Insulated cable','Building and PV cable','$2.00 – $7.00','#2F3B52'],
+    ['Stainless steel','Sheet, tube and benches','$0.75 – $2.00','#A7AFBB'],
+    ['Aluminium','Frames, rail and extrusions','$0.70 – $1.50','#C9CFD8'],
+    ['Lead-acid batteries','Car, UPS and off-grid','$0.30 – $0.40','#3D7A4C'],
+    ['Steel (heavy)','Structural and plate','$0.25 – $0.34','#6E7684']];
+  $('priceList').innerHTML=P.map(function(p){return '<div class="prow"><span class="sw" style="background:'+p[3]+'"></span><span><b>'+p[0]+'</b><small>'+p[1]+'</small></span><strong>'+p[2]+' <em>/kg</em></strong></div>'}).join('');
 
-  // quote form (concept: nothing is sent)
   $('quote').addEventListener('submit',function(e){
     e.preventDefault();
     var n=$('q-name').value.trim(),ph=$('q-phone').value.trim();
     if(!n||!ph){$('q-err').hidden=false;(n?$('q-phone'):$('q-name')).focus();return}
     $('q-err').hidden=true;var ok=$('q-ok');ok.hidden=false;
-    ok.textContent='Thanks '+n+'. Your enquiry for '+$('q-type').value.toLowerCase()+' ('+$('q-how').value.toLowerCase()+') is ready. This is a concept site, so it has not been sent to an inbox yet.';
+    ok.textContent='Thanks '+n+'. Your request for '+$('q-type').value.toLowerCase()+' ('+$('q-how').value.toLowerCase()+') is ready. This is a concept site, so it has not been sent yet.';
   });
 
-  // ---- illustrations drawn on canvas ----
+  // illustrations drawn on canvas
   function rng(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
-  function lg(c,x0,y0,x1,y1,stops){var g=c.createLinearGradient(x0,y0,x1,y1);stops.forEach(function(s,i){g.addColorStop(i/(stops.length-1),s)});return g}
-  function panelRows(c,W,H,top,R,sky){
-    // perspective rows of solar panels
-    for(var r=0;r<9;r++){
-      var t=r/8,y=top+(H-top)*Math.pow(t,1.6),h=8+40*Math.pow(t,1.5),w=W*(0.5+t*1.1),x=(W-w)/2-W*0.05;
-      c.fillStyle='#0d1f55';c.fillRect(x,y,w,h);
-      c.fillStyle=lg(c,x,y,x+w,y,['#14317f','#2650b8','#16357f']);c.fillRect(x,y,w,h*.92);
-      c.strokeStyle='rgba(200,220,255,.35)';c.lineWidth=1;
-      var n=Math.round(10+t*14);for(var k=1;k<n;k++){c.beginPath();c.moveTo(x+w*k/n,y);c.lineTo(x+w*k/n,y+h*.92);c.stroke()}
-      c.beginPath();c.moveTo(x,y+h*.46);c.lineTo(x+w,y+h*.46);c.stroke();
-      if(sky){c.fillStyle='rgba(255,190,90,'+(0.25*(1-t))+')';c.fillRect(x,y,w,h*.3)}
+  function lg(c,x0,y0,x1,y1,st){var g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(function(s,i){g.addColorStop(i/(st.length-1),s)});return g}
+  function rows(c,W,H,top,n){
+    for(var r=0;r<n;r++){
+      var t=r/(n-1),y=top+(H-top)*Math.pow(t,1.5),h=10+H*.09*Math.pow(t,1.4),w=W*(.55+t*1.05),x=(W-w)/2;
+      c.fillStyle='#0d2a6b';c.fillRect(x,y+h*.85,w,h*.12);
+      c.fillStyle=lg(c,x,y,x+w,y+h,['#2f5fd0','#1b3f9c','#2a57c4']);c.fillRect(x,y,w,h*.85);
+      c.strokeStyle='rgba(220,235,255,.45)';c.lineWidth=1;var k=Math.round(10+t*14);
+      for(var i=1;i<k;i++){c.beginPath();c.moveTo(x+w*i/k,y);c.lineTo(x+w*i/k,y+h*.85);c.stroke()}
+      c.beginPath();c.moveTo(x,y+h*.42);c.lineTo(x+w,y+h*.42);c.stroke();
+      c.fillStyle='rgba(255,255,255,'+(.18*(1-t))+')';c.fillRect(x,y,w,h*.25);
     }
   }
   var A={
-    hero:function(c,W,H){
-      c.fillStyle=lg(c,0,0,0,H*.55,['#1b2550','#7a3c4a','#f08a3c','#ffc46b']);c.fillRect(0,0,W,H*.55);
-      c.fillStyle='#ffe6a0';c.beginPath();c.arc(W*.78,H*.5,H*.07,0,7);c.fill();
-      c.fillStyle='#2b2f45';c.beginPath();c.moveTo(0,H*.5);for(var x=0;x<=W;x+=W/12)c.lineTo(x,H*.47+Math.sin(x/W*9)*H*.025);c.lineTo(W,H*.56);c.lineTo(0,H*.56);c.fill();
-      c.fillStyle='#3a3424';c.fillRect(0,H*.55,W,H*.45);
-      panelRows(c,W,H,H*.56,null,true);
+    solar:function(c,W,H){
+      c.fillStyle=lg(c,0,0,0,H*.5,['#7DBDEB','#BFE2F7','#E8F5FC']);c.fillRect(0,0,W,H*.5);
+      c.fillStyle='#FFF4C9';c.beginPath();c.arc(W*.8,H*.17,H*.07,0,7);c.fill();
+      c.fillStyle='rgba(255,244,201,.35)';c.beginPath();c.arc(W*.8,H*.17,H*.12,0,7);c.fill();
+      c.fillStyle='#ffffffcc';[[.18,.14,.09],[.27,.12,.06],[.52,.22,.07]].forEach(function(a){c.beginPath();c.ellipse(W*a[0],H*a[1],W*a[2],H*.03,0,0,7);c.fill()});
+      c.fillStyle='#A9CF7A';c.beginPath();c.moveTo(0,H*.44);c.quadraticCurveTo(W*.3,H*.36,W*.6,H*.43);c.quadraticCurveTo(W*.85,H*.48,W,H*.41);c.lineTo(W,H);c.lineTo(0,H);c.fill();
+      c.fillStyle='#93C25E';c.fillRect(0,H*.46,W,H);
+      rows(c,W,H,H*.47,8);
     },
-    solar:function(c,W,H){c.fillStyle=lg(c,0,0,0,H*.4,['#7fb6e8','#cfe6f7']);c.fillRect(0,0,W,H*.4);c.fillStyle='#8a8f63';c.fillRect(0,H*.38,W,H);panelRows(c,W,H,H*.36,null,false)},
-    copper:function(c,W,H,R){c.fillStyle='#2a1a12';c.fillRect(0,0,W,H);for(var i=0;i<38;i++){var x=R()*W,y=R()*H,r=20+R()*W*.12;for(var k=0;k<5;k++){c.strokeStyle=['#b85d2a','#d9874a','#8a3f1a','#f0a970','#c46a33'][k];c.lineWidth=3+R()*5;c.beginPath();c.arc(x,y,Math.max(2,r-k*6),R()*6,R()*6+4);c.stroke()}}},
-    alu:function(c,W,H,R){c.fillStyle='#3b4250';c.fillRect(0,0,W,H);var y=0;while(y<H){var h=14+R()*30;c.fillStyle=lg(c,0,y,0,y+h,['#f3f5f8','#aab2bf','#dfe3ea','#8a93a3']);c.fillRect(-10+R()*30,y,W,h-3);y+=h}},
-    steel:function(c,W,H,R){c.fillStyle='#4a4f57';c.fillRect(0,0,W,H);for(var i=0;i<16;i++){var y=R()*H,h=18+R()*26,x=-50+R()*W*.3;c.save();c.translate(x,y);c.rotate((R()-.5)*.5);c.fillStyle=lg(c,0,0,0,h,['#9aa1ab','#5f666f','#7e858f']);c.fillRect(0,0,W*1.2,h);c.fillStyle='rgba(150,70,30,.45)';for(var k=0;k<6;k++)c.fillRect(R()*W,R()*h,20+R()*40,3+R()*6);c.restore()}},
-    cable:function(c,W,H,R){c.fillStyle='#1d222c';c.fillRect(0,0,W,H);var col=['#d33','#222','#2a62d6','#e6c229','#3a9a4a','#ddd','#e07a22'];for(var i=0;i<60;i++){c.strokeStyle=col[i%col.length];c.lineWidth=5+R()*7;c.lineCap='round';c.beginPath();var y=R()*H;c.moveTo(-20,y);c.bezierCurveTo(W*.3,y+(R()-.5)*H,W*.6,y+(R()-.5)*H,W+20,R()*H);c.stroke()}},
-    brass:function(c,W,H,R){c.fillStyle='#3a2f1c';c.fillRect(0,0,W,H);for(var i=0;i<70;i++){var x=R()*W,y=R()*H,r=10+R()*28;c.fillStyle=lg(c,x-r,y-r,x+r,y+r,['#fbe29a','#c99a35','#8a6420']);c.beginPath();if(R()>.5){for(var k=0;k<6;k++){var a=k*Math.PI/3;c.lineTo(x+r*Math.cos(a),y+r*Math.sin(a))}}else c.arc(x,y,r,0,7);c.fill();c.fillStyle='#2a2112';c.beginPath();c.arc(x,y,r*.4,0,7);c.fill()}},
-    glass:function(c,W,H,R){c.fillStyle='#bfe3ee';c.fillRect(0,0,W,H);for(var i=0;i<260;i++){c.fillStyle='rgba('+(170+R()*80|0)+','+(220+R()*35|0)+',255,'+(.4+R()*.5)+')';c.beginPath();var x=R()*W,y=R()*H,s=4+R()*16;c.moveTo(x,y);c.lineTo(x+s,y+R()*s);c.lineTo(x+R()*s,y+s);c.fill()}},
-    silicon:function(c,W,H,R){c.fillStyle='#1a2d6e';c.fillRect(0,0,W,H);for(var i=0;i<300;i++){c.fillStyle='hsl('+(215+R()*25)+',60%,'+(25+R()*35)+'%)';c.fillRect(R()*W,R()*H,4+R()*14,4+R()*14)}},
-    silver:function(c,W,H,R){c.fillStyle='#55606e';c.fillRect(0,0,W,H);for(var i=0;i<400;i++){var g=180+R()*75|0;c.fillStyle='rgb('+g+','+g+','+(g+8>255?255:g+8)+')';c.beginPath();c.arc(R()*W,R()*H,1+R()*4,0,7);c.fill()}},
-    poly:function(c,W,H,R){c.fillStyle='#2c2f38';c.fillRect(0,0,W,H);for(var i=0;i<90;i++){c.fillStyle=['#f2f2f2','#d7d9de','#9aa0ab','#e8e2d0'][i%4];c.save();c.translate(R()*W,R()*H);c.rotate(R()*6);c.fillRect(-15,-4,30+R()*30,6+R()*8);c.restore()}},
+    solarClose:function(c,W,H){c.fillStyle=lg(c,0,0,0,H*.45,['#8CC8EE','#DDF0FA']);c.fillRect(0,0,W,H*.45);c.fillStyle='#93C25E';c.fillRect(0,H*.42,W,H);rows(c,W,H,H*.4,6)},
+    copper:function(c,W,H,R){c.fillStyle='#3a2418';c.fillRect(0,0,W,H);for(var i=0;i<34;i++){var x=R()*W,y=R()*H,r=22+R()*W*.12;for(var k=0;k<5;k++){c.strokeStyle=['#c46a33','#e3995c','#9a4a20','#f5b98a','#d07a3e'][k];c.lineWidth=3+R()*5;c.beginPath();c.arc(x,y,Math.max(2,r-k*6),R()*6,R()*6+4);c.stroke()}}},
+    alu:function(c,W,H,R){c.fillStyle='#8f99a8';c.fillRect(0,0,W,H);var y=0;while(y<H){var h=14+R()*30;c.fillStyle=lg(c,0,y,0,y+h,['#fbfcfd','#bcc4cf','#e9edf2','#9aa3b2']);c.fillRect(-10+R()*30,y,W,h-3);y+=h}},
+    steel:function(c,W,H,R){c.fillStyle='#69717c';c.fillRect(0,0,W,H);for(var i=0;i<16;i++){var y=R()*H,h=18+R()*26,x=-50+R()*W*.3;c.save();c.translate(x,y);c.rotate((R()-.5)*.5);c.fillStyle=lg(c,0,0,0,h,['#c3c9d1','#7d858f','#a3aab3']);c.fillRect(0,0,W*1.2,h);c.fillStyle='rgba(170,90,40,.35)';for(var k=0;k<5;k++)c.fillRect(R()*W,R()*h,20+R()*40,3+R()*6);c.restore()}},
+    cable:function(c,W,H,R){c.fillStyle='#2a303b';c.fillRect(0,0,W,H);var col=['#e04a3a','#333','#3a72e0','#f0c93a','#4aa85a','#eee','#ec8a35'];for(var i=0;i<55;i++){c.strokeStyle=col[i%col.length];c.lineWidth=5+R()*7;c.lineCap='round';c.beginPath();var y=R()*H;c.moveTo(-20,y);c.bezierCurveTo(W*.3,y+(R()-.5)*H,W*.6,y+(R()-.5)*H,W+20,R()*H);c.stroke()}},
+    brass:function(c,W,H,R){c.fillStyle='#4a3c22';c.fillRect(0,0,W,H);for(var i=0;i<70;i++){var x=R()*W,y=R()*H,r=10+R()*28;c.fillStyle=lg(c,x-r,y-r,x+r,y+r,['#fde9a8','#d4a640','#946c24']);c.beginPath();if(R()>.5){for(var k=0;k<6;k++){var a=k*Math.PI/3;c.lineTo(x+r*Math.cos(a),y+r*Math.sin(a))}}else c.arc(x,y,r,0,7);c.fill();c.fillStyle='#3a2f1a';c.beginPath();c.arc(x,y,r*.4,0,7);c.fill()}},
     panelBig:function(c,W,H){
-      c.fillStyle='#D3E8F5';c.fillRect(0,0,W,H);
-      c.save();c.translate(W*.5,H*.5);c.rotate(-.12);
-      var pw=W*.62,ph=H*.86;c.fillStyle='#c9cfd8';c.fillRect(-pw/2-10,-ph/2-10,pw+20,ph+20);
-      var cols=6,rows=10,g=4,cw=(pw-g*(cols+1))/cols,ch=(ph-g*(rows+1))/rows;
-      for(var i=0;i<cols;i++)for(var j=0;j<rows;j++){var x=-pw/2+g+i*(cw+g),y=-ph/2+g+j*(ch+g);c.fillStyle=lg(c,x,y,x+cw,y+ch,['#2a56c9','#14327f','#1d42a3']);c.fillRect(x,y,cw,ch);c.fillStyle='rgba(255,255,255,.35)';c.fillRect(x+cw*.32,y,2,ch);c.fillRect(x+cw*.66,y,2,ch)}
-      c.fillStyle='rgba(255,255,255,.12)';c.beginPath();c.moveTo(-pw/2,-ph/2);c.lineTo(pw*.1,-ph/2);c.lineTo(-pw/2,ph*.2);c.fill();c.restore();
-    },
-    yard:function(c,W,H,R){
-      c.fillStyle=lg(c,0,0,0,H*.45,['#8fc3ea','#d8ecf8']);c.fillRect(0,0,W,H*.45);
-      c.fillStyle='#7d7a70';c.fillRect(0,H*.42,W,H);
-      // stacked panels on pallets
-      for(var s=0;s<3;s++){var bx=W*.06+s*W*.31,by=H*.5+s*H*.06,bw=W*.26;for(var k=0;k<14;k++){c.fillStyle=k%2?'#1b3a8f':'#2a55c2';c.fillRect(bx,by+k*9,bw,8);c.fillStyle='#c9cfd8';c.fillRect(bx,by+k*9,bw,2)}c.fillStyle='#9b7046';c.fillRect(bx-6,by+14*9,bw+12,14)}
-      // scrap heap
-      for(var i=0;i<260;i++){var x=W*.5+(R()-.5)*W*1.1,y=H*.78+R()*H*.25;c.fillStyle=['#b85d2a','#9aa1ab','#5f666f','#d9b45a','#c9cfd8','#6b4a2b'][i%6];c.save();c.translate(x,y);c.rotate(R()*6);c.fillRect(-12,-4,20+R()*40,6+R()*10);c.restore()}
-      // truck
-      c.fillStyle='#8DC63F';c.fillRect(W*.55,H*.3,W*.3,H*.12);c.fillStyle='#0E1B3D';c.fillRect(W*.85,H*.33,W*.1,H*.09);c.fillStyle='#9fd3e6';c.fillRect(W*.87,H*.345,W*.06,H*.035);
-      c.fillStyle='#111';[W*.6,W*.78,W*.9].forEach(function(x){c.beginPath();c.arc(x,H*.43,H*.025,0,7);c.fill()});
-      c.fillStyle='#0E1B3D';c.font='bold '+(H*.04|0)+'px Raleway, Arial';c.fillText('SUNSMITH',W*.6,H*.375);
+      c.fillStyle=lg(c,0,0,W,H,['#DDEFFA','#C6E3F5']);c.fillRect(0,0,W,H);
+      c.fillStyle='#ffffff80';c.beginPath();c.arc(W*.82,H*.18,W*.22,0,7);c.fill();
+      c.save();c.translate(W*.5,H*.52);c.rotate(-.14);
+      var pw=W*.56,ph=H*.78;c.fillStyle='rgba(15,48,71,.18)';c.fillRect(-pw/2-4,-ph/2+22,pw+20,ph+20);
+      c.fillStyle='#d9dee5';c.fillRect(-pw/2-10,-ph/2-10,pw+20,ph+20);
+      var cols=6,rws=10,g=4,cw=(pw-g*(cols+1))/cols,ch=(ph-g*(rws+1))/rws;
+      for(var i=0;i<cols;i++)for(var j=0;j<rws;j++){var x=-pw/2+g+i*(cw+g),y=-ph/2+g+j*(ch+g);c.fillStyle=lg(c,x,y,x+cw,y+ch,['#3b6ae0','#1c419f','#2a56c2']);c.fillRect(x,y,cw,ch);c.fillStyle='rgba(255,255,255,.35)';c.fillRect(x+cw*.32,y,2,ch);c.fillRect(x+cw*.66,y,2,ch)}
+      c.fillStyle='rgba(255,255,255,.14)';c.beginPath();c.moveTo(-pw/2,-ph/2);c.lineTo(pw*.1,-ph/2);c.lineTo(-pw/2,ph*.2);c.fill();c.restore();
     }
   };
-  function paint(cv,kind,seed){
-    var c=cv.getContext('2d');if(!c||!A[kind])return;A[kind](c,cv.width,cv.height,rng(seed));
-  }
-  var seed=7;
-  [].forEach.call(document.querySelectorAll('canvas[data-art]'),function(cv){paint(cv,cv.dataset.art,seed+=13)});
-  var hc=$('heroCanvas');
-  function hero(){var r=hc.getBoundingClientRect();hc.width=Math.max(600,r.width|0);hc.height=Math.max(400,r.height|0);paint(hc,'hero',3)}
-  hero();var to;addEventListener('resize',function(){clearTimeout(to);to=setTimeout(hero,150)});
+  var seed=11;
+  [].forEach.call(document.querySelectorAll('canvas[data-art]'),function(cv){var c=cv.getContext('2d');if(c&&A[cv.dataset.art])A[cv.dataset.art](c,cv.width,cv.height,rng(seed+=17))});
 })();
 </script>
 </body>
