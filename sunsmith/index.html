@@ -25,7 +25,7 @@ html{scroll-behavior:smooth}
 body{background:var(--white);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.7}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--white)}
 a{color:inherit}
-canvas{display:block;max-width:100%}
+img{max-width:100%}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:6px}
 h1,h2,h3{color:var(--head);line-height:1.15;margin:0;letter-spacing:-.02em;text-wrap:balance}
 h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800}
@@ -81,7 +81,7 @@ header nav a:hover{color:var(--green-d)}
 .ticks li{display:inline-flex;align-items:center;gap:.45rem}
 .ticks .ic{color:var(--green-d)}
 .visual{position:relative;min-width:0}
-.visual canvas{width:100%;aspect-ratio:5/4;height:auto;border-radius:28px;box-shadow:0 40px 80px -40px rgba(15,48,71,.55)}
+.visual img{display:block;width:100%;aspect-ratio:5/4;height:auto;object-fit:cover;border-radius:28px;box-shadow:0 40px 80px -40px rgba(15,48,71,.55)}
 .float{position:absolute;background:var(--white);border-radius:14px;box-shadow:var(--shadow);padding:.8rem 1rem;display:flex;align-items:center;gap:.7rem;font-size:.85rem;line-height:1.35}
 .float b{display:block;color:var(--head);font-size:.95rem}
 .float .dot{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
@@ -95,7 +95,9 @@ header nav a:hover{color:var(--green-d)}
 @media (max-width:580px){.cards{grid-template-columns:1fr}}
 .card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.card canvas{width:100%;aspect-ratio:16/10;height:auto}
+.card img{display:block;width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.04)}
+.card .pic{overflow:hidden}
 .card .body{padding:1.3rem 1.4rem 1.5rem;display:grid;gap:.45rem}
 .card p{font-size:.94rem}
 
@@ -123,7 +125,7 @@ header nav a:hover{color:var(--green-d)}
 /* solar */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,6vw,5rem);align-items:center}
 @media (max-width:900px){.split{grid-template-columns:1fr}}
-.split canvas{width:100%;aspect-ratio:1/1;height:auto;border-radius:28px}
+.split img{display:block;width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;border-radius:28px;box-shadow:0 40px 80px -40px rgba(15,48,71,.45)}
 .comp{display:grid;gap:.9rem}
 .comp .barline{display:flex;height:14px;border-radius:99px;overflow:hidden}
 .comp ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem 1rem;font-size:.88rem}
@@ -178,8 +180,11 @@ form.quote h3{font-size:1.5rem;font-weight:800}
 .cta p{color:var(--on-green);margin-top:.5rem;opacity:.85}
 .cta .btn{position:relative;z-index:1}
 footer{border-top:1px solid var(--line);font-size:.9rem}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-block:2rem calc(2rem + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-block:2rem}
 footer nav{display:flex;flex-wrap:wrap;gap:1.4rem}
+.creditwrap{max-width:1160px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.credits{font-size:.75rem;line-height:1.6;padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));color:var(--text);opacity:.8}
+.credits a{color:inherit}
 footer nav a{text-decoration:none}footer nav a:hover{color:var(--green-d)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -237,7 +242,7 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--green-d)}
       </ul>
     </div>
     <div class="visual">
-      <canvas data-art="solar" width="1000" height="800" aria-label="Illustration of a solar farm"></canvas>
+      <img src="img/hero.jpg" width="1200" height="960" alt="Solar panels on a tiled rooftop">
       <div class="float f1"><span class="dot"><svg class="ic"><use href="#i-doc"/></svg></span><span><b>2,000 kg recovered</b>Certificate issued</span></div>
       <div class="float f2"><span class="dot"><svg class="ic"><use href="#i-scale"/></svg></span><span><b>Copper $7–$11/kg</b>Sample rate</span></div>
     </div>
@@ -252,12 +257,12 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--green-d)}
       <p>From one old panel to a full site clear-out, we handle the sorting so you don't have to.</p>
     </div>
     <div class="cards">
-      <article class="card"><canvas data-art="solarClose" width="640" height="400"></canvas><div class="body"><h3>Solar panels</h3><p>Any brand, any condition. Glass, frames and cells are separated and reused.</p></div></article>
-      <article class="card"><canvas data-art="copper" width="640" height="400"></canvas><div class="body"><h3>Copper</h3><p>Pipe, tube, bright wire and offcuts. One of the highest-value metals we buy.</p></div></article>
-      <article class="card"><canvas data-art="alu" width="640" height="400"></canvas><div class="body"><h3>Aluminium</h3><p>Panel frames, racking, extrusions and sheet. Clean metal earns a better rate.</p></div></article>
-      <article class="card"><canvas data-art="steel" width="640" height="400"></canvas><div class="body"><h3>Steel &amp; stainless</h3><p>Structural steel, sheet, posts and appliances. Small loads to bulk.</p></div></article>
-      <article class="card"><canvas data-art="cable" width="640" height="400"></canvas><div class="body"><h3>Cable &amp; wire</h3><p>Building cable, PV cable and leads, graded by copper content.</p></div></article>
-      <article class="card"><canvas data-art="brass" width="640" height="400"></canvas><div class="body"><h3>Brass &amp; batteries</h3><p>Taps, valves and fittings, plus lead-acid and inverter batteries.</p></div></article>
+      <article class="card"><div class="pic"><img src="img/solar.jpg" width="800" height="500" alt="Worker cleaning rows of solar panels" loading="lazy"></div><div class="body"><h3>Solar panels</h3><p>Any brand, any condition. Glass, frames and cells are separated and reused.</p></div></article>
+      <article class="card"><div class="pic"><img src="img/copper.jpg" width="800" height="500" alt="Twisted copper wire" loading="lazy"></div><div class="body"><h3>Copper</h3><p>Pipe, tube, bright wire and offcuts. One of the highest-value metals we buy.</p></div></article>
+      <article class="card"><div class="pic"><img src="img/aluminium.jpg" width="800" height="500" alt="Container of aluminium scrap" loading="lazy"></div><div class="body"><h3>Aluminium</h3><p>Panel frames, racking, extrusions and sheet. Clean metal earns a better rate.</p></div></article>
+      <article class="card"><div class="pic"><img src="img/steel.jpg" width="800" height="500" alt="Scrap metal yard with an excavator" loading="lazy"></div><div class="body"><h3>Steel &amp; stainless</h3><p>Structural steel, sheet, posts and appliances. Small loads to bulk.</p></div></article>
+      <article class="card"><div class="pic"><img src="img/cable.jpg" width="800" height="500" alt="Cut electrical cable showing copper cores" loading="lazy"></div><div class="body"><h3>Cable &amp; wire</h3><p>Building cable, PV cable and leads, graded by copper content.</p></div></article>
+      <article class="card"><div class="pic"><img src="img/fittings.jpg" width="800" height="500" alt="Copper and brass plumbing fittings" loading="lazy"></div><div class="body"><h3>Brass &amp; batteries</h3><p>Taps, valves and fittings, plus lead-acid and inverter batteries.</p></div></article>
     </div>
   </div>
 </section>
@@ -291,7 +296,7 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--green-d)}
 
 <section class="sec soft" id="solar">
   <div class="wrap split">
-    <canvas data-art="panelBig" width="800" height="800" aria-label="Illustration of a solar panel"></canvas>
+    <img src="img/panel.jpg" width="900" height="900" alt="Close-up of solar panel cells" loading="lazy">
     <div>
       <div class="head left">
         <span class="tag">Solar panel recycling</span>
@@ -382,6 +387,7 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--green-d)}
     <nav aria-label="Footer"><a href="#services">Services</a><a href="#prices">Prices</a><a href="#solar">Solar panels</a><a href="#contact">Contact</a></nav>
     <span>© 2026 Sunsmith · Concept site, details are placeholders</span>
   </div>
+  <div class="creditwrap"><p class="credits">Photos from Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Rooftop_solar_photovoltaic_installation.jpg">Hero</a> by Marta Victoria (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Dornbirn-Photovoltaic_module_cleaning-14ASD.jpg">Solar</a> by Asurnipal (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Enamelled_litz_copper_wire.JPG">Copper</a> by Alisdojo (CC0), <a href="https://commons.wikimedia.org/wiki/File:DillingenAluminiumSchrott.jpg">Aluminium</a> by Lokilech (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Scrap_metal_yard.jpg">Steel</a> by Digitura (CC0), <a href="https://commons.wikimedia.org/wiki/File:Electric_guide_3%C3%972.5_mm.jpg">Cable</a> by Petar Milošević (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Copper_pipe_8072.JPG">Fittings</a> by Myke2020 (Public domain), <a href="https://commons.wikimedia.org/wiki/File:Solar_panels_(48306990857).jpg">Panel</a> by U.S. Fish and Wildlife Service - Midwest Region (Public domain).</p></div>
 </footer>
 
 <script>
@@ -408,49 +414,6 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--green-d)}
     ok.textContent='Thanks '+n+'. Your request for '+$('q-type').value.toLowerCase()+' ('+$('q-how').value.toLowerCase()+') is ready. This is a concept site, so it has not been sent yet.';
   });
 
-  // illustrations drawn on canvas
-  function rng(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
-  function lg(c,x0,y0,x1,y1,st){var g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(function(s,i){g.addColorStop(i/(st.length-1),s)});return g}
-  function rows(c,W,H,top,n){
-    for(var r=0;r<n;r++){
-      var t=r/(n-1),y=top+(H-top)*Math.pow(t,1.5),h=10+H*.09*Math.pow(t,1.4),w=W*(.55+t*1.05),x=(W-w)/2;
-      c.fillStyle='#0d2a6b';c.fillRect(x,y+h*.85,w,h*.12);
-      c.fillStyle=lg(c,x,y,x+w,y+h,['#2f5fd0','#1b3f9c','#2a57c4']);c.fillRect(x,y,w,h*.85);
-      c.strokeStyle='rgba(220,235,255,.45)';c.lineWidth=1;var k=Math.round(10+t*14);
-      for(var i=1;i<k;i++){c.beginPath();c.moveTo(x+w*i/k,y);c.lineTo(x+w*i/k,y+h*.85);c.stroke()}
-      c.beginPath();c.moveTo(x,y+h*.42);c.lineTo(x+w,y+h*.42);c.stroke();
-      c.fillStyle='rgba(255,255,255,'+(.18*(1-t))+')';c.fillRect(x,y,w,h*.25);
-    }
-  }
-  var A={
-    solar:function(c,W,H){
-      c.fillStyle=lg(c,0,0,0,H*.5,['#7DBDEB','#BFE2F7','#E8F5FC']);c.fillRect(0,0,W,H*.5);
-      c.fillStyle='#FFF4C9';c.beginPath();c.arc(W*.8,H*.17,H*.07,0,7);c.fill();
-      c.fillStyle='rgba(255,244,201,.35)';c.beginPath();c.arc(W*.8,H*.17,H*.12,0,7);c.fill();
-      c.fillStyle='#ffffffcc';[[.18,.14,.09],[.27,.12,.06],[.52,.22,.07]].forEach(function(a){c.beginPath();c.ellipse(W*a[0],H*a[1],W*a[2],H*.03,0,0,7);c.fill()});
-      c.fillStyle='#A9CF7A';c.beginPath();c.moveTo(0,H*.44);c.quadraticCurveTo(W*.3,H*.36,W*.6,H*.43);c.quadraticCurveTo(W*.85,H*.48,W,H*.41);c.lineTo(W,H);c.lineTo(0,H);c.fill();
-      c.fillStyle='#93C25E';c.fillRect(0,H*.46,W,H);
-      rows(c,W,H,H*.47,8);
-    },
-    solarClose:function(c,W,H){c.fillStyle=lg(c,0,0,0,H*.45,['#8CC8EE','#DDF0FA']);c.fillRect(0,0,W,H*.45);c.fillStyle='#93C25E';c.fillRect(0,H*.42,W,H);rows(c,W,H,H*.4,6)},
-    copper:function(c,W,H,R){c.fillStyle='#3a2418';c.fillRect(0,0,W,H);for(var i=0;i<34;i++){var x=R()*W,y=R()*H,r=22+R()*W*.12;for(var k=0;k<5;k++){c.strokeStyle=['#c46a33','#e3995c','#9a4a20','#f5b98a','#d07a3e'][k];c.lineWidth=3+R()*5;c.beginPath();c.arc(x,y,Math.max(2,r-k*6),R()*6,R()*6+4);c.stroke()}}},
-    alu:function(c,W,H,R){c.fillStyle='#8f99a8';c.fillRect(0,0,W,H);var y=0;while(y<H){var h=14+R()*30;c.fillStyle=lg(c,0,y,0,y+h,['#fbfcfd','#bcc4cf','#e9edf2','#9aa3b2']);c.fillRect(-10+R()*30,y,W,h-3);y+=h}},
-    steel:function(c,W,H,R){c.fillStyle='#69717c';c.fillRect(0,0,W,H);for(var i=0;i<16;i++){var y=R()*H,h=18+R()*26,x=-50+R()*W*.3;c.save();c.translate(x,y);c.rotate((R()-.5)*.5);c.fillStyle=lg(c,0,0,0,h,['#c3c9d1','#7d858f','#a3aab3']);c.fillRect(0,0,W*1.2,h);c.fillStyle='rgba(170,90,40,.35)';for(var k=0;k<5;k++)c.fillRect(R()*W,R()*h,20+R()*40,3+R()*6);c.restore()}},
-    cable:function(c,W,H,R){c.fillStyle='#2a303b';c.fillRect(0,0,W,H);var col=['#e04a3a','#333','#3a72e0','#f0c93a','#4aa85a','#eee','#ec8a35'];for(var i=0;i<55;i++){c.strokeStyle=col[i%col.length];c.lineWidth=5+R()*7;c.lineCap='round';c.beginPath();var y=R()*H;c.moveTo(-20,y);c.bezierCurveTo(W*.3,y+(R()-.5)*H,W*.6,y+(R()-.5)*H,W+20,R()*H);c.stroke()}},
-    brass:function(c,W,H,R){c.fillStyle='#4a3c22';c.fillRect(0,0,W,H);for(var i=0;i<70;i++){var x=R()*W,y=R()*H,r=10+R()*28;c.fillStyle=lg(c,x-r,y-r,x+r,y+r,['#fde9a8','#d4a640','#946c24']);c.beginPath();if(R()>.5){for(var k=0;k<6;k++){var a=k*Math.PI/3;c.lineTo(x+r*Math.cos(a),y+r*Math.sin(a))}}else c.arc(x,y,r,0,7);c.fill();c.fillStyle='#3a2f1a';c.beginPath();c.arc(x,y,r*.4,0,7);c.fill()}},
-    panelBig:function(c,W,H){
-      c.fillStyle=lg(c,0,0,W,H,['#DDEFFA','#C6E3F5']);c.fillRect(0,0,W,H);
-      c.fillStyle='#ffffff80';c.beginPath();c.arc(W*.82,H*.18,W*.22,0,7);c.fill();
-      c.save();c.translate(W*.5,H*.52);c.rotate(-.14);
-      var pw=W*.56,ph=H*.78;c.fillStyle='rgba(15,48,71,.18)';c.fillRect(-pw/2-4,-ph/2+22,pw+20,ph+20);
-      c.fillStyle='#d9dee5';c.fillRect(-pw/2-10,-ph/2-10,pw+20,ph+20);
-      var cols=6,rws=10,g=4,cw=(pw-g*(cols+1))/cols,ch=(ph-g*(rws+1))/rws;
-      for(var i=0;i<cols;i++)for(var j=0;j<rws;j++){var x=-pw/2+g+i*(cw+g),y=-ph/2+g+j*(ch+g);c.fillStyle=lg(c,x,y,x+cw,y+ch,['#3b6ae0','#1c419f','#2a56c2']);c.fillRect(x,y,cw,ch);c.fillStyle='rgba(255,255,255,.35)';c.fillRect(x+cw*.32,y,2,ch);c.fillRect(x+cw*.66,y,2,ch)}
-      c.fillStyle='rgba(255,255,255,.14)';c.beginPath();c.moveTo(-pw/2,-ph/2);c.lineTo(pw*.1,-ph/2);c.lineTo(-pw/2,ph*.2);c.fill();c.restore();
-    }
-  };
-  var seed=11;
-  [].forEach.call(document.querySelectorAll('canvas[data-art]'),function(cv){var c=cv.getContext('2d');if(c&&A[cv.dataset.art])A[cv.dataset.art](c,cv.width,cv.height,rng(seed+=17))});
 })();
 </script>
 </body>
