@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#fbf5ec">
+<script>try{if(!sessionStorage.getItem('paIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pa-intro')}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Arcy Garlands and Rentals · Balloon garlands in Riverside and Jurupa Valley</title>
+<meta name="description" content="Custom balloon garlands, backdrops, table decor and rentals across Riverside, Jurupa Valley and the Inland Empire. 6 ft backdrop setups from $300.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/addons/"}}</script>
+<style>
+/* Layout: a quiet gallery. 12-column editorial grid, left-aligned, very large type, one colour per room; the balloons carry the fun. */
+:root{
+  color-scheme:light;
+  --paper:#fbf5ec; --white:#ffffff; --ink:#2b1216; --mut:#76605c; --line:rgba(43,18,22,.14);
+  --cobalt:#8a1c34; --pink:#c9a052; --navy:#1d0a0e; --pearl:#fbf3e4; --sky:#e9d3a6; --mint:#8fae86; --sun:#e2b75e; --peach:#d98b6a; --blue:#4a1020; --gold:#c9a052; --gold2:#f0d79a; --wine:#8a1c34;
+  --d:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif; --s:"Instrument Serif",Georgia,serif;
+  --pad:clamp(84px,12vw,176px); --gut:clamp(16px,5vw,76px); --e:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--d);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+::selection{background:var(--cobalt);color:#fff}
+img,video,canvas{display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:700;letter-spacing:-.045em;line-height:.92;text-wrap:balance}
+h1{font-size:clamp(3.1rem,8.3vw,7.6rem)}
+h2{font-size:clamp(2.5rem,6vw,5.4rem)}
+h1 em,h2 em,.it{font:italic 400 1.04em/1 var(--s);letter-spacing:-.02em;color:var(--cobalt)}
+.wrap{max-width:1360px;margin:0 auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.eyebrow{font:600 11.5px/1 var(--d);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cobalt)}
+.lead{font-size:clamp(1.05rem,1.35vw,1.28rem);line-height:1.5;color:var(--mut);max-width:34em}
+.sample{font:600 9.5px/1 var(--d);letter-spacing:.16em;text-transform:uppercase;opacity:.5;border:1px solid currentColor;border-radius:99px;padding:3px 7px;vertical-align:middle;white-space:nowrap}
+.btn{--bg:var(--ink);--fg:#fff;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;border:0;background:var(--bg);color:var(--fg);font:600 15px/1 var(--d);letter-spacing:-.005em;text-decoration:none;cursor:pointer;transition:transform .5s var(--e),box-shadow .5s var(--e),background .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px -12px rgba(16,18,43,.45)}
+.btn:active{transform:translateY(0)}
+.btn.blue{--bg:var(--cobalt)}.btn.pink{--bg:var(--pink)}.btn.white{--bg:#fff;--fg:var(--ink)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn i{font-style:normal;transition:transform .5s var(--e)}.btn:hover i{transform:translateX(4px)}
+:focus-visible{outline:2.5px solid var(--pink);outline-offset:3px;border-radius:6px}
+.pre{opacity:0;transform:translateY(26px)}
+.rv{transition:opacity .9s var(--e),transform 1.1s var(--e);transition-delay:var(--dl,0s)}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(244,242,236,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:66px}
+.logo{font:700 20px/1 var(--d);letter-spacing:-.04em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo b{width:15px;height:18px;border-radius:50% 50% 50% 50%/46% 46% 54% 54%;background:var(--cobalt);display:inline-block;position:relative}
+.logo b::after{content:"";position:absolute;left:50%;bottom:-3px;width:5px;height:4px;margin-left:-2.5px;background:var(--cobalt);clip-path:polygon(50% 0,100% 100%,0 100%)}
+nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:14px;font-weight:500}
+nav ul a{text-decoration:none;opacity:.72;transition:opacity .3s}nav ul a:hover{opacity:1}
+nav .btn{min-height:42px;padding:0 20px;font-size:14px}
+@media(max-width:860px){nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:clip}
+.hero .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:center;padding-block:clamp(36px,6vw,84px) clamp(44px,6vw,90px)}
+.hero .txt{grid-column:1/8;grid-row:1;position:relative;z-index:2}
+.hero h1{margin:22px 0 26px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero .proof{margin-top:22px;font-size:14px;color:var(--mut);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hero .proof b{color:var(--ink);font-weight:700}
+.stage{grid-column:7/13;grid-row:1;position:relative;aspect-ratio:1/1.06;margin:-4% -8% -4% -10%}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;background:url(assets/hero-still.webp) center/contain no-repeat;outline-offset:-8px}
+canvas.live{background-image:none!important}
+.tag{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .3s;will-change:transform}
+.tag span{position:absolute;left:14px;top:-34px;white-space:nowrap;font:600 11px/1.3 var(--d);letter-spacing:.02em;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);padding:8px 11px;border-radius:10px;box-shadow:0 10px 30px -14px rgba(16,18,43,.4)}
+.tag span small{display:block;font-weight:400;color:var(--mut);font-size:10.5px}
+.tag::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+.tag::after{content:"";position:absolute;left:3px;top:-3px;width:16px;height:1px;background:var(--ink);transform:rotate(-52deg);transform-origin:0 50%}
+.tag.l span{left:auto;right:14px}.tag.l::after{transform:rotate(-128deg)}
+.stage .hint{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;font:600 10.5px/1 var(--d);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.stage .hint button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:none;border:0;border-bottom:1.5px solid var(--pink);padding:6px 0;cursor:pointer;min-height:32px}
+.facts{border-top:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts div{padding:26px 24px 28px 0;font-size:13.5px;color:var(--mut);line-height:1.35}
+.facts div+div{padding-left:24px;border-left:1px solid var(--line)}
+.facts b{display:block;font:700 clamp(1.5rem,2.4vw,2.2rem)/1 var(--d);letter-spacing:-.04em;color:var(--ink);margin-bottom:8px}
+@media(max-width:900px){
+  .hero .wrap{display:block;padding-top:28px}
+  .stage{margin:6px -10% -6% -10%;aspect-ratio:1/.98}
+  .tag span{font-size:10px;padding:6px 9px}
+  .facts .wrap{grid-template-columns:1fr 1fr}.facts div{padding:18px 14px 18px 0}.facts div:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--line)}.facts div:nth-child(4){border-top:1px solid var(--line)}
+}
+
+/* film */
+.film{position:relative;height:290vh;background:#fff}
+.film .fs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#fff}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .knock{position:absolute;inset:-1px;background:#fff;mix-blend-mode:screen;display:grid;place-items:center;will-change:opacity}
+.film .knock span{font:800 min(41vw,62vh)/1 var(--d);letter-spacing:-.07em;color:#000;white-space:nowrap;will-change:transform;transform-origin:50% 50%;padding-bottom:.12em}
+.film .shade{position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(9,12,44,.78));opacity:0}
+.film .fcap{position:absolute;left:0;right:0;bottom:11vh;color:#fff;opacity:0;transform:translateY(30px);transition:opacity .7s,transform 1s var(--e)}
+.film .fcap.on{opacity:1;transform:none}
+.film .fcap h2 em{color:#fff}
+.film .fcap p{margin-top:18px;font-size:clamp(1rem,1.4vw,1.25rem);opacity:.9;max-width:30em}
+.film .hint{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font:600 10.5px/1 var(--d);letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+
+/* pinned gallery */
+.gal{position:relative;height:440vh}
+.gal .gs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:66px}
+.gal .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:max(5.5vh,44px);width:100%}
+.gal .head h2{margin-top:16px;font-size:clamp(2.2rem,4.6vw,4.2rem)}
+.gal .count{font:400 14px/1 var(--d);color:var(--mut);white-space:nowrap}.gal .count b{font:italic 400 52px/1 var(--s);color:var(--ink);margin-right:4px}
+.track{display:flex;gap:3.2vw;padding:0 max(var(--gut),calc((100vw - 1360px)/2 + var(--gut)));will-change:transform}
+.frame{position:relative;flex:none;width:min(34vw,520px)}
+.frame.wide{width:min(52vw,780px)}
+.frame .ph{height:min(47vh,540px);border-radius:14px;overflow:hidden;background:#e5e2d9}
+.frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.4s var(--e)}
+.frame:hover img{transform:scale(1.01)}
+.frame .no{position:absolute;right:-.1em;top:-.5em;font:italic 400 clamp(60px,6.5vw,104px)/1 var(--s);color:transparent;-webkit-text-stroke:1.2px var(--cobalt);z-index:2;pointer-events:none}
+.frame h3{font:700 clamp(1.25rem,1.9vw,1.7rem)/1.1 var(--d);letter-spacing:-.03em;margin:20px 0 6px}
+.frame p{font-size:14.5px;color:var(--mut);max-width:30em}
+.frame.cta{width:min(34vw,480px)}
+.frame.cta .ph{background:var(--cobalt);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:22px;padding:clamp(24px,3vw,44px)}
+.frame.cta .ph strong{font:700 clamp(2rem,3.6vw,3.4rem)/.95 var(--d);letter-spacing:-.045em}.frame.cta .ph strong i{font:italic 400 1.04em var(--s)}
+.sbar{height:1.5px;background:var(--line);margin-top:3.5vh}.sbar i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+.gal .note{margin-top:14px;font-size:12px;color:var(--mut)}.gal .gs>.wrap{width:100%}
+@media(max-width:900px){
+  .gal{height:auto}.gal .gs{position:relative;height:auto;padding:var(--pad) 0;display:block}
+  .track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-top:44px;padding-bottom:12px;gap:16px;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
+  .frame,.frame.wide,.frame.cta{width:80vw;scroll-snap-align:center}.frame .ph{height:56vh;max-height:460px}
+  .frame .no{right:.05em;top:-.5em}.sbar{display:none}.gal .count{display:none}
+}
+
+/* builder */
+.build{background:var(--cobalt);color:#fff;padding:var(--pad) 0;position:relative;overflow:clip}
+.build h2 em,.build .it{color:#fff}
+.build .eyebrow{color:rgba(255,255,255,.75)}.build .eyebrow::before{background:#fff}
+.build .lead{color:rgba(255,255,255,.82)}
+.build .top{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.build .top>div{grid-column:1/8}.build .top h2{margin-top:18px}.build .top .lead{grid-column:8/13;padding-bottom:.6em}
+.bgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:clamp(30px,5vw,70px);align-items:stretch}
+.bstage{grid-column:1/9;position:relative;min-height:min(70vh,640px);border-radius:22px;background:radial-gradient(120% 90% at 50% 100%,rgba(255,255,255,.2),rgba(255,255,255,0) 60%),rgba(9,12,44,.16);overflow:hidden}
+.bstage canvas{position:absolute;inset:0;width:100%;height:100%;background:url(assets/build-still.webp) center/cover no-repeat}
+.bstage .meta{position:absolute;left:22px;bottom:18px;font:600 11px/1.5 var(--d);letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
+.bstage .meta b{display:block;font:700 30px/1 var(--d);letter-spacing:-.04em;text-transform:none}
+.bstage .rot{position:absolute;right:22px;bottom:20px;font:600 10.5px/1 var(--d);letter-spacing:.2em;text-transform:uppercase;opacity:.7;pointer-events:none}
+.panel{grid-column:9/13;display:flex;flex-direction:column;gap:26px}
+.panel fieldset{border:0;margin:0;padding:0;min-width:0}
+.panel legend,.panel .lab{font:600 11px/1 var(--d);letter-spacing:.18em;text-transform:uppercase;opacity:.75;padding:0;margin-bottom:12px;display:flex;justify-content:space-between;width:100%}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.seg span{display:flex;flex-direction:column;align-items:center;gap:8px;padding:13px 4px 11px;border-radius:12px;font:600 12px/1 var(--d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);transition:background .3s,color .3s}
+.seg svg{width:30px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.seg input:checked+span{background:#fff;color:var(--cobalt);box-shadow:none}
+.seg input:focus-visible+span{outline:2.5px solid var(--pink);outline-offset:2px}
+.pals{display:flex;flex-wrap:wrap;gap:8px}
+.pals label{position:relative;cursor:pointer}
+.pals input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pals span{display:flex;align-items:center;gap:9px;padding:8px 14px 8px 9px;border-radius:99px;font:600 12.5px/1 var(--d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);min-height:44px;transition:background .3s,color .3s}
+.pals span i{display:flex}.pals span i b{width:19px;height:19px;border-radius:50%;margin-left:-7px;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}.pals span i b:first-child{margin-left:0}
+.pals input:checked+span{background:#fff;color:var(--ink);box-shadow:none}
+.pals input:focus-visible+span{outline:2.5px solid var(--pink);outline-offset:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,255,255,.4)}
+input[type=range]::-moz-range-track{height:2px;background:rgba(255,255,255,.4)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;margin-top:-12px;box-shadow:0 4px 14px rgba(9,12,44,.35);border:0}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 4px 14px rgba(9,12,44,.35)}
+.lab output{font:700 13px/1 var(--d);letter-spacing:0;opacity:1}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 14px/1.2 var(--d);min-height:44px;cursor:pointer}
+.tog small{display:block;font-weight:400;opacity:.75;font-size:12.5px;margin-top:3px}
+.tog input{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:99px;background:rgba(255,255,255,.28);position:relative;cursor:pointer;flex:none;transition:background .3s;margin:0}
+.tog input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .4s var(--e)}
+.tog input:checked{background:var(--pink)}.tog input:checked::after{transform:translateX(18px)}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(255,255,255,.3);margin-top:auto}
+.read div{padding:16px 0 4px;font:600 10.5px/1 var(--d);letter-spacing:.16em;text-transform:uppercase}
+.read div span{opacity:.75}
+.read b{display:block;font:700 clamp(1.6rem,2.4vw,2.2rem)/1 var(--d);letter-spacing:-.04em;margin-top:9px;text-transform:none;font-variant-numeric:tabular-nums}
+.quote{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;border-top:1px solid rgba(255,255,255,.3);padding-top:18px}
+.quote div{font:600 10.5px/1 var(--d);letter-spacing:.16em;text-transform:uppercase}.quote div span{opacity:.75}
+.quote b{display:block;font:700 clamp(2.8rem,4.6vw,4.2rem)/.9 var(--d);letter-spacing:-.05em;margin-top:10px;font-variant-numeric:tabular-nums;text-transform:none}
+.panel .fine{font-size:12px;opacity:.72;line-height:1.45}
+.link{background:none;border:0;color:inherit;font:600 12px/1 var(--d);letter-spacing:.04em;border-bottom:1px solid currentColor;padding:8px 0;cursor:pointer;min-height:36px}
+@media(max-width:1020px){.build .top>div,.build .top .lead{grid-column:1/-1}.bstage{grid-column:1/-1;min-height:58vh}.panel{grid-column:1/-1}}
+@media(max-width:900px){.bstage{position:sticky;top:calc(66px + env(safe-area-inset-top,0px));z-index:3;min-height:0;height:44vh;border-radius:16px;box-shadow:0 20px 40px -20px rgba(9,12,44,.6);background-color:#1f3ee6}.bstage .rot{display:none}.bstage .meta b{font-size:22px}}
+
+/* night */
+.night{background:var(--navy);color:#fff;position:relative;overflow:clip;padding:var(--pad) 0}
+.night canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.55) 45%,#000 75%);mask-image:linear-gradient(90deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.55) 45%,#000 75%);background:url(assets/night-still.webp) center/cover no-repeat}
+.night .wrap{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center}
+.night .eyebrow{color:rgba(255,255,255,.7)}.night .eyebrow::before{background:var(--pink)}
+.night h2 em{color:var(--pink)}
+.night .col{grid-column:1/8}
+.night .lead{color:rgba(255,255,255,.76);margin-top:26px}
+.night figure{grid-column:9/13;margin:0;position:relative}
+.night figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:0 40px 80px -30px #000}
+.night figcaption{font-size:12px;opacity:.6;margin-top:10px}
+.steps{list-style:none;margin:clamp(40px,6vw,80px) 0 0;padding:0;border-top:1px solid rgba(255,255,255,.2)}
+.steps li{display:grid;grid-template-columns:88px 1fr;gap:10px 20px;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.2);align-items:baseline}
+.steps .n{font:italic 400 44px/1 var(--s);color:var(--pink)}
+.steps h3{font:700 clamp(1.25rem,1.9vw,1.6rem)/1.1 var(--d);letter-spacing:-.03em}
+.steps p{grid-column:2;color:rgba(255,255,255,.72);font-size:15px;max-width:34em}
+.steps small{display:inline-block;margin-left:10px;font:600 10.5px/1 var(--d);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+@media(max-width:900px){.night .col{grid-column:1/-1}.night figure{grid-column:1/-1;max-width:420px}.steps li{grid-template-columns:54px 1fr}.steps .n{font-size:34px}}
+
+/* packages */
+.packs{padding:var(--pad) 0}
+.packs .top{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;margin-bottom:clamp(36px,5vw,72px)}
+.packs .top>div{grid-column:1/8}.packs .top h2{margin-top:18px}.packs .top .lead{grid-column:8/13;padding-bottom:.6em}
+.pgrid{display:grid;grid-template-columns:1fr 1.12fr 1fr;border-top:1px solid var(--ink);align-items:stretch}
+.pk{padding:34px clamp(18px,2.4vw,36px) 36px;display:flex;flex-direction:column;gap:18px;border-bottom:1px solid var(--line)}
+.pk:first-child{padding-left:0}.pk:last-child{padding-right:0}
+.pk .k{font:600 11px/1 var(--d);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.pk h3{font:700 clamp(1.6rem,2.4vw,2.2rem)/1 var(--d);letter-spacing:-.04em}
+.pk .pr{font:700 clamp(3rem,5.4vw,5rem)/.9 var(--d);letter-spacing:-.055em;font-variant-numeric:tabular-nums}.pk .pr small{font:400 14px/1 var(--d);letter-spacing:0;color:var(--mut);margin-right:8px;vertical-align:.9em}
+.pk ul{list-style:none;margin:0;padding:0;font-size:14.5px;display:grid;gap:9px;color:var(--mut)}
+.pk li{padding-left:18px;position:relative}.pk li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1.5px;background:currentColor}
+.pk .btn{margin-top:auto;align-self:flex-start}
+.pk.mid{background:var(--cobalt);color:#fff;border-radius:18px;margin:-22px 0 -1px;padding-top:56px;border:0;box-shadow:0 40px 70px -40px rgba(35,70,255,.7)}
+.pk.mid .k,.pk.mid ul,.pk.mid .pr small{color:rgba(255,255,255,.8)}
+.pk.mid .k b{background:#fff;color:var(--cobalt);padding:5px 9px;border-radius:99px;font-size:10px;letter-spacing:.14em}
+.packs .fine{margin-top:22px;font-size:13px;color:var(--mut)}
+@media(max-width:900px){.packs .top>div,.packs .top .lead{grid-column:1/-1}.pgrid{grid-template-columns:1fr}.pk,.pk:first-child,.pk:last-child{padding:30px 0}.pk.mid{margin:8px 0;padding:34px 24px}}
+
+/* reviews */
+.rev{padding:0 0 var(--pad)}
+.rev .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center}
+.rev figure{grid-column:1/6;margin:0}
+.rev figure img{width:100%;aspect-ratio:1/1.08;object-fit:cover;border-radius:14px}
+.rev .qs{grid-column:7/13}
+.rev blockquote{margin:22px 0 0;font:italic 400 clamp(1.9rem,3.5vw,3.2rem)/1.08 var(--s);letter-spacing:-.015em}
+.rev cite{display:block;margin-top:20px;font:500 14px/1.4 var(--d);font-style:normal;color:var(--mut)}
+.rev .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.rev .two p{font-size:15px}.rev .two cite{margin-top:10px;font-size:13px}
+@media(max-width:900px){.rev figure,.rev .qs{grid-column:1/-1}.rev figure{max-width:440px}.rev .two{grid-template-columns:1fr}}
+
+/* booking */
+.book{background:#fff;padding:var(--pad) 0}
+.book .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.book .side{grid-column:1/6}
+.book .side h2{margin:18px 0 26px}
+.book .assure{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line)}
+.book .assure li{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--mut)}
+.book .assure b{font:700 15px/1.4 var(--d);color:var(--ink)}
+.flow{grid-column:7/13;background:var(--paper);border-radius:22px;padding:clamp(22px,3vw,40px);align-self:start}
+.prog{display:flex;gap:8px;margin-bottom:28px}
+.prog li{flex:1;list-style:none;font:600 10.5px/1 var(--d);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);padding-top:12px;border-top:2px solid var(--line);transition:border-color .5s,color .5s}
+.prog li.on{border-color:var(--cobalt);color:var(--ink)}
+.prog{padding:0;margin-top:0}
+.flow h3{font:700 clamp(1.5rem,2.3vw,2rem)/1.05 var(--d);letter-spacing:-.04em;margin-bottom:22px}
+.flow label.f,.flow .f{display:block;font:600 11px/1 var(--d);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:20px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:99px;font:600 13.5px/1 var(--d);box-shadow:inset 0 0 0 1px var(--line);background:#fff;transition:background .25s,color .25s}
+.chips input:checked+span{background:var(--ink);color:#fff;box-shadow:none}
+.chips input:focus-visible+span{outline:2.5px solid var(--pink);outline-offset:2px}
+.chips input:disabled+span{opacity:.32;text-decoration:line-through;cursor:not-allowed}
+.in{width:100%;min-height:50px;border:0;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);padding:0 16px;font:500 16px/1 var(--d);color:var(--ink)}
+.in:focus{outline:2px solid var(--cobalt);outline-offset:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pc{display:flex;gap:8px}.pc .in{flex:1;text-transform:uppercase}
+.msg{font-size:13.5px;margin-top:10px;min-height:1.4em;color:var(--mut)}.msg.ok{color:#17753f}.msg.err{color:#c21f4e}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .dow{font:600 10px/1 var(--d);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:center;padding:4px 0}
+.cal button{aspect-ratio:1;min-height:40px;border:0;border-radius:10px;background:#fff;font:600 14px/1 var(--d);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.cal button small{display:block;font:500 8.5px/1 var(--d);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-top:3px}
+.cal button:hover:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--cobalt)}
+.cal button:disabled{background:transparent;color:rgba(16,18,43,.28);text-decoration:line-through;cursor:not-allowed}
+.cal button[aria-pressed=true]{background:var(--cobalt);color:#fff}.cal button[aria-pressed=true] small{color:#fff}
+.sum{background:#fff;border-radius:14px;padding:6px 18px;margin-bottom:6px}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.sum div:last-child{border:0;font-weight:700;font-size:17px}.sum span{color:var(--mut)}.sum div:last-child span{color:var(--ink)}
+.sum b{font-weight:600;text-align:right}
+.nav2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}
+.done{text-align:left}
+.done .demo{display:inline-block;font:600 10.5px/1 var(--d);letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:#fff;padding:7px 11px;border-radius:99px;margin-bottom:18px}
+.done p{color:var(--mut);margin-bottom:18px}
+@media(max-width:900px){.book .side,.flow{grid-column:1/-1}.flow{margin-top:20px}.book .assure li{grid-template-columns:80px 1fr}}
+
+/* faq */
+.faq{padding:var(--pad) 0}
+.faq .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.faq .side{grid-column:1/6}.faq .side h2{margin-top:18px}
+.faq .list{grid-column:6/13;border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font:600 clamp(1.05rem,1.5vw,1.3rem)/1.25 var(--d);letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--ink),var(--ink)) center/100% 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 100% no-repeat;transition:transform .5s var(--e)}
+.faq details[open] summary::after{transform:rotate(135deg)}
+.faq details p{padding:0 40px 26px 0;color:var(--mut);max-width:40em}
+@media(max-width:900px){.faq .side,.faq .list{grid-column:1/-1}}
+
+/* end + footer */
+.end{background:var(--pink);color:var(--ink);padding:clamp(70px,10vw,150px) 0;overflow:clip}
+.end h2{font-size:clamp(3rem,9vw,8.6rem)}.end h2 em{color:#fff}
+.end .eyebrow{color:var(--ink)}.end .eyebrow::before{background:var(--ink)}
+.end .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-top:34px}
+.end p{max-width:28em;font-size:1.1rem}
+footer{background:var(--navy);color:#fff;padding:clamp(54px,7vw,100px) 0 calc(30px + env(safe-area-inset-bottom,0px));overflow:clip}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;font-size:14.5px;color:rgba(255,255,255,.72)}
+.fgrid h4{font:600 11px/1 var(--d);letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:0 0 14px}
+.fgrid p+p{margin-top:6px}
+.handle{user-select:all;color:#fff;font-weight:600}
+.big{font:800 clamp(84px,21.5vw,340px)/.8 var(--d);letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1.3px rgba(255,255,255,.62);white-space:nowrap;margin:clamp(40px,7vw,90px) 0 -.02em -.04em;user-select:none}
+.big i{font:italic 400 1em var(--s);letter-spacing:-.03em}
+.legal{border-top:1px solid rgba(255,255,255,.16);padding-top:20px;margin-top:20px;font-size:12px;color:rgba(255,255,255,.5);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}}
+
+/* mobile bar */
+.mbar{display:none}
+@media(max-width:900px){.mbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transform:translateY(110%);transition:transform .6s var(--e)}.mbar.on{transform:none}.mbar div{font:700 16px/1.15 var(--d);letter-spacing:-.02em}.mbar small{display:block;font:400 12px/1.2 var(--d);color:var(--mut);letter-spacing:0;margin-top:2px}.mbar .btn{min-height:46px;padding:0 20px}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .film{height:auto}.film .fs{position:relative;height:auto;min-height:70vh}.film .knock,.film .hint{display:none}.film .shade{opacity:1!important}.film .fcap{opacity:1;transform:none;position:relative;bottom:auto;padding:38vh 0 8vh}
+  .gal{height:auto}.gal .gs{position:relative;height:auto;padding:var(--pad) 0}.track{overflow-x:auto;transform:none!important;padding-top:50px;padding-bottom:12px}
+  .rv,.btn,.frame img{transition:none}.pre{opacity:1;transform:none}
+}
+</style>
+
+<div id="paIntro" aria-hidden="true"><svg viewBox="0 0 100 126"><defs><radialGradient id="paShI" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient></defs><path d="M50 4C24 4 8 26 8 50c0 27 21 49 37 55l-3 6c-1 2 0 3 2 3h12c2 0 3-1 2-3l-3-6c16-6 37-28 37-55C92 26 76 4 50 4z" fill="currentColor"/><path d="M50 4C24 4 8 26 8 50c0 27 21 49 37 55l-3 6c-1 2 0 3 2 3h12c2 0 3-1 2-3l-3-6c16-6 37-28 37-55C92 26 76 4 50 4z" fill="url(#paShI)"/><ellipse cx="31" cy="30" rx="8" ry="15" fill="#fff" opacity=".6" transform="rotate(-28 31 30)"/><ellipse cx="44" cy="17" rx="3" ry="2.4" fill="#fff" opacity=".8"/><path d="M50 124c-6 7 7 10 0 18s6 10 0 18" stroke="#10122b" stroke-opacity=".5" stroke-width="1.3" fill="none"/></svg><p class="ai">Arcy <i>Garlands</i></p><small>and rentals · Riverside</small></div>
+<div class="gv" id="gv"><a href="https://www.instagram.com/p/DgbeHxnS1mJ/" target="_blank" rel="noopener"><span class="gift" aria-hidden="true">🎁</span><span data-es="&lt;b&gt;Sorteo:&lt;/b&gt; gana un backdrop de 6 ft con guirnalda gratis, valor $300. Ganador el 12 de diciembre."><b>Giveaway:</b> win a free 6 ft backdrop and balloon garland, valued at $300. Winner announced December 12.</span><i data-es="Participa en Instagram →">Enter on Instagram →</i></a></div>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Arcy Garlands and Rentals, home"><svg class="arc" viewBox="0 0 44 30" aria-hidden="true"><g fill="url(#agGold)"><circle cx="6" cy="25" r="4"/><circle cx="6.5" cy="17" r="4.2"/><circle cx="10" cy="9.5" r="4.4"/><circle cx="17" cy="4.8" r="4.4"/><circle cx="25" cy="4" r="4.4"/><circle cx="32.5" cy="7.5" r="4.4"/><circle cx="37" cy="14.5" r="4.2"/><circle cx="38" cy="22.5" r="4"/></g><g fill="#8a1c34"><circle cx="9.5" cy="21" r="2.4"/><circle cx="13.5" cy="13" r="2.4"/><circle cx="21" cy="8.5" r="2.4"/><circle cx="29" cy="9.5" r="2.4"/><circle cx="34.5" cy="18" r="2.4"/></g><defs><linearGradient id="agGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dca4"/><stop offset=".5" stop-color="#c9a052"/><stop offset="1" stop-color="#9c7433"/></linearGradient></defs></svg><span class="lw">Arcy <i>Garlands</i></span></a>
+  <ul><li><a href="#work" data-es="Trabajos">Our work</a></li><li><a href="#reels" data-es="Videos">Videos</a></li><li><a href="#build" data-es="Diseña tu arco">Design yours</a></li><li><a href="#packs" data-es="Precios">Prices</a></li><li><a href="#faq" data-es="Preguntas">Questions</a></li></ul>
+  <div class="navr"><button type="button" class="lang" id="langBtn" aria-label="Cambiar a español">Español</button><a class="btn blue" href="#book" data-es="Cotizar">Get a quote</a></div>
+</div></nav>
+
+<main id="top">
+<header class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <div class="eyebrow" data-es="Guirnaldas y decoración · Riverside, CA">Balloon garlands and event decor · Riverside, CA</div>
+      <h1 data-es="Cualquier tema.&lt;br&gt;Cualquier &lt;em&gt;color.&lt;/em&gt;">Any theme.<br>Any <em>color.</em></h1>
+      <p class="lead" data-es="Guirnaldas de globos, backdrops, mesas y centros de mesa para baby showers, cumpleaños y quinceañeras en Jurupa Valley, Riverside y todo el Inland Empire. Hecho a mano por Araceli. Backdrops desde $300.">Custom balloon garlands, backdrops, table decor and centerpieces for baby showers, birthdays and milestones across Jurupa Valley, Riverside and the Inland Empire. Hand-built by Araceli. Backdrop setups from $300.</p>
+      <div class="cta"><a class="btn blue" href="#build" data-es="Diseña tu backdrop &lt;i&gt;→&lt;/i&gt;">Design your backdrop <i>→</i></a><a class="btn ghost" href="#work" data-es="Ver trabajos">See her work</a></div>
+      <p class="proof"><a class="ph" href="sms:+19519075828"><span class="dot" aria-hidden="true"></span><span data-es="Llama o manda texto">Call or text</span> <b>(951) 907-5828</b></a></p>
+    </div>
+    <div class="stage">
+      <canvas id="hero3d" tabindex="0" role="img" aria-label="A cluster of glossy 3D balloons in burgundy, gold and cream. Drag to spin it, click a balloon to pop it."></canvas>
+      <div class="tag" data-tag><span data-es="Cualquier color&lt;small&gt;a juego con tu tema&lt;/small&gt;">Any color<small>matched to your theme</small></span></div>
+      <div class="tag l" data-tag><span data-es="Dorado metálico&lt;small&gt;disponible a pedido&lt;/small&gt;">Metallic gold<small>available on request</small></span></div>
+      <div class="tag" data-tag><span data-es="Lo montamos&lt;small&gt;y lo recogemos después&lt;/small&gt;">Set up for you<small>and taken down after</small></span></div>
+      <figure class="hpol" aria-hidden="true"><img src="assets/g-cielito.webp" alt=""><figcaption>Cielito Lindo</figcaption></figure><figure class="hpol h2" aria-hidden="true"><img src="assets/g-ohboy.webp" alt=""><figcaption>Oh Boy</figcaption></figure>
+<div class="hint"><span>Drag to spin</span><button type="button" id="popbtn">Pop one</button><span id="pops" aria-live="polite">0 popped</span></div>
+    </div>
+  </div>
+  <div class="facts"><div class="wrap"> <div><b>From $300</b><span data-es="Backdrop de 6 ft con guirnalda">6 ft backdrop setup with garland</span></div> <div><b data-es="Mesas">Table decor</b><span data-es="Manteles, caminos y centros de mesa">Runners, chargers and centerpieces</span></div> <div><b data-es="Rentas">Rentals</b><span data-es="Backdrops, props y números marquee">Backdrops, props and marquee numbers</span></div> <div><b>Riverside &amp; IE</b><span data-es="Desde Jurupa Valley">Based in Jurupa Valley</span></div> </div></div>
+</header>
+
+<section class="film" id="film" aria-label="Film"><div class="fs">
+  <video id="filmv" muted loop playsinline preload="none" poster="assets/film-poster.webp" data-hd="assets/film-hd.mp4" data-sd="assets/film-sd.mp4" aria-label="A burgundy and gold baby shower by Arcy Garlands: round tables, gold centerpiece balloons and lit BABY marquee letters"></video>
+  <div class="shade" id="fshade"></div>
+  <div class="knock" id="knock" aria-hidden="true"><span id="kw">w<span id="ko">o</span>w.</span></div>
+  <div class="hint" id="fhint" aria-hidden="true">Scroll</div>
+  <div class="fcap" id="fcap"><div class="wrap"><h2 data-es="Cualquier tema. Cualquier color. &lt;em&gt;Cualquier ocasión.&lt;/em&gt;">Any theme. Any color. <em>Any occasion.</em></h2><p data-es="Un baby shower en vino y dorado: centros de mesa, letras BABY iluminadas y una guirnalda que llena el salón.">A burgundy and gold baby shower: tall centerpieces, glowing BABY letters and a garland that fills the room.</p></div></div>
+</div></section>
+
+<section class="gal" id="work" aria-label="Recent installs"><div class="gs">
+  <div class="wrap head"><div><div class="eyebrow" data-es="Trabajos recientes">Recent setups</div><h2 data-es="Cinco fiestas, &lt;em&gt;cinco historias.&lt;/em&gt;">Five parties, <em>five stories.</em></h2></div><div class="count" aria-hidden="true"><b id="gn">01</b>/ 06</div></div>
+  <div class="track" id="track" tabindex="0" aria-label="Gallery, scroll sideways">
+ <article class="frame wide"><span class="no" aria-hidden="true">01</span><div class="ph"><img src="assets/g-cielito.webp" alt="A burgundy and gold balloon garland around a dark red arch and a carved papel picado panel with a wooden ladder" loading="lazy" decoding="async"></div><h3>Cielito Lindo</h3><p data-es="Vino y dorado alrededor de un arco y un panel de papel picado. Un cumpleaños con raíces.">Burgundy and gold around an arch and a papel picado panel. A birthday with roots.</p></article>
+ <article class="frame"><span class="no" aria-hidden="true">02</span><div class="ph"><img src="assets/g-ohboy.webp" alt="A white arch reading Oh Boy, wrapped in baby blue, butter yellow and forest green balloons with bees, sunflowers and Winnie the Pooh" loading="lazy" decoding="async"></div><h3>Oh Boy</h3><p data-es="Un baby shower de Winnie the Pooh con abejas, girasoles y panal.">A Winnie the Pooh baby shower with bees, sunflowers and honeycomb.</p></article>
+ <article class="frame"><span class="no" aria-hidden="true">03</span><div class="ph"><img src="assets/g-upaway.webp" alt="A baby in a wicker basket under a rainbow hot air balloon of balloons, on a blue gingham blanket in a park" loading="lazy" decoding="async"></div><h3 data-es="8 meses de aventuras">8 months of adventures</h3><p data-es="Un globo aerostático para fotos de mes. Pura alegría.">A hot air balloon for milestone photos. Pure joy.</p></article>
+ <article class="frame"><span class="no" aria-hidden="true">04</span><div class="ph"><img src="assets/g-tini.webp" alt="A black, gold and champagne garland on a cream arch reading A Tini bit older, with string lights and lit 30 marquee numbers" loading="lazy" decoding="async"></div><h3>A Tini bit older</h3><p data-es="Negro, dorado y champán para unos 30 con números marquee.">Black, gold and champagne for a 30th, with glowing marquee numbers.</p></article>
+ <article class="frame wide"><span class="no" aria-hidden="true">05</span><div class="ph"><img src="assets/g-tables.webp" alt="Round tables with white cloths, burgundy runners, gold chargers and rose centerpieces in a garden under string lights" loading="lazy" decoding="async"></div><h3 data-es="La mesa">The table</h3><p data-es="Caminos vino, platos dorados y rosas. La decoración de mesa también es suya.">Burgundy runners, gold chargers and roses. She dresses the tables too.</p></article>
+ <article class="frame cta"><span class="no" aria-hidden="true">06</span><div class="ph"><strong data-es="¿La &lt;i&gt;tuya?&lt;/i&gt;">Yours <i>next?</i></strong><a class="btn white" href="#build" data-es="Diseña la tuya &lt;i&gt;→&lt;/i&gt;">Design yours <i>→</i></a></div><h3 data-es="Tu fiesta">Your party</h3><p data-es="Elige colores y tamaño, y ve el precio al momento.">Pick colors and a size and see the price straight away.</p></article>
+ </div> <div class="wrap"><div class="sbar"><i id="gbar"></i></div><p class="note">All photos and videos by Arcy Garlands and Rentals.</p></div>
+</div></section>
+
+<section class="reels" id="reels" aria-label="Videos"><div class="wrap">
+ <div class="rhead"><div><div class="eyebrow" data-es="Detrás de cámaras">Behind the scenes</div><h2 data-es="Míralo &lt;em&gt;cobrar vida.&lt;/em&gt;">Watch it <em>come to life.</em></h2></div><p class="lead" data-es="Del montaje al último globo, y la recogida al día siguiente. Toca para escuchar.">From the first balloon to the takedown the next day. Tap a video for sound.</p></div>
+ <div class="phones">
+  <figure class="phone"><canvas class="amb" width="24" height="42"></canvas><div class="dev"><div class="scr"><video muted loop playsinline preload="none" poster="assets/r-tini.webp" data-src="assets/r-tini.mp4" aria-label="A Tini bit older: a close look at a black, gold and champagne garland"></video><i class="glare"></i><button type="button" class="snd" aria-pressed="false"><span class="ic"></span><span class="t">Tap for sound</span></button></div></div><figcaption><b>A Tini bit older</b><span data-es="Cada globo en su lugar, de cerca.">Every balloon in its place, up close.</span></figcaption></figure>
+  <figure class="phone mid"><div class="dev"><div class="scr menu"><p class="mt" data-es="Pide tu cotización">Request a quote</p><p class="ms" data-es="Para cotizar más rápido, manda:">To make quoting quick, send:</p><ul><li><b>📷</b><span data-es="Foto de inspiración">Inspiration photo</span></li><li><b>🎨</b><span data-es="Colores / tema">Colors / theme</span></li><li><b>📍</b><span data-es="Ciudad / lugar">City / event location</span></li><li><b>📅</b><span data-es="Fecha del evento">Event date</span></li><li><b>⏰</b><span data-es="Hora del evento">Event time</span></li></ul><a class="btn white" href="#book" data-es="Empezar &lt;i&gt;→&lt;/i&gt;">Start here <i>→</i></a></div></div><figcaption><b data-es="Cinco datos">Five details</b><span data-es="Así Araceli te da el precio más exacto.">So Araceli can give you the most accurate price.</span></figcaption></figure>
+  <figure class="phone"><canvas class="amb" width="24" height="42"></canvas><div class="dev"><div class="scr"><video muted loop playsinline preload="none" poster="assets/r-takedown.webp" data-src="assets/r-takedown.mp4" aria-label="A short process of the takedown"></video><i class="glare"></i><button type="button" class="snd" aria-pressed="false"><span class="ic"></span><span class="t">Tap for sound</span></button></div></div><figcaption><b data-es="Demasiado lindo para reventar">Too cute to pop</b><span data-es="La recogida también está incluida.">The takedown, done for you too.</span></figcaption></figure>
+ </div>
+</div></section>
+<section class="build" id="build">
+  <div class="wrap">
+    <div class="top"><div><div class="eyebrow" data-es="La parte divertida">The fun part</div><h2 data-es="Diseña tu &lt;em&gt;backdrop.&lt;/em&gt;">Design your <em>backdrop.</em></h2></div><p class="lead" data-es="Elige el tipo, los colores de una de sus fiestas reales y el tamaño. Lo dibujamos globo por globo y te damos el precio inicial.">Choose a setup, a color story from one of her real parties, and a size. We draw it balloon by balloon and show the starting price.</p></div>
+    <div class="bgrid">
+      <div class="bstage">
+        <canvas id="build3d" tabindex="0" role="img" aria-label="3D preview of your balloon build beside a 5 ft 7 figure. Drag to turn it."></canvas>
+        <div class="meta"><b id="bsize">6 ft</b><span id="bshape">Backdrop garland</span> · figure is 5 ft 7</div>
+        <div class="rot" aria-hidden="true">Drag to turn</div>
+      </div>
+      <form class="panel" id="bform" onsubmit="return false">
+        <fieldset><legend>Shape</legend><div class="seg">
+          <label><input type="radio" name="shape" id="sh-arch" value="arch" checked><span><svg viewBox="0 0 30 24"><path d="M4 22V14a11 11 0 0 1 22 0v8"/></svg>Backdrop</span></label>
+          <label><input type="radio" name="shape" id="sh-column" value="column"><span><svg viewBox="0 0 30 24"><path d="M15 22V8"/><circle cx="15" cy="5" r="3"/></svg>Grab &amp; Go</span></label>
+          <label><input type="radio" name="shape" id="sh-cloud" value="cloud"><span><svg viewBox="0 0 30 24"><path d="M3 12 15 5l12 7M5 12v10M25 12v10"/></svg>Tent</span></label>
+          <label><input type="radio" name="shape" id="sh-wall" value="wall"><span><svg viewBox="0 0 30 24"><rect x="3" y="6" width="11" height="15" rx="5"/><rect x="16" y="9" width="11" height="12" rx="5"/></svg>Double</span></label>
+        </div></fieldset>
+        <fieldset><legend data-es="Colores">Color story</legend><div class="pals" id="pals"></div></fieldset>
+        <div><label class="lab" for="bsz"><span id="bszl">Size</span><output id="bszo" for="bsz">6 ft</output></label><input type="range" id="bsz" min="6" max="7" step="1" value="6"></div>
+        <label class="tog" for="bch"><span>Metallic gold accents<small>Small extra charge, confirmed in your quote</small></span><input type="checkbox" id="bch" checked></label>
+        <div class="read"><div><span>Balloons</span><b id="bcount">0</b></div><div><span>Setup</span><b id="btime">0</b></div></div>
+        <div class="quote"><div><span>Starting at</span><b id="bquote">$0</b></div><a class="btn white" href="#book" id="bbook">Request this quote <i>→</i></a></div>
+        <p class="fine">Pricing may vary depending on the design, garland size, customizations, florals, props or marquee numbers. <button type="button" class="link" id="bshuf">Reshuffle balloons</button></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="night" id="night">
+  <canvas id="night3d" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="col">
+      <div class="eyebrow" data-es="Cómo funciona">How it works</div>
+      <h2 style="margin-top:18px" data-es="Tú mandas la idea. &lt;em&gt;Ella la construye.&lt;/em&gt;">You send the idea. <em>She builds it.</em></h2>
+      <p class="lead" data-es="Desde backdrops sencillos hasta carpas completas, todo empieza con una foto de inspiración.">From a simple backdrop to a fully dressed tent, it all starts with one inspiration photo.</p> <ol class="steps"> <li><span class="n">01</span><h3 data-es="Manda tu inspiración &lt;small&gt;foto, colores, tema&lt;/small&gt;">Send your inspiration <small>photo, colors, theme</small></h3><p data-es="Una captura de Pinterest o una foto de tu invitación es perfecta.">A Pinterest screenshot or a photo of your invitation is perfect.</p></li> <li><span class="n">02</span><h3 data-es="Recibe tu cotización &lt;small&gt;ciudad, fecha, hora&lt;/small&gt;">Get your quote <small>city, date, time</small></h3><p data-es="Un depósito aparta tu fecha.">A deposit holds your date.</p></li> <li><span class="n">03</span><h3 data-es="Ella lo monta &lt;small&gt;y lo recoge&lt;/small&gt;">She sets it up <small>and takes it down</small></h3><p data-es="Llega, construye en el lugar y después se lo lleva todo.">She arrives, builds on site, and takes everything away after.</p></li> </ol>
+    </div>
+    <figure><img src="assets/g-tini.webp" alt="A black, gold and champagne garland with string lights and lit 30 marquee numbers" loading="lazy" decoding="async"><figcaption>A Tini bit older · 30th birthday</figcaption></figure>
+  </div>
+</section>
+
+<section class="packs" id="packs">
+  <div class="wrap">
+    <div class="top"><div><div class="eyebrow" data-es="Precios de backdrops">Backdrop pricing</div><h2 data-es="Tres tamaños de &lt;em&gt;wow.&lt;/em&gt;">Three sizes of <em>wow.</em></h2></div><p class="lead" data-es="Sus precios reales. Mándale tu foto de inspiración para una cotización personalizada.">Her real starting prices. Send your inspiration picture for a custom quote.</p></div>
+    <div class="pgrid">
+ <div class="pk"><div class="k"><span data-es="Sencillo">Simple</span></div><h3 data-es="Backdrop de 6 ft">6 ft backdrop setup</h3><div class="pr"><small>from</small>$300</div><ul><li data-es="Backdrop de 6 ft con guirnalda">6 ft backdrop with balloon garland</li><li data-es="Tus colores y tema">Your colors and theme</li><li data-es="Montaje y recogida">Set up and taken down for you</li><li data-es="Ideal para fotos de mes y cumpleaños">Lovely for milestones and birthdays</li></ul><a class="btn ghost" href="#book" data-pack="6 ft backdrop setup" data-price="300" data-shape="arch" data-size="6" data-es="Elegir 6 ft">Choose 6 ft</a></div>
+ <div class="pk mid"><div class="k"><span data-es="Más pedido">Showers and parties</span><b>Bigger</b></div><h3 data-es="Backdrop de 7 ft">7 ft backdrop setup</h3><div class="pr"><small>from</small>$350</div><ul><li data-es="Backdrop de 7 ft con guirnalda">7 ft backdrop with balloon garland</li><li data-es="Tus colores y tema">Your colors and theme</li><li data-es="Metálicos disponibles">Metallic balloons available</li><li data-es="Montaje y recogida">Set up and taken down for you</li></ul><a class="btn white" href="#book" data-pack="7 ft backdrop setup" data-price="350" data-shape="arch" data-size="7" data-es="Elegir 7 ft &lt;i&gt;→&lt;/i&gt;">Choose 7 ft <i>→</i></a></div>
+ <div class="pk"><div class="k"><span data-es="La gran entrada">The big moment</span></div><h3 data-es="Backdrop 7 ft + 6 ft">7 ft + 6 ft backdrop</h3><div class="pr"><small>from</small>$550</div><ul><li data-es="Dos backdrops con guirnalda">Two backdrops with one flowing garland</li><li data-es="Para quinceañeras, cumpleaños y showers">Made for quinceañeras, showers and big birthdays</li><li data-es="Agrega flores, props o números marquee">Add florals, props or marquee numbers</li><li data-es="Montaje y recogida">Set up and taken down for you</li></ul><a class="btn ghost" href="#book" data-pack="7 ft + 6 ft backdrop" data-price="550" data-shape="wall" data-size="7" data-es="Elegir doble">Choose the double</a></div>
+ </div>
+ <p class="fine">Pricing may vary depending on the design, garland size, customizations, florals, props or marquee numbers. Delivery fee may apply outside Riverside. Grab &amp; Go garlands and tent garlands are quoted on request.</p>
+  </div>
+</section>
+
+<section class="minis" aria-label="Mini setups"><div class="wrap">
+ <div class="mtxt"><div class="eyebrow" data-es="Mini setups">Mini setups</div><h2 data-es="Pequeños, &lt;em&gt;pero inolvidables.&lt;/em&gt;">Small setups, <em>big smiles.</em></h2><p class="lead" data-es="Mini backdrops en cualquier color para fotos de mes y sesiones. Mándale la fecha y el tema.">Custom mini balloon setups in any color, designed to match your theme. Perfect for milestones and photo shoots.</p><a class="btn blue" href="#book" data-es="Pedir un mini &lt;i&gt;→&lt;/i&gt;">Ask for a mini <i>→</i></a></div>
+ <div class="mgrid">
+  <figure class="m1"><img src="assets/p-football.webp" alt="A smiling baby in football shoulder pads with a football, helmet and sage balloons" loading="lazy"><figcaption>Touchdown</figcaption></figure>
+  <figure class="m2"><img src="assets/p-sage.webp" alt="A cream arch with sage green and ivory balloons" loading="lazy"><figcaption>Sage &amp; cream</figcaption></figure>
+  <figure class="m3"><img src="assets/p-basket.webp" alt="A rainbow hot air balloon of balloons above a woven basket" loading="lazy"><figcaption>Up, up &amp; away</figcaption></figure>
+  <figure class="m4"><img src="assets/p-baby.webp" alt="A baby in an explorer outfit on a gingham blanket in a park" loading="lazy"><figcaption>8 months</figcaption></figure>
+ </div>
+</div></section>
+<section class="tent" aria-label="Tents"><div class="wrap"><figure><img src="assets/p-tent.webp" alt="A white and blue draped party tent framed by a baby blue, white and grey balloon garland, with long tables inside" loading="lazy"></figure><div><div class="eyebrow" data-es="Carpas">Tents</div><h2 data-es="¡Vamos a vestir &lt;em&gt;tu carpa!&lt;/em&gt;">Let's dress up <em>your tent!</em></h2><p class="lead" data-es="Convierte tu patio en un salón de eventos con una guirnalda a la medida. También decoración de mesa elegante y centros de mesa.">Transform your backyard into a beautiful event space with a custom balloon garland. She also offers elegant table decor and centerpieces.</p></div></div></section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="side">
+      <div class="eyebrow" data-es="Cotización">Request a quote</div>
+      <h2 data-es="Aparta tu &lt;em&gt;fecha.&lt;/em&gt;">Hold your <em>date.</em></h2>
+      <p class="lead" data-es="Tres pasos. Al final se abre tu app de mensajes con todo listo para mandarle a Araceli.">Three short steps. At the end your messages app opens with everything filled in, ready to send to Araceli.</p> <ul class="assure"> <li><b data-es="Depósito">Deposit</b><span data-es="Se requiere un depósito para apartar la fecha.">A deposit is required to hold your date.</span></li> <li><b data-es="A tu gusto">Your theme</b><span data-es="Cualquier tema, cualquier color, cualquier ocasión.">Any theme, any color, any occasion.</span></li> <li><b data-es="Rentas">Rentals</b><span data-es="Backdrops, props, centros de mesa y números marquee.">Backdrops, props, centerpieces and marquee numbers.</span></li> <li><b>Riverside</b><span data-es="Puede aplicar cargo de entrega fuera de Riverside.">A delivery fee may apply outside Riverside.</span></li> </ul>
+    </div>
+    <form class="flow" id="flow" novalidate onsubmit="return false" aria-label="Quote request">
+      <ol class="prog" aria-hidden="true"><li class="on">1 Event</li><li>2 Date</li><li>3 Send</li></ol>
+      <div data-step="1">
+        <h3>What are we dressing?</h3>
+        <div class="chips" role="radiogroup" aria-label="Event type">
+          <label><input type="radio" name="ev" id="ev1" value="Birthday" checked><span>Birthday</span></label>
+          <label><input type="radio" name="ev" id="ev2" value="Baby shower"><span>Baby shower</span></label>
+          <label><input type="radio" name="ev" id="ev3" value="Quinceañera"><span>Quinceañera</span></label>
+          <label><input type="radio" name="ev" id="ev4" value="Gender reveal"><span>Gender reveal</span></label>
+          <label><input type="radio" name="ev" id="ev5" value="Milestone photos"><span>Milestone photos</span></label>
+        </div>
+        <label class="f" for="pc">City / event location</label>
+        <div class="pc"><input class="in" id="pc" name="pc" autocomplete="address-level2" placeholder="Jurupa Valley" maxlength="40"><button type="button" class="btn ghost" id="pcb">Check area</button></div>
+        <p class="msg" id="pcm" aria-live="polite">Based in Jurupa Valley, serving Riverside and surrounding areas.</p>
+        <span class="f" id="iol">Colors / theme</span>
+        <input class="in" id="theme" placeholder="e.g. burgundy and gold, Winnie the Pooh" maxlength="80"><p class="msg" id="thm">Filled in from the color story you picked above. Change it freely.</p>
+      </div>
+      <div data-step="2" hidden>
+        <h3>When is it?</h3>
+        <span class="f">Event date</span>
+        <div class="cal" id="cal"></div>
+        <p class="msg" id="calm" aria-live="polite"></p>
+        <div class="row2">
+          <div><label class="f" for="tin">Event time</label><select class="in" id="tin"><option>10:00 am</option><option>12:00 noon</option><option>2:00 pm</option><option selected>4:00 pm</option><option>6:00 pm</option><option>8:00 pm</option></select></div>
+          <div><label class="f" for="tout">Takedown</label><select class="in" id="tout"><option selected>After the event</option><option>Next day</option><option>Not sure yet</option></select></div>
+        </div>
+      </div>
+      <div data-step="3" hidden>
+        <h3>Check it over.</h3>
+        <div class="sum" id="sum"></div>
+        <div class="row2">
+          <div><label class="f" for="nm">Your name</label><input class="in" id="nm" autocomplete="name"></div>
+          <div><label class="f" for="em">Your phone</label><input class="in" id="em" type="tel" autocomplete="tel" inputmode="tel" placeholder="(951) 555-0123"></div>
+        </div>
+        <p class="msg" id="fm" aria-live="polite"></p>
+      </div>
+      <div data-step="4" hidden class="done">
+        <span class="demo">Almost done · press send in your messages app</span>
+        <h3 id="dh">Your request is ready.</h3>
+        <p id="dp"></p>
+        <button type="button" class="btn ghost" id="again">Start again</button>
+      </div>
+      <div class="nav2" id="nav2"><button type="button" class="link" id="back" hidden>← Back</button><span></span><button type="button" class="btn blue" id="next">Next: pick a date <i>→</i></button></div>
+    </form>
+  </div>
+</section>
+
+<section class="faq" id="faq"> <div class="wrap"> <div class="side"><div class="eyebrow" data-es="Antes de preguntar">Before you ask</div><h2 data-es="Buenas &lt;em&gt;preguntas.&lt;/em&gt;">Good <em>questions.</em></h2><p class="lead" style="margin-top:24px" data-es="¿Algo más? Llama o manda texto al (951) 907-5828, o escribe en Instagram a @arcy_garlands.">Anything else? Call or text (951) 907-5828, or message <span class="handle" style="color:var(--ink)">@arcy_garlands</span> on Instagram.</p></div> <div class="list"> <details open><summary data-es="¿Cómo pido una cotización?">How do I get a quote?</summary><p data-es="Manda una foto de inspiración, tus colores o tema, la ciudad o lugar, la fecha y la hora del evento. Con eso te da la cotización más exacta. El formulario de esta página junta los cinco datos y se los manda por texto.">Send an inspiration photo, your colors or theme, the city or event location, the event date and the event time. Those details help her give you the most accurate quote possible. The form on this page collects all five and texts them to her.</p></details> <details><summary data-es="¿Cuánto cuesta un backdrop?">How much does a backdrop cost?</summary><p data-es="Un backdrop sencillo de 6 ft empieza en $300, uno de 7 ft en $350 y el doble de 7 ft + 6 ft en $550. El precio puede variar según el diseño, el tamaño de la guirnalda, personalizaciones, flores, props o números marquee.">A 6 ft simple backdrop setup starts at $300, a 7 ft at $350, and a 7 ft + 6 ft double at $550. Pricing may vary with the design, garland size, customizations, florals, props or marquee numbers.</p></details> <details><summary data-es="¿Dónde montan?">Where do you set up?</summary><p data-es="Arcy Garlands está en Jurupa Valley y atiende Riverside y el Inland Empire. Puede aplicar un cargo de entrega fuera de Riverside.">Arcy Garlands is based in Jurupa Valley and serves Riverside and the surrounding Inland Empire. A delivery fee may apply outside Riverside.</p></details> <details><summary data-es="¿Hacen decoración de mesa y centros de mesa?">Do you do table decor and centerpieces?</summary><p data-es="Sí. Decoración de mesa, caminos, platos base y centros de mesa, solos o junto con una guirnalda.">Yes. Table decor, runners, chargers and centerpieces, on their own or together with a garland.</p></details> <details><summary data-es="¿Qué son las guirnaldas Grab &amp; Go?">What are Grab &amp; Go garlands?</summary><p data-es="Guirnaldas listas en el color que elijas. Úsalas en tu propio backdrop o solas. Escribe para más información.">Ready-made garlands in the color of your choice. Use them on your own backdrop or as a stand-alone piece. Message for details.</p></details> <details><summary data-es="¿Pueden decorar una carpa?">Can you dress up a tent?</summary><p data-es="Sí. Una guirnalda a la medida convierte una carpa de patio en un salón de eventos, con decoración de mesa a juego.">Yes. A custom balloon garland can turn a backyard tent into a beautiful event space, with matching table decor inside.</p></details> <details><summary data-es="¿Cómo aparto mi fecha?">How do I hold my date?</summary><p data-es="Se requiere un depósito para apartar la fecha. Los sábados se llenan primero, así que escribe con tiempo.">A deposit is required to hold your date. Saturdays go first, so message early.</p></details> </div> </div> </section>
+
+<section class="end"> <div class="wrap"> <div class="eyebrow" data-es="Los sábados se llenan rápido">Saturdays fill up first</div> <h2 style="margin-top:20px" data-es="Hagámoslo &lt;em&gt;inolvidable.&lt;/em&gt;">Let's make it <em>unforgettable.</em></h2> <div class="row"><p data-es="Diseña tu backdrop, ve el precio inicial y mándale todo a Araceli en un texto.">Design your backdrop, see the starting price, and send it all to Araceli in one text.</p><div class="ctas"><a class="btn" href="#build" data-es="Diseñar &lt;i&gt;→&lt;/i&gt;">Start designing <i>→</i></a><a class="btn ghost" href="sms:+19519075828" data-es="Mandar texto">Text Araceli</a></div></div> </div> </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid"> <div><h4>Arcy Garlands and Rentals</h4><p>Balloon garlands, backdrops, table decor and rentals by Araceli Barrientos.</p></div> <div><h4>Service area</h4><p>Jurupa Valley, Riverside and surrounding Inland Empire areas. Delivery fee may apply outside Riverside.</p></div> <div><h4>Contact</h4><p>Call or text <a href="sms:+19519075828" class="handle">(951) 907-5828</a></p><p>Instagram <a class="handle" href="https://www.instagram.com/arcy_garlands/" target="_blank" rel="noopener">@arcy_garlands</a></p></div> <div><h4>Quote checklist</h4><p>Inspiration photo · colors / theme · city / location · event date · event time</p></div> </div> <div class="big" aria-hidden="true">Arcy <i>Garlands</i></div> <div class="legal"><span>Sample site made for Arcy Garlands and Rentals by FirstGlance Studio. Photos and videos: @arcy_garlands.</span><span>Calendar availability is a sample.</span></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><div><span id="mq">Starting at $300</span><small id="ms">6 ft backdrop setup</small></div><a class="btn blue" href="#book">Get a quote</a></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, mobile=matchMedia('(max-width:900px)');
+var clamp=function(x,a,b){return Math.min(b==null?1:b,Math.max(a||0,x))}, sm=function(a,b,x){var t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+
+/* in-page links: scroll without touching the URL (works under any host base URL) */
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});});
+
+/* ---- reveal: content is visible by default; only elements below the fold get a start state ---- */
+var rv=$$('.eyebrow,h2,.lead,.pk,.steps li,.rev blockquote,.faq details,.assure li,.flow,.facts div,.bstage,.panel>*');
+if(!reduce&&'IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  rv.forEach(function(el,i){if(el.closest('.film,.gal .head'))return;var r=el.getBoundingClientRect();if(r.top>innerHeight*.92){el.classList.add('rv','pre');el.style.setProperty('--dl',(i%4)*.06+'s');io.observe(el);}});
+  setTimeout(function(){$$('.pre').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.remove('pre');});},2500);
+}
+
+/* ---- scroll engine: pinned sections report smoothed progress 0..1 ---- */
+var pins=[];
+function pin(el,fn){pins.push({el:el,fn:fn,p:-1,t:0});}
+function frame(){
+  for(var i=0;i<pins.length;i++){var k=pins[i],r=k.el.getBoundingClientRect(),span=r.height-innerHeight;
+    if(r.bottom<-200||r.top>innerHeight+200){continue;}
+    k.t=span>0?clamp(-r.top/span):0; var np=k.p<0?k.t:k.p+(k.t-k.p)*.14; if(Math.abs(np-k.p)>.0004){k.p=np;k.fn(np);} }
+  requestAnimationFrame(frame);
+}
+
+/* film: the word is a window onto the video */
+var film=$('#film'),fv=$('#filmv'),kw=$('#kw'),knock=$('#knock'),fcap=$('#fcap'),fshade=$('#fshade'),fhint=$('#fhint'),ko=$('#ko');
+function origin(){kw.style.transform='none';var a=kw.getBoundingClientRect(),o=ko.getBoundingClientRect();if(!a.width)return;kw.style.transformOrigin=((o.left+o.width*.2-a.left)/a.width*100).toFixed(2)+'% '+((o.top+o.height*.56-a.top)/a.height*100).toFixed(2)+'%';}
+function loadFilm(){if(fv.src)return;var hd=innerWidth>760&&!(navigator.connection&&navigator.connection.saveData);fv.src=fv.getAttribute(hd?'data-hd':'data-sd');}
+if(!reduce){
+  origin();addEventListener('resize',origin);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(origin);
+  pin(film,function(p){var z=sm(.04,.72,p);kw.style.transform='scale('+(1+Math.pow(z,3.2)*70).toFixed(3)+')';knock.style.opacity=(1-sm(.66,.8,p)).toFixed(3);fshade.style.opacity=sm(.72,.9,p).toFixed(3);fhint.style.opacity=(1-sm(0,.08,p)).toFixed(2);fcap.classList.toggle('on',p>.8);});
+}
+new IntersectionObserver(function(e){if(e[0].isIntersecting){loadFilm();if(!reduce){var p=fv.play();if(p&&p.catch)p.catch(function(){});}}else if(fv.src){fv.pause();}},{rootMargin:'300px'}).observe(film);
+
+/* pinned horizontal gallery */
+var gal=$('#work'),track=$('#track'),gbar=$('#gbar'),gn=$('#gn'),frames=$$('.frame',track);
+if(!reduce){pin(gal,function(p){if(mobile.matches){track.style.transform='';return;}var max=track.scrollWidth-innerWidth;track.style.transform='translate3d('+(-p*max).toFixed(1)+'px,0,0)';gbar.style.transform='scaleX('+p.toFixed(4)+')';var mid=innerWidth*.42,n=1;frames.forEach(function(f,i){if(f.getBoundingClientRect().left<mid)n=i+1;});gn.textContent=('0'+n).slice(-2);});}
+track.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;if(mobile.matches||reduce){track.scrollBy({left:(e.key==='ArrowRight'?1:-1)*innerWidth*.8,behavior:'smooth'});e.preventDefault();}});
+if(!reduce)requestAnimationFrame(frame);
+
+/* ---- hero pops ---- */
+addEventListener('pop3d:pop',function(e){$('#pops').textContent=e.detail+' popped';});
+$('#popbtn').addEventListener('click',function(){if(window.pop3d&&pop3d.popOne)pop3d.popOne();});
+$('#hero3d').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(window.pop3d&&pop3d.popOne)pop3d.popOne();}});
+
+/* ---- builder ---- */
+var PAL=[
+ {n:'Cielito Lindo',c:['#8a1c34','#c9a052','#e8d3a8','#5e1222','#d8b06a']},
+ {n:'Oh Boy',c:['#9cc8ea','#f3e48b','#2f5a46','#6fa6d6','#fff6d8']},
+ {n:'Up & Away',c:['#e23b3b','#f7c63b','#f08a2a','#3b78d8','#3aa35b','#8cc7f0']},
+ {n:'A Tini bit older',c:['#1b1b1b','#c9a052','#e9dcc4','#ffffff','#6d5a43']},
+ {n:'Sage & Cream',c:['#7d9a74','#f4ecd8','#a9bf9e','#e6d6b4']},
+ {n:'Dress the Tent',c:['#8fcbe9','#ffffff','#9aa1a8','#5aa9d6']}
+]
+var SH={arch:{n:'Backdrop garland',l:'Size',min:6,max:7,def:6,suf:'',p:{6:300,7:350}},column:{n:'Grab & Go garland',l:'Height',min:6,max:7,def:6,suf:'tall',p:null},cloud:{n:'Tent garland',l:'Tent',min:6,max:7,def:6,suf:'',p:null},wall:{n:'7 ft + 6 ft double backdrop',l:'Size',min:7,max:7,def:7,suf:'',p:{7:550}}};
+var M=function(ft,sh){return sh==='column'?ft*.3048*1.05:sh==='cloud'?ft*.3048*2.4:ft*.3048*1.3+.4};
+var B={shape:'arch',size:6,pal:0,chrome:true,seed:3,count:0,price:0,pack:null};
+$('#pals').innerHTML=PAL.map(function(p,i){return '<label><input type="radio" name="pal" id="pal'+i+'" value="'+i+'"'+(i?'':' checked')+'><span><i>'+p.c.map(function(c){return '<b style="background:'+c+'"></b>'}).join('')+'</i>'+p.n+'</span></label>';}).join('');
+function est(){var s=B.size;return Math.round(B.shape==='arch'?s*78+20:B.shape==='column'?s*52:B.shape==='cloud'?s*62:s*108);}
+var shown={c:0,q:0},anim=0;
+function tween(){cancelAnimationFrame(anim);var c0=shown.c,q0=shown.q,t0=performance.now();(function step(t){var k=reduce?1:clamp((t-t0)/600),e=1-Math.pow(1-k,3);shown.c=c0+(B.count-c0)*e;shown.q=q0+(B.price-q0)*e;$('#bcount').textContent=Math.round(shown.c);$('#bquote').textContent=B.price?'$'+Math.round(shown.q):'Ask';if(k<1)anim=requestAnimationFrame(step);})(t0);}
+function render(){
+  var d=SH[B.shape],res=null,cfg={shape:B.shape==='wall'?'arch':B.shape,size:B.shape==='wall'?4.4:M(B.size,B.shape),colors:PAL[B.pal].c,chrome:B.chrome,seed:B.seed};
+  if(window.pop3d&&pop3d.set)res=pop3d.set(cfg); else if(window.pop3d&&pop3d.layout)res={count:pop3d.layout(cfg).items.length};
+  B.count=res?res.count:est();
+  B.price=d.p?(d.p[B.size]||d.p[7]||0):0;if(B.pack&&B.packPrice)B.price=B.packPrice;var th=document.getElementById('theme');if(th&&!th.dataset.touched)th.value=PAL[B.pal].n+' colors';
+  $('#btime').textContent=B.shape==='column'?'Ready-made':'Included';
+  $('#bsize').textContent=(B.shape==='wall'?'7 + 6':B.size)+' ft'; $('#bshape').textContent=d.n; $('#bszo').textContent=(B.shape==='wall'?'7 + 6':B.size)+' ft'; $('#bszl').textContent=d.l;
+  $('#mq').textContent=B.price?'Starting at $'+B.price:'Custom quote'; $('#ms').textContent=d.n+(B.shape==='wall'?'':', '+B.size+' ft');
+  tween(); if(step===3)summary();
+}
+function setShape(v,size){B.shape=v;var d=SH[v],r=$('#bsz');r.min=d.min;r.max=d.max;B.size=size?clamp(size,d.min,d.max):d.def;r.value=B.size;$('#sh-'+v).checked=true;}
+$('#bform').addEventListener('input',function(e){var t=e.target;B.pack=null;if(t.name==='shape'){setShape(t.value);}else if(t.name==='pal')B.pal=+t.value;else if(t.id==='bsz')B.size=+t.value;else if(t.id==='bch')B.chrome=t.checked;render();});
+$('#bshuf').addEventListener('click',function(){B.seed++;render();});
+['pop3d:build3d','pop3d:layout'].forEach(function(n){addEventListener(n,render);});
+$$('[data-pack]').forEach(function(a){a.addEventListener('click',function(){B.pack=a.dataset.pack;B.packPrice=+a.dataset.price;setShape(a.dataset.shape,+a.dataset.size);render();});});
+render();
+
+/* mobile bar appears after the hero, hides over the form */
+var mbar=$('#mbar');
+function bar(){var y=scrollY>innerHeight*.9,f=$('#flow').getBoundingClientRect();mbar.classList.toggle('on',y&&!(f.top<innerHeight*.8&&f.bottom>120));}
+addEventListener('scroll',bar,{passive:true});bar();
+
+/* ---- booking flow ---- */
+var step=1,S={date:null,fee:0,pcok:false};
+var NEAR=['jurupa','riverside','eastvale','norco','corona','fontana','mira loma','rubidoux','moreno','ontario','rialto','colton','san bernardino','perris','chino'];
+function checkPc(){var v=$('#pc').value.trim(),m=$('#pcm');if(v.length<2){m.className='msg err';m.textContent='Add the city or venue, for example Riverside.';S.pcok=false;return false;}
+  S.pcok=true;var lc=v.toLowerCase();if(lc.indexOf('riverside')>-1||lc.indexOf('jurupa')>-1){m.className='msg ok';m.textContent='Inside her home area.';}else if(NEAR.some(function(n){return lc.indexOf(n)>-1})){m.className='msg ok';m.textContent='Nearby. A delivery fee may apply outside Riverside.';}else{m.className='msg';m.textContent='Araceli will confirm travel for this location in your quote.';}return true;}
+$('#pcb').addEventListener('click',checkPc);$('#pc').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();checkPc();}});$('#theme').addEventListener('input',function(){this.dataset.touched=1});
+(function cal(){var c=$('#cal'),d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+3);var h='';['M','T','W','T','F','S','S'].forEach(function(x){h+='<div class="dow">'+x+'</div>';});
+  var off=(d.getDay()+6)%7;for(var i=0;i<off;i++)h+='<span></span>';
+  for(var k=0;k<28-off;k++){var x=new Date(d);x.setDate(d.getDate()+k);var dow=x.getDay(),taken=dow===1||((x.getDate()*7+dow*3)%5===0)||(dow===6&&k<12);
+    h+='<button type="button" id="cd'+k+'" '+(taken?'disabled aria-label="'+x.toDateString()+', taken"':'aria-pressed="false" aria-label="'+x.toDateString()+'"')+' data-d="'+x.toISOString()+'">'+x.getDate()+(x.getDate()===1||k===0?'<small>'+x.toLocaleString('en-US',{month:'short'})+'</small>':'')+'</button>';}
+  c.innerHTML=h;c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;$$('button[aria-pressed]',c).forEach(function(o){o.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');S.date=new Date(b.dataset.d);$('#calm').className='msg ok';$('#calm').textContent=S.date.toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long'})+' is free in this sample calendar.';});
+})();
+function val(n){var r=$('input[name='+n+']:checked');return r?r.value:'';}
+function summary(){var d=SH[B.shape];
+  var rows=[['Event',val('ev')],['Location',$('#pc').value.trim()],['Colors / theme',$('#theme').value.trim()],['Setup',(B.pack?B.pack:d.n+(B.shape==='wall'?'':', '+B.size+' ft'))+(B.chrome?', metallic gold accents':'')],['Date',S.date?S.date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):''],['Time',$('#tin').value],['Takedown',$('#tout').value],['Starting at',B.price?'$'+B.price:'Custom quote']];
+  $('#sum').innerHTML=rows.map(function(r){return '<div><span>'+r[0]+'</span><b>'+String(r[1]).replace(/[<>&]/g,'')+'</b></div>'}).join('');return rows;}
+function go(n){step=n;$$('[data-step]').forEach(function(el){el.hidden=+el.dataset.step!==n});$$('.prog li').forEach(function(li,i){li.classList.toggle('on',i<Math.min(n,3))});$('#back').hidden=n===1||n===4;$('#nav2').hidden=n===4;$('#next').innerHTML=n===1?'Next: pick a date <i>→</i>':n===2?'Next: check it over <i>→</i>':'Text my request to Araceli <i>→</i>';if(n===3)summary();var f=$('#flow').getBoundingClientRect();if(f.top<70)scrollBy({top:f.top-90,behavior:reduce?'auto':'smooth'});}
+$('#next').addEventListener('click',function(){
+  if(step===1){if(!checkPc()){$('#pc').focus();return;}go(2);}
+  else if(step===2){if(!S.date){$('#calm').className='msg err';$('#calm').textContent='Pick a free date to continue.';return;}go(3);}
+  else if(step===3){var n=$('#nm').value.trim(),e=$('#em').value.trim(),m=$('#fm');if(n.length<2){m.className='msg err';m.textContent='Add your name so Araceli knows who it is.';$('#nm').focus();return;}if(e.replace(/\D/g,'').length<10){m.className='msg err';m.textContent='Add a phone number she can text back.';$('#em').focus();return;}m.textContent='';
+    var rows=summary(),body='Hi Araceli! Quote request from your website:\n'+rows.map(function(r){return r[0]+': '+r[1]}).join('\n')+'\nName: '+n+'\nPhone: '+e+'\nI will send my inspiration photo next.';
+    var href='sms:+19519075828'+(/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body);
+    $('#dp').innerHTML='Your messages app should open with everything filled in. Attach your inspiration photo and press send. <a class="btn blue" style="margin-top:16px" href="'+href+'">Open my messages <i>→</i></a>';try{location.href=href}catch(err){}go(4);}
+});
+$('#back').addEventListener('click',function(){go(step-1);});
+$('#again').addEventListener('click',function(){$('#flow').reset();S.date=null;S.fee=0;$('#theme').dataset.touched='';$$('#cal button[aria-pressed]').forEach(function(o){o.setAttribute('aria-pressed','false')});$('#calm').textContent='';$('#pcm').className='msg';$('#pcm').textContent='Based in Jurupa Valley, serving Riverside and surrounding areas.';go(1);});
+})();
+</script>
+
+<style id="pa-art">
+/* ---- playful layer ---- */
+#paIntro{display:none}
+html.pa-intro #paIntro{display:grid}
+#paIntro{position:fixed;inset:0;z-index:95;place-items:center;align-content:center;gap:22px;background:radial-gradient(60% 50% at 50% 45%,#fff 0,var(--paper) 70%);cursor:pointer;transition:opacity .6s var(--e)}
+#paIntro svg{width:140px;overflow:visible;height:auto;color:#2346ff;transform-origin:50% 88%;animation:paInflate 1.55s cubic-bezier(.3,1.4,.5,1) both;filter:drop-shadow(0 30px 28px rgba(35,70,255,.25))}
+#paIntro p{font:700 clamp(1.6rem,3.2vw,2.3rem)/1 var(--d);letter-spacing:-.04em;color:var(--ink);opacity:0;animation:paUp .6s .55s var(--e) forwards}
+#paIntro p i{font:italic 400 1.05em/1 var(--s);color:var(--cobalt)}
+#paIntro small{font:600 10.5px/1 var(--d);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);opacity:0;animation:paUp .6s .8s var(--e) forwards}
+#paIntro.pop svg{animation:none;transform:scale(1.45);opacity:0;transition:transform .12s ease-out,opacity .12s}
+#paIntro.out{opacity:0;pointer-events:none}
+@keyframes paInflate{0%{transform:scale(.12,.08) translateY(60px)}22%{transform:scale(.36,.32) translateY(20px)}40%{transform:scale(.58,.6)}58%{transform:scale(.86,.92)}72%{transform:scale(1.02,.95)}84%{transform:scale(.97,1.03)}100%{transform:scale(1.05)}}
+@keyframes paUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+#paConf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:96}
+#paStr{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:88;transition:opacity .25s}
+#paCur{position:fixed;left:0;top:0;width:22px;pointer-events:none;z-index:89;color:#2346ff;transition:opacity .25s,color .4s;will-change:transform}
+#paCur svg{width:22px;height:auto;display:block;filter:drop-shadow(0 6px 6px rgba(16,18,43,.18))}
+#paCur.dk{color:#ff3d8b}
+#paCur.p svg{transform:scale(1.6);opacity:0;transition:transform .1s,opacity .1s}
+
+#paRise{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:76px;bottom:20px;width:26px;border:0;padding:0;background:none;cursor:pointer;z-index:40;opacity:0;pointer-events:none;transition:opacity .5s}
+#paRise.on{opacity:1;pointer-events:auto}
+#paRise i{position:absolute;left:50%;bottom:0;width:1px;height:calc((100% - 34px) * var(--p,0));background:linear-gradient(rgba(16,18,43,.35),rgba(16,18,43,.08));mix-blend-mode:multiply}
+#paRise svg{position:absolute;left:0;width:26px;height:auto;color:var(--pink);bottom:calc((100% - 34px) * var(--p,0));transform-origin:50% 100%;animation:paBob 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(255,61,139,.3))}
+#paRise.top svg{animation:paWig .9s ease-in-out infinite}
+#paRise:hover svg{color:var(--cobalt)}
+@keyframes paBob{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-4px)}}
+@keyframes paWig{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg) translateY(-6px)}}
+@media(max-width:900px){#paRise{display:none}}
+
+.end{position:relative;isolation:isolate}
+.end .wrap{position:relative;z-index:1}
+.pa-sky{position:absolute;inset:0;z-index:0;overflow:hidden}
+.pa-sky .hb{position:absolute;left:var(--x);bottom:-260px;width:calc(92px * var(--s));cursor:pointer;animation:paHel var(--d) linear var(--dl) infinite;touch-action:manipulation}
+.pa-sky .hb svg{width:100%;height:auto;display:block;transform-origin:50% 100%;animation:paSway 4.5s ease-in-out infinite alternate;filter:drop-shadow(0 18px 18px rgba(16,18,43,.16))}
+.pa-sky .hb i{position:absolute;left:50%;top:97%;width:1px;height:130px;background:linear-gradient(rgba(16,18,43,.45),rgba(16,18,43,0));transform-origin:top;animation:paSway 4.5s ease-in-out infinite alternate-reverse}
+.pa-sky .hb.b{color:#2346ff}.pa-sky .hb.w{color:#f5efe4}.pa-sky .hb.c{color:#c9d2f2}
+.pa-sky .hb.c svg{filter:drop-shadow(0 18px 18px rgba(16,18,43,.16)) saturate(1.3) contrast(1.15)}
+.pa-sky .hb.p svg,.pa-sky .hb.p i{animation:none;transform:scale(1.5);opacity:0;transition:transform .1s,opacity .1s}
+@keyframes paHel{from{transform:translateY(0)}to{transform:translateY(calc(-100vh - 900px))}}
+@keyframes paSway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.end .wrap,.end .row p{pointer-events:none}.end .wrap a,.end .wrap .btn{pointer-events:auto}
+
+.stage::before{content:"";position:absolute;inset:6% 2% 12%;background:radial-gradient(closest-side at 42% 42%,rgba(35,70,255,.17),transparent),radial-gradient(closest-side at 64% 58%,rgba(255,61,139,.15),transparent);filter:blur(24px);pointer-events:none}
+#pops{display:inline-block}#pops.bump{animation:paBump .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes paBump{30%{transform:scale(1.25);color:var(--pink)}}
+
+footer .big .lt{display:inline-block}
+footer .big .lt.up{animation:paLetter 1.1s cubic-bezier(.3,1.5,.5,1)}
+@keyframes paLetter{0%{transform:none}30%{transform:translateY(-.14em) rotate(-4deg)}60%{transform:translateY(.03em) rotate(2deg)}100%{transform:none}}
+
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:var(--paper)}::-webkit-scrollbar-thumb{background:linear-gradient(var(--cobalt),var(--pink));border-radius:99px;border:3px solid var(--paper)}
+@media(max-width:700px){.pa-sky .hb{width:calc(58px * var(--s));opacity:.9}}
+@media(prefers-reduced-motion:reduce){.pa-sky .hb,.pa-sky .hb svg,.pa-sky .hb i,#paRise svg{animation:none}.pa-sky .hb{bottom:auto;top:calc(20% + var(--s) * 30%)}}
+</style>
+
+<style id="pa-arcy">
+/* ---- Arcy Garlands: burgundy, champagne gold, cream ---- */
+body{background:var(--paper)}
+::selection{background:var(--wine);color:#fff}
+.gv{background:linear-gradient(90deg,#5e1222,#8a1c34 40%,#a3283f 60%,#5e1222);color:#fbefd9;font:500 13.5px/1.3 var(--d);position:relative;z-index:60;overflow:hidden}
+.gv a{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px var(--gut);text-decoration:none;color:inherit;flex-wrap:wrap;text-align:center}
+.gv b{color:var(--gold2)}.gv i{font-style:normal;border-bottom:1px solid rgba(240,215,154,.6);color:var(--gold2);white-space:nowrap}
+.gv .gift{display:inline-block;animation:gvW 2.6s ease-in-out infinite}
+.gv::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,240,200,.22) 45%,transparent 60%);background-size:250% 100%;animation:gvS 4.5s linear infinite;pointer-events:none}
+@keyframes gvW{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.1)}}@keyframes gvS{from{background-position:150% 0}to{background-position:-100% 0}}
+nav{background:rgba(251,245,236,.82);border-bottom-color:rgba(138,28,52,.14)}
+.logo{gap:10px;white-space:nowrap}.logo .arc{width:40px;height:28px;flex:none}
+.logo .lw{font:400 31px/1 'Pinyon Script',cursive;color:var(--wine);letter-spacing:0}.logo .lw i{font-style:normal;color:#a8823b}
+.navr{display:flex;align-items:center;gap:10px}
+.lang{font:500 13px/1 var(--d);border:1px solid rgba(138,28,52,.35);background:transparent;color:var(--wine);border-radius:99px;padding:10px 14px;min-height:40px;cursor:pointer}
+.lang:hover{background:rgba(138,28,52,.06)}
+.btn.blue,.btn.pink{--bg:linear-gradient(135deg,#a3283f,#8a1c34 50%,#6b1426);box-shadow:0 12px 28px -12px rgba(138,28,52,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.blue:hover,.btn.pink:hover{box-shadow:0 18px 36px -12px rgba(138,28,52,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn{background:var(--bg)}
+.btn.white{--bg:linear-gradient(135deg,#f6e2b0,#d9b56a 55%,#c9a052);--fg:#3a1a10;box-shadow:0 12px 28px -12px rgba(150,110,40,.65)}
+/* hero */
+.hero{background:radial-gradient(45% 55% at 85% 35%,rgba(201,160,82,.22),transparent 70%),radial-gradient(40% 50% at 10% 90%,rgba(138,28,52,.10),transparent 70%),linear-gradient(180deg,#fbf5ec,#f6ecdc)}
+.hero h1 em{background:linear-gradient(100deg,#a3283f,#8a1c34 40%,#c9a052);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.hero .lead{color:#5d4844}
+.hero .btn.ghost{background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1.5px var(--wine);color:var(--wine)}
+.proof .ph{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:500 15px/1 var(--d);padding:10px 16px 10px 12px;border-radius:99px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(138,28,52,.15)}
+.proof .ph b{color:var(--wine)}
+.proof .dot{width:9px;height:9px;border-radius:50%;background:#3aa35b;box-shadow:0 0 0 0 rgba(58,163,91,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(58,163,91,0)}100%{box-shadow:0 0 0 0 rgba(58,163,91,0)}}
+.facts{background:rgba(255,255,255,.45);border-top:1px solid rgba(138,28,52,.12)}
+.facts div{display:flex;flex-direction:column;gap:4px}
+.facts b{color:var(--wine)}.facts div:nth-child(2) b,.facts div:nth-child(4) b{color:#a8823b}
+.tag span{background:rgba(255,253,248,.92);box-shadow:0 10px 30px -12px rgba(138,28,52,.45)}
+.stage::before{background:radial-gradient(closest-side at 45% 45%,rgba(240,215,154,.55),transparent),radial-gradient(closest-side at 62% 60%,rgba(138,28,52,.16),transparent)}
+.hpol{position:absolute;margin:0;z-index:0;width:clamp(96px,9vw,132px);background:#fffdf8;padding:7px 7px 26px;border-radius:3px;box-shadow:0 18px 34px -16px rgba(60,20,20,.45);animation:hpS 7s ease-in-out infinite;transform-origin:50% 0}
+.hpol img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.hpol figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:400 19px/1 'Pinyon Script',cursive;color:var(--wine)}
+.hpol::before{content:"";position:absolute;top:-9px;left:50%;width:44px;height:16px;margin-left:-22px;background:rgba(232,205,150,.8);transform:rotate(-3deg)}
+.hpol{top:0;right:2%;--r:6deg}.hpol.h2{top:auto;bottom:10%;right:0;--r:-5deg;animation-delay:-3s}
+.stage .tag:first-of-type{display:none}
+#hero3d{position:relative;z-index:1}.stage .tag,.stage .hint{z-index:2}
+@keyframes hpS{0%,100%{rotate:var(--r)}50%{rotate:calc(var(--r) * -.4)}}
+@media(max-width:900px){.hpol{width:84px;padding:5px 5px 20px}.hpol figcaption{font-size:15px}.hpol.h2{display:none}}
+/* film */
+.film,.film .fs,.film .knock{background:#fbf0e2}
+.film .fcap h2 em{color:var(--gold2)}
+/* gallery */
+.gal{background:linear-gradient(180deg,#f6ecdc,#f3e5cf)}
+.gal .count b{color:var(--wine)}
+.frame .ph{background:#ead9bd}
+.frame .no{-webkit-text-stroke-color:#a8823b}
+.frame.cta .ph{background:linear-gradient(140deg,#8a1c34,#5e1222)}
+.frame.cta .ph strong i{color:var(--gold2)}
+.sbar i{background:linear-gradient(90deg,#8a1c34,#c9a052)}
+/* reels */
+.reels{padding:var(--pad) 0;background:radial-gradient(60% 50% at 50% 60%,rgba(201,160,82,.18),transparent 70%),#fbf5ec;overflow:clip}
+.reels .rhead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+.reels .rhead h2{margin-top:16px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,64px);align-items:start;perspective:1400px}
+.phone{margin:0;position:relative;display:flex;flex-direction:column;align-items:center}
+.phone.mid{margin-top:clamp(30px,6vw,90px)}
+.phone .amb{position:absolute;top:2%;left:50%;width:120%;height:auto;aspect-ratio:9/16;transform:translateX(-50%) scale(1.05);filter:blur(46px) saturate(1.5);opacity:.7;z-index:0;pointer-events:none;border-radius:40px}
+.dev{position:relative;z-index:1;width:min(100%,300px);aspect-ratio:9/18.6;border-radius:44px;padding:11px;background:linear-gradient(145deg,#3a2a1c,#120c08 60%,#4a3620);box-shadow:0 40px 70px -30px rgba(60,20,20,.55),inset 0 0 0 1.5px rgba(240,215,154,.35);transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.dev::before{content:"";position:absolute;top:19px;left:50%;width:84px;height:24px;margin-left:-42px;background:#0b0806;border-radius:20px;z-index:3}
+.scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#000}
+.scr video{width:100%;height:100%;object-fit:cover;display:block}
+.glare{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,240,210,.2) 45%,rgba(255,255,255,0) 60%);background-size:250% 100%;background-position:var(--gx,50%) 0;pointer-events:none;mix-blend-mode:screen}
+.snd{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:9px 14px;min-height:40px;background:rgba(255,250,240,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 13px/1 var(--d);color:#2b1216;cursor:pointer;white-space:nowrap}
+.snd .ic{width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 9l5 6M21 9l-5 6' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 9l5 6M21 9l-5 6' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
+.snd[aria-pressed=true] .ic{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 8a5 5 0 010 8M19 5a9 9 0 010 14' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 8a5 5 0 010 8M19 5a9 9 0 010 14' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
+.phone figcaption{position:relative;z-index:1;text-align:center;margin-top:22px;max-width:300px}
+.phone figcaption b{display:block;font:400 clamp(1.4rem,2vw,1.9rem)/1.1 'Instrument Serif',serif;color:var(--ink)}
+.phone figcaption span{display:block;margin-top:6px;color:var(--mut);font-size:14.5px}
+.scr.menu{background:radial-gradient(80% 50% at 50% 0,rgba(201,160,82,.25),transparent),linear-gradient(170deg,#fffaf1,#f3e3c7);padding:64px 22px 24px;display:flex;flex-direction:column}
+.scr.menu .mt{font:400 38px/1 'Pinyon Script',cursive;color:var(--wine);margin:0 0 6px}
+.scr.menu .ms{font-size:13px;color:#6d5650;margin:0 0 12px}
+.scr.menu ul{list-style:none;margin:0;padding:0;flex:1}
+.scr.menu li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(138,28,52,.12);font:500 15px/1.2 var(--d);color:#2b1216}
+.scr.menu li b{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#f6e2b0,#c9a052);font-size:14px;flex:none}
+.scr.menu .btn{align-self:flex-start;margin-top:14px}
+.sparkle{position:absolute;width:6px;height:6px;border-radius:50%;background:radial-gradient(#fff,#f0d79a 40%,transparent 70%);pointer-events:none;z-index:2;animation:spk 1.6s ease-out forwards}
+@keyframes spk{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.4)}}
+@media(max-width:900px){.reels .rhead{grid-template-columns:1fr}.phones{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);scrollbar-width:none}.phones::-webkit-scrollbar{display:none}.phone{scroll-snap-align:center}.phone.mid{margin-top:0}}
+/* builder */
+.build{background:radial-gradient(70% 60% at 80% 10%,rgba(201,160,82,.28),transparent 70%),linear-gradient(140deg,#8a1c34 0%,#6b1426 50%,#3e0a16 100%)}
+.bstage{background:radial-gradient(120% 90% at 50% 100%,rgba(255,240,210,.25),rgba(255,255,255,0) 60%),rgba(30,6,10,.22)}
+@media(max-width:900px){.bstage{background-color:#6b1426}}
+.tog input:checked{background:var(--gold)}
+.build .btn.white{--fg:#3a1a10}
+/* night = how it works */
+.night{background:radial-gradient(70% 80% at 85% 20%,rgba(201,160,82,.22),transparent 70%),linear-gradient(160deg,#1d0a0e,#2b0f15 60%,#140508)}
+.night h2 em,.night .steps .n{color:var(--gold2)}
+.night .eyebrow::before{background:var(--gold)}
+.night figure img{border-radius:14px}
+/* packages */
+.packs{background:#fbf5ec}
+.pk{background:#fffdf8;box-shadow:0 30px 60px -40px rgba(60,20,20,.35)}
+.pk.mid{background:linear-gradient(160deg,#8a1c34,#5e1222);color:#fbefd9}
+.pk.mid .pr,.pk.mid h3{color:#fff}.pk.mid .k b{background:var(--gold);color:#3a1a10}
+.pk .pr{color:var(--wine)}
+/* minis */
+.minis{padding:var(--pad) 0;background:linear-gradient(180deg,#f3e5cf,#fbf5ec)}
+.minis .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,90px);align-items:center}
+.minis h2{margin:16px 0 20px}.minis .btn{margin-top:28px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px)}
+.mgrid figure{margin:0;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 30px 50px -30px rgba(60,20,20,.5);transform:rotate(var(--t,0deg));transition:transform .6s cubic-bezier(.2,.9,.2,1.2)}
+.mgrid figure:hover{transform:rotate(0) scale(1.03)}
+.mgrid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.mgrid .m1{--t:-2deg}.mgrid .m2{--t:2deg;margin-top:40px}.mgrid .m3{--t:1.5deg;margin-top:-40px}.mgrid .m4{--t:-1.5deg}
+.mgrid figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,253,248,.92);border-radius:99px;padding:7px 14px;font:400 22px/1 'Pinyon Script',cursive;color:var(--wine)}
+.tent{padding:0 0 var(--pad);background:#fbf5ec}
+.tent .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,5vw,90px);align-items:center}
+.tent figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(30,60,90,.6)}
+.tent img{display:block;width:100%;height:auto}
+.tent h2{margin:16px 0 20px}
+@media(max-width:900px){.minis .wrap,.tent .wrap{grid-template-columns:1fr}.mgrid .m2{margin-top:0}.mgrid .m3{margin-top:0}}
+/* booking + faq + end + footer */
+.book{background:linear-gradient(180deg,#f6ecdc,#efe0c6)}
+.flow{background:#fffdf8;box-shadow:0 30px 60px -30px rgba(120,80,30,.4)}
+.cal button[aria-pressed=true]{background:var(--wine)}
+.faq{background:#fbf5ec}.faq .list{border-top-color:var(--wine)}
+.end{background:radial-gradient(60% 80% at 80% 20%,rgba(240,215,154,.35),transparent 70%),linear-gradient(120deg,#8a1c34,#a3283f 50%,#c9a052 120%);color:#fff}
+.end .eyebrow{color:#fbefd9}.end .eyebrow::before{background:var(--gold2)}
+.end h2 em{color:var(--gold2)}
+.end .row p{color:#fbefd9}
+.end .ctas{display:flex;gap:12px;flex-wrap:wrap}.end .btn{--bg:#fff8ec;--fg:#5e1222}.end .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+footer{background:linear-gradient(180deg,#2b0f15,#1d0a0e)}
+footer .big{font-family:'Pinyon Script',cursive;-webkit-text-stroke-color:rgba(201,160,82,.7);letter-spacing:0;text-transform:none}footer .big i{font-style:normal;-webkit-text-stroke-color:rgba(240,215,154,.6)}
+footer a.handle{color:var(--gold2)}
+::-webkit-scrollbar-track{background:#fbf5ec}::-webkit-scrollbar-thumb{background:linear-gradient(#8a1c34,#c9a052);border-color:#fbf5ec}
+#paIntro{background:radial-gradient(60% 50% at 50% 45%,#fffaf1 0,#f6ecdc 60%,#ead7b5 100%)}
+#paIntro svg{color:#8a1c34;filter:drop-shadow(0 30px 28px rgba(138,28,52,.35))}
+#paIntro .ai{font:400 clamp(2.6rem,5vw,3.6rem)/1 'Pinyon Script',cursive;color:var(--wine);letter-spacing:0}#paIntro .ai i{font:inherit;color:#a8823b}
+#paCur{color:#8a1c34}#paCur.dk{color:#f0d79a}
+#paRise svg{color:#c9a052}#paRise:hover svg{color:#8a1c34}
+.pa-sky .hb.b{color:#8a1c34}.pa-sky .hb.w{color:#fff8ec}.pa-sky .hb.c{color:#e2b75e}
+html[lang=es] .eyebrow[data-es]{letter-spacing:.14em}
+@media(max-width:900px){.navr .btn{display:none}.logo .lw{font-size:26px}}
+@media(max-width:1180px){nav ul{gap:18px!important;font-size:13.5px}}
+@media(max-width:1040px){nav ul li:nth-child(2),nav ul li:nth-child(5){display:none}}
+</style>
+<script>
+(()=>{/* Spanish toggle */
+ const b=document.getElementById('langBtn');if(!b)return;
+ function set(es){document.documentElement.lang=es?'es':'en';document.querySelectorAll('[data-es]').forEach(el=>{if(el.dataset.en==null)el.dataset.en=el.innerHTML;el.innerHTML=es?el.dataset.es:el.dataset.en});b.textContent=es?'English':'Español';b.setAttribute('aria-label',es?'Switch to English':'Cambiar a español');try{localStorage.setItem('agLang',es?'es':'en')}catch(e){}}
+ b.addEventListener('click',()=>set(document.documentElement.lang!=='es'));
+ let p=null;try{p=localStorage.getItem('agLang')}catch(e){}if(p==='es'||(!p&&/^es/i.test(navigator.language||'')))set(true);
+ /* giveaway ribbon hides after the winner is announced */
+ const gv=document.getElementById('gv');if(gv&&Date.now()>new Date('2026-12-13T08:00:00-08:00').getTime())gv.remove();
+})();
+(()=>{/* video phones */
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const phones=[...document.querySelectorAll('.phone')];if(!phones.length)return;
+ const vids=phones.map(p=>p.querySelector('video')).filter(Boolean);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!RM)v.play().catch(()=>{})}else v.pause()}),{rootMargin:'150px'});vids.forEach(v=>io.observe(v));
+ phones.forEach(p=>{const b=p.querySelector('.snd'),v=p.querySelector('video');if(!b||!v)return;b.addEventListener('click',()=>{const on=v.muted;vids.forEach(o=>{o.muted=true;const ob=o.closest('.phone').querySelector('.snd');ob.setAttribute('aria-pressed','false');ob.querySelector('.t').textContent=document.documentElement.lang==='es'?'Toca para sonido':'Tap for sound'});if(on){v.muted=false;if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});b.setAttribute('aria-pressed','true');b.querySelector('.t').textContent=document.documentElement.lang==='es'?'Sonido activado':'Sound on'}})});
+ const amb=phones.map(p=>{const c=p.querySelector('.amb'),v=p.querySelector('video');return c&&v?{x:c.getContext('2d'),v}:null}).filter(Boolean);
+ if(!RM)setInterval(()=>amb.forEach(a=>{if(a.v.readyState>=2&&!a.v.paused){try{a.x.drawImage(a.v,0,0,24,42)}catch(e){}}}),180);
+ amb.forEach(a=>{const im=new Image();im.onload=()=>{try{a.x.drawImage(im,0,0,24,42)}catch(e){}};im.src=a.v.poster});
+ if(!RM&&matchMedia('(hover:hover)').matches)phones.forEach(p=>{const d=p.querySelector('.dev'),g=p.querySelector('.glare');p.addEventListener('pointermove',e=>{const r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;d.style.setProperty('--ry',(x*16).toFixed(2)+'deg');d.style.setProperty('--rx',(-y*12).toFixed(2)+'deg');if(g)g.style.setProperty('--gx',(50-x*80)+'%')});p.addEventListener('pointerleave',()=>{d.style.setProperty('--ry','0deg');d.style.setProperty('--rx','0deg')})});
+ if(!RM)setInterval(()=>phones.forEach(p=>{const v=p.querySelector('video');if(!v||v.paused)return;const s=document.createElement('i');s.className='sparkle';const d=p.querySelector('.dev').getBoundingClientRect(),pr=p.getBoundingClientRect();s.style.left=(d.left-pr.left+Math.random()*d.width)+'px';s.style.top=(d.top-pr.top+d.height*(.2+Math.random()*.6))+'px';s.style.setProperty('--dx',((Math.random()-.5)*120)+'px');s.style.setProperty('--dy',(-40-Math.random()*90)+'px');p.appendChild(s);setTimeout(()=>s.remove(),1700)}),420);
+})();
+</script>
+<script defer src="assets/art.js?v=3"></script>
+<script type="module" src="assets/app3d.js?v=4"></script>
+</body>
+</html>
