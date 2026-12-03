@@ -1,0 +1,106 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance reel · Meadowlark</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#111;color:#fff;font:14px system-ui;display:flex;gap:16px;padding:10px;align-items:flex-start}canvas{height:calc(100vh - 20px);width:auto;background:#000}#ui{display:flex;flex-direction:column;gap:8px}button{font:600 15px system-ui;padding:12px 16px;border-radius:10px;border:0;cursor:pointer}#out{width:220px}a{color:#F1CF74;font-size:16px}</style></head>
+<body><canvas id="cv" width="1080" height="1920"></canvas><div id="ui"><div id="st">Loading media…</div><button id="pv">▶ Preview</button><button id="rec">⏺ Record reel (with music)</button><video id="out" controls></video><a id="dl"></a></div>
+<script>
+const W=1080,H=1920,SER='Instrument Serif',SAN='DM Sans',HAND='Caveat',cv=document.getElementById('cv'),c=cv.getContext('2d'),st=document.getElementById('st');
+const CREAM='#F4F8EE',INK='#24301E',MUT='#5E6853',MOSS='#5C7848',SAGE='#A3B790',BUTTER='#F1CF74',APRI='#E89A6C',PEACH='#F0AE94',DUSK='#17211B',SKY='#BFE0F2';
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(src);i.src=src});
+const vid=src=>new Promise((res,rej)=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.oncanplaythrough=()=>res(v);v.onerror=()=>rej(src);v.src=src;v.load()});
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=t=>1-Math.pow(1-cl(t),3),ei=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},eb=t=>{t=cl(t);const s=1.70158;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+const lerp=(a,b,k)=>a+(b-a)*k,mixc=(A,B,k)=>`rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],k))).join(',')})`;
+function cover(img,x,y,w,h,fx=.5,fy=.5,z=1){const iw0=img.videoWidth||img.width,ih0=img.videoHeight||img.height;const r=Math.max(w/iw0,h/ih0)*z,iw=iw0*r,ih=ih0*r;c.drawImage(img,x+(w-iw)*fx,y+(h-ih)*fy,iw,ih)}
+function rr(x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function warm(x,w,dark){const g=c.createLinearGradient(x,0,x+w,0);if(dark){g.addColorStop(0,BUTTER);g.addColorStop(1,PEACH)}else{g.addColorStop(0,MOSS);g.addColorStop(1,'#D9952F')}return g}
+let seedV=11;const rnd=()=>{seedV=(seedV*16807)%2147483647;return seedV/2147483647};
+function line(parts,cx,y,t,sz,col=INK,dark=false){const k=eo(t);if(k<=0)return;c.save();c.globalAlpha*=k;let tw=0;const meas=()=>{tw=0;parts.forEach(([s,it])=>{font(sz,SER,400,it);tw+=c.measureText(s).width})};meas();if(tw>W-110){sz=sz*(W-110)/tw;meas()}
+ const sc=.86+.14*eb(t);c.translate(cx,y+(1-k)*34);c.scale(sc,sc);let x=-tw/2;c.textAlign='left';parts.forEach(([s,it])=>{font(sz,SER,400,it);const w=c.measureText(s).width;c.fillStyle=it?warm(x,w,dark):col;c.fillText(s,x,0);x+=w});c.restore()}
+function label(s,x,y,sz,col,a=1,w=700,align='center',sp=4){if(a<=0)return;c.save();c.globalAlpha*=cl(a);font(sz,SAN,w);c.letterSpacing=sp+'px';c.textAlign=align;c.fillStyle=col;c.fillText(s,x,y);c.restore()}
+function hand(s,x,y,sz,col,t,rot=-.04,align='center'){const k=eo(t);if(k<=0)return;c.save();c.globalAlpha*=k;c.translate(x,y);c.rotate(rot);font(sz,HAND,700);c.textAlign=align;c.fillStyle=col;c.fillText(s,0,0);c.restore()}
+function gingham(x,y,w,h,s=30,col='rgba(241,207,116,.6)',base='#FFFDF6'){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle=base;c.fillRect(x,y,w,h);c.fillStyle=col;for(let i=0;i<w/s+1;i+=2)c.fillRect(x+i*s,y,s,h);for(let j=0;j<h/s+1;j+=2)c.fillRect(x,y+j*s,w,s);c.restore()}
+const SEEDS=[...Array(40)].map(()=>[rnd()*W,rnd()*H,14+rnd()*14,rnd()*6,.5+rnd()]);
+function seeds(t,n=18,dark=false,a=1){c.save();c.globalAlpha*=a;c.strokeStyle=dark?'rgba(244,248,238,.55)':'rgba(36,48,30,.38)';c.lineWidth=2;for(let i=0;i<n;i++){const [x0,y0,r,p,v]=SEEDS[i];const x=(x0+t*30*v+Math.sin(t*.8+p)*40)%(W+60)-30,y=(y0-t*40*v+H*2)%(H+60)-30;c.save();c.translate(x,y);c.rotate(Math.sin(t+p)*.3);for(let k=0;k<10;k++){const a=k/10*Math.PI*2;c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(a)*r,Math.sin(a)*r);c.stroke()}c.beginPath();c.moveTo(0,0);c.lineTo(0,r*1.9);c.stroke();c.restore()}c.restore()}
+function sky(){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#A9D3F0');g.addColorStop(.5,'#EAF5F3');g.addColorStop(1,'#D6EBC1');c.fillStyle=g;c.fillRect(0,0,W,H);const r=c.createRadialGradient(W*.78,H*.12,0,W*.78,H*.12,700);r.addColorStop(0,'rgba(255,252,226,.95)');r.addColorStop(1,'rgba(255,252,226,0)');c.fillStyle=r;c.fillRect(0,0,W,H)}
+function brand(dark){label('FIRSTGLANCE STUDIO',W/2,112,22,dark?'rgba(244,248,238,.85)':'rgba(36,48,30,.7)',1,700,'center',6)}
+function browser(img,x,y,w,t,{tilt=0,url='yourpicnics.com',sx=0,sy=0,sw=img.width,sh=img.height}={}){const k=eo(t);if(k<=0)return 0;const h=w*sh/sw+52;c.save();c.globalAlpha*=k;c.translate(x+w/2,y+h/2+(1-k)*120);c.rotate(tilt);c.translate(-w/2,-h/2);
+ c.shadowColor='rgba(36,48,30,.35)';c.shadowBlur=70;c.shadowOffsetY=34;c.fillStyle='#fff';rr(0,0,w,h,26);c.fill();c.shadowColor='transparent';
+ ['#ff5f57','#febc2e','#28c840'].forEach((col,i)=>{c.fillStyle=col;c.beginPath();c.arc(30+i*24,26,7,0,7);c.fill()});
+ c.fillStyle='#EEF3E6';rr(w/2-190,12,380,28,14);c.fill();font(17,SAN,500);c.fillStyle=MUT;c.textAlign='center';c.fillText(url,w/2,32);c.textAlign='left';
+ c.save();rr(0,52,w,h-52,[0,0,26,26]);c.clip();c.drawImage(img,sx,sy,sw,sh,0,52,w,h-52);c.restore();c.restore();return h}
+function phone(img,cx,y,w,t,sy=0){const k=eo(t);if(k<=0)return;const h=img.height*w/img.width;c.save();c.globalAlpha*=k;c.translate(0,(1-k)*260);c.shadowColor='rgba(36,48,30,.45)';c.shadowBlur=80;c.shadowOffsetY=40;c.fillStyle=INK;rr(cx-w/2-18,y-18,w+36,h+36,70);c.fill();c.shadowColor='transparent';
+ c.save();rr(cx-w/2,y,w,h,54);c.clip();const s=w/img.width;c.drawImage(img,cx-w/2,y-sy,w,img.height*s);c.restore();c.fillStyle=INK;rr(cx-70,y+10,140,32,16);c.fill();c.restore()}
+function polaroid(img,x,y,w,rot,t,cap){const k=eo(t);if(k<=0)return;c.save();c.globalAlpha*=k;c.translate(x,y+(1-k)*-200);c.rotate(rot*(.4+.6*k));c.shadowColor='rgba(36,48,30,.35)';c.shadowBlur=40;c.shadowOffsetY=18;c.fillStyle='#FFFDF6';c.fillRect(-w/2,-w/2,w,w*1.18);c.shadowColor='transparent';c.save();c.beginPath();c.rect(-w/2+16,-w/2+16,w-32,w-32);c.clip();cover(img,-w/2+16,-w/2+16,w-32,w-32);c.restore();if(cap){font(34,HAND,700);c.fillStyle=INK;c.textAlign='center';c.fillText(cap,0,w/2+w*.1)}c.restore()}
+function chip(txt,x,y,t,on=true){const k=eb(cl(t*2.2));if(t<=0)return;c.save();c.translate(x,y);c.scale(k,k);font(36,SAN,600);const w=c.measureText(txt).width+150;c.shadowColor='rgba(36,48,30,.25)';c.shadowBlur=30;c.shadowOffsetY=12;c.fillStyle='#FFFDF6';rr(-w/2,-42,w,84,42);c.fill();c.shadowColor='transparent';
+ c.fillStyle=on?INK:'#ddd';rr(w/2-104,-22,76,44,22);c.fill();c.fillStyle=BUTTER;c.beginPath();c.arc(on?w/2-50:w/2-82,0,16,0,7);c.fill();c.fillStyle=INK;c.textAlign='left';c.fillText(txt,-w/2+34,13);c.restore()}
+let M={};
+const SC=[];let T0=0;const sc=(d,fn)=>{SC.push({s:T0,d,fn});T0+=d};
+// 1 · hook over film
+sc(4.0,(t)=>{const v=M.film;cover(v,0,0,W,H,.5,.5,1.05+t*.02);const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(23,33,27,.55)');g.addColorStop(.45,'rgba(23,33,27,.15)');g.addColorStop(1,'rgba(23,33,27,.75)');c.fillStyle=g;c.fillRect(0,0,W,H);brand(true);
+ label('FOR PICNIC & PROPOSAL COMPANIES',W/2,560,26,BUTTER,eo(t/.4),700,'center',6);
+ line([['Your setups look like',false]],W/2,700,(t-.2)/.5,104,CREAM,true);line([['magazine covers.',true]],W/2,820,(t-.55)/.5,110,CREAM,true);
+ line([['Does your',false]],W/2,1180,(t-1.7)/.5,104,CREAM,true);line([['booking page?',true]],W/2,1300,(t-2.0)/.5,120,CREAM,true);
+ seeds(t,12,true,.8);gingham(0,H-60,W,60,30,'rgba(241,207,116,.7)')});
+// 2 · meet Meadowlark: phone + polaroids
+sc(5.0,(t)=>{sky();brand();seeds(t+4,14);
+ label('MEET MEADOWLARK',W/2,270,26,MOSS,eo(t/.4),700,'center',6);line([['A website as pretty',false]],W/2,390,(t-.15)/.5,92);line([['as your ',false],['picnics.',true]],W/2,495,(t-.4)/.5,92);
+ polaroid(M.beach,230,1180,330,-.14,(t-1.2)/.6,'beach day');polaroid(M.rose,860,1080,320,.12,(t-1.6)/.6,'roses for two');polaroid(M.spread,250,1640,300,.08,(t-2.0)/.6,'golden hour');
+ phone(M.phone,W/2+40,620,470,(t-.5)/.7,0);
+ hand('a concept site for picnic companies',W/2,1820,54,MOSS,(t-2.6)/.5,-.03)});
+// 3 · configurator
+sc(5.0,(t)=>{sky();brand();seeds(t+9,10);label('01 · SET YOUR PICNIC',W/2,270,26,MOSS,eo(t/.4),700,'center',6);
+ line([['They lay it out.',false]],W/2,390,(t-.1)/.5,100);line([['You set it up.',true]],W/2,500,(t-.4)/.5,104);
+ browser(M.cfg,60,620,960,(t-.3)/.6,{tilt:-.012});
+ const items=['+ Low table','+ Cushions','+ Fresh florals','+ Parasol'];items.forEach((s,i)=>chip(s,i%2?W-300:300,1330+Math.floor(i/2)*120+(i%2)*40,t-1.3-i*.45,true));
+ const g=Math.min(6,2+Math.floor(cl((t-1.2)/2.6)*4));c.save();c.globalAlpha=eo((t-1)/.4);font(150,SER);c.fillStyle=INK;c.textAlign='center';c.fillText(g,W/2,1760);font(30,SAN,600);c.fillStyle=MUT;c.fillText('GUESTS',W/2,1810);c.restore();
+ hand('each piece lands on the 3D blanket',W/2,1880,46,MOSS,(t-3.6)/.5,-.03)});
+// 4 · sunset timing
+sc(5.0,(t)=>{const k=ei(cl((t-.6)/3.4));const top=k<.5?mixc([169,211,240],[255,196,120],k*2):mixc([255,196,120],[120,110,170],(k-.5)*2),bot=k<.5?mixc([234,245,243],[255,226,180],k*2):mixc([255,226,180],[245,150,120],(k-.5)*2);
+ const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(.7,bot);c.fillStyle=g;c.fillRect(0,0,W,H);
+ const sx=lerp(W*.72,W*.35,k),sy=lerp(380,1250,k);const sg=c.createRadialGradient(sx,sy,0,sx,sy,330);sg.addColorStop(0,'rgba(255,248,214,1)');sg.addColorStop(.25,'rgba(255,220,150,.75)');sg.addColorStop(1,'rgba(255,220,150,0)');c.fillStyle=sg;c.fillRect(0,0,W,H);c.fillStyle='rgba(255,250,230,.95)';c.beginPath();c.arc(sx,sy,70,0,7);c.fill();
+ c.fillStyle=mixc([120,170,90],[40,60,45],k);c.beginPath();c.moveTo(0,1330);c.bezierCurveTo(300,1240,700,1400,W,1290);c.lineTo(W,H);c.lineTo(0,H);c.fill();
+ gingham(W/2-170,1430,340,120,24,'rgba(241,207,116,.75)');
+ brand(k>.6);const dk=k>.6;label('02 · TIMED TO THE LIGHT',W/2,270,26,dk?BUTTER:MOSS,eo(t/.4),700,'center',6);
+ line([['Today’s sunset,',false]],W/2,390,(t-.1)/.5,100,dk?CREAM:INK,dk);line([['built in.',true]],W/2,500,(t-.35)/.5,110,dk?CREAM:INK,dk);
+ const mins=Math.round(lerp(12*60+30,19*60+53,k)),h12=((Math.floor(mins/60)+11)%12)+1,mm=String(mins%60).padStart(2,'0');c.save();c.globalAlpha=eo((t-.4)/.4);font(170,SER);c.fillStyle=dk?CREAM:INK;c.textAlign='center';c.fillText(h12+':'+mm+(mins>=720?' pm':' am'),W/2,760);c.restore();
+ const lab=k<.35?'Bright and warm, perfect for lunch':k<.8?'Golden hour starts now':'Sunset. Most proposals happen here';label(lab,W/2,840,34,dk?'rgba(244,248,238,.9)':MUT,eo((t-.5)/.4),500,'center',0);
+ c.save();c.globalAlpha=eo((t-3.4)/.4);font(34,SAN,600);const ct='☀  Sunset in your city today · 7:53 pm',cw=c.measureText(ct).width+80;c.fillStyle='rgba(255,253,246,.95)';rr(W/2-cw/2,1700,cw,90,45);c.fill();c.fillStyle=INK;c.textAlign='center';c.fillText(ct,W/2,1757);c.restore()});
+// 5 · proposals at dusk
+sc(5.0,(t)=>{c.fillStyle=DUSK;c.fillRect(0,0,W,H);const z=1.04+t*.015;c.save();c.globalAlpha=eo(t/.5);cover(M.duskStill,0,520,W,1100,.5,.5,z);c.restore();
+ const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(23,33,27,1)');g.addColorStop(.3,'rgba(23,33,27,.25)');g.addColorStop(.75,'rgba(23,33,27,.35)');g.addColorStop(1,'rgba(23,33,27,1)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ for(let i=0;i<16;i++){const x=80+i*62,y=600+Math.sin(i*.5)*40,a=.55+.45*Math.sin(t*5+i*1.7);c.save();c.globalAlpha=a*eo((t-.4)/.5);const r=c.createRadialGradient(x,y,0,x,y,40);r.addColorStop(0,'rgba(255,226,168,1)');r.addColorStop(1,'rgba(255,226,168,0)');c.fillStyle=r;c.fillRect(x-40,y-40,80,80);c.restore()}
+ brand(true);label('03 · PROPOSALS',W/2,270,26,BUTTER,eo(t/.4),700,'center',6);line([['“Marry me”,',false]],W/2,400,(t-.15)/.5,110,CREAM,true);line([['lit up at dusk.',true]],W/2,515,(t-.4)/.5,114,CREAM,true);
+ font(40,SAN,400);c.save();c.globalAlpha=eo((t-1.2)/.5);c.fillStyle='rgba(244,248,238,.88)';c.textAlign='center';c.fillText('String lights, lanterns and a petal heart,',W/2,1680);c.fillText('so couples picture it before they book.',W/2,1740);c.restore();
+ hand('the lanterns flicker ✨',W/2,1860,56,BUTTER,(t-2.2)/.5,-.03)});
+// 6 · booking + CTA
+sc(4.5,(t)=>{c.fillStyle=DUSK;c.fillRect(0,0,W,H);const r=c.createRadialGradient(W/2,H*.3,0,W/2,H*.3,900);r.addColorStop(0,'rgba(241,207,116,.18)');r.addColorStop(1,'rgba(241,207,116,0)');c.fillStyle=r;c.fillRect(0,0,W,H);seeds(t+24,22,true,.9);brand(true);
+ label('NO MORE GOOGLE FORMS',W/2,470,26,BUTTER,eo(t/.4),700,'center',6);
+ line([['Want one made',false]],W/2,610,(t-.15)/.5,112,CREAM,true);line([['for your picnics?',true]],W/2,730,(t-.4)/.5,116,CREAM,true);
+ c.save();c.globalAlpha=eo((t-.9)/.5);font(40,SAN,400);c.fillStyle='rgba(244,248,238,.85)';c.textAlign='center';c.fillText('Comment “PICNIC” and I’ll design a free',W/2,880);c.fillText('homepage concept with your own setups 🧺',W/2,940);c.restore();
+ const bk=eb(cl((t-1.4)*2));if(t>1.4){c.save();c.translate(W/2,1110);c.scale(bk*(1+.03*Math.sin(t*6)),bk*(1+.03*Math.sin(t*6)));c.fillStyle=BUTTER;rr(-300,-62,600,124,62);c.fill();font(48,SAN,700);c.fillStyle=INK;c.textAlign='center';c.fillText('Comment PICNIC',0,17);c.restore()}
+ label('Agreement first · nothing to pay upfront',W/2,1260,30,'rgba(244,248,238,.7)',eo((t-2)/.4),500,'center',1);
+ gingham(0,H-300,W,90,30,'rgba(241,207,116,.65)','#FFFDF6');
+ label('Concept design for a fictional picnic company · Photos and films: Pexels',W/2,1820,22,'rgba(244,248,238,.5)',eo((t-2.4)/.4),500,'center',1)});
+const TOTAL=T0;
+function wipe(T){SC.forEach((s,i)=>{if(i===0)return;const b=s.s,p=(T-(b-.32))/.64;if(p<=0||p>=1)return;let x0,x1;if(p<.5){x0=-40;x1=ei(p*2)*(W+80)-40}else{x0=ei((p-.5)*2)*(W+80)-40;x1=W+40}
+ c.save();c.beginPath();c.rect(x0,0,x1-x0,H);c.clip();gingham(0,0,W,H,60,i%2?'rgba(241,207,116,.85)':'rgba(92,120,72,.55)','#FFFDF6');c.restore();
+ const edge=p<.5?x1:x0;c.fillStyle='rgba(36,48,30,.12)';c.fillRect(edge-6,0,12,H)})}
+function frame(T){let i=SC.findIndex(s=>T<s.s+s.d);if(i<0)i=SC.length-1;const S_=SC[i],lt=T-S_.s;c.save();c.filter='none';c.globalAlpha=1;c.letterSpacing='0px';S_.fn(lt,T);c.restore();c.save();wipe(T);c.restore()}
+let AC,dest,musEl;
+async function run(record){Object.values(M).forEach(v=>{if(v.play){v.currentTime=0;v.play()}});
+ if(!AC){AC=new AudioContext();dest=AC.createMediaStreamDestination();musEl=new Audio('media/picnic/picnic-meadow.mp3?v=1');musEl.crossOrigin='anonymous';const src=AC.createMediaElementSource(musEl);src.connect(dest);if(!record)src.connect(AC.destination)}
+ await AC.resume();musEl.currentTime=0;
+ let rec,chunks=[];if(record){const stream=new MediaStream([...cv.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);let mt='video/mp4;codecs=avc1.640028,mp4a.40.2';if(!MediaRecorder.isTypeSupported(mt))mt='video/mp4';if(!MediaRecorder.isTypeSupported(mt))mt='video/webm;codecs=vp9,opus';rec=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:14e6,audioBitsPerSecond:160000});rec.ondataavailable=e=>chunks.push(e.data);window.MT=mt}
+ await musEl.play();if(rec)rec.start(250);st.textContent=record?'Recording… keep this tab in front':'Previewing…';
+ await new Promise(res=>{(function lp(){const T=musEl.currentTime;frame(Math.min(T,TOTAL-.001));if(T<TOTAL&&!musEl.ended)requestAnimationFrame(lp);else res()})()});
+ musEl.pause();
+ if(record){await new Promise(r=>{rec.onstop=r;rec.stop()});const ext=window.MT.startsWith('video/mp4')?'mp4':'webm';const blob=new Blob(chunks,{type:'video/'+ext});window.REEL=blob;const url=URL.createObjectURL(blob);document.getElementById('out').src=url;const dl=document.getElementById('dl');dl.href=url;dl.download='FirstGlance-Reel-Meadowlark-Picnics.'+ext;dl.textContent='⬇ Download '+ext.toUpperCase()+' ('+(blob.size/1e6).toFixed(1)+' MB)';
+  try{const db=await new Promise((r,j)=>{const q=indexedDB.open('fg',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>r(q.result);q.onerror=j});await new Promise(r=>{const tx=db.transaction('m','readwrite');tx.objectStore('m').put(blob,'reel');tx.oncomplete=r})}catch(e){}
+  st.textContent='Recorded '+(blob.size/1e6).toFixed(1)+' MB · with music';window.DONE=true}else st.textContent='Preview done'}
+document.getElementById('pv').onclick=()=>run(false);document.getElementById('rec').onclick=()=>run(true);
+window.seek=T=>{frame(T)};
+(async()=>{await Promise.all([`400 40px "${SER}"`,`italic 400 40px "${SER}"`,`400 40px "${SAN}"`,`500 40px "${SAN}"`,`600 40px "${SAN}"`,`700 40px "${SAN}"`,`700 40px "${HAND}"`].map(f=>document.fonts.load(f)));
+ const A='../meadowlark-picnics/assets/',P='media/picnic/';
+ const [film,duskStill,beach,rose,spread,phoneI,cfg]=await Promise.all([vid(A+'film-hd.mp4'),load(A+'dusk-still.webp'),load(A+'g-beach.webp'),load(A+'g-rose.webp'),load(A+'g-spread.webp'),load(P+'phone.jpg'),load(P+'cfg.jpg')]);
+ M={film,duskStill,beach,rose,spread,phone:phoneI,cfg};film.play();st.textContent='Ready · '+TOTAL.toFixed(1)+'s · with music';window.READY=true;frame(2.8)})().catch(e=>{st.textContent='ERR '+e;window.ERR=String(e)});
+</script></body></html>
