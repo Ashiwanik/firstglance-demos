@@ -323,9 +323,10 @@ footer{background:var(--navy);color:#fff;padding:clamp(54px,7vw,100px) 0 calc(30
 </style>
 
 <div id="paIntro" aria-hidden="true"><svg viewBox="0 0 100 126"><defs><radialGradient id="paShI" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient></defs><path d="M50 4C24 4 8 26 8 50c0 27 21 49 37 55l-3 6c-1 2 0 3 2 3h12c2 0 3-1 2-3l-3-6c16-6 37-28 37-55C92 26 76 4 50 4z" fill="currentColor"/><path d="M50 4C24 4 8 26 8 50c0 27 21 49 37 55l-3 6c-1 2 0 3 2 3h12c2 0 3-1 2-3l-3-6c16-6 37-28 37-55C92 26 76 4 50 4z" fill="url(#paShI)"/><ellipse cx="31" cy="30" rx="8" ry="15" fill="#fff" opacity=".6" transform="rotate(-28 31 30)"/><ellipse cx="44" cy="17" rx="3" ry="2.4" fill="#fff" opacity=".8"/><path d="M50 124c-6 7 7 10 0 18s6 10 0 18" stroke="#10122b" stroke-opacity=".5" stroke-width="1.3" fill="none"/></svg><p>Pop <i>Atelier</i></p><small>Balloons, built big</small></div>
+<div class="gv"><a href="#book"><span class="gift" aria-hidden="true">🎄</span><span><b>Christmas and New Year builds are booking now.</b> See which dates are still free</span><i>Check dates →</i></a></div>
 <nav aria-label="Main"><div class="wrap">
   <a class="logo" href="#top" aria-label="Pop Atelier, home"><b></b>Pop Atelier</a>
-  <ul><li><a href="#work">Installs</a></li><li><a href="#build">Build your arch</a></li><li><a href="#packs">Packages</a></li><li><a href="#faq">Questions</a></li></ul>
+  <ul><li><a href="#work">Installs</a></li><li><a href="#reels">Videos</a></li><li><a href="#build">Build your arch</a></li><li><a href="#packs">Packages</a></li><li><a href="#faq">Questions</a></li></ul>
   <a class="btn blue" href="#book">Get a quote</a>
 </div></nav>
 
@@ -344,7 +345,8 @@ footer{background:var(--navy);color:#fff;padding:clamp(54px,7vw,100px) 0 calc(30
       <div class="tag" data-tag><span>Double-stuffed latex<small>custom colour, matched to your swatch</small></span></div>
       <div class="tag l" data-tag><span>Chrome accents<small>mirror finish, used sparingly</small></span></div>
       <div class="tag" data-tag><span>Biodegradable<small>collected and composted</small></span></div>
-      <div class="hint"><span>Drag to spin</span><button type="button" id="popbtn">Pop one</button><span id="pops" aria-live="polite">0 popped</span></div>
+      <figure class="hpol" aria-hidden="true"><img src="assets/g-first.webp" alt=""><figcaption>first birthday</figcaption></figure><figure class="hpol h2" aria-hidden="true"><img src="assets/g-cake.webp" alt=""><figcaption>cake wall</figcaption></figure>
+<div class="hint"><span>Drag to spin</span><button type="button" id="popbtn">Pop one</button><span id="pops" aria-live="polite">0 popped</span></div>
     </div>
   </div>
   <div class="facts"><div class="wrap">
@@ -376,6 +378,14 @@ footer{background:var(--navy);color:#fff;padding:clamp(54px,7vw,100px) 0 calc(30
   <div class="wrap"><div class="sbar"><i id="gbar"></i></div><p class="note">Stock photographs stand in for client work in this demo.</p></div>
 </div></section>
 
+<section class="reels" id="reels" aria-label="Videos"><div class="wrap">
+ <div class="rhead"><div><div class="eyebrow">Behind the balloons</div><h2>Watch a room <em>change its mind.</em></h2></div><p class="lead">Ten seconds of a party in full swing, and a minute of our favourite installs. Tap a video for sound.</p></div>
+ <div class="phones">
+  <figure class="phone"><canvas class="amb" width="24" height="42"></canvas><div class="dev"><div class="scr"><video muted loop playsinline preload="none" poster="assets/r-party.webp" data-src="assets/r-party.mp4" aria-label="Friends dancing in a living room dressed with balloons"></video><i class="glare"></i><button type="button" class="snd" aria-pressed="false"><span class="ic"></span><span class="t">Tap for sound</span></button></div></div><figcaption><b>The party</b><span>What the room feels like once the music starts.</span></figcaption></figure>
+  <figure class="phone mid"><div class="dev"><div class="scr menu"><p class="mt">A quote in three taps</p><p class="ms">Everything we need, and nothing more:</p><ul><li><b>🎈</b><span>Your event and venue</span></li><li><b>🎨</b><span>Shape, palette and size</span></li><li><b>📅</b><span>The date and install time</span></li><li><b>✨</b><span>Sketch and fixed price, same day</span></li></ul><a class="btn blue" href="#build">Start with the builder <i>→</i></a></div></div><figcaption><b>Three taps</b><span>Your build carries straight into the quote.</span></figcaption></figure>
+  <figure class="phone"><canvas class="amb" width="24" height="42"></canvas><div class="dev"><div class="scr"><video muted loop playsinline preload="none" poster="assets/r-installs.webp" data-src="assets/r-installs.mp4" aria-label="A slideshow of recent balloon installs: a cake wall, a first birthday, giant spheres, a dinner, a garland and a frame"></video><i class="glare"></i></div></div><figcaption><b>Recent installs</b><span>Six rooms, six palettes, one minute.</span></figcaption></figure>
+ </div>
+</div></section>
 <section class="build" id="build">
   <div class="wrap">
     <div class="top"><div><div class="eyebrow">The fun part</div><h2>Build your <em>arch.</em></h2></div><p class="lead">Choose a shape, a palette and a size. We draw it balloon by balloon, to scale, and price it while you watch.</p></div>
@@ -502,7 +512,7 @@ footer{background:var(--navy);color:#fff;padding:clamp(54px,7vw,100px) 0 calc(30
       </div>
       <div data-step="4" hidden class="done">
         <span class="demo">Demo only · nothing was sent</span>
-        <h3 id="dh">That is the whole booking.</h3>
+        <h3 id="dh">Here is what the studio receives.</h3>
         <p id="dp"></p>
         <button type="button" class="btn ghost" id="again">Start again</button>
       </div>
@@ -658,7 +668,10 @@ $('#next').addEventListener('click',function(){
   if(step===1){if(!checkPc()){$('#pc').focus();return;}go(2);}
   else if(step===2){if(!S.date){$('#calm').className='msg err';$('#calm').textContent='Pick a free date to continue.';return;}go(3);}
   else if(step===3){var n=$('#nm').value.trim(),e=$('#em').value.trim(),m=$('#fm');if(n.length<2){m.className='msg err';m.textContent='Add your name so we know who to reply to.';$('#nm').focus();return;}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){m.className='msg err';m.textContent='That email does not look right. Check it and try again.';$('#em').focus();return;}m.textContent='';
-    var total=summary();$('#dp').textContent='On a live site, '+n.split(' ')[0]+', this request for a '+SH[B.shape].n.toLowerCase()+' on '+S.date.toLocaleDateString('en-GB',{day:'numeric',month:'long'})+' (about £'+total+') would now be with the studio, and a confirmation would go to '+e+'. This is a demo, so nothing was sent or stored.';go(4);}
+    var total=summary();var lines=$$('#sum div').map(function(d){return '<li><span>'+d.firstChild.textContent+'</span><b>'+d.lastChild.textContent+'</b></li>'}).join('');
+    $('#dp').innerHTML='<div class="chat"><div class="ch-h"><span class="av">PA</span><span><b>Pop Atelier</b><small>usually replies within an hour</small></span></div><div class="ch-b"><div class="bub me"><p>Hi! I would love a quote 🎈</p><ul>'+lines+'</ul><p>'+n.split(' ')[0]+' · '+e+'</p><small>now ✓✓</small></div><div class="typing"><i></i><i></i><i></i></div><div class="bub them" hidden><p>Thanks '+n.split(' ')[0]+'! That date is free in our sample calendar. Your sketch and fixed price are on the way today. 🎉</p><small>sample reply</small></div></div></div><p class="note">This is a demo. On a live site this message goes straight to the studio on WhatsApp or email, and nothing was sent here.</p>';
+    setTimeout(function(){var t=document.querySelector('.chat .typing');if(t)t.remove();var th=document.querySelector('.chat .them');if(th){th.hidden=false;if(window.paBurst){var r=th.getBoundingClientRect();paBurst(r.left+r.width/2,r.top,60,1);}}},1900);
+    go(4);}
 });
 $('#back').addEventListener('click',function(){go(step-1);});
 $('#again').addEventListener('click',function(){$('#flow').reset();S.date=null;S.fee=0;$$('#cal button[aria-pressed]').forEach(function(o){o.setAttribute('aria-pressed','false')});$('#calm').textContent='';$('#pcm').className='msg';$('#pcm').textContent='Free travel in M postcodes. Sample fee table.';go(1);});
@@ -801,7 +814,122 @@ footer .big{-webkit-text-stroke-color:rgba(255,106,168,.75)}footer .big i{-webki
 #paRise svg{color:#9b5cff}#paRise:hover svg{color:#ff2e88}
 .pa-sky .hb.b{color:#9b5cff}.pa-sky .hb.w{color:#fff4e8}.pa-sky .hb.c{color:#ffd84a}
 </style>
-<script defer src="assets/art.js?v=2"></script>
+
+<style id="pa-v3">
+.gv{background:linear-gradient(90deg,#ff2e88,#9b5cff 50%,#ff2e88);background-size:200% 100%;animation:gvB 10s linear infinite;color:#fff;font:500 13.5px/1.3 'Bricolage Grotesque',system-ui,sans-serif;position:relative;z-index:60;overflow:hidden}
+.gv a{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px var(--gut);text-decoration:none;color:inherit;flex-wrap:wrap;text-align:center}
+.gv b{font-weight:700}
+@media(max-width:600px){.gv .gift{display:none}.gv a>span:nth-child(2){font-size:0}.gv a>span:nth-child(2) b{font-size:12.5px}.gv a{gap:8px;padding:8px var(--gut);font-size:12.5px;flex-wrap:nowrap}.gv a>span:nth-child(2){font-weight:700}}.gv i{font-style:normal;border-bottom:1px solid rgba(255,255,255,.7);white-space:nowrap}
+.gv .gift{display:inline-block;animation:gvW 2.6s ease-in-out infinite}
+@keyframes gvW{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.1)}}@keyframes gvB{to{background-position:-200% 0}}
+.hpol{position:absolute;margin:0;z-index:0;width:clamp(96px,9vw,132px);background:#fffdf8;padding:7px 7px 26px;border-radius:3px;box-shadow:0 18px 34px -16px rgba(60,20,60,.45);animation:hpS 7s ease-in-out infinite;transform-origin:50% 0}
+.hpol img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.hpol figcaption{position:absolute;left:0;right:0;bottom:5px;text-align:center;font:italic 400 15px/1 'Instrument Serif',serif;color:#9b5cff}
+.hpol::before{content:"";position:absolute;top:-9px;left:50%;width:44px;height:16px;margin-left:-22px;background:rgba(255,179,212,.8);transform:rotate(-3deg)}
+.hpol{top:0;right:2%;--r:6deg}.hpol.h2{top:auto;bottom:10%;right:0;--r:-5deg;animation-delay:-3s}
+#hero3d{position:relative;z-index:1}.stage .tag,.stage .hint{z-index:2}
+@keyframes hpS{0%,100%{rotate:var(--r)}50%{rotate:calc(var(--r) * -.4)}}
+@media(max-width:900px){.hpol{width:84px;padding:5px 5px 20px}.hpol figcaption{font-size:12px}.hpol.h2{display:none}}
+/* reels */
+.reels{padding:var(--pad) 0;background:radial-gradient(60% 50% at 50% 60%,rgba(155,92,255,.14),transparent 70%),#fff6f1;overflow:clip}
+.reels .rhead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+.reels .rhead h2{margin-top:16px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,64px);align-items:start;perspective:1400px}
+.phone{margin:0;position:relative;display:flex;flex-direction:column;align-items:center}
+.phone.mid{margin-top:clamp(30px,6vw,90px)}
+.phone .amb{position:absolute;top:2%;left:50%;width:120%;height:auto;aspect-ratio:9/16;transform:translateX(-50%) scale(1.05);filter:blur(46px) saturate(1.5);opacity:.7;z-index:0;pointer-events:none;border-radius:40px}
+.dev{position:relative;z-index:1;width:min(100%,300px);aspect-ratio:9/18.6;border-radius:44px;padding:11px;background:linear-gradient(145deg,#3a1d4a,#140a1c 60%,#4a2560);box-shadow:0 40px 70px -30px rgba(60,20,20,.55),inset 0 0 0 1.5px rgba(255,154,200,.35);transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.dev::before{content:"";position:absolute;top:19px;left:50%;width:84px;height:24px;margin-left:-42px;background:#0b0806;border-radius:20px;z-index:3}
+.scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#000}
+.scr video{width:100%;height:100%;object-fit:cover;display:block}
+.glare{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,240,210,.2) 45%,rgba(255,255,255,0) 60%);background-size:250% 100%;background-position:var(--gx,50%) 0;pointer-events:none;mix-blend-mode:screen}
+.snd{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:9px 14px;min-height:40px;background:rgba(255,250,240,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 13px/1 var(--d);color:#2a1140;cursor:pointer;white-space:nowrap}
+.snd .ic{width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 9l5 6M21 9l-5 6' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 9l5 6M21 9l-5 6' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
+.snd[aria-pressed=true] .ic{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 8a5 5 0 010 8M19 5a9 9 0 010 14' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 8a5 5 0 010 8M19 5a9 9 0 010 14' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
+.phone figcaption{position:relative;z-index:1;text-align:center;margin-top:22px;max-width:300px}
+.phone figcaption b{display:block;font:400 clamp(1.4rem,2vw,1.9rem)/1.1 'Instrument Serif',serif;color:var(--ink)}
+.phone figcaption span{display:block;margin-top:6px;color:var(--mut);font-size:14.5px}
+.scr.menu{background:radial-gradient(80% 50% at 50% 0,rgba(255,46,136,.18),transparent),linear-gradient(170deg,#fff6fa,#efe4ff);padding:64px 22px 24px;display:flex;flex-direction:column}
+.scr.menu .mt{font:italic 400 32px/1 'Instrument Serif',serif;color:#ff2e88;margin:0 0 6px}
+.scr.menu .ms{font-size:13px;color:#6d5650;margin:0 0 12px}
+.scr.menu ul{list-style:none;margin:0;padding:0;flex:1}
+.scr.menu li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(155,92,255,.16);font:500 15px/1.2 var(--d);color:#2a1140}
+.scr.menu li b{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#ffb3d4,#c4a5ff);font-size:14px;flex:none}
+.scr.menu .btn{align-self:flex-start;margin-top:14px}
+.sparkle{position:absolute;width:6px;height:6px;border-radius:50%;background:radial-gradient(#fff,#ffd84a 40%,transparent 70%);pointer-events:none;z-index:2;animation:spk 1.6s ease-out forwards}
+@keyframes spk{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.4)}}
+@media(max-width:900px){.reels .rhead{grid-template-columns:1fr}.phones{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);scrollbar-width:none}.phones::-webkit-scrollbar{display:none}.phone{scroll-snap-align:center}.phone.mid{margin-top:0}}
+
+.reels{background:radial-gradient(60% 50% at 50% 60%,rgba(255,46,136,.12),transparent 70%),linear-gradient(180deg,#efe7ff,#fff6f1)}
+.reels .rhead h2 em{color:#ff2e88}
+.scr.menu .btn{font-size:13px;min-height:44px;padding:0 18px}
+.chat{margin:6px 0 14px;border-radius:22px;overflow:hidden;background:#efe7ff;box-shadow:0 30px 60px -30px rgba(42,17,64,.45)}
+.ch-h{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(90deg,#ff2e88,#9b5cff);color:#fff}
+.ch-h .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#ff2e88;font:700 13px/1 var(--d)}
+.ch-h b{display:block;font:600 15px/1.2 var(--d)}.ch-h small{opacity:.85;font-size:12px}
+.ch-b{padding:16px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.6) 0 2px,transparent 3px) 0 0/22px 22px,#f6f0ff}
+.bub{max-width:88%;border-radius:18px;padding:10px 14px;font-size:14px;line-height:1.45;box-shadow:0 2px 6px rgba(42,17,64,.08);animation:bubIn .5s cubic-bezier(.2,.9,.2,1.2) both}
+.bub p{margin:0}.bub small{display:block;text-align:right;font-size:11px;opacity:.6;margin-top:4px}
+.bub.me{align-self:flex-end;background:#fff;border-bottom-right-radius:6px}
+.bub.me ul{list-style:none;margin:8px 0;padding:8px 0;border-top:1px dashed rgba(155,92,255,.3);border-bottom:1px dashed rgba(155,92,255,.3)}
+.bub.me li{display:flex;justify-content:space-between;gap:12px;padding:2px 0;font-size:13px}.bub.me li span{color:var(--mut)}
+.bub.them{align-self:flex-start;background:linear-gradient(135deg,#ff2e88,#ff5fa2);color:#fff;border-bottom-left-radius:6px}
+.typing{align-self:flex-start;display:flex;gap:4px;background:#fff;border-radius:18px;padding:12px 14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#c4a5ff;animation:tp 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@keyframes bubIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.music{position:fixed;left:max(18px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:10px 16px 10px 12px;min-height:44px;background:rgba(42,17,64,.88);color:#fff;font:500 13.5px/1 var(--d);cursor:pointer;box-shadow:0 14px 30px -14px rgba(42,17,64,.7),inset 0 0 0 1px rgba(255,154,200,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .3s,background .3s}
+.music:hover{transform:translateY(-2px)}
+.music .eq{display:flex;align-items:flex-end;gap:2px;width:16px;height:14px}
+.music .eq i{flex:1;background:linear-gradient(#ff6aa8,#9b5cff);border-radius:1px;height:30%;transition:height .3s}
+.music[aria-pressed=true] .eq i{animation:eq .9s ease-in-out infinite alternate}
+.music[aria-pressed=true] .eq i:nth-child(2){animation-delay:-.3s}.music[aria-pressed=true] .eq i:nth-child(3){animation-delay:-.6s}.music[aria-pressed=true] .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{from{height:20%}to{height:100%}}
+.music .hintbub{position:absolute;left:0;bottom:calc(100% + 10px);white-space:nowrap;background:#fffdf8;color:#2a1140;border-radius:12px;padding:8px 12px;font-size:12.5px;box-shadow:0 10px 24px -12px rgba(42,17,64,.5);opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s;pointer-events:none}
+.music.nudge .hintbub{opacity:1;transform:none}
+@media(max-width:900px){.music{bottom:calc(88px + env(safe-area-inset-bottom,0px));left:12px;padding:9px 13px 9px 10px}}
+
+footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:1180px){nav ul{gap:18px!important;font-size:13.5px}}
+@media(max-width:1060px){nav ul li:nth-child(1),nav ul li:nth-child(5){display:none}}
+</style>
+<script>
+(()=>{/* sound: original music loop + real balloon pops */
+ const btn=document.createElement('button');btn.type='button';btn.className='music';btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Play music');
+ btn.innerHTML='<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="mt">Music</span><span class="hintbub">Turn on the party music ✨</span>';document.body.appendChild(btn);
+ const au=new Audio();au.src='assets/pop-music.mp3';au.loop=true;au.preload='none';au.volume=0;let fade=0;
+ const es=()=>false;
+ function label(){btn.querySelector('.mt').textContent=au.paused?('Music'):('Pause');btn.querySelector('.hintbub').textContent='Turn on the party music 🎈'}
+ function ramp(to,ms,done){cancelAnimationFrame(fade);const from=au.volume,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms);au.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)fade=requestAnimationFrame(f);else done&&done()})(t0)}
+ btn.addEventListener('click',()=>{btn.classList.remove('nudge');if(au.paused){au.play().then(()=>{ramp(.42,1200)}).catch(()=>{});btn.setAttribute('aria-pressed','true')}else{ramp(0,500,()=>au.pause());btn.setAttribute('aria-pressed','false')}setTimeout(label,520);label()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!au.paused){au.pause();au.dataset.res='1'}else if(!document.hidden&&au.dataset.res){au.dataset.res='';au.play().catch(()=>{})}});
+ new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});label();
+ setTimeout(()=>{if(au.paused){btn.classList.add('nudge');setTimeout(()=>btn.classList.remove('nudge'),5000)}},6000);
+ let ctx=null,interacted=false;['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{interacted=true},{once:true,passive:true}));
+ function pop(big){if(!interacted||matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();
+  const t=ctx.currentTime,len=.18,buf=ctx.createBuffer(1,ctx.sampleRate*len,ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+  const n=ctx.createBufferSource();n.buffer=buf;const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.Q.value=.7;bp.frequency.setValueAtTime(2600+Math.random()*900,t);bp.frequency.exponentialRampToValueAtTime(700,t+.12);
+  const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(big?.9:.6,t+.003);g.gain.exponentialRampToValueAtTime(.001,t+len);n.connect(bp).connect(g).connect(ctx.destination);n.start(t);
+  const o=ctx.createOscillator(),og=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(55,t+.09);og.gain.setValueAtTime(big?.5:.32,t);og.gain.exponentialRampToValueAtTime(.001,t+.11);o.connect(og).connect(ctx.destination);o.start(t);o.stop(t+.12);
+  if(big){const c=ctx.createOscillator(),cg=ctx.createGain();c.type='triangle';c.frequency.setValueAtTime(1800,t+.05);c.frequency.exponentialRampToValueAtTime(2600,t+.3);cg.gain.setValueAtTime(0,t+.05);cg.gain.linearRampToValueAtTime(.05,t+.07);cg.gain.exponentialRampToValueAtTime(.001,t+.45);c.connect(cg).connect(ctx.destination);c.start(t+.05);c.stop(t+.5)}
+ }catch(e){}}
+ addEventListener('pop3d:pop',()=>pop(true));
+ window.agPop=pop;
+})();
+(()=>{/* video phones */
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const phones=[...document.querySelectorAll('.phone')];if(!phones.length)return;
+ const vids=phones.map(p=>p.querySelector('video')).filter(Boolean);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!RM)v.play().catch(()=>{})}else v.pause()}),{rootMargin:'150px'});vids.forEach(v=>io.observe(v));
+ phones.forEach(p=>{const b=p.querySelector('.snd'),v=p.querySelector('video');if(!b||!v)return;b.addEventListener('click',()=>{const on=v.muted;vids.forEach(o=>{o.muted=true;const ob=o.closest('.phone').querySelector('.snd');ob.setAttribute('aria-pressed','false');ob.querySelector('.t').textContent='Tap for sound'});if(on){v.muted=false;if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});b.setAttribute('aria-pressed','true');b.querySelector('.t').textContent='Sound on'}})});
+ const amb=phones.map(p=>{const c=p.querySelector('.amb'),v=p.querySelector('video');return c&&v?{x:c.getContext('2d'),v}:null}).filter(Boolean);
+ if(!RM)setInterval(()=>amb.forEach(a=>{if(a.v.readyState>=2&&!a.v.paused){try{a.x.drawImage(a.v,0,0,24,42)}catch(e){}}}),180);
+ amb.forEach(a=>{const im=new Image();im.onload=()=>{try{a.x.drawImage(im,0,0,24,42)}catch(e){}};im.src=a.v.poster});
+ if(!RM&&matchMedia('(hover:hover)').matches)phones.forEach(p=>{const d=p.querySelector('.dev'),g=p.querySelector('.glare');p.addEventListener('pointermove',e=>{const r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;d.style.setProperty('--ry',(x*16).toFixed(2)+'deg');d.style.setProperty('--rx',(-y*12).toFixed(2)+'deg');if(g)g.style.setProperty('--gx',(50-x*80)+'%')});p.addEventListener('pointerleave',()=>{d.style.setProperty('--ry','0deg');d.style.setProperty('--rx','0deg')})});
+ if(!RM)setInterval(()=>phones.forEach(p=>{const v=p.querySelector('video');if(!v||v.paused)return;const s=document.createElement('i');s.className='sparkle';const d=p.querySelector('.dev').getBoundingClientRect(),pr=p.getBoundingClientRect();s.style.left=(d.left-pr.left+Math.random()*d.width)+'px';s.style.top=(d.top-pr.top+d.height*(.2+Math.random()*.6))+'px';s.style.setProperty('--dx',((Math.random()-.5)*120)+'px');s.style.setProperty('--dy',(-40-Math.random()*90)+'px');p.appendChild(s);setTimeout(()=>s.remove(),1700)}),420);
+})();
+
+</script>
+<script defer src="assets/art.js?v=3"></script>
 <script type="module" src="assets/app3d.js?v=3"></script>
 </body>
 </html>

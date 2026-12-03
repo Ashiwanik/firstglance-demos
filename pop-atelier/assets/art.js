@@ -16,6 +16,8 @@
   var cx = cv.getContext('2d'), P = [], running = false, dpr = Math.min(2, devicePixelRatio || 1);
   function size() { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; } size(); addEventListener('resize', size);
   function burst(x, y, n, spread, cols) {
+    if (window.agPop) window.agPop(n >= 40);
+    if (window.agPop) window.agPop(n >= 40);
     if (reduce) return; cols = cols || COLS;
     for (var i = 0; i < n; i++) { var a = Math.random() * 6.283, v = (2 + Math.random() * 7) * (spread || 1); P.push({x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3.5, r: Math.random() * 6.283, vr: (Math.random() - .5) * .4, w: 5 + Math.random() * 6, h: 3 + Math.random() * 3, c: cols[i % cols.length], l: 1, k: Math.random() < .25}); }
     if (!running) { running = true; requestAnimationFrame(tick); }
