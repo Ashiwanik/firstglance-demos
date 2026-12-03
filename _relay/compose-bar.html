@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · Tin Horse Bar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Josefin+Sans:wght@300;400;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,SER='Cormorant Garamond',SAN='Josefin Sans',HAND='Caveat';
+const GREEN='#0f2b23',GREEN2='#163a2f',CREAM='#f3ead8',BRASS='#c9a25a',BRASS2='#e7c98a',MUT='#b9c2b3',INK='#0f2b23';
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src});
+const S=n=>load('media/bar/'+n+'.jpg?v=1');
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(c,sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function wrap(c,t,x,y,mw,lh,align='left'){const words=t.split(' ');let line='',lines=[];for(const w of words){const tt=line?line+' '+w:w;if(c.measureText(tt).width>mw&&line){lines.push(line);line=w}else line=tt}lines.push(line);c.textAlign=align;lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));c.textAlign='left';return y+lines.length*lh}
+let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const brassG=(c,x,w)=>{const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'#b88b3e');g.addColorStop(.5,BRASS2);g.addColorStop(1,'#b88b3e');return g};
+function bg(c,light=false){if(light){c.fillStyle=CREAM;c.fillRect(0,0,W,H)}else{const L=c.createLinearGradient(0,0,0,H);L.addColorStop(0,GREEN2);L.addColorStop(1,'#0a1f19');c.fillStyle=L;c.fillRect(0,0,W,H);
+ const g=c.createRadialGradient(W*.75,H*.18,0,W*.75,H*.18,760);g.addColorStop(0,'rgba(231,201,138,.16)');g.addColorStop(1,'rgba(231,201,138,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+ const id=c.getImageData(0,0,W,H),d=id.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*8;d[i]+=n;d[i+1]+=n;d[i+2]+=n}c.putImageData(id,0,0)}
+function festoon(c,y0,n=11,sag=46){c.strokeStyle='rgba(30,30,20,.9)';c.lineWidth=2.4;c.beginPath();c.moveTo(-20,y0);c.quadraticCurveTo(W/2,y0+sag*2,W+20,y0);c.stroke();
+ for(let i=0;i<n;i++){const t=(i+.5)/n,x=-20+(W+40)*t,y=(1-t)*(1-t)*y0+2*(1-t)*t*(y0+sag*2)+t*t*y0;const g=c.createRadialGradient(x,y+16,0,x,y+16,46);g.addColorStop(0,'rgba(255,214,140,.55)');g.addColorStop(1,'rgba(255,214,140,0)');c.fillStyle=g;c.fillRect(x-50,y-34,100,100);
+  c.fillStyle='#fff3cf';c.beginPath();c.ellipse(x,y+18,9,12,0,0,7);c.fill();c.fillStyle='#2a2a1e';c.fillRect(x-5,y+2,10,6)}}
+function brand(c,light){font(c,21,SAN,700);c.fillStyle=light?INK:'rgba(243,234,216,.85)';c.letterSpacing='5px';c.fillText('FIRSTGLANCE STUDIO',70,92);c.letterSpacing='0px'}
+function pager(c,i,light,n=7){for(let k=0;k<n;k++){c.fillStyle=k===i?BRASS:(light?'rgba(15,43,35,.2)':'rgba(243,234,216,.22)');rr(c,W-70-(n-k)*26,82,k===i?20:10,10,5);c.fill()}}
+function eyebrow(c,t,x,y){font(c,22,SAN,700);c.fillStyle=BRASS;c.letterSpacing='5px';c.fillText(t.toUpperCase(),x,y);c.letterSpacing='0px'}
+function head(c,caps,it,y,sz=86,light=false){font(c,sz,SAN,300);c.letterSpacing='3px';c.fillStyle=light?INK:CREAM;c.fillText(caps.toUpperCase(),70,y);const cw=c.measureText(caps.toUpperCase()).width;c.letterSpacing='0px';
+ if(it){font(c,sz*1.08,SER,500,true);c.fillStyle=brassG(c,70,700);const nl=cw+c.measureText(' '+it).width>940;nl?c.fillText(it,70,y+sz*1.05):c.fillText(' '+it,70+cw,y)}}
+function browser(c,img,x,y,w,{tilt=0,url='yourbar.co.uk'}={}){const sw=img.width,sh=img.height,h=w*sh/sw+46;c.save();c.translate(x+w/2,y+h/2);c.rotate(tilt);c.translate(-w/2,-h/2);
+ c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=70;c.shadowOffsetY=34;c.fillStyle='#1a1a17';rr(c,0,0,w,h,22);c.fill();c.shadowColor='transparent';
+ c.strokeStyle='rgba(201,162,90,.45)';c.lineWidth=1.5;rr(c,.5,.5,w-1,h-1,22);c.stroke();
+ ['#ff5f57','#febc2e','#28c840'].forEach((col,i)=>{c.fillStyle=col;c.beginPath();c.arc(26+i*22,23,6.5,0,7);c.fill()});
+ c.fillStyle='#2b2b26';rr(c,w/2-170,11,340,24,12);c.fill();font(c,15,SAN,400);c.fillStyle='#bdb6a4';c.textAlign='center';c.fillText(url,w/2,29);c.textAlign='left';
+ c.save();rr(c,0,46,w,h-46,[0,0,22,22]);c.clip();c.drawImage(img,0,0,sw,sh,0,46,w,h-46);c.restore();c.restore();return h}
+function crop(c,img,x,y,w,h,{sx,sy,sw,sh,r=22}){c.save();c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=70;c.shadowOffsetY=34;c.fillStyle='#000';rr(c,x,y,w,h,r);c.fill();c.restore();
+ c.save();rr(c,x,y,w,h,r);c.clip();c.drawImage(img,sx,sy,sw,sh,x,y,w,h);c.restore();c.strokeStyle='rgba(201,162,90,.5)';c.lineWidth=1.5;rr(c,x+.5,y+.5,w-1,h-1,r);c.stroke()}
+function phone(c,img,x,y,w){const h=w*img.height/img.width;c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=60;c.shadowOffsetY=30;c.fillStyle='#111';rr(c,x-16,y-16,w+32,h+32,58);c.fill();c.restore();
+ c.strokeStyle='rgba(201,162,90,.55)';c.lineWidth=2;rr(c,x-16,y-16,w+32,h+32,58);c.stroke();
+ c.save();rr(c,x,y,w,h,44);c.clip();c.drawImage(img,x,y,w,h);c.restore();c.fillStyle='#111';rr(c,x+w/2-60,y+2,120,26,13);c.fill();return h}
+function hand(c,t,x,y,sz=46,col=BRASS2,rot=-.04){c.save();c.translate(x,y);c.rotate(rot);font(c,sz,HAND,700);c.fillStyle=col;c.fillText(t,0,0);c.restore()}
+function body(c,t,y,light){font(c,31,SAN,300);c.fillStyle=light?'#4d5a50':MUT;return wrap(c,t,70,y,930,46)}
+function foot(c,t,light){font(c,19,SAN,400);c.fillStyle=light?'rgba(15,43,35,.6)':'rgba(243,234,216,.55)';c.fillText(t,70,H-56)}
+function shoe(c,x,y,s=1,rot=0){c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s);c.strokeStyle=brassG(c,-40,80);c.lineWidth=14;c.lineCap='round';c.beginPath();c.arc(0,0,34,Math.PI*.15,Math.PI*.85,true);c.stroke();
+ c.fillStyle=GREEN;for(let k=0;k<6;k++){const a=Math.PI*(.25+k*.3)*-1+Math.PI*0;}c.restore()}
+
+const slides=[
+async c=>{seed=5;bg(c);festoon(c,150);brand(c);pager(c,0);
+ eyebrow(c,'For mobile & horsebox bars',70,300);
+ font(c,96,SAN,300);c.letterSpacing='3px';c.fillStyle=CREAM;c.fillText('YOUR BAR TURNS',70,410);c.fillText('HEADS AT EVERY',70,510);c.letterSpacing='0px';
+ font(c,112,SER,500,true);c.fillStyle=brassG(c,70,500);c.fillText('wedding.',70,620);
+ font(c,40,SAN,300);c.fillStyle=MUT;c.fillText('Does your website?',70,690);
+ const im=await S('hero');browser(c,im,160,745,760,{tilt:-.012});
+ foot(c,'Concept site “Tin Horse Bar Co.” · swipe →')},
+async c=>{seed=7;bg(c);brand(c);pager(c,1);eyebrow(c,'01 · Mix your signature',70,200);
+ head(c,'Guests design','their cocktail.',300,72);
+ body(c,'Pick the glass, spirit and garnish, and watch it pour in 3D. Then it lands on their bar menu, ready to book.',440);
+ const im=await S('mix');crop(c,im,70,600,940,520,{sx:60,sy:170,sw:1860,sh:1029});
+ hand(c,'it actually pours 🍹',600,1300,48)},
+async c=>{seed=9;bg(c,true);brand(c,true);pager(c,2,true);eyebrow(c,'02 · Drinks calculator',70,200);
+ head(c,'How much bar','do you need?',300,72,true);
+ body(c,'Guests slide their numbers and see serves, bartenders and the right package. No more guessing in the DMs.',440,true);
+ const im=await S('calc');browser(c,im,70,600,940,{url:'yourbar.co.uk/#calc'});
+ hand(c,'120 guests? sorted.',600,1300,48,'#8a6a2c')},
+async c=>{seed=11;bg(c);brand(c);pager(c,3);eyebrow(c,'03 · The horsebox, in 3D',70,200);
+ head(c,'It arrives.','It opens.',300,80);
+ body(c,'Your actual trailer, rebuilt in 3D: the hatch lifts, the festoons come on and the bar is open, right on the page.',440);
+ const im=await S('box');crop(c,im,70,600,940,600,{sx:900,sy:380,sw:1000,sh:640});
+ hand(c,'scroll and the hatch lifts ✨',520,1300,46)},
+async c=>{seed=13;bg(c);brand(c);pager(c,4);eyebrow(c,'04 · Fixed quote in 4 steps',70,200);
+ head(c,'No more','“how much?” DMs.',300,72);
+ body(c,'Event, venue, guests, details. Every enquiry arrives with the date, numbers and drinks already filled in.',440);
+ const im=await S('book');browser(c,im,70,600,940);
+ hand(c,'enquiries that close',600,1300,48)},
+async c=>{seed=15;bg(c);brand(c);pager(c,5);eyebrow(c,'05 · Made for phones',70,200);
+ head(c,'Most bookings start','on a phone.',300,62);
+ const im=await S('phone');phone(c,im,W-70-380-10,440,380);
+ const pts=['Fast, even in a field on 4G','Your packages, menus and areas','Weddings, birthdays, barn dances','Your photos, your drinks, your rules'];
+ pts.forEach((p,i)=>{const y=520+i*150;c.fillStyle=i%2?BRASS:BRASS2;c.beginPath();c.arc(96,y-10,12,0,7);c.fill();font(c,32,SAN,400);c.fillStyle=CREAM;wrap(c,p,130,y,420,42)});
+ hand(c,'link in bio ready',70,1190,54)},
+async c=>{seed=17;bg(c);festoon(c,170,13,40);brand(c);pager(c,6);
+ c.textAlign='center';font(c,22,SAN,700);c.fillStyle=BRASS;c.letterSpacing='5px';c.fillText('YOUR BAR, ONLINE',W/2,500);c.letterSpacing='0px';
+ font(c,86,SAN,300);c.letterSpacing='3px';c.fillStyle=CREAM;c.fillText('WANT ONE MADE',W/2,610);c.letterSpacing='0px';
+ font(c,104,SER,500,true);const tw=c.measureText('for your bar?').width;c.fillStyle=brassG(c,W/2-tw/2,tw);c.fillText('for your bar?',W/2,720);
+ font(c,33,SAN,300);c.fillStyle=MUT;wrap(c,'Comment “BAR” or DM me and I’ll design a free homepage concept with your own trailer and drinks. 🍸',W/2,810,820,48,'center');c.textAlign='center';
+ const bw=480;c.fillStyle=brassG(c,W/2-bw/2,bw);rr(c,W/2-bw/2,970,bw,96,48);c.fill();font(c,36,SAN,700);c.letterSpacing='3px';c.fillStyle=GREEN;c.fillText('COMMENT BAR',W/2,1031);c.letterSpacing='0px';
+ font(c,24,SAN,400);c.fillStyle='rgba(243,234,216,.7)';c.fillText('Agreement first · nothing to pay upfront',W/2,1130);
+ font(c,19,SAN,400);c.fillStyle='rgba(243,234,216,.5)';c.fillText('Concept design, not a real company. Photos and films: Pexels.',W/2,H-56);c.textAlign='left'}
+];
+(async()=>{for(const f of ['italic 500 40px "Cormorant Garamond"','300 40px "Josefin Sans"','400 40px "Josefin Sans"','700 40px "Josefin Sans"','700 40px "Caveat"'])await document.fonts.load(f);
+ const files=[];for(let i=0;i<slides.length;i++){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e});
+</script></body></html>
