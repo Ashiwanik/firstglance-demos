@@ -892,6 +892,8 @@ footer .big{-webkit-text-stroke-color:rgba(255,106,168,.75)}footer .big i{-webki
 footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
 @media(max-width:1180px){nav ul{gap:18px!important;font-size:13.5px}}
 @media(max-width:1060px){nav ul li:nth-child(1),nav ul li:nth-child(5){display:none}}
+
+/* facts strip fix */.facts>.wrap{padding:0 max(var(--gut),env(safe-area-inset-left,0px));align-items:stretch}.facts>.wrap>div{padding:30px 24px 30px 0}.facts>.wrap>div+div{padding-left:24px}@media(max-width:700px){.facts>.wrap{display:grid;grid-template-columns:1fr 1fr}.facts>.wrap>div{padding:20px 12px 20px 0;border-left:0;border-top:0}.facts>.wrap>div:nth-child(even){padding-left:16px;border-left:1px solid rgba(42,17,64,.12)}.facts>.wrap>div:nth-child(n+3){border-top:1px solid rgba(42,17,64,.12)}.facts>.wrap>div+div:nth-child(odd){padding-left:0}.facts>.wrap>div b{font-size:1.3rem;white-space:nowrap}}
 </style>
 <script>
 (()=>{/* sound: original music loop + real balloon pops */
