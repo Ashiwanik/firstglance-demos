@@ -315,7 +315,7 @@ lazy(document.getElementById('box3d'), () => {
   const fringe = new THREE.Group(); fringe.position.set(0, -hh, .03); hinge.add(fringe);
   const fr = new THREE.Mesh(new THREE.PlaneGeometry(hw, .2), new THREE.MeshStandardMaterial({map: fringeTex, transparent: true, alphaTest: .4, side: THREE.DoubleSide, roughness: .85})); fr.position.y = -.1; fringe.add(fr);
   // gas struts from the cabin to the hatch
-  const strutM = std({color: 0x1a1a1a, metalness: .8, roughness: .3}), struts = [-1, 1].map(k => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, 1, 8), strutM); g.add(m); return {m, k}; });
+  const strutM = std({color: 0x1a1a1a, metalness: .8, roughness: .3}), struts = [-1, 1].map(k => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.007, .007, 1, 8), strutM); g.add(m); return {m, k}; });
   // pendant bulbs inside the hatch
   const pend = []; for (let i = 0; i < 3; i++) { const px = HX0 + .35 + i * ((HX1 - HX0 - .7) / 2), cord = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, .22, 6), dark); cord.position.set(px, HY1 - .13, Z - .35); g.add(cord);
     const bm = new THREE.MeshBasicMaterial({color: 0x1a1814}), bulb = new THREE.Mesh(new THREE.SphereGeometry(.035, 16, 12), bm); bulb.position.set(px, HY1 - .27, Z - .35); g.add(bulb); pend.push(bm); }
@@ -343,7 +343,7 @@ lazy(document.getElementById('box3d'), () => {
   const hx = X0 - .45; L([hx, 0, Z], [hx, Y1 + .1, Z]); L([hx - .1, 0, Z], [hx + .1, 0, Z]); L([hx - .1, Y1 + .1, Z], [hx + .1, Y1 + .1, Z]);
   g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg), dm));
   const pin = tags(canvas.parentElement, c, {len: new THREE.Vector3((lx0 + lx1) / 2, .03, lz), hgt: new THREE.Vector3(hx, 1.3, Z), hatch: new THREE.Vector3(HX1 - .1, HY1 + .25, Z + .6)}), tagEls = [...canvas.parentElement.querySelectorAll('[data-a]')];
-  const steps = [...sec.querySelectorAll('[data-step]')], look = new THREE.Vector3(.35, 1.2, .2); let p = reduce ? .78 : 0, lastT = performance.now();
+  const steps = [...sec.querySelectorAll('[data-step]')], look = new THREE.Vector3(c.aspect < 1 ? .35 : -.45, 1.2, .2); let p = reduce ? .78 : 0, lastT = performance.now();
   const prog = () => { const b = sec.getBoundingClientRect(); return Math.min(1, Math.max(0, -b.top / Math.max(1, b.height - innerHeight))); };
   loop(canvas, (dt, T) => {
     const nowT = performance.now(), el = Math.min(.5, (nowT - lastT) / 1000); lastT = nowT; if (!reduce) p += (prog() - p) * (1 - Math.exp(-el * 6));
