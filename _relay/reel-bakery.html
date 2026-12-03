@@ -119,13 +119,13 @@ function wipe(T){SC.forEach((s,i)=>{if(i===0)return;const b=s.s,p=(T-(b-.32))/.6
 function frame(T){let i=SC.findIndex(s=>T<s.s+s.d);if(i<0)i=SC.length-1;const S_=SC[i],lt=T-S_.s;c.save();c.filter='none';c.globalAlpha=1;c.letterSpacing='0px';S_.fn(lt,T);c.restore();c.save();wipe(T);c.restore()}
 let AC,dest,musEl;
 async function run(record){Object.values(M).forEach(v=>{if(v.play){v.currentTime=0;v.play()}});
- if(!AC){AC=new AudioContext();dest=AC.createMediaStreamDestination();musEl=new Audio('media/bakery/bakery-sweet.mp3?v=1');musEl.crossOrigin='anonymous';const src=AC.createMediaElementSource(musEl);src.connect(dest);if(!record)src.connect(AC.destination)}
+ if(!AC){AC=new AudioContext();dest=AC.createMediaStreamDestination();musEl=new Audio('media/bakery/bakery-xmas.mp3?v=1');musEl.crossOrigin='anonymous';const src=AC.createMediaElementSource(musEl);src.connect(dest);if(!record)src.connect(AC.destination)}
  await AC.resume();musEl.currentTime=0;
  let rec,chunks=[];if(record){const stream=new MediaStream([...cv.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);let mt='video/mp4;codecs=avc1.640028,mp4a.40.2';if(!MediaRecorder.isTypeSupported(mt))mt='video/mp4';if(!MediaRecorder.isTypeSupported(mt))mt='video/webm;codecs=vp9,opus';rec=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:14e6,audioBitsPerSecond:160000});rec.ondataavailable=e=>chunks.push(e.data);window.MT=mt}
  await musEl.play();if(rec)rec.start(250);st.textContent=record?'Recording… keep this tab in front':'Previewing…';
  await new Promise(res=>{(function lp(){const T=musEl.currentTime;frame(Math.min(T,TOTAL-.001));if(T<TOTAL&&!musEl.ended)requestAnimationFrame(lp);else res()})()});
  musEl.pause();
- if(record){await new Promise(r=>{rec.onstop=r;rec.stop()});const ext=window.MT.startsWith('video/mp4')?'mp4':'webm';const blob=new Blob(chunks,{type:'video/'+ext});window.REEL=blob;const url=URL.createObjectURL(blob);document.getElementById('out').src=url;const dl=document.getElementById('dl');dl.href=url;dl.download='FirstGlance-Reel-Honeycrumb.'+ext;dl.textContent='⬇ Download '+ext.toUpperCase()+' ('+(blob.size/1e6).toFixed(1)+' MB)';
+ if(record){await new Promise(r=>{rec.onstop=r;rec.stop()});const ext=window.MT.startsWith('video/mp4')?'mp4':'webm';const blob=new Blob(chunks,{type:'video/'+ext});window.REEL=blob;const url=URL.createObjectURL(blob);document.getElementById('out').src=url;const dl=document.getElementById('dl');dl.href=url;dl.download='FirstGlance-Reel-Honeycrumb-Christmas.'+ext;dl.textContent='⬇ Download '+ext.toUpperCase()+' ('+(blob.size/1e6).toFixed(1)+' MB)';
   try{const db=await new Promise((r,j)=>{const q=indexedDB.open('fg',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>r(q.result);q.onerror=j});await new Promise(r=>{const tx=db.transaction('m','readwrite');tx.objectStore('m').put(blob,'reel');tx.oncomplete=r})}catch(e){}
   st.textContent='Recorded '+(blob.size/1e6).toFixed(1)+' MB · with music';window.DONE=true}else st.textContent='Preview done'}
 document.getElementById('pv').onclick=()=>run(false);document.getElementById('rec').onclick=()=>run(true);
