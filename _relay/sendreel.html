@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance reel relay</title></head>
 <body style="font:16px system-ui;padding:30px"><p id="s">Loading…</p><script>
 (async()=>{const db=await new Promise((r,j)=>{const q=indexedDB.open('fg',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>r(q.result);q.onerror=j});
-const blob=await new Promise(r=>{const g=db.transaction('m').objectStore('m').get('reel');g.onsuccess=()=>r(g.result)});
+const src=new URLSearchParams(location.search).get('src');const blob=src?await fetch(src).then(r=>r.blob()).then(b=>new Blob([b],{type:'video/mp4'})):await new Promise(r=>{const g=db.transaction('m').objectStore('m').get('reel');g.onsuccess=()=>r(g.result)});
 if(!blob){document.getElementById('s').textContent='No reel';return}document.getElementById('s').textContent='Reel '+(blob.size/1e6).toFixed(1)+' MB';
 if(window.opener){window.opener.postMessage({type:'fg-slides',files:[{name:'reel.mp4',blob,type:'video/mp4'}]},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})();
 </script></body></html>
