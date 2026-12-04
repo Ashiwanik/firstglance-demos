@@ -699,9 +699,9 @@ function songBar(so){const G=so.G,S=so.S=so.getS(),b=so.bar,P=GN[S.gen[0]]||GN.p
  if(lay.includes('motown')&&e>.35)v.forEach((n,i)=>vOrgan(G,t,n,bd,.7,i%2?.3:-.3));
  if((P.keys==='pad'||lay.includes('eighties'))&&e>=.4){const arp=[...v,...v.map(n=>n+12)];for(let s=0;s<16;s++)vPluck(G,t+s*sp,arp[s%arp.length]+12,(.55+(s%4===0?.3:0))*(P.keys==='pad'?1:.7),s%2?.45:-.45,.4,.12)}
  if(lay.includes('house')&&P.keys!=='stab'&&e>=.55)[6,14].forEach(s=>v.forEach((n,i)=>vStab(G,t+s*sp,n,.6,cut,(i%2?.3:-.3))));
- if(lay.includes('hiphop')||P.keys==='ep')vDust(G,t,bd,.012);
+ 
  if(S.ext&&S.ext.sax&&full){const ph=[v[v.length-1]+12,v[v.length-2]+12,v[v.length-1]+12,v[1]+12];[[0,3],[4,2],[6,4],[12,3]].forEach(([s,l],i)=>vSax(G,t+s*sp,ph[i],l*sp,.9))}
- if(b===so.pk-1&&e>.45){vRiser(G,t,bd,.18)}
+ if(b===so.pk-1&&e>.45){vRiser(G,t,bd,.07)}
  if(b===so.pk&&e>.55){vCrash(G,t,.3);vKick(G,t,1,true)}}
 function songStep(so){if(so.done)return;
  if(so.step===0){so.bar++;if(so.bar>=so.bars){so.done=true;so.end=so.t;return}songBar(so)}
@@ -802,7 +802,7 @@ function begin(){if(!auInit()){say('This browser cannot play audio.');return}con
 function go(){if(!TR.on||TR.live||TR.starting)return;const c=AU.ctx;TR.starting=true;TR.used=true;clearTimeout(TR.kill);trChain();sndUI();
  window.__vsNeedleDown=true;dispatchEvent(new CustomEvent('vs:needle',{detail:{down:true}}));
  TR.rate=1;TR.ramp=null;const t=c.currentTime+(reduce?.08:.62);needle(t);
- TR.cg.gain.cancelScheduledValues(c.currentTime);TR.cg.gain.setTargetAtTime(.9,t,.02);TR.cg.gain.setTargetAtTime(.22,t+1.2,1.2);
+ TR.cg.gain.cancelScheduledValues(c.currentTime);TR.cg.gain.setTargetAtTime(.9,t,.02);TR.cg.gain.setTargetAtTime(0,t+.9,.35);
  trLoad().then(()=>{if(!TR.on||!TR.starting)return;const st=Math.max(c.currentTime+.03,t+.14);TR.pos=0;trSrc(false,0,1,st);
   hold(TR.fade.gain);TR.fade.gain.setValueAtTime(0,st);TR.fade.gain.setTargetAtTime(1,st,.5);TR.starting=false;TR.live=true;sndUI();say('Sound on. Tech House Vibes, from Mixkit.')})
  .catch(()=>{TR.starting=false;say('The record could not load. The rest of the site works without it.');sndUI()})}
