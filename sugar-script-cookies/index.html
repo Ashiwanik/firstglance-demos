@@ -357,8 +357,13 @@ footer .cols b{display:block;font:600 11px var(--sans);letter-spacing:.2em;text-
 }
 </style>
 
+<div class="ss-pipe-in" aria-hidden="true"><div class="ss-plaque"><svg viewBox="0 0 420 200"><text x="210" y="122" text-anchor="middle" class="ss-it">Sugar Script</text></svg><i class="ss-b"></i></div><small>piping your name</small></div>
+<div class="ss-beads" aria-hidden="true"><i id="ssBeadBar"></i></div>
+<canvas class="ss-fx" id="ssFx" aria-hidden="true"></canvas>
+<div class="ss-tip" id="ssTip" aria-hidden="true"><svg viewBox="0 0 24 36"><path d="M4 2h16l-5 22h-6z" fill="#fff" stroke="#3A2218" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 24h6l-1.6 9h-2.8z" fill="#C9CED3" stroke="#3A2218" stroke-width="1.2" stroke-linejoin="round"/><path d="M7 7c3 2 7 2 10 0" fill="none" stroke="#F7CBD4" stroke-width="3" stroke-linecap="round"/></svg></div>
+<button type="button" class="ss-jar" id="ssJar" aria-label="Sprinkle jar. Tap to shake sprinkles over the page."><svg viewBox="0 0 48 60"><rect x="12" y="2" width="24" height="9" rx="2.5" fill="#C4365A"/><g fill="#fff" opacity=".9"><circle cx="17" cy="6.5" r="1.3"/><circle cx="24" cy="6.5" r="1.3"/><circle cx="31" cy="6.5" r="1.3"/></g><path d="M10 13h28c2 0 3 1 3 3v36c0 4-3 6-7 6H14c-4 0-7-2-7-6V16c0-2 1-3 3-3z" fill="rgba(255,251,243,.92)" stroke="#3A2218" stroke-width="1.6"/><g stroke-width="3.2" stroke-linecap="round"><path d="M14 40l4-2" stroke="#F7CBD4"/><path d="M22 46l4 1" stroke="#D5E2B8"/><path d="M30 41l3-3" stroke="#F7E3A1"/><path d="M16 50l3 2" stroke="#C4365A"/><path d="M27 52l4-1" stroke="#9FC5E8"/><path d="M33 48l1 3" stroke="#F7CBD4"/><path d="M20 33l4 0" stroke="#D5E2B8"/><path d="M28 34l3 2" stroke="#C4365A"/></g><path d="M12 19v22" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></svg><span>Shake</span></button>
 <nav id="nav" aria-label="Main"><div class="wrap">
-  <a class="logo" href="#top"><b>Sugar</b> Script</a>
+  <a class="logo" href="#top"><b>Sugar</b> Script<i class="ss-drip" aria-hidden="true"></i></a>
   <ul><li><a href="#ice">Ice a cookie</a></li><li><a href="#sets">Sets and prices</a></li><li><a href="#make">How we make them</a></li><li><a href="#drops">Drops</a></li><li><a href="#faq">Questions</a></li></ul>
   <a class="btn" href="#order">Start an order</a>
 </div></nav>
@@ -370,6 +375,7 @@ footer .cols b{display:block;font:600 11px var(--sans);letter-spacing:.2em;text-
     <p class="lead rv" style="--d:.14s">Vanilla bean shortbread, flooded and lettered by hand for birthdays, baby showers, weddings and brand launches. From $72 a dozen, ready for pickup Thursday to Saturday.</p>
     <div class="cta rv" style="--d:.22s"><a class="btn pri" href="#order">Start an order <i>→</i></a><a class="btn" href="#ice">Ice one yourself</a></div>
     <div class="proof rv" style="--d:.3s"><div><b>$72</b>a custom dozen</div><div><b>14 days</b>notice we need</div><div><b>4.9 / 5</b>from 212 orders <span class="sample">sample</span></div></div>
+    <div class="ss-live rv" style="--d:.38s" id="ssLive" hidden><span class="ss-oven" aria-hidden="true"><i></i><i></i><i></i></span><span><b id="ssLiveT">Pickup in Brunswick</b><small id="ssLiveS"></small></span></div>
   </div>
   <div class="stage3d">
     <div class="plate" aria-hidden="true"></div>
@@ -447,7 +453,7 @@ footer .cols b{display:block;font:600 11px var(--sans);letter-spacing:.2em;text-
   <p class="lead rv" style="--d:.12s;color:var(--cocoa)">Prices are in Australian dollars with GST included. Every cookie is vanilla bean shortbread unless you ask for cocoa or gingerbread, and each one arrives heat-sealed in its own bag.</p></div>
   <div class="plans">
     <div class="plan rv"><p class="k">The Dozen</p><p class="p">$72<small>12 cookies</small></p><ul><li>Up to 3 designs</li><li>2 icing colours</li><li>Boxed with tissue and ribbon</li></ul><a class="btn" href="#order" data-type="dozen">Choose The Dozen</a></div>
-    <div class="plan mid rv" style="--d:.08s"><span class="badge">Most ordered</span><p class="k">The Party Set</p><p class="p">$135<small>24 cookies</small></p><ul><li>Up to 5 designs, colour matched to your invite</li><li>Names piped on every cookie, no extra charge</li><li>Individually sealed, ready to hand out</li><li>Saves $9 on two single dozens</li></ul><a class="btn" href="#order" data-type="party">Choose The Party Set <i>→</i></a></div>
+    <div class="plan mid rv" style="--d:.08s"><span class="badge">Most ordered</span><svg class="ss-bow" viewBox="0 0 120 70" aria-hidden="true"><path d="M60 34C44 16 18 8 14 22s22 18 46 12z" fill="#C4365A"/><path d="M60 34C76 16 102 8 106 22S84 40 60 34z" fill="#A32848"/><path d="M58 36l-14 30 9-3 5 7 4-30zM62 36l14 30-9-3-5 7-4-30z" fill="#C4365A"/><path d="M22 20c8-4 22 2 30 10" stroke="#fff" stroke-width="2" fill="none" opacity=".35"/><rect x="53" y="28" width="14" height="13" rx="4" fill="#B42E50"/></svg><p class="k">The Party Set</p><p class="p">$135<small>24 cookies</small></p><ul><li>Up to 5 designs, colour matched to your invite</li><li>Names piped on every cookie, no extra charge</li><li>Individually sealed, ready to hand out</li><li>Saves $9 on two single dozens</li></ul><a class="btn" href="#order" data-type="party">Choose The Party Set <i>→</i></a></div>
     <div class="plan rv" style="--d:.16s"><p class="k">The Full Table</p><p class="p">$290<small>48 cookies + cake</small></p><ul><li>Four dozen in your theme</li><li>6-inch celebration cake, serves 12</li><li>Delivery included within 15 km</li></ul><a class="btn" href="#order" data-type="table">Choose The Full Table</a></div>
   </div>
   <div class="extras rv"><span>Monthly drop box, 8 cookies<b>$48</b></span><span>6-inch celebration cake<b>from $120</b></span><span>Decorating class, 2 hours<b>$85 a seat</b></span></div>
@@ -542,7 +548,7 @@ footer .cols b{display:block;font:600 11px var(--sans);letter-spacing:.2em;text-
 </div></section>
 
 <footer><div class="wrap">
-  <div class="lastcta"><h2>Something to celebrate? <em>We will write it down.</em></h2><a class="btn pri" href="#order">Start an order <i>→</i></a></div>
+  <div class="lastcta"><h2>Something to celebrate? <em>We will write it down.</em></h2><button type="button" class="ss-bite" id="ssBite" aria-label="A heart cookie. Tap to take a bite."><svg viewBox="0 0 200 190"><defs><mask id="ssBm"><rect width="200" height="190" fill="#fff"/><g id="ssBites" fill="#000"></g></mask><radialGradient id="ssIc" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FBD9E0"/><stop offset="1" stop-color="#F2B8C5"/></radialGradient></defs><g mask="url(#ssBm)"><path d="M100 178C60 146 8 112 8 62 8 30 32 10 58 10c18 0 32 9 42 24 10-15 24-24 42-24 26 0 50 20 50 52 0 50-52 84-92 116z" fill="#D9A15A"/><path d="M100 166C64 137 20 107 20 63c0-25 18-41 39-41 16 0 30 10 41 28 11-18 25-28 41-28 21 0 39 16 39 41 0 44-44 74-80 103z" fill="url(#ssIc)"/><g fill="#fff" class="ss-beadring"></g><text x="100" y="98" text-anchor="middle" class="ss-bname">yours</text></g></svg><small id="ssBiteS">Tap for a bite</small></button><a class="btn pri" href="#order">Start an order <i>→</i></a></div>
   <div class="cols">
     <div><b>Pickup hours</b>Thursday to Saturday<br>10 am to 4 pm<br>Address sent with your confirmation</div>
     <div><b>Service area</b>Brunswick, Coburg, Northcote, Fitzroy, Carlton and anywhere within 15 km. Express post across Victoria.</div>
@@ -550,12 +556,13 @@ footer .cols b{display:block;font:600 11px var(--sans);letter-spacing:.2em;text-
     <div><b>Good to know</b>Contains wheat, egg and dairy. Kitchen also handles nuts. Registered home food business.</div>
   </div>
 </div>
-<div class="wordmark" aria-hidden="true">Sugar Script</div>
+<div class="ss-wmw"><div class="wordmark" aria-hidden="true">Sugar Script</div><i class="ss-wtip" aria-hidden="true"></i></div>
 <div class="wrap fine">Demo concept site. Fictional business. Photos and video: Pexels. Reviews, ratings, dates and availability are samples.</div>
 </footer>
 
 <div id="mbar"><div><b id="mbName">Your dozen</b><small id="mbMeta">3 of 12 cookies · $18.00</small></div><a class="btn pri" href="#order">Start an order</a></div>
 
+<script>/* ss-art intro flag */try{if(!sessionStorage.getItem('ssIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('ss-intro');sessionStorage.setItem('ssIntro','1')}}catch(e){}</script>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 <script>
 (function(){
@@ -691,5 +698,177 @@ $('#copyBtn').addEventListener('click',()=>{const t=$('#handle').textContent,b=$
 <script type="module" src="assets/app3d.js"></script>
 </content>
 </invoke>
+<style>
+/* ===== ss-art: Sugar Script artistic layer ===== */
+html{scrollbar-width:thin;scrollbar-color:var(--straw) var(--vanilla)}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--vanilla)}::-webkit-scrollbar-thumb{background:var(--straw);border-radius:10px;border:2px solid var(--vanilla)}
+::selection{background:var(--straw);color:var(--cocoa)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:400;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .13 0 0 0 0 .09 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* glossy royal-icing bead for every eyebrow dot */
+.eyebrow::before{width:9px;height:9px;background:radial-gradient(circle at 34% 30%,#fff 0 18%,var(--rasp) 46%,var(--rasp-d) 100%);box-shadow:0 1px 1.5px rgba(58,34,24,.35)}
+.make .eyebrow::before,footer .eyebrow::before{background:radial-gradient(circle at 34% 30%,#fff 0 18%,var(--butter) 46%,#d9b85a 100%)}
+/* intro: name piped onto a plaque */
+.ss-pipe-in{display:none}
+html.ss-intro .ss-pipe-in{display:grid;place-items:center;align-content:center;gap:14px;position:fixed;inset:0;z-index:500;background:radial-gradient(60% 55% at 50% 45%,var(--paper),var(--vanilla));animation:ssOut .8s ease 2.9s forwards;pointer-events:none}
+.ss-plaque{position:relative;width:min(78vw,420px);aspect-ratio:21/10;border-radius:28px;background:#E2AE66;box-shadow:0 30px 60px -30px rgba(58,34,24,.45);animation:ssPop .7s cubic-bezier(.2,1.4,.4,1) both;
+ -webkit-mask:radial-gradient(14px at 14px 50%,#000 98%,#0000) -14px 0/28px 28px repeat-y,linear-gradient(#000 0 0) 14px 0/calc(100% - 28px) 100% no-repeat,radial-gradient(14px at calc(100% - 14px) 50%,#000 98%,#0000) calc(100% + 14px) 0/28px 28px repeat-y}
+.ss-plaque::before{content:"";position:absolute;inset:9%;border-radius:18px;background:radial-gradient(120% 120% at 30% 20%,#FBD9E0,#F2B8C5)}
+.ss-plaque svg{position:absolute;inset:0;width:100%;height:100%}
+.ss-it{font:italic 400 64px var(--serif);fill:transparent;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;animation:ssPipe 1.9s cubic-bezier(.5,0,.3,1) .45s forwards,ssFill .5s ease 2.2s forwards}
+.ss-b{position:absolute;inset:9%;border-radius:18px;background:radial-gradient(circle,#fff 0 3px,transparent 3.6px) 0 0/16px 16px;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:7px;opacity:0;animation:ssFill .6s ease 1.9s forwards}
+.ss-pipe-in small{font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--cocoa-2)}
+@keyframes ssPipe{to{stroke-dashoffset:0}}
+@keyframes ssFill{to{fill:#fff;opacity:1}}
+@keyframes ssPop{from{transform:scale(.7) rotate(-6deg);opacity:0}}
+@keyframes ssOut{to{opacity:0;visibility:hidden}}
+/* piped bead scroll progress */
+.ss-beads{position:fixed;left:0;right:0;top:0;height:7px;z-index:60;pointer-events:none}
+.ss-beads i{display:block;height:7px;width:0;background:radial-gradient(circle at 40% 35%,#fff 0 1px,var(--rasp) 2.1px,var(--rasp-d) 3.2px,transparent 3.6px) 0 0/9px 7px repeat-x;filter:drop-shadow(0 1px .6px rgba(58,34,24,.3))}
+/* tiny drip under the logo */
+.logo{position:relative}
+.ss-drip{position:absolute;right:-9px;top:4px;width:5px;height:5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--rasp);animation:ssDrip 5s ease-in-out 3.2s infinite}
+@keyframes ssDrip{0%,70%{transform:translateY(0) scaleY(1)}80%{transform:translateY(5px) scaleY(1.5)}88%{transform:translateY(11px) scaleY(.8);opacity:1}92%{opacity:0}93%{transform:none;opacity:0}100%{opacity:1}}
+/* piped underline on every italic em in headings */
+h1 em,h2 em{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7c10-6 18 4 28-1s18 5 28 0 18-5 28 0 18 5 28 0 18-5 28 0 18 5 28 0 16-4 26 0' fill='none' stroke='%23C4365A' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 96%/0% .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-bottom:.06em;transition:background-size 1.4s cubic-bezier(.6,0,.2,1) .3s}
+.make h2 em,footer h2 em,.film h2 em{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7c10-6 18 4 28-1s18 5 28 0 18-5 28 0 18 5 28 0 18-5 28 0 18 5 28 0 16-4 26 0' fill='none' stroke='%23F7CBD4' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+h1 em.ss-on,h2 em.ss-on{background-size:100% .16em}
+/* live pickup chip */
+.ss-live{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:9px 16px 9px 10px;border-radius:99px;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 24px -18px rgba(58,34,24,.5)}
+.ss-live[hidden]{display:none}
+.ss-live b{display:block;font:600 13px/1.2 var(--sans);color:var(--cocoa)}
+.ss-live small{display:block;font:400 12px/1.3 var(--sans);color:var(--cocoa-2)}
+.ss-oven{position:relative;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 50% 55%,#E9B870 0 9px,#D19A55 9.5px 11px,transparent 11.5px),var(--vanilla);flex:none}
+.ss-oven i{position:absolute;bottom:20px;width:2px;height:9px;border-radius:2px;background:rgba(110,83,70,.45);opacity:0}
+.ss-oven i:nth-child(1){left:10px}.ss-oven i:nth-child(2){left:14px;height:11px}.ss-oven i:nth-child(3){left:18px}
+.ss-live.open .ss-oven i{animation:ssSteam 2.2s ease-in-out infinite}
+.ss-live.open .ss-oven i:nth-child(2){animation-delay:.5s}.ss-live.open .ss-oven i:nth-child(3){animation-delay:1s}
+.ss-live.open b::after{content:"";display:inline-block;width:7px;height:7px;margin-left:7px;border-radius:50%;background:#6FA35A;box-shadow:0 0 0 0 rgba(111,163,90,.5);animation:ssPing 2s infinite;vertical-align:1px}
+@keyframes ssSteam{0%{opacity:0;transform:translateY(4px) scaleY(.6)}40%{opacity:1}100%{opacity:0;transform:translateY(-8px) translateX(2px) scaleY(1.2)}}
+@keyframes ssPing{70%{box-shadow:0 0 0 7px rgba(111,163,90,0)}100%{box-shadow:0 0 0 0 rgba(111,163,90,0)}}
+/* primary buttons: icing gloss sweep */
+.btn.pri{position:relative;overflow:hidden;isolation:isolate}
+.btn.pri::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 48%,transparent 60%) -160% 0/250% 100% no-repeat;transition:background-position .9s var(--ease)}
+.btn.pri:hover::after{background-position:160% 0}
+.btn.pri i{transition:transform .4s var(--ease)}.btn.pri:hover i{transform:translateX(4px)}
+/* satin bow on the best seller */
+.plan{position:relative}
+.ss-bow{position:absolute;right:16px;top:-26px;width:74px;transform-origin:50% 50%;animation:ssBow 4s ease-in-out infinite;filter:drop-shadow(0 6px 6px rgba(58,34,24,.25));pointer-events:none}
+@keyframes ssBow{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+/* tap anywhere: icing beads + sprinkles canvas */
+.ss-fx{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
+/* piping tip cursor (desktop) */
+.ss-tip{position:fixed;left:0;top:0;width:18px;height:27px;z-index:80;pointer-events:none;opacity:0;transform:translate(-50%,-100%);transition:opacity .3s}
+@media (pointer:fine){html.ss-cur .ss-tip{opacity:1}}
+/* sprinkle jar */
+.ss-jar{position:fixed;left:18px;bottom:18px;z-index:65;display:grid;justify-items:center;gap:2px;width:58px;padding:8px 0 6px;border:0;border-radius:16px;background:rgba(255,251,243,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 12px 30px -16px rgba(58,34,24,.55),inset 0 0 0 1px var(--line);cursor:pointer;transition:transform .4s var(--ease),opacity .4s;opacity:0;transform:translateY(16px)}
+.ss-jar.show{opacity:1;transform:none}
+.ss-jar svg{width:30px;height:38px}
+.ss-jar span{font:600 9px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--cocoa-2)}
+.ss-jar.shake svg{animation:ssShake .5s ease}
+.ss-jar:focus-visible{outline:2px solid var(--rasp);outline-offset:3px}
+@keyframes ssShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-150deg) translateY(-6px)}40%{transform:rotate(-130deg) translateY(-2px)}60%{transform:rotate(-155deg) translateY(-7px)}80%{transform:rotate(-60deg)}}
+/* bite-able cookie */
+.lastcta{position:relative}
+.ss-bite{display:grid;justify-items:center;gap:8px;border:0;background:none;padding:0;cursor:pointer;color:var(--on-deep-mut);margin:6px 0 0}
+.ss-bite svg{width:118px;height:112px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));transition:transform .5s var(--ease)}
+.ss-bite:hover svg{transform:rotate(-6deg) scale(1.04)}
+.ss-bite.chomp svg{animation:ssChomp .32s ease}
+.ss-bite small{font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.ss-bname{font:italic 400 34px var(--serif);fill:#fff}
+@keyframes ssChomp{40%{transform:scale(.94) rotate(4deg)}}
+@media (min-width:900px){.ss-bite{position:absolute;right:0;top:50%;transform:translateY(-58%);margin:0}}
+/* footer wordmark piped in */
+.ss-wmw{position:relative;overflow:hidden}
+.ss-wmw .wordmark{clip-path:inset(0 100% 0 0);transition:clip-path 2.6s cubic-bezier(.55,0,.25,1)}
+.ss-wmw.ss-on .wordmark{clip-path:inset(0 0 0 0)}
+.ss-wtip{position:absolute;left:0;top:18%;width:3vw;min-width:16px;max-width:34px;aspect-ratio:2/3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36'%3E%3Cpath d='M4 2h16l-5 22h-6z' fill='%23F8EBDD'/%3E%3Cpath d='M9 24h6l-1.6 9h-2.8z' fill='%23C9CED3'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;transform:rotate(18deg)}
+.ss-wmw.ss-on .ss-wtip{animation:ssWtip 2.6s cubic-bezier(.55,0,.25,1) forwards}
+@keyframes ssWtip{0%{left:0;opacity:1;top:22%}20%{top:8%}40%{top:40%}60%{top:12%}80%{top:36%}96%{opacity:1}100%{left:98%;opacity:0;top:20%}}
+@media (prefers-reduced-motion:reduce){.ss-drip,.ss-bow,.ss-live.open .ss-oven i{animation:none}.ss-wmw .wordmark{clip-path:none;transition:none}h1 em,h2 em{background-size:100% .16em;transition:none}.ss-tip{display:none}}
+@media (max-width:900px){.ss-jar{left:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:50px}}@media (max-width:640px){.ss-bow{width:60px;top:-22px}.ss-live{margin-top:18px}}
+</style>
+<script>
+/* ===== ss-art behaviour ===== */
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$=q=>document.querySelector(q);
+/* scroll beads */
+const bar=$('#ssBeadBar');let tk=0;
+const onS=()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const h=document.documentElement,m=h.scrollHeight-innerHeight;const p=m>0?h.scrollTop/m:0;bar.style.width=(Math.round(p*innerWidth/9)*9)+'px';jar&&jar.classList.toggle('show',h.scrollTop>innerHeight*.6)})};
+addEventListener('scroll',onS,{passive:true});
+/* piped underlines + wordmark when in view */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ss-on');io.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('h1 em,h2 em').forEach(e=>io.observe(e));
+const wm=$('.ss-wmw');wm&&new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){wm.classList.add('ss-on');o.disconnect()}}),{threshold:.35}).observe(wm);
+/* beads around the bite cookie */
+const ring=document.querySelector('.ss-beadring');
+if(ring){const pth=document.createElementNS('http://www.w3.org/2000/svg','path');pth.setAttribute('d','M100 166C64 137 20 107 20 63c0-25 18-41 39-41 16 0 30 10 41 28 11-18 25-28 41-28 21 0 39 16 39 41 0 44-44 74-80 103z');
+ const L=(()=>{const t=document.createElementNS('http://www.w3.org/2000/svg','svg');t.style.cssText='position:absolute;width:0;height:0';t.appendChild(pth);document.body.appendChild(t);const l=pth.getTotalLength();return l})();
+ for(let d=0;d<L;d+=10.5){const p=pth.getPointAtLength(d),c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',p.x.toFixed(1));c.setAttribute('cy',p.y.toFixed(1));c.setAttribute('r','3.6');ring.appendChild(c)}
+ pth.parentNode.remove()}
+/* live Melbourne pickup chip */
+const live=$('#ssLive');
+function tick(){try{
+ const f=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',weekday:'short',hour:'numeric',minute:'2-digit',hour12:false}).formatToParts(new Date()),g=k=>(f.find(x=>x.type===k)||{}).value;
+ const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),H=+g('hour')%24,M=+g('minute'),mins=H*60+M;
+ const nice=(h,m)=>{const ap=h>=12?'pm':'am',hh=h%12||12;return hh+(m?':'+String(m).padStart(2,'0'):'')+' '+ap};
+ const open=wd>=4&&wd<=6&&mins>=600&&mins<960;let t,sub;
+ if(open){t='Pickup is open now';sub='Brunswick bench until 4 pm · '+nice(H,M)+' in Melbourne'}
+ else{let add=0,day=wd;const today=wd>=4&&wd<=6&&mins<600;if(!today){do{day=(day+1)%7;add++}while(!(day>=4&&day<=6))}
+  const nm=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][day];
+  t='Next pickup '+(add===0?'today':add===1?'tomorrow':nm)+', 10 am';
+  sub='It is '+nice(H,M)+' in Melbourne · '+(mins>=1320||mins<360?'the icing is setting overnight':wd===1||wd===2||wd===3?'cookies are being baked and flooded':'the bench is being cleaned down')}
+ $('#ssLiveT').textContent=t;$('#ssLiveS').textContent=sub;live.classList.toggle('open',open);live.hidden=false
+}catch(e){}}
+if(live){tick();setInterval(tick,30000)}
+/* audio */
+let AC;const ac=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.state==='suspended'&&AC.resume();return AC}catch(e){return null}};
+function crunch(){const a=ac();if(!a)return;const n=a.sampleRate*.18,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++){d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.2)*(Math.random()<.3?1:.35)}
+ const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();f.type='bandpass';f.frequency.value=2200;f.Q.value=.7;g.gain.value=.35;s.buffer=b;s.connect(f).connect(g).connect(a.destination);s.start()}
+function rattle(){const a=ac();if(!a)return;for(let k=0;k<14;k++){const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+k*.028+Math.random()*.02;o.type='triangle';o.frequency.value=2400+Math.random()*2600;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.06)}}
+function pop(){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type='sine';o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(420,t+.08);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.06,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.14)}
+/* fx canvas: beads and sprinkles */
+const cv=$('#ssFx'),cx=cv.getContext('2d');let W,Hh,DPR;const fit=()=>{DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;Hh=innerHeight;cv.width=W*DPR;cv.height=Hh*DPR;cx.setTransform(DPR,0,0,DPR,0,0)};fit();addEventListener('resize',fit);
+const COLS=['#F7CBD4','#D5E2B8','#F7E3A1','#C4365A','#9FC5E8','#FFFFFF','#CDB4E6'];
+const P=[];let run=0;
+function loop(){cx.clearRect(0,0,W,Hh);const now=performance.now();
+ for(let i=P.length-1;i>=0;i--){const p=P[i],age=(now-p.t0)/1000;
+  if(p.k==='s'){p.vy+=.32;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;if(p.y>Hh-4){p.y=Hh-4;p.vy*=-.32;p.vx*=.6;p.vr*=.5;if(Math.abs(p.vy)<.6){p.vy=0;p.rest=p.rest||now}}
+   const fade=p.rest?Math.max(0,1-(now-p.rest)/1800):1;if(fade<=0||age>7){P.splice(i,1);continue}
+   cx.save();cx.globalAlpha=fade;cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.beginPath();cx.roundRect?cx.roundRect(-p.l/2,-1.6,p.l,3.2,1.6):cx.rect(-p.l/2,-1.6,p.l,3.2);cx.fill();cx.restore()}
+  else{const life=4.2;if(age>life){P.splice(i,1);continue}
+   const sc=age<.22?1.25*Math.sin(age/.22*Math.PI/2)+(age/.22)*-.25:1,a=age>life-.8?(life-age)/.8:1,r=p.r*Math.max(0,sc);
+   cx.save();cx.globalAlpha=a;const g=cx.createRadialGradient(p.x-r*.35,p.y-r*.4,r*.1,p.x,p.y,r);g.addColorStop(0,'#fff');g.addColorStop(.35,p.c);g.addColorStop(1,shade(p.c));cx.fillStyle=g;cx.shadowColor='rgba(58,34,24,.28)';cx.shadowBlur=3;cx.shadowOffsetY=1.5;cx.beginPath();cx.arc(p.x,p.y,r,0,7);cx.fill();cx.restore()}}
+ if(P.length)run=requestAnimationFrame(loop);else{run=0;cx.clearRect(0,0,W,Hh)}}
+const go=()=>{if(!run)run=requestAnimationFrame(loop)};
+function shade(h){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=r*.78|0;g=g*.78|0;b=b*.78|0;return 'rgb('+r+','+g+','+b+')'}
+/* tap on empty space: pipe a little bead border */
+let bi=0;
+document.addEventListener('pointerdown',e=>{if(e.button)return;const t=e.target;if(t.closest('a,button,input,select,textarea,label,canvas,video,.track,.frame,[role=radiogroup],.chips,.ss-bite'))return;
+ const c=COLS[bi++%COLS.length],n=RM?1:5,ang=Math.random()*6.28;for(let k=0;k<n;k++){const a=ang+k*1.2566,d=k?14:0;P.push({k:'b',x:e.clientX+Math.cos(a)*d,y:e.clientY+Math.sin(a)*d,r:k?4.2:6,c:k?'#FFFFFF':c,t0:performance.now()+k*70})}
+ P.forEach(p=>{if(p.t0>performance.now())p.t0=p.t0});pop();go()},{passive:true});
+/* sprinkle jar */
+const jar=$('#ssJar');
+jar&&jar.addEventListener('click',()=>{jar.classList.remove('shake');void jar.offsetWidth;jar.classList.add('shake');rattle();
+ const r=jar.getBoundingClientRect(),n=RM?24:90;for(let k=0;k<n;k++){P.push({k:'s',x:r.left+r.width/2+(Math.random()-.5)*14,y:r.top+4,vx:2+Math.random()*9,vy:-7-Math.random()*8,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,l:6+Math.random()*5,c:COLS[(Math.random()*COLS.length)|0],t0:performance.now()})}go()});
+/* bite the cookie */
+const bite=$('#ssBite'),bites=$('#ssBites'),bs=$('#ssBiteS');let nb=0;
+const SPOTS=[[178,48],[150,150],[30,70],[100,178],[60,20]];
+bite&&bite.addEventListener('click',()=>{const r=bite.querySelector('svg').getBoundingClientRect();
+ if(nb>=SPOTS.length){bites.innerHTML='';nb=0;bs.textContent='Fresh batch. Tap for a bite';pop();return}
+ const [x,y]=SPOTS[nb++];const g=document.createElementNS('http://www.w3.org/2000/svg','g');[[0,0,26],[-18,10,16],[16,14,15]].forEach(([dx,dy,rr])=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x+dx);c.setAttribute('cy',y+dy);c.setAttribute('r',rr);g.appendChild(c)});bites.appendChild(g);
+ bite.classList.remove('chomp');void bite.offsetWidth;bite.classList.add('chomp');crunch();
+ const sx=r.left+x/200*r.width,sy=r.top+y/190*r.height;for(let k=0;k<(RM?6:18);k++)P.push({k:'s',x:sx,y:sy,vx:(Math.random()-.5)*6,vy:-2-Math.random()*4,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,l:3+Math.random()*3,c:k%3?'#D9A15A':'#F2B8C5',t0:performance.now()});go();
+ bs.textContent=nb>=SPOTS.length?'All gone. Tap for a fresh one':['One bite','Two bites','Okay, three','Nearly gone',''][nb-1]||'Crumbs'});
+/* piping tip cursor */
+const tip=$('#ssTip');
+if(matchMedia('(pointer:fine)').matches&&!RM){let x=0,y=0,tx=0,ty=0,raf=0;document.documentElement.classList.add('ss-cur');
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;const over=e.target.closest&&e.target.closest('a,button,input,select,textarea,canvas,video,.track');tip.style.opacity=over?0:'';if(!raf)raf=requestAnimationFrame(f)},{passive:true});
+ const f=()=>{x+=(tx-x)*.35;y+=(ty-y)*.35;tip.style.transform='translate('+(x-9)+'px,'+(y-30)+'px) rotate('+Math.max(-25,Math.min(25,(tx-x)*.8))+'deg)';raf=Math.abs(tx-x)+Math.abs(ty-y)>.5?requestAnimationFrame(f):0};
+ document.addEventListener('mouseleave',()=>tip.style.opacity=0)}
+/* tab title while away */
+const T0=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'Psst, your icing is setting…':T0});
+onS();
+})();
+</script>
 </body>
 </html>
