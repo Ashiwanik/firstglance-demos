@@ -5,6 +5,73 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style id="le-art">
+/* ---- artistic layer: breath, salt, sea ---- */
+.le-intro{position:fixed;inset:0;z-index:9999;background:var(--salt);display:grid;place-items:center;transition:opacity .9s var(--breath),visibility .9s}
+.le-intro.out{opacity:0;visibility:hidden}
+.le-intro.wait *{animation-play-state:paused!important}
+.le-intro .le-orb{width:22vmin;height:22vmin;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff8 0 12%,transparent 13%),radial-gradient(circle,var(--apri-l),var(--apri) 62%,var(--apri-d));box-shadow:0 0 0 1px rgba(17,49,47,.08),0 30px 80px -20px rgba(168,77,38,.45);transform:scale(.18);animation:leIn 1.5s var(--breath) forwards,leOut 1.7s var(--breath) 1.75s forwards}
+.le-intro .le-rings{position:absolute;width:22vmin;height:22vmin}
+.le-intro .le-rings i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(17,49,47,.18);transform:scale(.2);opacity:0;animation:leRing 3.2s var(--breath) forwards}
+.le-intro .le-rings i:nth-child(2){animation-delay:.35s}.le-intro .le-rings i:nth-child(3){animation-delay:.7s}
+.le-intro .le-cap{position:absolute;top:calc(50% + 17vmin);font:600 11px var(--b);letter-spacing:.32em;text-transform:uppercase;color:var(--mut);text-align:center}
+.le-intro .le-cap b{display:block;font:italic 400 clamp(34px,6vw,64px)/1 var(--d);letter-spacing:0;text-transform:none;color:var(--ink);margin-top:14px;opacity:0;animation:leFade 1.2s var(--breath) 1.6s forwards}
+.le-intro .le-cap span{display:inline-block;transition:opacity .4s}
+.le-intro .skipi{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));font:500 12px var(--b);color:var(--mut);background:none;border:0;cursor:pointer;letter-spacing:.06em}
+@keyframes leIn{to{transform:scale(1)}}@keyframes leOut{from{transform:scale(1)}to{transform:scale(.08);opacity:.0}}
+@keyframes leRing{0%{transform:scale(.3);opacity:0}30%{opacity:1}100%{transform:scale(3.2);opacity:0}}
+@keyframes leFade{to{opacity:1}}
+/* wave progress */
+.le-wave{position:fixed;left:0;right:0;top:0;height:7px;z-index:120;pointer-events:none}
+.le-wave path{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
+.le-wave .bg{stroke:rgba(17,49,47,.10)}.le-wave .fg{stroke:var(--apri-d)}
+/* live chip */
+.le-chip{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 14px 8px 10px;border:1px solid var(--line2);border-radius:999px;font:500 12.5px/1.3 var(--b);color:var(--ink2);background:rgba(247,248,245,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);max-width:100%}
+.le-chip .sun{width:18px;height:18px;flex:none;border-radius:50%;background:radial-gradient(circle,var(--apri) 0 45%,transparent 46%);position:relative}
+.le-chip .sun::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--apri);opacity:.5;animation:leSun 10s var(--breath) infinite}
+@keyframes leSun{0%,100%{transform:scale(.7);opacity:.2}40%{transform:scale(1.15);opacity:.6}}
+.le-chip b{color:var(--ink);font-weight:600}
+.le-chip .sep{opacity:.35}
+/* cursor halo */
+.le-halo{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:1px solid rgba(168,77,38,.45);pointer-events:none;z-index:9000;mix-blend-mode:multiply;transition:opacity .4s,border-color .3s;opacity:0}
+.le-halo::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--apri-d)}
+.le-halo.on{opacity:1}.le-halo.dark{border-color:rgba(244,230,210,.55);mix-blend-mode:normal}.le-halo.dark::after{background:var(--moon)}
+.le-halo.link{border-color:var(--apri)}
+/* tap ripples */
+.le-rip{position:fixed;width:12px;height:12px;margin:-6px;border-radius:50%;border:1.5px solid var(--sea);pointer-events:none;z-index:8999;animation:leRip 1.6s var(--breath) forwards}
+.le-rip.d{border-color:var(--moon)}
+@keyframes leRip{0%{transform:scale(.4);opacity:.7}100%{transform:scale(9);opacity:0}}
+/* wavy italic underlines */
+h2 em,.fcta em{text-decoration:underline wavy transparent;text-decoration-thickness:1.5px;text-underline-offset:.16em;text-decoration-skip-ink:none;transition:text-decoration-color 1.6s var(--breath)}
+h2.le-on em,.fcta.le-on em{text-decoration-color:color-mix(in srgb,var(--apri) 70%,transparent)}
+/* gull */
+.le-gull{position:absolute;top:9%;left:-60px;width:38px;height:16px;pointer-events:auto;cursor:pointer;z-index:3;opacity:.55}
+.le-gull path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.le-gull.fly{animation:leGull 22s linear forwards}
+.le-gull .w{transform-origin:19px 9px;animation:leFlap 1.1s ease-in-out infinite}
+.le-gull.fast .w{animation-duration:.35s}
+@keyframes leGull{0%{transform:translate(0,0)}25%{transform:translate(28vw,-14px)}50%{transform:translate(55vw,6px)}75%{transform:translate(82vw,-10px)}100%{transform:translate(115vw,4px)}}
+@keyframes leFlap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.35)}}
+/* cairn */
+.le-cairn{display:flex;align-items:flex-end;gap:22px;justify-content:center;padding:10px 0 6px}
+.le-cairn svg{width:150px;height:188px;overflow:visible}
+.le-cairn .pb{transition:transform .9s var(--ease)}
+.le-cairn .pb.drop{animation:leDrop .7s var(--ease)}
+@keyframes leDrop{0%{transform:translateY(-60px);opacity:0}60%{transform:translateY(3px);opacity:1}100%{transform:none}}
+.le-cairn .pile.wob{animation:leWob 1.2s var(--breath)}
+@keyframes leWob{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.5deg)}60%{transform:rotate(1.8deg)}}
+.le-cairn .pile{transform-origin:60px 148px}
+.le-cairn p{font:400 13px/1.5 var(--b);color:var(--dmut);max-width:230px}
+.le-cairn p b{display:block;font:italic 400 24px/1.1 var(--d);color:var(--moon);margin-bottom:6px}
+.le-cairn button{margin-top:10px;font:600 11px var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--dusk);background:var(--apri);border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+/* breathing wordmark */
+.word.le-breathe{transition:letter-spacing 4s var(--breath),-webkit-text-stroke-color 4s;}
+.word.le-breathe.ex{letter-spacing:.02em;-webkit-text-stroke-color:rgba(243,167,116,.85)}
+.word.le-breathe.ex{transition-duration:6s}
+@media(max-width:1020px){.le-chip{order:8}}
+@media(max-width:700px){.le-chip{font-size:12px;gap:8px;margin-top:16px}.le-gull{display:none}.le-cairn svg{width:120px;height:150px}}
+@media(prefers-reduced-motion:reduce){.le-intro{display:none}.le-gull{display:none}.word.le-breathe{transition:none}}
+</style>
 </head>
 <body>
 <title>Long Exhale</title>
@@ -935,5 +1002,105 @@ requestAnimationFrame(tick);
 })();
 </script>
 <script type="module" src="assets/app3d.js"></script>
+<div class="le-intro" id="leIntro" aria-hidden="true" hidden><div class="le-rings"><i></i><i></i><i></i></div><div class="le-orb"></div><p class="le-cap"><span id="leCapW">Breathe in</span><b>Long Exhale</b></p><button class="skipi" type="button" id="leSkip">Skip</button></div>
+<svg class="le-wave" id="leWave" viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><path class="bg" d=""/><path class="fg" d=""/></svg>
+<div class="le-halo" id="leHalo" aria-hidden="true"></div>
+<script id="le-art-js">
+(function(){
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
+const AU=()=>window.__leAU,live=()=>window.__leSound&&window.__leSound.live&&AU()&&AU().ctx;
+function tone(f,dur=.9,vol=.05,type='sine'){if(!live())return;const c=AU().ctx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AU().out);o.start(t);o.stop(t+dur+.05)}
+
+/* 1. intro: one breath in, one breath out */
+const intro=$('#leIntro');let seen=false;try{seen=sessionStorage.getItem('leIntro')}catch(e){}
+if(intro&&!seen&&!RM){intro.hidden=false;intro.classList.add('wait');requestAnimationFrame(()=>requestAnimationFrame(()=>intro.classList.remove('wait')));document.documentElement.style.overflow='hidden';
+ const cw=$('#leCapW');setTimeout(()=>{cw.style.opacity=0;setTimeout(()=>{cw.textContent='and out';cw.style.opacity=1},380)},1450);
+ const done=()=>{if(intro.classList.contains('out'))return;intro.classList.add('out');document.documentElement.style.overflow='';try{sessionStorage.setItem('leIntro','1')}catch(e){};setTimeout(()=>intro.remove(),1000)};
+ setTimeout(done,3300);intro.addEventListener('click',done);$('#leSkip').addEventListener('click',done);
+}else if(intro)intro.remove();
+
+/* 2. wave scroll progress */
+const wave=$('#leWave');
+if(wave){const bg=wave.querySelector('.bg'),fg=wave.querySelector('.fg');let ph=0,L=0;
+ const build=()=>{let d='M0 3.5';for(let x=0;x<=1000;x+=10){d+=` L${x} ${(3.5+Math.sin(x/34+ph)*2.2).toFixed(2)}`}bg.setAttribute('d',d);fg.setAttribute('d',d);try{L=fg.getTotalLength()}catch(e){L=1100}fg.style.strokeDasharray=L};
+ const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight;const k=h>0?Math.min(1,scrollY/h):0;fg.style.strokeDashoffset=L*(1-k)};
+ build();upd();addEventListener('scroll',upd,{passive:true});addEventListener('resize',()=>{build();upd()});
+ if(!RM){let last=0;(function loop(t){if(t-last>80){ph+=.06;build();upd();last=t}requestAnimationFrame(loop)})(0)}
+}
+
+/* 3. live Hove chip: local time, sunset, next class */
+const trust=$('.hero .trust');
+if(trust){const chip=document.createElement('p');chip.className='le-chip';chip.innerHTML='<span class="sun" aria-hidden="true"></span><span id="leChipT">Hove</span>';trust.after(chip);
+ const LAT=50.827,LON=-0.168;
+ function sunTimes(d){const rad=Math.PI/180,J=d/86400000+2440587.5,n=Math.round(J-2451545.0009+LON/360);const Js=2451545.0009-LON/360+n;
+  const M=(357.5291+0.98560028*(Js-2451545))%360,C=1.9148*Math.sin(M*rad)+0.02*Math.sin(2*M*rad)+0.0003*Math.sin(3*M*rad),lam=(M+C+180+102.9372)%360;
+  const Jt=Js+0.0053*Math.sin(M*rad)-0.0069*Math.sin(2*lam*rad),dec=Math.asin(Math.sin(lam*rad)*Math.sin(23.44*rad));
+  const w=Math.acos((Math.sin(-0.833*rad)-Math.sin(LAT*rad)*Math.sin(dec))/(Math.cos(LAT*rad)*Math.cos(dec)))/rad;
+  const toD=j=>new Date((j-2440587.5)*86400000);return{rise:toD(Jt-w/360),set:toD(Jt+w/360)}}
+ const fmt=d=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'}).format(d);
+ function london(d){const p=new Intl.DateTimeFormat('en-GB',{weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23',timeZone:'Europe/London'}).formatToParts(d);const g=k=>p.find(x=>x.type===k).value;return{wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),m:+g('hour')*60+ +g('minute')}}
+ const CL=[[2,1110],[4,1110],[6,540]];// Tue 18:30, Thu 18:30, Sat 09:00
+ function nextClass(now){const L=london(now);let best=null;for(const[wd,m]of CL){let dd=(wd-L.wd+7)%7;if(dd===0&&m<=L.m)dd=7;const mins=dd*1440+m-L.m;if(!best||mins<best.mins)best={wd,m,mins}}return best}
+ function render(){const now=new Date();const st=sunTimes(now);let set=st.set;if(isNaN(set))return;const sm=Math.round((set-now)/60000);
+  const nc=nextClass(now);const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][nc.wd],hh=String(Math.floor(nc.m/60)).padStart(2,'0')+':'+String(nc.m%60).padStart(2,'0');
+  const inT=nc.mins<60?`in ${nc.mins} min`:nc.mins<1440?`in ${Math.round(nc.mins/60)} h`:`${day} ${hh}`;
+  const sunTxt=sm>0&&sm<=60?`<b>golden hour</b> on the seafront`:sm>0?`sunset <b>${fmt(set)}</b>`:`sun down at <b>${fmt(set)}</b>`;
+  $('#leChipT').innerHTML=`Hove <b>${fmt(now)}</b><span class="sep"> · </span>${sunTxt}<span class="sep"> · </span>next class <b>${inT}</b>`}
+ render();setInterval(render,30000);
+}
+
+/* 4. cursor halo that breathes */
+const halo=$('#leHalo');
+if(halo&&FINE&&!RM){let x=-99,y=-99,hx=x,hy=y,shown=false;
+ addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!shown){halo.classList.add('on');shown=true;hx=x;hy=y}
+  const t=e.target;halo.classList.toggle('link',!!t.closest('a,button,label,summary,input,select,[role=button]'));
+  halo.classList.toggle('dark',!!t.closest('#dusk,footer,.film,.pk3 .mid,.nav.dark'))},{passive:true});
+ document.addEventListener('mouseleave',()=>{halo.classList.remove('on');shown=false});
+ (function loop(){hx+=(x-hx)*.18;hy+=(y-hy)*.18;let sc=1;try{const b=window.__leBreath&&window.__leBreath();if(b&&typeof b.v==='number')sc=.75+b.v*.55}catch(e){}
+  halo.style.transform=`translate(${hx}px,${hy}px) scale(${sc.toFixed(3)})`;requestAnimationFrame(loop)})();
+}else if(halo)halo.remove();
+
+/* 5. tap ripples like a still pool */
+if(!RM)addEventListener('pointerdown',e=>{const t=e.target;if(t.closest('a,button,input,select,textarea,label,summary,canvas,.le-cairn,[role=button],#leIntro'))return;
+ const d=!!t.closest('#dusk,footer,.film');for(let i=0;i<2;i++){const r=document.createElement('i');r.className='le-rip'+(d?' d':'');r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';r.style.animationDelay=(i*.22)+'s';document.body.appendChild(r);setTimeout(()=>r.remove(),2200)}
+ tone(d?392:523.25,1.4,.035)},{passive:true});
+
+/* 6. wavy underline draws on italic words as they arrive */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('le-on');io.unobserve(en.target)}}),{threshold:.6});
+$$('h2,.fcta').forEach(h=>{if(h.querySelector('em'))io.observe(h)});
+
+/* 7. a gull over the hero */
+const hero=$('.hero');
+if(hero&&!RM){if(getComputedStyle(hero).position==='static')hero.style.position='relative';
+ const g=document.createElementNS('http://www.w3.org/2000/svg','svg');g.setAttribute('viewBox','0 0 38 16');g.setAttribute('class','le-gull');g.setAttribute('aria-hidden','true');
+ g.innerHTML='<g class="w"><path d="M2 9 Q10 1 19 9 Q28 1 36 9"/></g>';hero.appendChild(g);
+ const fly=()=>{g.classList.remove('fly','fast');void g.getBoundingClientRect();g.style.top=(6+Math.random()*10)+'%';g.classList.add('fly')};
+ setTimeout(fly,seen?2500:5200);g.addEventListener('animationend',e=>{if(e.animationName==='leGull')setTimeout(fly,18000+Math.random()*12000)});
+ g.addEventListener('click',()=>{g.classList.add('fast');tone(1568,.25,.03,'triangle');setTimeout(()=>tone(1318,.3,.03,'triangle'),140);setTimeout(()=>g.classList.remove('fast'),1600)});
+}
+
+/* 8. cairn in the footer: balance a pebble */
+const fcta=$('footer .fcols');
+if(fcta){const box=document.createElement('div');box.className='le-cairn';
+ box.innerHTML='<svg viewBox="0 0 120 150" aria-hidden="true"><g class="pile" id="lePile"></g></svg><div><p><b>Balance one more.</b>Mara ends every session with a still minute. Stack a pebble, take one long breath out.</p><button type="button" id="lePb">Add a pebble</button></div>';
+ fcta.after(box);
+ const pile=$('#lePile'),cols=['#c9b8a3','#a99d8c','#d8d2c4','#8f9a92','#e3cfb8','#b7aa98','#cfd6cf'];
+ const P=[[60,138,34,11],[58,117,27,10],[62,98,22,9],[59,81,18,8],[61,66,14,7],[60,53,11,6],[60,42,8,5]];let n=0;
+ const add=(anim)=>{if(n>=P.length){pile.innerHTML='';n=0}const[cx,cy,rx,ry]=P[n];const e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');e.setAttribute('cx',cx);e.setAttribute('cy',cy);e.setAttribute('rx',rx);e.setAttribute('ry',ry);e.setAttribute('fill',cols[n]);e.setAttribute('class','pb'+(anim?' drop':''));pile.appendChild(e);
+  const h=document.createElementNS('http://www.w3.org/2000/svg','ellipse');h.setAttribute('cx',cx-rx*.3);h.setAttribute('cy',cy-ry*.35);h.setAttribute('rx',rx*.35);h.setAttribute('ry',ry*.25);h.setAttribute('fill','#fff');h.setAttribute('opacity','.18');h.setAttribute('class','pb'+(anim?' drop':''));pile.appendChild(h);n++;
+  if(anim){pile.classList.remove('wob');void pile.getBoundingClientRect();pile.classList.add('wob');tone(220+n*55,.6,.05,'triangle');const b=$('#lePb');b.textContent=n>=P.length?'Start again':'Add a pebble';if(n>=P.length){const t=$('#toast');if(t){t.textContent='Seven stones. Now one long breath out.';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3200)}}}};
+ add(false);add(false);add(false);$('#lePb').addEventListener('click',()=>add(true));
+}
+
+/* 9. footer wordmark breathes: 4 in, 6 out */
+const word=$('footer .word');
+if(word&&!RM){word.classList.add('le-breathe');let inb=true;const step=()=>{word.classList.toggle('ex',inb);setTimeout(step,inb?4000:6000);inb=!inb};
+ const wo=new IntersectionObserver(es=>{if(es[0].isIntersecting){step();wo.disconnect()}});wo.observe(word)}
+
+/* 10. tab title */
+const T0=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'Breathe out… \u{1F30A}':T0});
+})();
+</script>
 </body>
 </html>
