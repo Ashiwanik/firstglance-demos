@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#fdf7f1">
+<script>try{if(!sessionStorage.getItem('paIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pa-intro')}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}.startnote b{color:inherit;font-weight:700}
+#paIntro .ai,#paIntro .ai i{color:#3d2e26}.hpol figcaption,.scr.menu .mt,.mgrid figcaption{color:#3d2e26}
+</style>
+<style id="bb">
+.logo .lw{font:600 25px/1 'Cormorant Garamond',Georgia,serif!important;color:#3d2e26;letter-spacing:.01em}
+.logo .lw small{font:600 8px/1 var(--d)!important;letter-spacing:.28em!important;margin-top:4px}
+.logo .arc{width:42px;height:29px}
+#paIntro .ai{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:500}
+.footer .big,footer .big{font-family:'Cormorant Garamond',Georgia,serif}
+.meet ul.kl{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:12px}
+.meet ul.kl li{display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+.meet ul.kl b{min-width:120px;font-weight:600}
+.meet ul.kl span{color:var(--mut)}
+.meet figure img{object-position:50% 20%}
+.mgrid figcaption{white-space:nowrap}
+</style>
+</head>
+<body>
+<title>Bounce &amp; Boujee · Modern bounce houses, balloons and backdrops in Queensbury, NY</title>
+<meta name="description" content="Luxury modern white bounce houses, balloons, wooden backdrops and the Boujee Bloom Bar for parties around Queensbury and the 518. Bounce houses from $200.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/addons/"}}</script>
+<style>
+/* Layout: a quiet gallery. 12-column editorial grid, left-aligned, very large type, one colour per room; the balloons carry the fun. */
+:root{
+  color-scheme:light;
+  --paper:#fdf7f1; --white:#ffffff; --ink:#2b1216; --mut:#76605c; --line:rgba(43,18,22,.14);
+  --cobalt:#8b6a55; --pink:#c4a585; --navy:#2b211b; --pearl:#fbf3ea; --sky:#e8d8c4; --mint:#8fae86; --sun:#d4b896; --peach:#d9a891; --blue:#4a382c; --gold:#c4a585; --gold2:#eedfcc; --wine:#8b6a55;
+  --d:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif; --s:"Instrument Serif",Georgia,serif;
+  --pad:clamp(84px,12vw,176px); --gut:clamp(16px,5vw,76px); --e:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--d);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+::selection{background:var(--cobalt);color:#fff}
+img,video,canvas{display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:700;letter-spacing:-.045em;line-height:.92;text-wrap:balance}
+h1{font-size:clamp(3.1rem,8.3vw,7.6rem)}
+h2{font-size:clamp(2.5rem,6vw,5.4rem)}
+h1 em,h2 em,.it{font:italic 400 1.04em/1 var(--s);letter-spacing:-.02em;color:var(--cobalt)}
+.wrap{max-width:1360px;margin:0 auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.eyebrow{font:600 11.5px/1 var(--d);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cobalt)}
+.lead{font-size:clamp(1.05rem,1.35vw,1.28rem);line-height:1.5;color:var(--mut);max-width:34em}
+.sample{font:600 9.5px/1 var(--d);letter-spacing:.16em;text-transform:uppercase;opacity:.5;border:1px solid currentColor;border-radius:99px;padding:3px 7px;vertical-align:middle;white-space:nowrap}
+.btn{--bg:var(--ink);--fg:#fff;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;border:0;background:var(--bg);color:var(--fg);font:600 15px/1 var(--d);letter-spacing:-.005em;text-decoration:none;cursor:pointer;transition:transform .5s var(--e),box-shadow .5s var(--e),background .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px -12px rgba(16,18,43,.45)}
+.btn:active{transform:translateY(0)}
+.btn.blue{--bg:var(--cobalt)}.btn.pink{--bg:var(--pink)}.btn.white{--bg:#fff;--fg:var(--ink)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn i{font-style:normal;transition:transform .5s var(--e)}.btn:hover i{transform:translateX(4px)}
+:focus-visible{outline:2.5px solid var(--pink);outline-offset:3px;border-radius:6px}
+.pre{opacity:0;transform:translateY(26px)}
+.rv{transition:opacity .9s var(--e),transform 1.1s var(--e);transition-delay:var(--dl,0s)}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(244,242,236,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:66px}
+.logo{font:700 20px/1 var(--d);letter-spacing:-.04em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo b{width:15px;height:18px;border-radius:50% 50% 50% 50%/46% 46% 54% 54%;background:var(--cobalt);display:inline-block;position:relative}
+.logo b::after{content:"";position:absolute;left:50%;bottom:-3px;width:5px;height:4px;margin-left:-2.5px;background:var(--cobalt);clip-path:polygon(50% 0,100% 100%,0 100%)}
+nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:14px;font-weight:500}
+nav ul a{text-decoration:none;opacity:.72;transition:opacity .3s}nav ul a:hover{opacity:1}
+nav .btn{min-height:42px;padding:0 20px;font-size:14px}
+@media(max-width:860px){nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:clip}
+.hero .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:center;padding-block:clamp(36px,6vw,84px) clamp(44px,6vw,90px)}
+.hero .txt{grid-column:1/8;grid-row:1;position:relative;z-index:2}
+.hero h1{margin:22px 0 26px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero .proof{margin-top:22px;font-size:14px;color:var(--mut);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hero .proof b{color:var(--ink);font-weight:700}
+.stage{grid-column:7/13;grid-row:1;position:relative;aspect-ratio:1/1.06;margin:-4% -8% -4% -10%}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;background:none;outline-offset:-8px}
+canvas.live{background-image:none!important}
+.tag{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .3s;will-change:transform}
+.tag span{position:absolute;left:14px;top:-34px;white-space:nowrap;font:600 11px/1.3 var(--d);letter-spacing:.02em;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);padding:8px 11px;border-radius:10px;box-shadow:0 10px 30px -14px rgba(16,18,43,.4)}
+.tag span small{display:block;font-weight:400;color:var(--mut);font-size:10.5px}
+.tag::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+.tag::after{content:"";position:absolute;left:3px;top:-3px;width:16px;height:1px;background:var(--ink);transform:rotate(-52deg);transform-origin:0 50%}
+.tag.l span{left:auto;right:14px}.tag.l::after{transform:rotate(-128deg)}
+.stage .hint{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;font:600 10.5px/1 var(--d);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.stage .hint button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:none;border:0;border-bottom:1.5px solid var(--pink);padding:6px 0;cursor:pointer;min-height:32px}
+.facts{border-top:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts div{padding:26px 24px 28px 0;font-size:13.5px;color:var(--mut);line-height:1.35}
+.facts div+div{padding-left:24px;border-left:1px solid var(--line)}
+.facts b{display:block;font:700 clamp(1.5rem,2.4vw,2.2rem)/1 var(--d);letter-spacing:-.04em;color:var(--ink);margin-bottom:8px}
+@media(max-width:900px){
+  .hero .wrap{display:block;padding-top:28px}
+  .stage{margin:6px -10% -6% -10%;aspect-ratio:1/.98}
+  .tag span{font-size:10px;padding:6px 9px}
+  .facts .wrap{grid-template-columns:1fr 1fr}.facts div{padding:18px 14px 18px 0}.facts div:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--line)}.facts div:nth-child(4){border-top:1px solid var(--line)}
+}
+
+/* film */
+.film{position:relative;height:290vh;background:#fff}
+.film .fs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#fff}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .knock{position:absolute;inset:-1px;background:#fff;mix-blend-mode:screen;display:grid;place-items:center;will-change:opacity}
+.film .knock span{font:800 min(41vw,62vh)/1 var(--d);letter-spacing:-.07em;color:#000;white-space:nowrap;will-change:transform;transform-origin:50% 50%;padding-bottom:.12em}
+.film .shade{position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(9,12,44,.78));opacity:0}
+.film .fcap{position:absolute;left:0;right:0;bottom:11vh;color:#fff;opacity:0;transform:translateY(30px);transition:opacity .7s,transform 1s var(--e)}
+.film .fcap.on{opacity:1;transform:none}
+.film .fcap h2 em{color:#fff}
+.film .fcap p{margin-top:18px;font-size:clamp(1rem,1.4vw,1.25rem);opacity:.9;max-width:30em}
+.film .hint{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font:600 10.5px/1 var(--d);letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+
+/* pinned gallery */
+.gal{position:relative;height:440vh}
+.gal .gs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:66px}
+.gal .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:max(5.5vh,44px);width:100%}
+.gal .head h2{margin-top:16px;font-size:clamp(2.2rem,4.6vw,4.2rem)}
+.gal .count{font:400 14px/1 var(--d);color:var(--mut);white-space:nowrap}.gal .count b{font:italic 400 52px/1 var(--s);color:var(--ink);margin-right:4px}
+.track{display:flex;gap:3.2vw;padding:0 max(var(--gut),calc((100vw - 1360px)/2 + var(--gut)));will-change:transform}
+.frame{position:relative;flex:none;width:min(34vw,520px)}
+.frame.wide{width:min(52vw,780px)}
+.frame .ph{height:min(47vh,540px);border-radius:14px;overflow:hidden;background:#e5e2d9}
+.frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.4s var(--e)}
+.frame:hover img{transform:scale(1.01)}
+.frame .no{position:absolute;right:-.1em;top:-.5em;font:italic 400 clamp(60px,6.5vw,104px)/1 var(--s);color:transparent;-webkit-text-stroke:1.2px var(--cobalt);z-index:2;pointer-events:none}
+.frame h3{font:700 clamp(1.25rem,1.9vw,1.7rem)/1.1 var(--d);letter-spacing:-.03em;margin:20px 0 6px}
+.frame p{font-size:14.5px;color:var(--mut);max-width:30em}
+.frame.cta{width:min(34vw,480px)}
+.frame.cta .ph{background:var(--cobalt);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:22px;padding:clamp(24px,3vw,44px)}
+.frame.cta .ph strong{font:700 clamp(2rem,3.6vw,3.4rem)/.95 var(--d);letter-spacing:-.045em}.frame.cta .ph strong i{font:italic 400 1.04em var(--s)}
+.sbar{height:1.5px;background:var(--line);margin-top:3.5vh}.sbar i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+.gal .note{margin-top:14px;font-size:12px;color:var(--mut)}.gal .gs>.wrap{width:100%}
+@media(max-width:900px){
+  .gal{height:auto}.gal .gs{position:relative;height:auto;padding:var(--pad) 0;display:block}
+  .track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-top:44px;padding-bottom:12px;gap:16px;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
+  .frame,.frame.wide,.frame.cta{width:80vw;scroll-snap-align:center}.frame .ph{height:56vh;max-height:460px}
+  .frame .no{right:.05em;top:-.5em}.sbar{display:none}.gal .count{display:none}
+}
+
+/* builder */
+.build{background:var(--cobalt);color:#fff;padding:var(--pad) 0;position:relative;overflow:clip}
+.build h2 em,.build .it{color:#fff}
+.build .eyebrow{color:rgba(255,255,255,.75)}.build .eyebrow::before{background:#fff}
+.build .lead{color:rgba(255,255,255,.82)}
+.build .top{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.build .top>div{grid-column:1/8}.build .top h2{margin-top:18px}.build .top .lead{grid-column:8/13;padding-bottom:.6em}
+.bgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:clamp(30px,5vw,70px);align-items:stretch}
+.bstage{grid-column:1/9;position:relative;min-height:min(70vh,640px);border-radius:22px;background:radial-gradient(120% 90% at 50% 100%,rgba(255,255,255,.2),rgba(255,255,255,0) 60%),rgba(9,12,44,.16);overflow:hidden}
+.bstage canvas{position:absolute;inset:0;width:100%;height:100%;background:none}
+.bstage .meta{position:absolute;left:22px;bottom:18px;font:600 11px/1.5 var(--d);letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
+.bstage .meta b{display:block;font:700 30px/1 var(--d);letter-spacing:-.04em;text-transform:none}
+.bstage .rot{position:absolute;right:22px;bottom:20px;font:600 10.5px/1 var(--d);letter-spacing:.2em;text-transform:uppercase;opacity:.7;pointer-events:none}
+.panel{grid-column:9/13;display:flex;flex-direction:column;gap:26px}
+.panel fieldset{border:0;margin:0;padding:0;min-width:0}
+.panel legend,.panel .lab{font:600 11px/1 var(--d);letter-spacing:.18em;text-transform:uppercase;opacity:.75;padding:0;margin-bottom:12px;display:flex;justify-content:space-between;width:100%}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.seg span{display:flex;flex-direction:column;align-items:center;gap:8px;padding:13px 4px 11px;border-radius:12px;font:600 12px/1 var(--d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);transition:background .3s,color .3s}
+.seg svg{width:30px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.seg input:checked+span{background:#fff;color:var(--cobalt);box-shadow:none}
+.seg input:focus-visible+span{outline:2.5px solid var(--pink);outline-offset:2px}
+.pals{display:flex;flex-wrap:wrap;gap:8px}
+.pals label{position:relative;cursor:pointer}
+.pals input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pals span{display:flex;align-items:center;gap:9px;padding:8px 14px 8px 9px;border-radius:99px;font:600 12.5px/1 var(--d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);min-height:44px;transition:background .3s,color .3s}
+.pals span i{display:flex}.pals span i b{width:19px;height:19px;border-radius:50%;margin-left:-7px;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}.pals span i b:first-child{margin-left:0}
+.pals input:checked+span{background:#fff;color:var(--ink);box-shadow:none}
+.pals input:focus-visible+span{outline:2.5px solid var(--pink);outline-offset:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,255,255,.4)}
+input[type=range]::-moz-range-track{height:2px;background:rgba(255,255,255,.4)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;margin-top:-12px;box-shadow:0 4px 14px rgba(9,12,44,.35);border:0}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 4px 14px rgba(9,12,44,.35)}
+.lab output{font:700 13px/1 var(--d);letter-spacing:0;opacity:1}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 14px/1.2 var(--d);min-height:44px;cursor:pointer}
+.tog small{display:block;font-weight:400;opacity:.75;font-size:12.5px;margin-top:3px}
+.tog input{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:99px;background:rgba(255,255,255,.28);position:relative;cursor:pointer;flex:none;transition:background .3s;margin:0}
+.tog input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .4s var(--e)}
+.tog input:checked{background:var(--pink)}.tog input:checked::after{transform:translateX(18px)}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(255,255,255,.3);margin-top:auto}
+.read div{padding:16px 0 4px;font:600 10.5px/1 var(--d);letter-spacing:.16em;text-transform:uppercase}
+.read div span{opacity:.75}
+.read b{display:block;font:700 clamp(1.6rem,2.4vw,2.2rem)/1 var(--d);letter-spacing:-.04em;margin-top:9px;text-transform:none;font-variant-numeric:tabular-nums}
+.quote{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;border-top:1px solid rgba(255,255,255,.3);padding-top:18px}
+.quote div{font:600 10.5px/1 var(--d);letter-spacing:.16em;text-transform:uppercase}.quote div span{opacity:.75}
+.quote b{display:block;font:700 clamp(2.8rem,4.6vw,4.2rem)/.9 var(--d);letter-spacing:-.05em;margin-top:10px;font-variant-numeric:tabular-nums;text-transform:none}
+.panel .fine{font-size:12px;opacity:.72;line-height:1.45}
+.link{background:none;border:0;color:inherit;font:600 12px/1 var(--d);letter-spacing:.04em;border-bottom:1px solid currentColor;padding:8px 0;cursor:pointer;min-height:36px}
+@media(max-width:1020px){.build .top>div,.build .top .lead{grid-column:1/-1}.bstage{grid-column:1/-1;min-height:58vh}.panel{grid-column:1/-1}}
+@media(max-width:900px){.bstage{position:sticky;top:calc(66px + env(safe-area-inset-top,0px));z-index:3;min-height:0;height:44vh;border-radius:16px;box-shadow:0 20px 40px -20px rgba(9,12,44,.6);background-color:#1f3ee6}.bstage .rot{display:none}.bstage .meta b{font-size:22px}}
+
+/* night */
+.night{background:var(--navy);color:#fff;position:relative;overflow:clip;padding:var(--pad) 0}
+.night canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.55) 45%,#000 75%);mask-image:linear-gradient(90deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.55) 45%,#000 75%);background:none}
+.night .wrap{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center}
+.night .eyebrow{color:rgba(255,255,255,.7)}.night .eyebrow::before{background:var(--pink)}
+.night h2 em{color:var(--pink)}
+.night .col{grid-column:1/8}
+.night .lead{color:rgba(255,255,255,.76);margin-top:26px}
+.night figure{grid-column:9/13;margin:0;position:relative}
+.night figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:0 40px 80px -30px #000}
+.night figcaption{font-size:12px;opacity:.6;margin-top:10px}
+.steps{list-style:none;margin:clamp(40px,6vw,80px) 0 0;padding:0;border-top:1px solid rgba(255,255,255,.2)}
+.steps li{display:grid;grid-template-columns:88px 1fr;gap:10px 20px;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.2);align-items:baseline}
+.steps .n{font:italic 400 44px/1 var(--s);color:var(--pink)}
+.steps h3{font:700 clamp(1.25rem,1.9vw,1.6rem)/1.1 var(--d);letter-spacing:-.03em}
+.steps p{grid-column:2;color:rgba(255,255,255,.72);font-size:15px;max-width:34em}
+.steps small{display:inline-block;margin-left:10px;font:600 10.5px/1 var(--d);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+@media(max-width:900px){.night .col{grid-column:1/-1}.night figure{grid-column:1/-1;max-width:420px}.steps li{grid-template-columns:54px 1fr}.steps .n{font-size:34px}}
+
+/* packages */
+.packs{padding:var(--pad) 0}
+.packs .top{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;margin-bottom:clamp(36px,5vw,72px)}
+.packs .top>div{grid-column:1/8}.packs .top h2{margin-top:18px}.packs .top .lead{grid-column:8/13;padding-bottom:.6em}
+.pgrid{display:grid;grid-template-columns:1fr 1.12fr 1fr;border-top:1px solid var(--ink);align-items:stretch}
+.pk{padding:34px clamp(18px,2.4vw,36px) 36px;display:flex;flex-direction:column;gap:18px;border-bottom:1px solid var(--line)}
+.pk:first-child{padding-left:0}.pk:last-child{padding-right:0}
+.pk .k{font:600 11px/1 var(--d);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.pk h3{font:700 clamp(1.6rem,2.4vw,2.2rem)/1 var(--d);letter-spacing:-.04em}
+.pk .pr{font:700 clamp(3rem,5.4vw,5rem)/.9 var(--d);letter-spacing:-.055em;font-variant-numeric:tabular-nums}.pk .pr small{font:400 14px/1 var(--d);letter-spacing:0;color:var(--mut);margin-right:8px;vertical-align:.9em}
+.pk ul{list-style:none;margin:0;padding:0;font-size:14.5px;display:grid;gap:9px;color:var(--mut)}
+.pk li{padding-left:18px;position:relative}.pk li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1.5px;background:currentColor}
+.pk .btn{margin-top:auto;align-self:flex-start}
+.pk.mid{background:var(--cobalt);color:#fff;border-radius:18px;margin:-22px 0 -1px;padding-top:56px;border:0;box-shadow:0 40px 70px -40px rgba(35,70,255,.7)}
+.pk.mid .k,.pk.mid ul,.pk.mid .pr small{color:rgba(255,255,255,.8)}
+.pk.mid .k b{background:#fff;color:var(--cobalt);padding:5px 9px;border-radius:99px;font-size:10px;letter-spacing:.14em}
+.packs .fine{margin-top:22px;font-size:13px;color:var(--mut)}
+@media(max-width:900px){.packs .top>div,.packs .top .lead{grid-column:1/-1}.pgrid{grid-template-columns:1fr}.pk,.pk:first-child,.pk:last-child{padding:30px 0}.pk.mid{margin:8px 0;padding:34px 24px}}
+
+/* reviews */
+.rev{padding:0 0 var(--pad)}
+.rev .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center}
+.rev figure{grid-column:1/6;margin:0}
+.rev figure img{width:100%;aspect-ratio:1/1.08;object-fit:cover;border-radius:14px}
+.rev .qs{grid-column:7/13}
+.rev blockquote{margin:22px 0 0;font:italic 400 clamp(1.9rem,3.5vw,3.2rem)/1.08 var(--s);letter-spacing:-.015em}
+.rev cite{display:block;margin-top:20px;font:500 14px/1.4 var(--d);font-style:normal;color:var(--mut)}
+.rev .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.rev .two p{font-size:15px}.rev .two cite{margin-top:10px;font-size:13px}
+@media(max-width:900px){.rev figure,.rev .qs{grid-column:1/-1}.rev figure{max-width:440px}.rev .two{grid-template-columns:1fr}}
+
+/* booking */
+.book{background:#fff;padding:var(--pad) 0}
+.book .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.book .side{grid-column:1/6}
+.book .side h2{margin:18px 0 26px}
+.book .assure{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line)}
+.book .assure li{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--mut)}
+.book .assure b{font:700 15px/1.4 var(--d);color:var(--ink)}
+.flow{grid-column:7/13;background:var(--paper);border-radius:22px;padding:clamp(22px,3vw,40px);align-self:start}
+.prog{display:flex;gap:8px;margin-bottom:28px}
+.prog li{flex:1;list-style:none;font:600 10.5px/1 var(--d);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);padding-top:12px;border-top:2px solid var(--line);transition:border-color .5s,color .5s}
+.prog li.on{border-color:var(--cobalt);color:var(--ink)}
+.prog{padding:0;margin-top:0}
+.flow h3{font:700 clamp(1.5rem,2.3vw,2rem)/1.05 var(--d);letter-spacing:-.04em;margin-bottom:22px}
+.flow label.f,.flow .f{display:block;font:600 11px/1 var(--d);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:20px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:99px;font:600 13.5px/1 var(--d);box-shadow:inset 0 0 0 1px var(--line);background:#fff;transition:background .25s,color .25s}
+.chips input:checked+span{background:var(--ink);color:#fff;box-shadow:none}
+.chips input:focus-visible+span{outline:2.5px solid var(--pink);outline-offset:2px}
+.chips input:disabled+span{opacity:.32;text-decoration:line-through;cursor:not-allowed}
+.in{width:100%;min-height:50px;border:0;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);padding:0 16px;font:500 16px/1 var(--d);color:var(--ink)}
+.in:focus{outline:2px solid var(--cobalt);outline-offset:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pc{display:flex;gap:8px}.pc .in{flex:1;text-transform:uppercase}
+.msg{font-size:13.5px;margin-top:10px;min-height:1.4em;color:var(--mut)}.msg.ok{color:#17753f}.msg.err{color:#b08f77}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .dow{font:600 10px/1 var(--d);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:center;padding:4px 0}
+.cal button{aspect-ratio:1;min-height:40px;border:0;border-radius:10px;background:#fff;font:600 14px/1 var(--d);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.cal button small{display:block;font:500 8.5px/1 var(--d);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-top:3px}
+.cal button:hover:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--cobalt)}
+.cal button:disabled{background:transparent;color:rgba(16,18,43,.28);text-decoration:line-through;cursor:not-allowed}
+.cal button[aria-pressed=true]{background:var(--cobalt);color:#fff}.cal button[aria-pressed=true] small{color:#fff}
+.sum{background:#fff;border-radius:14px;padding:6px 18px;margin-bottom:6px}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.sum div:last-child{border:0;font-weight:700;font-size:17px}.sum span{color:var(--mut)}.sum div:last-child span{color:var(--ink)}
+.sum b{font-weight:600;text-align:right}
+.nav2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}
+.done{text-align:left}
+.done .demo{display:inline-block;font:600 10.5px/1 var(--d);letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:#fff;padding:7px 11px;border-radius:99px;margin-bottom:18px}
+.done p{color:var(--mut);margin-bottom:18px}
+@media(max-width:900px){.book .side,.flow{grid-column:1/-1}.flow{margin-top:20px}.book .assure li{grid-template-columns:80px 1fr}}
+
+/* faq */
+.faq{padding:var(--pad) 0}
+.faq .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.faq .side{grid-column:1/6}.faq .side h2{margin-top:18px}
+.faq .list{grid-column:6/13;border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font:600 clamp(1.05rem,1.5vw,1.3rem)/1.25 var(--d);letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--ink),var(--ink)) center/100% 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 100% no-repeat;transition:transform .5s var(--e)}
+.faq details[open] summary::after{transform:rotate(135deg)}
+.faq details p{padding:0 40px 26px 0;color:var(--mut);max-width:40em}
+@media(max-width:900px){.faq .side,.faq .list{grid-column:1/-1}}
+
+/* end + footer */
+.end{background:var(--pink);color:var(--ink);padding:clamp(70px,10vw,150px) 0;overflow:clip}
+.end h2{font-size:clamp(3rem,9vw,8.6rem)}.end h2 em{color:#fff}
+.end .eyebrow{color:var(--ink)}.end .eyebrow::before{background:var(--ink)}
+.end .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-top:34px}
+.end p{max-width:28em;font-size:1.1rem}
+footer{background:var(--navy);color:#fff;padding:clamp(54px,7vw,100px) 0 calc(30px + env(safe-area-inset-bottom,0px));overflow:clip}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;font-size:14.5px;color:rgba(255,255,255,.72)}
+.fgrid h4{font:600 11px/1 var(--d);letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:0 0 14px}
+.fgrid p+p{margin-top:6px}
+.handle{user-select:all;color:#fff;font-weight:600}
+.big{font:800 clamp(84px,21.5vw,340px)/.8 var(--d);letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1.3px rgba(255,255,255,.62);white-space:nowrap;margin:clamp(40px,7vw,90px) 0 -.02em -.04em;user-select:none}
+.big i{font:italic 400 1em var(--s);letter-spacing:-.03em}
+.legal{border-top:1px solid rgba(255,255,255,.16);padding-top:20px;margin-top:20px;font-size:12px;color:rgba(255,255,255,.5);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}}
+
+/* mobile bar */
+.mbar{display:none}
+@media(max-width:900px){.mbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transform:translateY(110%);transition:transform .6s var(--e)}.mbar.on{transform:none}.mbar div{font:700 16px/1.15 var(--d);letter-spacing:-.02em}.mbar small{display:block;font:400 12px/1.2 var(--d);color:var(--mut);letter-spacing:0;margin-top:2px}.mbar .btn{min-height:46px;padding:0 20px}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .film{height:auto}.film .fs{position:relative;height:auto;min-height:70vh}.film .knock,.film .hint{display:none}.film .shade{opacity:1!important}.film .fcap{opacity:1;transform:none;position:relative;bottom:auto;padding:38vh 0 8vh}
+  .gal{height:auto}.gal .gs{position:relative;height:auto;padding:var(--pad) 0}.track{overflow-x:auto;transform:none!important;padding-top:50px;padding-bottom:12px}
+  .rv,.btn,.frame img{transition:none}.pre{opacity:1;transform:none}
+}
+</style>
+
+<div id="paIntro" aria-hidden="true"><svg viewBox="0 0 100 126"><defs><radialGradient id="paShI" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient></defs><path d="M50 4C24 4 8 26 8 50c0 27 21 49 37 55l-3 6c-1 2 0 3 2 3h12c2 0 3-1 2-3l-3-6c16-6 37-28 37-55C92 26 76 4 50 4z" fill="currentColor"/><path d="M50 4C24 4 8 26 8 50c0 27 21 49 37 55l-3 6c-1 2 0 3 2 3h12c2 0 3-1 2-3l-3-6c16-6 37-28 37-55C92 26 76 4 50 4z" fill="url(#paShI)"/><ellipse cx="31" cy="30" rx="8" ry="15" fill="#fff" opacity=".6" transform="rotate(-28 31 30)"/><ellipse cx="44" cy="17" rx="3" ry="2.4" fill="#fff" opacity=".8"/><path d="M50 124c-6 7 7 10 0 18s6 10 0 18" stroke="#10122b" stroke-opacity=".5" stroke-width="1.3" fill="none"/></svg><p class="ai">Bounce <i>&amp;</i> Boujee</p><small>Elevated details · effortless celebrations</small></div>
+<div class="gv" id="gv"><a href="#faq"><span class="gift" aria-hidden="true">🎈</span><span><b>Insured</b> and ready to party · every unit cleaned and sanitized after each use · <b>free delivery</b> within 15 miles of Queensbury</span><i>Good to know →</i></a></div>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Bounce and Boujee, home"><svg class="arc" viewBox="0 0 44 30" aria-hidden="true"><defs><linearGradient id="bbS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6ece0"/><stop offset=".55" stop-color="#d9c3ab"/><stop offset="1" stop-color="#a68a72"/></linearGradient></defs><g fill="url(#bbS)" stroke="#8b6a55" stroke-width=".8"><rect x="7" y="11" width="30" height="16" rx="3"/><rect x="5" y="6" width="5" height="21" rx="2"/><rect x="34" y="6" width="5" height="21" rx="2"/><path d="M5 6.5 7.5 1 10 6.5zM34 6.5 36.5 1 39 6.5z"/></g><path d="M11 15h22M11 19h22" stroke="#fff" stroke-width="1.2" opacity=".8"/><circle cx="4" cy="24" r="3.4" fill="#e3cdb5"/><circle cx="40.5" cy="25" r="3" fill="#c4a585"/><circle cx="7.5" cy="27" r="2.4" fill="#f6ece0" stroke="#d9c3ab" stroke-width=".6"/></svg><span class="lw">Bounce &amp; Boujee<small>modern bounce houses · NY</small></span></a>
+  <ul><li><a href="#work">Rentals</a></li><li><a href="#build">Build your party</a></li><li><a href="#packs">Bounce houses</a></li><li><a href="#walls">Backdrops</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <div class="navr"><a class="btn blue" href="#book">Book a date</a></div>
+</div></nav>
+
+<main id="top">
+<header class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <div class="eyebrow">Modern bounce houses &amp; event rentals · Queensbury, NY</div>
+      <h1>Elevated details.<br>Effortless <em>celebrations.</em></h1>
+      <p class="lead">Luxury white bounce houses, balloons, wooden backdrops and the Boujee Bloom Bar for birthdays, baby showers, weddings and family reunions around the 518. A woman-owned business run by Kayla, a mom of two and a nurse. Bounce houses from $200.</p>
+      <div class="cta"><a class="btn blue" href="#build">Build your party <i>→</i></a><a class="btn ghost" href="#work">See the rentals</a></div>
+      <p class="proof"><a class="ph" href="https://ig.me/m/bounceandboujee.ny" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><span>Message Kayla</span> <b>@bounceandboujee.ny</b></a></p>
+    </div>
+    <div class="stage">
+      <canvas id="hero3d" tabindex="0" role="img" aria-label="A cluster of glossy 3D balloons in cream, sand and taupe. Drag to spin it, click a balloon to pop it."></canvas>
+      <div class="tag" data-tag><span>Fully insured<small>and ready to party</small></span></div>
+      <div class="tag l" data-tag><span>Sanitized<small>after every single use</small></span></div>
+      <div class="tag" data-tag><span>Free delivery<small>within 15 miles of Queensbury</small></span></div>
+      <figure class="hpol" aria-hidden="true"><img src="https://static.wixstatic.com/media/bc4fae_6e055a7d6bfa4b93acb6951145f7d05b~mv2.jpg/v1/fill/w_600,h_600,al_c,q_85,enc_auto/mini2.jpg" alt=""><figcaption>Mini White</figcaption></figure><figure class="hpol h2" aria-hidden="true"><img src="https://static.wixstatic.com/media/bc4fae_8286ef0949144d2e9f7b8dc8db26380c~mv2.jpg/v1/fill/w_600,h_600,al_c,q_85,enc_auto/mac.jpg" alt=""><figcaption>Mac White</figcaption></figure>
+<div class="hint"><span>Drag to spin</span><button type="button" id="popbtn">Pop one</button><span id="pops" aria-live="polite">0 popped</span></div>
+    </div>
+  </div>
+  <div class="facts"><div class="wrap"> <div><b>From $200</b><span>4-hour bounce house rental</span></div> <div><b>8, 10 &amp; 13 ft</b><span>From toddlers to grown-ups</span></div> <div><b>Indoor or outdoor</b><span>Grass, turf, concrete or indoors</span></div> <div><b>The 518</b><span>Based in Queensbury, NY</span></div> </div></div>
+</header>
+
+<section class="film" id="film" aria-label="Film"><div class="fs">
+  <video id="filmv" muted loop playsinline preload="none" poster="https://static.wixstatic.com/media/bc4fae_4cf2c6773e4c4146890a33419908c400~mv2.jpg/v1/fill/w_1800,h_1100,al_c,q_85,enc_auto/home.jpg" aria-label="A white Bounce and Boujee bounce house dressed with cream, sand and white balloons and pampas, set up on a lawn"></video>
+  <div class="shade" id="fshade"></div>
+  <div class="knock" id="knock" aria-hidden="true"><span id="kw">b<span id="ko">o</span>ujee.</span></div>
+  <div class="hint" id="fhint" aria-hidden="true">Scroll</div>
+  <div class="fcap" id="fcap"><div class="wrap"><h2>Not your average <em>bounce house.</em></h2><p>Soft white, modern shapes and balloons to match. It looks beautiful in every photo, and the kids never want to get out.</p></div></div>
+</div></section>
+
+<section class="gal" id="work" aria-label="Recent installs"><div class="gs">
+  <div class="wrap head"><div><div class="eyebrow">What we rent</div><h2>Five ways to <em>wow your guests.</em></h2></div><div class="count" aria-hidden="true"><b id="gn">01</b>/ 06</div></div>
+  <div class="track" id="track" tabindex="0" aria-label="Gallery, scroll sideways">
+ <article class="frame wide"><span class="no" aria-hidden="true">01</span><div class="ph"><img src="https://static.wixstatic.com/media/bc4fae_42cfe8a72984453b9695fa1e8fc4b740~mv2.jpg/v1/fill/w_1400,h_933,al_c,q_85,enc_auto/mini.jpg" alt="A white bounce house with turrets, framed by a garland of cream, sand and white balloons with pampas grass" width="1400" height="933" loading="lazy" decoding="async"></div><h3>The Mini White</h3><p>8 ft, for ages 1 to 4, dressed in a neutral balloon garland. From $200.</p></article>
+ <article class="frame"><span class="no" aria-hidden="true">02</span><div class="ph"><img src="https://static.wixstatic.com/media/bc4fae_8286ef0949144d2e9f7b8dc8db26380c~mv2.jpg/v1/fill/w_1200,h_1440,al_c,q_85,enc_auto/mac.jpg" alt="A large white bounce house with a rainbow balloon garland and silver starbursts across the top" width="1200" height="1440" loading="lazy" decoding="async"></div><h3>The Mac White</h3><p>13 ft and fun for all ages. Here with a rainbow garland on top.</p></article>
+ <article class="frame wide"><span class="no" aria-hidden="true">03</span><div class="ph"><img src="https://static.wixstatic.com/media/bc4fae_921824cdb73c4c409d322078d0230688~mv2.jpg/v1/fill/w_1400,h_933,al_c,q_85,enc_auto/arch.jpg" alt="Two dark green wooden arch backdrops with black, gold and silver balloons and black starbursts" width="1400" height="933" loading="lazy" decoding="async"></div><h3>Wooden arch backdrops</h3><p>4, 5 or 6 ft arches. Custom shapes and sizes on request.</p></article>
+ <article class="frame"><span class="no" aria-hidden="true">04</span><div class="ph"><img src="https://static.wixstatic.com/media/bc4fae_f5d2862936ae4f67813e937a03623a24~mv2.jpg/v1/fill/w_1200,h_1440,al_t,q_85,enc_auto/champ.jpg" alt="A white wooden champagne wall reading Cheers to fifty years, with rows of filled champagne flutes" width="1200" height="1440" loading="lazy" decoding="async"></div><h3>The champagne wall</h3><p>4 ft wide by 7 ft tall, with your own wording. $150.</p></article>
+ <article class="frame"><span class="no" aria-hidden="true">05</span><div class="ph"><img src="https://static.wixstatic.com/media/bc4fae_00b781df7ce7438487a11f356829e7f4~mv2.jpg/v1/fill/w_1200,h_1440,al_t,q_85,enc_auto/bloom.jpg" alt="A white arch reading Boujee Bloom Bar above buckets of dahlias, zinnias and garden flowers" width="1200" height="1440" loading="lazy" decoding="async"></div><h3>The Boujee Bloom Bar</h3><p>Guests build their own bouquet from 12 buckets of flowers. $200.</p></article>
+ <article class="frame cta"><span class="no" aria-hidden="true">06</span><div class="ph"><strong>Yours <i>next?</i></strong><a class="btn white" href="#build">Build your party <i>→</i></a></div><h3>Your party</h3><p>Pick a bounce house and balloon colors. The price updates as you go.</p></article>
+ </div>
+ <div class="wrap"><div class="sbar"><i id="gbar"></i></div><p class="note">All photos by Bounce &amp; Boujee.</p></div>
+</div></section>
+
+<section class="tent meet" id="about" aria-label="Meet Kayla"><div class="wrap"><figure><img src="https://static.wixstatic.com/media/bc4fae_7f42abf31f924fefa1b3854af28b201d~mv2.jpeg/v1/fill/w_900,h_1200,al_t,q_85,enc_auto/kayla.jpg" alt="Kayla, owner of Bounce and Boujee, smiling beside a bouquet of champagne, black and white balloons" loading="lazy"></figure><div><div class="eyebrow">Meet the owner</div><h2>Hello, <em>I am Kayla!</em></h2><p class="lead">A mom of two, a wife and a nurse with a passion for parties, kids and elegance. I started Bounce &amp; Boujee to bring something softer and more beautiful to backyard celebrations around the 518.</p><ul class="kl"><li><b>Woman owned</b><span>A small local business</span></li><li><b>Nurse-clean</b><span>Every unit sanitized after each use</span></li><li><b>Insured</b><span>So you can just enjoy the day</span></li></ul><a class="btn ghost" href="https://www.instagram.com/bounceandboujee.ny/" target="_blank" rel="noopener">Follow along on Instagram <i>→</i></a></div></div></section>
+<section class="build" id="build">
+  <div class="wrap">
+    <div class="top"><div><div class="eyebrow">The fun part</div><h2>Build your <em>party.</em></h2></div><p class="lead">Pick a bounce house, a balloon style and a color story. We draw the balloons to scale and show the rental price as you go.</p></div>
+    <div class="bgrid">
+      <div class="bstage">
+        <canvas id="build3d" tabindex="0" role="img" aria-label="3D preview of your balloon garland, sized to the bounce house. Drag to turn it."></canvas>
+        <div class="meta"><b id="bsize">8 ft</b><span id="bshape">Mini White</span> · figure is 5 ft 7</div>
+        <div class="rot" aria-hidden="true">Drag to turn</div>
+      </div>
+      <form class="panel" id="bform" onsubmit="return false">
+        <fieldset><legend>Balloon style</legend><div class="seg">
+          <label><input type="radio" name="shape" id="sh-arch" value="arch" checked><span><svg viewBox="0 0 30 24"><path d="M4 22V14a11 11 0 0 1 22 0v8"/></svg>Garland arch</span></label>
+          <label><input type="radio" name="shape" id="sh-column" value="column"><span><svg viewBox="0 0 30 24"><path d="M15 22V8"/><circle cx="15" cy="5" r="3"/></svg>Columns</span></label>
+          <label><input type="radio" name="shape" id="sh-cloud" value="cloud"><span><svg viewBox="0 0 30 24"><path d="M5 9c1-4 6-5 8-2 2-4 9-3 9 2 4 0 4 5 0 5H7c-4 0-5-4-2-5z"/></svg>Cloud</span></label>
+          <label><input type="radio" name="shape" id="sh-wall" value="wall"><span><svg viewBox="0 0 30 24"><rect x="3" y="6" width="11" height="15" rx="5"/><rect x="16" y="9" width="11" height="12" rx="5"/></svg>Backdrop</span></label>
+        </div></fieldset>
+        <fieldset><legend>Color story</legend><div class="pals" id="pals"></div></fieldset>
+        <div><label class="lab" for="bsz"><span id="bszl">Bounce house</span><output id="bszo" for="bsz">Mini · 8 ft</output></label><input type="range" id="bsz" min="0" max="2" step="1" value="0" aria-valuetext="Mini White, 8 ft"></div>
+        <label class="tog" for="bch"><span>Full day rental<small>Drop off from 8 am, pick up by 8 pm, +$100</small></span><input type="checkbox" id="bch"></label>
+        <div class="read"><div><span>Balloons</span><b id="bcount">0</b></div><div><span>Ages</span><b id="btime">1 to 4</b></div></div>
+        <div class="quote"><div><span>Bounce house</span><b id="bquote">$0</b></div><a class="btn white" href="#book" id="bbook">Book this date <i>→</i></a></div>
+        <p class="fine"><span>Price shown is the bounce house rental. Balloons are quoted separately. Tax applies, $50 per extra hour, and delivery is free within 15 miles.</span> <button type="button" class="link" id="bshuf">Reshuffle balloons</button></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="night" id="night">
+  <canvas id="night3d" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="col">
+      <div class="eyebrow">How it works</div>
+      <h2 style="margin-top:18px">Three steps to <em>party time.</em></h2>
+      <p class="lead">Booking takes a couple of minutes. Kayla handles the delivery, setup and pickup.</p> <ol class="steps"> <li><span class="n">01</span><h3>Send your request <small>reply within 72 hours</small></h3><p>Your date, address and what you would like. Kayla gets back to you with the exact total.</p></li> <li><span class="n">02</span><h3>Hold your date <small>$50 deposit</small></h3><p>A non-refundable $50 deposit secures the rental. The rest is due one week before your event.</p></li> <li><span class="n">03</span><h3>We deliver and set up <small>you enjoy the party</small></h3><p>Flat ground and an outlet within 100 feet is all we need. Lead cords and stakes come with us.</p></li> </ol>
+    </div>
+    <figure><img src="https://static.wixstatic.com/media/bc4fae_6185adacd1874af3beba2fad2916cffd~mv2.png/v1/fill/w_900,h_1125,al_c,q_85,enc_auto/midi.png" alt="A white bounce house on a lawn beside a Bounce and Boujee rules sign and a wicker basket" loading="lazy" decoding="async"><figcaption>Midi White · set up and ready</figcaption></figure>
+  </div>
+</section>
+
+<section class="packs" id="packs">
+  <div class="wrap">
+    <div class="top"><div><div class="eyebrow">Bounce houses</div><h2>Three sizes of <em>fun.</em></h2></div><p class="lead">Every rental is 4 hours, indoor or outdoor, with delivery, setup and pickup. Full day rates run from 8 am to 8 pm.</p></div>
+    <div class="pgrid">
+ <div class="pk"><div class="k"><span>Little ones</span></div><h3>Mini White</h3><div class="pr"><small>4 hours</small>$200</div><ul><li>8 ft x 8 ft, needs 10 x 10 x 9 ft of space</li><li>Ages 1 to 4</li><li>Indoor and outdoor</li><li>Full day $300</li></ul><a class="btn ghost" href="#build" data-shape="arch" data-size="0">Choose the Mini</a></div>
+ <div class="pk mid"><div class="k"><span>Birthdays</span><b>Most versatile</b></div><h3>Midi White</h3><div class="pr"><small>4 hours</small>$250</div><ul><li>10 ft x 10 ft, needs 12 x 12 x 11 ft of space</li><li>Ages 1 to 12</li><li>Indoor and outdoor</li><li>Full day $350</li></ul><a class="btn white" href="#build" data-shape="arch" data-size="1">Choose the Midi <i>→</i></a></div>
+ <div class="pk"><div class="k"><span>Everyone</span></div><h3>Mac White</h3><div class="pr"><small>4 hours</small>$300</div><ul><li>13 ft x 13 ft, needs 15 x 15 x 13 ft of space</li><li>Fun for all ages</li><li>Indoor and outdoor</li><li>Full day $400</li></ul><a class="btn ghost" href="#build" data-shape="arch" data-size="2">Choose the Mac</a></div>
+ </div>
+ <p class="fine">$50 per additional hour. Tax applies. Balloons are not included in bounce house pricing. Delivery is free up to 15 miles, then $25 (15 to 20 miles), $50 (20 to 30) or $75 (30 to 40), round trip.</p>
+  </div>
+</section>
+
+<section class="minis" id="walls" aria-label="Backdrops and party rentals"><div class="wrap">
+ <div class="mtxt"><div class="eyebrow">Backdrops &amp; party rentals</div><h2>You bring the vision. <em>We bring the statement pieces.</em></h2><p class="lead">Wooden arch backdrops from $50, plus champagne, shelf and candy walls at $150 each. Add the Peacock Chair, designed for the guest of honor, for $50.</p><a class="btn blue" href="#book">Ask about a wall <i>→</i></a></div>
+ <div class="mgrid">
+  <figure class="m1"><img src="https://static.wixstatic.com/media/bc4fae_921824cdb73c4c409d322078d0230688~mv2.jpg/v1/fill/w_900,h_700,al_c,q_85,enc_auto/arch.jpg" alt="Two green wooden arches with black, gold and silver balloons" loading="lazy"><figcaption>Arches · $50 to $75</figcaption></figure>
+  <figure class="m2"><img src="https://static.wixstatic.com/media/bc4fae_f5d2862936ae4f67813e937a03623a24~mv2.jpg/v1/fill/w_700,h_900,al_t,q_85,enc_auto/champ.jpg" alt="A champagne wall reading Cheers to fifty years" loading="lazy"><figcaption>Champagne wall · $150</figcaption></figure>
+  <figure class="m3"><img src="https://static.wixstatic.com/media/bc4fae_72383872374240a5933d17766a7055fc~mv2.png/v1/fill/w_700,h_900,al_t,q_85,enc_auto/shelf.png" alt="A shelf wall reading Best Buds with small vases of flowers and place cards" loading="lazy"><figcaption>Shelf wall · $150</figcaption></figure>
+  <figure class="m4"><img src="https://static.wixstatic.com/media/bc4fae_20df2c1c78a849998c1f219fab97cc2b~mv2.jpeg/v1/fill/w_700,h_900,al_t,q_85,enc_auto/candy.jpg" alt="A white candy wall reading Boo Boo Bae 2 Sweet with jars of candy and blue balloons" loading="lazy"><figcaption>Candy wall · $150</figcaption></figure>
+ </div>
+</div></section>
+<section class="tent" aria-label="Boujee Bloom Bar"><div class="wrap"><figure><img src="https://static.wixstatic.com/media/bc4fae_00b781df7ce7438487a11f356829e7f4~mv2.jpg/v1/fill/w_1200,h_1500,al_t,q_85,enc_auto/bloom.jpg" alt="The Boujee Bloom Bar: a white arch with gold lettering above buckets of colorful garden flowers" loading="lazy"></figure><div><div class="eyebrow">The Boujee Bloom Bar · $200</div><h2>Let your guests <em>build a bouquet.</em></h2><p class="lead">A 12-bucket floral display, a 6 ft wooden backdrop with your own wording, and a side table stocked with ribbon, bouquet bags, rubber bands, scissors and shears. Lovely for showers, birthdays and bridal parties.</p></div></div></section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="side">
+      <div class="eyebrow">Request a quote</div>
+      <h2>Hold your <em>date.</em></h2>
+      <p class="lead">Three short steps. At the end we copy your request and open Instagram, so you can send it straight to Kayla.</p> <ul class="assure"> <li><b>$50 deposit</b><span>Holds your date. The rest is due a week before.</span></li> <li><b>Weather</b><span>If rain or snow is likely, we move your deposit to a new date.</span></li> <li><b>Clean</b><span>Every unit is cleaned and sanitized after each use.</span></li> <li><b>Delivery</b><span>Free within 15 miles of Queensbury.</span></li> </ul>
+    </div>
+    <form class="flow" id="flow" novalidate onsubmit="return false" aria-label="Quote request">
+      <ol class="prog" aria-hidden="true"><li class="on">1 Event</li><li>2 Date</li><li>3 Send</li></ol>
+      <div data-step="1">
+        <h3>What are we celebrating?</h3>
+        <div class="chips" role="radiogroup" aria-label="Event type">
+          <label><input type="radio" name="ev" id="ev1" value="Birthday" checked><span>Birthday</span></label>
+          <label><input type="radio" name="ev" id="ev2" value="Baby shower"><span>Baby shower</span></label>
+          <label><input type="radio" name="ev" id="ev3" value="Wedding"><span>Wedding</span></label>
+          <label><input type="radio" name="ev" id="ev4" value="Family reunion"><span>Family reunion</span></label>
+          <label><input type="radio" name="ev" id="ev5" value="Other celebration"><span>Something else</span></label>
+        </div>
+        <label class="f" for="pc">Town / event location</label>
+        <div class="pc"><input class="in" id="pc" name="pc" autocomplete="address-level2" placeholder="Queensbury" maxlength="40"><button type="button" class="btn ghost" id="pcb">Check area</button></div>
+        <p class="msg" id="pcm" aria-live="polite">Free delivery within 15 miles of Queensbury, NY.</p>
+        <span class="f" id="iol">Balloons / theme</span>
+        <input class="in" id="theme" placeholder="e.g. neutrals with pampas, rainbow" maxlength="80"><p class="msg" id="thm">Filled in from the color story you picked above. Change it freely.</p>
+      </div>
+      <div data-step="2" hidden>
+        <h3>When is it?</h3>
+        <span class="f">Event date</span>
+        <div class="cal" id="cal"></div>
+        <p class="msg" id="calm" aria-live="polite"></p>
+        <div class="row2">
+          <div><label class="f" for="tin">Party starts</label><select class="in" id="tin"><option>9:00 am</option><option>11:00 am</option><option selected>12:00 noon</option><option>2:00 pm</option><option>4:00 pm</option></select></div>
+          <div><label class="f" for="tout">Surface</label><select class="in" id="tout"><option selected>Grass</option><option>Concrete or pavers</option><option>Artificial turf</option><option>Indoors</option><option>Not sure yet</option></select></div>
+        </div>
+      </div>
+      <div data-step="3" hidden>
+        <h3>Check it over.</h3>
+        <div class="sum" id="sum"></div>
+        <p class="fine">Kayla confirms availability, delivery and your exact total within 72 hours. Tax applies.</p>
+        <div class="row2">
+          <div><label class="f" for="nm">Your name</label><input class="in" id="nm" autocomplete="name"></div>
+          <div><label class="f" for="em">Your phone</label><input class="in" id="em" type="tel" autocomplete="tel" inputmode="tel" placeholder="(518) 555-0123"></div>
+        </div>
+        <p class="msg" id="fm" aria-live="polite"></p>
+      </div>
+      <div data-step="4" hidden class="done">
+        <span class="demo">Almost done · paste and send on Instagram</span>
+        <h3 id="dh">Your request is ready.</h3>
+        <p id="dp"></p>
+        <button type="button" class="btn ghost" id="again">Start again</button>
+      </div>
+      <div class="nav2" id="nav2"><button type="button" class="link" id="back" hidden>← Back</button><span></span><button type="button" class="btn blue" id="next">Next: pick a date <i>→</i></button></div>
+    </form>
+  </div>
+</section>
+
+<section class="faq" id="faq"> <div class="wrap"> <div class="side"><div class="eyebrow">Before you ask</div><h2>Good <em>questions.</em></h2><p class="lead">Anything else, message Kayla on Instagram at <a class="handle" href="https://ig.me/m/bounceandboujee.ny" target="_blank" rel="noopener">@bounceandboujee.ny</a>.</p></div> <div class="qs"> <details open><summary>Are you insured?</summary><p>Yes, we are insured and ready to party!</p></details> <details><summary>What are the bounce house rules?</summary><p>No shoes, food, drinks, face paint, pets or sharp items, and no climbing the walls. Please skip confetti, glitter, sand, slime, silly string, colored powder, markers, paint and bubbles. An adult supervises at all times.</p></details> <details><summary>What surfaces can you set up on?</summary><p>Grass, concrete, artificial turf, pavers, asphalt and indoors. On grass we need room for 18 inch stakes, away from water lines, electric lines and sprinkler heads. We cannot set up on rocks, gravel, dirt, mud, slopes or uneven ground.</p></details> <details><summary>Do I need to provide power?</summary><p>Yes. We need an outlet within 100 feet of the bounce house. We bring the lead cords.</p></details> <details><summary>How do deposits and cancellations work?</summary><p>A $50 non-refundable deposit secures your rental, and the rest is due one week before your event. Cancel at least 7 days ahead and we can move your deposit to a future date if it is available.</p></details> <details><summary>What if it rains or snows?</summary><p>We need less than a 30% chance of precipitation for 3 hours before and after your event. We check the radar and contact you 48 hours ahead if we need to cancel. If there is an indoor option we are happy to move inside, or we move your deposit to a new date.</p></details> <details><summary>Where do you deliver?</summary><p>We deliver free within 15 miles of Queensbury, NY. Beyond that it is $25 to $75 round trip, depending on distance. Tell us your event location and we will give you the exact amount.</p></details> <details><summary>Are the units cleaned?</summary><p>Every unit is cleaned and sanitized after each use.</p></details> <details><summary>Do you supervise the bounce house?</summary><p>Parents supervise, except at weddings. For weddings, a Boujee Attendant supervises for an additional fee.</p></details> </div> </div> </section>
+
+<section class="end"> <div class="wrap"> <div class="eyebrow">Summer weekends go first</div> <h2 style="margin-top:20px">Let's make it <em>boujee.</em></h2> <div class="row"><p>Pick your bounce house, see the price, and send your request to Kayla in a minute.</p><div class="ctas"><a class="btn" href="#build">Build your party <i>→</i></a><a class="btn ghost" href="https://ig.me/m/bounceandboujee.ny" target="_blank" rel="noopener">Message Kayla</a></div></div> </div> </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid"> <div><h4>Bounce &amp; Boujee LLC</h4><p>Luxury modern bounce houses, balloons, wooden backdrops and party rentals. Woman owned.</p></div> <div><h4>Service area</h4><p>Queensbury, NY and the 518. Free delivery within 15 miles, flat fees up to 40 miles.</p></div> <div><h4>Contact</h4><p>Instagram <a class="handle" href="https://www.instagram.com/bounceandboujee.ny/" target="_blank" rel="noopener">@bounceandboujee.ny</a></p><p>Website <a class="handle" href="https://www.bounce-and-boujee.com/" target="_blank" rel="noopener">bounce-and-boujee.com</a></p></div> <div><h4>Booking</h4><p>Request form · reply within 72 hours · $50 deposit holds your date</p></div> </div> <div class="big" aria-hidden="true">Bounce <i>&amp;</i> Boujee</div> <div class="legal"><span>Sample homepage made for Bounce &amp; Boujee by FirstGlance Studio. Photos, prices and policies from bounce-and-boujee.com.</span><span>Calendar availability is a sample.</span></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><div><span id="mq">Mini White · $200</span><small id="ms">4 hours, balloons quoted separately</small></div><a class="btn blue" href="#book">Book a date</a></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, mobile=matchMedia('(max-width:900px)');
+var clamp=function(x,a,b){return Math.min(b==null?1:b,Math.max(a||0,x))}, sm=function(a,b,x){var t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+
+/* in-page links: scroll without touching the URL (works under any host base URL) */
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});});
+
+/* ---- reveal: content is visible by default; only elements below the fold get a start state ---- */
+var rv=$$('.eyebrow,h2,.lead,.pk,.steps li,.rev blockquote,.faq details,.assure li,.flow,.facts div,.bstage,.panel>*');
+if(!reduce&&'IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  rv.forEach(function(el,i){if(el.closest('.film,.gal .head'))return;var r=el.getBoundingClientRect();if(r.top>innerHeight*.92){el.classList.add('rv','pre');el.style.setProperty('--dl',(i%4)*.06+'s');io.observe(el);}});
+  setTimeout(function(){$$('.pre').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.remove('pre');});},2500);
+}
+
+/* ---- scroll engine: pinned sections report smoothed progress 0..1 ---- */
+var pins=[];
+function pin(el,fn){pins.push({el:el,fn:fn,p:-1,t:0});}
+function frame(){
+  for(var i=0;i<pins.length;i++){var k=pins[i],r=k.el.getBoundingClientRect(),span=r.height-innerHeight;
+    if(r.bottom<-200||r.top>innerHeight+200){continue;}
+    k.t=span>0?clamp(-r.top/span):0; var np=k.p<0?k.t:k.p+(k.t-k.p)*.14; if(Math.abs(np-k.p)>.0004){k.p=np;k.fn(np);} }
+  requestAnimationFrame(frame);
+}
+
+/* film: the word is a window onto the video */
+var film=$('#film'),fv=$('#filmv'),kw=$('#kw'),knock=$('#knock'),fcap=$('#fcap'),fshade=$('#fshade'),fhint=$('#fhint'),ko=$('#ko');
+function origin(){kw.style.transform='none';var a=kw.getBoundingClientRect(),o=ko.getBoundingClientRect();if(!a.width)return;kw.style.transformOrigin=((o.left+o.width*.2-a.left)/a.width*100).toFixed(2)+'% '+((o.top+o.height*.56-a.top)/a.height*100).toFixed(2)+'%';}
+function loadFilm(){if(fv.src)return;var hd=innerWidth>760&&!(navigator.connection&&navigator.connection.saveData);var _u=fv.getAttribute(hd?'data-hd':'data-sd');if(_u)fv.src=_u;}
+if(!reduce){
+  origin();addEventListener('resize',origin);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(origin);
+  pin(film,function(p){var z=sm(.04,.72,p);kw.style.transform='scale('+(1+Math.pow(z,3.2)*70).toFixed(3)+')';knock.style.opacity=(1-sm(.66,.8,p)).toFixed(3);fshade.style.opacity=sm(.72,.9,p).toFixed(3);fhint.style.opacity=(1-sm(0,.08,p)).toFixed(2);fcap.classList.toggle('on',p>.8);});
+}
+new IntersectionObserver(function(e){if(e[0].isIntersecting){loadFilm();if(!reduce){var p=fv.play();if(p&&p.catch)p.catch(function(){});}}else if(fv.src){fv.pause();}},{rootMargin:'300px'}).observe(film);
+
+/* pinned horizontal gallery */
+var gal=$('#work'),track=$('#track'),gbar=$('#gbar'),gn=$('#gn'),frames=$$('.frame',track);
+if(!reduce){pin(gal,function(p){if(mobile.matches){track.style.transform='';return;}var max=track.scrollWidth-innerWidth;track.style.transform='translate3d('+(-p*max).toFixed(1)+'px,0,0)';gbar.style.transform='scaleX('+p.toFixed(4)+')';var mid=innerWidth*.42,n=1;frames.forEach(function(f,i){if(f.getBoundingClientRect().left<mid)n=i+1;});gn.textContent=('0'+n).slice(-2);});}
+track.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;if(mobile.matches||reduce){track.scrollBy({left:(e.key==='ArrowRight'?1:-1)*innerWidth*.8,behavior:'smooth'});e.preventDefault();}});
+if(!reduce)requestAnimationFrame(frame);
+
+/* ---- hero pops ---- */
+addEventListener('pop3d:pop',function(e){$('#pops').textContent=e.detail+' popped';});
+$('#popbtn').addEventListener('click',function(){if(window.pop3d&&pop3d.popOne)pop3d.popOne();});
+$('#hero3d').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(window.pop3d&&pop3d.popOne)pop3d.popOne();}});
+
+/* ---- builder ---- */
+var PAL=[
+ {n:'Boujee Neutrals',c:['#ffffff','#e9dccb','#c9ad8f','#f4ede4','#a68a72']},
+ {n:'Rainbow Pop',c:['#e23b3b','#f7c63b','#f08a2a','#3b78d8','#3aa35b','#a05cd6']},
+ {n:'Black Tie',c:['#1b1b1b','#c9a052','#c0c0c0','#2b2b2b','#e9d6a0']},
+ {n:'Baby Blue',c:['#a9cdee','#ffffff','#6fa6d6','#dbe9f6']},
+ {n:'Blush & Pearl',c:['#f3cfd0','#ffffff','#e7a9ad','#f8ece6']},
+ {n:'Sage Garden',c:['#9cb08e','#f4ecd8','#c9d3b8','#e6d6b4']}
+]
+var HOUSE=[{n:'Mini White',ft:8,p:200,ages:'1 to 4'},{n:'Midi White',ft:10,p:250,ages:'1 to 12'},{n:'Mac White',ft:13,p:300,ages:'All ages'}];
+var SH={arch:{n:'Garland arch'},column:{n:'Balloon columns'},cloud:{n:'Balloon cloud'},wall:{n:'Arch backdrop'}};
+var M=function(i,sh){var ft=HOUSE[i].ft;return sh==='column'?ft*.3048*.75:sh==='cloud'?ft*.3048*1.4:ft*.3048*1.05};
+var B={shape:'arch',size:0,pal:0,chrome:false,seed:3,count:0,price:0,pack:null};
+$('#pals').innerHTML=PAL.map(function(p,i){return '<label><input type="radio" name="pal" id="pal'+i+'" value="'+i+'"'+(i?'':' checked')+'><span><i>'+p.c.map(function(c){return '<b style="background:'+c+'"></b>'}).join('')+'</i>'+p.n+'</span></label>';}).join('');
+function est(){var s=HOUSE[B.size].ft;return Math.round(B.shape==='arch'?s*78+20:B.shape==='column'?s*52:B.shape==='cloud'?s*62:s*108);}
+var shown={c:0,q:0},anim=0;
+function tween(){cancelAnimationFrame(anim);var c0=shown.c,q0=shown.q,t0=performance.now();(function step(t){var k=reduce?1:clamp((t-t0)/600),e=1-Math.pow(1-k,3);shown.c=c0+(B.count-c0)*e;shown.q=q0+(B.price-q0)*e;$('#bcount').textContent=Math.round(shown.c);$('#bquote').textContent='$'+Math.round(shown.q);if(k<1)anim=requestAnimationFrame(step);})(t0);}
+function render(){
+  var d=SH[B.shape],h=HOUSE[B.size],res=null,cfg={shape:B.shape==='wall'?'arch':B.shape,size:M(B.size,B.shape),colors:PAL[B.pal].c,chrome:B.pal===2,seed:B.seed};
+  if(window.pop3d&&pop3d.set)res=pop3d.set(cfg); else if(window.pop3d&&pop3d.layout)res={count:pop3d.layout(cfg).items.length};
+  B.count=res?res.count:est();
+  B.price=h.p+(B.chrome?100:0);if(B.pack&&B.packPrice)B.price=B.packPrice+(B.chrome?100:0);var th=document.getElementById('theme');if(th&&!th.dataset.touched)th.value=PAL[B.pal].n+' balloons, '+d.n.toLowerCase();
+  $('#btime').textContent=h.ages;
+  $('#bsize').textContent=h.ft+' ft'; $('#bshape').textContent=h.n+' · '+d.n; $('#bszo').textContent=h.n.split(' ')[0]+' · '+h.ft+' ft'; $('#bsz').setAttribute('aria-valuetext',h.n+', '+h.ft+' ft');
+  $('#mq').textContent=h.n+' · $'+B.price; $('#ms').textContent=(B.chrome?'Full day':'4 hours')+', balloons quoted separately';
+  tween(); if(step===3)summary();
+}
+function setShape(v,size){B.shape=v;if(size!=null&&!isNaN(size)){B.size=clamp(size,0,2);$('#bsz').value=B.size;}$('#sh-'+v).checked=true;}
+$('#bform').addEventListener('input',function(e){var t=e.target;B.pack=null;if(t.name==='shape'){setShape(t.value);}else if(t.name==='pal')B.pal=+t.value;else if(t.id==='bsz')B.size=+t.value;else if(t.id==='bch')B.chrome=t.checked;render();});
+$('#bshuf').addEventListener('click',function(){B.seed++;render();});
+['pop3d:build3d','pop3d:layout'].forEach(function(n){addEventListener(n,render);});
+$$('[data-pack]').forEach(function(a){a.addEventListener('click',function(){B.pack=null;setShape(a.dataset.shape,+a.dataset.size);render();});});
+render();
+
+/* mobile bar appears after the hero, hides over the form */
+var mbar=$('#mbar');
+function bar(){var y=scrollY>innerHeight*.9,f=$('#flow').getBoundingClientRect();mbar.classList.toggle('on',y&&!(f.top<innerHeight*.8&&f.bottom>120));}
+addEventListener('scroll',bar,{passive:true});bar();
+
+/* ---- booking flow ---- */
+var step=1,S={date:null,fee:0,pcok:false};
+var NEAR=['queensbury','glens falls','lake george','south glens falls','hudson falls','fort edward','moreau','kingsbury','warrensburg','bolton','lake luzerne','wilton','gansevoort','argyle','fort ann'];
+function checkPc(){var v=$('#pc').value.trim(),m=$('#pcm');if(v.length<2){m.className='msg err';m.textContent='Add the town or venue, for example Glens Falls.';S.pcok=false;return false;}
+  S.pcok=true;var lc=v.toLowerCase();if(NEAR.some(function(n){return lc.indexOf(n)>-1})){m.className='msg ok';m.textContent='Close to Queensbury. Kayla will confirm if delivery is free.';}else{m.className='msg';m.textContent='Kayla will confirm the delivery fee for this location.';}return true;}
+$('#pcb').addEventListener('click',checkPc);$('#pc').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();checkPc();}});$('#theme').addEventListener('input',function(){this.dataset.touched=1});
+(function cal(){var c=$('#cal'),d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+3);var h='';['M','T','W','T','F','S','S'].forEach(function(x){h+='<div class="dow">'+x+'</div>';});
+  var off=(d.getDay()+6)%7;for(var i=0;i<off;i++)h+='<span></span>';
+  for(var k=0;k<28-off;k++){var x=new Date(d);x.setDate(d.getDate()+k);var dow=x.getDay(),taken=dow===1||((x.getDate()*7+dow*3)%5===0)||(dow===6&&k<12);
+    h+='<button type="button" id="cd'+k+'" '+(taken?'disabled aria-label="'+x.toDateString()+', taken"':'aria-pressed="false" aria-label="'+x.toDateString()+'"')+' data-d="'+x.toISOString()+'">'+x.getDate()+(x.getDate()===1||k===0?'<small>'+x.toLocaleString('en-US',{month:'short'})+'</small>':'')+'</button>';}
+  c.innerHTML=h;c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;$$('button[aria-pressed]',c).forEach(function(o){o.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');S.date=new Date(b.dataset.d);$('#calm').className='msg ok';$('#calm').textContent=S.date.toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long'})+' is free in this sample calendar.';});
+})();
+function val(n){var r=$('input[name='+n+']:checked');return r?r.value:'';}
+function summary(){var d=SH[B.shape];
+  var rows=[['Event',val('ev')],['Location',$('#pc').value.trim()],['Balloons / theme',$('#theme').value.trim()],['Bounce house',HOUSE[B.size].n+', '+(B.chrome?'full day':'4 hours')],['Date',S.date?S.date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):''],['Party starts',$('#tin').value],['Surface',$('#tout').value],['Rental price','$'+B.price+' plus tax (balloons quoted separately)']];
+  $('#sum').innerHTML=rows.map(function(r){return '<div><span>'+r[0]+'</span><b>'+String(r[1]).replace(/[<>&]/g,'')+'</b></div>'}).join('');return rows;}
+function go(n){step=n;$$('[data-step]').forEach(function(el){el.hidden=+el.dataset.step!==n});$$('.prog li').forEach(function(li,i){li.classList.toggle('on',i<Math.min(n,3))});$('#back').hidden=n===1||n===4;$('#nav2').hidden=n===4;$('#next').innerHTML=n===1?'Next: pick a date <i>→</i>':n===2?'Next: check it over <i>→</i>':'Send my request to Kayla <i>→</i>';if(n===3)summary();var f=$('#flow').getBoundingClientRect();if(f.top<70)scrollBy({top:f.top-90,behavior:reduce?'auto':'smooth'});}
+$('#next').addEventListener('click',function(){
+  if(step===1){if(!checkPc()){$('#pc').focus();return;}go(2);}
+  else if(step===2){if(!S.date){$('#calm').className='msg err';$('#calm').textContent='Pick a free date to continue.';return;}go(3);}
+  else if(step===3){var n=$('#nm').value.trim(),e=$('#em').value.trim(),m=$('#fm');if(n.length<2){m.className='msg err';m.textContent='Add your name so Kayla knows who it is.';$('#nm').focus();return;}if(e.replace(/\D/g,'').length<10){m.className='msg err';m.textContent='Add a phone number Kayla can reach you on.';$('#em').focus();return;}m.textContent='';
+    var rows=summary(),body='Hi Kayla! Booking request from your website:\n'+rows.map(function(r){return r[0]+': '+r[1]}).join('\n')+'\nName: '+n+'\nPhone: '+e;
+    var href='https://ig.me/m/bounceandboujee.ny';var ok=false;try{if(navigator.clipboard){navigator.clipboard.writeText(body);ok=true;}}catch(err){}
+    $('#dp').innerHTML=(ok?'Your request is copied. ':'')+'Open Instagram, paste it into the chat with Kayla and press send. <a class="btn blue" style="margin-top:16px" href="'+href+'" target="_blank" rel="noopener">Open Instagram <i>→</i></a><textarea class="in" readonly style="margin-top:14px;min-height:150px;width:100%;font-size:13px" aria-label="Your request">'+body.replace(/[<>&]/g,'')+'</textarea>';go(4);}
+});
+$('#back').addEventListener('click',function(){go(step-1);});
+$('#again').addEventListener('click',function(){$('#flow').reset();S.date=null;S.fee=0;$('#theme').dataset.touched='';$$('#cal button[aria-pressed]').forEach(function(o){o.setAttribute('aria-pressed','false')});$('#calm').textContent='';$('#pcm').className='msg';$('#pcm').textContent='Free delivery within 15 miles of Queensbury, NY.';go(1);});
+})();
+</script>
+
+<style id="pa-art">
+/* ---- playful layer ---- */
+#paIntro{display:none}
+html.pa-intro #paIntro{display:grid}
+#paIntro{position:fixed;inset:0;z-index:95;place-items:center;align-content:center;gap:22px;background:radial-gradient(60% 50% at 50% 45%,#fff 0,var(--paper) 70%);cursor:pointer;transition:opacity .6s var(--e)}
+#paIntro svg{width:140px;overflow:visible;height:auto;color:#2346ff;transform-origin:50% 88%;animation:paInflate 1.55s cubic-bezier(.3,1.4,.5,1) both;filter:drop-shadow(0 30px 28px rgba(35,70,255,.25))}
+#paIntro p{font:700 clamp(1.6rem,3.2vw,2.3rem)/1 var(--d);letter-spacing:-.04em;color:var(--ink);opacity:0;animation:paUp .6s .55s var(--e) forwards}
+#paIntro p i{font:italic 400 1.05em/1 var(--s);color:var(--cobalt)}
+#paIntro small{font:600 10.5px/1 var(--d);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);opacity:0;animation:paUp .6s .8s var(--e) forwards}
+#paIntro.pop svg{animation:none;transform:scale(1.45);opacity:0;transition:transform .12s ease-out,opacity .12s}
+#paIntro.out{opacity:0;pointer-events:none}
+@keyframes paInflate{0%{transform:scale(.12,.08) translateY(60px)}22%{transform:scale(.36,.32) translateY(20px)}40%{transform:scale(.58,.6)}58%{transform:scale(.86,.92)}72%{transform:scale(1.02,.95)}84%{transform:scale(.97,1.03)}100%{transform:scale(1.05)}}
+@keyframes paUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+#paConf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:96}
+#paStr{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:88;transition:opacity .25s}
+#paCur{position:fixed;left:0;top:0;width:22px;pointer-events:none;z-index:89;color:#2346ff;transition:opacity .25s,color .4s;will-change:transform}
+#paCur svg{width:22px;height:auto;display:block;filter:drop-shadow(0 6px 6px rgba(16,18,43,.18))}
+#paCur.dk{color:#c9a88c}
+#paCur.p svg{transform:scale(1.6);opacity:0;transition:transform .1s,opacity .1s}
+
+#paRise{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:76px;bottom:20px;width:26px;border:0;padding:0;background:none;cursor:pointer;z-index:40;opacity:0;pointer-events:none;transition:opacity .5s}
+#paRise.on{opacity:1;pointer-events:auto}
+#paRise i{position:absolute;left:50%;bottom:0;width:1px;height:calc((100% - 34px) * var(--p,0));background:linear-gradient(rgba(16,18,43,.35),rgba(16,18,43,.08));mix-blend-mode:multiply}
+#paRise svg{position:absolute;left:0;width:26px;height:auto;color:var(--pink);bottom:calc((100% - 34px) * var(--p,0));transform-origin:50% 100%;animation:paBob 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(201,168,140,.3))}
+#paRise.top svg{animation:paWig .9s ease-in-out infinite}
+#paRise:hover svg{color:var(--cobalt)}
+@keyframes paBob{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-4px)}}
+@keyframes paWig{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg) translateY(-6px)}}
+@media(max-width:900px){#paRise{display:none}}
+
+.end{position:relative;isolation:isolate}
+.end .wrap{position:relative;z-index:1}
+.pa-sky{position:absolute;inset:0;z-index:0;overflow:hidden}
+.pa-sky .hb{position:absolute;left:var(--x);bottom:-260px;width:calc(92px * var(--s));cursor:pointer;animation:paHel var(--d) linear var(--dl) infinite;touch-action:manipulation}
+.pa-sky .hb svg{width:100%;height:auto;display:block;transform-origin:50% 100%;animation:paSway 4.5s ease-in-out infinite alternate;filter:drop-shadow(0 18px 18px rgba(16,18,43,.16))}
+.pa-sky .hb i{position:absolute;left:50%;top:97%;width:1px;height:130px;background:linear-gradient(rgba(16,18,43,.45),rgba(16,18,43,0));transform-origin:top;animation:paSway 4.5s ease-in-out infinite alternate-reverse}
+.pa-sky .hb.b{color:#2346ff}.pa-sky .hb.w{color:#f5efe4}.pa-sky .hb.c{color:#c9d2f2}
+.pa-sky .hb.c svg{filter:drop-shadow(0 18px 18px rgba(16,18,43,.16)) saturate(1.3) contrast(1.15)}
+.pa-sky .hb.p svg,.pa-sky .hb.p i{animation:none;transform:scale(1.5);opacity:0;transition:transform .1s,opacity .1s}
+@keyframes paHel{from{transform:translateY(0)}to{transform:translateY(calc(-100vh - 900px))}}
+@keyframes paSway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.end .wrap,.end .row p{pointer-events:none}.end .wrap a,.end .wrap .btn{pointer-events:auto}
+
+.stage::before{content:"";position:absolute;inset:6% 2% 12%;background:radial-gradient(closest-side at 42% 42%,rgba(35,70,255,.17),transparent),radial-gradient(closest-side at 64% 58%,rgba(201,168,140,.15),transparent);filter:blur(24px);pointer-events:none}
+#pops{display:inline-block}#pops.bump{animation:paBump .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes paBump{30%{transform:scale(1.25);color:var(--pink)}}
+
+footer .big .lt{display:inline-block}
+footer .big .lt.up{animation:paLetter 1.1s cubic-bezier(.3,1.5,.5,1)}
+@keyframes paLetter{0%{transform:none}30%{transform:translateY(-.14em) rotate(-4deg)}60%{transform:translateY(.03em) rotate(2deg)}100%{transform:none}}
+
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:var(--paper)}::-webkit-scrollbar-thumb{background:linear-gradient(var(--cobalt),var(--pink));border-radius:99px;border:3px solid var(--paper)}
+@media(max-width:700px){.pa-sky .hb{width:calc(58px * var(--s));opacity:.9}}
+@media(prefers-reduced-motion:reduce){.pa-sky .hb,.pa-sky .hb svg,.pa-sky .hb i,#paRise svg{animation:none}.pa-sky .hb{bottom:auto;top:calc(20% + var(--s) * 30%)}}
+</style>
+
+<style id="pa-bb">
+/* ---- Bounce & Boujee: cream, sand, taupe ---- */
+body{background:var(--paper)}
+::selection{background:var(--wine);color:#fff}
+.gv{background:linear-gradient(90deg,#5a4234,#8b6a55 40%,#a88670 60%,#5a4234);color:#fbefd9;font:500 13.5px/1.3 var(--d);position:relative;z-index:60;overflow:hidden}
+.gv a{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px var(--gut);text-decoration:none;color:inherit;flex-wrap:wrap;text-align:center}
+.gv b{color:var(--gold2)}.gv i{font-style:normal;border-bottom:1px solid rgba(238,223,204,.6);color:var(--gold2);white-space:nowrap}
+.gv .gift{display:inline-block;animation:gvW 2.6s ease-in-out infinite}
+.gv::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,240,200,.22) 45%,transparent 60%);background-size:250% 100%;animation:gvS 4.5s linear infinite;pointer-events:none}
+@keyframes gvW{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.1)}}@keyframes gvS{from{background-position:150% 0}to{background-position:-100% 0}}
+nav{background:rgba(251,245,236,.82);border-bottom-color:rgba(139,106,85,.14)}
+.logo{gap:10px;white-space:nowrap}.logo .arc{width:40px;height:28px;flex:none}
+.logo .lw{font:400 27px/1 'Cormorant Garamond',cursive;color:#3d2e26;letter-spacing:0;display:flex;flex-direction:column;align-items:center}.logo .lw small{font:600 8.5px/1 'Instrument Serif',Georgia,serif;letter-spacing:.32em;text-transform:uppercase;color:#3d2e26;margin-top:3px;opacity:.85}
+.navr{display:flex;align-items:center;gap:10px}
+.lang{font:500 13px/1 var(--d);border:1px solid rgba(139,106,85,.35);background:transparent;color:var(--wine);border-radius:99px;padding:10px 14px;min-height:40px;cursor:pointer}
+.lang:hover{background:rgba(139,106,85,.06)}
+.btn.blue,.btn.pink{--bg:linear-gradient(135deg,#a88670,#8b6a55 50%,#5f4a3d);box-shadow:0 12px 28px -12px rgba(139,106,85,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.blue:hover,.btn.pink:hover{box-shadow:0 18px 36px -12px rgba(139,106,85,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn{background:var(--bg)}
+.btn.white{--bg:linear-gradient(135deg,#f3e6d6,#d9b56a 55%,#c4a585);--fg:#3a1a10;box-shadow:0 12px 28px -12px rgba(150,110,40,.65)}
+/* hero */
+.hero{background:radial-gradient(45% 55% at 85% 35%,rgba(201,160,82,.22),transparent 70%),radial-gradient(40% 50% at 10% 90%,rgba(139,106,85,.10),transparent 70%),linear-gradient(180deg,#fdf7f1,#f6ecdc)}
+.hero h1 em{background:linear-gradient(100deg,#a88670,#8b6a55 40%,#c4a585);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.hero .lead{color:#5d4844}
+.hero .btn.ghost{background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1.5px var(--wine);color:var(--wine)}
+.proof .ph{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:500 15px/1 var(--d);padding:10px 16px 10px 12px;border-radius:99px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(139,106,85,.15)}
+.proof .ph b{color:var(--wine)}
+.proof .dot{width:9px;height:9px;border-radius:50%;background:#3aa35b;box-shadow:0 0 0 0 rgba(58,163,91,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(58,163,91,0)}100%{box-shadow:0 0 0 0 rgba(58,163,91,0)}}
+.facts{background:rgba(255,255,255,.45);border-top:1px solid rgba(139,106,85,.12)}
+.facts div{display:flex;flex-direction:column;gap:4px}
+.facts b{color:var(--wine)}.facts div:nth-child(2) b,.facts div:nth-child(4) b{color:#a68a72}
+.tag span{background:rgba(255,253,248,.92);box-shadow:0 10px 30px -12px rgba(139,106,85,.45)}
+.stage::before{background:radial-gradient(closest-side at 45% 45%,rgba(238,223,204,.55),transparent),radial-gradient(closest-side at 62% 60%,rgba(139,106,85,.16),transparent)}
+.hpol{position:absolute;margin:0;z-index:0;width:clamp(96px,9vw,132px);background:#fffdf8;padding:7px 7px 26px;border-radius:3px;box-shadow:0 18px 34px -16px rgba(60,20,20,.45);animation:hpS 7s ease-in-out infinite;transform-origin:50% 0}
+.hpol img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.hpol figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:400 19px/1 'Cormorant Garamond',cursive;color:var(--wine)}
+.hpol::before{content:"";position:absolute;top:-9px;left:50%;width:44px;height:16px;margin-left:-22px;background:rgba(232,205,150,.8);transform:rotate(-3deg)}
+.hpol{top:0;right:2%;--r:6deg}.hpol.h2{top:auto;bottom:10%;right:0;--r:-5deg;animation-delay:-3s}
+.stage .tag:first-of-type{display:none}
+#hero3d{position:relative;z-index:1}.stage .tag,.stage .hint{z-index:2}
+@keyframes hpS{0%,100%{rotate:var(--r)}50%{rotate:calc(var(--r) * -.4)}}
+@media(max-width:900px){.hpol{width:84px;padding:5px 5px 20px}.hpol figcaption{font-size:15px}.hpol.h2{display:none}}
+/* film */
+.film,.film .fs,.film .knock{background:#fbf0e2}
+.film .fcap h2 em{color:var(--gold2)}
+/* gallery */
+.gal{background:linear-gradient(180deg,#f6ecdc,#f3e5cf)}
+.gal .count b{color:var(--wine)}
+.frame .ph{background:#ead9bd}
+.frame .no{-webkit-text-stroke-color:#a68a72}
+.frame.cta .ph{background:linear-gradient(140deg,#8b6a55,#5a4234)}
+.frame.cta .ph strong i{color:var(--gold2)}
+.sbar i{background:linear-gradient(90deg,#8b6a55,#c4a585)}
+/* reels */
+.reels{padding:var(--pad) 0;background:radial-gradient(60% 50% at 50% 60%,rgba(201,160,82,.18),transparent 70%),#fdf7f1;overflow:clip}
+.reels .rhead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+.reels .rhead h2{margin-top:16px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,64px);align-items:start;perspective:1400px}
+.phone{margin:0;position:relative;display:flex;flex-direction:column;align-items:center}
+.phone.mid{margin-top:clamp(30px,6vw,90px)}
+.phone .amb{position:absolute;top:2%;left:50%;width:120%;height:auto;aspect-ratio:9/16;transform:translateX(-50%) scale(1.05);filter:blur(46px) saturate(1.5);opacity:.7;z-index:0;pointer-events:none;border-radius:40px}
+.dev{position:relative;z-index:1;width:min(100%,300px);aspect-ratio:9/18.6;border-radius:44px;padding:11px;background:linear-gradient(145deg,#3a2a1c,#120c08 60%,#4a3620);box-shadow:0 40px 70px -30px rgba(60,20,20,.55),inset 0 0 0 1.5px rgba(238,223,204,.35);transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.dev::before{content:"";position:absolute;top:19px;left:50%;width:84px;height:24px;margin-left:-42px;background:#0b0806;border-radius:20px;z-index:3}
+.scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#000}
+.scr video{width:100%;height:100%;object-fit:cover;display:block}
+.glare{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,240,210,.2) 45%,rgba(255,255,255,0) 60%);background-size:250% 100%;background-position:var(--gx,50%) 0;pointer-events:none;mix-blend-mode:screen}
+.snd{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:9px 14px;min-height:40px;background:rgba(255,250,240,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 13px/1 var(--d);color:#2b1216;cursor:pointer;white-space:nowrap}
+.snd .ic{width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 9l5 6M21 9l-5 6' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 9l5 6M21 9l-5 6' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
+.snd[aria-pressed=true] .ic{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 8a5 5 0 010 8M19 5a9 9 0 010 14' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 8a5 5 0 010 8M19 5a9 9 0 010 14' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
+.phone figcaption{position:relative;z-index:1;text-align:center;margin-top:22px;max-width:300px}
+.phone figcaption b{display:block;font:400 clamp(1.4rem,2vw,1.9rem)/1.1 'Instrument Serif',serif;color:var(--ink)}
+.phone figcaption span{display:block;margin-top:6px;color:var(--mut);font-size:14.5px}
+.scr.menu{background:radial-gradient(80% 50% at 50% 0,rgba(201,160,82,.25),transparent),linear-gradient(170deg,#fffaf1,#f3e3c7);padding:64px 22px 24px;display:flex;flex-direction:column}
+.scr.menu .mt{font:400 38px/1 'Cormorant Garamond',cursive;color:var(--wine);margin:0 0 6px}
+.scr.menu .ms{font-size:13px;color:#6d5650;margin:0 0 12px}
+.scr.menu ul{list-style:none;margin:0;padding:0;flex:1}
+.scr.menu li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(139,106,85,.12);font:500 15px/1.2 var(--d);color:#2b1216}
+.scr.menu li b{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#f3e6d6,#c4a585);font-size:14px;flex:none}
+.scr.menu .btn{align-self:flex-start;margin-top:14px}
+.sparkle{position:absolute;width:6px;height:6px;border-radius:50%;background:radial-gradient(#fff,#eedfcc 40%,transparent 70%);pointer-events:none;z-index:2;animation:spk 1.6s ease-out forwards}
+@keyframes spk{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.4)}}
+@media(max-width:900px){.reels .rhead{grid-template-columns:1fr}.phones{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);scrollbar-width:none}.phones::-webkit-scrollbar{display:none}.phone{scroll-snap-align:center}.phone.mid{margin-top:0}}
+/* builder */
+.build{background:radial-gradient(70% 60% at 80% 10%,rgba(201,160,82,.28),transparent 70%),linear-gradient(140deg,#8b6a55 0%,#5f4a3d 50%,#2f241d 100%)}
+.bstage{background:radial-gradient(120% 90% at 50% 100%,rgba(255,240,210,.25),rgba(255,255,255,0) 60%),rgba(30,6,10,.22)}
+@media(max-width:900px){.bstage{background-color:#5f4a3d}}
+.tog input:checked{background:var(--gold)}
+.build .btn.white{--fg:#3a1a10}
+/* night = how it works */
+.night{background:radial-gradient(70% 80% at 85% 20%,rgba(201,160,82,.22),transparent 70%),linear-gradient(160deg,#2b211b,#2b0f15 60%,#140508)}
+.night h2 em,.night .steps .n{color:var(--gold2)}
+.night .eyebrow::before{background:var(--gold)}
+.night figure img{border-radius:14px}
+/* packages */
+.packs{background:#fdf7f1}
+.pk{background:#fffdf8;box-shadow:0 30px 60px -40px rgba(60,20,20,.35)}
+.pk.mid{background:linear-gradient(160deg,#8b6a55,#5a4234);color:#fbefd9}
+.pk.mid .pr,.pk.mid h3{color:#fff}.pk.mid .k b{background:var(--gold);color:#3a1a10}
+.pk .pr{color:var(--wine)}
+/* minis */
+.minis{padding:var(--pad) 0;background:linear-gradient(180deg,#f3e5cf,#fdf7f1)}
+.minis .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,90px);align-items:center}
+.minis h2{margin:16px 0 20px}.minis .btn{margin-top:28px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px)}
+.mgrid figure{margin:0;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 30px 50px -30px rgba(60,20,20,.5);transform:rotate(var(--t,0deg));transition:transform .6s cubic-bezier(.2,.9,.2,1.2)}
+.mgrid figure:hover{transform:rotate(0) scale(1.03)}
+.mgrid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.mgrid .m1{--t:-2deg}.mgrid .m2{--t:2deg;margin-top:40px}.mgrid .m3{--t:1.5deg;margin-top:-40px}.mgrid .m4{--t:-1.5deg}
+.mgrid figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,253,248,.92);border-radius:99px;padding:7px 14px;font:400 22px/1 'Cormorant Garamond',cursive;color:var(--wine)}
+.tent{padding:0 0 var(--pad);background:#fdf7f1}
+.tent .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,5vw,90px);align-items:center}
+.tent figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(30,60,90,.6)}
+.tent img{display:block;width:100%;height:auto}
+.tent h2{margin:16px 0 20px}
+@media(max-width:900px){.minis .wrap,.tent .wrap{grid-template-columns:1fr}.mgrid .m2{margin-top:0}.mgrid .m3{margin-top:0}}
+/* booking + faq + end + footer */
+.book{background:linear-gradient(180deg,#f6ecdc,#efe0c6)}
+.flow{background:#fffdf8;box-shadow:0 30px 60px -30px rgba(120,80,30,.4)}
+.cal button[aria-pressed=true]{background:var(--wine)}
+.faq{background:#fdf7f1}.faq .list{border-top-color:var(--wine)}
+.end{background:radial-gradient(60% 80% at 80% 20%,rgba(238,223,204,.35),transparent 70%),linear-gradient(120deg,#8b6a55,#a88670 50%,#c4a585 120%);color:#fff}
+.end .eyebrow{color:#fbefd9}.end .eyebrow::before{background:var(--gold2)}
+.end h2 em{color:var(--gold2)}
+.end .row p{color:#fbefd9}
+.end .ctas{display:flex;gap:12px;flex-wrap:wrap}.end .btn{--bg:#fff8ec;--fg:#5a4234}.end .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+footer{background:linear-gradient(180deg,#2b0f15,#2b211b);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+footer .big{font-family:'Cormorant Garamond',cursive;font-weight:400;font-size:clamp(58px,12.2vw,200px);line-height:1.15;padding:.05em 0 .12em;margin-left:0;text-align:center;-webkit-text-stroke-color:rgba(201,160,82,.7);letter-spacing:0;text-transform:none;overflow:visible}footer .big i{font-style:normal;-webkit-text-stroke-color:rgba(238,223,204,.6)}
+footer a.handle{color:var(--gold2)}
+::-webkit-scrollbar-track{background:#fdf7f1}::-webkit-scrollbar-thumb{background:linear-gradient(#8b6a55,#c4a585);border-color:#fdf7f1}
+#paIntro{background:radial-gradient(60% 50% at 50% 45%,#fffaf1 0,#f6ecdc 60%,#ead7b5 100%)}
+#paIntro svg{color:#8b6a55;filter:drop-shadow(0 30px 28px rgba(139,106,85,.35))}
+#paIntro .ai{font:400 clamp(2.6rem,5vw,3.6rem)/1 'Cormorant Garamond',cursive;color:var(--wine);letter-spacing:0}#paIntro .ai i{font:inherit;color:#a68a72}
+#paCur{color:#8b6a55}#paCur.dk{color:#eedfcc}
+#paRise svg{color:#c4a585}#paRise:hover svg{color:#8b6a55}
+.pa-sky .hb.b{color:#8b6a55}.pa-sky .hb.w{color:#fff8ec}.pa-sky .hb.c{color:#d4b896}
+html[lang=es] .eyebrow[data-es]{letter-spacing:.14em}
+@media(max-width:900px){.navr .btn{display:none}.logo .lw{font-size:24px}}
+@media(max-width:1180px){nav ul{gap:18px!important;font-size:13.5px}}
+@media(max-width:1040px){nav ul li:nth-child(2),nav ul li:nth-child(5){display:none}}
+
+.music{position:fixed;left:max(18px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:10px 16px 10px 12px;min-height:44px;background:rgba(43,18,22,.88);color:#fbefd9;font:500 13.5px/1 var(--d);cursor:pointer;box-shadow:0 14px 30px -14px rgba(43,18,22,.7),inset 0 0 0 1px rgba(238,223,204,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .3s,background .3s}
+.music:hover{transform:translateY(-2px)}
+.music .eq{display:flex;align-items:flex-end;gap:2px;width:16px;height:14px}
+.music .eq i{flex:1;background:linear-gradient(#eedfcc,#c4a585);border-radius:1px;height:30%;transition:height .3s}
+.music[aria-pressed=true] .eq i{animation:eq .9s ease-in-out infinite alternate}
+.music[aria-pressed=true] .eq i:nth-child(2){animation-delay:-.3s}.music[aria-pressed=true] .eq i:nth-child(3){animation-delay:-.6s}.music[aria-pressed=true] .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{from{height:20%}to{height:100%}}
+.music .hintbub{position:absolute;left:0;bottom:calc(100% + 10px);white-space:nowrap;background:#fffdf8;color:#2b1216;border-radius:12px;padding:8px 12px;font-size:12.5px;box-shadow:0 10px 24px -12px rgba(43,18,22,.5);opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s;pointer-events:none}
+.music.nudge .hintbub{opacity:1;transform:none}
+@media(max-width:900px){.music{bottom:calc(88px + env(safe-area-inset-bottom,0px));left:12px;padding:9px 13px 9px 10px}}
+</style>
+<script>
+(()=>{/* Spanish toggle */
+ const b=document.getElementById('langBtn');if(!b)return;
+ function set(es){document.documentElement.lang=es?'es':'en';document.querySelectorAll('[data-es]').forEach(el=>{if(el.dataset.en==null)el.dataset.en=el.innerHTML;el.innerHTML=es?el.dataset.es:el.dataset.en});b.textContent=es?'English':'Español';b.setAttribute('aria-label',es?'Switch to English':'Cambiar a español');try{localStorage.setItem('agLang',es?'es':'en')}catch(e){}}
+ b.addEventListener('click',()=>set(document.documentElement.lang!=='es'));
+ let p=null;try{p=localStorage.getItem('bbLang')}catch(e){}if(p==='es'||(!p&&/^es/i.test(navigator.language||'')))set(true);
+ /* giveaway ribbon hides after the winner is announced */
+ const gv=document.getElementById('gv');if(gv&&Date.now()>new Date('2026-12-13T08:00:00-08:00').getTime())gv.remove();
+})();
+
+(()=>{/* sound: original music loop + real balloon pops */
+ const btn=document.createElement('button');btn.type='button';btn.className='music';btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Play music');
+ btn.innerHTML='<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="mt">Music</span><span class="hintbub">Turn on the party music ✨</span>';document.body.appendChild(btn);
+ const au=new Audio();au.src='assets/party-music.mp3';au.loop=true;au.preload='none';au.volume=0;let fade=0;
+ const es=()=>document.documentElement.lang==='es';
+ function label(){btn.querySelector('.mt').textContent=au.paused?(es()?'Música':'Music'):(es()?'Pausa':'Pause');btn.querySelector('.hintbub').textContent=es()?'Pon la música de fiesta ✨':'Turn on the party music ✨'}
+ function ramp(to,ms,done){cancelAnimationFrame(fade);const from=au.volume,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms);au.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)fade=requestAnimationFrame(f);else done&&done()})(t0)}
+ btn.addEventListener('click',()=>{btn.classList.remove('nudge');if(au.paused){au.play().then(()=>{ramp(.42,1200)}).catch(()=>{});btn.setAttribute('aria-pressed','true')}else{ramp(0,500,()=>au.pause());btn.setAttribute('aria-pressed','false')}setTimeout(label,520);label()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!au.paused){au.pause();au.dataset.res='1'}else if(!document.hidden&&au.dataset.res){au.dataset.res='';au.play().catch(()=>{})}});
+ new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});label();
+ setTimeout(()=>{if(au.paused){btn.classList.add('nudge');setTimeout(()=>btn.classList.remove('nudge'),5000)}},6000);
+ let ctx=null,interacted=false;['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{interacted=true},{once:true,passive:true}));
+ function pop(big){if(!interacted||matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();
+  const t=ctx.currentTime,len=.18,buf=ctx.createBuffer(1,ctx.sampleRate*len,ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+  const n=ctx.createBufferSource();n.buffer=buf;const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.Q.value=.7;bp.frequency.setValueAtTime(2600+Math.random()*900,t);bp.frequency.exponentialRampToValueAtTime(700,t+.12);
+  const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(big?.9:.6,t+.003);g.gain.exponentialRampToValueAtTime(.001,t+len);n.connect(bp).connect(g).connect(ctx.destination);n.start(t);
+  const o=ctx.createOscillator(),og=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(55,t+.09);og.gain.setValueAtTime(big?.5:.32,t);og.gain.exponentialRampToValueAtTime(.001,t+.11);o.connect(og).connect(ctx.destination);o.start(t);o.stop(t+.12);
+  if(big){const c=ctx.createOscillator(),cg=ctx.createGain();c.type='triangle';c.frequency.setValueAtTime(1800,t+.05);c.frequency.exponentialRampToValueAtTime(2600,t+.3);cg.gain.setValueAtTime(0,t+.05);cg.gain.linearRampToValueAtTime(.05,t+.07);cg.gain.exponentialRampToValueAtTime(.001,t+.45);c.connect(cg).connect(ctx.destination);c.start(t+.05);c.stop(t+.5)}
+ }catch(e){}}
+ addEventListener('pop3d:pop',()=>pop(true));
+ window.agPop=pop;
+})();
+(()=>{/* video phones */
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const phones=[...document.querySelectorAll('.phone')];if(!phones.length)return;
+ const vids=phones.map(p=>p.querySelector('video')).filter(Boolean);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!RM)v.play().catch(()=>{})}else v.pause()}),{rootMargin:'150px'});vids.forEach(v=>io.observe(v));
+ phones.forEach(p=>{const b=p.querySelector('.snd'),v=p.querySelector('video');if(!b||!v)return;b.addEventListener('click',()=>{const on=v.muted;vids.forEach(o=>{o.muted=true;const ob=o.closest('.phone').querySelector('.snd');ob.setAttribute('aria-pressed','false');ob.querySelector('.t').textContent=document.documentElement.lang==='es'?'Toca para sonido':'Tap for sound'});if(on){v.muted=false;if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});b.setAttribute('aria-pressed','true');b.querySelector('.t').textContent=document.documentElement.lang==='es'?'Sonido activado':'Sound on'}})});
+ const amb=phones.map(p=>{const c=p.querySelector('.amb'),v=p.querySelector('video');return c&&v?{x:c.getContext('2d'),v}:null}).filter(Boolean);
+ if(!RM)setInterval(()=>amb.forEach(a=>{if(a.v.readyState>=2&&!a.v.paused){try{a.x.drawImage(a.v,0,0,24,42)}catch(e){}}}),180);
+ amb.forEach(a=>{const im=new Image();im.onload=()=>{try{a.x.drawImage(im,0,0,24,42)}catch(e){}};im.src=a.v.poster});
+ if(!RM&&matchMedia('(hover:hover)').matches)phones.forEach(p=>{const d=p.querySelector('.dev'),g=p.querySelector('.glare');p.addEventListener('pointermove',e=>{const r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;d.style.setProperty('--ry',(x*16).toFixed(2)+'deg');d.style.setProperty('--rx',(-y*12).toFixed(2)+'deg');if(g)g.style.setProperty('--gx',(50-x*80)+'%')});p.addEventListener('pointerleave',()=>{d.style.setProperty('--ry','0deg');d.style.setProperty('--rx','0deg')})});
+ if(!RM)setInterval(()=>phones.forEach(p=>{const v=p.querySelector('video');if(!v||v.paused)return;const s=document.createElement('i');s.className='sparkle';const d=p.querySelector('.dev').getBoundingClientRect(),pr=p.getBoundingClientRect();s.style.left=(d.left-pr.left+Math.random()*d.width)+'px';s.style.top=(d.top-pr.top+d.height*(.2+Math.random()*.6))+'px';s.style.setProperty('--dx',((Math.random()-.5)*120)+'px');s.style.setProperty('--dy',(-40-Math.random()*90)+'px');p.appendChild(s);setTimeout(()=>s.remove(),1700)}),420);
+})();
+</script>
+<script defer src="assets/art.js?v=3"></script>
+<script type="module" src="assets/app3d.js?v=4"></script>
+</body>
+</html>
