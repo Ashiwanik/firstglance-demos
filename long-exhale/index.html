@@ -5,218 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<style id="le-art">
-/* ---- artistic layer: breath, salt, sea ---- */
-.le-intro{position:fixed;inset:0;z-index:9999;background:var(--salt);display:grid;place-items:center;transition:opacity .9s var(--breath),visibility .9s}
-.le-intro.out{opacity:0;visibility:hidden}
-.le-intro.wait *{animation-play-state:paused!important}
-.le-intro .le-orb{width:22vmin;height:22vmin;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff8 0 12%,transparent 13%),radial-gradient(circle,var(--apri-l),var(--apri) 62%,var(--apri-d));box-shadow:0 0 0 1px rgba(17,49,47,.08),0 30px 80px -20px rgba(168,77,38,.45);transform:scale(.18);animation:leIn 1.5s var(--breath) forwards,leOut 1.7s var(--breath) 1.75s forwards}
-.le-intro .le-rings{position:absolute;width:22vmin;height:22vmin}
-.le-intro .le-rings i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(17,49,47,.18);transform:scale(.2);opacity:0;animation:leRing 3.2s var(--breath) forwards}
-.le-intro .le-rings i:nth-child(2){animation-delay:.35s}.le-intro .le-rings i:nth-child(3){animation-delay:.7s}
-.le-intro .le-cap{position:absolute;top:calc(50% + 17vmin);font:600 11px var(--b);letter-spacing:.32em;text-transform:uppercase;color:var(--mut);text-align:center}
-.le-intro .le-cap b{display:block;font:italic 400 clamp(34px,6vw,64px)/1 var(--d);letter-spacing:0;text-transform:none;color:var(--ink);margin-top:14px;opacity:0;animation:leFade 1.2s var(--breath) 1.6s forwards}
-.le-intro .le-cap span{display:inline-block;transition:opacity .4s}
-.le-intro .skipi{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));font:500 12px var(--b);color:var(--mut);background:none;border:0;cursor:pointer;letter-spacing:.06em}
-@keyframes leIn{to{transform:scale(1)}}@keyframes leOut{from{transform:scale(1)}to{transform:scale(.08);opacity:.0}}
-@keyframes leRing{0%{transform:scale(.3);opacity:0}30%{opacity:1}100%{transform:scale(3.2);opacity:0}}
-@keyframes leFade{to{opacity:1}}
-/* wave progress */
-.le-wave{position:fixed;left:0;right:0;top:0;height:7px;z-index:120;pointer-events:none}
-.le-wave path{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
-.le-wave .bg{stroke:rgba(17,49,47,.10)}.le-wave .fg{stroke:var(--apri-d)}
-/* live chip */
-.le-chip{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 14px 8px 10px;border:1px solid var(--line2);border-radius:999px;font:500 12.5px/1.3 var(--b);color:var(--ink2);background:rgba(247,248,245,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);max-width:100%}
-.le-chip .sun{width:18px;height:18px;flex:none;border-radius:50%;background:radial-gradient(circle,var(--apri) 0 45%,transparent 46%);position:relative}
-.le-chip .sun::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--apri);opacity:.5;animation:leSun 10s var(--breath) infinite}
-@keyframes leSun{0%,100%{transform:scale(.7);opacity:.2}40%{transform:scale(1.15);opacity:.6}}
-.le-chip b{color:var(--ink);font-weight:600}
-.le-chip .sep{opacity:.35}
-/* cursor halo */
-.le-halo{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:1px solid rgba(168,77,38,.45);pointer-events:none;z-index:9000;mix-blend-mode:multiply;transition:opacity .4s,border-color .3s;opacity:0}
-.le-halo::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--apri-d)}
-.le-halo.on{opacity:1}.le-halo.dark{border-color:rgba(244,230,210,.55);mix-blend-mode:normal}.le-halo.dark::after{background:var(--moon)}
-.le-halo.link{border-color:var(--apri)}
-/* tap ripples */
-.le-rip{position:fixed;width:12px;height:12px;margin:-6px;border-radius:50%;border:1.5px solid var(--sea);pointer-events:none;z-index:8999;animation:leRip 1.6s var(--breath) forwards}
-.le-rip.d{border-color:var(--moon)}
-@keyframes leRip{0%{transform:scale(.4);opacity:.7}100%{transform:scale(9);opacity:0}}
-/* wavy italic underlines */
-h2 em,.fcta em{text-decoration:underline wavy transparent;text-decoration-thickness:1.5px;text-underline-offset:.16em;text-decoration-skip-ink:none;transition:text-decoration-color 1.6s var(--breath)}
-h2.le-on em,.fcta.le-on em{text-decoration-color:color-mix(in srgb,var(--apri) 70%,transparent)}
-/* gull */
-.le-gull{position:absolute;top:9%;left:-60px;width:38px;height:16px;pointer-events:auto;cursor:pointer;z-index:3;opacity:.55}
-.le-gull path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
-.le-gull.fly{animation:leGull 22s linear forwards}
-.le-gull .w{transform-origin:19px 9px;animation:leFlap 1.1s ease-in-out infinite}
-.le-gull.fast .w{animation-duration:.35s}
-@keyframes leGull{0%{transform:translate(0,0)}25%{transform:translate(28vw,-14px)}50%{transform:translate(55vw,6px)}75%{transform:translate(82vw,-10px)}100%{transform:translate(115vw,4px)}}
-@keyframes leFlap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.35)}}
-/* cairn */
-.le-cairn{display:flex;align-items:flex-end;gap:22px;justify-content:center;padding:10px 0 6px}
-.le-cairn svg{width:150px;height:188px;overflow:visible}
-.le-cairn .pb{transition:transform .9s var(--ease)}
-.le-cairn .pb.drop{animation:leDrop .7s var(--ease)}
-@keyframes leDrop{0%{transform:translateY(-60px);opacity:0}60%{transform:translateY(3px);opacity:1}100%{transform:none}}
-.le-cairn .pile.wob{animation:leWob 1.2s var(--breath)}
-@keyframes leWob{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.5deg)}60%{transform:rotate(1.8deg)}}
-.le-cairn .pile{transform-origin:60px 148px}
-.le-cairn p{font:400 13px/1.5 var(--b);color:var(--dmut);max-width:230px}
-.le-cairn p b{display:block;font:italic 400 24px/1.1 var(--d);color:var(--moon);margin-bottom:6px}
-.le-cairn button{margin-top:10px;font:600 11px var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--dusk);background:var(--apri);border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
-/* breathing wordmark */
-.word.le-breathe{transition:letter-spacing 4s var(--breath),-webkit-text-stroke-color 4s;}
-.word.le-breathe.ex{letter-spacing:.02em;-webkit-text-stroke-color:rgba(243,167,116,.85)}
-.word.le-breathe.ex{transition-duration:6s}
-@media(max-width:1020px){.le-chip{order:8}}
-@media(max-width:700px){.le-chip{font-size:12px;gap:8px;margin-top:16px}.le-gull{display:none}.le-cairn svg{width:120px;height:150px}}
-@media(prefers-reduced-motion:reduce){.le-intro{display:none}.le-gull{display:none}.word.le-breathe{transition:none}}
-</style>
-<style id="le-color">
-/* colour pass: sunrise on the sea. Warm sand ground, sea-glass bands, deep sea-teal ink, coral sunrise accent */
-:root{--salt:#f7efe3;--salt2:#e2f0ea;--paper:#fffaf2;--ink:#0d3b3c;--ink2:#2c5754;--mut:#56706b;--line:rgba(13,59,60,.14);--line2:rgba(13,59,60,.28);
---apri:#ff8a5c;--apri-d:#cf4f26;--apri-l:#ffc6a6;--sea:#16706a;--glass:#d6ece5;--peach:#ffe4d2;--dusk2:#0a2b2f}
-html,body,body::before{background:var(--salt)}
-.nav{background:rgba(247,239,227,.88)}.nav.top{background:rgba(247,239,227,0)}
-.mbar{background:rgba(247,239,227,.94)}
-/* hero: sunrise over sea glass */
-.hero{background:linear-gradient(172deg,#ffe0cb 0%,#fdeee0 34%,#eef3ea 62%,#d3ebe3 100%)}
-.hero::before{background:radial-gradient(48% 44% at 52% 50%,rgba(255,170,130,.55),rgba(214,236,229,.35) 58%,transparent 75%)!important}
-.hero h1 em,.hero .eyebrow{color:var(--apri-d)}
-/* film knockout ground follows the warm page */
-.film .knock2{background:radial-gradient(80% 72% at 50% 56%,#fff6ec,#f6e8d8 66%,#ecdcc7)}
-/* bands */
-.fears{background:linear-gradient(180deg,var(--salt),var(--glass) 18%,var(--glass) 82%,var(--salt))}
-.rooms{background:var(--salt)}
-.frame .fp{background:var(--glass)}
-.build{background:linear-gradient(180deg,var(--salt),#d8eee6 22%,#cde8df 78%,var(--salt))}
-.feel{background:linear-gradient(180deg,var(--salt),var(--peach) 20%,var(--peach) 80%,var(--salt))}
-.pack{background:var(--salt)}
-.pk3 .mid{background:linear-gradient(160deg,#0f4a49,#0a2f33);box-shadow:0 40px 80px -30px rgba(13,59,60,.55)}
-.pk3 article:not(.mid):hover{background:rgba(255,250,242,.85)}
-section.sec[aria-label="Reviews"]{background:linear-gradient(180deg,var(--salt),var(--glass) 25%,var(--glass) 75%,var(--salt))}
-.book{background:linear-gradient(180deg,var(--salt),var(--peach))}
-#faq{background:var(--salt)}
-.ocard input:checked+span{background:var(--paper)}
-/* buttons: coral sunrise */
-.btn.hot{background:var(--ink);color:#fff}
-.btn.hot::before,.btn.hot i{color:var(--apri)}
-footer{background:radial-gradient(120% 60% at 50% 0%,rgba(255,138,92,.22),transparent 60%),var(--dusk2)}
-footer .word{-webkit-text-stroke-color:rgba(255,138,92,.6)}
-.word.le-breathe.ex{-webkit-text-stroke-color:rgba(255,170,130,.95)}
-/* artistic layer recoloured */
-.le-intro{background:linear-gradient(172deg,#ffe0cb,#fdeee0 45%,#d3ebe3)}
-.le-chip{background:rgba(255,250,242,.8)}
-.le-rip{border-color:var(--sea)}
-@media(prefers-color-scheme:dark){}
-</style>
-<style id="le-detail">
-/* detail pass */
-.hero{background:linear-gradient(172deg,#ffe0cb 0%,#fdeee0 34%,#eaf2ea 68%,var(--salt) 100%)}
-.nav .rp{display:none}
-::selection{background:var(--apri-l);color:var(--ink)}
-:focus-visible{outline-color:var(--apri-d)}
-section[id],header[id]{scroll-margin-top:72px}
-.logo .o{transform-box:fill-box;transform-origin:center;animation:leLogo 10s var(--breath) infinite}
-@keyframes leLogo{0%,100%{transform:scale(.82)}40%{transform:scale(1.08)}}
-/* fears */
-.ph-f{border-radius:12px;box-shadow:0 40px 70px -46px rgba(13,59,60,.55)}
-.ph-f img{transition:transform 2.4s var(--breath)}.ph:hover .ph-f img{transform:scale(1.03)}
-.ph-cap{display:flex;gap:10px;align-items:baseline}.ph-cap::before{content:"";width:16px;height:1px;background:var(--apri-d);flex:none;transform:translateY(-4px)}
-.fl li{transition:background .6s var(--breath),padding .6s var(--breath);border-radius:2px}
-@media(pointer:fine){.fl li:hover{background:linear-gradient(90deg,rgba(255,250,242,.6),rgba(255,250,242,0) 80%);padding-left:14px}}
-.fl li b{transition:color .4s}.fl li:hover b{color:var(--apri-d)}
-/* rooms */
-.frame .fp,.frame img{border-radius:10px}
-/* poses and sequences */
-.seq li svg{background:linear-gradient(180deg,var(--paper),#fff1e6);border-radius:10px;border-color:rgba(207,79,38,.18);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
-@media(pointer:fine){.seq li:hover svg{transform:translateY(-4px);box-shadow:0 18px 30px -22px rgba(207,79,38,.6)}}
-/* body map */
-#body .out{fill:rgba(255,250,242,.9)}
-#body{filter:drop-shadow(0 26px 30px rgba(207,79,38,.18))}
-#body .hs[aria-pressed=true] circle.p{stroke:var(--apri);stroke-opacity:.95;stroke-width:2}
-/* prices */
-@media(pointer:fine){.pk3 article:not(.mid){transition:transform .7s var(--ease),background .4s}.pk3 article:not(.mid):hover{transform:translateY(-6px)}}
-.pk3 .price{position:relative}
-.pk3 .mid .price::after{content:"";position:absolute;left:0;bottom:-6px;width:56px;height:2px;border-radius:2px;background:var(--apri)}
-.fine b{color:var(--apri-d)}
-/* reviews */
-.revs{align-items:center}
-.revs blockquote{position:relative}
-.revs blockquote::before{content:"\201C";position:absolute;left:-.04em;top:.18em;font:italic 400 4.6em/0 var(--d);color:var(--apri);opacity:.16;pointer-events:none;z-index:-1}
-.revs>div:first-child{align-self:center}
-.le-stars{display:flex;gap:6px;margin:-6px 0 20px}
-.le-stars i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--apri-d);position:relative;overflow:hidden}
-.le-stars i b{position:absolute;inset:0;background:var(--apri);transform-origin:0 50%}
-.revs cite::before{content:"";display:inline-block;width:18px;height:1px;background:var(--apri-d);margin-right:10px;vertical-align:middle}
-/* booking */
-.bk .assure li{position:relative;padding-left:36px}
-.assure li::before{content:"";position:absolute;left:0;top:20px;width:20px;height:20px;border-radius:50%;background:var(--apri-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.4l2.2 2.1 4.8-5' fill='none' stroke='%23cf4f26' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
-.flow{border-radius:14px;border-color:rgba(13,59,60,.12)}
-@media(max-width:700px){.prog{gap:6px}.prog li{letter-spacing:.04em;font-size:9px;white-space:nowrap}}
-/* faq */
-details{transition:background .6s var(--breath)}
-details[open]{background:linear-gradient(90deg,rgba(255,138,92,.09),rgba(255,138,92,0) 70%)}
-details[open] summary{color:var(--apri-d)}
-details[open] summary::after{background:linear-gradient(var(--apri-d),var(--apri-d)) 50% 50%/13px 1.5px no-repeat,linear-gradient(var(--apri-d),var(--apri-d)) 50% 50%/1.5px 13px no-repeat}
-summary{padding-left:4px}
-/* footer */
-footer .copy{transition:border-color .3s,color .3s}footer .copy:hover{border-color:var(--apri);color:var(--apri)}
-footer h3{color:var(--apri)}
-.le-cairn{border-top:1px solid var(--dline);margin-top:40px;padding-top:34px}
-@media(prefers-reduced-motion:reduce){.logo .o{animation:none}}
-</style>
-<style id="le-dawn">
-/* ---------- deep sea at dawn: hero ---------- */
-.hero{background:radial-gradient(40% 52% at 74% 50%,rgba(255,138,92,.30),rgba(255,138,92,0) 70%),radial-gradient(60% 40% at 20% 0%,rgba(120,190,180,.14),transparent 70%),linear-gradient(180deg,#082629 0%,#0c3538 55%,#0f3f40 88%,#163f3d 100%);color:#f4ece1}
-.hero::before{background:radial-gradient(46% 44% at 52% 50%,rgba(255,154,112,.34),rgba(255,154,112,.06) 55%,transparent 76%)!important}
-.hero h1{color:#f6eee3}.hero h1 em{color:#ff9a70}
-.hero .eyebrow{color:#ffc6a6}.hero .eyebrow::before{background:#ff9a70}
-.hero .lead{color:rgba(244,236,225,.78)}
-.hero .trust{border-top-color:rgba(244,236,225,.16);color:rgba(244,236,225,.6)}.hero .trust b{color:#f6eee3}
-.hero .sample{color:rgba(244,236,225,.6);border-color:rgba(244,236,225,.25)}
-.hero .btn{color:#f6eee3;border-color:rgba(244,236,225,.32)}.hero .btn:hover{border-color:#f6eee3}
-.hero .btn.hot{background:#ff8a5c;border-color:#ff8a5c;color:#0a2b2f;box-shadow:0 18px 44px -18px rgba(255,138,92,.8)}
-.hero .btn.hot:hover{background:#ff9d74}
-.hero .btn.hot::after{background:#0a2b2f}.hero .btn.hot i{color:#0a2b2f}
-.nav.top:not(.dark) .btn.hot i,.nav.top:not(.dark) .btn.hot span{color:#0a2b2f}
-.hero .dragtip,.hero .hsnd{color:rgba(244,236,225,.55)}
-.hero .tag span{color:rgba(244,236,225,.62)}.hero .tag span b{color:#f6eee3}.hero .tag::before{background:#f6eee3;opacity:.4}
-.hero .tag i{background:#0c3538;border-color:#ff9a70;box-shadow:0 0 0 5px rgba(255,138,92,.2)}
-.hero .le-chip{background:rgba(255,255,255,.06);border-color:rgba(244,236,225,.18);color:rgba(244,236,225,.72)}.hero .le-chip b{color:#f6eee3}
-.hero .le-gull path{stroke:#f6eee3}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,rgba(22,63,61,0),var(--salt));pointer-events:none;z-index:-1}
-/* nav sits on the dark hero until you scroll */
-.nav.top:not(.dark){color:#f6eee3;background:#082629!important;border-color:transparent}
-html:has(.nav.top:not(.dark)) body::before{background:#082629}
-.nav.top:not(.dark) .btn.hot{background:#ff8a5c;border-color:#ff8a5c;color:#0a2b2f}
-.nav.top:not(.dark) .snd{border-color:rgba(244,236,225,.25);color:#f6eee3}
-.nav.top:not(.dark) .snd[aria-pressed=true] .eq i{background:#ff9a70}
-.nav.top:not(.dark) ul a::after{background:#ff9a70}
-/* intro matches the hero */
-.le-intro{background:radial-gradient(50% 50% at 50% 50%,#0f3f40,#082629)}
-.le-intro .le-cap{color:rgba(244,236,225,.6)}.le-intro .le-cap b{color:#f6eee3}.le-intro .skipi{color:rgba(244,236,225,.55)}
-.le-intro .le-rings i{border-color:rgba(244,236,225,.22)}
-/* ---------- dusk: real sea at dusk ---------- */
-.le-duskv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;z-index:0;opacity:0;transition:opacity 1.6s var(--breath);transform-origin:40% 62%;will-change:transform,filter;background:linear-gradient(180deg,#5f6c8c,#c59a8e 60%,#3f4b5e)}
-.le-duskv.on{opacity:1}
-.le-duskshade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,18,24,.78) 0%,rgba(6,18,24,.5) 34%,rgba(6,18,24,.08) 62%,rgba(6,18,24,0) 100%),linear-gradient(180deg,rgba(6,18,24,.55) 0%,rgba(6,18,24,0) 30%,rgba(6,18,24,0) 72%,rgba(6,18,24,.6) 100%)}
-.dusk.le-real .stage3d{display:none}
-.dusk.le-real .bs{background:#1a2230}
-.dusk .txt,.dusk .dbar,.dusk .dcount{z-index:2}
-.dusk .dsteps b{text-shadow:0 2px 18px rgba(0,0,0,.35)}
-.le-duskcred{position:absolute;right:16px;bottom:10px;z-index:2;font:500 10px var(--b);letter-spacing:.08em;color:rgba(244,236,225,.45)}
-@media(max-width:700px){.le-duskshade{background:linear-gradient(180deg,rgba(6,18,24,.75) 0%,rgba(6,18,24,.45) 45%,rgba(6,18,24,.25) 70%,rgba(6,18,24,.65) 100%)}.le-duskv{object-position:42% 50%}}
-@media(prefers-reduced-motion:reduce){.le-duskv{transition:none}}
-</style>
-</head>
-<body>
 <title>Long Exhale</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="icon" type="image/svg+xml" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15.5' fill='%2311312f'/%3E%3Ccircle cx='16' cy='16' r='11.2' fill='none' stroke='%23edf0ec' stroke-opacity='.35' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f3a774'/%3E%3Ccircle cx='13.6' cy='13.4' r='2' fill='%23fff' fill-opacity='.55'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='a' cx='.56' cy='.64' r='.6'%3E%3Cstop offset='0' stop-color='%23ffe6c4'/%3E%3Cstop offset='.4' stop-color='%23f6b07a'/%3E%3Cstop offset='.8' stop-color='%23cf6a35'/%3E%3Cstop offset='1' stop-color='%236e3016'/%3E%3C/radialGradient%3E%3CradialGradient id='b'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.95'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='27' fill='url(%23a)'/%3E%3Cellipse cx='32' cy='47' rx='18' ry='9' fill='%23fff4e2' fill-opacity='.5'/%3E%3Cellipse cx='21' cy='20' rx='10' ry='5.5' transform='rotate(-37 21 20)' fill='url(%23b)'/%3E%3Ccircle cx='32' cy='32' r='26.4' fill='none' stroke='%235a2610' stroke-opacity='.45' stroke-width='1.3'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="description" content="Calm, alignment-first private and small-group yoga with Mara Quinn in Brighton &amp; Hove, Lewes, Worthing and online. No flexibility needed. First 1:1 session £65.">
-<meta name="theme-color" content="#082629" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#edf0ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#07141a" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
@@ -232,6 +26,8 @@ html:has(.nav.top:not(.dark)) body::before{background:#082629}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/hero-still.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+</head>
+<body>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 <style>
 /* metric-matched fallbacks so the swap from system fonts to the web fonts does not move the layout */
@@ -341,6 +137,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .stage3d canvas.grabbing{cursor:grabbing}
 .stage3d .still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 1.6s}
 .stage3d.live canvas{opacity:1}.stage3d.live .still{opacity:0}
+/* the boards fade into the page at every edge, whatever the canvas shape */
+.hero .stage3d canvas,.hero .stage3d .still,.cstage canvas,.cstage .still{-webkit-mask-image:linear-gradient(180deg,transparent,#000 9%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 9%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
 .tag{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity 1.2s;will-change:transform;z-index:3}.tag.pinned{opacity:1}
 .tag i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--paper);border:1.5px solid var(--apri-d);box-shadow:0 0 0 5px rgba(243,167,116,.22)}
 .tag span{position:absolute;white-space:nowrap;font:400 13px/1.35 var(--b);color:var(--mut)}
@@ -349,7 +147,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tag.t1::before{width:96px;transform:rotate(-142deg)}.tag.t1 span{right:84px;top:-86px;text-align:right}
 .tag.t2::before{width:84px;transform:rotate(124deg)}.tag.t2 span{right:56px;top:72px;text-align:right}
 @media(max-width:1240px){.tag.t1{display:none}}
-.tag.t3::before{width:80px;transform:rotate(-58deg)}.tag.t3 span{left:30px;top:-104px}
+.tag.t3::before{width:150px;transform:rotate(-66deg)}.tag.t3 span{left:56px;top:-176px}
 .dragtip{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font:500 11px var(--b);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);white-space:nowrap;display:flex;gap:10px;align-items:center}
 .dragtip::before,.dragtip::after{content:"";width:22px;height:1px;background:var(--line2)}
 .bcue{position:absolute;left:50%;top:18px;transform:translateX(-50%);display:flex;white-space:nowrap;align-items:center;gap:10px;font:500 11px var(--b);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);z-index:3;pointer-events:none}
@@ -640,7 +438,7 @@ footer{background:var(--dusk2);color:var(--salt);padding:var(--pad) 0 0;overflow
   <p class="hsnd" id="hsnd" aria-hidden="true"><span id="hsndT">Tap anywhere to let the music in</span></p>
  </div>
  <div class="stage3d" id="heroStage">
-  <img class="still" src="assets/hero-still.webp" alt="A half-unrolled sage yoga mat with a cork block, a linen strap and a floating glass orb" width="1200" height="1100" fetchpriority="high">
+  <img class="still" src="assets/hero-still.webp" alt="A half-unrolled sage yoga mat with cork blocks, a cotton strap and a glass orb, on pale oak boards" width="1200" height="1100" fetchpriority="high">
   <canvas id="hero3d" tabindex="0" role="img" aria-label="3D still life of a yoga mat, cork blocks, a linen strap and a glass breath orb that swells for four counts and settles for six. Drag or use the arrow keys to turn it."></canvas>
   <p class="bcue" aria-hidden="true"><span id="bcueT">Breathe in</span><i id="bcueBar"></i><span>4 in · 6 out</span></p>
   <div class="tag t1" data-a="block"><i></i><span><b>Cork block, 6 cm</b>props make every pose reachable</span></div>
@@ -695,7 +493,7 @@ footer{background:var(--dusk2);color:var(--salt);padding:var(--pad) 0 0;overflow
  <div class="head"><div><p class="eyebrow">Build your practice</p><h2>Ten minutes counts. <em>Start there.</em></h2></div><p class="lead">Tell us what hurts, what you want and how much time is honest. You get a gentle weekly plan and a short sequence to try tonight. The mat, the blocks and the breath on the left follow your choices.</p></div>
  <div class="bgrid">
   <div class="cstage stage3d" id="cfgStage">
-   <img class="still" src="assets/cfg-still.webp" alt="The mat, blocks and glass orb seen from above" width="1100" height="1200" loading="lazy" decoding="async">
+   <img class="still" src="assets/cfg-still.webp" alt="The mat, cork blocks and glass orb on oak boards, seen from above" width="1100" height="1200" loading="lazy" decoding="async">
    <canvas id="cfg3d" tabindex="0" role="img" aria-label="3D preview of your practice: the mat colour follows your main goal, the number of blocks follows your level, and the orb breathes at your suggested pace. Drag to turn."></canvas>
    <div class="readout" aria-live="polite"><span><b id="rMin">20</b>Min a day</span><span><b id="rDays">3</b>Days a week</span><span class="r3"><b id="rPace">4 · 6</b>Breath, in · out</span></div>
    <div id="ringAnchor"><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="r0" cx="100" cy="100" r="96"/><circle class="r1" cx="100" cy="100" r="96" id="ring1"/><circle class="r2" cx="100" cy="100" r="99" id="ring2" pathLength="100" stroke-dasharray="0 100"/></svg></div></div>
@@ -724,7 +522,6 @@ footer{background:var(--dusk2);color:var(--salt);padding:var(--pad) 0 0;overflow
 
 <section class="dusk" id="dusk" aria-label="Breathe at dusk">
  <div class="bs">
-  <video class="le-duskv" id="leDuskV" muted loop playsinline preload="metadata" aria-hidden="true" data-hd="https://videos.pexels.com/video-files/9557713/9557713-hd_1920_1080_24fps.mp4" data-sd="https://videos.pexels.com/video-files/9557713/9557713-sd_960_540_24fps.mp4"></video><div class="le-duskshade" aria-hidden="true"></div>
   <div class="stage3d"><canvas id="dusk3d" role="img" aria-label="A full moon over a dark sea. Its light swells as you scroll through the in-breath, and ripples spread across the water on the out-breath."></canvas></div>
   <div class="txt"><div class="wrap">
    <p class="eyebrow">Breathe at dusk</p>
@@ -889,11 +686,11 @@ const poseSVG=k=>{const p=P[k];return '<svg class="pose" viewBox="0 3 64 56" ari
 const seqHTML=ks=>ks.map(k=>'<li>'+poseSVG(k)+P[k].n+'</li>').join('');
 
 /* ---------- build your practice ---------- */
-const GOAL={back:{n:'Back ease',c:'#7d998a',orb:'#f3a774',pat:[4,0,6,0],seq:['seat','cat','child','sphinx','twist','wall','rest']},
- flex:{n:'Flexibility',c:'#e9a37b',orb:'#f6c98f',pat:[4,0,6,0],seq:['stand','fold','lunge','dog','fig4','twist','rest']},
- sleep:{n:'Stress & sleep',c:'#5c6f8e',orb:'#a9b8e8',pat:[4,0,8,0],seq:['seat','child','wall','twist','fig4','rest','seat']},
- strength:{n:'Strength',c:'#2f5f59',orb:'#9fd3c0',pat:[4,0,4,0],seq:['stand','chair','warrior','lunge','bridge','rest']},
- run:{n:'Running recovery',c:'#c6b39a',orb:'#f3a774',pat:[4,0,6,0],seq:['dog','lunge','fig4','fold','wall','twist','rest']}};
+const GOAL={back:{n:'Back ease',c:'#8e9c8b',orb:'#f3a774',pat:[4,0,6,0],seq:['seat','cat','child','sphinx','twist','wall','rest']},
+ flex:{n:'Flexibility',c:'#b98c74',orb:'#f6c98f',pat:[4,0,6,0],seq:['stand','fold','lunge','dog','fig4','twist','rest']},
+ sleep:{n:'Stress & sleep',c:'#7a8391',orb:'#a9b8e8',pat:[4,0,8,0],seq:['seat','child','wall','twist','fig4','rest','seat']},
+ strength:{n:'Strength',c:'#5c6b5c',orb:'#9fd3c0',pat:[4,0,4,0],seq:['stand','chair','warrior','lunge','bridge','rest']},
+ run:{n:'Running recovery',c:'#b4a893',orb:'#f3a774',pat:[4,0,6,0],seq:['dog','lunge','fig4','fold','wall','twist','rest']}};
 const LVL={new:{n:'Brand new',b:3},some:{n:'Some yoga',b:2},reg:{n:'Practise often',b:1}};
 const FMT={person:'In person',online:'Online'};
 const PK={intro:{n:'1:1 Intro session',p:65,u:''},coach:{n:'6-week 1:1 coaching',p:360,u:''},online:{n:'Online programme',p:45,u:' a month'},class:{n:'Small-group drop-in',p:16,u:''}};
@@ -1045,13 +842,21 @@ function guideFrame(){const g=B.g;if(!g)return;const t=now()-g.t0,b=window.__leB
 gBtn.addEventListener('click',()=>B.g?stopGuide():startGuide());
 $('#heroBreathe').addEventListener('click',()=>{$('#build').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>{if(!B.g)startGuide()},reduce?50:900)});
 
-/* ---------- tab icon: the orb breathes while sound plays (visible tab only) ---------- */
-const fav=$('#fav'),FAV0=fav.getAttribute('href'),fcv=document.createElement('canvas');fcv.width=fcv.height=32;let favT=0;
-function favDraw(){const x=fcv.getContext('2d');if(!x)return;const b=window.__leBreath(B.g?'cfg':'hero').v;x.clearRect(0,0,32,32);
- x.fillStyle='#11312f';x.beginPath();x.arc(16,16,15.5,0,7);x.fill();x.strokeStyle='rgba(237,240,236,.35)';x.lineWidth=1.2;x.beginPath();x.arc(16,16,11.2,0,7);x.stroke();
- const r=5.4+b*3.4;x.fillStyle='#f3a774';x.beginPath();x.arc(16,16,r,0,7);x.fill();x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(16-r*.34,16-r*.37,r*.28,0,7);x.fill();
- try{fav.setAttribute('href',fcv.toDataURL('image/png'))}catch(e){}}
-function favSync(){const on=!reduce&&!document.hidden&&(TR.live||!!B.g);if(on&&!favT){favT=setInterval(favDraw,150)}else if(!on&&favT){clearInterval(favT);favT=0;fav.setAttribute('href',FAV0)}}
+/* ---------- tab icon: a small glass orb that breathes 4 in, 6 out whenever the tab is visible ---------- */
+/* drawOrb is shared with the touch icon: apricot body light, a refracted bright crescent low down, a soft window highlight */
+function drawOrb(x,S,b){const c=S/2,r=S*(.36+b*.085),T=(a)=>x.createRadialGradient(...a);
+ x.clearRect(0,0,S,S);
+ let g=T([c-r*.05,c+r*.92,0,c,c+r*.92,r*1.05]);g.addColorStop(0,'rgba(60,30,14,.32)');g.addColorStop(1,'rgba(60,30,14,0)');x.fillStyle=g;x.beginPath();x.ellipse(c,c+r*.92,r*1.05,r*.28,0,0,7);x.fill();
+ g=T([c+r*.12,c+r*.3,r*.05,c,c,r]);g.addColorStop(0,'#ffe6c4');g.addColorStop(.38,'#f6b07a');g.addColorStop(.78,'#cf6a35');g.addColorStop(1,'#6e3016');x.fillStyle=g;x.beginPath();x.arc(c,c,r,0,7);x.fill();
+ g=T([c,c+r*.62,0,c,c+r*.62,r*.62]);g.addColorStop(0,'rgba(255,244,226,'+(.55+b*.3)+')');g.addColorStop(1,'rgba(255,244,226,0)');x.fillStyle=g;x.beginPath();x.ellipse(c,c+r*.55,r*.7,r*.36,0,0,7);x.fill();
+ x.save();x.translate(c-r*.38,c-r*.42);x.rotate(-.65);g=T([0,0,0,0,0,r*.36]);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.55,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.scale(1,.55);x.beginPath();x.arc(0,0,r*.36,0,7);x.fill();x.restore();
+ x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(c+r*.42,c-r*.3,Math.max(.7,r*.05),0,7);x.fill();
+ x.lineWidth=Math.max(1,S/48);x.strokeStyle='rgba(90,38,16,.45)';x.beginPath();x.arc(c,c,r-x.lineWidth/2,0,7);x.stroke()}
+window.__leDrawOrb=drawOrb;
+const fav=document.getElementById('fav')||document.querySelector('link[rel~="icon"]'),FAV0=fav&&fav.getAttribute('href'),fcv=document.createElement('canvas');fcv.width=fcv.height=64;let favT=0;
+function favDraw(){const x=fcv.getContext('2d');if(!x||!fav)return;const b=reduce?.6:window.__leBreath(B.g?'cfg':'hero').v;drawOrb(x,64,b);try{fav.setAttribute('href',fcv.toDataURL('image/png'))}catch(e){}}
+function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!favT){favT=setInterval(favDraw,90)}else if(!on&&favT){clearInterval(favT);favT=0}}
+if(reduce)favDraw();document.addEventListener('visibilitychange',favSync);
 document.addEventListener('change',e=>{if(e.target.closest('.chip,.ocard'))uiTick()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-pick],.fnav button,summary,#hsG .hs'))uiTick()});
 window.__leSound=TR;window.__leAU=AU;window.__leB=B;
@@ -1140,124 +945,5 @@ requestAnimationFrame(tick);
 })();
 </script>
 <script type="module" src="assets/app3d.js"></script>
-<div class="le-intro" id="leIntro" aria-hidden="true" hidden><div class="le-rings"><i></i><i></i><i></i></div><div class="le-orb"></div><p class="le-cap"><span id="leCapW">Breathe in</span><b>Long Exhale</b></p><button class="skipi" type="button" id="leSkip">Skip</button></div>
-<svg class="le-wave" id="leWave" viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><path class="bg" d=""/><path class="fg" d=""/></svg>
-<div class="le-halo" id="leHalo" aria-hidden="true"></div>
-<script id="le-art-js">
-(function(){
-const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
-const AU=()=>window.__leAU,live=()=>window.__leSound&&window.__leSound.live&&AU()&&AU().ctx;
-function tone(f,dur=.9,vol=.05,type='sine'){if(!live())return;const c=AU().ctx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AU().out);o.start(t);o.stop(t+dur+.05)}
-
-/* 1. intro: one breath in, one breath out */
-const intro=$('#leIntro');let seen=false;try{seen=sessionStorage.getItem('leIntro')}catch(e){}
-if(intro&&!seen&&!RM){intro.hidden=false;intro.classList.add('wait');requestAnimationFrame(()=>requestAnimationFrame(()=>intro.classList.remove('wait')));document.documentElement.style.overflow='hidden';
- const cw=$('#leCapW');setTimeout(()=>{cw.style.opacity=0;setTimeout(()=>{cw.textContent='and out';cw.style.opacity=1},380)},1450);
- const done=()=>{if(intro.classList.contains('out'))return;intro.classList.add('out');document.documentElement.style.overflow='';try{sessionStorage.setItem('leIntro','1')}catch(e){};setTimeout(()=>intro.remove(),1000)};
- setTimeout(done,3300);intro.addEventListener('click',done);$('#leSkip').addEventListener('click',done);
-}else if(intro)intro.remove();
-
-/* 2. wave scroll progress */
-const wave=$('#leWave');
-if(wave){const bg=wave.querySelector('.bg'),fg=wave.querySelector('.fg');let ph=0,L=0;
- const build=()=>{let d='M0 3.5';for(let x=0;x<=1000;x+=10){d+=` L${x} ${(3.5+Math.sin(x/34+ph)*2.2).toFixed(2)}`}bg.setAttribute('d',d);fg.setAttribute('d',d);try{L=fg.getTotalLength()}catch(e){L=1100}fg.style.strokeDasharray=L};
- const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight;const k=h>0?Math.min(1,scrollY/h):0;fg.style.strokeDashoffset=L*(1-k)};
- build();upd();addEventListener('scroll',upd,{passive:true});addEventListener('resize',()=>{build();upd()});
- if(!RM){let last=0;(function loop(t){if(t-last>80){ph+=.06;build();upd();last=t}requestAnimationFrame(loop)})(0)}
-}
-
-/* 3. live Hove chip: local time, sunset, next class */
-const trust=$('.hero .trust');
-if(trust){const chip=document.createElement('p');chip.className='le-chip';chip.innerHTML='<span class="sun" aria-hidden="true"></span><span id="leChipT">Hove</span>';trust.after(chip);
- const LAT=50.827,LON=-0.168;
- function sunTimes(d){const rad=Math.PI/180,J=d/86400000+2440587.5,n=Math.round(J-2451545.0009+LON/360);const Js=2451545.0009-LON/360+n;
-  const M=(357.5291+0.98560028*(Js-2451545))%360,C=1.9148*Math.sin(M*rad)+0.02*Math.sin(2*M*rad)+0.0003*Math.sin(3*M*rad),lam=(M+C+180+102.9372)%360;
-  const Jt=Js+0.0053*Math.sin(M*rad)-0.0069*Math.sin(2*lam*rad),dec=Math.asin(Math.sin(lam*rad)*Math.sin(23.44*rad));
-  const w=Math.acos((Math.sin(-0.833*rad)-Math.sin(LAT*rad)*Math.sin(dec))/(Math.cos(LAT*rad)*Math.cos(dec)))/rad;
-  const toD=j=>new Date((j-2440587.5)*86400000);return{rise:toD(Jt-w/360),set:toD(Jt+w/360)}}
- const fmt=d=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'}).format(d);
- function london(d){const p=new Intl.DateTimeFormat('en-GB',{weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23',timeZone:'Europe/London'}).formatToParts(d);const g=k=>p.find(x=>x.type===k).value;return{wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),m:+g('hour')*60+ +g('minute')}}
- const CL=[[2,1110],[4,1110],[6,540]];// Tue 18:30, Thu 18:30, Sat 09:00
- function nextClass(now){const L=london(now);let best=null;for(const[wd,m]of CL){let dd=(wd-L.wd+7)%7;if(dd===0&&m<=L.m)dd=7;const mins=dd*1440+m-L.m;if(!best||mins<best.mins)best={wd,m,mins}}return best}
- function render(){const now=new Date();const st=sunTimes(now);let set=st.set;if(isNaN(set))return;const sm=Math.round((set-now)/60000);
-  const nc=nextClass(now);const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][nc.wd],hh=String(Math.floor(nc.m/60)).padStart(2,'0')+':'+String(nc.m%60).padStart(2,'0');
-  const inT=nc.mins<60?`in ${nc.mins} min`:nc.mins<1440?`in ${Math.round(nc.mins/60)} h`:`${day} ${hh}`;
-  const sunTxt=sm>0&&sm<=60?`<b>golden hour</b> on the seafront`:sm>0?`sunset <b>${fmt(set)}</b>`:`sun down at <b>${fmt(set)}</b>`;
-  $('#leChipT').innerHTML=`Hove <b>${fmt(now)}</b><span class="sep"> · </span>${sunTxt}<span class="sep"> · </span>next class <b>${inT}</b>`}
- render();setInterval(render,30000);
-}
-
-/* 4. cursor halo that breathes */
-const halo=$('#leHalo');
-if(halo&&FINE&&!RM){let x=-99,y=-99,hx=x,hy=y,shown=false;
- addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!shown){halo.classList.add('on');shown=true;hx=x;hy=y}
-  const t=e.target;halo.classList.toggle('link',!!t.closest('a,button,label,summary,input,select,[role=button]'));
-  halo.classList.toggle('dark',!!t.closest('#dusk,footer,.film,.pk3 .mid,.nav.dark,.hero'))},{passive:true});
- document.addEventListener('mouseleave',()=>{halo.classList.remove('on');shown=false});
- (function loop(){hx+=(x-hx)*.18;hy+=(y-hy)*.18;let sc=1;try{const b=window.__leBreath&&window.__leBreath();if(b&&typeof b.v==='number')sc=.75+b.v*.55}catch(e){}
-  halo.style.transform=`translate(${hx}px,${hy}px) scale(${sc.toFixed(3)})`;requestAnimationFrame(loop)})();
-}else if(halo)halo.remove();
-
-/* 5. tap ripples like a still pool */
-if(!RM)addEventListener('pointerdown',e=>{const t=e.target;if(t.closest('a,button,input,select,textarea,label,summary,canvas,.le-cairn,[role=button],#leIntro'))return;
- const d=!!t.closest('#dusk,footer,.film,.hero');for(let i=0;i<2;i++){const r=document.createElement('i');r.className='le-rip'+(d?' d':'');r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';r.style.animationDelay=(i*.22)+'s';document.body.appendChild(r);setTimeout(()=>r.remove(),2200)}
- tone(d?392:523.25,1.4,.035)},{passive:true});
-
-/* 6. wavy underline draws on italic words as they arrive */
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('le-on');io.unobserve(en.target)}}),{threshold:.6});
-$$('h2,.fcta').forEach(h=>{if(h.querySelector('em'))io.observe(h)});
-
-/* 7. a gull over the hero */
-const hero=$('.hero');
-if(hero&&!RM){if(getComputedStyle(hero).position==='static')hero.style.position='relative';
- const g=document.createElementNS('http://www.w3.org/2000/svg','svg');g.setAttribute('viewBox','0 0 38 16');g.setAttribute('class','le-gull');g.setAttribute('aria-hidden','true');
- g.innerHTML='<g class="w"><path d="M2 9 Q10 1 19 9 Q28 1 36 9"/></g>';hero.appendChild(g);
- const fly=()=>{g.classList.remove('fly','fast');void g.getBoundingClientRect();g.style.top=(6+Math.random()*10)+'%';g.classList.add('fly')};
- setTimeout(fly,seen?2500:5200);g.addEventListener('animationend',e=>{if(e.animationName==='leGull')setTimeout(fly,18000+Math.random()*12000)});
- g.addEventListener('click',()=>{g.classList.add('fast');tone(1568,.25,.03,'triangle');setTimeout(()=>tone(1318,.3,.03,'triangle'),140);setTimeout(()=>g.classList.remove('fast'),1600)});
-}
-
-/* 8. cairn in the footer: balance a pebble */
-const fcta=$('footer .fcols');
-if(fcta){const box=document.createElement('div');box.className='le-cairn';
- box.innerHTML='<svg viewBox="0 0 120 150" aria-hidden="true"><g class="pile" id="lePile"></g></svg><div><p><b>Balance one more.</b>Mara ends every session with a still minute. Stack a pebble, take one long breath out.</p><button type="button" id="lePb">Add a pebble</button></div>';
- fcta.after(box);
- const pile=$('#lePile'),cols=['#c9b8a3','#a99d8c','#d8d2c4','#8f9a92','#e3cfb8','#b7aa98','#cfd6cf'];
- const P=[[60,138,34,11],[58,117,27,10],[62,98,22,9],[59,81,18,8],[61,66,14,7],[60,53,11,6],[60,42,8,5]];let n=0;
- const add=(anim)=>{if(n>=P.length){pile.innerHTML='';n=0}const[cx,cy,rx,ry]=P[n];const e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');e.setAttribute('cx',cx);e.setAttribute('cy',cy);e.setAttribute('rx',rx);e.setAttribute('ry',ry);e.setAttribute('fill',cols[n]);e.setAttribute('class','pb'+(anim?' drop':''));pile.appendChild(e);
-  const h=document.createElementNS('http://www.w3.org/2000/svg','ellipse');h.setAttribute('cx',cx-rx*.3);h.setAttribute('cy',cy-ry*.35);h.setAttribute('rx',rx*.35);h.setAttribute('ry',ry*.25);h.setAttribute('fill','#fff');h.setAttribute('opacity','.18');h.setAttribute('class','pb'+(anim?' drop':''));pile.appendChild(h);n++;
-  if(anim){pile.classList.remove('wob');void pile.getBoundingClientRect();pile.classList.add('wob');tone(220+n*55,.6,.05,'triangle');const b=$('#lePb');b.textContent=n>=P.length?'Start again':'Add a pebble';if(n>=P.length){const t=$('#toast');if(t){t.textContent='Seven stones. Now one long breath out.';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3200)}}}};
- add(false);add(false);add(false);$('#lePb').addEventListener('click',()=>add(true));
-}
-
-/* 9. footer wordmark breathes: 4 in, 6 out */
-const word=$('footer .word');
-if(word&&!RM){word.classList.add('le-breathe');let inb=true;const step=()=>{word.classList.toggle('ex',inb);setTimeout(step,inb?4000:6000);inb=!inb};
- const wo=new IntersectionObserver(es=>{if(es[0].isIntersecting){step();wo.disconnect()}});wo.observe(word)}
-
-/* 10. tab title */
-const T0=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'Breathe out… \u{1F30A}':T0});
-})();
-</script>
-<script id="le-detail-js">
-(function(){const sc=document.querySelector('.revs .score');if(sc){const v=4.9,w=document.createElement('div');w.className='le-stars';w.setAttribute('aria-hidden','true');
- for(let i=0;i<5;i++){const f=Math.max(0,Math.min(1,v-i));w.insertAdjacentHTML('beforeend',`<i><b style="transform:scaleX(${f})"></b></i>`)}sc.after(w)}})();
-</script>
-<script id="le-dawn-js">
-(function(){
-const v=document.getElementById('leDuskV'),dusk=document.getElementById('dusk');if(!v||!dusk)return;
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,small=matchMedia('(max-width:900px)').matches;
-let loaded=false;
-function load(){if(loaded)return;loaded=true;v.src=small?v.dataset.sd:v.dataset.hd;v.load();v.play().catch(()=>{})}
-v.addEventListener('playing',()=>{v.classList.add('on');dusk.classList.add('le-real')});
-v.addEventListener('error',()=>{dusk.classList.remove('le-real')});
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load();v.play&&loaded&&v.play().catch(()=>{})}else if(loaded)v.pause()}),{rootMargin:'60% 0px'}).observe(dusk);
-const cr=document.createElement('p');cr.className='le-duskcred';cr.textContent='Video: Luz Calor Som, Pexels';dusk.querySelector('.bs').appendChild(cr);
-if(!RM){let sc=1.02,br=.78;(function loop(){const st=window.__leDuskState||{in:0,out:0};const k=st.in*(1-st.out);
- sc+=((1.02+.08*k)-sc)*.06;br+=((.74+.3*k)-br)*.06;v.style.transform=`scale(${sc.toFixed(4)})`;v.style.filter=`brightness(${br.toFixed(3)}) saturate(${(1+.15*k).toFixed(3)})`;
- v.playbackRate=Math.max(.5,.85-.3*st.out);requestAnimationFrame(loop)})()}
-})();
-</script>
 </body>
 </html>
