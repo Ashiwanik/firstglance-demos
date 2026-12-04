@@ -27,6 +27,66 @@
 <link rel="preload" as="image" href="assets/hero-poster.webp" type="image/webp" fetchpriority="high" media="(min-width: 701px)">
 <link rel="preload" as="image" href="assets/hero-poster-m.webp" type="image/webp" fetchpriority="high" media="(max-width: 700px)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style id="le-up">
+/* film: shown straight away, one screen, breathing overlay */
+.film{height:auto!important}
+.film .fs{position:relative!important;height:min(92vh,860px)!important;min-height:480px}
+.film .knock,.film .knock2,.film .fin,.film .hint{display:none!important}
+.film .shade{opacity:1!important;background:linear-gradient(180deg,rgba(7,20,26,.15) 0%,rgba(7,20,26,0) 30%,rgba(7,20,26,.72))!important}
+.film .fcap{opacity:1!important;transform:none!important;z-index:3}
+.film video,.film .poster{transform:scale(1.04);animation:leDrift 18s ease-in-out infinite alternate}
+@keyframes leDrift{to{transform:scale(1.1) translateY(-1.5%)}}
+.le-bf{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:2;display:grid;justify-items:center;gap:6px;pointer-events:none;color:#fff}
+.le-bfr{position:absolute;top:50%;left:50%;width:min(46vw,380px);aspect-ratio:1;transform:translate(-50%,-58%)}
+.le-bfr i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,246,236,.55);animation:leRing 10s cubic-bezier(.45,0,.35,1) infinite}
+.le-bfr i:nth-child(2){inset:12%;border-color:rgba(255,246,236,.35);animation-delay:-.4s}
+.le-bfr i:nth-child(3){inset:24%;background:radial-gradient(circle,rgba(255,186,140,.28),rgba(255,186,140,0) 70%);border-color:rgba(255,186,140,.5);animation-delay:-.8s}
+@keyframes leRing{0%{transform:scale(.72);opacity:.5}40%{transform:scale(1);opacity:1}100%{transform:scale(.72);opacity:.5}}
+.le-bfw{margin:0;font:400 clamp(64px,13vw,190px)/1 var(--d);letter-spacing:-.03em;text-shadow:0 10px 50px rgba(7,20,26,.35);animation:leWord 10s cubic-bezier(.45,0,.35,1) infinite}
+@keyframes leWord{0%{letter-spacing:-.05em;opacity:.82}40%{letter-spacing:.02em;opacity:1}100%{letter-spacing:-.05em;opacity:.82}}
+.le-bft{position:relative;height:1.4em;margin:0;font:500 12px/1.4 var(--b);letter-spacing:.28em;text-transform:uppercase;width:16em;text-align:center}
+.le-bft span{position:absolute;inset:0;animation:leTin 10s linear infinite}
+.le-bft .out{animation-name:leTout}
+@keyframes leTin{0%,36%{opacity:1}42%,96%{opacity:0}100%{opacity:1}}
+@keyframes leTout{0%,38%{opacity:0}44%,94%{opacity:1}100%{opacity:0}}
+@media(max-width:700px){.film .fs{height:80vh!important;min-height:420px}.le-bf{top:38%}.le-bfr{width:72vw}}
+@media(prefers-reduced-motion:reduce){.le-bfr i,.le-bfw,.le-bft span,.film video,.film .poster{animation:none!important}.le-bft .out{opacity:0}}
+/* plan finder */
+.le-fit{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:clamp(28px,3vw,44px)}
+.le-fit .q{font:500 14px var(--b);color:var(--mut);margin-right:6px;width:100%}
+@media(min-width:900px){.le-fit .q{width:auto}}
+.le-fit button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,250,242,.7);color:var(--ink);font:500 14px var(--b);padding:11px 16px;border-radius:99px;cursor:pointer;transition:background .3s,border-color .3s,transform .4s var(--ease)}
+.le-fit button:hover{transform:translateY(-2px);border-color:var(--apri)}
+.le-fit button b{font-size:16px;font-weight:400}
+.le-fit button[aria-pressed=true]{background:var(--ink);color:#fff6ec;border-color:var(--ink)}
+.le-fitm{min-height:1.5em;margin:12px 0 0;font:400 clamp(17px,1.6vw,21px)/1.4 var(--d);color:var(--apri-d)}
+.pk3.le-picking article{transition:opacity .5s,transform .7s var(--ease),box-shadow .7s}
+.pk3.le-picking article:not(.le-pick){opacity:.45}
+.pk3 article.le-pick{box-shadow:0 0 0 2px var(--apri),0 30px 60px -30px rgba(168,77,38,.5);transform:translateY(-6px)}
+/* quick answers */
+.le-qa{padding-top:clamp(70px,8vw,120px)!important}
+.le-qa-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(26px,3.4vw,44px)}
+.le-qa-top .lead{max-width:340px;margin:0}
+.le-qa-grid{columns:3 280px;column-gap:16px}
+.le-qc{break-inside:avoid;display:block;margin:0 0 16px;background:rgba(255,250,242,.82);border-radius:20px;box-shadow:0 1px 0 var(--line),0 14px 34px -22px rgba(13,59,60,.45);transition:transform .4s var(--ease),box-shadow .4s}
+.le-qc:hover{transform:translateY(-3px)}
+.le-qc summary{list-style:none;cursor:pointer;padding:22px 22px 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;position:relative}
+.le-qc summary::-webkit-details-marker{display:none}
+.le-qc summary::after,.le-qc summary::before{content:none!important;display:none!important}
+.le-qc .ic{grid-row:1/3;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6ec,#fde3cf);display:grid;place-items:center;font-size:22px}
+.le-qc .q{font:400 13.5px/1.35 var(--b);color:var(--mut);padding-right:26px;align-self:end}
+.le-qc .a{font:400 21px/1.2 var(--d);color:var(--ink)}
+.le-qc .pl{position:absolute;right:18px;top:18px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:400 17px/1 var(--b);color:var(--apri-d);transition:transform .4s var(--ease),background .3s}
+.le-qc[open]{box-shadow:0 0 0 1.5px var(--apri),0 20px 40px -22px rgba(168,77,38,.45)}
+.le-qc[open] .pl{transform:rotate(45deg);background:var(--apri);color:#fff;border-color:var(--apri)}
+.le-qc p{margin:0;padding:0 22px 22px 84px;font-size:15px;line-height:1.6;color:var(--mut);animation:leQIn .5s var(--ease)}
+@keyframes leQIn{from{opacity:0;transform:translateY(-4px)}}
+.le-qa-end{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;padding:20px 24px;border-radius:20px;background:linear-gradient(120deg,#0f4a49,#0a2f33);color:#f6eee3}
+.le-qa-end p{margin:0;flex:1;min-width:220px}.le-qa-end b{font-weight:600}
+.le-qa-end .dot{width:12px;height:12px;border-radius:50%;background:var(--apri);box-shadow:0 0 0 6px rgba(255,138,92,.2);animation:leRing 10s infinite}
+.le-qa-end .btn{background:#f6eee3;color:#0a2f33}
+@media(max-width:600px){.le-qc p{padding-left:22px}}
+</style>
 </head>
 <body>
 <style>
@@ -484,7 +544,7 @@ footer{background:var(--dusk2);color:var(--salt);padding:var(--pad) 0 0;overflow
 
 <section class="film" id="film" aria-label="Exhale">
  <div class="fs">
-  <img class="poster" src="assets/film-poster.webp" alt="" loading="lazy" decoding="async">
+  <img class="poster" src="assets/film-poster.webp" alt="" decoding="async" fetchpriority="high">
   <video id="filmv" muted loop playsinline preload="none" poster="assets/film-poster.webp" data-hd="assets/film-hd.mp4" data-sd="assets/film-sd.mp4" aria-label="A woman by a calm sea raises her arms on an in-breath and lowers her hands to her heart on the out-breath"></video>
   <div class="knock" id="knock" aria-hidden="true"><span id="kw">exhale</span></div>
   <div class="knock knock2" id="knock2" aria-hidden="true"><span id="kw2">exhale</span></div>
@@ -492,13 +552,14 @@ footer{background:var(--dusk2);color:var(--salt);padding:var(--pad) 0 0;overflow
   <div class="shade" id="fshade"></div>
   <div class="fcap" id="fcap"><div class="wrap"><h2>Six counts out. <em>The rest follows.</em></h2><p>Most of the stiffness people bring to a first session is a held breath. So that is where we start, before any stretch.</p></div></div>
   <div class="hint" id="fhint">Scroll slowly</div>
+  <div class="le-bf" aria-hidden="true"><div class="le-bfr"><i></i><i></i><i></i></div><p class="le-bfw">exhale</p><p class="le-bft"><span class="in">Breathe in · 4</span><span class="out">Breathe out · 6</span></p></div>
  </div>
 </section>
 
 <section class="fears" aria-label="Before your first session"><div class="wrap">
  <div class="fg">
   <div class="l"><p class="eyebrow rv">If you are nervous, good</p><h2 class="rv">Most people arrive <em>stiff, busy and unsure.</em></h2><p class="lead rv">That is who these sessions are built for. Mara spent eight years teaching office workers and runners before she started Long Exhale, and the first thing she changes is the pace.</p></div>
-  <figure class="ph rv"><div class="ph-f" style="background:#7b7f76"><img src="assets/b-support.webp" alt="A woman lies on a grey mat on her back, supported by a blue block, while a teacher’s hands guide her arm" width="1200" height="801" loading="lazy" decoding="async"></div><figcaption class="ph-cap">Supported, slow, adjusted to you. Props are part of the practice, not a crutch.</figcaption></figure>
+  <figure class="ph rv"><div class="ph-f" style="background:#7b7f76"><img src="assets/b-support.webp" alt="A woman lies on a grey mat on her back, supported by a blue block, while a teacher’s hands guide her arm" width="1200" height="801" loading="eager" decoding="async"></div><figcaption class="ph-cap">Supported, slow, adjusted to you. Props are part of the practice, not a crutch.</figcaption></figure>
  </div>
  <ul class="fl">
   <li class="rv"><b>I’m not flexible enough</b><p>Flexibility is something yoga builds, not a ticket in. We use blocks, straps and bent knees freely, and measure progress in how you feel on a Tuesday afternoon.</p></li>
@@ -511,11 +572,11 @@ footer{background:var(--dusk2);color:var(--salt);padding:var(--pad) 0 0;overflow
  <div class="ss">
   <div class="head"><div><p class="eyebrow">Where we practise</p><h2>Five ways to <em>slow down.</em></h2></div><div class="count" aria-hidden="true"><b id="sn">01</b>/ 06</div></div>
   <div class="track" id="track">
-   <article class="frame wide"><span class="no" aria-hidden="true">01</span><div class="fp" style="background:#dddbd6"><img style="object-position:40% 50%" src="assets/g-sea.webp" alt="A woman stands on a sandy beach, arms folded overhead, facing a calm sea under a pale sky" width="1400" height="935" loading="lazy" decoding="async"></div><h3>By the sea, in season</h3><p>Small outdoor sessions on the Hove seafront from May to September, weather kindly permitting.</p></article>
-   <article class="frame"><span class="no" aria-hidden="true">02</span><div class="fp" style="background:#a7a69f"><img style="object-position:50% 30%" src="assets/g-one.webp" alt="A teacher kneels behind a student in a gentle backbend, hands resting on her shoulders" width="860" height="1290" loading="lazy" decoding="async"></div><h3>One to one</h3><p>Hands-on cues if you want them, always asked first. Your home, a hired studio or the park.</p></article>
-   <article class="frame"><span class="no" aria-hidden="true">03</span><div class="fp" style="background:#a9997a"><img src="assets/g-hands.webp" alt="Seen from above, two hands rest on a grey mat laid on a cork floor" width="860" height="688" loading="lazy" decoding="async"></div><h3>Props, not pressure</h3><p>Cork, linen and a wall. We bring the floor up to meet you.</p></article>
-   <article class="frame wide"><span class="no" aria-hidden="true">04</span><div class="fp" style="background:#9a9a8e"><img style="object-position:50% 45%" src="assets/g-group.webp" alt="Three people sit on grey mats in a bright studio, eyes closed, with blocks beside them" width="1400" height="934" loading="lazy" decoding="async"></div><h3>Six mats, no mirrors</h3><p>Small-group classes in Hove on Tuesday and Thursday evenings and Saturday mornings. £16 to drop in.</p></article>
-   <article class="frame wide"><span class="no" aria-hidden="true">05</span><div class="fp" style="background:#8f8c7f"><img style="object-position:42% 50%" src="assets/g-online.webp" alt="A woman at home in her living room follows a yoga teacher on a laptop on a small wooden table" width="1400" height="934" loading="lazy" decoding="async"></div><h3>Online, properly cued</h3><p>Live sessions where Mara can see you, plus short recorded practices between them.</p></article>
+   <article class="frame wide"><span class="no" aria-hidden="true">01</span><div class="fp" style="background:#dddbd6"><img style="object-position:40% 50%" src="assets/g-sea.webp" alt="A woman stands on a sandy beach, arms folded overhead, facing a calm sea under a pale sky" width="1400" height="935" loading="eager" decoding="async"></div><h3>By the sea, in season</h3><p>Small outdoor sessions on the Hove seafront from May to September, weather kindly permitting.</p></article>
+   <article class="frame"><span class="no" aria-hidden="true">02</span><div class="fp" style="background:#a7a69f"><img style="object-position:50% 30%" src="assets/g-one.webp" alt="A teacher kneels behind a student in a gentle backbend, hands resting on her shoulders" width="860" height="1290" loading="eager" decoding="async"></div><h3>One to one</h3><p>Hands-on cues if you want them, always asked first. Your home, a hired studio or the park.</p></article>
+   <article class="frame"><span class="no" aria-hidden="true">03</span><div class="fp" style="background:#a9997a"><img src="assets/g-hands.webp" alt="Seen from above, two hands rest on a grey mat laid on a cork floor" width="860" height="688" loading="eager" decoding="async"></div><h3>Props, not pressure</h3><p>Cork, linen and a wall. We bring the floor up to meet you.</p></article>
+   <article class="frame wide"><span class="no" aria-hidden="true">04</span><div class="fp" style="background:#9a9a8e"><img style="object-position:50% 45%" src="assets/g-group.webp" alt="Three people sit on grey mats in a bright studio, eyes closed, with blocks beside them" width="1400" height="934" loading="eager" decoding="async"></div><h3>Six mats, no mirrors</h3><p>Small-group classes in Hove on Tuesday and Thursday evenings and Saturday mornings. £16 to drop in.</p></article>
+   <article class="frame wide"><span class="no" aria-hidden="true">05</span><div class="fp" style="background:#8f8c7f"><img style="object-position:42% 50%" src="assets/g-online.webp" alt="A woman at home in her living room follows a yoga teacher on a laptop on a small wooden table" width="1400" height="934" loading="eager" decoding="async"></div><h3>Online, properly cued</h3><p>Live sessions where Mara can see you, plus short recorded practices between them.</p></article>
    <article class="frame cta"><span class="no" aria-hidden="true">06</span><div class="fp"><div><h3>Your mat, <em>unrolled.</em></h3><a class="btn apri" href="#book">Book a first session <i>→</i></a></div></div></article>
   </div>
   <div class="sbar"><i id="sbar"></i></div>
@@ -589,6 +650,13 @@ footer{background:var(--dusk2);color:var(--salt);padding:var(--pad) 0 0;overflow
 
 <section class="pack" id="packages" aria-label="Prices"><div class="wrap">
  <div class="two"><div><p class="eyebrow">Prices</p><h2 style="margin-top:20px">Three ways to <em>begin.</em></h2></div><p class="lead">Every 1:1 starts with a health chat and movement check. In-person sessions come to you anywhere in Brighton &amp; Hove, Lewes or Worthing at no extra cost.</p></div>
+ <div class="le-fit" role="group" aria-label="Which option suits you">
+  <span class="q">Not sure where to start? Tap what sounds like you:</span>
+  <button type="button" data-i="0" aria-pressed="false"><b>🌱</b>I’m brand new to yoga</button>
+  <button type="button" data-i="1" aria-pressed="false"><b>🌊</b>I want real, lasting change</button>
+  <button type="button" data-i="2" aria-pressed="false"><b>🕰️</b>I’m busy or far from Brighton</button>
+ </div>
+ <p class="le-fitm" id="leFitM" aria-live="polite"></p>
  <div class="pk3">
   <article><h3>1:1 Intro session</h3><p class="price">£65<small>75 minutes, in person or online</small></p><ul><li>Health chat and simple movement checks</li><li>A practice shaped to your body today</li><li>A 15-minute home sequence, written up</li><li>Mats, blocks and straps brought to you</li></ul><button class="btn" type="button" data-pick="intro">Choose the Intro</button></article>
   <article class="mid"><h3>6-week 1:1 coaching</h3><p class="price">£360<small>six 60-minute sessions, one a week</small></p><ul><li>Everything in the Intro, every week</li><li>A home plan that changes as you do</li><li>Voice-note check-ins between sessions</li><li>Short recorded practices for busy days</li><li>Reschedule any session with 24 hours’ notice</li></ul><button class="btn apri" type="button" data-pick="coach">Choose 6-week coaching <i>→</i></button></article>
@@ -611,16 +679,10 @@ footer{background:var(--dusk2);color:var(--salt);padding:var(--pad) 0 0;overflow
  <div class="flow" id="flow"><ol class="prog" id="prog"><li class="on">Format</li><li>Time</li><li>About you</li><li>Review</li></ol><div id="step"></div></div>
 </div></section>
 
-<section class="sec" id="faq" style="padding-top:0" aria-label="Questions"><div class="wrap faq">
- <div><p class="eyebrow">Questions</p><h2>Before you <em>unroll a mat.</em></h2></div>
- <div>
-  <details open><summary>I can’t touch my toes. Is this for me?</summary><p>Yes. Most clients start where you are. We bend the knees, raise the floor with blocks and use a strap instead of reaching. Flexibility comes as a side effect of regular, comfortable practice, never as an entry requirement.</p></details>
-  <details><summary>I have an injury, or I’m pregnant. Can I still come?</summary><p>Often, yes, with care. Tell us in the booking form. For pregnancy, recent surgery, a new injury or anything your GP or physio is treating, Mara asks for clearance from your GP or midwife before the first session, then adapts every pose. Yoga supports medical care; it does not replace it.</p></details>
-  <details><summary>What do I need to bring?</summary><p>Nothing for in-person sessions: Mara brings mats, cork blocks, straps and a bolster. Wear something comfortable you can move in. Bare feet are best, socks are fine.</p></details>
-  <details><summary>How do online sessions work?</summary><p>You get a video link by email. A laptop or tablet on a chair or low table, about two metres away, so Mara can see your whole mat. Headphones help. A cushion and a belt can stand in for props.</p></details>
-  <details><summary>What if I need to cancel?</summary><p>Reschedule or cancel free of charge up to 24 hours before. Inside 24 hours the session is charged, unless you are unwell, in which case we will always find another time.</p></details>
-  <details><summary>Is Mara qualified and insured?</summary><p>Mara completed 500 hours of teacher training, including pre- and postnatal and yoga for back care, and holds public liability and professional indemnity insurance for home, studio, outdoor and online teaching. Certificates are available on request.</p></details>
- </div>
+<section class="sec le-qa" id="faq" aria-label="Questions"><div class="wrap">
+ <div class="le-qa-top"><div><p class="eyebrow">Questions</p><h2>Before you <em>unroll a mat.</em></h2></div><p class="lead">The short answer is on each card. Tap one for the full answer.</p></div>
+ <div class="le-qa-grid"><details class="le-qc"><summary><span class="ic" aria-hidden="true">🦶</span><span class="q">I can’t touch my toes. Is this for me?</span><b class="a">Yes. Start where you are.</b><span class="pl" aria-hidden="true">+</span></summary><p>Most clients start where you are. We bend the knees, raise the floor with blocks and use a strap instead of reaching. Flexibility comes as a side effect of regular, comfortable practice, never as an entry requirement.</p></details><details class="le-qc"><summary><span class="ic" aria-hidden="true">🤰</span><span class="q">I have an injury, or I’m pregnant. Can I still come?</span><b class="a">Often, yes, with care.</b><span class="pl" aria-hidden="true">+</span></summary><p>Tell us in the booking form. For pregnancy, recent surgery, a new injury or anything your GP or physio is treating, Mara asks for clearance from your GP or midwife before the first session, then adapts every pose. Yoga supports medical care; it does not replace it.</p></details><details class="le-qc"><summary><span class="ic" aria-hidden="true">🎒</span><span class="q">What do I need to bring?</span><b class="a">Nothing. Mara brings the props.</b><span class="pl" aria-hidden="true">+</span></summary><p>For in-person sessions Mara brings mats, cork blocks, straps and a bolster. Wear something comfortable you can move in. Bare feet are best, socks are fine.</p></details><details class="le-qc"><summary><span class="ic" aria-hidden="true">💻</span><span class="q">How do online sessions work?</span><b class="a">A video link and a bit of floor.</b><span class="pl" aria-hidden="true">+</span></summary><p>You get a video link by email. Put a laptop or tablet on a chair or low table, about two metres away, so Mara can see your whole mat. Headphones help. A cushion and a belt can stand in for props.</p></details><details class="le-qc"><summary><span class="ic" aria-hidden="true">📅</span><span class="q">What if I need to cancel?</span><b class="a">Free up to 24 hours before.</b><span class="pl" aria-hidden="true">+</span></summary><p>Reschedule or cancel free of charge up to 24 hours before. Inside 24 hours the session is charged, unless you are unwell, in which case we will always find another time.</p></details><details class="le-qc"><summary><span class="ic" aria-hidden="true">🎓</span><span class="q">Is Mara qualified and insured?</span><b class="a">Yes: 500 hours, fully insured.</b><span class="pl" aria-hidden="true">+</span></summary><p>Mara completed 500 hours of teacher training, including pre- and postnatal and yoga for back care, and holds public liability and professional indemnity insurance for home, studio, outdoor and online teaching. Certificates are available on request.</p></details></div>
+ <div class="le-qa-end"><span class="dot" aria-hidden="true"></span><p><b>Still wondering about something?</b> Mara answers messages within one working day.</p><a class="btn" href="#book">Ask in the booking form <i>→</i></a></div>
 </div></section>
 </main>
 
@@ -1072,6 +1134,13 @@ if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){let mag=null
  document.addEventListener('pointerleave',rel)}
 sync();cfgReady=true;
 requestAnimationFrame(tick);
+})();
+</script>
+<script id="le-up-js">
+(function(){var M=['Start with the <em>1:1 Intro session</em>: one unhurried session, shaped to your body today, with a short routine to take home.','The <em>6-week 1:1 coaching</em> is made for this: one session a week and a home plan that changes as you do.','The <em>Online programme</em> fits around you: three 20-minute practices a week and a live check-in each month.'];
+ var bs=[].slice.call(document.querySelectorAll('.le-fit button')),pk=document.querySelector('.pk3'),arts=pk?[].slice.call(pk.querySelectorAll(':scope>article')):[],m=document.getElementById('leFitM');
+ bs.forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.i,on=b.getAttribute('aria-pressed')!=='true';bs.forEach(function(o){o.setAttribute('aria-pressed',o===b&&on)});
+  pk.classList.toggle('le-picking',on);arts.forEach(function(a,k){a.classList.toggle('le-pick',on&&k===i)});m.innerHTML=on?M[i]:'';});});
 })();
 </script>
 </body>
