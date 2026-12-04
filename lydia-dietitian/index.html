@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Lydia, UK dietitian: sustainable nutrition for busy UK and Hong Kong lifestyles. Diabetes, IBS, no restriction. A free website concept by FirstGlance Studio.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Ccircle%20cx%3D'32'%20cy%3D'32'%20r%3D'31'%20fill%3D'%23E5EFE2'%2F%3E%3Ccircle%20cx%3D'32'%20cy%3D'32'%20r%3D'27'%20fill%3D'%23FFFFFF'%2F%3E%3Cpath%20d%3D'M32%2010A22%2022%200%200%201%2032%2054Z'%20fill%3D'%231B7A46'%2F%3E%3Cpath%20d%3D'M32%2032L32%2010A22%2022%200%200%200%2010%2032Z'%20fill%3D'%23E9A919'%2F%3E%3Cpath%20d%3D'M32%2032L10%2032A22%2022%200%200%200%2032%2054Z'%20fill%3D'%23B8245C'%2F%3E%3C%2Fsvg%3E">
+<meta property="og:title" content="Lydia · UK Dietitian · Health is Ur Wealth">
+
+<meta name="theme-color" content="#F2F7F0">
+<style>body{margin:0}img{max-width:100%}</style>
+<title>Lydia · UK Dietitian · Website concept by FirstGlance Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: a steel thali on a leaf-pale table. The plate is the one bold object; its three food-group
+   colours (leaf, haldi, beet) carry every chart and tag on the page. Everything else stays quiet. */
+:root{
+  --bg:#F2F7F0; --bg2:#E5EFE2; --card:#FFFFFF; --ink:#16271C; --muted:#52675A; --line:#CFDDCD;
+  --leaf:#1B7A46; --leaf-soft:#D9EEDD; --on-leaf:#FFFFFF;
+  --haldi:#EBAA12; --haldi-ink:#8A5800; --haldi-soft:#FBEFC9;
+  --beet:#B3245A; --beet-soft:#F8DDE7;
+  --clove:#8A6A52; --steel:#C3CECA; --steel2:#E9EEEC;
+  --shadow:0 30px 60px -40px rgba(22,60,36,.45);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1912; --bg2:#13231A; --card:#182B20; --ink:#EAF4EB; --muted:#9FB6A6; --line:#2A4234;
+  --leaf:#52C686; --leaf-soft:#1D3A2A; --on-leaf:#06180D;
+  --haldi:#F4BD3A; --haldi-ink:#F4BD3A; --haldi-soft:#3A3013;
+  --beet:#F0719F; --beet-soft:#402030;
+  --clove:#BFA28B; --steel:#4A5C55; --steel2:#26372F;
+  --shadow:0 30px 60px -40px rgba(0,0,0,.9); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1912; --bg2:#13231A; --card:#182B20; --ink:#EAF4EB; --muted:#9FB6A6; --line:#2A4234;
+  --leaf:#52C686; --leaf-soft:#1D3A2A; --on-leaf:#06180D;
+  --haldi:#F4BD3A; --haldi-ink:#F4BD3A; --haldi-soft:#3A3013;
+  --beet:#F0719F; --beet-soft:#402030;
+  --clove:#BFA28B; --steel:#4A5C55; --steel2:#26372F;
+  --shadow:0 30px 60px -40px rgba(0,0,0,.9); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:var(--leaf)}
+:focus-visible{outline:2px solid var(--beet);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.02em;font-weight:700}
+h2{font-size:clamp(2rem,4vw,3.1rem)}
+h2 em,h1 em{font-style:italic;font-weight:500;color:var(--leaf)}
+h3{font-size:1.25rem}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:14px;height:14px;border-radius:0 70% 0 70%;background:var(--leaf);flex:none}
+.lede{font-size:1.1rem;color:var(--muted);max-width:60ch}
+.sec{padding-block:clamp(56px,8vw,104px)}
+.sec.alt{background:var(--bg2)}
+.sec-head{display:grid;gap:14px;margin-bottom:36px;max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.6vw,28px);box-shadow:var(--shadow)}
+.flat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.small{font-size:.82rem;color:var(--muted)}
+.ph{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--muted);padding:4px 9px;border-radius:6px;display:inline-block;justify-self:start}
+
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 .96rem var(--body);padding:13px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s,border-color .2s;color:var(--ink);background:none}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--leaf);color:var(--on-leaf)}
+.btn-ghost{border-color:var(--line);background:var(--card)}
+.btn-ghost:hover{border-color:var(--leaf)}
+.btn-small{padding:8px 15px;font-size:.86rem}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;min-height:66px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:700;font-size:1.16rem;white-space:nowrap}
+.brand-mark{width:32px;height:32px;border-radius:50%;flex:none;border:3px solid var(--steel);background:conic-gradient(var(--leaf) 0 50%,var(--beet) 0 75%,var(--haldi) 0)}
+.nav ul{display:flex;gap:20px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500}
+.nav ul a:hover{color:var(--leaf)}
+@media (max-width:960px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+
+.hero{padding-block:clamp(32px,5vw,64px) clamp(48px,7vw,88px);position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(2.8rem,7vw,5.6rem);letter-spacing:-.035em;margin-top:18px}
+.hero .lede{margin-top:22px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px}
+.stats div{padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.stats b{display:block;font-family:var(--display);font-size:1.6rem;line-height:1.1}
+.stats div:nth-child(1) b{color:var(--leaf)}.stats div:nth-child(2) b{color:var(--beet)}.stats div:nth-child(3) b{color:var(--haldi-ink)}
+.stats span{font-size:.8rem;color:var(--muted);line-height:1.35;display:block;margin-top:4px}
+@media (max-width:520px){.stats{grid-template-columns:1fr}}
+.thali{position:relative;max-width:460px;width:100%;justify-self:center}
+.thali svg{display:block;width:100%;height:auto;filter:drop-shadow(0 40px 40px rgba(20,50,30,.28))}
+.chip-float{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);animation:bob 6s ease-in-out infinite}
+.chip-float i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:500 .68rem var(--mono);font-style:normal;flex:none}
+.chip-float b{display:block;font-size:.9rem;line-height:1.2}
+.chip-float small{display:block;font-size:.74rem;color:var(--muted)}
+.chip-a{left:-6px;top:4%}.chip-a i{background:var(--leaf-soft);color:var(--leaf)}
+.chip-b{right:-6px;bottom:6%;animation-delay:-3s}.chip-b i{background:var(--beet-soft);color:var(--beet)}
+@keyframes bob{50%{transform:translateY(-7px)}}
+
+/* plate drawing */
+.rim{fill:var(--steel)}.rim2{fill:var(--steel2)}.well{fill:var(--card)}
+.g-veg{fill:var(--leaf)}.g-pro{fill:var(--beet)}.g-grain{fill:var(--haldi)}.g-extra{fill:var(--clove)}
+.seg{stroke:var(--card);stroke-width:3;transition:d .4s}
+.plate-num{font:700 34px var(--display);fill:var(--ink);text-anchor:middle}
+.plate-cap{font:500 10px var(--mono);letter-spacing:.14em;fill:var(--muted);text-anchor:middle}
+.plate-lab{font:600 12px var(--body);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:2.5px}
+
+.builder{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:start}
+@media (max-width:900px){.builder{grid-template-columns:minmax(0,1fr)}}
+.foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.food{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);min-width:0}
+.food.has{border-color:var(--leaf);background:var(--leaf-soft)}
+.food .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.food .nm{flex:1;min-width:0;font-weight:600;font-size:.9rem;line-height:1.25}
+.food .nm small{display:block;font-weight:400;color:var(--muted);font-size:.76rem}
+.stepper-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 1rem var(--body);cursor:pointer;line-height:1;flex:none}
+.stepper-btn:hover{border-color:var(--leaf)}
+.food output{font:500 .9rem var(--mono);min-width:1.4ch;text-align:center;font-variant-numeric:tabular-nums}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+.result{display:grid;gap:18px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px)}
+@media (max-width:900px){.result{position:static}}
+.result svg{max-width:300px;width:100%;margin:0 auto;display:block}
+.bars{display:grid;gap:12px}
+.bar-row{display:grid;grid-template-columns:86px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:.86rem}
+.bar-row b{font-weight:600}
+.bar{height:12px;border-radius:99px;background:var(--bg2);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;transition:width .4s}
+.bar .mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:2px}
+.bar-row span{font:500 .8rem var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.totals div{padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.totals b{display:block;font:700 1.3rem var(--display);font-variant-numeric:tabular-nums}
+.totals span{font:500 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.verdict{padding:14px 16px;border-radius:14px;background:var(--haldi-soft);border:1px solid var(--haldi);font-size:.95rem}
+.verdict.good{background:var(--leaf-soft);border-color:var(--leaf)}
+.verdict b{display:block;font-family:var(--display);font-size:1.1rem;margin-bottom:2px}
+
+.timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.timeline li{display:grid;gap:8px;align-content:start;border-top:4px solid var(--leaf)}
+.timeline li:nth-child(3n+2){border-top-color:var(--beet)}.timeline li:nth-child(3n){border-top-color:var(--haldi)}
+.timeline .t{font:500 .76rem var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.timeline h3{font-size:1.1rem}
+.timeline p{font-size:.9rem;color:var(--muted)}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{font:600 .9rem var(--body);background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer}
+.tabs button:hover{border-color:var(--leaf);color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--leaf);border-color:var(--leaf);color:var(--on-leaf)}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,44px)}
+@media (max-width:820px){.panel{grid-template-columns:minmax(0,1fr)}}
+.panel h3{font-size:clamp(1.7rem,3vw,2.3rem);margin-top:8px}
+.panel>div{display:grid;gap:16px;align-content:start;min-width:0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.facts div{background:var(--bg);border:1px solid var(--line);padding:12px 14px;border-radius:12px}
+.facts dt{font:500 .66rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:4px 0 0;font-weight:600;font-size:.92rem}
+.pill-list{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.pill-list li{font-size:.85rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+
+.planner{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.planner{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+select,input[type="text"],input[type="tel"],input[type="time"],input[type="search"],input[type="number"]{width:100%;font:inherit;font-size:.95rem;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+select:focus,input:focus{border-color:var(--leaf);outline:none;box-shadow:0 0 0 3px var(--leaf-soft)}
+.field{display:grid;gap:4px;margin-bottom:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.form-row{grid-template-columns:1fr}}
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.prog-bar{flex:1;height:8px;border-radius:9px;background:var(--bg2);overflow:hidden}
+.prog-bar i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
+.prog b{font:500 .82rem var(--mono);white-space:nowrap}
+.steps{list-style:none;margin:0;padding:0;display:grid}
+.steps li{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:12px;padding:13px 0;align-items:start;border-bottom:1px solid var(--line)}
+.steps time{font:500 .78rem var(--mono);color:var(--leaf);font-variant-numeric:tabular-nums;padding-top:2px}
+.steps p{font-size:.95rem;font-weight:600}
+.steps p span{display:block;color:var(--muted);font-size:.86rem;font-weight:400;margin-top:2px}
+.steps input{width:22px;height:22px;accent-color:var(--leaf);margin-top:2px}
+.steps li.done p{opacity:.45;text-decoration:line-through}
+.tip{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--beet-soft);font-size:.9rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.toast{font-size:.85rem;color:var(--leaf);font-weight:600}
+
+.decoder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.decoder{grid-template-columns:minmax(0,1fr)}}
+.decoder h3{font:500 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;color:var(--muted)}
+.terms{display:grid;max-height:440px;overflow:auto;margin:12px 0 0;padding-right:6px}
+.term{padding:12px 0;border-bottom:1px solid var(--line)}
+.term dt{font-weight:700;font-size:.95rem}
+.term dd{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.tag{font:500 .62rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.tag.ok{background:var(--leaf-soft);color:var(--leaf)}
+.tag.check{background:var(--haldi-soft);color:var(--haldi-ink)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+td:first-child{font-weight:600}
+td{font-variant-numeric:tabular-nums}
+.bmi{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
+.bmi-out{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.bmi-out b{font:700 2rem var(--display);font-variant-numeric:tabular-nums}
+
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.path{display:grid;gap:10px;align-content:start}
+.path .who{font:500 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--beet)}
+.path p{color:var(--muted);font-size:.93rem}
+.path a{font-weight:600;text-decoration:none}
+.price .n{font:700 1.9rem var(--display)}
+.price ul{margin:0;padding:0;list-style:none;font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+.price ul li::before{content:"✓ ";color:var(--leaf)}
+
+.world{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+@media (max-width:860px){.world{grid-template-columns:minmax(0,1fr)}}
+.best{background:var(--leaf-soft);color:var(--leaf);font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.off{color:var(--muted);white-space:nowrap}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media (max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+.creds{display:grid;gap:10px;margin:0}
+.creds div{padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.creds dt{font:500 .66rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.creds dd{margin:3px 0 0;font-weight:600}
+blockquote{margin:24px 0 0;font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.25;max-width:30ch;padding-left:18px;border-left:4px solid var(--haldi)}
+.about p+p{margin-top:14px}
+
+.story{display:grid;gap:14px;align-content:start}
+.story p{font-size:1rem}
+.story footer{font:500 .76rem var(--mono);color:var(--muted)}
+.faq{display:grid;gap:10px;max-width:820px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+summary{cursor:pointer;font-weight:600;font-size:1.02rem;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 1.3rem var(--mono);line-height:1;color:var(--leaf);transition:transform .25s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;color:var(--muted);max-width:68ch}
+
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
+@media (max-width:860px){.book{grid-template-columns:minmax(0,1fr)}}
+.stepper{display:flex;gap:6px;margin-bottom:20px}
+.stepper i{flex:1;height:5px;border-radius:9px;background:var(--bg2)}
+.stepper i.on{background:var(--leaf)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:500;font-size:.88rem;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;background:var(--bg);position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label:has(input:checked){border-color:var(--leaf);background:var(--leaf-soft);color:var(--leaf);font-weight:700}
+.chips label:has(input:focus-visible){outline:2px solid var(--beet);outline-offset:2px}
+.contact-lines{display:grid;gap:10px;margin-top:22px}
+.contact-lines div{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);flex-wrap:wrap}
+.contact-lines span{font:500 .9rem var(--mono);user-select:all}
+.err{color:var(--beet);font-size:.88rem;margin-bottom:10px}
+.bdone{display:grid;gap:10px}
+[hidden]{display:none!important}
+.done-big{font:700 1.8rem var(--display);color:var(--leaf)}
+
+footer.site{border-top:1px solid var(--line);padding-block:36px;font-size:.84rem;color:var(--muted)}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer.site p{max-width:64ch}
+</style>
+
+<style id="art">
+/* ---------- art layer: tiny details ---------- */
+::selection{background:var(--haldi-soft);color:var(--ink)}
+input,textarea,select{caret-color:var(--leaf)}
+html{scrollbar-color:color-mix(in srgb,var(--leaf) 55%,transparent) transparent;scrollbar-width:thin}
+/* paper grain, like a cotton table cloth */
+.art-grain{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.05;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme="dark"] .art-grain{mix-blend-mode:soft-light;opacity:.09}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .art-grain{mix-blend-mode:soft-light;opacity:.09}}
+/* reading progress: three food-group colours under the header */
+header.top{--p:0}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:0 50%;transform:scaleX(var(--p));
+ background:linear-gradient(90deg,var(--leaf) 0 50%,var(--beet) 50% 75%,var(--haldi) 75% 100%);transition:transform .12s linear}
+/* scroll-spy: a tiny leaf under the section you are in */
+.nav ul a{position:relative;transition:color .2s}
+.nav ul a::after{content:"";position:absolute;left:50%;bottom:-9px;width:8px;height:8px;border-radius:0 70% 0 70%;background:var(--leaf);transform:translateX(-50%) scale(0) rotate(-20deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.nav ul a.on{color:var(--leaf)}
+.nav ul a.on::after{transform:translateX(-50%) scale(1) rotate(0)}
+.brand-mark{transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.brand:hover .brand-mark{transform:rotate(180deg)}
+/* hero: steam, spices, a plate that answers the hand */
+.thali{perspective:900px}
+.thali svg#heroPlate{transition:transform .5s cubic-bezier(.2,.8,.2,1);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));cursor:pointer}
+.thali .chip-float{z-index:3}
+#heroPlate:focus{outline:none}#heroPlate:focus-visible{outline:2px solid var(--beet);outline-offset:6px;border-radius:50%}
+.art-spice{position:absolute;z-index:1;pointer-events:none;will-change:transform;transform:translate(var(--mx,0),var(--my,0)) rotate(var(--r,0deg));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.art-spice svg{display:block;overflow:visible;animation:drift 9s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(6deg)}}
+.art-seed{position:fixed;left:0;top:0;pointer-events:none;z-index:80;width:7px;height:3.4px;border-radius:50%;background:#7A5A3A;will-change:transform,opacity}
+.art-seed.pep{width:5px;height:5px;background:#2E2A26}
+.art-seed.leaf{width:9px;height:9px;border-radius:0 70% 0 70%;background:var(--leaf)}
+.art-hint{position:absolute;left:50%;transform:translateX(-50%);bottom:-14px;white-space:nowrap;font:500 .7rem var(--mono);letter-spacing:.08em;color:var(--muted);opacity:0;transition:opacity .6s}
+.art-hint.on{opacity:.8}
+/* hand-drawn underline under the italic part of headings */
+h1 em{position:relative}
+h2 em{text-decoration:underline wavy transparent;text-decoration-thickness:2px;text-underline-offset:.2em;text-decoration-skip-ink:none;transition:text-decoration-color 1.2s ease .3s}
+.art-drawn em{text-decoration-color:color-mix(in srgb,var(--haldi) 80%,transparent)}
+.art-ul{position:absolute;left:-2%;bottom:-.14em;width:104%;height:.32em;overflow:visible;pointer-events:none}
+.art-ul path{fill:none;stroke:var(--haldi);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);transition:stroke-dashoffset 1.1s cubic-bezier(.6,.05,.2,1) .25s;opacity:.85}
+h1 .art-ul path{stroke-width:5}
+.art-drawn .art-ul path{stroke-dashoffset:0}
+/* gentle reveal as you scroll (only when JS runs) */
+.art-js .art-r{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--sd,0s)}
+.art-js .art-r.art-in{opacity:1;transform:none}
+.eyebrow::before{transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.art-in .eyebrow::before,.sec-head.art-in .eyebrow::before{animation:leafsway 1.4s ease .2s 1}
+@keyframes leafsway{0%{transform:rotate(0)}30%{transform:rotate(-24deg)}60%{transform:rotate(12deg)}100%{transform:rotate(0)}}
+/* cards lift a little, like a katori picked up */
+.flat,.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .3s}
+.flat:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--leaf) 35%,var(--line));box-shadow:0 22px 40px -28px rgba(22,60,36,.45)}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;top:-4px;left:0;height:4px;width:100%;background:var(--bg);transform-origin:100% 50%;transform:scaleX(1);transition:transform 1s cubic-bezier(.6,.05,.2,1) var(--sd,0s);border-radius:2px}
+.timeline li.art-in::before{transform:scaleX(0)}
+/* buttons: a quick shine and an arrow that leans forward */
+.btn-primary{position:relative;overflow:hidden;isolation:isolate}
+.btn-primary::after{content:"";position:absolute;inset:-2px;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 66%);transform:translateX(-120%);transition:transform .8s}
+.btn-primary:hover::after{transform:translateX(120%)}
+.art-arrow{display:inline-block;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.btn:hover .art-arrow{transform:translateX(4px)}
+.btn:active{transform:translateY(0) scale(.98)}
+/* counts */
+.stats b{font-variant-numeric:tabular-nums}
+/* back to top: a tiny thali */
+.art-top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:55;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(14px) scale(.9);transition:opacity .35s,transform .35s cubic-bezier(.3,1.5,.5,1);pointer-events:none;padding:0}
+.art-top.on{opacity:1;transform:none;pointer-events:auto}
+.art-top:hover svg{transform:rotate(-90deg)}
+.art-top svg{transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+/* footer signature */
+.art-sign{display:flex;align-items:center;gap:14px;width:100%;padding-top:8px;border-top:1px dashed var(--line);margin-top:6px}
+.art-sign svg{flex:none}
+.art-sign span{font:italic 500 1.9rem var(--display);color:var(--leaf);letter-spacing:-.01em;line-height:1}
+.art-sign small{font:500 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){.art-grain{display:none}.art-js .art-r{opacity:1;transform:none}.art-ul path{stroke-dashoffset:0}h2 em{text-decoration-color:color-mix(in srgb,var(--haldi) 80%,transparent)}.timeline li::before{display:none}}
+@media (max-width:700px){.art-spice.far{display:none}.art-hint{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Lydia · UK Dietitian</a>
+    <ul>
+      <li><a href="#plate">Build a plate</a></li>
+      <li><a href="#care">What I treat</a></li>
+      <li><a href="#day">Plan a day</a></li>
+      <li><a href="#decode">Labels &amp; labs</a></li>
+      <li><a href="#global">UK &amp; HK</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <a class="btn btn-primary btn-small" href="#book">Book a consult</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">UK Dietitian · Health is Ur Wealth 🥝</p>
+      <h1>Keep the food you love. <em>Change your numbers.</em></h1>
+      <p class="lede">I'm Lydia, a UK dietitian. I give sustainable nutrition advice for busy UK and Hong Kong lifestyles, with a focus on diabetes and IBS, and no restriction: we start from the food you already eat, whether that's a Tesco meal deal or a bowl of wonton noodles.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#book">Book a consult →</a>
+        <a class="btn btn-ghost" href="#plate">Check my plate first</a>
+      </div>
+      <div class="stats">
+        <div><b>Diabetes</b><span>steadier blood sugar, food first</span></div>
+        <div><b>IBS</b><span>find your triggers, keep your favourites</span></div>
+        <div><b>UK · HK</b><span>video consults in both time zones</span></div>
+      </div>
+    </div>
+    <div class="thali">
+      <svg id="heroPlate" viewBox="0 0 320 320" role="img" aria-label="A balanced plate: half vegetables and fruit, a quarter protein, a quarter grains"></svg>
+      <div class="chip-float chip-a"><i>🇬🇧</i><div><b>UK dietitian</b><small>BDA speaker · soya &amp; fatty liver</small></div></div>
+      <div class="chip-float chip-b"><i>🇭🇰</i><div><b>Hong Kong roots</b><small>dim sum welcome on the plate</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="plate" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Plate check</p>
+      <h2>Put your last meal on the plate. <em>See what it's missing.</em></h2>
+      <p class="lede">Most plans fail because they replace your food. This one starts with it. Add what you ate, in the portions you ate it, and compare the plate with the guide: half vegetables and fruit, a quarter protein, a quarter grains.</p>
+    </div>
+    <div class="builder">
+      <div class="card">
+        <div class="preset-row">
+          <span class="small">Start from:</span>
+          <button class="btn btn-ghost btn-small" type="button" data-preset="typical">A typical dinner</button>
+          <button class="btn btn-ghost btn-small" type="button" data-preset="balanced">The same dinner, balanced</button>
+          <button class="btn btn-ghost btn-small" type="button" data-preset="clear">Empty plate</button>
+        </div>
+        <div class="foods" id="foods"></div>
+        <p class="small" style="margin-top:14px">Approximate values for typical portions. 1 bowl is a standard rice bowl, about 150 g cooked. Your plan uses your own recipes and measures.</p>
+      </div>
+      <div class="card result">
+        <svg id="plateSvg" viewBox="0 0 320 320" role="img" aria-label="Your plate by food group"></svg>
+        <div class="bars" id="bars"></div>
+        <div class="totals">
+          <div><b id="tKcal">0</b><span>kcal</span></div>
+          <div><b id="tPro">0 g</b><span>protein</span></div>
+          <div><b id="tFib">0 g</b><span>fibre</span></div>
+        </div>
+        <div class="verdict" id="verdict" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">How we work together</p>
+      <h2>Twelve weeks, <em>one change at a time.</em></h2>
+      <p class="lede">A diet chart alone rarely changes anything. The weekly conversation does. This is the usual shape of a programme.</p>
+    </div>
+    <ol class="timeline">
+      <li class="flat"><span class="t">Day 0</span><h3>First conversation</h3><p>A short call about your goal, your history and what you've already tried.</p></li>
+      <li class="flat"><span class="t">Days 1–3</span><h3>Food diary and reports</h3><p>You log three ordinary days and share recent blood results (HbA1c, lipids) and medicines.</p></li>
+      <li class="flat"><span class="t">Week 1</span><h3>Full assessment</h3><p>Routine, work hours, commute, likes, dislikes, budget, and what's in your fridge.</p></li>
+      <li class="flat"><span class="t">Week 1</span><h3>Your written plan</h3><p>Meal by meal, in your timings, with swaps for meal deals, eating out, travel and Chinese New Year.</p></li>
+      <li class="flat"><span class="t">Weeks 2–11</span><h3>Weekly check-ins</h3><p>We review what worked, fix what didn't and adjust portions as your body responds.</p></li>
+      <li class="flat"><span class="t">Week 12</span><h3>Review and handover</h3><p>Repeat labs, compare the numbers, and a maintenance plan you can run alone.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="care" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">What I treat</p>
+      <h2>Six ways I help. <em>No foods banned.</em></h2>
+      <p class="lede">Each programme has its own targets and its own things to measure. Pick the one closest to your situation.</p>
+    </div>
+    <div class="tabs" role="tablist" id="careTabs"></div>
+    <div class="card panel" role="tabpanel" id="carePanel"></div>
+  </div>
+</section>
+
+<section id="day" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Day planner</p>
+      <h2>Tell me when you wake. <em>I'll lay out the day.</em></h2>
+      <p class="lede">Meal timing matters almost as much as the meal. Enter your routine and get a sample day by the clock that you can tick off and copy.</p>
+    </div>
+    <div class="planner">
+      <form class="card" id="dayForm">
+        <div class="form-row">
+          <div class="field"><label for="wake">I wake at</label><input type="time" id="wake" value="07:00"></div>
+          <div class="field"><label for="bed">I sleep at</label><input type="time" id="bed" value="23:00"></div>
+        </div>
+        <div class="field"><label for="pref">I eat</label>
+          <select id="pref">
+            <option value="nonveg">I eat everything</option>
+            <option value="egg">Vegetarian + eggs</option>
+            <option value="veg">Vegetarian</option>
+            <option value="vegan">Vegan</option>
+            <option value="jain">Pescatarian</option>
+          </select></div>
+        <div class="field"><label for="goal">My main goal</label>
+          <select id="goal">
+            <option value="weight">Lose weight</option>
+            <option value="sugar">Steadier blood sugar</option>
+            <option value="pcos">Cut back on sugar</option>
+            <option value="muscle">Build strength</option>
+            <option value="gut">Calmer gut (IBS)</option>
+          </select></div>
+        <p class="small">A sample framework, not a prescription. Your own plan depends on your reports, medicines and routine.</p>
+      </form>
+      <div class="card">
+        <div class="prog"><div class="prog-bar"><i id="progBar"></i></div><b id="progTxt">0 of 0 done</b></div>
+        <ul class="steps" id="daySteps"></ul>
+        <div class="tip" id="dayTip"></div>
+        <div class="actions"><button class="btn btn-primary btn-small" id="copyDay" type="button">Copy my day</button><span class="toast" id="copyToast" aria-live="polite"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="decode" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Labels and labs</p>
+      <h2>The packet says one thing. <em>The ingredient list says another.</em></h2>
+      <p class="lede">Look up a claim before it goes in the trolley, and keep the lab numbers that matter in one place.</p>
+    </div>
+    <div class="decoder">
+      <div class="card">
+        <h3>Food label decoder</h3>
+        <label for="termSearch">Search a word on the pack</label>
+        <input type="search" id="termSearch" placeholder="Try multigrain, sugar free, traffic light">
+        <dl class="terms" id="terms"></dl>
+      </div>
+      <div class="card">
+        <h3>Numbers worth knowing</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Marker</th><th>Healthy</th><th>Early warning</th><th>Needs care</th></tr></thead>
+            <tbody>
+              <tr><td>HbA1c</td><td>below 42 mmol/mol</td><td>42–47</td><td>48 or more</td></tr>
+              <tr><td>Fasting glucose</td><td>below 6.1 mmol/L</td><td>6.1–6.9</td><td>7.0 or more</td></tr>
+              <tr><td>BMI</td><td>18.5–24.9</td><td>25–29.9 (23–27.4*)</td><td>30 or more (27.5+*)</td></tr>
+              <tr><td>Waist</td><td colspan="2">under 94 cm (men, 90 cm if of Asian background), under 80 cm (women)</td><td>at or above</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small" style="margin-top:10px">HbA1c: NHS / NICE thresholds. Fasting glucose: WHO. *Lower BMI cut-offs apply to people of Chinese, South Asian and other Asian backgrounds (NICE). A diagnosis is always your GP's call.</p>
+        <div class="bmi">
+          <div class="form-row">
+            <div class="field"><label for="hCm">Height (cm)</label><input type="number" id="hCm" value="165" min="100" max="230" inputmode="decimal"></div>
+            <div class="field"><label for="wKg">Weight (kg)</label><input type="number" id="wKg" value="68" min="25" max="250" inputmode="decimal"></div>
+          </div>
+          <div class="bmi-out"><b id="bmiNum">–</b><span id="bmiTxt"></span></div>
+          <p class="small" style="margin-top:6px">Example figures pre-filled. BMI can't tell muscle from fat, so read it together with your waist.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="who" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Where people start</p>
+      <h2>Four reasons people write to me. <em>Which is yours?</em></h2>
+    </div>
+    <div class="grid3">
+      <article class="flat path"><span class="who">Tired of diets</span><h3>"I've tried everything and the weight came back."</h3><p>We skip the crash phase and work on the few habits that decide your weight in the long run.</p><a href="#care" data-care="0">Weight management →</a></article>
+      <article class="flat path"><span class="who">New report</span><h3>"My HbA1c just came back high."</h3><p>Bring the result. We set a food plan beside your GP's advice and recheck in three months.</p><a href="#care" data-care="1">Blood sugar care →</a></article>
+      <article class="flat path"><span class="who">Between two homes</span><h3>"I eat differently in London and Hong Kong."</h3><p>Your plan works for both: supermarket swaps in the UK, cha chaan teng swaps in HK.</p><a href="#global">How UK–HK consults work →</a></article>
+      <article class="flat path"><span class="who">Always bloated</span><h3>"I don't know which food sets my gut off."</h3><p>A short food and symptom diary, then a structured plan to find your triggers and bring foods back.</p><a href="#care" data-care="4">IBS support →</a></article>
+    </div>
+  </div>
+</section>
+
+<section id="global" class="sec alt">
+  <div class="wrap world">
+    <div>
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">UK and Hong Kong, by video</p>
+        <h2>Your kitchen may be in Kowloon. <em>The plan still fits.</em></h2>
+        <p class="lede">Clients join from the UK, Hong Kong and further afield. Plans use what your local supermarket or wet market stocks, and calls are set in your time, not mine.</p>
+        <ul class="pill-list">
+          <li>Video and phone consults</li><li>Plans in local ingredients</li><li>Reports shared online</li><li>Follow-ups by message</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <p class="eyebrow" style="margin-bottom:12px">Two example slots in your clock</p>
+      <div class="table-scroll">
+        <table id="tzTable">
+          <thead><tr><th>Where you are</th><th>9:00 am UK</th><th>7:00 pm UK</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:10px">Highlighted times fall in your waking hours. Example slots only; actual times are confirmed when you book.</p>
+    </div>
+  </div>
+</section>
+
+<section id="fees" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Fees</p>
+      <h2>Know the cost <em>before the first call.</em></h2>
+      <p class="lede">Fees depend on your reports and how long you need support. You get the exact fee in writing before you book, with no surprises later.</p>
+    </div>
+    <div class="grid3">
+      <article class="flat price path"><span class="who">One session</span><h3>Single consult</h3><span class="n" style="font-size:1.15rem">Fee on request</span><ul><li>Assessment and report review</li><li>Written diet plan</li><li>One follow-up message</li></ul></article>
+      <article class="flat price path"><span class="who">4 weeks</span><h3>Reset</h3><span class="n" style="font-size:1.15rem">Fee on request</span><ul><li>Everything in a single consult</li><li>Weekly check-ins</li><li>Plan adjusted each week</li></ul></article>
+      <article class="flat price path"><span class="who">12 weeks</span><h3>Full programme</h3><span class="n" style="font-size:1.15rem">Fee on request</span><ul><li>Weekly check-ins</li><li>Lab review at start and end</li><li>Maintenance plan at handover</li></ul></article>
+      <article class="flat price path"><span class="who">Household</span><h3>Family plan</h3><span class="n" style="font-size:1.15rem">Fee on request</span><ul><li>One kitchen, several goals</li><li>Shared meal framework</li><li>Portions set per person</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="sec alt">
+  <div class="wrap about">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2 style="margin:14px 0 18px">Lydia, <em>dietitian.</em></h2>
+      <p class="lede">I'm a UK dietitian who grew up between Hong Kong and the UK. I recently spoke at a British Dietetic Association event about my research on soya and fatty liver disease, and I share everyday nutrition tips for busy people on Instagram.</p>
+      <p class="lede">My rule is simple: no restriction. People stick with plans made of food they already love, from a £2 street snack in Tsuen Wan to a Sunday roast. So I start from your plate and change as little as it takes.</p>
+      <blockquote>Health is Ur Wealth. And good food is part of that wealth.</blockquote>
+    </div>
+    <dl class="creds">
+      <div><dt>Role</dt><dd>Dietitian, UK</dd></div>
+      <div><dt>Registration</dt><dd>Your HCPC number and training go here</dd></div>
+      <div><dt>Special interests</dt><dd>Diabetes, IBS, fatty liver, sustainable habits</dd></div>
+      <div><dt>Clients</dt><dd>UK and Hong Kong, by video consult</dd></div>
+      <div><dt>Approach</dt><dd>No restriction. No crash diets, no banned foods without a reason.</dd></div>
+    </dl>
+  </div>
+</section>
+
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Questions</p><h2>Before you book</h2></div>
+    <div class="faq">
+      <details><summary>Will I have to give up rice, bread or bubble tea?</summary><p>No. We adjust how much, how often and what goes beside them. Foods only come off the plate for a medical reason, and I'll tell you the reason.</p></details>
+      <details><summary>I live in Hong Kong. Can you still help?</summary><p>Yes. Consults are by video at a time that suits your clock, results are shared online, and the plan uses food you can buy where you live.</p></details>
+      <details><summary>Should I stop my medicines once I start the diet?</summary><p>No. Never change a medicine without your doctor. Diet works alongside treatment, and if your numbers improve, your doctor decides what to reduce.</p></details>
+      <details><summary>How quickly will I see results?</summary><p>Energy and digestion often improve in the first weeks. For weight, about 0.5 to 1 kg (1 to 2 lb) a week is a safe pace. I don't promise a number, because bodies differ.</p></details>
+      <details><summary>What should I keep ready for the first consult?</summary><p>Recent blood results, a list of your medicines and supplements, and a simple diary of everything you ate for three ordinary days.</p></details>
+      <details><summary>I'm vegetarian or vegan. Is that a problem?</summary><p>Not at all. Plans are built inside your food choices, with attention to protein, iron, calcium and B12 where they tend to run low. Tofu and soya milk are very welcome.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="book" class="sec">
+  <div class="wrap book">
+    <div>
+      <div class="sec-head" style="margin-bottom:12px">
+        <p class="eyebrow">Book a consult</p>
+        <h2>Three short steps. <em>About a minute.</em></h2>
+        <p class="lede">Tell me what you need and when you're free. You'll get a confirmation with what to keep ready.</p>
+      </div>
+      <div class="contact-lines">
+        
+        <div><strong>Instagram</strong><span id="igTxt">@lydiaurdietitian</span><a class="btn btn-ghost btn-small" href="https://www.instagram.com/lydiaurdietitian" target="_blank" rel="noopener">Open</a></div>
+      </div>
+    </div>
+    <form class="card" id="bookForm" novalidate>
+      <div class="stepper" aria-hidden="true"><i class="on" id="st1"></i><i id="st2"></i><i id="st3"></i></div>
+      <div id="bstep1">
+        <p class="eyebrow" style="margin-bottom:14px">Step 1 of 3 · What brings you here?</p>
+        <div class="chips">
+          <label><input type="radio" name="need" value="Weight management" checked><span>Weight</span></label>
+          <label><input type="radio" name="need" value="Diabetes or prediabetes"><span>Blood sugar</span></label>
+          <label><input type="radio" name="need" value="IBS or gut health"><span>IBS</span></label>
+          <label><input type="radio" name="need" value="Fatty liver or cholesterol"><span>Liver / heart</span></label>
+          <label><input type="radio" name="need" value="Cutting back on sugar"><span>Less sugar</span></label>
+          <label><input type="radio" name="need" value="Busy lifestyle and eating out"><span>Busy life</span></label>
+          <label><input type="radio" name="need" value="Something else"><span>Something else</span></label>
+        </div>
+        <div class="field" style="margin-top:18px"><label for="mode">How would you like to meet?</label>
+          <select id="mode"><option>Video call</option><option>Phone call</option></select></div>
+        <button class="btn btn-primary" type="button" id="toStep2">Continue</button>
+      </div>
+      <div id="bstep2" hidden>
+        <p class="eyebrow" style="margin-bottom:14px">Step 2 of 3 · When suits you?</p>
+        <div class="chips">
+          <label><input type="radio" name="when" value="Morning" checked><span>Morning</span></label>
+          <label><input type="radio" name="when" value="Afternoon"><span>Afternoon</span></label>
+          <label><input type="radio" name="when" value="Evening"><span>Evening</span></label>
+          <label><input type="radio" name="when" value="Weekend"><span>Weekend</span></label>
+        </div>
+        <div class="field" style="margin-top:18px"><label for="tz">Your time zone</label><input type="text" id="tz" autocomplete="off"><span class="small">Detected from your device. Change it if you're travelling.</span></div>
+        <div style="display:flex;gap:10px"><button class="btn btn-ghost" type="button" id="back1">Back</button><button class="btn btn-primary" type="button" id="toStep3">Continue</button></div>
+      </div>
+      <div id="bstep3" hidden>
+        <p class="eyebrow" style="margin-bottom:14px">Step 3 of 3 · How do I reach you?</p>
+        <div class="form-row">
+          <div class="field"><label for="bName">Name</label><input type="text" id="bName" autocomplete="name"></div>
+          <div class="field"><label for="bPhone">Phone or email</label><input type="tel" id="bPhone" autocomplete="tel"></div>
+        </div>
+        <p class="err" id="bErr" hidden>Add your name and a phone number or email so the confirmation can reach you.</p>
+        <div style="display:flex;gap:10px"><button class="btn btn-ghost" type="button" id="back2">Back</button><button class="btn btn-primary" type="submit">Request my consult</button></div>
+      </div>
+      <div id="bdone" class="bdone" hidden>
+        <span class="done-big">Almost done.</span>
+        <p id="doneTxt"></p>
+        <a class="btn btn-primary" id="sendMail" href="#" style="justify-self:start">Send my request on Instagram</a>
+        <p class="small">Your request is copied. Paste it into a message to <a href="https://www.instagram.com/lydiaurdietitian" target="_blank" rel="noopener">@lydiaurdietitian</a> and I'll reply to confirm.</p>
+        <button class="btn btn-ghost btn-small" type="button" id="restart" style="justify-self:start">Start again</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>Lydia</strong> · UK Dietitian · Health is Ur Wealth 🥝</p>
+    <p><a href="https://www.instagram.com/lydiaurdietitian" target="_blank" rel="noopener">Instagram @lydiaurdietitian</a></p><p style="opacity:.75">A free website concept made for Lydia by FirstGlance Studio. Not the official website.</p>
+    <p>Information on this site is general education and does not replace advice from your own doctor or dietitian.</p>
+    <div class="art-sign"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="var(--steel2)" stroke="var(--steel)" stroke-width="1.5"/><path d="M16 5A11 11 0 0 1 16 27Z" fill="var(--leaf)"/><path d="M16 16L16 5A11 11 0 0 0 5 16Z" fill="var(--haldi)"/><path d="M16 16L5 16A11 11 0 0 0 16 27Z" fill="var(--beet)"/></svg><div><span>Lydia</span><br><small>Half veg · a quarter protein · a quarter grains</small></div></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- plate ---------- */
+const GROUPS=[{k:'veg',n:'Veg & fruit',t:50},{k:'pro',n:'Protein',t:25},{k:'grain',n:'Grains',t:25},{k:'extra',n:'Extras',t:null}];
+const FOODS=[
+ {id:'toast',n:'Wholemeal toast',p:'1 slice',g:'grain',u:1,kcal:95,pr:4,fi:2.5},
+ {id:'rice',n:'White rice',p:'1 bowl',g:'grain',u:1,kcal:195,pr:4,fi:.6},
+ {id:'noodle',n:'Noodles',p:'1 bowl',g:'grain',u:1.5,kcal:280,pr:9,fi:2},
+ {id:'potato',n:'Jacket potato',p:'1 medium',g:'grain',u:1,kcal:160,pr:4,fi:3.5},
+ {id:'egg',n:'Eggs',p:'2 eggs',g:'pro',u:1,kcal:140,pr:12,fi:0},
+ {id:'tofu',n:'Tofu',p:'100 g',g:'pro',u:1,kcal:120,pr:13,fi:1},
+ {id:'chicken',n:'Chicken or fish',p:'100 g',g:'pro',u:1,kcal:165,pr:28,fi:0},
+ {id:'charsiu',n:'Char siu',p:'80 g',g:'pro',u:1,kcal:230,pr:16,fi:0},
+ {id:'beans',n:'Beans or lentils',p:'½ tin',g:'pro',u:1,kcal:150,pr:9,fi:7},
+ {id:'yog',n:'Greek yoghurt',p:'150 g',g:'pro',u:1,kcal:140,pr:14,fi:0},
+ {id:'greens',n:'Pak choi or greens',p:'1 bowl',g:'veg',u:1,kcal:40,pr:2.5,fi:2.5},
+ {id:'veg',n:'Roasted vegetables',p:'1 bowl',g:'veg',u:1,kcal:90,pr:2,fi:4},
+ {id:'salad',n:'Side salad',p:'1 bowl',g:'veg',u:1,kcal:35,pr:1.5,fi:2.5},
+ {id:'fruit',n:'Fruit',p:'1 piece',g:'veg',u:1,kcal:80,pr:1,fi:3},
+ {id:'sauce',n:'Oil or sauce',p:'1 tbsp',g:'extra',u:.25,kcal:90,pr:0,fi:0},
+ {id:'boba',n:'Bubble tea',p:'1 regular',g:'extra',u:.75,kcal:300,pr:2,fi:0}
+];
+const PRESETS={typical:{rice:2,charsiu:1,sauce:1,boba:1},balanced:{rice:1,charsiu:1,tofu:1,greens:2,fruit:1},clear:{}};
+let counts={...PRESETS.typical};
+
+function shares(c){
+  const u={veg:0,pro:0,grain:0,extra:0};let kcal=0,pr=0,fi=0;
+  FOODS.forEach(f=>{const n=c[f.id]||0;u[f.g]+=n*f.u;kcal+=n*f.kcal;pr+=n*f.pr;fi+=n*f.fi});
+  const T=u.veg+u.pro+u.grain+u.extra;
+  const s={};GROUPS.forEach(g=>s[g.k]=T?u[g.k]/T:0);
+  return {s,T,kcal,pr,fi};
+}
+function drawPlate(svg,sh,centre){
+  const cx=160,cy=160,r=120;let a=0,h='<circle class="rim" cx="160" cy="160" r="156"/><circle class="rim2" cx="160" cy="160" r="146"/><circle class="well" cx="160" cy="160" r="128"/>';
+  const pt=(ang,rad)=>[cx+rad*Math.sin(ang),cy-rad*Math.cos(ang)];
+  GROUPS.forEach(g=>{
+    const f=sh.s[g.k];if(f<=0)return;
+    const a1=a+f*2*Math.PI;
+    if(f>.999){h+=`<circle class="g-${g.k}" cx="${cx}" cy="${cy}" r="${r}"/>`}
+    else{const [x0,y0]=pt(a,r),[x1,y1]=pt(a1,r);
+      h+=`<path class="seg g-${g.k}" d="M${cx},${cy}L${x0.toFixed(1)},${y0.toFixed(1)}A${r},${r} 0 ${f>.5?1:0} 1 ${x1.toFixed(1)},${y1.toFixed(1)}Z"/>`}
+    if(f>=.12){const [lx,ly]=pt((a+a1)/2,f>.999?86:88);h+=`<text class="plate-lab" x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}">${g.n}</text>`}
+    a=a1;
+  });
+  h+='<circle class="well" cx="160" cy="160" r="50"/><circle class="rim2" cx="160" cy="160" r="50" fill-opacity=".5"/>';
+  h+=`<text class="plate-num" x="160" y="166">${centre[0]}</text><text class="plate-cap" x="160" y="184">${centre[1]}</text>`;
+  svg.innerHTML=h;
+}
+function verdict(sh){
+  const s=sh.s;
+  if(!sh.T)return [false,'An empty plate','Add what you ate at your last meal, in the portions you ate it.'];
+  if(s.grain>.4)return [false,'Grain-heavy','Swap half the rice or noodles for a bowl of greens or some tofu. The plate stays just as full and the balance evens out.'];
+  if(s.pro<.18)return [false,'Light on protein','Add eggs, tofu, fish, beans or Greek yoghurt until protein covers about a quarter of the plate. It keeps you full for longer.'];
+  if(s.veg<.35)return [false,'Vegetables under half','One more bowl of pak choi, broccoli or salad brings fibre up and slows the rise in blood sugar after the meal.'];
+  if(s.extra>.2)return [false,'Extras are crowding the plate','Bubble tea, sauces and sweets are fine in small amounts. Here they take more room than a food group. Try less sugar or a smaller cup.'];
+  return [true,'A balanced plate','About half vegetables, a quarter protein, a quarter grains. This is the shape most of my plans aim for.'];
+}
+function renderFoods(){
+  $('#foods').innerHTML=FOODS.map(f=>{const n=counts[f.id]||0;
+    return `<div class="food${n?' has':''}"><span class="dot g-${f.g}" style="background:var(--${{veg:'leaf',pro:'beet',grain:'haldi',extra:'clove'}[f.g]})"></span><span class="nm">${f.n}<small>${f.p}</small></span>
+    <button class="stepper-btn" type="button" data-f="${f.id}" data-d="-1" aria-label="Remove one ${f.n}">−</button><output>${n}</output><button class="stepper-btn" type="button" data-f="${f.id}" data-d="1" aria-label="Add one ${f.n}">+</button></div>`}).join('');
+}
+function renderPlate(){
+  const sh=shares(counts);
+  drawPlate($('#plateSvg'),sh,[Math.round(sh.kcal),'KCAL']);
+  const col={veg:'leaf',pro:'beet',grain:'haldi',extra:'clove'};
+  $('#bars').innerHTML=GROUPS.map(g=>{const p=Math.round(sh.s[g.k]*100);
+    return `<div class="bar-row"><b>${g.n}</b><div class="bar" title="${g.t?'Guide: '+g.t+'%':'Keep small'}"><i style="width:${p}%;background:var(--${col[g.k]})"></i>${g.t?`<span class="mark" style="left:${g.t}%"></span>`:''}</div><span>${p}%</span></div>`}).join('')
+    +'<p class="small">The dark tick on each bar is the guide share.</p>';
+  $('#tKcal').textContent=Math.round(sh.kcal);
+  $('#tPro').textContent=Math.round(sh.pr)+' g';
+  $('#tFib').textContent=Math.round(sh.fi)+' g';
+  const [ok,t,d]=verdict(sh);const v=$('#verdict');v.className='verdict'+(ok?' good':'');v.innerHTML=`<b>${t}</b>${d}`;
+}
+$('#foods').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;
+  const id=b.dataset.f;counts[id]=Math.max(0,Math.min(9,(counts[id]||0)+ +b.dataset.d));
+  const focusSel=`[data-f="${id}"][data-d="${b.dataset.d}"]`;renderFoods();renderPlate();const nb=$(focusSel);if(nb)nb.focus();});
+$$('[data-preset]').forEach(b=>b.addEventListener('click',()=>{counts={...PRESETS[b.dataset.preset]};renderFoods();renderPlate()}));
+drawPlate($('#heroPlate'),{s:{veg:.5,pro:.25,grain:.25,extra:0}},['½ ¼ ¼','THE GUIDE']);
+renderFoods();renderPlate();
+
+/* ---------- programmes ---------- */
+const CARE=[
+ {tab:'Weight',k:'Lose, gain or hold',t:'Weight without restriction',d:"No crash plans and no banned foods. We find the two or three habits that move your weight most and fix those first, so the result survives work dinners, holidays and Chinese New Year.",
+  f:[['Typical length','12 weeks'],['Check-ins','Weekly'],['We track','Weight, waist, energy, sleep'],['Built around','Food you already eat']],u:['Portions without weighing','Meal deals','Plateaus','Emotional eating','Eating out']},
+ {tab:'Diabetes',k:'Type 2 and prediabetes',t:'Steadier blood sugar',d:"Meal order, portions and timing that flatten the rise after eating. The plan is built around your medicines and fits alongside your GP or diabetes team.",
+  f:[['Typical length','12 weeks, then reviews'],['Check-ins','Weekly'],['We track','HbA1c, glucose readings'],['Works with','Your GP or diabetes team']],u:['Rice and noodle portions','Fruit choices','Snacks','Festive food','Avoiding lows']},
+ {tab:'Less sugar',k:'Bubble tea, fizzy drinks, snacks',t:'Cut back on sugar',d:"Not a ban, a plan. Small swaps that add up: less sugar in your drink, smaller cups, new favourites. Two sugary drinks a day? Let's see what one change can do in 100 days.",
+  f:[['Typical length','4 to 12 weeks'],['Check-ins','Every 1 to 2 weeks'],['We track','Drinks, cravings, energy'],['Approach','Swap, not stop']],u:['Bubble tea','Fizzy drinks','Afternoon slump','Desserts','Reading labels']},
+ {tab:'Liver & heart',k:'Fatty liver, cholesterol, blood pressure',t:'Liver- and heart-friendly eating',d:"More fibre, better fats, less hidden salt, and a fresh look at soya. The changes show up on your blood tests, and the food still tastes like home.",
+  f:[['Typical length','12 weeks'],['Check-ins','Weekly'],['We track','Liver tests, lipids, waist'],['Works with','Your GP or specialist']],u:['Soya foods','Cooking oils','Hidden salt in sauces','Fibre','Alcohol']},
+ {tab:'IBS & gut',k:'Bloating, pain, IBS',t:'A calmer gut',d:"We match symptoms to meals with a short food diary, try a structured plan such as low FODMAP if it suits you, and bring foods back as soon as your gut allows. Nothing stays off the plate without a reason.",
+  f:[['Typical length','6 to 12 weeks'],['Check-ins','Weekly'],['We track','Symptom and food diary'],['Method','Reduce, observe, reintroduce']],u:['Bloating','Trigger foods','Low FODMAP','Fibre','Eating out with IBS']},
+ {tab:'Busy life',k:'Long hours, travel, eating out',t:'Nutrition for busy people',d:"No time to cook or exercise? Every minute counts. Quick breakfasts, smart meal-deal and cha chaan teng picks, and movement that fits a packed day.",
+  f:[['Typical length','4 to 12 weeks'],['Check-ins','Weekly'],['We track','Routine, energy, steps'],['Built for','UK and HK schedules']],u:['Meal deals','Desk lunches','Travel days','Quick recipes','Small exercise habits']}
+];
+let careIdx=0;
+function renderCare(){
+  $('#careTabs').innerHTML=CARE.map((c,i)=>`<button type="button" role="tab" aria-selected="${i===careIdx}" data-i="${i}">${c.tab}</button>`).join('');
+  const c=CARE[careIdx];
+  $('#carePanel').innerHTML=`<div><div><p class="eyebrow">${c.k}</p><h3>${c.t}</h3></div><p style="color:var(--muted)">${c.d}</p>
+    <div><a class="btn btn-primary btn-small" href="#book">Book for this</a></div></div>
+    <div><dl class="facts">${c.f.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
+    <div><p class="eyebrow" style="margin-bottom:10px">We usually work on</p><ul class="pill-list">${c.u.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`;
+}
+$('#careTabs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;careIdx=+b.dataset.i;renderCare();$(`#careTabs [data-i="${careIdx}"]`).focus()});
+$$('[data-care]').forEach(a=>a.addEventListener('click',()=>{careIdx=+a.dataset.care;renderCare()}));
+renderCare();
+
+/* ---------- day planner ---------- */
+const MEALS={
+ nonveg:{early:'A glass of water and a piece of fruit',bf:'Porridge with berries and a spoon of nut butter, or eggs on wholemeal toast',mid:'Greek yoghurt or a handful of nuts',lunch:'A meal deal done right: wholemeal sandwich with chicken or tuna, salad, fruit, water',snack:'Fruit and a few nuts, tea with less sugar',dinner:'Steamed fish or chicken, a bowl of rice, plenty of pak choi or broccoli',night:'A warm drink, caffeine free'},
+ egg:{early:'A glass of water and a piece of fruit',bf:'Scrambled eggs with tomatoes on wholemeal toast',mid:'Greek yoghurt or a handful of nuts',lunch:'Egg and cress sandwich on wholemeal, side salad, fruit',snack:'A boiled egg or edamame, tea with less sugar',dinner:'Tomato and egg stir fry, a bowl of rice, steamed greens',night:'A warm drink, caffeine free'},
+ veg:{early:'A glass of water and a piece of fruit',bf:'Porridge with berries and seeds, or yoghurt with granola',mid:'Greek yoghurt or a handful of nuts',lunch:'Bean and vegetable soup with wholemeal bread, fruit',snack:'Edamame or hummus with veg sticks',dinner:'Mapo tofu (go easy on the oil), a bowl of rice, stir-fried greens',night:'Warm milk or soya milk, if you like it'},
+ vegan:{early:'A glass of water and a piece of fruit',bf:'Oats made with fortified soya milk, berries and seeds',mid:'A handful of nuts and a fruit',lunch:'Lentil or chickpea salad with wholegrains',snack:'Edamame or roasted chickpeas',dinner:'Tofu and vegetable stir fry with noodles or rice',night:'Warm fortified soya milk, if you like it'},
+ jain:{early:'A glass of water and a piece of fruit',bf:'Porridge with berries, or eggs on wholemeal toast',mid:'Greek yoghurt or a handful of nuts',lunch:'Salmon or mackerel with a jacket potato and salad',snack:'Fruit and a few nuts',dinner:'Steamed fish with ginger and spring onion, rice, greens',night:'A warm drink, caffeine free'}
+};
+const TIPS={
+ weight:'For weight: start lunch and dinner with the vegetables, then protein, then rice or noodles. You fill up before the carbs arrive. No food is off limits.',
+ sugar:'For blood sugar: pair carbs with protein or fibre, and try eating the vegetables and protein first. If you take insulin or sugar-lowering tablets, check with your GP or diabetes team before changing meal timing.',
+ pcos:'For less sugar: change one thing for 100 days. Ask for 30% sugar in your bubble tea, or swap one fizzy drink a day for sparkling water with fruit.',
+ muscle:'For strength: include a protein food at every meal, and add yoghurt, eggs, tofu or milk within an hour after exercise.',
+ gut:'For IBS: eat slowly, keep a simple food and symptom diary, and don\'t cut out whole food groups on your own. We find your triggers together.'
+};
+const toMin=v=>{const [h,m]=(v||'06:30').split(':').map(Number);return h*60+m};
+const fmt=m=>{m=((Math.round(m)%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return ((h+11)%12+1)+':'+String(mm).padStart(2,'0')+(h<12?' am':' pm')};
+let dayPlan=[],dayDone=new Set();
+function renderDay(){
+  const w=toMin($('#wake').value);let b=toMin($('#bed').value);if(b<=w)b+=1440;
+  const M=MEALS[$('#pref').value];
+  const dinner=Math.min(w+13*60,b-180);
+  const span=dinner-w;
+  dayPlan=[
+   [w+15,'Wake up',M.early],
+   [w+Math.min(90,span*.12+30),'Breakfast',M.bf],
+   [w+span*.36,'Mid-morning',M.mid],
+   [w+span*.52,'Lunch',M.lunch],
+   [w+span*.77,'Evening snack',M.snack],
+   [dinner,'Dinner',M.dinner+'. At least 3 hours before sleep.'],
+   [b-60,'Wind down',M.night+'. Screens away.']
+  ];
+  $('#daySteps').innerHTML=dayPlan.map((s,i)=>`<li class="${dayDone.has(i)?'done':''}"><time>${fmt(s[0])}</time><p>${s[1]}<span>${s[2]}</span></p><input type="checkbox" id="dstep${i}" data-i="${i}" ${dayDone.has(i)?'checked':''} aria-label="Done: ${s[1]}"></li>`).join('');
+  $('#dayTip').textContent=TIPS[$('#goal').value];
+  prog();
+}
+function prog(){const n=dayPlan.length,d=dayDone.size;$('#progTxt').textContent=d+' of '+n+' done';$('#progBar').style.width=(n?d/n*100:0)+'%'}
+$('#daySteps').addEventListener('change',e=>{const i=+e.target.dataset.i;e.target.checked?dayDone.add(i):dayDone.delete(i);e.target.closest('li').classList.toggle('done',e.target.checked);prog()});
+['wake','bed','pref','goal'].forEach(id=>$('#'+id).addEventListener('input',()=>{dayDone.clear();renderDay()}));
+$('#dayForm').addEventListener('submit',e=>e.preventDefault());
+function copyText(text,done){
+  const fallback=()=>{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();done(ok)};
+  try{navigator.clipboard.writeText(text).then(()=>done(true),fallback)}catch(e){fallback()}
+}
+$('#copyDay').addEventListener('click',()=>{
+  const txt='My sample day (Lydia, UK Dietitian)\n'+dayPlan.map(s=>fmt(s[0])+'  '+s[1]+': '+s[2]).join('\n')+'\n\n'+TIPS[$('#goal').value];
+  copyText(txt,ok=>{$('#copyToast').textContent=ok?'Copied':'Copy not available here. Select the list and copy it.';setTimeout(()=>$('#copyToast').textContent='',3500)});
+});
+renderDay();
+
+/* ---------- label decoder ---------- */
+const TERMS=[
+ ['Multigrain','check','Often mostly refined wheat flour with a little of other grains. Look for "wholemeal" or "wholegrain" as the first ingredient.'],
+ ['No added sugar','check','No sugar was added, but the food can still be high in natural sugars from fruit juice concentrate or dried fruit. Check total sugars per 100 g.'],
+ ['Sugar free','check','Very low in sugar, usually sweetened another way. It can still be high in refined flour and fat, so the calories may not be lower.'],
+ ['Traffic light label','ok','The UK front-of-pack colours. Red means high per 100 g, but one red light does not make a food bad. Look at the whole basket, not one item.'],
+ ['Ingredients order','ok','Ingredients are listed from most to least by weight. If sugar, flour or oil is in the first three, that is what you are mostly eating.'],
+ ['Serving size','check','Nutrition is often shown for a serving much smaller than the pack. Compare per 100 g, or multiply by what you will really eat.'],
+ ['Maltodextrin','check','A fast-digesting carbohydrate made from starch. It raises blood sugar much like sugar, even though it is not listed as sugar.'],
+ ['Brown bread','check','The colour can come from malt or caramel, not whole grain. Look for wholemeal flour as the first ingredient.'],
+ ['Low fat','check','Fat is reduced, and sugar or starch is often added to keep the taste. Compare the sugar line with the regular version.'],
+ ['High protein','check','Check the grams per serving. Many "protein" snacks give 5 to 6 g, about the same as one egg.'],
+ ['Honey, agave, syrup','check','These are still free sugars. They bring flavour, and they raise blood sugar like sugar does.'],
+ ['Soya','ok','Tofu, soya milk and edamame are good sources of protein and can be part of a heart- and liver-friendly diet. Choose unsweetened, calcium-fortified soya milk.'],
+ ['Bubble tea "less sugar"','check','30% or 50% sugar still adds up, and the pearls are mostly starch. A smaller cup or fewer toppings makes a real difference.'],
+ ['Wholegrain','ok','The whole grain is used, so the fibre stays. A good everyday base: oats, brown rice, wholemeal bread.'],
+ ['Salt / sodium','check','Salt is sometimes listed as sodium. Multiply sodium by 2.5 to get salt. Adults should have no more than 6 g of salt a day (NHS). Soy sauce and oyster sauce add up fast.']
+];
+function renderTerms(){
+  const q=$('#termSearch').value.trim().toLowerCase();
+  const list=TERMS.filter(t=>!q||(t[0]+' '+t[2]).toLowerCase().includes(q));
+  $('#terms').innerHTML=list.length?list.map(t=>`<div class="term"><dt>${t[0]}<span class="tag ${t[1]}">${t[1]==='ok'?'Usually fine':'Read closer'}</span></dt><dd>${t[2]}</dd></div>`).join('')
+    :`<p class="small" style="padding:16px 0">No match for "${esc(q)}". Bring the pack to your consult and we'll read it together.</p>`;
+}
+$('#termSearch').addEventListener('input',renderTerms);renderTerms();
+
+function renderBmi(){
+  const h=parseFloat($('#hCm').value)/100,w=parseFloat($('#wKg').value);
+  if(!(h>=1&&h<=2.3&&w>=25&&w<=250)){$('#bmiNum').textContent='–';$('#bmiTxt').textContent='Enter height in cm and weight in kg.';return}
+  const b=w/(h*h);$('#bmiNum').textContent=b.toFixed(1);
+  const lo=(18.5*h*h).toFixed(0),hi=(24.9*h*h).toFixed(0);
+  const cat=b<18.5?'Underweight':b<25?'Healthy range'+(b>=23?' (above 23 counts as overweight for people of Asian background)':''):b<30?'Overweight':'Obese';
+  $('#bmiTxt').textContent=cat+'. Healthy weight for this height: '+lo+' to '+hi+' kg.';
+}
+['hCm','wKg'].forEach(id=>$('#'+id).addEventListener('input',renderBmi));renderBmi();
+
+/* ---------- time zones ---------- */
+let myTz='';try{myTz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+(function(){
+  const now=new Date(),y=now.getUTCFullYear(),m=now.getUTCMonth(),d=now.getUTCDate();
+  const slots=[new Date(Date.UTC(y,m,d,9,0)),new Date(Date.UTC(y,m,d,19,0))];
+  const rows=[['Your device'+(myTz?' ('+myTz.split('/').pop().replace(/_/g,' ')+')':''),myTz||undefined],['London','Europe/London'],['Hong Kong','Asia/Hong_Kong'],['Singapore','Asia/Singapore'],['Dubai','Asia/Dubai'],['Sydney','Australia/Sydney'],['New York','America/New_York']];
+  const cell=(dt,tz)=>{try{
+    const t=new Intl.DateTimeFormat('en-GB',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:tz}).format(dt);
+    const hr=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:tz}).format(dt);
+    return `<span class="${hr>=7&&hr<22?'best':'off'}">${t}</span>`}catch(e){return '–'}};
+  $('#tzTable tbody').innerHTML=rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${cell(slots[0],r[1])}</td><td>${cell(slots[1],r[1])}</td></tr>`).join('');
+})();
+
+/* ---------- booking ---------- */
+$('#tz').value=myTz.replace(/_/g,' ');
+const show=n=>{['bstep1','bstep2','bstep3','bdone'].forEach((id,i)=>$('#'+id).hidden=(i!==n));['st1','st2','st3'].forEach((id,i)=>$('#'+id).classList.toggle('on',i<=Math.min(n,2)))};
+$('#toStep2').onclick=()=>show(1);$('#back1').onclick=()=>show(0);$('#toStep3').onclick=()=>show(2);$('#back2').onclick=()=>show(1);
+$('#bookForm').addEventListener('submit',e=>{e.preventDefault();
+  if($('#bstep3').hidden)return;
+  const name=$('#bName').value.trim(),ph=$('#bPhone').value.trim();
+  if(!name||ph.replace(/\D/g,'').length<7){$('#bErr').hidden=false;return}
+  $('#bErr').hidden=true;
+  const need=document.querySelector('input[name=need]:checked').value,when=document.querySelector('input[name=when]:checked').value;
+  $('#doneTxt').textContent=`${name}, your request: ${need}, by ${$('#mode').value.toLowerCase()}, ${when.toLowerCase()} slots${$('#tz').value?' ('+$('#tz').value+')':''}. I'll reply to confirm a time. Contact: ${ph}.`;
+  const body=`Hi Lydia,\n\nI'd like to book a consult.\nName: ${name}\nNeed: ${need}\nFormat: ${$('#mode').value}\nPreferred time: ${when}${$('#tz').value?' ('+$('#tz').value+')':''}\nContact: ${ph}\n\nThank you!`;
+  $('#sendMail').href='https://ig.me/m/lydiaurdietitian';$('#sendMail').target='_blank';copyText(body,()=>{});
+  show(3)});
+$('#restart').onclick=()=>show(0);
+$$('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const t=$('#'+b.dataset.copy).textContent;copyText(t,ok=>{const o=b.textContent;b.textContent=ok?'Copied':'Select to copy';setTimeout(()=>b.textContent=o,1800)})}));
+})();
+</script>
+
+
+<div class="art-grain" aria-hidden="true"></div>
+<button class="art-top" type="button" aria-label="Back to top"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="var(--steel2)" stroke="var(--steel)" stroke-width="1.5"/><path d="M16 5A11 11 0 0 1 16 27Z" fill="var(--leaf)"/><path d="M16 16L16 5A11 11 0 0 0 5 16Z" fill="var(--haldi)"/><path d="M16 16L5 16A11 11 0 0 0 16 27Z" fill="var(--beet)"/></svg></button>
+<script id="art-js">
+(function(){
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, FINE=matchMedia('(pointer:fine)').matches;
+document.documentElement.classList.add('art-js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+
+/* 1. hand-drawn underlines: one wobbly stroke per italic phrase */
+function wobble(w){let d='M2 9',x=2;const seg=6;for(let i=1;i<=seg;i++){const nx=2+(w-4)*i/seg;const y=9+(i%2?-3.2:2.6)*(0.6+Math.random()*.5);d+=` Q ${(x+nx)/2} ${y} ${nx} ${8+Math.random()*2.5}`;x=nx}return d}
+$$('h1 em').forEach(em=>{
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','art-ul');svg.setAttribute('viewBox','0 0 300 16');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+  const p=document.createElementNS(NS,'path');p.setAttribute('d',wobble(300));p.setAttribute('vector-effect','non-scaling-stroke');svg.appendChild(p);em.appendChild(svg);
+  requestAnimationFrame(()=>{try{const L=Math.ceil(p.getTotalLength())+20;p.style.setProperty('--len',L)}catch(e){}});
+});
+
+/* 2. reveal on scroll */
+const targets=$$('.sec-head, .card, .flat, .timeline li, .stats > div, .chip-float');
+targets.forEach(el=>{if(el.closest('.hero')&&!el.matches('.stats > div'))return;el.classList.add('art-r');
+  const sib=el.parentElement?[...el.parentElement.children].filter(c=>c.classList.contains('art-r')):[];const i=sib.indexOf(el);el.style.setProperty('--sd',Math.min(i,6)*0.08+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('art-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.12});
+$$('.art-r').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('art-drawn');io2.unobserve(e.target)}}),{threshold:.6});
+$$('h2').forEach(h=>io2.observe(h));
+setTimeout(()=>{const h1=$('.hero h1');h1&&h1.classList.add('art-drawn')},RM?0:700);
+// safety: nothing stays hidden if the observer never fires
+setTimeout(()=>$$('.art-r').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('art-in')}),2500);
+
+/* 3. arrows lean forward on hover */
+$$('.btn').forEach(b=>{b.childNodes.forEach(n=>{if(n.nodeType===3&&/→/.test(n.textContent)){const t=n.textContent.split('→');const f=document.createDocumentFragment();f.append(t[0]);const s=document.createElement('span');s.className='art-arrow';s.textContent='→';f.append(s,t[1]||'');n.replaceWith(f)}})});
+
+/* 4. hero: steam, spices, tilt, sprinkle */
+const thali=$('.thali'),plate=$('#heroPlate');
+if(thali&&plate){
+  const SP={
+    cumin:'<svg width="16" height="8" viewBox="0 0 16 8"><ellipse cx="8" cy="4" rx="7" ry="2.6" fill="#8A6A44"/><path d="M2 4h12" stroke="#6B4F31" stroke-width=".7"/></svg>',
+    pepper:'<svg width="9" height="9" viewBox="0 0 9 9"><circle cx="4.5" cy="4.5" r="4" fill="#2F2A25"/><circle cx="3.2" cy="3.2" r="1.1" fill="#5A524A"/></svg>',
+    cardamom:'<svg width="24" height="14" viewBox="0 0 24 14"><path d="M2 7C6 0 18 0 22 7C18 14 6 14 2 7Z" fill="#9DB47A"/><path d="M4 7h16M7 3.6c3 2 7 2 10 0M7 10.4c3-2 7-2 10 0" stroke="#7D9758" stroke-width=".8" fill="none"/></svg>',
+    mint:'<svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 19C3 8 10 3 19 3C19 12 14 19 3 19Z" fill="var(--leaf)"/><path d="M4 18L17 5M9 13l-3-1M12 10l-1-3M12 10l3 1" stroke="color-mix(in srgb,var(--leaf) 55%,#000)" stroke-width=".9" fill="none"/></svg>',
+    chilli:'<svg width="36" height="14" viewBox="0 0 36 14"><path d="M5 7C10 2 26 2 33 9C27 12 12 12 5 7Z" fill="var(--beet)"/><path d="M1 4C3 5 4 6 5 7" stroke="#4F7A3A" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M10 6c6-2 13-2 19 1" stroke="rgba(255,255,255,.35)" stroke-width="1" fill="none"/></svg>',
+    anise:'<svg width="24" height="24" viewBox="-12 -12 24 24">'+[0,1,2,3,4,5,6,7].map(i=>`<ellipse rx="3" ry="9" fill="#7A4A2E" transform="rotate(${i*45}) translate(0 -2)"/>`).join('')+'<circle r="2.6" fill="#5C3520"/></svg>',
+    turmeric:'<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="var(--haldi)" opacity=".9"/><circle cx="7" cy="7" r="2" fill="#fff" opacity=".35"/></svg>'
+  };
+  const place=[
+   ['mint','0%','2%',-28,0,1.9],['mint','7%','-3%',24,1.4,1.4],['cumin','14%','6%',30,1.2,1.5],['cumin','10%','11%',-50,2.4,1.4],['pepper','18%','1%',0,2.1,1.5],
+   ['chilli','74%','-4%',28,.6,2.0],['pepper','88%','4%',0,3,1.6],['cumin','84%','-1%',70,1.8,1.4],
+   ['anise','95%','52%',10,1.6,1.7],['pepper','98%','60%',0,2.7,1.4],['cumin','92%','62%',-30,1,1.4],
+   ['cardamom','-4%','74%',-24,.9,1.8],['cardamom','2%','82%',38,2.3,1.5],['pepper','-1%','66%',0,1.3,1.4],['cumin','8%','90%',62,2.2,1.4]];
+  const spices=place.map(([k,x,y,r,d,sc],i)=>{const e=document.createElement('span');e.className='art-spice'+(i%4===3?' far':'');e.style.left=x;e.style.top=y;e.style.setProperty('--r',r+'deg');e.style.setProperty('--d',-d+'s');e.dataset.depth=(.4+((i*37)%10)/10).toFixed(2);e.innerHTML=SP[k];e.firstChild.style.transform=`scale(${sc})`;e.setAttribute('aria-hidden','true');thali.appendChild(e);return e});
+  const hint=document.createElement('span');hint.className='art-hint';hint.textContent='tap the plate';thali.appendChild(hint);
+  if(!RM){setTimeout(()=>hint.classList.add('on'),2600);setTimeout(()=>hint.classList.remove('on'),9000)}
+  if(FINE&&!RM){
+    let raf=0;window.addEventListener('pointermove',ev=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=thali.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;const dx=(ev.clientX-cx)/innerWidth,dy=(ev.clientY-cy)/innerHeight;
+      if(r.bottom<0||r.top>innerHeight)return;
+      plate.style.setProperty('--ry',(dx*10).toFixed(2)+'deg');plate.style.setProperty('--rx',(-dy*8).toFixed(2)+'deg');
+      spices.forEach(s=>{const k=+s.dataset.depth*26;s.style.setProperty('--mx',(-dx*k).toFixed(1)+'px');s.style.setProperty('--my',(-dy*k).toFixed(1)+'px')})})},{passive:true});
+  }
+  // sprinkle: a pinch of jeera, kali mirch and a leaf
+  function sprinkle(x,y,n){if(RM)return;for(let i=0;i<n;i++){const s=document.createElement('i');const kind=Math.random();s.className='art-seed'+(kind>.86?' leaf':kind>.62?' pep':'');document.body.appendChild(s);
+    const a=-Math.PI/2+(Math.random()-.5)*2.2,v=4+Math.random()*6;let vx=Math.cos(a)*v,vy=Math.sin(a)*v,px=x,py=y,rot=Math.random()*360,vr=(Math.random()-.5)*24,life=0;
+    (function step(){life++;vy+=.32;vx*=.985;px+=vx;py+=vy;rot+=vr;s.style.transform=`translate(${px}px,${py}px) rotate(${rot}deg)`;s.style.opacity=Math.max(0,1-life/70);if(life<70&&py<innerHeight+20)requestAnimationFrame(step);else s.remove()})()}}
+  plate.addEventListener('pointerdown',ev=>{sprinkle(ev.clientX,ev.clientY,28);hint.classList.remove('on')});
+  plate.setAttribute('tabindex','0');plate.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();const r=plate.getBoundingClientRect();sprinkle(r.left+r.width/2,r.top+r.height/2,26)}});
+}
+
+/* 5. count up: 10 years */
+const yb=$('.stats div:first-child b');
+if(yb&&/^\s*10 years\s*$/.test(yb.textContent)&&!RM){let n=0;yb.textContent='0 years';const t=setInterval(()=>{n++;yb.textContent=n+(n===1?' year':' years');if(n>=10)clearInterval(t)},70)}
+
+/* 6. header progress + scroll-spy + back to top */
+const hdr=$('header.top'),top=$('.art-top');
+const links=$$('.nav ul a[href^="#"]').map(a=>[a,document.getElementById(a.getAttribute('href').slice(1))]).filter(x=>x[1]);
+let tk=0;function onScroll(){if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const h=document.documentElement;const p=h.scrollTop/Math.max(1,h.scrollHeight-innerHeight);hdr&&hdr.style.setProperty('--p',p.toFixed(4));
+  top&&top.classList.toggle('on',h.scrollTop>innerHeight*1.2);
+  let cur=null;links.forEach(([a,sec])=>{if(sec.getBoundingClientRect().top<innerHeight*.35)cur=a});links.forEach(([a])=>a.classList.toggle('on',a===cur))})}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+top&&top.addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'}));
+
+/* 7. a note in the tab when you step away */
+const T=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'🍃 Your thali is waiting…':T});
+})();
+</script>
+</body>
+</html>
