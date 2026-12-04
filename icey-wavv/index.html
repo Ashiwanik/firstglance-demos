@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ICEY · Deep, Progressive &amp; Melodic House DJ · Bengaluru</title>
 <meta name="description" content="ICEY is a Bengaluru DJ moving between deep house, progressive house and melodic house and techno. Watch full sets, see recent floors and book a date.">
-<meta name="robots" content="noindex"><!-- ic-v2 --><!-- ic-v3 -->
+<meta name="robots" content="noindex"><!-- ic-v2 --><!-- ic-v3 --><!-- ic-v4 -->
 <meta name="theme-color" content="#050506">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Chivo+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Unbounded:wght@300;900&family=Chivo+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script>try{if(!sessionStorage.getItem('icIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('ic-intro');sessionStorage.setItem('icIntro','1')}}catch(e){}</script>
 <style>
 :root{--bg:#050506;--bg2:#0c0b0f;--bg3:#141219;--ink:#F4F0E4;--mut:#AAA69E;--mut2:#8E8A83;--lime:#D6FF3F;--lime-d:#b8e02a;--violet:#160C21;--plum:#2a1240;--line:rgba(244,240,228,.12);--line2:rgba(244,240,228,.24);
@@ -391,7 +391,7 @@ h2 em.in{animation:icNeon 1.1s steps(1) 1 both}
 /* hero v3 */
 .htop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
 .coord{color:var(--mut2);font-size:11px}
-.eqword{position:relative;margin:18px 0 22px;height:clamp(180px,30vw,400px);cursor:crosshair}
+.eqword{position:relative;margin:14px 0 18px;height:clamp(150px,27vw,380px);cursor:crosshair}
 .eqword canvas{position:absolute;inset:0;width:100%;height:100%}
 .eqhint{position:absolute;right:0;bottom:-6px;font-size:10px;color:var(--mut2);opacity:.8}
 .sig kbd,.kb kbd{font:500 11px var(--m);border:1px solid var(--line2);border-bottom-width:3px;padding:6px 9px;color:var(--lime);background:var(--bg2)}
@@ -477,6 +477,84 @@ h2 em.in{animation:icNeon 1.1s steps(1) 1 both}
 .ic-ring.lbl span{opacity:1}
 /* scramble cursor */
 .scr{color:var(--lime)}
+
+/* ===== ic-v4 ===== */
+.fwordW{position:relative;height:min(30vw,360px);margin:40px 0 10px}
+.fwordW canvas{position:absolute;inset:0;width:100%;height:100%}
+/* after dark v4 */
+.dark2{position:relative;height:320vh;background:#050506}
+.dsticky{position:sticky;top:0;height:100vh;overflow:hidden}
+.dbg{position:absolute;inset:-6%;width:112%;height:112%;filter:blur(38px) saturate(1.4) brightness(.55);transform:scale(1.05);opacity:.9}
+.dgrade{position:absolute;inset:0;background:radial-gradient(60% 70% at 70% 50%,transparent,rgba(5,5,6,.75) 80%),linear-gradient(90deg,rgba(5,5,6,.9),rgba(5,5,6,.35) 55%,rgba(22,12,33,.4));mix-blend-mode:normal}
+.dgrade::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);opacity:.5}
+.dwrap{position:relative;z-index:2;height:100%;display:grid;align-items:center;gap:30px;padding-top:90px;padding-bottom:40px}
+@media (min-width:900px){.dwrap{grid-template-columns:1fr minmax(0,.62fr)}}
+.dtx h2{font-size:clamp(3rem,7vw,7rem);margin:18px 0 30px}
+.dframe{position:relative;justify-self:center;height:min(72vh,720px);aspect-ratio:9/16;background:#000;box-shadow:0 40px 100px -30px rgba(157,107,255,.45),0 0 0 1px rgba(244,240,228,.12)}
+.dframe video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;filter:contrast(1.06) saturate(1.1)}
+.dframe video.on{opacity:1}
+.dframe figcaption{position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:center;gap:10px;font:500 10px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-shadow:0 1px 3px #000}
+.dframe figcaption #dtc{margin-left:auto;color:var(--lime)}
+.rec{width:8px;height:8px;border-radius:50%;background:#ff3b3b;animation:icBlink 1.2s steps(1) infinite}
+@keyframes icBlink{50%{opacity:.2}}
+.corner{position:absolute;width:22px;height:22px;border:2px solid var(--lime);opacity:.9}
+.corner.tl{left:-8px;top:-8px;border-right:0;border-bottom:0}.corner.tr{right:-8px;top:-8px;border-left:0;border-bottom:0}.corner.bl{left:-8px;bottom:-8px;border-right:0;border-top:0}.corner.br{right:-8px;bottom:-8px;border-left:0;border-top:0}
+.dprog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(244,240,228,.1);z-index:3}
+.dprog i{display:block;height:100%;width:0;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+@media (max-width:899px){.dwrap{align-content:start;padding-top:96px}.dtx h2{font-size:2.6rem;margin:10px 0 14px}.ssteps{gap:6px}.ssteps div{opacity:.3}.ssteps div.on{opacity:1}.ssteps p{display:none}.ssteps div.on p{display:block}.dframe{height:44vh}}
+/* booking v4 */
+.bhead{display:grid;gap:24px;margin-bottom:56px}
+@media (min-width:900px){.bhead{grid-template-columns:1.1fr 1fr;align-items:end}}
+.bk2{display:grid;gap:44px}
+@media (min-width:1000px){.bk2{grid-template-columns:1.1fr .9fr;align-items:start}}
+.bsteps{display:grid;gap:14px}
+.st{border:1px solid var(--line);padding:20px;display:grid;gap:14px;transition:border-color .3s}
+.st:focus-within{border-color:rgba(214,255,63,.5)}
+.st legend{display:flex;align-items:center;gap:10px;padding:0 8px;font:400 22px/1 var(--d);text-transform:uppercase;letter-spacing:.04em}
+.st legend span{font:500 11px var(--m);color:var(--bg);background:var(--lime);padding:4px 6px;letter-spacing:.1em}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.days button{flex:0 0 62px;scroll-snap-align:start;display:grid;gap:2px;justify-items:center;padding:10px 0;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);cursor:pointer;transition:all .2s}
+.days button small{font:500 9px var(--m);letter-spacing:.14em;color:var(--mut2)}
+.days button b{font:400 24px/1 var(--d)}
+.days button i{font:500 8px var(--m);font-style:normal;letter-spacing:.1em;color:var(--lime);height:10px}
+.days button.we{border-color:rgba(214,255,63,.35)}
+.days button:hover{border-color:var(--lime)}
+.days button[aria-pressed=true]{background:var(--lime);color:var(--bg);border-color:var(--lime)}
+.days button[aria-pressed=true] small,.days button[aria-pressed=true] i{color:var(--bg)}
+.odate{display:flex;align-items:center;gap:12px}.odate input{width:auto}
+.vibes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.vibe{position:relative;text-align:left;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);padding:14px 14px 12px;cursor:pointer;transition:all .25s;overflow:hidden}
+.vibe b{display:block;font:400 18px/1.05 var(--d);text-transform:uppercase;letter-spacing:.03em}
+.vibe small{display:block;font:500 9px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--mut2);margin-top:6px}
+.vibe .mb{display:flex;gap:2px;align-items:flex-end;height:18px;margin-top:10px}
+.vibe .mb i{flex:1;background:var(--line2);height:30%;transition:height .25s,background .25s}
+.vibe:hover .mb i,.vibe[aria-checked=true] .mb i{background:var(--lime);animation:icEq .9s ease-in-out infinite}
+.vibe .mb i:nth-child(2n){animation-delay:.2s}.vibe .mb i:nth-child(3n){animation-delay:.35s}
+.vibe[aria-checked=true]{border-color:var(--lime);background:rgba(214,255,63,.08)}
+.vh{font-size:12px;color:var(--mut2)}
+.crowd span{display:flex;align-items:center;gap:14px}
+.crowd input[type=range]{flex:1;padding:0;height:4px;background:var(--line2);border:0;accent-color:#D6FF3F;appearance:auto}
+.crowd output{font:400 24px var(--d);color:var(--lime);min-width:52px;text-align:right}
+.flywrap{position:sticky;top:96px}
+.flyer{position:relative;aspect-ratio:3/4;padding:26px;display:grid;grid-template-rows:auto auto 1fr auto auto auto auto;gap:10px;overflow:hidden;color:var(--ink);
+ background:radial-gradient(80% 60% at 80% 10%,rgba(214,255,63,.18),transparent 60%),radial-gradient(70% 60% at 10% 90%,rgba(157,107,255,.35),transparent 60%),linear-gradient(160deg,#1a0f26,#08070a 70%);box-shadow:0 50px 100px -40px rgba(0,0,0,.9),0 0 0 1px rgba(244,240,228,.14);transform:rotate(1.2deg);transition:transform .6s var(--ease)}
+.flyer:hover{transform:rotate(0) scale(1.01)}
+.flyer::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");mix-blend-mode:overlay;pointer-events:none}
+.fl-top{display:flex;justify-content:space-between;font:500 10px var(--m);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.fl-date{display:flex;align-items:baseline;gap:12px}
+.fl-date b{font:400 clamp(48px,6vw,76px)/.9 var(--d);color:var(--lime)}
+.fl-date span{font:500 12px/1.2 var(--m);letter-spacing:.14em;text-transform:uppercase}
+.fl-name{align-self:center;font:900 clamp(64px,9vw,120px)/.85 'Unbounded',var(--d);letter-spacing:-.02em;background:linear-gradient(180deg,#F4F0E4 30%,#D6FF3F);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(4px 4px 0 rgba(157,107,255,.55))}
+.fl-fmt{font:400 22px/1.05 var(--d);text-transform:uppercase;letter-spacing:.03em}
+.fl-wave{width:100%;height:auto}
+.fl-meta{display:grid;grid-template-columns:1.4fr .7fr 1fr;gap:10px;border-top:1px solid rgba(244,240,228,.2);padding-top:12px}
+.fl-meta small{display:block;font:500 9px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut2)}
+.fl-meta b{display:block;font:500 13px var(--b);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl-foot{display:flex;justify-content:space-between;gap:10px;font:500 9px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--mut2);border-top:1px dashed rgba(244,240,228,.2);padding-top:10px}
+.stamp{position:absolute;right:20px;top:38%;font:400 34px/1 var(--d);text-transform:uppercase;color:var(--lime);border:3px solid var(--lime);padding:8px 14px;transform:rotate(-14deg) scale(2.2);opacity:0;transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .2s;mix-blend-mode:screen}
+.stamp.on{opacity:.92;transform:rotate(-14deg) scale(1)}
+.flnote{margin-top:14px;color:var(--mut2);font-size:10px;text-align:center}
+@media (max-width:999px){.flywrap{position:relative;top:0}.flyer{transform:none}}
 </style>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 </head>
@@ -492,7 +570,7 @@ h2 em.in{animation:icNeon 1.1s steps(1) 1 both}
  <a class="logo" href="#top" aria-label="ICEY, back to top"><b>·</b>ICEY</a>
  <ul><li><a href="#sets">Sets</a></li><li><a href="#deck">Decks</a></li><li><a href="#arc">The arc</a></li><li><a href="#live">Live</a></li><li><a href="#about">About</a></li><li><a href="#epk">EPK</a></li></ul>
  <div class="nr"><span class="bpm" id="navBpm" aria-hidden="true"><b>---</b> BPM</span><button class="sndb" type="button" id="snd" aria-pressed="false" aria-label="Sound"><span class="eqi" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sndL">Sound</span></button><a class="btn hot" href="#book">Book ICEY <i>↗</i></a></div>
- <p class="shint" id="shint" aria-hidden="true">Tap anywhere to start the groove</p>
+ <p class="shint" id="shint" aria-hidden="true">Sound is on · tap anywhere to hear it</p>
 </div></nav>
 
 <header class="hero" id="top">
@@ -500,7 +578,7 @@ h2 em.in{animation:icNeon 1.1s steps(1) 1 both}
  <video id="hv" muted loop playsinline autoplay preload="metadata" poster="https://iceydj.in/assets/controller-shot.webp" aria-label="Sunrise set in Kodaikanal"><source src="https://iceydj.in/assets/kodai-hover-preview.mp4" type="video/mp4"></video>
  <div class="wrap">
   <div class="htop rv"><p class="eyebrow">Bengaluru · DJ / Artist</p><p class="coord mono">12.97° N · 77.59° E · <span id="hTime">--:--</span></p></div>
-  <div class="eqword" id="eqword"><canvas id="eqw" aria-hidden="true"></canvas><h1 class="sr">ICEY</h1><span class="eqhint mono" aria-hidden="true">Move over the letters</span></div>
+  <div class="eqword" id="eqword"><canvas id="eqw" aria-hidden="true"></canvas><h1 class="sr">ICEY</h1><span class="eqhint mono" aria-hidden="true">Move across the letters</span></div>
   <div class="hrow">
    <p class="tag rv" style="--dl:.1s">Deep house. Progressive journeys.<br>Melodic tension.</p>
    <div class="hbtns rv" style="--dl:.18s"><button class="btn hot" type="button" id="heroPlay"><span>Start the groove</span> <i>▶</i></button><button class="btn" type="button" data-yt="-9-3tMBFfWM">Watch 05:55 in Kodai <i>↗</i></button></div>
@@ -556,19 +634,29 @@ h2 em.in{animation:icNeon 1.1s steps(1) 1 both}
 </div></section>
 
 
-<section class="lshow" id="night" aria-label="How a night feels">
- <div class="bs">
-  <div class="stage3d"><canvas id="show3d" role="img" aria-label="An animated room: warm violet light at golden hour, one soft spotlight as the set builds, lime beams swinging over a crowd at the peak."></canvas></div>
-  <div class="stxt"><div class="wrap">
-   <p class="eyebrow">After dark</p>
-   <h2>Feel the night<br><em>build.</em></h2>
-   <div class="ssteps">
-    <div data-step class="on"><small>Golden hour</small><b>Warm and unhurried.</b><p>Deep grooves sit under conversation while the sun goes down.</p></div>
-    <div data-step><small>The build</small><b>Tension, one line at a time.</b><p>Progressive layers stack until the room leans in without noticing.</p></div>
-    <div data-step><small>The peak</small><b>Then the room lifts.</b><p>Melodic peaks and hands in the air. Earned, never rushed.</p></div>
+<section class="dark2" id="night" aria-label="How a night feels">
+ <div class="dsticky">
+  <canvas class="dbg" id="dbg" aria-hidden="true"></canvas>
+  <div class="dgrade" aria-hidden="true"></div>
+  <div class="wrap dwrap">
+   <div class="dtx">
+    <p class="eyebrow">After dark</p>
+    <h2>Feel the night<br><em>build.</em></h2>
+    <div class="ssteps">
+     <div data-step class="on"><small>Golden hour · Kodaikanal</small><b>Warm and unhurried.</b><p>Deep grooves while the light goes soft. The 05:55 sunrise session.</p></div>
+     <div data-step><small>The build · Tropika</small><b>Tension, one line at a time.</b><p>Progressive layers stack until the room leans in without noticing.</p></div>
+     <div data-step><small>The peak · Pulse</small><b>Then the room lifts.</b><p>Melodic peaks under the lights. Earned, never rushed.</p></div>
+    </div>
    </div>
-  </div></div>
-  <p class="src">Lights reacting to <b id="showSrc">your scroll</b></p>
+   <figure class="dframe">
+    <video muted loop playsinline preload="none" data-src="https://iceydj.in/assets/kodai-hover-preview.mp4" class="on"></video>
+    <video muted loop playsinline preload="none" data-src="https://iceydj.in/assets/tropika-performance.mp4"></video>
+    <video muted loop playsinline preload="none" data-src="https://iceydj.in/assets/pulse-uncharted-010.mp4"></video>
+    <figcaption><span class="rec"></span><span id="dcap">Kodaikanal · 05:55</span><span id="dtc">00:00:00</span></figcaption>
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+   </figure>
+  </div>
+  <div class="dprog" aria-hidden="true"><i id="dprog"></i></div>
  </div>
 </section>
 <section class="sec live" id="live"><div class="wrap">
@@ -669,21 +757,45 @@ h2 em.in{animation:icNeon 1.1s steps(1) 1 both}
  </div>
 </div></section>
 
-<section class="sec book" id="book"><div class="wrap bkgrid">
- <div>
-  <p class="eyebrow rv">Bookings &amp; collaborations</p>
-  <h2 class="rv" style="--dl:.06s">Let's<br><em>vibe.</em></h2>
-  <p class="lead rv" style="--dl:.12s;margin-top:22px">Five quick details are enough to start the conversation. Your details are only shared when you choose email or WhatsApp.</p>
-  <div class="pass rv" style="--dl:.18s" id="pass"><span class="mono">Your set pass</span><h4 id="pTitle">ICEY · Date TBC</h4><p id="pMeta">Venue / city · format</p></div>
+<section class="sec book" id="book"><div class="wrap">
+ <div class="bhead"><div><p class="eyebrow rv">Bookings &amp; collaborations</p><h2 class="rv" style="--dl:.06s">Make the<br><em>flyer.</em></h2></div>
+ <p class="lead rv" style="--dl:.12s">Build your night in four taps. The flyer prints itself as you go, then send it straight to ICEY on WhatsApp or by email.</p></div>
+ <div class="bk2">
+  <form id="bf" class="bsteps rv" novalidate>
+   <fieldset class="st"><legend><span>01</span>When</legend>
+    <div class="days" id="days" role="group" aria-label="Pick a date"></div>
+    <label class="odate">Another date <input id="fDate" type="date"></label>
+   </fieldset>
+   <fieldset class="st"><legend><span>02</span>The sound</legend>
+    <div class="vibes" id="vibes" role="radiogroup" aria-label="Format"></div>
+    <p class="vh">Hover a sound to hear a taste of it.</p>
+    <select id="fFmt" hidden><option value=""></option><option>Deep / melodic / progressive set</option><option>Bollywood / open-format set</option><option>Afro / pop / commercial set</option><option>Private event / house party</option><option>Not sure, let's discuss</option></select>
+   </fieldset>
+   <fieldset class="st"><legend><span>03</span>Where &amp; who</legend>
+    <label>Venue / city<input id="fVenue" placeholder="e.g. Indiranagar, Bengaluru"></label>
+    <label class="crowd">Crowd size <span><input type="range" id="fCrowd" min="20" max="800" step="10" value="150"><output id="oCrowd">150</output></span></label>
+   </fieldset>
+   <fieldset class="st"><legend><span>04</span>You</legend>
+    <div class="f2"><label>Name<input id="fName" autocomplete="name" required></label><label>Phone or email<input id="fContact" autocomplete="email" required></label></div>
+   </fieldset>
+   <p class="fmsg" id="fMsg" aria-live="polite"></p>
+   <div class="send"><button class="btn hot" type="button" id="sendWa">Send flyer on WhatsApp <i>→</i></button><button class="btn" type="button" id="sendMail">Send by email <i>→</i></button></div>
+   <p class="fine">Your details are only shared when you choose WhatsApp or email. A request, not a confirmed booking.</p>
+  </form>
+  <div class="flywrap rv" style="--dl:.1s">
+   <div class="flyer" id="flyer">
+    <div class="fl-top"><span>ICEY presents</span><span id="flNo">Nº 001</span></div>
+    <div class="fl-date" id="flDate"><b>SAT</b><span>Date<br>TBC</span></div>
+    <div class="fl-name">ICEY</div>
+    <div class="fl-fmt" id="flFmt">Choose the sound</div>
+    <canvas class="fl-wave" id="flWave" width="600" height="90" aria-hidden="true"></canvas>
+    <div class="fl-meta"><div><small>Venue</small><b id="flVenue">Your venue</b></div><div><small>Crowd</small><b id="flCrowd">150</b></div><div><small>Host</small><b id="flHost">You</b></div></div>
+    <div class="fl-foot"><span id="pTitle">ICEY · Date TBC</span><span id="pMeta">Bengaluru</span></div>
+    <span class="stamp" id="flStamp">Request sent</span>
+   </div>
+   <p class="flnote mono">Live preview · changes as you type</p>
+  </div>
  </div>
- <form id="bf" class="rv" style="--dl:.1s" novalidate>
-  <div class="f2"><label>Name<input id="fName" autocomplete="name" required></label><label>Phone or email<input id="fContact" autocomplete="email" required></label></div>
-  <div class="f2"><label>Event date<input id="fDate" type="date"></label><label>Venue / city<input id="fVenue" placeholder="e.g. Indiranagar, Bengaluru"></label></div>
-  <label>Event / music format<select id="fFmt"><option value="">Select one</option><option>Deep / melodic / progressive set</option><option>Bollywood / open-format set</option><option>Afro / pop / commercial set</option><option>Private event / house party</option><option>Not sure, let's discuss</option></select></label>
-  <p class="fmsg" id="fMsg" aria-live="polite"></p>
-  <div class="send"><button class="btn hot" type="button" id="sendWa">Send on WhatsApp <i>→</i></button><button class="btn" type="button" id="sendMail">Send by email <i>→</i></button></div>
-  <p class="fine">Replies usually within a day. Bengaluru and travel dates.</p>
- </form>
 </div></section>
 
 <footer><div class="wrap">
@@ -691,7 +803,7 @@ h2 em.in{animation:icNeon 1.1s steps(1) 1 both}
   <div><span class="mono">ICEY</span>Deep · Progressive · Melodic · Indo House<br>Bengaluru, India</div>
   <div><span class="mono">Find</span><div class="fl"><a href="https://www.instagram.com/icey.wavv" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.youtube.com/@icey.wavv" target="_blank" rel="noopener">YouTube ↗</a><a href="#epk">EPK</a><a href="#book">Book</a></div></div>
  </div>
- <div class="fword" id="fword" aria-hidden="true">ICEY</div>
+ <div class="fwordW" id="fwordW" aria-hidden="true"><canvas id="fwordC"></canvas></div>
  <div class="legal"><span>Concept redesign for ICEY by FirstGlance Studio. Content, photos and videos from iceydj.in and @icey.wavv.</span><span id="yr"></span></div>
 </div></footer>
 
@@ -705,7 +817,7 @@ const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],RM=
 const WA='917222955701',MAIL='icey.j1411@gmail.com';
 /* reveals */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-$$('.rv,#abimg,#fword,h2 em').forEach(e=>io.observe(e));
+$$('.rv,#abimg,h2 em').forEach(e=>io.observe(e));
 
 /* nav + mbar */
 const nav=$('#nav'),mbar=$('#mbar');
@@ -774,9 +886,9 @@ function pass(){const d=F('fDate').value,v=F('fVenue').value.trim(),f=F('fFmt').
  $('#pTitle').textContent='ICEY · '+ds;$('#pMeta').textContent=(v||'Venue / city')+' · '+(f||'format')}
 ['fDate','fVenue','fFmt','fName'].forEach(i=>F(i).addEventListener('input',pass));
 function msg(){const n=F('fName').value.trim(),ct=F('fContact').value.trim();if(!n||!ct){$('#fMsg').textContent='Please add your name and a phone or email.';(n?F('fContact'):F('fName')).focus();return null}$('#fMsg').textContent='';
- return 'Hi ICEY, booking enquiry:\nName: '+n+'\nContact: '+ct+'\nDate: '+(F('fDate').value||'TBC')+'\nVenue / city: '+(F('fVenue').value.trim()||'TBC')+'\nFormat: '+(F('fFmt').value||'Not sure yet')+((window.__icCard&&(window.__icCard.yes.length||window.__icCard.no.length))?'\nMust play: '+(window.__icCard.yes.join(', ')||'none')+'\nNever play: '+(window.__icCard.no.join(', ')||'none'):'')}
-F('sendWa').addEventListener('click',()=>{const m=msg();if(m)window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank','noopener')});
-F('sendMail').addEventListener('click',()=>{const m=msg();if(m)location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Booking enquiry for ICEY')+'&body='+encodeURIComponent(m)});
+ return 'Hi ICEY, booking enquiry:\nName: '+n+'\nContact: '+ct+'\nDate: '+(F('fDate').value||'TBC')+'\nVenue / city: '+(F('fVenue').value.trim()||'TBC')+'\nFormat: '+(F('fFmt').value||'Not sure yet')+'\nCrowd: about '+(F('fCrowd')?F('fCrowd').value:'?')+((window.__icCard&&(window.__icCard.yes.length||window.__icCard.no.length))?'\nMust play: '+(window.__icCard.yes.join(', ')||'none')+'\nNever play: '+(window.__icCard.no.join(', ')||'none'):'')}
+F('sendWa').addEventListener('click',()=>{const m=msg();if(m){window.__icStamp&&window.__icStamp()}if(m)window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank','noopener')});
+F('sendMail').addEventListener('click',()=>{const m=msg();if(m){window.__icStamp&&window.__icStamp()}if(m)location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Booking enquiry for ICEY')+'&body='+encodeURIComponent(m)});
 /* cursor ring + tap ripples */
 const ring=$('#ring');
 if(matchMedia('(pointer:fine)').matches&&!RM){document.documentElement.classList.add('ic-cur');let x=0,y=0,tx=0,ty=0,raf=0;
@@ -861,7 +973,7 @@ function curveAt(x){const p=(window.__icPts&&window.__icPts())||[.3,.4,.5,.6,.6,
 function sched(){const now=ac.currentTime;
  if(mode==='arc'){const pos=((now-arcT0)/ARC)%1;energy=curveAt(pos)}
  const target=116+energy*12;bpm+=(target-bpm)*.08;dly.delayTime.setTargetAtTime(60/bpm*.75,now,.2);
- while(next<now+.14){play(step,next);next+=60/bpm/4;step=(step+1)%64}}
+ if(next<now-.2)next=now+.05;while(next<now+.14){play(step,next);next+=60/bpm/4;step=(step+1)%64}}
 function play(s,t){const bar=Math.floor(s/16)%4,st=s%16,e=energy,ch=CH[bar];
  if(st%4===0&&e>.14)kick(t,e);
  if(st%4===2&&e>.3){nz(t,9000,'highpass',.7,.05+e*.05,.12);act.hats=t}
@@ -872,24 +984,27 @@ function play(s,t){const bar=Math.floor(s/16)%4,st=s%16,e=energy,ch=CH[bar];
  if(e>.6&&st%2===0){const seq=[0,2,1,3,2,4,1,3];arp(t,ch[seq[(st/2)%8]],e)}}
 function start(m){init();if(ac.state==='suspended')ac.resume();window.__icNeedleOff&&window.__icNeedleOff();
  if(m==='arc'&&mode!=='arc')arcT0=ac.currentTime;mode=m;if(!timer){next=ac.currentTime+.06;step=0;timer=setInterval(sched,25)}
- master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(m==='arc'?.85:.55,ac.currentTime,.5);started=true;ui()}
+ master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(m==='arc'?.85:.5,ac.currentTime,.6);started=true;ui()}
 function stop(quick){if(!ac||!mode)return;mode=null;master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(0.0001,ac.currentTime,quick?.05:.25);setTimeout(()=>{if(!mode&&timer){clearInterval(timer);timer=null}},quick?300:1200);ui()}
 function setAmbient(e){if(mode==='ambient')energy=e}
 const eng={start,stop,mode:()=>mode,bpm:()=>bpm,energy:()=>energy,arcPos:()=>ac&&mode==='arc'?((ac.currentTime-arcT0)/ARC)%1:0,an:()=>an,act,setAmbient};
 window.__icEng=eng;
 /* ---------- UI wiring ---------- */
 const snd=$('#snd'),sndL=$('#sndL'),hint=$('#shint'),hp=$('#heroPlay'),ap=$('#arcPlay'),nb=$('#navBpm');
-function ui(){const on=!!mode;snd.setAttribute('aria-pressed',String(on));sndL.textContent=on?'Sound on':'Sound';
+function ui(){const on=!!mode;snd.setAttribute('aria-pressed',String(on));sndL.textContent=on?'Sound on':'Sound off';
  hp.querySelector('span').textContent=mode==='ambient'?'Pause the groove':'Start the groove';hp.setAttribute('aria-pressed',String(mode==='ambient'));
  ap.setAttribute('aria-pressed',String(mode==='arc'));ap.querySelector('span').textContent=mode==='arc'?'Stop':'Play this arc';ap.querySelector('i').textContent=mode==='arc'?'■':'▶';
- nb.classList.toggle('on',on);if(on){hint.classList.remove('show');try{sessionStorage.setItem('icSnd','1')}catch(e){}}
+ nb.classList.toggle('on',on);if(on&&ac&&ac.state==='running')hint.classList.remove('show');try{sessionStorage.setItem('icMute',on?'0':'1')}catch(e){}
  window.__icNP&&window.__icNP(on?{t:mode==='arc'?'Your arc · live sketch':'ICEY groove · live sketch',s:'',stop:()=>stop(),eng:true}:null)}
 snd.addEventListener('click',e=>{e.stopPropagation();mode?stop():start('ambient')});
 hp.addEventListener('click',()=>mode==='ambient'?stop():start('ambient'));
 ap.addEventListener('click',()=>mode==='arc'?stop():start('arc'));
 /* tap anywhere to start (once), like dropping the needle */
-let armed=true;setTimeout(()=>{if(armed&&!started)hint.classList.add('show')},document.documentElement.classList.contains('ic-intro')?3200:1400);
-document.addEventListener('pointerdown',e=>{if(!armed||started)return;if(e.target.closest('a,button,input,select,textarea,label,video,iframe,.lb,#arcv,#hero3d,.map,.sleeve'))return;armed=false;hint.classList.remove('show');start('ambient')},{passive:true});
+/* sound is ON by default: the groove is armed on load and starts at the first tap, click or key (browsers need one gesture) */
+let muted=false;try{muted=sessionStorage.getItem('icMute')==='1'}catch(e){}
+if(!muted){start('ambient');setTimeout(()=>{if(mode&&ac&&ac.state!=='running')hint.classList.add('show')},document.documentElement.classList.contains('ic-intro')?2900:900)}else ui();
+const wake=e=>{if(e.target&&e.target.closest&&e.target.closest('#snd'))return;if(mode&&ac&&ac.state!=='running'){ac.resume().then(()=>{hint.classList.remove('show')})}};
+['pointerdown','keydown','touchend'].forEach(ev=>document.addEventListener(ev,wake,{capture:true,passive:true}));
 addEventListener('keydown',e=>{if(e.code!=='Space'||e.target.closest('input,textarea,select,button,[contenteditable]'))return;e.preventDefault();mode?stop():start('ambient')});
 /* ambient energy follows scroll position a little: deeper at top, more lift mid-page */
 addEventListener('scroll',()=>{if(mode!=='ambient')return;const h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-innerHeight);setAmbient(.32+Math.sin(p*Math.PI)*.4)},{passive:true});
@@ -908,28 +1023,32 @@ const lay=$$('#layers span');
 /* ===== ic-v3: hero EQ letters, crate, map, now playing, scramble, cursor labels ===== */
 (()=>{
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* hero EQ word */
-const box=$('#eqword'),cv=$('#eqw'),c=cv.getContext('2d');let W=0,H=0,DPR=1,mask=null,cols=[],mx=-1,my=-1;
-function build(){DPR=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;cv.width=W*DPR;cv.height=H*DPR;c.setTransform(DPR,0,0,DPR,0,0);
- mask=document.createElement('canvas');mask.width=W;mask.height=H;const m=mask.getContext('2d');let fs=H*1.18;m.font='400 '+fs+'px Anton, Impact, sans-serif';const tw=m.measureText('ICEY').width;if(tw>W){fs*=W/tw;m.font='400 '+fs+'px Anton, Impact, sans-serif'}
- m.textBaseline='alphabetic';m.fillStyle='#fff';m.fillText('ICEY',0,H*.97);
- const data=m.getImageData(0,0,W,H).data;cols=[];const step=W<600?5:6;
- for(let x=0;x<W;x+=step){let top=-1,bot=-1;for(let y=0;y<H;y+=2){if(data[(y*W+x)*4+3]>128){if(top<0)top=y;bot=y}}cols.push({x,top,bot,v:0})}}
-function draw(t){const spec=window.__icSpec,lvl=window.__icLevel||0;c.clearRect(0,0,W,H);
- c.save();c.globalAlpha=.9;c.strokeStyle='rgba(244,240,228,.85)';c.lineWidth=1.4;c.font=mask?mask.getContext('2d').font:'';c.textBaseline='alphabetic';c.strokeText('ICEY',0,H*.97);c.restore();
- const n=cols.length;for(let i=0;i<n;i++){const k=cols[i];if(k.top<0)continue;
-  let target=.34+.16*Math.sin(t/900+i*.18)+.07*Math.sin(t/330+i*.7);
-  if(spec&&lvl>0){const bin=Math.floor(2+Math.pow(i/n,1.35)*110);target=.16+Math.min(1,spec[bin]/255*1.15)}
-  if(mx>=0){const d=Math.abs(k.x-mx);if(d<120)target=Math.max(target,1-d/140)}
-  k.v+=(target-k.v)*.18;const h=(k.bot-k.top)*Math.min(1,k.v);const y=k.bot-h;
-  const g=c.createLinearGradient(0,k.bot,0,k.top);g.addColorStop(0,'#b8e02a');g.addColorStop(1,'#D6FF3F');c.fillStyle=g;
-  c.save();c.beginPath();c.rect(k.x,k.top,(W<600?3:3.6),k.bot-k.top);c.clip();c.fillRect(k.x,y,(W<600?3:3.6),h);c.restore();
-  if(k.v>.92){c.fillStyle='#F4F0E4';c.fillRect(k.x,y-4,(W<600?3:3.6),2)}}
- if(mask){c.save();c.globalCompositeOperation='destination-in';c.drawImage(mask,0,0,W,H);c.restore();c.save();c.strokeStyle='rgba(244,240,228,.85)';c.lineWidth=1.3;c.font=mask.getContext('2d').font;c.textBaseline='alphabetic';c.strokeText('ICEY',0,H*.97);c.restore()}}
-let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(box);
-(document.fonts&&document.fonts.load?document.fonts.load('400 100px Anton'):Promise.resolve()).then(()=>{build();(function f(t){requestAnimationFrame(f);if(vis&&!document.hidden)draw(t)})(0)});
-addEventListener('resize',()=>{clearTimeout(window.__eqT);window.__eqT=setTimeout(build,150)});
-box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});box.addEventListener('pointerleave',()=>mx=-1);
+/* hero + footer: ICEY cut into sound-wave lines (ic-v4) */
+function waveWord(host,cv,o){const c=cv.getContext('2d');let W=0,H=0,mask=null,ghost=null,mx=-1,my=-1,vis=true,kick=0;
+ function build(){const d=Math.min(devicePixelRatio||1,2);W=host.clientWidth;H=host.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
+  const mk=(fill)=>{const m=document.createElement('canvas');m.width=W;m.height=H;const x=m.getContext('2d');let fs=H*o.size;x.font='900 '+fs+'px Unbounded, Anton, sans-serif';x.letterSpacing=(fs*o.track)+'px';let tw=x.measureText(o.text).width;if(tw>W*.98){fs*=W*.98/tw;x.font='900 '+fs+'px Unbounded, Anton, sans-serif';x.letterSpacing=(fs*o.track)+'px';tw=x.measureText(o.text).width}
+   x.textBaseline='middle';x.textAlign='left';const left=o.align==='center'?(W-tw)/2:0;
+   if(typeof fill==='string'){x.fillStyle=fill}else{const g=x.createLinearGradient(0,0,W,H);fill.forEach(([p,col])=>g.addColorStop(p,col));x.fillStyle=g}
+   x.fillText(o.text,left,H*.52);return m};
+  mask=mk(o.grad);ghost=mk(o.ghost)}
+ function draw(t){c.clearRect(0,0,W,H);if(!mask)return;const lvl=window.__icLevel||0;const A=window.__vsAudio||{};
+  kick+=((lvl>.42?1:0)-kick)*.25;const step=o.step,lh=Math.max(1.5,step*o.fill+lvl*1.2);
+  const amp=o.amp*(1+lvl*2.2);
+  /* ghost echo, violet, offset on the beat */
+  c.globalAlpha=.55;const off=o.echo*(1+kick*2.5);
+  for(let y=0;y<H;y+=step){const dx=Math.sin(y*.045+t/700)*amp*.8+off;c.drawImage(ghost,0,y,W,lh,dx,y+off*.35,W,lh)}
+  c.globalAlpha=1;
+  for(let y=0;y<H;y+=step){let near=0;if(mx>=0){const dy=Math.abs(y-my);near=Math.max(0,1-dy/90)*Math.max(0,1-Math.abs(mx-W/2)/(W))}
+   const dx=Math.sin(y*.05+t/520)*amp+Math.sin(y*.013-t/900)*amp*.6+near*o.pull*Math.sin(t/120+y*.2);
+   c.drawImage(mask,0,y,W,lh,dx,y,W,lh)}
+  if(o.scan){const sy=(t/14)%(H+80)-40;const g=c.createLinearGradient(0,sy-30,0,sy+30);g.addColorStop(0,'rgba(214,255,63,0)');g.addColorStop(.5,'rgba(214,255,63,.18)');g.addColorStop(1,'rgba(214,255,63,0)');c.globalCompositeOperation='source-atop';c.fillStyle=g;c.fillRect(0,sy-30,W,60);c.globalCompositeOperation='source-over'}}
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
+ host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});host.addEventListener('pointerleave',()=>{mx=-1});
+ const go=()=>{build();(function f(t){requestAnimationFrame(f);if(vis&&!document.hidden)draw(RM?0:t)})(0)};
+ (document.fonts&&document.fonts.load?Promise.all([document.fonts.load('900 100px Unbounded'),document.fonts.ready]):Promise.resolve()).then(go,go);
+ addEventListener('resize',()=>{clearTimeout(host.__t);host.__t=setTimeout(build,160)})}
+waveWord($('#eqword'),$('#eqw'),{text:'ICEY',size:.92,track:.02,align:'left',step:5,fill:.62,amp:7,echo:6,pull:26,scan:true,grad:[[0,'#F4F0E4'],[.55,'#D6FF3F'],[1,'#b8e02a']],ghost:'#9d6bff'});
+const fw=document.getElementById('fwordW');if(fw)waveWord(fw,document.getElementById('fwordC'),{text:'ICEY',size:.9,track:.04,align:'center',step:4,fill:.5,amp:4,echo:4,pull:14,scan:false,grad:[[0,'rgba(244,240,228,.85)'],[1,'rgba(214,255,63,.9)']],ghost:'rgba(157,107,255,.7)'});
 /* now playing */
 const np=$('#np');let cur=null;
 window.__icNP=info=>{if(!info){if(cur&&!cur.eng&&!cur.el){}np.classList.remove('show');cur=null;return}cur=info;$('#npT').textContent=info.t;np.classList.add('show')};
@@ -965,6 +1084,46 @@ const ring=$('#ring'),rl=$('#ringL');
 addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-yt],.sleeve,#arcv,#hero3d,.pin,.vlist li,.eqword,[data-mp4]');let L='';
  if(t){if(t.matches('#arcv,#hero3d'))L='DRAG';else if(t.matches('.eqword'))L='';else if(t.matches('.pin,.vlist li'))L='OPEN';else L='PLAY'}
  rl.textContent=L;ring.classList.toggle('lbl',!!L)},{passive:true});
+})();
+</script>
+
+<script>
+/* ===== ic-v4: after dark videos + flyer builder ===== */
+(()=>{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* after dark */
+const sec=$('#night'),vids=$$('.dframe video'),steps=$$('#night [data-step]'),bg=$('#dbg'),bx=bg.getContext('2d'),caps=['Kodaikanal · 05:55','Tropika · Marathahalli','Pulse · Indiranagar'];
+bg.width=160;bg.height=90;let cur=-1,inView=false;
+new IntersectionObserver(e=>{inView=e[0].isIntersecting;vids.forEach((v,i)=>{if(inView&&i===cur){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()})},{rootMargin:'100px'}).observe(sec);
+function setStep(i){if(i===cur)return;cur=i;steps.forEach((s,k)=>s.classList.toggle('on',k===i));vids.forEach((v,k)=>{v.classList.toggle('on',k===i);if(k===i&&inView){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else setTimeout(()=>{if(k!==cur)v.pause()},900)});$('#dcap').textContent=caps[i];
+ if(window.__icEng&&window.__icEng.mode()==='ambient')window.__icEng.setAmbient([.3,.55,.85][i])}
+setStep(0);
+let t0=performance.now();
+(function f(){requestAnimationFrame(f);if(!inView)return;const r=sec.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)));setStep(p<.34?0:p<.67?1:2);$('#dprog').style.width=(p*100)+'%';
+ const v=vids[cur];if(v&&v.readyState>=2){try{bx.drawImage(v,0,0,160,90)}catch(e){}}
+ const s=((performance.now()-t0)/1000)|0;$('#dtc').textContent=[s/3600|0,(s/60|0)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':')})();
+/* flyer builder */
+const F=id=>document.getElementById(id);
+const days=$('#days'),D=['SUN','MON','TUE','WED','THU','FRI','SAT'],M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const today=new Date();for(let k=1;k<=28;k++){const d=new Date(today.getFullYear(),today.getMonth(),today.getDate()+k),we=d.getDay()===5||d.getDay()===6;const b=document.createElement('button');b.type='button';if(we)b.className='we';b.setAttribute('aria-pressed','false');
+ const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');b.dataset.iso=iso;b.innerHTML='<small>'+D[d.getDay()]+'</small><b>'+d.getDate()+'</b><i>'+(d.getDate()===1||k===1?M[d.getMonth()]:(we?'WKND':''))+'</i>';
+ b.setAttribute('aria-label',d.toDateString());b.addEventListener('click',()=>{$$('#days button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));F('fDate').value=iso;upd()});days.appendChild(b)}
+const VB=[['Deep / melodic / progressive set','Deep journey','Club · sundowner',.35],['Bollywood / open-format set','Open format','Bollywood · pub',.72],['Afro / pop / commercial set','Afro & pop','Commercial · lounge',.6],['Private event / house party','Private night','House party',.55],["Not sure, let's discuss","Not sure yet","Let's talk",.45]];
+const vb=$('#vibes');VB.forEach(([v,t,sub,e],k)=>{const b=document.createElement('button');b.type='button';b.className='vibe';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.innerHTML='<b>'+t+'</b><small>'+sub+'</small><span class="mb">'+'<i></i>'.repeat(10)+'</span>';
+ b.addEventListener('click',()=>{$$('.vibe').forEach(x=>x.setAttribute('aria-checked',String(x===b)));F('fFmt').value=v;upd()});
+ b.addEventListener('mouseenter',()=>{const E=window.__icEng;if(E&&E.mode()==='ambient')E.setAmbient(e)});vb.appendChild(b)});
+F('fCrowd').addEventListener('input',()=>{F('oCrowd').textContent=F('fCrowd').value;upd()});
+['fDate','fVenue','fName','fContact'].forEach(id=>F(id).addEventListener('input',()=>{if(id==='fDate')$$('#days button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.iso===F('fDate').value)));upd()}));
+const wc=F('flWave'),wx=wc.getContext('2d');
+function hash(str){let h=2166136261;for(const ch of str){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function wave(seed,t){wx.clearRect(0,0,600,90);let s=seed||7;const lvl=window.__icLevel||0;for(let x=0;x<600;x+=6){s=(s*1103515245+12345)>>>0;const r=(s%1000)/1000;const env=Math.sin(x/600*Math.PI);const h=6+env*(16+r*44)*(1+lvl*.8+Math.sin(t/300+x*.05)*.12);wx.fillStyle=x<300?'#D6FF3F':'rgba(244,240,228,.85)';wx.fillRect(x,45-h/2,3,h)}}
+let seed=7;function upd(){const d=F('fDate').value,v=F('fVenue').value.trim(),f=F('fFmt').value,n=F('fName').value.trim();
+ if(d){const dt=new Date(d+'T12:00');F('flDate').innerHTML='<b>'+D[dt.getDay()]+'</b><span>'+dt.getDate()+' '+M[dt.getMonth()]+'<br>'+dt.getFullYear()+'</span>'}
+ const vbx=VB.find(x=>x[0]===f);F('flFmt').textContent=vbx?vbx[1]+' · '+vbx[2]:'Choose the sound';F('flVenue').textContent=v||'Your venue';F('flCrowd').textContent=F('fCrowd').value;F('flHost').textContent=n?n.split(' ')[0]:'You';
+ seed=hash((d||'')+v+f+n);F('flNo').textContent='Nº '+String(seed%1000).padStart(3,'0');F('flStamp').classList.remove('on')}
+(function wl(t){requestAnimationFrame(wl);wave(seed,RM?0:t)})(0);
+window.__icStamp=()=>{const st=F('flStamp');st.classList.remove('on');void st.offsetWidth;st.classList.add('on')};
+upd();
 })();
 </script>
 <script type="module" src="assets/ic3d.js"></script>
