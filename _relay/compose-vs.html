@@ -1,0 +1,107 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · Compare</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,SER='Fraunces',SAN='DM Sans',MONO='DM Mono';
+const BG='#F7F3EC',BG2='#EEE8DD',INK='#15201B',MUT='#5E6862',LEAF='#1F6B4F',HALDI='#E9B44C',HALDI_INK='#8A5800',BEET='#C2412D',DARK='#10251C',PIST='#BDEB9C',STRAW='#FFB4C8',SKY='#AEE3FF',SLATE='#8A8F9C',SLATE_BG='#E7E6EA',CORAL='#E0573F';
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src});
+const S=n=>load('media/ss/'+n+'.jpg?v=1');
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(c,sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function wrap(c,t,x,y,mw,lh,align='left'){const words=t.split(' ');let line='',lines=[];for(const w of words){const tt=line?line+' '+w:w;if(c.measureText(tt).width>mw&&line){lines.push(line);line=w}else line=tt}lines.push(line);c.textAlign=align;lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));c.textAlign='left';return y+lines.length*lh}
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function bg(c,dark=false){c.fillStyle=dark?DARK:BG;c.fillRect(0,0,W,H);
+ const g=c.createRadialGradient(W*.85,H*.12,0,W*.85,H*.12,900);g.addColorStop(0,dark?'rgba(233,180,76,.18)':'rgba(31,107,79,.08)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle=dark?'rgba(255,255,255,.05)':'rgba(21,32,27,.045)';for(let i=0;i<5000;i++){c.fillRect(rnd()*W,rnd()*H,1,1)}}
+function leaf(c,x,y,s,col=LEAF,rot=0){c.save();c.translate(x,y);c.rotate(rot);c.fillStyle=col;c.beginPath();c.moveTo(0,s);c.bezierCurveTo(0,s*.2,s*.4,-s*.1,s,0);c.bezierCurveTo(s,s*.7,s*.5,s,0,s);c.fill();c.restore()}
+function thali(c,x,y,r){c.save();c.fillStyle='#D9A15A';c.beginPath();c.arc(x,y,r*.92,0,7);c.fill();for(let i=0;i<12;i++){const a=i*Math.PI/6;c.beginPath();c.arc(x+Math.cos(a)*r*.92,y+Math.sin(a)*r*.92,r*.2,0,7);c.fill()}
+ const g=c.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r*.8);g.addColorStop(0,'#FFD6E2');g.addColorStop(.6,'#FF8FB1');g.addColorStop(1,'#F0306E');c.fillStyle=g;c.beginPath();c.arc(x,y,r*.8,0,7);c.fill();
+ c.fillStyle='#fff';for(let i=0;i<12;i++){const a=i*Math.PI/6+Math.PI/12;c.beginPath();c.arc(x+Math.cos(a)*r*.66,y+Math.sin(a)*r*.66,r*.06,0,7);c.fill()}c.restore()}
+function sprinkles(c,n,x0,y0,w,h){const cols=['#F0306E','#FFDF6B','#BDEB9C','#AEE3FF','#FFB4C8','#fff'];for(let i=0;i<n;i++){c.save();c.translate(x0+rnd()*w,y0+rnd()*h);c.rotate(rnd()*6.28);c.fillStyle=cols[(rnd()*cols.length)|0];rr(c,-9,-3.5,18,7,3.5);c.fill();c.restore()}}
+function bead(c,x,y,r,col){const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(.4,col);g.addColorStop(1,col);c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function brand(c,dark){c.fillStyle=dark?HALDI:LEAF;c.beginPath();c.arc(86,84,17,0,7);c.fill();font(c,15,SAN,700);c.fillStyle=dark?DARK:'#fff';c.textAlign='center';c.fillText('FG',86,89);c.textAlign='left';font(c,20,SAN,700);c.fillStyle=dark?'rgba(255,255,255,.9)':INK;c.letterSpacing='5px';c.fillText('FIRSTGLANCE STUDIO',116,92);c.letterSpacing='0px'}
+function pager(c,i,dark,n=7){for(let k=0;k<n;k++){c.fillStyle=k===i?(dark?HALDI:LEAF):(dark?'rgba(255,255,255,.25)':'rgba(22,39,28,.16)');rr(c,W-70-(n-k)*24,82,k===i?18:9,9,5);c.fill()}}
+function eyebrow(c,t,x,y,dark){bead(c,x+8,y-8,9,dark?HALDI:LEAF);font(c,21,MONO,500);c.fillStyle=dark?'rgba(255,255,255,.8)':MUT;c.letterSpacing='4px';c.fillText(t.toUpperCase(),x+28,y);c.letterSpacing='0px'}
+function wavy(c,x,y,w,col=HALDI,lw=4){c.save();c.strokeStyle=col;c.lineWidth=lw;c.lineCap='round';c.beginPath();c.moveTo(x,y);const n=Math.max(6,Math.round(w/34));for(let i=1;i<=n;i++){const nx=x+w*i/n;c.quadraticCurveTo(x+w*(i-.5)/n,y+(i%2?-7:7),nx,y)}c.stroke();c.restore()}
+function head(c,a,it,y,sz=78,dark,underline=true){font(c,sz,SER,700);c.letterSpacing='-1.5px';c.fillStyle=dark?'#fff':INK;c.fillText(a,70,y);const aw=c.measureText(a).width;c.letterSpacing='0px';
+ if(it){font(c,sz,SER,500,true);c.fillStyle=dark?'#FFDF6B':LEAF;const iw=c.measureText(it).width;const nl=aw+c.measureText(' '+it).width>950;const ix=nl?70:70+aw+c.measureText(' ').width,iy=nl?y+sz*1.08:y;c.fillText(it,ix,iy);if(underline)wavy(c,ix,iy+18,Math.min(iw,950),dark?'rgba(255,223,107,.9)':HALDI,3.5);return iy}return y}
+function shadowed(c,fn){c.save();c.shadowColor='rgba(16,37,28,.28)';c.shadowBlur=70;c.shadowOffsetY=30;fn();c.restore()}
+function browser(c,img,x,y,w,{tilt=0,url='yourname.com',sx=0,sy=0,sw,sh}={}){sw=sw||img.width;sh=sh||img.height;const h=w*sh/sw+44;c.save();c.translate(x+w/2,y+h/2);c.rotate(tilt);c.translate(-w/2,-h/2);
+ shadowed(c,()=>{c.fillStyle='#fff';rr(c,0,0,w,h,20);c.fill()});['#ff5f57','#febc2e','#28c840'].forEach((col,i)=>{c.fillStyle=col;c.beginPath();c.arc(24+i*20,22,6,0,7);c.fill()});
+ c.fillStyle='#F1EEE8';rr(c,w/2-160,10,320,24,12);c.fill();font(c,15,MONO,400);c.fillStyle='#7D857F';c.textAlign='center';c.fillText(url,w/2,27);c.textAlign='left';
+ c.save();rr(c,0,44,w,h-44,[0,0,20,20]);c.clip();c.drawImage(img,sx,sy,sw,sh,0,44,w,h-44);c.restore();c.restore();return h}
+function crop(c,img,x,y,w,h,{sx,sy,sw,sh,r=26,border=true}){shadowed(c,()=>{c.fillStyle='#fff';rr(c,x,y,w,h,r);c.fill()});c.save();rr(c,x,y,w,h,r);c.clip();c.drawImage(img,sx,sy,sw,sh,x,y,w,h);c.restore();if(border){c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=3;rr(c,x+1.5,y+1.5,w-3,h-3,r);c.stroke()}}
+function phone(c,img,x,y,w,sh){const h=w*sh/img.width;shadowed(c,()=>{c.fillStyle='#15201B';rr(c,x-15,y-15,w+30,h+30,56);c.fill()});c.save();rr(c,x,y,w,h,42);c.clip();c.drawImage(img,0,0,img.width,sh,x,y,w,h);c.restore();c.fillStyle='#15201B';rr(c,x+w/2-55,y+9,110,26,13);c.fill()}
+function body(c,t,y,dark,mw=930){font(c,30,SAN,400);c.fillStyle=dark?'rgba(255,255,255,.82)':MUT;return wrap(c,t,70,y,mw,44)}
+function note(c,t,x,y,col=LEAF,rot=-.03){c.save();c.translate(x,y);c.rotate(rot);font(c,34,SER,500,true);const w=c.measureText(t).width+40;c.fillStyle='#fff';shadowed(c,()=>{rr(c,0,-40,w,60,16);c.fill()});c.fillStyle=col;c.fillText(t,20,2);c.restore()}
+
+function cropF(c,img,x,y,w,h,[fx,fy,fw],o={}){const sw=img.width*fw,sh=sw*h/w;crop(c,img,x,y,w,h,Object.assign({sx:img.width*fx,sy:Math.min(img.height*fy,img.height-sh),sw,sh},o))}
+
+/* comparison helpers */
+function pill(c,t,x,y,bgc,fg,sz=22){font(c,sz,MONO,500);c.letterSpacing='3px';const w=c.measureText(t).width+44;c.fillStyle=bgc;rr(c,x,y-sz-12,w,sz+26,(sz+26)/2);c.fill();c.fillStyle=fg;c.fillText(t,x+22,y+2);c.letterSpacing='0px';return w}
+function chatPhone(c,x,y,w,h,msgs,{dim=false}={}){shadowed(c,()=>{c.fillStyle='#15201B';rr(c,x-12,y-12,w+24,h+24,48);c.fill()});c.save();rr(c,x,y,w,h,38);c.clip();c.fillStyle='#fff';c.fillRect(x,y,w,h);
+ c.fillStyle='#F4F4F6';c.fillRect(x,y,w,92);c.fillStyle='#D9D9DE';c.beginPath();c.arc(x+48,y+58,20,0,7);c.fill();font(c,20,SAN,700);c.fillStyle=INK;c.fillText('Your business',x+80,y+56);font(c,15,SAN,400);c.fillStyle='#8A8F9C';c.fillText('Instagram · DM',x+80,y+78);
+ let yy=y+130;for(const m of msgs){font(c,19,SAN,400);const lines=[];let line='';for(const wd of m.t.split(' ')){const tt=line?line+' '+wd:wd;if(c.measureText(tt).width>w*.62&&line){lines.push(line);line=wd}else line=tt}lines.push(line);
+  const bw=Math.max(...lines.map(l=>c.measureText(l).width))+34,bh=lines.length*26+22,bx=m.me?x+w-bw-16:x+16;c.fillStyle=m.me?'#3797F0':'#EFEFF2';rr(c,bx,yy,bw,bh,20);c.fill();c.fillStyle=m.me?'#fff':INK;lines.forEach((l,i)=>c.fillText(l,bx+17,yy+31+i*26));
+  if(m.s){font(c,14,SAN,500);c.fillStyle='#9A9EA8';c.textAlign=m.me?'right':'left';c.fillText(m.s,m.me?x+w-18:x+18,yy+bh+19);c.textAlign='left';yy+=22}yy+=bh+14}
+ c.restore();if(dim){c.fillStyle='rgba(247,243,236,.0)'}}
+function row(c,ok,t,x,y,mw,dark){c.save();c.fillStyle=ok?LEAF:CORAL;c.beginPath();c.arc(x+19,y-12,20,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=4;c.lineCap='round';c.lineJoin='round';c.beginPath();if(ok){c.moveTo(x+9,y-10);c.lineTo(x+15,y-4);c.lineTo(x+26,y-17)}else{c.moveTo(x+11,y-16);c.lineTo(x+23,y-4);c.moveTo(x+23,y-16);c.lineTo(x+11,y-4)}c.stroke();c.restore();
+ font(c,34,SAN,500);c.fillStyle=dark?'rgba(255,255,255,.9)':INK;return wrap(c,t,x+56,y,mw,44)}
+function clockChip(c,city,time,x,y,col){font(c,20,MONO,500);const t=city.toUpperCase()+'  '+time;c.letterSpacing='2px';const w=c.measureText(t).width+60;c.fillStyle='#fff';shadowed(c,()=>{rr(c,x,y,w,50,25);c.fill()});c.fillStyle=col;c.beginPath();c.arc(x+26,y+25,7,0,7);c.fill();c.fillStyle=INK;c.fillText(t,x+44,y+32);c.letterSpacing='0px';return w}
+
+const slides=[
+async c=>{bg(c);brand(c);pager(c,0);eyebrow(c,'Same craft · two businesses',70,230);
+ font(c,88,SER,700);c.letterSpacing='-2px';c.fillStyle=INK;c.fillText('Same talent.',70,338);c.fillText('Same prices.',70,432);c.letterSpacing='0px';
+ font(c,84,SER,500,true);c.fillStyle=LEAF;c.fillText('Only one gets',70,540);c.fillText('the order.',70,634);wavy(c,70,656,380,HALDI,5);
+ chatPhone(c,90,760,330,470,[{t:'Hi! How much for 24?',s:'Sent 9:47 pm'},{t:'Do you deliver?'},{t:'Hello?',s:'Seen'}]);
+ const im=await S('hero');browser(c,im,470,800,540,{tilt:.02,url:'yourname.com',sx:0,sy:52,sw:im.width,sh:im.height-52});
+ font(c,20,SAN,500);c.fillStyle='rgba(21,32,27,.55)';c.fillText('Instagram only  vs  your own website · swipe →',70,H-28)},
+async c=>{bg(c);brand(c);pager(c,1);eyebrow(c,'01 · Meet the two',70,210);
+ head(c,'Two small businesses,','one big difference.',320,70);
+ const card=(x,tag,col,bgc,title,lines)=>{shadowed(c,()=>{c.fillStyle='#fff';rr(c,x,500,450,720,34);c.fill()});c.fillStyle=bgc;rr(c,x,500,450,150,[34,34,0,0]);c.fill();pill(c,tag,x+30,580,col,'#fff',20);font(c,40,SER,700);c.fillStyle=INK;c.fillText(title,x+30,720);
+  let yy=800;lines.forEach(l=>{font(c,31,SAN,400);c.fillStyle=MUT;yy=wrap(c,'• '+l,x+30,yy,390,42)+26})};
+ card(70,'BUSINESS A',SLATE,SLATE_BG,'Instagram only',['Great posts, loyal followers','"DM to order" in the bio','Prices sent by hand, one chat at a time','Busy? Replies wait until morning']);
+ card(560,'BUSINESS B',LEAF,'#DCEDE4','Instagram + website',['The same posts and followers','Bio links to their own site','Prices, dates and an order form, always open','Takes orders while they sleep']);
+ font(c,21,SAN,500);c.fillStyle='rgba(21,32,27,.5)';c.fillText('Illustrative example. Not real businesses.',70,H-40)},
+async c=>{bg(c,true);brand(c,true);pager(c,2,true);eyebrow(c,'02 · 9:47 pm, somewhere in the world',70,210,true);
+ head(c,'A customer is ready','to order. Right now.',320,72,true);
+ let x=70;[['Toronto','9:47 PM',HALDI],['London','2:47 AM',SLATE],['Dubai','6:47 AM',SLATE]].forEach(([a,b,col])=>{x+=clockChip(c,a,b,x,470,col)+16});
+ const col=(x,title,col2,lines,good)=>{c.fillStyle=good?'rgba(31,107,79,.35)':'rgba(255,255,255,.06)';rr(c,x,590,450,650,30);c.fill();c.strokeStyle=good?'rgba(233,180,76,.7)':'rgba(255,255,255,.15)';c.lineWidth=2;rr(c,x,590,450,650,30);c.stroke();
+  font(c,22,MONO,500);c.letterSpacing='3px';c.fillStyle=col2;c.fillText(title,x+34,650);c.letterSpacing='0px';let yy=750;lines.forEach(([t,d])=>{font(c,42,SER,700);c.fillStyle='#fff';c.fillText(t,x+34,yy);font(c,29,SAN,400);c.fillStyle='rgba(255,255,255,.75)';yy=wrap(c,d,x+34,yy+48,385,38)+56})};
+ col(70,'INSTAGRAM ONLY','#C9CCD6',[['9:47 pm','"How much for 24?" sent'],['10:30 pm','Still waiting. Asks someone else.'],['7:00 am','Reply sent. Too late.']],false);
+ col(560,'OWN WEBSITE',HALDI,[['9:47 pm','Sees prices and pickup dates'],['9:49 pm','Picks a set and a date'],['9:51 pm','Order placed. You wake up to it.']],true);
+ font(c,21,SAN,500);c.fillStyle='rgba(255,255,255,.5)';c.fillText('Illustrative scenario.',70,H-40)},
+async c=>{bg(c);c.fillStyle=SLATE_BG;c.fillRect(0,0,W,H);brand(c);pager(c,3);pill(c,'BUSINESS A · INSTAGRAM ONLY',70,240,SLATE,'#fff',20);
+ head(c,'The honest','pros and cons.',350,76,false,false);
+ font(c,22,MONO,500);c.letterSpacing='4px';c.fillStyle=LEAF;c.fillText('PROS',70,520);c.letterSpacing='0px';
+ let y=590;['Free to start, and your followers are already there','Personal, friendly chats that build loyalty','Easy to show new work every day'].forEach(t=>{y=row(c,true,t,70,y,880)+34});
+ font(c,22,MONO,500);c.letterSpacing='4px';c.fillStyle=CORAL;c.fillText('CONS',70,y+40);c.letterSpacing='0px';y+=112;
+ ['The same price questions, answered one by one','Last month\'s best work gets buried in the feed','Hard to find for people searching on Google','Slow replies across time zones lose orders','You don\'t control the platform\'s rules or reach'].forEach(t=>{y=row(c,false,t,70,y,880)+34})},
+async c=>{bg(c);c.fillStyle='#E4F1EA';c.fillRect(0,0,W,H);brand(c);pager(c,4);pill(c,'BUSINESS B · OWN WEBSITE',70,240,LEAF,'#fff',20);
+ head(c,'The honest','pros and cons.',350,76,false,false);
+ font(c,22,MONO,500);c.letterSpacing='4px';c.fillStyle=LEAF;c.fillText('PROS',70,520);c.letterSpacing='0px';
+ let y=590;['Open 24/7, in every time zone','Prices, menu and notice period answered upfront','Can show up when people search on Google','Looks established, so it\'s easier to trust','Your address, your rules, yours to keep'].forEach(t=>{y=row(c,true,t,70,y,880)+34});
+ font(c,22,MONO,500);c.letterSpacing='4px';c.fillStyle=CORAL;c.fillText('CONS',70,y+40);c.letterSpacing='0px';y+=112;
+ ['It costs money to build and to keep online','It needs updating when prices or menus change','Setting it up takes time you don\'t have'].forEach(t=>{y=row(c,false,t,70,y,880)+34})},
+async c=>{bg(c,true);brand(c,true);pager(c,5,true);eyebrow(c,'03 · So we fixed the cons',70,210,true);
+ head(c,'Website cons,','handled for you.',320,78,true);
+ const items=[['It costs money','You see a free concept built for you first. An agreement comes before any payment.'],['It needs updates','Changes are just a text away. Send a message, we update it.'],['It takes time','We build it from your Instagram photos, prices and captions. You approve it.']];
+ let y=520;items.forEach(([a,b],i)=>{c.fillStyle='rgba(255,255,255,.06)';rr(c,70,y,940,200,28);c.fill();font(c,24,MONO,500);c.fillStyle=HALDI;c.fillText('0'+(i+1),110,y+70);
+  font(c,26,SAN,500);c.fillStyle='rgba(255,255,255,.55)';c.save();c.fillText(a,190,y+70);const tw=c.measureText(a).width;c.strokeStyle='rgba(224,87,63,.9)';c.lineWidth=3;c.beginPath();c.moveTo(190,y+62);c.lineTo(190+tw,y+62);c.stroke();c.restore();
+  font(c,30,SAN,400);c.fillStyle='#fff';wrap(c,b,190,y+118,780,40);y+=230})},
+async c=>{bg(c);brand(c);pager(c,6);
+ c.textAlign='center';font(c,22,MONO,500);c.fillStyle=MUT;c.letterSpacing='5px';c.fillText('THE BEST ANSWER',W/2,300);c.letterSpacing='0px';
+ font(c,82,SER,700);c.fillStyle=INK;c.fillText('Not Instagram or',W/2,410);c.fillText('a website.',W/2,505);
+ font(c,86,SER,500,true);c.fillStyle=LEAF;c.fillText('Both.',W/2,615);wavy(c,W/2-120,637,240,HALDI,5);
+ font(c,32,SAN,400);c.fillStyle=MUT;wrap(c,'Instagram brings people in. Your website answers their questions and takes the order, even at 9:47 pm.',W/2,720,820,46,'center');c.textAlign='center';
+ const bw=540;c.fillStyle=LEAF;rr(c,W/2-bw/2,900,bw,96,48);c.fill();font(c,34,SAN,700);c.letterSpacing='3px';c.fillStyle='#fff';c.fillText('COMMENT WEBSITE',W/2,961);c.letterSpacing='0px';
+ font(c,27,SAN,400);c.fillStyle=MUT;c.fillText('and I\'ll design a free homepage concept for your business.',W/2,1060);
+ font(c,24,SAN,500);c.fillStyle='rgba(21,32,27,.65)';c.fillText('Agreement first · nothing to pay upfront',W/2,1130);
+ font(c,19,SAN,500);c.fillStyle='rgba(21,32,27,.5)';c.fillText('Illustrative comparison · FirstGlance Studio',W/2,H-56);c.textAlign='left'}
+];
+(async()=>{for(const f of [`700 40px "${SER}"`,`italic 500 40px "${SER}"`,`400 40px "${SAN}"`,`500 40px "${SAN}"`,`700 40px "${SAN}"`,`500 40px "${MONO}"`,`400 40px "${MONO}"`])await document.fonts.load(f);
+ const files=[];for(let i=0;i<slides.length;i++){seed=7+i;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e;console.error(e)});
+</script></body></html>
