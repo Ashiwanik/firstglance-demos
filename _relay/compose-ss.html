@@ -1,0 +1,82 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · Cookies</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,SER='Fraunces',SAN='DM Sans',MONO='DM Mono';
+const BG='#FFF1EA',BG2='#FFE3E9',INK='#3B1428',MUT='#7A4A5E',LEAF='#F0306E',HALDI='#FFDF6B',HALDI_INK='#8A5800',BEET='#C91756',DARK='#3A0F2E',PIST='#BDEB9C',STRAW='#FFB4C8',SKY='#AEE3FF';
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src});
+const S=n=>load('media/ss/'+n+'.jpg?v=1');
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(c,sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function wrap(c,t,x,y,mw,lh,align='left'){const words=t.split(' ');let line='',lines=[];for(const w of words){const tt=line?line+' '+w:w;if(c.measureText(tt).width>mw&&line){lines.push(line);line=w}else line=tt}lines.push(line);c.textAlign=align;lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));c.textAlign='left';return y+lines.length*lh}
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function bg(c,dark=false){c.fillStyle=dark?DARK:BG;c.fillRect(0,0,W,H);
+ const g=c.createRadialGradient(W*.85,H*.12,0,W*.85,H*.12,900);g.addColorStop(0,dark?'rgba(240,48,110,.30)':'rgba(255,180,200,.45)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle=dark?'rgba(255,255,255,.05)':'rgba(59,20,40,.045)';for(let i=0;i<5000;i++){c.fillRect(rnd()*W,rnd()*H,1,1)}}
+function leaf(c,x,y,s,col=LEAF,rot=0){c.save();c.translate(x,y);c.rotate(rot);c.fillStyle=col;c.beginPath();c.moveTo(0,s);c.bezierCurveTo(0,s*.2,s*.4,-s*.1,s,0);c.bezierCurveTo(s,s*.7,s*.5,s,0,s);c.fill();c.restore()}
+function thali(c,x,y,r){c.save();c.fillStyle='#D9A15A';c.beginPath();c.arc(x,y,r*.92,0,7);c.fill();for(let i=0;i<12;i++){const a=i*Math.PI/6;c.beginPath();c.arc(x+Math.cos(a)*r*.92,y+Math.sin(a)*r*.92,r*.2,0,7);c.fill()}
+ const g=c.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r*.8);g.addColorStop(0,'#FFD6E2');g.addColorStop(.6,'#FF8FB1');g.addColorStop(1,'#F0306E');c.fillStyle=g;c.beginPath();c.arc(x,y,r*.8,0,7);c.fill();
+ c.fillStyle='#fff';for(let i=0;i<12;i++){const a=i*Math.PI/6+Math.PI/12;c.beginPath();c.arc(x+Math.cos(a)*r*.66,y+Math.sin(a)*r*.66,r*.06,0,7);c.fill()}c.restore()}
+function sprinkles(c,n,x0,y0,w,h){const cols=['#F0306E','#FFDF6B','#BDEB9C','#AEE3FF','#FFB4C8','#fff'];for(let i=0;i<n;i++){c.save();c.translate(x0+rnd()*w,y0+rnd()*h);c.rotate(rnd()*6.28);c.fillStyle=cols[(rnd()*cols.length)|0];rr(c,-9,-3.5,18,7,3.5);c.fill();c.restore()}}
+function bead(c,x,y,r,col){const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(.4,col);g.addColorStop(1,col);c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function brand(c,dark){thali(c,86,84,16);font(c,20,SAN,700);c.fillStyle=dark?'rgba(255,255,255,.9)':INK;c.letterSpacing='5px';c.fillText('FIRSTGLANCE STUDIO',116,92);c.letterSpacing='0px'}
+function pager(c,i,dark,n=7){for(let k=0;k<n;k++){c.fillStyle=k===i?(dark?HALDI:LEAF):(dark?'rgba(255,255,255,.25)':'rgba(22,39,28,.16)');rr(c,W-70-(n-k)*24,82,k===i?18:9,9,5);c.fill()}}
+function eyebrow(c,t,x,y,dark){bead(c,x+8,y-8,9,dark?HALDI:LEAF);font(c,21,MONO,500);c.fillStyle=dark?'rgba(255,255,255,.8)':MUT;c.letterSpacing='4px';c.fillText(t.toUpperCase(),x+28,y);c.letterSpacing='0px'}
+function wavy(c,x,y,w,col=HALDI,lw=4){c.save();c.strokeStyle=col;c.lineWidth=lw;c.lineCap='round';c.beginPath();c.moveTo(x,y);const n=Math.max(6,Math.round(w/34));for(let i=1;i<=n;i++){const nx=x+w*i/n;c.quadraticCurveTo(x+w*(i-.5)/n,y+(i%2?-7:7),nx,y)}c.stroke();c.restore()}
+function head(c,a,it,y,sz=78,dark,underline=true){font(c,sz,SER,700);c.letterSpacing='-1.5px';c.fillStyle=dark?'#fff':INK;c.fillText(a,70,y);const aw=c.measureText(a).width;c.letterSpacing='0px';
+ if(it){font(c,sz,SER,500,true);c.fillStyle=dark?'#FFDF6B':LEAF;const iw=c.measureText(it).width;const nl=aw+c.measureText(' '+it).width>950;const ix=nl?70:70+aw+c.measureText(' ').width,iy=nl?y+sz*1.08:y;c.fillText(it,ix,iy);if(underline)wavy(c,ix,iy+18,Math.min(iw,950),dark?'rgba(255,223,107,.9)':HALDI,3.5);return iy}return y}
+function shadowed(c,fn){c.save();c.shadowColor='rgba(90,10,50,.30)';c.shadowBlur=70;c.shadowOffsetY=30;fn();c.restore()}
+function browser(c,img,x,y,w,{tilt=0,url='yourname.com',sx=0,sy=0,sw,sh}={}){sw=sw||img.width;sh=sh||img.height;const h=w*sh/sw+44;c.save();c.translate(x+w/2,y+h/2);c.rotate(tilt);c.translate(-w/2,-h/2);
+ shadowed(c,()=>{c.fillStyle='#fff';rr(c,0,0,w,h,20);c.fill()});['#ff5f57','#febc2e','#28c840'].forEach((col,i)=>{c.fillStyle=col;c.beginPath();c.arc(24+i*20,22,6,0,7);c.fill()});
+ c.fillStyle='#FFF1EA';rr(c,w/2-160,10,320,24,12);c.fill();font(c,15,MONO,400);c.fillStyle='#A07888';c.textAlign='center';c.fillText(url,w/2,27);c.textAlign='left';
+ c.save();rr(c,0,44,w,h-44,[0,0,20,20]);c.clip();c.drawImage(img,sx,sy,sw,sh,0,44,w,h-44);c.restore();c.restore();return h}
+function crop(c,img,x,y,w,h,{sx,sy,sw,sh,r=26,border=true}){shadowed(c,()=>{c.fillStyle='#fff';rr(c,x,y,w,h,r);c.fill()});c.save();rr(c,x,y,w,h,r);c.clip();c.drawImage(img,sx,sy,sw,sh,x,y,w,h);c.restore();if(border){c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=3;rr(c,x+1.5,y+1.5,w-3,h-3,r);c.stroke()}}
+function phone(c,img,x,y,w,sh){const h=w*sh/img.width;shadowed(c,()=>{c.fillStyle='#2A0A20';rr(c,x-15,y-15,w+30,h+30,56);c.fill()});c.save();rr(c,x,y,w,h,42);c.clip();c.drawImage(img,0,0,img.width,sh,x,y,w,h);c.restore();c.fillStyle='#2A0A20';rr(c,x+w/2-55,y+9,110,26,13);c.fill()}
+function body(c,t,y,dark,mw=930){font(c,30,SAN,400);c.fillStyle=dark?'rgba(255,255,255,.82)':MUT;return wrap(c,t,70,y,mw,44)}
+function note(c,t,x,y,col=LEAF,rot=-.03){c.save();c.translate(x,y);c.rotate(rot);font(c,34,SER,500,true);const w=c.measureText(t).width+40;c.fillStyle='#fff';shadowed(c,()=>{rr(c,0,-40,w,60,16);c.fill()});c.fillStyle=col;c.fillText(t,20,2);c.restore()}
+
+function cropF(c,img,x,y,w,h,[fx,fy,fw],o={}){const sw=img.width*fw,sh=sw*h/w;crop(c,img,x,y,w,h,Object.assign({sx:img.width*fx,sy:Math.min(img.height*fy,img.height-sh),sw,sh},o))}
+const slides=[
+async c=>{bg(c);sprinkles(c,26,0,0,W,300);brand(c);pager(c,0);eyebrow(c,'For cookie decorators',70,250);
+ font(c,90,SER,700);c.letterSpacing='-2px';c.fillStyle=INK;c.fillText('Your cookies',70,358);c.fillText('are art.',70,456);c.letterSpacing='0px';
+ font(c,74,SER,500,true);c.fillStyle=LEAF;c.fillText('Is your order page',70,562);c.fillText('just a DM thread?',70,648);wavy(c,70,670,560,HALDI,5);
+ const im=await S('hero');browser(c,im,120,740,840,{tilt:-.012,url:'yourcookies.com',sx:0,sy:52,sw:im.width,sh:im.height-52});
+ font(c,20,SAN,500);c.fillStyle='rgba(59,20,40,.55)';c.fillText('A sample site we designed for a cookie studio · swipe →',70,H-28)},
+async c=>{bg(c);brand(c);pager(c,1);eyebrow(c,'01 · Ice a cookie',70,210);
+ head(c,'Customers design','their own cookie.',320,74);
+ body(c,'Cutter, icing, piping colour and a name piped in script. A tap on the icing drops sprinkles, and a drag turns it in 3D.',490);
+ const im=await S('ice');cropF(c,im,60,640,960,600,[.115,.38,.6]);
+ note(c,'"Happy 30th", in icing',560,1290,LEAF)},
+async c=>{bg(c);c.fillStyle=BG2;c.fillRect(0,0,W,H);sprinkles(c,18,0,H-260,W,240);brand(c);pager(c,2);eyebrow(c,'02 · Fill the box',70,210);
+ head(c,'Then drop it','in a dozen box.',320,78);
+ body(c,'Each design lands in a 3D box with a running total, and the box follows them into the order form. No "how much for 12?" messages.',490);
+ const im=await S('box');cropF(c,im,40,680,1000,480,[.165,.5,.775])},
+async c=>{const im=await S('film');{const sh=im.height*.6,sw=sh*W/(H*.62);c.drawImage(im,0,im.height*.075,sw,sh,0,0,W,H*.62)}
+ const g=c.createLinearGradient(0,H*.3,0,H);g.addColorStop(0,'rgba(58,15,46,0)');g.addColorStop(.42,DARK);g.addColorStop(1,DARK);c.fillStyle=g;c.fillRect(0,0,W,H);brand(c,true);pager(c,3,true);
+ eyebrow(c,'03 · The craft, on film',70,890,true);head(c,'Every letter,','piped by hand.',1000,78,true);
+ body(c,'A short film of hands piping icing plays as people scroll, so they see the work behind every cookie before they order.',1170,true)},
+async c=>{bg(c,true);brand(c,true);pager(c,4,true);eyebrow(c,'04 · Will it be ready?',70,210,true);
+ head(c,'"Can you do','Saturday?" Answered.',320,72,true);
+ body(c,'They pick their event date and see the last day to order, your pickup days and the small monthly drop boxes still left.',490,true);
+ const im=await S('drops');cropF(c,im,60,640,960,600,[.035,.06,.47],{border:false})},
+async c=>{bg(c);c.fillStyle='#FFF7F1';c.fillRect(0,0,W,H);sprinkles(c,30,0,0,W,H);brand(c);pager(c,5);eyebrow(c,'05 · Made for phones',70,210);
+ head(c,'Where every','order starts.',320,78);
+ const im=await S('phone');phone(c,im,W-70-360-10,520,360,im.width*1.92);
+ const pts=[['Tap to pipe','icing beads pop where you tap'],['Shake the jar','sprinkles rain over the page'],['Live pickup hours','open now, or next pickup day'],['Order in 4 steps','type, date, design, details']];
+ pts.forEach(([a,b2],i)=>{const y=590+i*170;bead(c,84,y-14,15,[LEAF,HALDI,'#8FD46A','#6EC3F0'][i]);font(c,36,SER,700);c.fillStyle=INK;c.fillText(a,116,y);font(c,25,SAN,400);c.fillStyle=MUT;wrap(c,b2,116,y+40,420,34)})},
+async c=>{bg(c);sprinkles(c,40,0,0,W,520);brand(c);pager(c,6);
+ thali(c,W/2,330,120);
+ c.textAlign='center';font(c,22,MONO,500);c.fillStyle=MUT;c.letterSpacing='5px';c.fillText('YOUR COOKIES, ONLINE',W/2,560);c.letterSpacing='0px';
+ font(c,84,SER,700);c.fillStyle=INK;c.fillText('Want one made',W/2,668);
+ font(c,88,SER,500,true);c.fillStyle=LEAF;c.fillText('for your cookies?',W/2,770);wavy(c,W/2-320,792,640,HALDI,5);
+ font(c,31,SAN,400);c.fillStyle=MUT;wrap(c,'Comment “COOKIE” or DM me, and I\'ll design a free homepage concept with your own cookies, sets and pickup days.',W/2,870,840,46,'center');c.textAlign='center';
+ const bw=520;c.fillStyle=LEAF;rr(c,W/2-bw/2,1010,bw,96,48);c.fill();font(c,34,SAN,700);c.letterSpacing='3px';c.fillStyle='#fff';c.fillText('COMMENT COOKIE',W/2,1071);c.letterSpacing='0px';
+ font(c,24,SAN,500);c.fillStyle='rgba(59,20,40,.65)';c.fillText('Agreement first · nothing to pay upfront',W/2,1160);
+ font(c,19,SAN,500);c.fillStyle='rgba(59,20,40,.5)';c.fillText('Sample site for a fictional studio · Photos and film: Pexels',W/2,H-56);c.textAlign='left'}
+];
+(async()=>{for(const f of [`700 40px "${SER}"`,`italic 500 40px "${SER}"`,`400 40px "${SAN}"`,`500 40px "${SAN}"`,`700 40px "${SAN}"`,`500 40px "${MONO}"`,`400 40px "${MONO}"`])await document.fonts.load(f);
+ const files=[];for(let i=0;i<slides.length;i++){seed=7+i;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e;console.error(e)});
+</script></body></html>
