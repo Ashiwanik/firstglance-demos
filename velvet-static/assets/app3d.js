@@ -206,6 +206,7 @@ class Deck {
     const A = (x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); g.add(o); return o; };
     this.anchor = {record: A(PC.x - .7, REC_Y, PC.z + .85), rig: A(2.0, .1, 1.2), backup: A(-2.1, -.2, -1.6), label: A(PC.x, REC_Y, PC.z)};
     this.rpm = 33; this.speed = 0; this.angle = 0; this.scratch = null;
+    this.cue = !!(cfg && cfg.cue); this.down = this.cue ? 0 : 1; this.downT = this.down;
     this.set(cfg || {}); this.paintLabel();
     if (document.fonts) document.fonts.ready.then(() => { this.paintLabel(); col.userData.redraw(); });
   }
@@ -227,11 +228,14 @@ class Deck {
     const lv = audio().playing ? audio().level : 0;
     // tonearm: swing over, lower, creep inward
     if (!reduce) this.armT += dt;
-    const swing = reduce ? 1 : sm(.6, 1.8, this.armT), lower = reduce ? 1 : sm(1.8, 2.5, this.armT), creep = reduce ? .3 : Math.min(1, Math.max(0, (this.armT - 2.5) / 240));
-    this.yaw.rotation.y = -(.08 + swing * (.37 + creep * .15)); this.tilt.rotation.x = -(.07 * (1 - lower)) - .004;
+    const swing = reduce ? 1 : sm(.6, 1.8, this.armT);
+    if (this.cue) this.down += (this.downT - this.down) * Math.min(1, dt * (reduce ? 60 : 4.5));
+    const lower = this.cue ? (swing > .99 ? this.down : 0) : (reduce ? 1 : sm(1.8, 2.5, this.armT)), creep = reduce ? .3 : Math.min(1, Math.max(0, (this.armT - 2.5) / 240));
+    this.yaw.rotation.y = -(.08 + swing * (.37 + creep * .15)); this.tilt.rotation.x = -((this.cue ? .1 : .07) * (1 - lower)) - .004;
     // motor: spins up once the needle is down
-    const target = lower > .9 ? this.rpm / 60 * Math.PI * 2 * (1 + this.pitch * .08) : 0;
-    this.speed += (target - this.speed) * Math.min(1, dt * (target > this.speed ? 1.6 : 3));
+    const tr = this.cue ? (audio().trackRate ?? 1) : 1, motor = this.cue ? 1 : (lower > .9 ? 1 : 0);
+    const target = motor * tr * this.rpm / 60 * Math.PI * 2 * (1 + this.pitch * .08);
+    this.speed += (target - this.speed) * Math.min(1, dt * (this.cue ? 9 : target > this.speed ? 1.6 : 3));
     if (this.scratch) { this.angle = this.scratch.angle; } else if (!reduce) this.angle -= this.speed * dt;
     this.spin.rotation.y = this.angle;
     // fader + LEDs
@@ -283,7 +287,9 @@ function lights(s, k = 1) {
 lazy(document.getElementById('hero3d'), () => {
   const canvas = document.getElementById('hero3d'), {r, s, c, look} = stage(canvas, {fov: 24, wideFov: 32, cam: [2.4, 7.6, 11.2], look: [-.15, -.45, .2], exposure: 1.02});
   lights(s);
-  const deck = new Deck(s, {label: {base: '#ff5e3a', ink: '#140a0c', rings: []}, led: '#ff5e3a', rpm: 33, curve: [.25, .45, .95, .55]});
+  const deck = new Deck(s, {label: {base: '#ff5e3a', ink: '#140a0c', rings: []}, led: '#ff5e3a', rpm: 33, curve: [.25, .45, .95, .55], cue: true});
+  addEventListener('vs:needle', e => { deck.downT = e.detail.down ? 1 : 0; });
+  if (window.__vsNeedleDown) deck.downT = 1;
   deck.root.scale.setScalar(.98); const ctl = deckControls(canvas, c, deck), pin = tags(canvas.parentElement, c, deck.anchor), base = c.position.clone();
   window.__vsHero = {deck, ctl};
   loop(canvas, (dt, T) => {
@@ -309,7 +315,7 @@ lazy(document.getElementById('cfg3d'), () => {
 
 /* ---------- the light show (interlude) ---------- */
 const FRAG = `
-precision highp float; varying vec2 vUv; uniform float uT, uP, uL; uniform vec2 uR;
+precision highp float; varying vec2 vUv; uniform float uT, uP, uL, uM; uniform vec2 uR;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
@@ -330,7 +336,7 @@ float beam(vec2 p,vec2 o,float ang,float w){vec2 d=p-o;vec2 dir=vec2(sin(ang),-c
 void main(){
   float asp=uR.x/uR.y; vec2 p=(vUv-.5)*vec2(asp,1.);
   vec3 col=mix(vec3(.045,.01,.018),vec3(.13,.025,.05),smoothstep(.6,-.4,p.y));
-  float hz=fbm(p*2.4+vec2(uT*.035,-uT*.02))*.75+.35;
+  float hz=(fbm(p*2.4+vec2(uT*.035,-uT*.02))*.75+.35)*(1.+uM*.35);
   float dinner=1.-smoothstep(.22,.4,uP), first=smoothstep(.24,.42,uP)*(1.-smoothstep(.58,.72,uP)), peak=smoothstep(.6,.78,uP);
   float L=uL;
   // dinner: warm uplight columns on the walls
@@ -362,7 +368,7 @@ lazy(document.getElementById('show3d'), () => {
   const canvas = document.getElementById('show3d'), sec = canvas.closest('section');
   const r = new THREE.WebGLRenderer({canvas, antialias: false, alpha: false}); r.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), sc = new THREE.Scene();
-  const u = {uT: {value: 0}, uP: {value: reduce ? .85 : 0}, uL: {value: 0}, uR: {value: new THREE.Vector2(1, 1)}};
+  const u = {uT: {value: 0}, uP: {value: reduce ? .85 : 0}, uL: {value: 0}, uM: {value: 0}, uR: {value: new THREE.Vector2(1, 1)}};
   sc.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({uniforms: u, vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: FRAG})));
   const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; r.setSize(w, h, false); u.uR.value.set(w, h); };
   new ResizeObserver(size).observe(canvas); size();
@@ -372,9 +378,9 @@ lazy(document.getElementById('show3d'), () => {
   loop(canvas, (dt, T) => {
     if (!reduce) u.uP.value += (prog() - u.uP.value) * Math.min(1, dt * 5);
     const a = audio(); const target = a.playing ? a.level : (reduce ? .3 : .25 + .25 * Math.max(0, Math.sin(T * 2.1)) ** 8);
-    lv += (target - lv) * Math.min(1, dt * 14); u.uL.value = lv; u.uT.value = T;
+    lv += (target - lv) * Math.min(1, dt * 14); u.uL.value = lv; u.uT.value = T; u.uM.value += ((a.playing ? a.mids || 0 : 0) - u.uM.value) * Math.min(1, dt * 10);
     r.render(sc, cam);
     const p = u.uP.value, si = p < .36 ? 0 : p < .66 ? 1 : 2; steps.forEach((el, i) => el.classList.toggle('on', i === si));
-    if (src) src.textContent = a.playing ? `your beat, ${a.bpm} BPM` : 'your scroll';
+    if (src) src.textContent = a.playing ? `${a.src || 'your beat'}, ${a.bpm} BPM` : 'your scroll';
   });
 });
