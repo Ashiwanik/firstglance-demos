@@ -98,6 +98,65 @@
 @media (max-width:1000px){.qa-row{grid-template-columns:1fr}}
 @media (max-width:520px){.qc p{padding-left:20px}}
 </style>
+<style id="bb3">
+/* still photo section */
+.still{background:#fdf7f1;padding:0}
+.still figure{margin:0;position:relative;height:min(88vh,780px);min-height:420px;overflow:hidden;background:#efe4d6}
+.still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.08);transition:transform 2.2s var(--e)}
+.still.in img{transform:none}
+.still figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,33,27,0) 45%,rgba(43,33,27,.72))}
+.still figcaption{position:absolute;left:0;right:0;bottom:clamp(28px,7vh,72px);color:#fff;z-index:1;opacity:0;transform:translateY(24px);transition:opacity .9s .3s,transform 1.1s .3s var(--e)}
+.still.in figcaption{opacity:1;transform:none}
+.still h2{color:#fff;margin:0}.still h2 em{color:#f3e6d6}
+.still p{margin:14px 0 0;max-width:30em;font-size:clamp(15px,1.4vw,19px);opacity:.92}
+.music{left:auto!important;right:max(18px,env(safe-area-inset-right,0px))!important}.music .hintbub{left:auto;right:0}
+/* gallery: never blank */
+.gal .frame .ph{background:linear-gradient(135deg,#efe4d6,#f7efe6)}
+/* builder fits one screen */
+@media (min-width:861px){
+ #build{height:100vh;height:100svh;min-height:600px;display:flex;flex-direction:column;padding:84px 0 22px;box-sizing:border-box}
+ #build>.wrap{flex:1;display:flex;flex-direction:column;min-height:0}
+ #build .top{margin:0 0 14px!important;align-items:end;padding:0!important;min-height:0!important}
+ #build .bgrid{margin-top:0!important}
+ #build .panel .pals{gap:6px}
+ #build .panel .pals label span{font-size:12.5px}
+ #build .top h2{font-size:clamp(34px,4.4vw,58px)}
+ #build .top .lead{font-size:15px;max-width:30em}
+ #build .eyebrow{margin-bottom:6px}
+ #build .bgrid{flex:1;min-height:0;align-items:stretch;gap:24px}
+ #build .bstage{height:auto;min-height:0}
+ #build .panel{min-height:0;overflow-y:auto;padding-right:6px;gap:12px;scrollbar-width:thin}
+ #build .panel fieldset{margin:0 0 4px}
+ #build .panel .pals label span{padding-top:6px;padding-bottom:6px}
+ #build .read{margin-top:2px}
+}
+@media (max-width:860px){
+ #build{padding-top:56px;padding-bottom:40px}
+ #build .top{margin-bottom:12px}
+ #build .top .lead{display:none}
+ #build .bgrid{display:block}
+ #build .bstage{position:sticky;top:58px;z-index:5;height:36vh;height:36svh;min-height:220px;margin:0 0 14px;border-radius:22px;box-shadow:0 14px 30px -16px rgba(43,18,22,.6)}
+ #build .bstage .rot{display:none}
+ #build .panel{position:relative;z-index:1}
+}
+/* mobile: keep everything off the screen edges */
+@media (max-width:860px){
+ :root{--gut:22px}
+ .wrap{padding-left:var(--gut)!important;padding-right:var(--gut)!important}
+ .facts .wrap{grid-template-columns:1fr 1fr!important;gap:18px 16px!important}
+ .facts .wrap>div{padding:0!important;border:0!important}
+ .gal .track{padding-left:var(--gut)!important;padding-right:var(--gut)!important;scroll-padding-left:var(--gut)}
+ .gv a{padding:9px 18px}
+ .hero .stage .hpol{display:none}
+ .mgrid{padding:0}
+ .mgrid figcaption{white-space:normal!important;font-size:13px!important;max-width:calc(100% - 16px)}
+ .still figure{height:72vh;min-height:380px}
+ .still img{object-position:38% 50%}
+ footer .wrap .big{font-size:12.4vw!important;white-space:nowrap}
+ .music{padding:10px!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}.music .mt,.music .hintbub{display:none!important}
+}
+.facts .wrap{padding-left:var(--gut)!important;padding-right:var(--gut)!important}
+</style>
 </head>
 <body>
 <title>Bounce &amp; Boujee · Modern bounce houses, balloons and backdrops in Queensbury, NY</title>
@@ -441,28 +500,25 @@ footer{background:var(--navy);color:#fff;padding:clamp(54px,7vw,100px) 0 calc(30
   <div class="facts"><div class="wrap"> <div><b>From $200</b><span>4-hour bounce house rental</span></div> <div><b>8, 10 &amp; 13 ft</b><span>From toddlers to grown-ups</span></div> <div><b>Indoor or outdoor</b><span>Grass, turf, concrete or indoors</span></div> <div><b>The 518</b><span>Based in Queensbury, NY</span></div> </div></div>
 </header>
 
-<section class="film" id="film" aria-label="Film"><div class="fs">
-  <video id="filmv" muted loop playsinline preload="none" poster="https://static.wixstatic.com/media/bc4fae_4cf2c6773e4c4146890a33419908c400~mv2.jpg/v1/fill/w_1800,h_1100,al_c,q_85,enc_auto/home.jpg" aria-label="A white Bounce and Boujee bounce house dressed with cream, sand and white balloons and pampas, set up on a lawn"></video>
-  <div class="shade" id="fshade"></div>
-  <div class="knock" id="knock" aria-hidden="true"><span id="kw">b<span id="ko">o</span>ujee.</span></div>
-  <div class="hint" id="fhint" aria-hidden="true">Scroll</div>
-  <div class="fcap" id="fcap"><div class="wrap"><h2>Not your average <em>bounce house.</em></h2><p>Soft white, modern shapes and balloons to match. It looks beautiful in every photo, and the kids never want to get out.</p></div></div>
-</div></section>
+<section class="still" id="film" aria-label="A Bounce and Boujee bounce house">
+ <figure><img src="https://static.wixstatic.com/media/bc4fae_4cf2c6773e4c4146890a33419908c400~mv2.jpg/v1/fill/w_2000,h_1200,al_c,q_85,enc_auto/home.jpg" srcset="https://static.wixstatic.com/media/bc4fae_4cf2c6773e4c4146890a33419908c400~mv2.jpg/v1/fill/w_900,h_1200,al_c,q_85,enc_auto/home.jpg 900w, https://static.wixstatic.com/media/bc4fae_4cf2c6773e4c4146890a33419908c400~mv2.jpg/v1/fill/w_2000,h_1200,al_c,q_85,enc_auto/home.jpg 2000w" sizes="100vw" alt="A white Bounce and Boujee bounce house dressed with cream, sand and white balloons and pampas, set up on a lawn" decoding="async">
+ <figcaption><div class="wrap"><h2>Not your average <em>bounce house.</em></h2><p>Soft white, modern shapes and balloons to match. It looks beautiful in every photo, and the kids never want to get out.</p></div></figcaption></figure>
+</section>
 
 <section class="gal" id="work" aria-label="Recent installs"><div class="gs">
   <div class="wrap head"><div><div class="eyebrow">What we rent</div><h2>Five ways to <em>wow your guests.</em></h2></div><div class="count" aria-hidden="true"><b id="gn">01</b>/ 06</div></div>
   <div class="track" id="track" tabindex="0" aria-label="Gallery, scroll sideways">
- <article class="frame wide"><span class="no" aria-hidden="true">01</span><div class="ph"><img src="https://static.wixstatic.com/media/bc4fae_42cfe8a72984453b9695fa1e8fc4b740~mv2.jpg/v1/fill/w_1400,h_933,al_c,q_85,enc_auto/mini.jpg" alt="A white bounce house with turrets, framed by a garland of cream, sand and white balloons with pampas grass" width="1400" height="933" loading="lazy" decoding="async"></div><h3>The Mini White</h3><p>8 ft, for ages 1 to 4, dressed in a neutral balloon garland. From $200.</p></article>
- <article class="frame"><span class="no" aria-hidden="true">02</span><div class="ph"><img src="https://static.wixstatic.com/media/bc4fae_8286ef0949144d2e9f7b8dc8db26380c~mv2.jpg/v1/fill/w_1200,h_1440,al_c,q_85,enc_auto/mac.jpg" alt="A large white bounce house with a rainbow balloon garland and silver starbursts across the top" width="1200" height="1440" loading="lazy" decoding="async"></div><h3>The Mac White</h3><p>13 ft and fun for all ages. Here with a rainbow garland on top.</p></article>
- <article class="frame wide"><span class="no" aria-hidden="true">03</span><div class="ph"><img src="https://static.wixstatic.com/media/bc4fae_921824cdb73c4c409d322078d0230688~mv2.jpg/v1/fill/w_1400,h_933,al_c,q_85,enc_auto/arch2.jpg" alt="Two cream wooden arch backdrops with a white and ivory balloon garland and pampas" width="1400" height="933" loading="lazy" decoding="async"></div><h3>Wooden arch backdrops</h3><p>4, 5 or 6 ft arches from $50. Custom shapes and sizes on request.</p></article>
- <article class="frame"><span class="no" aria-hidden="true">04</span><div class="ph"><img src="https://static.wixstatic.com/media/bc4fae_72383872374240a5933d17766a7055fc~mv2.png/v1/fill/w_1200,h_1440,al_t,q_85,enc_auto/champ.png" alt="A white wooden champagne wall reading Cheers to fifty years, with rows of filled champagne flutes" width="1200" height="1440" loading="lazy" decoding="async"></div><h3>The champagne wall</h3><p>4 ft wide by 7 ft tall, with your own wording. $150.</p></article>
- <article class="frame"><span class="no" aria-hidden="true">05</span><div class="ph"><img src="https://static.wixstatic.com/media/bc4fae_00b781df7ce7438487a11f356829e7f4~mv2.jpg/v1/fill/w_1200,h_1440,al_t,q_85,enc_auto/bloom.jpg" alt="A white arch reading Boujee Bloom Bar above buckets of dahlias, zinnias and garden flowers" width="1200" height="1440" loading="lazy" decoding="async"></div><h3>The Boujee Bloom Bar</h3><p>Guests build their own bouquet from 12 buckets of flowers. $200.</p></article>
+ <article class="frame wide"><span class="no" aria-hidden="true">01</span><div class="ph"><img src="https://static.wixstatic.com/media/bc4fae_42cfe8a72984453b9695fa1e8fc4b740~mv2.jpg/v1/fill/w_1400,h_933,al_c,q_85,enc_auto/mini.jpg" alt="A white bounce house with turrets, framed by a garland of cream, sand and white balloons with pampas grass" width="1400" height="933" loading="eager" fetchpriority="low" decoding="async"></div><h3>The Mini White</h3><p>8 ft, for ages 1 to 4, dressed in a neutral balloon garland. From $200.</p></article>
+ <article class="frame"><span class="no" aria-hidden="true">02</span><div class="ph"><img src="https://static.wixstatic.com/media/bc4fae_8286ef0949144d2e9f7b8dc8db26380c~mv2.jpg/v1/fill/w_1200,h_1440,al_c,q_85,enc_auto/mac.jpg" alt="A large white bounce house with a rainbow balloon garland and silver starbursts across the top" width="1200" height="1440" loading="eager" fetchpriority="low" decoding="async"></div><h3>The Mac White</h3><p>13 ft and fun for all ages. Here with a rainbow garland on top.</p></article>
+ <article class="frame wide"><span class="no" aria-hidden="true">03</span><div class="ph"><img src="https://static.wixstatic.com/media/bc4fae_921824cdb73c4c409d322078d0230688~mv2.jpg/v1/fill/w_1400,h_933,al_c,q_85,enc_auto/arch2.jpg" alt="Two cream wooden arch backdrops with a white and ivory balloon garland and pampas" width="1400" height="933" loading="eager" fetchpriority="low" decoding="async"></div><h3>Wooden arch backdrops</h3><p>4, 5 or 6 ft arches from $50. Custom shapes and sizes on request.</p></article>
+ <article class="frame"><span class="no" aria-hidden="true">04</span><div class="ph"><img src="https://static.wixstatic.com/media/bc4fae_72383872374240a5933d17766a7055fc~mv2.png/v1/fill/w_1200,h_1440,al_t,q_85,enc_auto/champ.png" alt="A white wooden champagne wall reading Cheers to fifty years, with rows of filled champagne flutes" width="1200" height="1440" loading="eager" fetchpriority="low" decoding="async"></div><h3>The champagne wall</h3><p>4 ft wide by 7 ft tall, with your own wording. $150.</p></article>
+ <article class="frame"><span class="no" aria-hidden="true">05</span><div class="ph"><img src="https://static.wixstatic.com/media/bc4fae_00b781df7ce7438487a11f356829e7f4~mv2.jpg/v1/fill/w_1200,h_1440,al_t,q_85,enc_auto/bloom.jpg" alt="A white arch reading Boujee Bloom Bar above buckets of dahlias, zinnias and garden flowers" width="1200" height="1440" loading="eager" fetchpriority="low" decoding="async"></div><h3>The Boujee Bloom Bar</h3><p>Guests build their own bouquet from 12 buckets of flowers. $200.</p></article>
  <article class="frame cta"><span class="no" aria-hidden="true">06</span><div class="ph"><strong>Yours <i>next?</i></strong><a class="btn white" href="#build">Build your party <i>→</i></a></div><h3>Your party</h3><p>Pick a bounce house and balloon colors. The price updates as you go.</p></article>
  </div>
  <div class="wrap"><div class="sbar"><i id="gbar"></i></div><p class="note">All photos by Bounce &amp; Boujee.</p></div>
 </div></section>
 
-<section class="tent meet" id="about" aria-label="Meet Kayla"><div class="wrap"><figure><img src="https://static.wixstatic.com/media/bc4fae_7f42abf31f924fefa1b3854af28b201d~mv2.jpeg/v1/fill/w_900,h_1200,al_t,q_85,enc_auto/kayla.jpg" alt="Kayla, owner of Bounce and Boujee, smiling beside a bouquet of champagne, black and white balloons" loading="lazy"></figure><div><div class="eyebrow">Meet the owner</div><h2>Hello, <em>I am Kayla!</em></h2><p class="lead">A mom of two, a wife and a nurse with a passion for parties, kids and elegance. I started Bounce &amp; Boujee to bring something softer and more beautiful to backyard celebrations around the 518.</p><ul class="kl"><li><b>Woman owned</b><span>A small local business</span></li><li><b>Nurse-clean</b><span>Every unit sanitized after each use</span></li><li><b>Insured</b><span>So you can just enjoy the day</span></li></ul><a class="btn ghost" href="https://www.instagram.com/bounceandboujee.ny/" target="_blank" rel="noopener">Follow along on Instagram <i>→</i></a></div></div></section>
+<section class="tent meet" id="about" aria-label="Meet Kayla"><div class="wrap"><figure><img src="https://static.wixstatic.com/media/bc4fae_7f42abf31f924fefa1b3854af28b201d~mv2.jpeg/v1/fill/w_900,h_1200,al_t,q_85,enc_auto/kayla.jpg" alt="Kayla, owner of Bounce and Boujee, smiling beside a bouquet of champagne, black and white balloons" loading="eager"></figure><div><div class="eyebrow">Meet the owner</div><h2>Hello, <em>I am Kayla!</em></h2><p class="lead">A mom of two, a wife and a nurse with a passion for parties, kids and elegance. I started Bounce &amp; Boujee to bring something softer and more beautiful to backyard celebrations around the 518.</p><ul class="kl"><li><b>Woman owned</b><span>A small local business</span></li><li><b>Nurse-clean</b><span>Every unit sanitized after each use</span></li><li><b>Insured</b><span>So you can just enjoy the day</span></li></ul><a class="btn ghost" href="https://www.instagram.com/bounceandboujee.ny/" target="_blank" rel="noopener">Follow along on Instagram <i>→</i></a></div></div></section>
 <section class="build" id="build">
   <div class="wrap">
     <div class="top"><div><div class="eyebrow">The fun part</div><h2>Build your <em>party.</em></h2></div><p class="lead">Pick a bounce house, a balloon style and a color story. We draw the balloons to scale and show the rental price as you go.</p></div>
@@ -498,7 +554,7 @@ footer{background:var(--navy);color:#fff;padding:clamp(54px,7vw,100px) 0 calc(30
       <h2 style="margin-top:18px">Three steps to <em>party time.</em></h2>
       <p class="lead">Booking takes a couple of minutes. Kayla handles the delivery, setup and pickup.</p> <ol class="steps"> <li><span class="n">01</span><h3>Send your request <small>reply within 72 hours</small></h3><p>Your date, address and what you would like. Kayla gets back to you with the exact total.</p></li> <li><span class="n">02</span><h3>Hold your date <small>$50 deposit</small></h3><p>A non-refundable $50 deposit secures the rental. The rest is due one week before your event.</p></li> <li><span class="n">03</span><h3>We deliver and set up <small>you enjoy the party</small></h3><p>Flat ground and an outlet within 100 feet is all we need. Lead cords and stakes come with us.</p></li> </ol>
     </div>
-    <figure><img src="https://static.wixstatic.com/media/bc4fae_6185adacd1874af3beba2fad2916cffd~mv2.png/v1/fill/w_900,h_1125,al_c,q_85,enc_auto/midi.png" alt="A white bounce house on a lawn beside a Bounce and Boujee rules sign and a wicker basket" loading="lazy" decoding="async"><figcaption>Midi White · set up and ready</figcaption></figure>
+    <figure><img src="https://static.wixstatic.com/media/bc4fae_6185adacd1874af3beba2fad2916cffd~mv2.png/v1/fill/w_900,h_1125,al_c,q_85,enc_auto/midi.png" alt="A white bounce house on a lawn beside a Bounce and Boujee rules sign and a wicker basket" loading="eager" decoding="async"><figcaption>Midi White · set up and ready</figcaption></figure>
   </div>
 </section>
 
@@ -543,13 +599,13 @@ footer{background:var(--navy);color:#fff;padding:clamp(54px,7vw,100px) 0 calc(30
 <section class="minis" id="walls" aria-label="Backdrops and party rentals"><div class="wrap">
  <div class="mtxt"><div class="eyebrow">Backdrops &amp; party rentals</div><h2>You bring the vision. <em>We bring the statement pieces.</em></h2><p class="lead">Wooden arch backdrops from $50, plus champagne, shelf and candy walls at $150 each. Add the Peacock Chair, designed for the guest of honor, for $50.</p><a class="btn blue" href="#book">Ask about a wall <i>→</i></a></div>
  <div class="mgrid">
-  <figure class="m1"><img src="https://static.wixstatic.com/media/bc4fae_f5d2862936ae4f67813e937a03623a24~mv2.jpg/v1/fill/w_900,h_700,al_c,q_85,enc_auto/arch.jpg" alt="Two green wooden arches with black, gold and silver balloons" loading="lazy"><figcaption>Arches · $50 to $75</figcaption></figure>
-  <figure class="m2"><img src="https://static.wixstatic.com/media/bc4fae_72383872374240a5933d17766a7055fc~mv2.png/v1/fill/w_700,h_900,al_t,q_85,enc_auto/champ.png" alt="A champagne wall reading Cheers to fifty years" loading="lazy"><figcaption>Champagne wall · $150</figcaption></figure>
-  <figure class="m3"><img src="https://static.wixstatic.com/media/bc4fae_20df2c1c78a849998c1f219fab97cc2b~mv2.jpeg/v1/fill/w_700,h_900,al_t,q_85,enc_auto/shelf.jpg" alt="A shelf wall reading Best Buds with small vases of flowers and place cards" loading="lazy"><figcaption>Shelf wall · $150</figcaption></figure>
-  <figure class="m4"><img src="https://static.wixstatic.com/media/bc4fae_c17b8fe49bdb436c934dd38fa7079f80~mv2.jpg/v1/fill/w_700,h_900,al_t,q_85,enc_auto/candy.jpg" alt="A white candy wall reading Boo Boo Bae 2 Sweet with jars of candy and blue balloons" loading="lazy"><figcaption>Candy wall · $150</figcaption></figure>
+  <figure class="m1"><img src="https://static.wixstatic.com/media/bc4fae_f5d2862936ae4f67813e937a03623a24~mv2.jpg/v1/fill/w_900,h_700,al_c,q_85,enc_auto/arch.jpg" alt="Two green wooden arches with black, gold and silver balloons" loading="eager"><figcaption>Arches · $50 to $75</figcaption></figure>
+  <figure class="m2"><img src="https://static.wixstatic.com/media/bc4fae_72383872374240a5933d17766a7055fc~mv2.png/v1/fill/w_700,h_900,al_t,q_85,enc_auto/champ.png" alt="A champagne wall reading Cheers to fifty years" loading="eager"><figcaption>Champagne wall · $150</figcaption></figure>
+  <figure class="m3"><img src="https://static.wixstatic.com/media/bc4fae_20df2c1c78a849998c1f219fab97cc2b~mv2.jpeg/v1/fill/w_700,h_900,al_t,q_85,enc_auto/shelf.jpg" alt="A shelf wall reading Best Buds with small vases of flowers and place cards" loading="eager"><figcaption>Shelf wall · $150</figcaption></figure>
+  <figure class="m4"><img src="https://static.wixstatic.com/media/bc4fae_c17b8fe49bdb436c934dd38fa7079f80~mv2.jpg/v1/fill/w_700,h_900,al_t,q_85,enc_auto/candy.jpg" alt="A white candy wall reading Boo Boo Bae 2 Sweet with jars of candy and blue balloons" loading="eager"><figcaption>Candy wall · $150</figcaption></figure>
  </div>
 </div></section>
-<section class="tent" aria-label="Boujee Bloom Bar"><div class="wrap"><figure><img src="https://static.wixstatic.com/media/bc4fae_00b781df7ce7438487a11f356829e7f4~mv2.jpg/v1/fill/w_1200,h_1500,al_t,q_85,enc_auto/bloom.jpg" alt="The Boujee Bloom Bar: a white arch with gold lettering above buckets of colorful garden flowers" loading="lazy"></figure><div><div class="eyebrow">The Boujee Bloom Bar · $200</div><h2>Let your guests <em>build a bouquet.</em></h2><p class="lead">A 12-bucket floral display, a 6 ft wooden backdrop with your own wording, and a side table stocked with ribbon, bouquet bags, rubber bands, scissors and shears. Lovely for showers, birthdays and bridal parties.</p></div></div></section>
+<section class="tent" aria-label="Boujee Bloom Bar"><div class="wrap"><figure><img src="https://static.wixstatic.com/media/bc4fae_00b781df7ce7438487a11f356829e7f4~mv2.jpg/v1/fill/w_1200,h_1500,al_t,q_85,enc_auto/bloom.jpg" alt="The Boujee Bloom Bar: a white arch with gold lettering above buckets of colorful garden flowers" loading="eager"></figure><div><div class="eyebrow">The Boujee Bloom Bar · $200</div><h2>Let your guests <em>build a bouquet.</em></h2><p class="lead">A 12-bucket floral display, a 6 ft wooden backdrop with your own wording, and a side table stocked with ribbon, bouquet bags, rubber bands, scissors and shears. Lovely for showers, birthdays and bridal parties.</p></div></div></section>
 
 <section class="book" id="book">
   <div class="wrap">
@@ -655,15 +711,8 @@ function frame(){
   requestAnimationFrame(frame);
 }
 
-/* film: the word is a window onto the video */
-var film=$('#film'),fv=$('#filmv'),kw=$('#kw'),knock=$('#knock'),fcap=$('#fcap'),fshade=$('#fshade'),fhint=$('#fhint'),ko=$('#ko');
-function origin(){kw.style.transform='none';var a=kw.getBoundingClientRect(),o=ko.getBoundingClientRect();if(!a.width)return;kw.style.transformOrigin=((o.left+o.width*.2-a.left)/a.width*100).toFixed(2)+'% '+((o.top+o.height*.56-a.top)/a.height*100).toFixed(2)+'%';}
-function loadFilm(){if(fv.src)return;var hd=innerWidth>760&&!(navigator.connection&&navigator.connection.saveData);var _u=fv.getAttribute(hd?'data-hd':'data-sd');if(_u)fv.src=_u;}
-if(!reduce){
-  origin();addEventListener('resize',origin);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(origin);
-  pin(film,function(p){var z=sm(.04,.72,p);kw.style.transform='scale('+(1+Math.pow(z,3.2)*70).toFixed(3)+')';knock.style.opacity=(1-sm(.66,.8,p)).toFixed(3);fshade.style.opacity=sm(.72,.9,p).toFixed(3);fhint.style.opacity=(1-sm(0,.08,p)).toFixed(2);fcap.classList.toggle('on',p>.8);});
-}
-new IntersectionObserver(function(e){if(e[0].isIntersecting){loadFilm();if(!reduce){var p=fv.play();if(p&&p.catch)p.catch(function(){});}}else if(fv.src){fv.pause();}},{rootMargin:'300px'}).observe(film);
+/* still photo: gentle settle when it comes into view */
+(function(){var st=$('#film');if(!st)return;if(reduce){st.classList.add('in');return;}new IntersectionObserver(function(e,o){if(e[0].isIntersecting){st.classList.add('in');o.disconnect();}},{threshold:.15}).observe(st);})();
 
 /* pinned horizontal gallery */
 var gal=$('#work'),track=$('#track'),gbar=$('#gbar'),gn=$('#gn'),frames=$$('.frame',track);
@@ -699,7 +748,7 @@ function render(){
   B.count=res?res.count:est();
   B.price=h.p+(B.chrome?100:0);if(B.pack&&B.packPrice)B.price=B.packPrice+(B.chrome?100:0);var th=document.getElementById('theme');if(th&&!th.dataset.touched)th.value=PAL[B.pal].n+' balloons, '+d.n.toLowerCase();
   $('#btime').textContent=h.ages;
-  $('#bsize').textContent=h.ft+' ft'; $('#bshape').textContent=h.n+' · '+d.n; $('#bszo').textContent=h.n.split(' ')[0]+' · '+h.ft+' ft'; $('#bsz').setAttribute('aria-valuetext',h.n+', '+h.ft+' ft');
+  $('#bsize').textContent=h.ft+' ft'; $('#bshape').textContent=h.n+' · '+d.n+' · $'+B.price; $('#bszo').textContent=h.n.split(' ')[0]+' · '+h.ft+' ft'; $('#bsz').setAttribute('aria-valuetext',h.n+', '+h.ft+' ft');
   $('#mq').textContent=h.n+' · $'+B.price; $('#ms').textContent=(B.chrome?'Full day':'4 hours')+', balloons quoted separately';
   tween(); if(step===3)summary();
 }
