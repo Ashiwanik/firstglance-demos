@@ -784,6 +784,9 @@ h1 em.ss-on,h2 em.ss-on{background-size:100% .16em}
 .ss-wtip{position:absolute;left:0;top:18%;width:3vw;min-width:16px;max-width:34px;aspect-ratio:2/3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36'%3E%3Cpath d='M4 2h16l-5 22h-6z' fill='%23F8EBDD'/%3E%3Cpath d='M9 24h6l-1.6 9h-2.8z' fill='%23C9CED3'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;transform:rotate(18deg)}
 .ss-wmw.ss-on .ss-wtip{animation:ssWtip 2.6s cubic-bezier(.55,0,.25,1) forwards}
 @keyframes ssWtip{0%{left:0;opacity:1;top:22%}20%{top:8%}40%{top:40%}60%{top:12%}80%{top:36%}96%{opacity:1}100%{left:98%;opacity:0;top:20%}}
+.tag.ss-flip span{left:auto;right:66px;text-align:right;background:rgba(255,251,243,.88);padding:3px 9px 4px;border-radius:9px;box-shadow:0 4px 12px -8px rgba(58,34,24,.4)}
+.tag.ss-flip span::before{left:auto;right:-62px}
+.tag.ss-flip.long span{right:186px}.tag.ss-flip.long span::before{right:-182px;left:auto}
 @media (prefers-reduced-motion:reduce){.ss-drip,.ss-bow,.ss-live.open .ss-oven i{animation:none}.ss-wmw .wordmark{clip-path:none;transition:none}h1 em,h2 em{background-size:100% .16em;transition:none}.ss-tip{display:none}}
 @media (max-width:900px){.ss-jar{left:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:50px}}@media (max-width:640px){.ss-bow{width:60px;top:-22px}.ss-live{margin-top:18px}}
 </style>
@@ -867,6 +870,10 @@ if(matchMedia('(pointer:fine)').matches&&!RM){let x=0,y=0,tx=0,ty=0,raf=0;docume
  document.addEventListener('mouseleave',()=>tip.style.opacity=0)}
 /* tab title while away */
 const T0=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'Psst, your icing is setting…':T0});
+/* flip hero labels that would run off the right edge */
+const tags=[...document.querySelectorAll('.hero .tag')];
+const flip=()=>tags.forEach(t=>{const sp=t.querySelector('span');if(!sp)return;const a=t.getBoundingClientRect().left,long=t.classList.contains('long');const need=a+(long?186:66)+sp.offsetWidth>innerWidth-14;t.classList.toggle('ss-flip',need)});
+if(tags.length){setInterval(flip,400);addEventListener('resize',flip);flip()}
 onS();
 })();
 </script>
