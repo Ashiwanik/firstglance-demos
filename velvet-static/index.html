@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<script>/* vs-art intro flag */try{if(!sessionStorage.getItem('vsIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('vs-intro');sessionStorage.setItem('vsIntro','1')}}catch(e){}</script>
 </head>
 <body>
 <title>Velvet Static</title>
@@ -336,6 +337,11 @@ footer{background:#080506;padding:var(--pad) 0 0;overflow:hidden}
 @media(prefers-reduced-motion:reduce){.snd[aria-pressed=true] .eq i{animation:none;transform:scaleY(.7)}.snd[aria-pressed=true] .eq i:nth-child(2n){transform:scaleY(.45)}.drop[aria-pressed=true] .dk{animation:none}}
 </style>
 
+<div class="vs-spin" aria-hidden="true"><div class="vs-rec"><i class="vs-lab"><b>VELVET<br>STATIC</b><small>33 &#8531; · side A</small></i></div><div class="vs-arm"><i></i></div><small class="vs-cue">cueing the first record</small></div>
+<div class="vs-vu" aria-hidden="true"><i id="vsVu"></i><b id="vsPeak"></b></div>
+<div class="vs-spot" id="vsSpot" aria-hidden="true"></div>
+<canvas class="vs-fx" id="vsFx" aria-hidden="true"></canvas>
+<button type="button" class="vs-ball" id="vsBall" aria-label="Mirror ball. Tap to throw light across the page."><i class="vs-str"></i><span class="vs-orb"></span></button>
 <nav class="nav" id="nav" aria-label="Main"><div class="wrap">
  <a class="logo" href="#top" aria-label="Velvet Static, back to top"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0c0809" stroke="currentColor" stroke-opacity=".35"/><circle cx="14" cy="14" r="9.5" fill="none" stroke="currentColor" stroke-opacity=".22"/><circle cx="14" cy="14" r="5" fill="#ff5e3a"/><circle cx="14" cy="14" r="1.1" fill="#0c0809"/></svg>Velvet Static</a>
  <ul><li><a href="#booth">The floor</a></li><li><a href="#build">Build your night</a></li><li><a href="#packages">Packages</a></li><li><a href="#faq">Questions</a></li></ul>
@@ -928,5 +934,135 @@ $('#copyBtn').addEventListener('click',()=>{const b=$('#copyBtn'),t=$('#handle')
 })();
 </script>
 <script type="module" src="assets/app3d.js"></script>
+<style>
+/* ===== vs-art: Velvet Static detail layer ===== */
+html{scrollbar-width:thin;scrollbar-color:var(--coral) var(--ground)}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--ground)}::-webkit-scrollbar-thumb{background:linear-gradient(var(--coral),#ffb347);border-radius:10px;border:2px solid var(--ground)}
+::selection{background:var(--coral);color:var(--ground)}
+/* intro: record spins up, arm drops */
+.vs-spin{display:none}
+html.vs-intro .vs-spin{display:grid;place-items:center;align-content:center;gap:26px;position:fixed;inset:0;z-index:600;background:radial-gradient(60% 55% at 50% 45%,#1d1214,#0c0809 70%);animation:vsOut .7s ease 2.8s forwards;pointer-events:none}
+.vs-rec{position:relative;width:min(56vw,300px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1b1b1b 2px 3px),#111;box-shadow:0 30px 80px -20px rgba(255,94,58,.35),inset 0 0 0 6px #0a0a0a;animation:vsSpin 1.8s cubic-bezier(.5,0,.3,1) infinite}
+.vs-rec::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 12%,rgba(255,255,255,.14) 16%,transparent 22% 62%,rgba(255,255,255,.1) 66%,transparent 72%)}
+.vs-lab{position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle,#0c0809 0 5%,var(--coral) 6%);display:grid;place-items:center;align-content:center;text-align:center;font-style:normal;color:#0c0809}
+.vs-lab b{font:900 clamp(12px,3.4vw,19px)/.9 var(--d,sans-serif);letter-spacing:.02em}
+.vs-lab small{font:600 8px/1 var(--b,sans-serif);letter-spacing:.14em;margin-top:5px;text-transform:uppercase;opacity:.75}
+.vs-arm{position:absolute;left:calc(50% + min(28vw,150px) - 10px);top:calc(50% - min(28vw,150px) - 30px);width:10px;height:min(42vw,220px);transform-origin:50% 8px;transform:rotate(-34deg);animation:vsArm 1.1s cubic-bezier(.3,1.3,.5,1) 1.1s forwards}
+.vs-arm::before{content:"";position:absolute;left:-9px;top:-10px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#eee,#888)}
+.vs-arm i{position:absolute;left:3px;top:8px;width:4px;height:100%;border-radius:2px;background:linear-gradient(#ddd,#9a9a9a)}
+.vs-arm i::after{content:"";position:absolute;left:-6px;bottom:-14px;width:16px;height:22px;border-radius:3px;background:#cfcfcf;box-shadow:0 0 14px rgba(255,94,58,.6)}
+.vs-cue{font:600 11px/1 var(--b,sans-serif);letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+@keyframes vsSpin{to{transform:rotate(360deg)}}
+@keyframes vsArm{to{transform:rotate(-8deg)}}
+@keyframes vsOut{to{opacity:0;visibility:hidden}}
+/* LED level meter as scroll progress */
+.vs-vu{position:fixed;left:0;right:0;top:0;height:4px;z-index:70;pointer-events:none}
+.vs-vu i{display:block;height:4px;width:0;background:repeating-linear-gradient(90deg,currentColor 0 10px,transparent 10px 13px);color:#58d68d;-webkit-mask:linear-gradient(#000 0 0);filter:drop-shadow(0 0 4px currentColor);transition:color .3s}
+.vs-vu b{position:absolute;top:0;width:10px;height:4px;background:#ffd166;box-shadow:0 0 8px #ffd166;left:0;transition:left .8s ease-out}
+/* beat pulse at 122 BPM */
+.logo svg circle:nth-of-type(3){transform-origin:14px 14px;animation:vsBeat .4918s ease-out infinite}
+.eyebrow::before{animation:vsBeat2 .4918s ease-out infinite}
+@keyframes vsBeat{0%{transform:scale(1.25)}60%,100%{transform:scale(1)}}
+@keyframes vsBeat2{0%{box-shadow:0 0 18px var(--coral),0 0 0 3px rgba(255,94,58,.25)}70%,100%{box-shadow:0 0 8px var(--coral),0 0 0 0 rgba(255,94,58,0)}}
+/* neon flicker-on for coral words */
+em.vs-on{animation:vsNeon 1.1s steps(1) 1 both}
+@keyframes vsNeon{0%{opacity:.25;text-shadow:none}8%{opacity:1;text-shadow:0 0 18px rgba(255,94,58,.8)}12%{opacity:.35;text-shadow:none}18%{opacity:1;text-shadow:0 0 24px rgba(255,94,58,.9)}24%{opacity:.6}30%,100%{opacity:1;text-shadow:0 0 22px rgba(255,94,58,.45)}}
+/* follow spot (desktop) */
+.vs-spot{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:45;background:radial-gradient(circle,rgba(255,170,110,.13),rgba(255,94,58,.05) 40%,transparent 68%);mix-blend-mode:screen;opacity:0;transition:opacity .5s}
+@media (pointer:fine){html.vs-cur .vs-spot{opacity:1}}
+/* fx canvas */
+.vs-fx{position:fixed;inset:0;width:100%;height:100%;z-index:66;pointer-events:none}
+/* mirror ball */
+.vs-ball{position:fixed;right:26px;top:64px;z-index:48;width:64px;height:150px;padding:0;border:0;background:none;cursor:pointer;display:block;transform:translateY(-200px);transition:transform 1.1s cubic-bezier(.3,1.4,.5,1);-webkit-tap-highlight-color:transparent}
+.vs-ball.show{transform:none}
+.vs-str{position:absolute;left:31px;top:0;width:1.5px;height:88px;background:linear-gradient(rgba(243,231,220,.1),rgba(243,231,220,.5))}
+.vs-orb{position:absolute;left:4px;top:86px;width:56px;height:56px;border-radius:50%;overflow:hidden;box-shadow:0 0 28px rgba(255,220,200,.25),inset -8px -10px 18px rgba(0,0,0,.6);transform-origin:50% -86px;animation:vsSway 6s ease-in-out infinite;
+ background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95) 0 6%,transparent 14%),repeating-linear-gradient(90deg,rgba(255,255,255,.0) 0 6px,rgba(0,0,0,.35) 6px 7px),repeating-linear-gradient(0deg,rgba(255,255,255,.0) 0 6px,rgba(0,0,0,.35) 6px 7px),linear-gradient(90deg,#8e8e96,#e9e4df 30%,#9c9aa3 55%,#f3e7dc 75%,#6d6b72);background-size:auto,14px 14px,14px 14px,112px 100%;animation:vsSway 6s ease-in-out infinite,vsRoll 4s linear infinite}
+.vs-ball:hover .vs-orb,.vs-ball:focus-visible .vs-orb{box-shadow:0 0 40px rgba(255,170,110,.6),inset -8px -10px 18px rgba(0,0,0,.6)}
+.vs-ball:focus-visible{outline:none}
+@keyframes vsSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes vsRoll{to{background-position:0 0,0 0,0 0,112px 0}}
+/* hot buttons: light sweep */
+.btn.hot{overflow:hidden;isolation:isolate}
+.btn.hot::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 48%,transparent 60%) -160% 0/250% 100% no-repeat;transition:background-position .9s var(--ease,ease)}
+.btn.hot:hover::after{background-position:160% 0}
+/* live Chicago chip */
+.vs-live{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:9px 16px 9px 10px;border-radius:99px;border:1px solid var(--line2);background:rgba(21,13,15,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.vs-live[hidden]{display:none}
+.vs-live b{display:block;font:600 13px/1.25 var(--b);color:var(--ink);letter-spacing:.02em}
+.vs-live small{display:block;font:400 12px/1.3 var(--b);color:var(--mut)}
+.vs-sun{position:relative;width:30px;height:30px;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 70%,#ffd166 0 7px,rgba(255,170,90,.55) 8px,transparent 14px),linear-gradient(#2a0a14,#5a1d1f 60%,#ff7a3c)}
+.vs-sun::after{content:"";position:absolute;left:4px;right:4px;bottom:8px;height:1.5px;background:rgba(255,231,200,.7)}
+.vs-live.night .vs-sun{background:radial-gradient(circle at 62% 38%,#f3e7dc 0 6px,transparent 6.5px),radial-gradient(circle at 54% 42%,#150d0f 0 6px,transparent 6.5px),#150d0f;box-shadow:inset 0 0 0 1px var(--line2)}
+.vs-live.night .vs-sun::after{display:none}
+/* footer word: light chase */
+footer .word{background:linear-gradient(90deg,transparent 0 40%,rgba(255,94,58,.85) 50%,transparent 60% 100%) -120% 0/240% 100% no-repeat;-webkit-background-clip:text;background-clip:text}
+footer .word.vs-on{animation:vsChase 3.4s ease-in-out .2s 2}
+@keyframes vsChase{to{background-position:220% 0}}
+@media (max-width:760px){.vs-ball{right:12px;top:58px;transform:translateY(-200px) scale(.8);transform-origin:top right}.vs-ball.show{transform:scale(.8)}}
+@media (prefers-reduced-motion:reduce){.logo svg circle:nth-of-type(3),.eyebrow::before,.vs-orb,em.vs-on,footer .word.vs-on{animation:none}.vs-spot{display:none}}
+</style>
+<script>
+/* ===== vs-art behaviour ===== */
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$=q=>document.querySelector(q);
+/* LED meter */
+const vu=$('#vsVu'),pk=$('#vsPeak'),ball=$('#vsBall');let tk=0,peak=0,pkT=0;
+const onS=()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const h=document.documentElement,m=h.scrollHeight-innerHeight,p=m>0?h.scrollTop/m:0,w=Math.round(p*innerWidth/13)*13;vu.style.width=w+'px';vu.style.color=p<.6?'#58d68d':p<.85?'#ffd166':'#ff5e3a';
+ if(w>=peak){peak=w;pk.style.left=Math.max(0,w-10)+'px';clearTimeout(pkT);pkT=setTimeout(()=>{peak=0},1400)}ball&&ball.classList.toggle('show',h.scrollTop>innerHeight*.85)})};
+addEventListener('scroll',onS,{passive:true});
+/* neon on + footer chase */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vs-on');io.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('h1 em,h2 em,footer .word').forEach(e=>io.observe(e));
+/* live Chicago chip: real local time + today's sunset (NOAA approximation) */
+function sunset(){try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'numeric',day:'numeric',timeZoneName:'shortOffset'}).formatToParts(new Date()),g=k=>(p.find(x=>x.type===k)||{}).value;
+ const Y=+g('year'),Mo=+g('month'),D=+g('day'),off=(g('timeZoneName')||'GMT-6').match(/([+-]\d+)/),offm=off?(+off[1])*60:-360;
+ const n=Math.round((Date.UTC(Y,Mo-1,D)-Date.UTC(Y,0,0))/864e5),G=2*Math.PI/365*(n-1),r=Math.PI/180;
+ const eq=229.18*(.000075+.001868*Math.cos(G)-.032077*Math.sin(G)-.014615*Math.cos(2*G)-.040849*Math.sin(2*G));
+ const de=.006918-.399912*Math.cos(G)+.070257*Math.sin(G)-.006758*Math.cos(2*G)+.000907*Math.sin(2*G)-.002697*Math.cos(3*G)+.00148*Math.sin(3*G);
+ const lat=41.8781*r,lon=-87.6298,ha=Math.acos(Math.cos(90.833*r)/(Math.cos(lat)*Math.cos(de))-Math.tan(lat)*Math.tan(de))/r;
+ return Math.round(720-4*(lon-ha)-eq+offm)}catch(e){return null}}
+const fmt=m=>{const h=Math.floor(m/60)%24,mm=m%60,ap=h>=12?'pm':'am';return (h%12||12)+':'+String(mm).padStart(2,'0')+' '+ap};
+const proof=document.querySelector('.hero .trust')||document.querySelector('.hero p.lead')||document.querySelector('.hero .cta');
+let live=null;
+if(proof){live=document.createElement('div');live.className='vs-live';live.hidden=true;live.innerHTML='<span class="vs-sun" aria-hidden="true"></span><span><b id="vsLT"></b><small id="vsLS"></small></span>';proof.insertAdjacentElement('afterend',live)}
+function tick(){if(!live)return;try{const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit',hour12:false}).formatToParts(new Date()),H=+f.find(x=>x.type==='hour').value%24,M=+f.find(x=>x.type==='minute').value,now=H*60+M,ss=sunset();
+ let t,sub,night=false;
+ if(ss==null){t='It\'s '+fmt(now)+' in Chicago';sub='Events seven nights a week'}
+ else if(now<ss-45){t='Golden hour in Chicago from '+fmt(ss-45);sub='First-dance light · sunset '+fmt(ss)}
+ else if(now<ss+20){t='Golden hour in Chicago, right now';sub='Sunset '+fmt(ss)+' · perfect for the first dance'}
+ else if(now<23*60+30&&now>=17*60){t='It\'s '+fmt(now)+' in Chicago';sub=now>=21*60?'Peak floor hour. Somewhere, the bridesmaids just found the dance floor':'Dinner is ending, the floor opens soon';night=true}
+ else{t='It\'s '+fmt(now)+' in Chicago';sub='Last song played. The van is packed and heading home';night=true}
+ $('#vsLT').textContent=t;$('#vsLS').textContent=sub;live.classList.toggle('night',night);live.hidden=false}catch(e){}}
+tick();setInterval(tick,30000);
+/* follow spot */
+const spot=$('#vsSpot');
+if(matchMedia('(pointer:fine)').matches&&!RM){document.documentElement.classList.add('vs-cur');let x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,raf=0;
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;if(!raf)raf=requestAnimationFrame(f)},{passive:true});
+ const f=()=>{x+=(tx-x)*.12;y+=(ty-y)*.12;spot.style.transform='translate('+x+'px,'+y+'px)';raf=Math.abs(tx-x)+Math.abs(ty-y)>.5?requestAnimationFrame(f):0};
+ document.addEventListener('mouseleave',()=>spot.style.opacity=0);document.addEventListener('mouseenter',()=>spot.style.opacity='')}
+/* fx canvas */
+const cv=$('#vsFx'),cx=cv.getContext('2d');let W,Hh;const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;Hh=innerHeight;cv.width=W*d;cv.height=Hh*d;cx.setTransform(d,0,0,d,0,0)};fit();addEventListener('resize',fit);
+const P=[];let run=0;
+function loop(){cx.clearRect(0,0,W,Hh);const now=performance.now();
+ for(let i=P.length-1;i>=0;i--){const p=P[i],a=(now-p.t0)/1000;
+  if(p.k==='ring'){const life=1.1;if(a>life){P.splice(i,1);continue}if(a<0)continue;const r=8+a*120,al=(1-a/life)*.7;cx.strokeStyle='rgba(255,94,58,'+al+')';cx.lineWidth=2;cx.beginPath();cx.arc(p.x,p.y,r,0,7);cx.stroke()}
+  else if(p.k==='bar'){const life=.7;if(a>life){P.splice(i,1);continue}const hgt=p.h*Math.sin(Math.min(1,a/life)*Math.PI);cx.fillStyle=p.c;cx.globalAlpha=1-a/life;cx.fillRect(p.x,p.y-hgt,6,hgt);cx.globalAlpha=1}
+  else{const life=3.2;if(a>life){P.splice(i,1);continue}p.x+=p.vx;p.y+=p.vy;const al=Math.min(1,a*4)*(1-a/life);cx.fillStyle='rgba('+p.c+','+al+')';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();cx.fillStyle='rgba(255,255,255,'+(al*.6)+')';cx.beginPath();cx.arc(p.x,p.y,p.r*.4,0,7);cx.fill()}}
+ if(P.length)run=requestAnimationFrame(loop);else{run=0;cx.clearRect(0,0,W,Hh)}}
+const go=()=>{if(!run)run=requestAnimationFrame(loop)};
+/* tap empty space: sound wave + EQ bars */
+document.addEventListener('pointerdown',e=>{if(e.button)return;if(e.target.closest('a,button,input,select,textarea,label,canvas,video,[role=slider],[role=radiogroup],.track,.vs-ball'))return;
+ const t0=performance.now();for(let k=0;k<3;k++)P.push({k:'ring',x:e.clientX,y:e.clientY,t0:t0+k*140});
+ if(!RM){const cols=['#58d68d','#ffd166','#ff5e3a','#ff7a5c','#ffd166','#58d68d'];for(let k=0;k<6;k++)P.push({k:'bar',x:e.clientX-21+k*7,y:e.clientY-10,h:14+Math.random()*30,c:cols[k],t0})}go()},{passive:true});
+/* mirror ball: throw light specks across the page */
+ball&&ball.addEventListener('click',()=>{const r=ball.querySelector('.vs-orb').getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2,n=RM?30:140,t0=performance.now();
+ const cols=['255,255,255','255,209,102','255,170,120','255,94,58','200,220,255'];
+ for(let k=0;k<n;k++){const ang=Math.PI*.55+Math.random()*Math.PI*.9,sp=2+Math.random()*7;P.push({k:'s',x:ox,y:oy,vx:Math.cos(ang)*sp,vy:Math.abs(Math.sin(ang))*sp*.9+Math.random()*1.5,r:1.5+Math.random()*3,c:cols[(Math.random()*cols.length)|0],t0})}go()});
+/* tab title */
+const T0=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'The floor misses you…':T0});
+onS();
+})();
+</script>
 </body>
 </html>
