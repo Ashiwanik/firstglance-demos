@@ -1,0 +1,83 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · Yoga</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,SER='Instrument Serif',SAN='Hanken Grotesk',MONO='DM Mono';
+const BG='#0a2e31',BG2='#0d3b3c',INK='#f6eee3',MUT='#a9c1bb',LEAF='#ff8a5c',HALDI='#ffb347',HALDI_INK='#8A5800',BEET='#ff5e3a',DARK='#082629',PIST='#BDEB9C',STRAW='#FFB4C8',SKY='#AEE3FF',PAPER='#f7efe3';
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src});
+const S=n=>load('media/le/'+n+'.jpg?v=1');
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(c,sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function wrap(c,t,x,y,mw,lh,align='left'){const words=t.split(' ');let line='',lines=[];for(const w of words){const tt=line?line+' '+w:w;if(c.measureText(tt).width>mw&&line){lines.push(line);line=w}else line=tt}lines.push(line);c.textAlign=align;lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));c.textAlign='left';return y+lines.length*lh}
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function bg(c,dark=false){c.fillStyle=dark?DARK:BG;c.fillRect(0,0,W,H);
+ const g=c.createRadialGradient(W*.85,H*.12,0,W*.85,H*.12,900);g.addColorStop(0,dark?'rgba(255,138,92,.26)':'rgba(255,138,92,.24)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle='rgba(255,255,255,.045)';for(let i=0;i<5000;i++){c.fillRect(rnd()*W,rnd()*H,1,1)}}
+function leaf(c,x,y,s,col=LEAF,rot=0){c.save();c.translate(x,y);c.rotate(rot);c.fillStyle=col;c.beginPath();c.moveTo(0,s);c.bezierCurveTo(0,s*.2,s*.4,-s*.1,s,0);c.bezierCurveTo(s,s*.7,s*.5,s,0,s);c.fill();c.restore()}
+function thali(c,x,y,r){c.save();c.fillStyle='#D9A15A';c.beginPath();c.arc(x,y,r*.92,0,7);c.fill();for(let i=0;i<12;i++){const a=i*Math.PI/6;c.beginPath();c.arc(x+Math.cos(a)*r*.92,y+Math.sin(a)*r*.92,r*.2,0,7);c.fill()}
+ const g=c.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r*.8);g.addColorStop(0,'#FFD6E2');g.addColorStop(.6,'#FF8FB1');g.addColorStop(1,'#F0306E');c.fillStyle=g;c.beginPath();c.arc(x,y,r*.8,0,7);c.fill();
+ c.fillStyle='#fff';for(let i=0;i<12;i++){const a=i*Math.PI/6+Math.PI/12;c.beginPath();c.arc(x+Math.cos(a)*r*.66,y+Math.sin(a)*r*.66,r*.06,0,7);c.fill()}c.restore()}
+function sprinkles(c,n,x0,y0,w,h){const cols=['#F0306E','#FFDF6B','#BDEB9C','#AEE3FF','#FFB4C8','#fff'];for(let i=0;i<n;i++){c.save();c.translate(x0+rnd()*w,y0+rnd()*h);c.rotate(rnd()*6.28);c.fillStyle=cols[(rnd()*cols.length)|0];rr(c,-9,-3.5,18,7,3.5);c.fill();c.restore()}}
+function bead(c,x,y,r,col){const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(.4,col);g.addColorStop(1,col);c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function brand(c,dark){c.fillStyle='#082629';c.strokeStyle='rgba(246,238,227,.4)';c.lineWidth=2;c.beginPath();c.arc(86,84,17,0,7);c.fill();c.stroke();c.fillStyle=LEAF;c.beginPath();c.arc(86,84,7,0,7);c.fill();c.fillStyle='#082629';c.beginPath();c.arc(86,84,1.8,0,7);c.fill();font(c,20,SAN,700);c.fillStyle=INK;c.letterSpacing='5px';c.fillText('FIRSTGLANCE STUDIO',116,92);c.letterSpacing='0px'}
+function pager(c,i,dark,n=7){for(let k=0;k<n;k++){c.fillStyle=k===i?LEAF:'rgba(243,231,220,.22)';rr(c,W-70-(n-k)*24,82,k===i?18:9,9,5);c.fill()}}
+function eyebrow(c,t,x,y,dark){c.save();c.fillStyle=LEAF;c.shadowColor=LEAF;c.shadowBlur=14;c.beginPath();c.arc(x+6,y-8,6,0,7);c.fill();c.restore();font(c,21,MONO,500);c.fillStyle=MUT;c.letterSpacing='4px';c.fillText(t.toUpperCase(),x+24,y);c.letterSpacing='0px'}
+function wavy(c,x,y,w,col=HALDI,lw=4){c.save();c.strokeStyle=col;c.lineWidth=lw;c.lineCap='round';c.beginPath();c.moveTo(x,y);const n=Math.max(6,Math.round(w/34));for(let i=1;i<=n;i++){const nx=x+w*i/n;c.quadraticCurveTo(x+w*(i-.5)/n,y+(i%2?-7:7),nx,y)}c.stroke();c.restore()}
+function head(c,a,it,y,sz=78,dark,underline=false){sz=sz*1.22;font(c,sz,SER,400);c.letterSpacing='-1px';c.fillStyle=INK;c.fillText(a,70,y);const aw=c.measureText(a).width;
+ if(it){font(c,sz,SER,400,true);c.fillStyle=LEAF;const iw=c.measureText(it).width;const nl=aw+c.measureText(' '+it).width>950;const ix=nl?70:70+aw+c.measureText(' ').width,iy=nl?y+sz*.98:y;c.fillText(it,ix,iy);c.letterSpacing='0px';return iy}c.letterSpacing='0px';return y}
+function shadowed(c,fn){c.save();c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=70;c.shadowOffsetY=30;fn();c.restore()}
+function browser(c,img,x,y,w,{tilt=0,url='yourname.com',sx=0,sy=0,sw,sh}={}){sw=sw||img.width;sh=sh||img.height;const h=w*sh/sw+44;c.save();c.translate(x+w/2,y+h/2);c.rotate(tilt);c.translate(-w/2,-h/2);
+ shadowed(c,()=>{c.fillStyle='#0f3537';rr(c,0,0,w,h,20);c.fill()});['#ff5f57','#febc2e','#28c840'].forEach((col,i)=>{c.fillStyle=col;c.beginPath();c.arc(24+i*20,22,6,0,7);c.fill()});
+ c.fillStyle='#0b2c2f';rr(c,w/2-160,10,320,24,12);c.fill();font(c,15,MONO,400);c.fillStyle='#8fb0a9';c.textAlign='center';c.fillText(url,w/2,27);c.textAlign='left';
+ c.save();rr(c,0,44,w,h-44,[0,0,20,20]);c.clip();c.drawImage(img,sx,sy,sw,sh,0,44,w,h-44);c.restore();c.restore();return h}
+function crop(c,img,x,y,w,h,{sx,sy,sw,sh,r=26,border=true}){shadowed(c,()=>{c.fillStyle='#fff';rr(c,x,y,w,h,r);c.fill()});c.save();rr(c,x,y,w,h,r);c.clip();c.drawImage(img,sx,sy,sw,sh,x,y,w,h);c.restore();if(border){c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=3;rr(c,x+1.5,y+1.5,w-3,h-3,r);c.stroke()}}
+function phone(c,img,x,y,w,sh){const h=w*sh/img.width;shadowed(c,()=>{c.fillStyle='#000';rr(c,x-15,y-15,w+30,h+30,56);c.fill()});c.save();rr(c,x,y,w,h,42);c.clip();c.drawImage(img,0,0,img.width,sh,x,y,w,h);c.restore();c.fillStyle='#000';rr(c,x+w/2-55,y+9,110,26,13);c.fill()}
+function body(c,t,y,dark,mw=930){font(c,30,SAN,400);c.fillStyle=MUT;return wrap(c,t,70,y,mw,44)}
+function note(c,t,x,y,col=LEAF,rot=-.03){c.save();c.translate(x,y);c.rotate(rot);font(c,30,SAN,600,false);const w=c.measureText(t).width+40;c.fillStyle=PAPER;shadowed(c,()=>{rr(c,0,-40,w,60,8);c.fill()});c.fillStyle='#0a2e31';c.fillText(t,20,2);c.restore()}
+
+function cropF(c,img,x,y,w,h,[fx,fy,fw],o={}){const sw=img.width*fw,sh=sw*h/w;crop(c,img,x,y,w,h,Object.assign({sx:img.width*fx,sy:Math.min(img.height*fy,img.height-sh),sw,sh},o))}
+
+function grain(c){c.fillStyle='rgba(255,94,58,.05)';c.fillRect(0,0,W,H)}
+const slides=[
+async c=>{bg(c,true);brand(c);pager(c,0);eyebrow(c,'For yoga teachers & studios',70,240);
+ font(c,150,SER,400);c.letterSpacing='-2px';c.fillStyle=INK;c.fillText('You teach people',70,380);c.fillText('to slow down.',70,520);
+ font(c,150,SER,400,true);c.fillStyle=LEAF;c.fillText('Does your',70,660);c.fillText('website?',70,790);c.letterSpacing='0px';
+ const im=await S('hero');browser(c,im,380,820,640,{tilt:-.012,url:'yourpractice.com',sx:0,sy:54,sw:im.width,sh:im.height-54});
+ font(c,20,SAN,500);c.fillStyle='rgba(246,238,227,.5)';c.fillText('A sample site we designed for a yoga teacher · swipe →',70,H-28)},
+async c=>{const im=await S('film');c.fillStyle='#082629';c.fillRect(0,0,W,H);{const sw=im.width*.4,sh=sw*(H*.74)/W;c.drawImage(im,im.width*.3,im.height*.065,sw,sh,0,0,W,H*.74)}
+ const g=c.createLinearGradient(0,H*.3,0,H);g.addColorStop(0,'rgba(8,38,41,0)');g.addColorStop(.62,'rgba(8,38,41,.95)');g.addColorStop(1,'#082629');c.fillStyle=g;c.fillRect(0,0,W,H);{const t=c.createLinearGradient(0,0,0,240);t.addColorStop(0,'rgba(8,38,41,.75)');t.addColorStop(1,'rgba(8,38,41,0)');c.fillStyle=t;c.fillRect(0,0,W,240)}brand(c,true);pager(c,1,true);
+ eyebrow(c,'01 · A page that breathes',70,930,true);head(c,'Four counts in.','Six out.',1040,66,true);
+ body(c,'As visitors scroll, the page breathes with them. Most people arrive holding their breath, so the website starts where the class does.',1190,true)},
+async c=>{bg(c,true);brand(c);pager(c,2);eyebrow(c,'02 · Nervous beginners',70,210);
+ head(c,'Answer the fear','before they ask.',330,62);
+ body(c,'“I’m not flexible enough.” “Classes feel intimidating.” A calm page that says it out loud turns a nervous scroll into a first booking.',560);
+ const im=await S('fears');cropF(c,im,60,720,960,560,[.02,.03,.96],{border:false})},
+async c=>{bg(c,true);brand(c);pager(c,3);eyebrow(c,'03 · Build your practice',70,210);
+ head(c,'Ten minutes counts.','Start there.',330,62);
+ body(c,'Visitors pick what hurts, how many minutes and how many days. They get a gentle weekly plan and a short sequence to try tonight.',560);
+ const im=await S('build');cropF(c,im,40,720,1000,520,[.0,.4,.7],{border:false})},
+async c=>{bg(c,true);brand(c);pager(c,4);eyebrow(c,'04 · Where do you feel it?',70,210);
+ head(c,'Tap where','it tightens.',330,66);
+ body(c,'A body map shows where clients usually carry tension and the first three poses the teacher would try. Gentle, not a diagnosis.',560);
+ const im=await S('feel');cropF(c,im,60,710,960,560,[.42,.12,.56],{border:false})},
+async c=>{bg(c,true);brand(c);pager(c,5);eyebrow(c,'05 · Made for phones',70,210);
+ head(c,'Where every','booking starts.',330,64);
+ const im=await S('phone');phone(c,im,W-70-360-10,540,360,im.width*1.92);
+ const pts=[['Sound on','calm music from the first tap'],['Clear prices','intro, courses, online'],['Book in four steps','no pressure, no forms'],['Live local details','time, sunset, next class']];
+ pts.forEach(([a,b2],i)=>{const y=610+i*170;c.fillStyle=LEAF;c.beginPath();c.arc(84,y-14,10,0,7);c.fill();font(c,46,SER,400);c.fillStyle=INK;c.fillText(a,116,y);font(c,25,SAN,400);c.fillStyle=MUT;wrap(c,b2,116,y+38,420,34)})},
+async c=>{bg(c,true);brand(c);pager(c,6);
+ const cx=W/2,cy=330;c.save();for(let r=150;r>50;r-=22){c.strokeStyle=`rgba(246,238,227,${(.08+(150-r)/600).toFixed(3)})`;c.lineWidth=1.5;c.beginPath();c.arc(cx,cy,r,0,7);c.stroke()}
+ const og=c.createRadialGradient(cx-14,cy-14,4,cx,cy,48);og.addColorStop(0,'#ffd2b8');og.addColorStop(.6,'#ff8a5c');og.addColorStop(1,'#cf4f26');c.fillStyle=og;c.beginPath();c.arc(cx,cy,48,0,7);c.fill();c.restore();
+ c.textAlign='center';font(c,22,MONO,500);c.fillStyle=MUT;c.letterSpacing='5px';c.fillText('YOUR PRACTICE, ONLINE',W/2,560);c.letterSpacing='-1.5px';
+ font(c,112,SER,400);c.fillStyle=INK;c.fillText('Want one made',W/2,690);font(c,112,SER,400,true);c.fillStyle=LEAF;c.fillText('for your classes?',W/2,800);c.letterSpacing='0px';
+ font(c,31,SAN,400);c.fillStyle=MUT;wrap(c,'Comment “YOGA” or DM me, and I\'ll design a free homepage concept with your own classes, photos and prices.',W/2,880,840,46,'center');c.textAlign='center';
+ const bw=480;c.fillStyle=LEAF;rr(c,W/2-bw/2,1020,bw,96,48);c.fill();font(c,34,SAN,600);c.letterSpacing='3px';c.fillStyle='#082629';c.fillText('COMMENT YOGA',W/2,1081);c.letterSpacing='0px';
+ font(c,24,SAN,500);c.fillStyle='rgba(246,238,227,.65)';c.fillText('Agreement first · nothing to pay upfront',W/2,1170);
+ font(c,19,SAN,500);c.fillStyle='rgba(246,238,227,.45)';c.fillText('Sample site for a fictional yoga teacher · Photos and video: Pexels · Music: Mixkit',W/2,H-56);c.textAlign='left'}
+];
+(async()=>{for(const f of [`400 40px "${SER}"`,`italic 400 40px "${SER}"`,`400 40px "${SAN}"`,`500 40px "${SAN}"`,`700 40px "${SAN}"`,`500 40px "${MONO}"`,`400 40px "${MONO}"`])await document.fonts.load(f);
+ const files=[];for(let i=0;i<slides.length;i++){seed=7+i;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e;console.error(e)});
+</script></body></html>
