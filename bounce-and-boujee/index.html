@@ -25,6 +25,79 @@
 .meet figure img{object-position:50% 20%}
 .mgrid figcaption{white-space:nowrap}
 </style>
+<style id="bb2">
+/* bounce house picker */
+.bhs .bh-wrap{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(18px,3vw,40px);align-items:stretch;margin-top:clamp(28px,4vw,52px)}
+.bh-stage{position:relative;border-radius:28px;background:linear-gradient(180deg,#e4eef4 0%,#f7f0e7 100%);padding:76px 0 0;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;justify-content:flex-end;min-height:360px}
+.bh-stage::before{content:"";position:absolute;left:8%;top:14%;width:90px;height:26px;border-radius:30px;background:#fff;opacity:.8;box-shadow:120px 22px 0 -4px #fff,260px -6px 0 2px #fff;animation:cl 26s linear infinite}
+@keyframes cl{from{transform:translateX(-30px)}to{transform:translateX(60px)}}
+.bh-svg{display:block;width:100%;height:auto;position:relative}
+.bh-svg .grass{fill:#d4e0c3}.bh-svg .lawn{stroke:#a9bb93;stroke-width:.12}
+.bh-svg .w{fill:#fff;stroke:#cdb79f;stroke-width:.1}
+.bh-svg .win{fill:#f5ede3;stroke:#cdb79f;stroke-width:.08}
+.bh-svg .st{stroke:#e5d8c8;stroke-width:.08}
+.bh-svg .sh{fill:rgba(60,80,40,.16)}
+.bh-svg .b1{fill:#e9d6bf}.bh-svg .b2{fill:#fffaf3;stroke:#e5d8c8;stroke-width:.05}.bh-svg .b3{fill:#c9ad8f}
+.bh-svg .lb{font:600 .62px var(--d);fill:#5a4234;text-anchor:middle;letter-spacing:.02em}
+.bh-svg .lb.sm{font-size:.5px;fill:#8b6a55}
+.bh-svg .pp{fill:#8b6a55;opacity:.75}
+.bh-h{cursor:pointer;outline:none}
+.bh-h .bh-b{transform-box:fill-box;transform-origin:50% 100%;transition:filter .3s}
+.bh-h:hover .bh-b,.bh-h:focus-visible .bh-b{animation:bnc .7s var(--e)}
+.bh-h.on .bh-b{animation:bnc2 1.6s ease-in-out infinite;filter:drop-shadow(0 .25px .5px rgba(139,106,85,.45))}
+.bh-h.on .lb{fill:#2b1216;text-decoration:underline;text-decoration-thickness:.06px;text-underline-offset:.18px}
+.bh-h:focus-visible .lb{fill:#8b6a55}
+@keyframes bnc{0%,100%{transform:scale(1)}30%{transform:scale(1.04,.94)}60%{transform:scale(.98,1.05) translateY(-3%)}}
+@keyframes bnc2{0%,100%{transform:scale(1)}12%{transform:scale(1.03,.96)}26%{transform:scale(.99,1.03) translateY(-2.5%)}40%{transform:scale(1)}}
+.bh-time{position:absolute;top:18px;left:18px;display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(255,255,255,.75);backdrop-filter:blur(6px);box-shadow:0 0 0 1px var(--line);z-index:2}
+.bh-time button{border:0;background:none;font:600 13px/1 var(--d);color:var(--mut);padding:9px 14px;border-radius:99px;cursor:pointer}
+.bh-time button small{font-weight:500;opacity:.7;margin-left:4px}
+.bh-time button[aria-pressed=true]{background:#3d2e26;color:#fdf7f1}
+.bh-tip{position:absolute;right:20px;top:24px;margin:0;font:600 12px var(--d);color:#8b6a55;animation:tp 1.8s ease-in-out infinite}
+.bhs.picked .bh-tip{opacity:0;transition:opacity .4s}
+@keyframes tp{50%{transform:translateY(-4px)}}
+.bh-card{border-radius:28px;background:#3d2e26;color:#fdf7f1;padding:clamp(24px,3vw,38px);display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.bh-card::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffaf3,#e9d6bf 55%,#c9ad8f);opacity:.18}
+.bh-card.pop{animation:cp .5s var(--e)}
+@keyframes cp{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}
+.bh-k{font:600 11px/1 var(--d);letter-spacing:.22em;text-transform:uppercase;color:#d9c3ab}
+.bh-card h3{margin:0;font:500 clamp(30px,3.4vw,44px)/1 var(--s);font-style:italic}
+.bh-p{display:flex;align-items:baseline;gap:10px}.bh-p b{font:700 clamp(44px,5vw,64px)/1 var(--d);letter-spacing:-.03em}.bh-p span{color:#d9c3ab;font-size:14px}
+.bh-f{list-style:none;margin:6px 0 8px;padding:0;display:grid;gap:0}
+.bh-f li{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:11px 0;border-top:1px solid rgba(253,247,241,.13);font-size:14px}
+.bh-f li span{color:#d9c3ab}.bh-f li b{font-weight:600;text-align:right}
+.bh-card .btn{margin-top:auto;align-self:flex-start;background:#fdf7f1;color:#3d2e26}
+@media (max-width:860px){.bhs .bh-wrap{grid-template-columns:1fr}.bh-stage{padding-top:70px;min-height:0}.bh-tip{display:none}.bh-svg .lb{font-size:1.05px}.bh-svg .lb.sm{font-size:.8px}}
+@media (prefers-reduced-motion:reduce){.bh-h .bh-b,.bh-h.on .bh-b,.bh-tip,.bh-stage::before{animation:none!important}}
+/* quick answers */
+.qa{padding:var(--pad) 0;background:linear-gradient(180deg,var(--paper),#f6ece0)}
+.qa-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(26px,4vw,44px)}
+.qa-top .lead{max-width:360px;margin:0}
+.qa-grid{columns:4 230px;column-gap:14px}
+.qc{break-inside:avoid;display:block;margin:0 0 14px;background:#fff;border-radius:22px;box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(61,46,38,.35);transition:transform .3s var(--e),box-shadow .3s}
+.qc:hover{transform:translateY(-3px);box-shadow:0 1px 0 var(--line),0 18px 36px -18px rgba(61,46,38,.45)}
+.qc summary{list-style:none;cursor:pointer;padding:20px 20px 18px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;position:relative}
+.qc summary::-webkit-details-marker{display:none}
+.qc .ic{grid-row:1/3;width:46px;height:46px;border-radius:14px;background:#f6ece0;display:grid;place-items:center;font-size:22px}
+.qc .q{font-size:13px;color:var(--mut);padding-right:22px;align-self:end}
+.qc .a{font:700 17px/1.2 var(--d);color:#2b1216}
+.qc .pl{position:absolute;right:16px;top:16px;width:24px;height:24px;border-radius:50%;background:#f6ece0;display:grid;place-items:center;font:600 16px/1 var(--d);color:#8b6a55;transition:transform .3s var(--e)}
+.qc[open] .pl{transform:rotate(45deg);background:#3d2e26;color:#fff}
+.qc[open]{box-shadow:0 0 0 2px #d9c3ab,0 18px 36px -18px rgba(61,46,38,.45)}
+.qc p{margin:0;padding:0 20px 20px 78px;font-size:14px;line-height:1.55;color:var(--mut);animation:cp .4s var(--e)}
+.qa-row{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:0}
+.qa-box{background:#3d2e26;color:#fdf7f1;border-radius:24px;padding:24px 26px}
+.qa-box:last-child{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.qa-box h3{margin:0 0 14px;font:500 28px/1 var(--s);font-style:italic}
+.chips2{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips2 li{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:99px;background:rgba(253,247,241,.1);font-size:13.5px;font-weight:500}
+.chips2.ok li{background:#e6efe2;color:#3c5a33}.chips2.no li{background:#f6e1df;color:#8a3b33}
+.yn{margin:8px 0 8px}.yn .y{color:#3c5a33}.yn .n{color:#8a3b33}
+.tiny{font-size:12.5px;color:var(--mut);margin:14px 0 0}
+.qa-end{margin:26px 0 0;text-align:center;font-size:15px}.qa-end a{color:#8b6a55;font-weight:600}
+@media (max-width:1000px){.qa-row{grid-template-columns:1fr}}
+@media (max-width:520px){.qc p{padding-left:20px}}
+</style>
 </head>
 <body>
 <title>Bounce &amp; Boujee · Modern bounce houses, balloons and backdrops in Queensbury, NY</title>
@@ -429,17 +502,43 @@ footer{background:var(--navy);color:#fff;padding:clamp(54px,7vw,100px) 0 calc(30
   </div>
 </section>
 
-<section class="packs" id="packs">
+<section class="packs bhs" id="packs">
   <div class="wrap">
-    <div class="top"><div><div class="eyebrow">Bounce houses</div><h2>Three sizes of <em>fun.</em></h2></div><p class="lead">Every rental is 4 hours, indoor or outdoor, with delivery, setup and pickup. Full day rates run from 8 am to 8 pm.</p></div>
-    <div class="pgrid">
- <div class="pk"><div class="k"><span>Little ones</span></div><h3>Mini White</h3><div class="pr"><small>4 hours</small>$200</div><ul><li>8 ft x 8 ft, needs 10 x 10 x 9 ft of space</li><li>Ages 1 to 4</li><li>Indoor and outdoor</li><li>Full day $300</li></ul><a class="btn ghost" href="#build" data-shape="arch" data-size="0">Choose the Mini</a></div>
- <div class="pk mid"><div class="k"><span>Birthdays</span><b>Most versatile</b></div><h3>Midi White</h3><div class="pr"><small>4 hours</small>$250</div><ul><li>10 ft x 10 ft, needs 12 x 12 x 11 ft of space</li><li>Ages 1 to 12</li><li>Indoor and outdoor</li><li>Full day $350</li></ul><a class="btn white" href="#build" data-shape="arch" data-size="1">Choose the Midi <i>→</i></a></div>
- <div class="pk"><div class="k"><span>Everyone</span></div><h3>Mac White</h3><div class="pr"><small>4 hours</small>$300</div><ul><li>13 ft x 13 ft, needs 15 x 15 x 13 ft of space</li><li>Fun for all ages</li><li>Indoor and outdoor</li><li>Full day $400</li></ul><a class="btn ghost" href="#build" data-shape="arch" data-size="2">Choose the Mac</a></div>
- </div>
- <p class="fine">$50 per additional hour. Tax applies. Balloons are not included in bounce house pricing. Delivery is free up to 15 miles, then $25 (15 to 20 miles), $50 (20 to 30) or $75 (30 to 40), round trip.</p>
+    <div class="top"><div><div class="eyebrow">Bounce houses</div><h2>Pick your <em>bounce.</em></h2></div><p class="lead">Drawn to scale next to a grown-up. Tap a bounce house to see what it needs, who it suits and what it costs.</p></div>
+    <div class="bh-wrap">
+      <div class="bh-stage">
+        <div class="bh-time" role="radiogroup" aria-label="Rental length"><button type="button" data-t="4" aria-pressed="true">4 hours</button><button type="button" data-t="day" aria-pressed="false">Full day <small>8 am to 8 pm</small></button></div>
+        <svg class="bh-svg" viewBox="0 0 45 17.6" role="group" aria-label="The three bounce houses drawn to scale beside a 5 ft 7 adult"><rect x="-1" y="14.1" width="47" height="4" class="grass"/><path d="M-1 14.1H46" class="lawn"/><g class="pp" aria-hidden="true"><circle cx="2.3" cy="9.1" r=".5"/><path d="M1.6 14v-2.6c0-.5-.4-.6-.4-1.3 0-.8.5-1.2 1.1-1.2s1.1.4 1.1 1.2c0 .7-.4.8-.4 1.3V14z"/><text x="2.3" y="15.6" class="lb sm">5 ft 7</text></g><g class="bh-h" data-k="0" role="button" tabindex="0" aria-label="Mini · 8 ft"><ellipse cx="9.00" cy="14.15" rx="4.40" ry=".35" class="sh"/><g class="bh-b"><rect x="5.72" y="7.52" width="6.56" height="5.58" rx=".5" class="w"/><path d="M7.40 11.48v-1.98a1.60 1.60 0 0 1 3.20 0v1.98z" class="win"/><path d="M6.20 9.50H11.80" class="st"/><path d="M6.20 8.60H11.80" class="st"/><rect x="5.00" y="12.02" width="8.00" height="1.98" rx=".6" class="w"/><path d="M5.40 13.01H12.60" class="st"/><rect x="4.90" y="6.26" width="1.20" height="7.74" rx=".35" class="w"/><path d="M4.85 6.26L5.50 5.00L6.15 6.26z" class="w"/><rect x="11.90" y="6.26" width="1.20" height="7.74" rx=".35" class="w"/><path d="M11.85 6.26L12.50 5.00L13.15 6.26z" class="w"/><circle cx="5.20" cy="11.30" r="0.55" class="b1"/><circle cx="5.75" cy="12.20" r="0.42" class="b2"/><circle cx="5.15" cy="8.42" r="0.38" class="b3"/><circle cx="12.75" cy="10.85" r="0.50" class="b2"/><circle cx="12.15" cy="12.38" r="0.38" class="b1"/><circle cx="12.80" cy="7.88" r="0.34" class="b3"/></g><text x="9.00" y="15.6" class="lb">Mini · 8 ft</text></g><g class="bh-h" data-k="1" role="button" tabindex="0" aria-label="Midi · 10 ft"><ellipse cx="21.00" cy="14.15" rx="5.50" ry=".35" class="sh"/><g class="bh-b"><rect x="16.90" y="6.08" width="8.20" height="6.82" rx=".5" class="w"/><path d="M19.00 10.92v-2.42a2.00 2.00 0 0 1 4.00 0v2.42z" class="win"/><path d="M17.50 8.50H24.50" class="st"/><path d="M17.50 7.40H24.50" class="st"/><rect x="16.00" y="11.58" width="10.00" height="2.42" rx=".6" class="w"/><path d="M16.40 12.79H25.60" class="st"/><rect x="15.90" y="4.54" width="1.50" height="9.46" rx=".35" class="w"/><path d="M15.85 4.54L16.65 3.00L17.45 4.54z" class="w"/><rect x="24.60" y="4.54" width="1.50" height="9.46" rx=".35" class="w"/><path d="M24.55 4.54L25.35 3.00L26.15 4.54z" class="w"/><circle cx="16.20" cy="10.70" r="0.55" class="b1"/><circle cx="16.75" cy="11.80" r="0.42" class="b2"/><circle cx="16.15" cy="7.18" r="0.38" class="b3"/><circle cx="25.75" cy="10.15" r="0.50" class="b2"/><circle cx="25.15" cy="12.02" r="0.38" class="b1"/><circle cx="25.80" cy="6.52" r="0.34" class="b3"/></g><text x="21.00" y="15.6" class="lb">Midi · 10 ft</text></g><g class="bh-h" data-k="2" role="button" tabindex="0" aria-label="Mac · 13 ft"><ellipse cx="36.00" cy="14.15" rx="7.15" ry=".35" class="sh"/><g class="bh-b"><rect x="30.67" y="4.64" width="10.66" height="8.06" rx=".5" class="w"/><path d="M33.40 10.36v-2.86a2.60 2.60 0 0 1 5.20 0v2.86z" class="win"/><path d="M31.45 7.50H40.55" class="st"/><path d="M31.45 6.20H40.55" class="st"/><rect x="29.50" y="11.14" width="13.00" height="2.86" rx=".6" class="w"/><path d="M29.90 12.57H42.10" class="st"/><rect x="29.40" y="2.82" width="1.95" height="11.18" rx=".35" class="w"/><path d="M29.35 2.82L30.38 1.00L31.40 2.82z" class="w"/><rect x="40.65" y="2.82" width="1.95" height="11.18" rx=".35" class="w"/><path d="M40.60 2.82L41.62 1.00L42.65 2.82z" class="w"/><circle cx="29.70" cy="10.10" r="0.55" class="b1"/><circle cx="30.25" cy="11.40" r="0.42" class="b2"/><circle cx="29.65" cy="5.94" r="0.38" class="b3"/><circle cx="42.25" cy="9.45" r="0.50" class="b2"/><circle cx="41.65" cy="11.66" r="0.38" class="b1"/><circle cx="42.30" cy="5.16" r="0.34" class="b3"/></g><text x="36.00" y="15.6" class="lb">Mac · 13 ft</text></g></svg>
+        <p class="bh-tip" aria-hidden="true">👆 Tap one</p>
+      </div>
+      <div class="bh-card" aria-live="polite">
+        <div class="bh-k" id="bhK">For birthdays</div>
+        <h3 id="bhN">Midi White</h3>
+        <div class="bh-p"><b id="bhP">$250</b><span id="bhT">for 4 hours</span></div>
+        <ul class="bh-f">
+          <li><i aria-hidden="true">📐</i><span>Bounce area</span><b id="bhS">10 × 10 ft</b></li>
+          <li><i aria-hidden="true">🌿</i><span>Flat space needed</span><b id="bhR">12 × 12 ft, 11 ft high</b></li>
+          <li><i aria-hidden="true">🧒</i><span>Ages</span><b id="bhA">1 to 12</b></li>
+          <li><i aria-hidden="true">🏡</i><span>Where</span><b>Indoor or outdoor</b></li>
+        </ul>
+        <a class="btn blue" href="#build" id="bhGo" data-pack="1" data-shape="arch" data-size="1">Dress the Midi with balloons <i>→</i></a>
+      </div>
+    </div>
+    <p class="fine">$50 per extra hour · tax applies · balloons quoted separately · free delivery up to 15 miles, then $25 to $75 round trip.</p>
   </div>
 </section>
+<script>
+(function(){var H=[{n:'Mini White',k:'For little ones',p:200,d:300,s:'8 × 8 ft',r:'10 × 10 ft, 9 ft high',a:'1 to 4'},{n:'Midi White',k:'For birthdays',p:250,d:350,s:'10 × 10 ft',r:'12 × 12 ft, 11 ft high',a:'1 to 12'},{n:'Mac White',k:'For everyone',p:300,d:400,s:'13 × 13 ft',r:'15 × 15 ft, 13 ft high',a:'All ages'}];
+ var cur=1,day=false,$=function(i){return document.getElementById(i)},hs=[].slice.call(document.querySelectorAll('.bh-h')),sec=document.querySelector('.bhs');
+ function show(){var h=H[cur];$('bhK').textContent=h.k;$('bhN').textContent=h.n;$('bhP').textContent='$'+(day?h.d:h.p);$('bhT').textContent=day?'full day, 8 am to 8 pm':'for 4 hours';$('bhS').textContent=h.s;$('bhR').textContent=h.r;$('bhA').textContent=h.a;
+  var g=$('bhGo');g.dataset.size=cur;g.innerHTML='Dress the '+h.n.split(' ')[0]+' with balloons <i>→</i>';
+  hs.forEach(function(e,i){e.classList.toggle('on',i===cur);e.setAttribute('aria-pressed',i===cur)});
+  var c=document.querySelector('.bh-card');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');}
+ hs.forEach(function(e,i){function pick(){cur=i;sec.classList.add('picked');show();}e.addEventListener('click',pick);e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick();}});});
+ [].forEach.call(document.querySelectorAll('.bh-time button'),function(b){b.addEventListener('click',function(){day=b.dataset.t==='day';[].forEach.call(document.querySelectorAll('.bh-time button'),function(o){o.setAttribute('aria-pressed',o===b)});show();var bc=document.getElementById('bch');if(bc&&bc.checked!==day){bc.checked=day;bc.dispatchEvent(new Event('input',{bubbles:true}));}});});
+ show();
+})();
+</script>
 
 <section class="minis" id="walls" aria-label="Backdrops and party rentals"><div class="wrap">
  <div class="mtxt"><div class="eyebrow">Backdrops &amp; party rentals</div><h2>You bring the vision. <em>We bring the statement pieces.</em></h2><p class="lead">Wooden arch backdrops from $50, plus champagne, shelf and candy walls at $150 each. Add the Peacock Chair, designed for the guest of honor, for $50.</p><a class="btn blue" href="#book">Ask about a wall <i>→</i></a></div>
@@ -507,7 +606,15 @@ footer{background:var(--navy);color:#fff;padding:clamp(54px,7vw,100px) 0 calc(30
   </div>
 </section>
 
-<section class="faq" id="faq"> <div class="wrap"> <div class="side"><div class="eyebrow">Before you ask</div><h2>Good <em>questions.</em></h2><p class="lead">Anything else, message Kayla on Instagram at <a class="handle" href="https://ig.me/m/bounceandboujee.ny" target="_blank" rel="noopener">@bounceandboujee.ny</a>.</p></div> <div class="qs"> <details open><summary>Are you insured?</summary><p>Yes, we are insured and ready to party!</p></details> <details><summary>What are the bounce house rules?</summary><p>No shoes, food, drinks, face paint, pets or sharp items, and no climbing the walls. Please skip confetti, glitter, sand, slime, silly string, colored powder, markers, paint and bubbles. An adult supervises at all times.</p></details> <details><summary>What surfaces can you set up on?</summary><p>Grass, concrete, artificial turf, pavers, asphalt and indoors. On grass we need room for 18 inch stakes, away from water lines, electric lines and sprinkler heads. We cannot set up on rocks, gravel, dirt, mud, slopes or uneven ground.</p></details> <details><summary>Do I need to provide power?</summary><p>Yes. We need an outlet within 100 feet of the bounce house. We bring the lead cords.</p></details> <details><summary>How do deposits and cancellations work?</summary><p>A $50 non-refundable deposit secures your rental, and the rest is due one week before your event. Cancel at least 7 days ahead and we can move your deposit to a future date if it is available.</p></details> <details><summary>What if it rains or snows?</summary><p>We need less than a 30% chance of precipitation for 3 hours before and after your event. We check the radar and contact you 48 hours ahead if we need to cancel. If there is an indoor option we are happy to move inside, or we move your deposit to a new date.</p></details> <details><summary>Where do you deliver?</summary><p>We deliver free within 15 miles of Queensbury, NY. Beyond that it is $25 to $75 round trip, depending on distance. Tell us your event location and we will give you the exact amount.</p></details> <details><summary>Are the units cleaned?</summary><p>Every unit is cleaned and sanitized after each use.</p></details> <details><summary>Do you supervise the bounce house?</summary><p>Parents supervise, except at weddings. For weddings, a Boujee Attendant supervises for an additional fee.</p></details> </div> </div> </section>
+<section class="qa" id="faq"><div class="wrap">
+ <div class="qa-top"><div><div class="eyebrow">Before you ask</div><h2>Quick <em>answers.</em></h2></div><p class="lead">The short answer is right on each card. Tap a card for the details.</p></div>
+ <div class="qa-grid"><details class="qc"><summary><span class="ic" aria-hidden="true">🛡️</span><span class="q">Are you insured?</span><b class="a">Yes, fully insured.</b><span class="pl" aria-hidden="true">+</span></summary><p>We are insured and ready to party!</p></details><details class="qc"><summary><span class="ic" aria-hidden="true">🔌</span><span class="q">Do I need power?</span><b class="a">One outlet within 100 ft.</b><span class="pl" aria-hidden="true">+</span></summary><p>The blower needs a normal outlet within 100 feet of the bounce house. We bring the lead cords.</p></details><details class="qc"><summary><span class="ic" aria-hidden="true">📅</span><span class="q">How do I hold my date?</span><b class="a">$50 deposit.</b><span class="pl" aria-hidden="true">+</span></summary><p>The $50 deposit is non-refundable and secures your rental. The rest is due one week before. Cancel at least 7 days ahead and we move your deposit to a future date if one is free.</p></details><details class="qc"><summary><span class="ic" aria-hidden="true">🌦️</span><span class="q">What if it rains?</span><b class="a">We watch the radar for you.</b><span class="pl" aria-hidden="true">+</span></summary><p>We need less than a 30% chance of rain or snow for 3 hours before and after your party. We contact you 48 hours ahead if we have to cancel, then move inside if you have space, or move your deposit to a new date.</p></details><details class="qc"><summary><span class="ic" aria-hidden="true">🚚</span><span class="q">Where do you deliver?</span><b class="a">Free within 15 miles.</b><span class="pl" aria-hidden="true">+</span></summary><p>Free within 15 miles of Queensbury, NY. Then $25 (15 to 20 miles), $50 (20 to 30) or $75 (30 to 40), round trip. Send your address for the exact fee.</p></details><details class="qc"><summary><span class="ic" aria-hidden="true">🧼</span><span class="q">Is it clean?</span><b class="a">Sanitized after every use.</b><span class="pl" aria-hidden="true">+</span></summary><p>Every unit is cleaned and sanitized after each party.</p></details><details class="qc"><summary><span class="ic" aria-hidden="true">👀</span><span class="q">Who watches the kids?</span><b class="a">A grown-up, always.</b><span class="pl" aria-hidden="true">+</span></summary><p>Parents supervise at all times. For weddings, a Boujee Attendant supervises for an additional fee.</p></details><details class="qc"><summary><span class="ic" aria-hidden="true">🧹</span><span class="q">How do I get ready?</span><b class="a">Just a clear, flat spot.</b><span class="pl" aria-hidden="true">+</span></summary><p>Pick flat ground with the space your bounce house needs. Clear any debris, including pet waste, and point out sprinkler heads, invisible fences and underground lines.</p></details></div>
+ <div class="qa-row">
+  <div class="qa-box"><h3>The bounce rules</h3><ul class="chips2"><li><span aria-hidden="true">👟</span>No shoes</li><li><span aria-hidden="true">🍕</span>No food or drinks</li><li><span aria-hidden="true">🎨</span>No face paint</li><li><span aria-hidden="true">🐶</span>No pets</li><li><span aria-hidden="true">🧗</span>No climbing walls</li><li><span aria-hidden="true">✂️</span>No sharp items</li><li><span aria-hidden="true">✨</span>No confetti, glitter, slime or bubbles</li><li><span aria-hidden="true">👀</span>A grown-up watching</li></ul></div>
+  <div class="qa-box"><h3>Where can it go?</h3><p class="yn"><b class="y">✓ Yes</b></p><ul class="chips2 ok"><li>Grass</li><li>Concrete</li><li>Artificial turf</li><li>Pavers</li><li>Asphalt</li><li>Indoors</li></ul><p class="yn"><b class="n">✕ No</b></p><ul class="chips2 no"><li>Rocks</li><li>Gravel</li><li>Dirt or mud</li><li>Slopes</li><li>Uneven ground</li></ul><p class="tiny">On grass we use 18 inch stakes, so keep clear of water lines, electric lines and sprinklers.</p></div>
+ </div>
+ <p class="qa-end">Still wondering? <a href="https://ig.me/m/bounceandboujee.ny" target="_blank" rel="noopener">Message Kayla on Instagram →</a></p>
+</div></section>
 
 <section class="end"> <div class="wrap"> <div class="eyebrow">Summer weekends go first</div> <h2 style="margin-top:20px">Let's make it <em>boujee.</em></h2> <div class="row"><p>Pick your bounce house, see the price, and send your request to Kayla in a minute.</p><div class="ctas"><a class="btn" href="#build">Build your party <i>→</i></a><a class="btn ghost" href="https://ig.me/m/bounceandboujee.ny" target="_blank" rel="noopener">Message Kayla</a></div></div> </div> </section>
 </main>
@@ -891,7 +998,7 @@ html[lang=es] .eyebrow[data-es]{letter-spacing:.14em}
  if(!RM)setInterval(()=>phones.forEach(p=>{const v=p.querySelector('video');if(!v||v.paused)return;const s=document.createElement('i');s.className='sparkle';const d=p.querySelector('.dev').getBoundingClientRect(),pr=p.getBoundingClientRect();s.style.left=(d.left-pr.left+Math.random()*d.width)+'px';s.style.top=(d.top-pr.top+d.height*(.2+Math.random()*.6))+'px';s.style.setProperty('--dx',((Math.random()-.5)*120)+'px');s.style.setProperty('--dy',(-40-Math.random()*90)+'px');p.appendChild(s);setTimeout(()=>s.remove(),1700)}),420);
 })();
 </script>
-<script defer src="assets/art.js?v=bb2"></script>
-<script type="module" src="assets/app3d.js?v=bb2"></script>
+<script defer src="assets/art.js?v=bb3"></script>
+<script type="module" src="assets/app3d.js?v=bb3"></script>
 </body>
 </html>

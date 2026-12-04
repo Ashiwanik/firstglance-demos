@@ -113,7 +113,7 @@ const UP = new THREE.Vector3(0, 1, 0);
 function hero(canvas) {
   const {r, s, c} = stage(canvas, {fov: 28, cam: [0, 1.7, 13.5], look: [0, -.1, 0], exposure: .95, key: 1.7, hemi: .5});
   const R = rng(7), g = new THREE.Group(); s.add(g);
-  const PAL = ['#f1e7db', '#c9ad8f', '#5f4a3d', '#eadbc8', '#f4ead6', '#ffffff', '#d6bb9e', '#f1e7db', '#f4ead6', '#d8c4ad'];
+  const PAL = ['#fffaf3', '#f6dcd6', '#e6efe2', '#dfeaf5', '#f3e6d6', '#ffffff', '#efe3f1', '#fbeccc', '#e9dccb', '#f9e1e6'];
   const N = innerWidth < 700 ? 19 : 24, B = [];
   for (let i = 0; i < N; i++) { const rad = i < 4 ? 1.05 + R() * .2 : i < 14 ? .72 + R() * .22 : .42 + R() * .16; const v = new THREE.Vector3(R() - .5, R() - .5, R() - .5).normalize().multiplyScalar(R() * 2.2); B.push({r: rad, home: v}); }
   for (let k = 0; k < 260; k++) for (let i = 0; i < N; i++) {              // relax into a packed cluster
@@ -124,7 +124,7 @@ function hero(canvas) {
   const chromeIdx = new Set([5, 9, 15, 20]);
   B.forEach((b, i) => {
     const isC = chromeIdx.has(i); b.col = isC ? null : PAL[(i * 5 + (i % 3)) % PAL.length];
-    b.mesh = new THREE.Mesh(balloonGeo(), isC ? chrome(i % 2 ? '#f6cf7a' : '#e9c27a') : latex(b.col));
+    b.mesh = new THREE.Mesh(balloonGeo(), isC ? chrome(i % 2 ? '#f3dfb4' : '#e9d3c0') : latex(b.col));
     const dir = b.home.clone().normalize(); dir.y += .55; dir.normalize(); b.q = new THREE.Quaternion().setFromUnitVectors(UP, dir);
     b.mesh.quaternion.copy(b.q); b.yk = 1.1; b.p = b.home.clone(); b.v = new THREE.Vector3(); b.sq = 0; b.state = 'live'; b.t = 0; b.ph = R() * 6.28; b.sc = 1;
     g.add(b.mesh);
