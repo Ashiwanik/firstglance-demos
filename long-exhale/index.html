@@ -110,6 +110,62 @@ footer .word{-webkit-text-stroke-color:rgba(255,138,92,.6)}
 .le-rip{border-color:var(--sea)}
 @media(prefers-color-scheme:dark){}
 </style>
+<style id="le-detail">
+/* detail pass */
+.hero{background:linear-gradient(172deg,#ffe0cb 0%,#fdeee0 34%,#eaf2ea 68%,var(--salt) 100%)}
+.nav .rp{display:none}
+::selection{background:var(--apri-l);color:var(--ink)}
+:focus-visible{outline-color:var(--apri-d)}
+section[id],header[id]{scroll-margin-top:72px}
+.logo .o{transform-box:fill-box;transform-origin:center;animation:leLogo 10s var(--breath) infinite}
+@keyframes leLogo{0%,100%{transform:scale(.82)}40%{transform:scale(1.08)}}
+/* fears */
+.ph-f{border-radius:12px;box-shadow:0 40px 70px -46px rgba(13,59,60,.55)}
+.ph-f img{transition:transform 2.4s var(--breath)}.ph:hover .ph-f img{transform:scale(1.03)}
+.ph-cap{display:flex;gap:10px;align-items:baseline}.ph-cap::before{content:"";width:16px;height:1px;background:var(--apri-d);flex:none;transform:translateY(-4px)}
+.fl li{transition:background .6s var(--breath),padding .6s var(--breath);border-radius:2px}
+@media(pointer:fine){.fl li:hover{background:linear-gradient(90deg,rgba(255,250,242,.6),rgba(255,250,242,0) 80%);padding-left:14px}}
+.fl li b{transition:color .4s}.fl li:hover b{color:var(--apri-d)}
+/* rooms */
+.frame .fp,.frame img{border-radius:10px}
+/* poses and sequences */
+.seq li svg{background:linear-gradient(180deg,var(--paper),#fff1e6);border-radius:10px;border-color:rgba(207,79,38,.18);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+@media(pointer:fine){.seq li:hover svg{transform:translateY(-4px);box-shadow:0 18px 30px -22px rgba(207,79,38,.6)}}
+/* body map */
+#body .out{fill:rgba(255,250,242,.9)}
+#body{filter:drop-shadow(0 26px 30px rgba(207,79,38,.18))}
+#body .hs[aria-pressed=true] circle.p{stroke:var(--apri);stroke-opacity:.95;stroke-width:2}
+/* prices */
+@media(pointer:fine){.pk3 article:not(.mid){transition:transform .7s var(--ease),background .4s}.pk3 article:not(.mid):hover{transform:translateY(-6px)}}
+.pk3 .price{position:relative}
+.pk3 .mid .price::after{content:"";position:absolute;left:0;bottom:-6px;width:56px;height:2px;border-radius:2px;background:var(--apri)}
+.fine b{color:var(--apri-d)}
+/* reviews */
+.revs{align-items:center}
+.revs blockquote{position:relative}
+.revs blockquote::before{content:"\201C";position:absolute;left:-.04em;top:.18em;font:italic 400 4.6em/0 var(--d);color:var(--apri);opacity:.16;pointer-events:none;z-index:-1}
+.revs>div:first-child{align-self:center}
+.le-stars{display:flex;gap:6px;margin:-6px 0 20px}
+.le-stars i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--apri-d);position:relative;overflow:hidden}
+.le-stars i b{position:absolute;inset:0;background:var(--apri);transform-origin:0 50%}
+.revs cite::before{content:"";display:inline-block;width:18px;height:1px;background:var(--apri-d);margin-right:10px;vertical-align:middle}
+/* booking */
+.bk .assure li{position:relative;padding-left:36px}
+.assure li::before{content:"";position:absolute;left:0;top:20px;width:20px;height:20px;border-radius:50%;background:var(--apri-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.4l2.2 2.1 4.8-5' fill='none' stroke='%23cf4f26' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+.flow{border-radius:14px;border-color:rgba(13,59,60,.12)}
+@media(max-width:700px){.prog{gap:6px}.prog li{letter-spacing:.04em;font-size:9px;white-space:nowrap}}
+/* faq */
+details{transition:background .6s var(--breath)}
+details[open]{background:linear-gradient(90deg,rgba(255,138,92,.09),rgba(255,138,92,0) 70%)}
+details[open] summary{color:var(--apri-d)}
+details[open] summary::after{background:linear-gradient(var(--apri-d),var(--apri-d)) 50% 50%/13px 1.5px no-repeat,linear-gradient(var(--apri-d),var(--apri-d)) 50% 50%/1.5px 13px no-repeat}
+summary{padding-left:4px}
+/* footer */
+footer .copy{transition:border-color .3s,color .3s}footer .copy:hover{border-color:var(--apri);color:var(--apri)}
+footer h3{color:var(--apri)}
+.le-cairn{border-top:1px solid var(--dline);margin-top:40px;padding-top:34px}
+@media(prefers-reduced-motion:reduce){.logo .o{animation:none}}
+</style>
 </head>
 <body>
 <title>Long Exhale</title>
@@ -1139,6 +1195,10 @@ if(word&&!RM){word.classList.add('le-breathe');let inb=true;const step=()=>{word
 /* 10. tab title */
 const T0=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'Breathe out… \u{1F30A}':T0});
 })();
+</script>
+<script id="le-detail-js">
+(function(){const sc=document.querySelector('.revs .score');if(sc){const v=4.9,w=document.createElement('div');w.className='le-stars';w.setAttribute('aria-hidden','true');
+ for(let i=0;i<5;i++){const f=Math.max(0,Math.min(1,v-i));w.insertAdjacentHTML('beforeend',`<i><b style="transform:scaleX(${f})"></b></i>`)}sc.after(w)}})();
 </script>
 </body>
 </html>
