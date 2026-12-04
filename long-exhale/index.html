@@ -72,6 +72,44 @@ h2.le-on em,.fcta.le-on em{text-decoration-color:color-mix(in srgb,var(--apri) 7
 @media(max-width:700px){.le-chip{font-size:12px;gap:8px;margin-top:16px}.le-gull{display:none}.le-cairn svg{width:120px;height:150px}}
 @media(prefers-reduced-motion:reduce){.le-intro{display:none}.le-gull{display:none}.word.le-breathe{transition:none}}
 </style>
+<style id="le-color">
+/* colour pass: sunrise on the sea. Warm sand ground, sea-glass bands, deep sea-teal ink, coral sunrise accent */
+:root{--salt:#f7efe3;--salt2:#e2f0ea;--paper:#fffaf2;--ink:#0d3b3c;--ink2:#2c5754;--mut:#56706b;--line:rgba(13,59,60,.14);--line2:rgba(13,59,60,.28);
+--apri:#ff8a5c;--apri-d:#cf4f26;--apri-l:#ffc6a6;--sea:#16706a;--glass:#d6ece5;--peach:#ffe4d2;--dusk2:#0a2b2f}
+html,body,body::before{background:var(--salt)}
+.nav{background:rgba(247,239,227,.88)}.nav.top{background:rgba(247,239,227,0)}
+.mbar{background:rgba(247,239,227,.94)}
+/* hero: sunrise over sea glass */
+.hero{background:linear-gradient(172deg,#ffe0cb 0%,#fdeee0 34%,#eef3ea 62%,#d3ebe3 100%)}
+.hero::before{background:radial-gradient(48% 44% at 52% 50%,rgba(255,170,130,.55),rgba(214,236,229,.35) 58%,transparent 75%)!important}
+.hero h1 em,.hero .eyebrow{color:var(--apri-d)}
+/* film knockout ground follows the warm page */
+.film .knock2{background:radial-gradient(80% 72% at 50% 56%,#fff6ec,#f6e8d8 66%,#ecdcc7)}
+/* bands */
+.fears{background:linear-gradient(180deg,var(--salt),var(--glass) 18%,var(--glass) 82%,var(--salt))}
+.rooms{background:var(--salt)}
+.frame .fp{background:var(--glass)}
+.build{background:linear-gradient(180deg,var(--salt),#d8eee6 22%,#cde8df 78%,var(--salt))}
+.feel{background:linear-gradient(180deg,var(--salt),var(--peach) 20%,var(--peach) 80%,var(--salt))}
+.pack{background:var(--salt)}
+.pk3 .mid{background:linear-gradient(160deg,#0f4a49,#0a2f33);box-shadow:0 40px 80px -30px rgba(13,59,60,.55)}
+.pk3 article:not(.mid):hover{background:rgba(255,250,242,.85)}
+section.sec[aria-label="Reviews"]{background:linear-gradient(180deg,var(--salt),var(--glass) 25%,var(--glass) 75%,var(--salt))}
+.book{background:linear-gradient(180deg,var(--salt),var(--peach))}
+#faq{background:var(--salt)}
+.ocard input:checked+span{background:var(--paper)}
+/* buttons: coral sunrise */
+.btn.hot{background:var(--ink);color:#fff}
+.btn.hot::before,.btn.hot i{color:var(--apri)}
+footer{background:radial-gradient(120% 60% at 50% 0%,rgba(255,138,92,.22),transparent 60%),var(--dusk2)}
+footer .word{-webkit-text-stroke-color:rgba(255,138,92,.6)}
+.word.le-breathe.ex{-webkit-text-stroke-color:rgba(255,170,130,.95)}
+/* artistic layer recoloured */
+.le-intro{background:linear-gradient(172deg,#ffe0cb,#fdeee0 45%,#d3ebe3)}
+.le-chip{background:rgba(255,250,242,.8)}
+.le-rip{border-color:var(--sea)}
+@media(prefers-color-scheme:dark){}
+</style>
 </head>
 <body>
 <title>Long Exhale</title>
@@ -79,7 +117,7 @@ h2.le-on em,.fcta.le-on em{text-decoration-color:color-mix(in srgb,var(--apri) 7
 <link rel="icon" type="image/svg+xml" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15.5' fill='%2311312f'/%3E%3Ccircle cx='16' cy='16' r='11.2' fill='none' stroke='%23edf0ec' stroke-opacity='.35' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f3a774'/%3E%3Ccircle cx='13.6' cy='13.4' r='2' fill='%23fff' fill-opacity='.55'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="description" content="Calm, alignment-first private and small-group yoga with Mara Quinn in Brighton &amp; Hove, Lewes, Worthing and online. No flexibility needed. First 1:1 session £65.">
-<meta name="theme-color" content="#edf0ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#ffe0cb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#07141a" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
