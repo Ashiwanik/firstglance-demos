@@ -187,7 +187,8 @@ footer h3{color:var(--apri)}
 .hero .le-gull path{stroke:#f6eee3}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,rgba(22,63,61,0),var(--salt));pointer-events:none;z-index:-1}
 /* nav sits on the dark hero until you scroll */
-.nav.top:not(.dark){color:#f6eee3}
+.nav.top:not(.dark){color:#f6eee3;background:#082629!important;border-color:transparent}
+html:has(.nav.top:not(.dark)) body::before{background:#082629}
 .nav.top:not(.dark) .btn.hot{background:#ff8a5c;border-color:#ff8a5c;color:#0a2b2f}
 .nav.top:not(.dark) .snd{border-color:rgba(244,236,225,.25);color:#f6eee3}
 .nav.top:not(.dark) .snd[aria-pressed=true] .eq i{background:#ff9a70}
