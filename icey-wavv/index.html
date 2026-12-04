@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ICEY · Deep, Progressive &amp; Melodic House DJ · Bengaluru</title>
 <meta name="description" content="ICEY is a Bengaluru DJ moving between deep house, progressive house and melodic house and techno. Watch full sets, see recent floors and book a date.">
-<meta name="robots" content="noindex"><!-- ic-v2 -->
+<meta name="robots" content="noindex"><!-- ic-v2 --><!-- ic-v3 -->
 <meta name="theme-color" content="#050506">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -294,22 +294,22 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;overflow:hidden}
 .needle.on .now{color:var(--lime)}
 #needle[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
 /* light show */
-.show{position:relative;height:300vh;background:var(--violet)}
-.show .bs{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(60% 50% at 50% 30%,#2a1240,#160C21 55%,#050506)}
-.show .stage3d{position:absolute;inset:0}
-.show canvas{opacity:0}
-.show .stage3d.live canvas{opacity:1}
-.show .stxt{position:absolute;left:0;right:0;top:calc(80px + 6vh);z-index:2;pointer-events:none}
-.show h2{font-size:clamp(3rem,7vw,7rem);margin:18px 0 30px}
+.lshow{position:relative;height:300vh;background:var(--violet)}
+.lshow .bs{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(60% 50% at 50% 30%,#2a1240,#160C21 55%,#050506)}
+.lshow .stage3d{position:absolute;inset:0}
+.lshow canvas{opacity:0}
+.lshow .stage3d.live canvas{opacity:1}
+.lshow .stxt{position:absolute;left:0;right:0;top:calc(80px + 6vh);z-index:2;pointer-events:none}
+.lshow h2{font-size:clamp(3rem,7vw,7rem);margin:18px 0 30px}
 .ssteps{display:grid;gap:10px;max-width:420px}
 .ssteps div{border-left:2px solid var(--line2);padding:6px 0 6px 18px;opacity:.35;transition:opacity .6s,border-color .6s}
 .ssteps div.on{opacity:1;border-color:var(--lime)}
 .ssteps small{font:500 11px var(--m);letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
 .ssteps b{display:block;font:400 26px/1.05 var(--d);text-transform:uppercase;margin:4px 0}
 .ssteps p{font-size:14px;color:var(--mut)}
-.show .src{position:absolute;right:max(22px,4vw);bottom:28px;z-index:2;font:500 11px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.show .src b{color:var(--lime);margin-left:6px;font-weight:500}
-@media (max-width:760px){.show{height:auto}.show .bs{position:relative;height:auto;min-height:100vh}.show .stxt{position:relative;top:0;padding:110px 0 120px;background:linear-gradient(rgba(5,5,6,.65),rgba(5,5,6,.2))}.ssteps div{opacity:1}}
+.lshow .src{position:absolute;right:max(22px,4vw);bottom:28px;z-index:2;font:500 11px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.lshow .src b{color:var(--lime);margin-left:6px;font-weight:500}
+@media (max-width:760px){.lshow{height:auto}.lshow .bs{position:relative;height:auto;min-height:100vh}.lshow .stxt{position:relative;top:0;padding:110px 0 120px;background:linear-gradient(rgba(5,5,6,.65),rgba(5,5,6,.2))}.ssteps div{opacity:1}}
 /* rules / set card */
 .rgrid{display:grid;gap:50px}
 @media (min-width:1000px){.rgrid{grid-template-columns:1fr 1fr;align-items:start}}
@@ -368,6 +368,115 @@ h2 em.in{animation:icNeon 1.1s steps(1) 1 both}
 @keyframes icRoll{to{background-position:0 0,0 0,0 0,104px 0}}
 @media (max-width:760px){.ball{right:10px;top:66px;transform:translateY(-220px) scale(.78);transform-origin:top right}.ball.show{transform:scale(.78)}}
 @media (prefers-reduced-motion:reduce){.ball span,h2 em.in{animation:none}.ic-spot{display:none}}
+
+/* ===== ic-v3: music + interactive redesign ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nav .nr{display:flex;align-items:center;gap:10px}
+.bpm{display:none;font:500 11px var(--m);letter-spacing:.14em;color:var(--mut2);min-width:74px;text-align:right}
+.bpm b{color:var(--ink);font-weight:500}
+.bpm.on b{color:var(--lime)}
+@media (min-width:1100px){.bpm{display:inline}}
+.sndb{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid var(--line2);background:transparent;color:var(--ink);font:500 11px var(--m);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:border-color .3s,color .3s}
+.sndb:hover{border-color:var(--lime)}
+.sndb[aria-pressed=true]{border-color:var(--lime);color:var(--lime)}
+.eqi{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.eqi i{width:2.5px;height:3px;background:currentColor;transition:height .2s}
+.sndb[aria-pressed=true] .eqi i,.eqi.on i{animation:icEq .9s ease-in-out infinite}
+.eqi i:nth-child(2){animation-delay:.2s!important}.eqi i:nth-child(3){animation-delay:.4s!important}.eqi i:nth-child(4){animation-delay:.1s!important}
+@media (max-width:560px){#sndL{display:none}.sndb{padding:0 12px}.nav .btn{padding:0 12px;font-size:11px}}
+.shint{position:absolute;right:max(22px,4vw);top:74px;font:500 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--bg);background:var(--lime);padding:8px 12px;pointer-events:none;opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .4s}
+.shint::before{content:"";position:absolute;right:42px;top:-5px;width:10px;height:10px;background:var(--lime);transform:rotate(45deg)}
+.shint.show{opacity:1;transform:none;animation:icNudge 2.4s ease-in-out infinite}
+@keyframes icNudge{50%{transform:translateY(3px)}}
+/* hero v3 */
+.htop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.coord{color:var(--mut2);font-size:11px}
+.eqword{position:relative;margin:18px 0 22px;height:clamp(180px,30vw,400px);cursor:crosshair}
+.eqword canvas{position:absolute;inset:0;width:100%;height:100%}
+.eqhint{position:absolute;right:0;bottom:-6px;font-size:10px;color:var(--mut2);opacity:.8}
+.sig kbd,.kb kbd{font:500 11px var(--m);border:1px solid var(--line2);border-bottom-width:3px;padding:6px 9px;color:var(--lime);background:var(--bg2)}
+@media (max-width:700px){.sig.kb{display:none}}
+/* crate */
+.crate{background:radial-gradient(60% 60% at 20% 30%,rgba(42,18,64,.45),transparent 70%),var(--bg)}
+.chead{display:grid;gap:26px;margin-bottom:70px}
+@media (min-width:900px){.chead{grid-template-columns:1.2fr 1fr;align-items:end}}
+.sleeves{display:grid;gap:70px 36px}
+@media (min-width:900px){.sleeves{grid-template-columns:repeat(3,1fr)}}
+.sleeve{position:relative;display:block;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;padding:0;perspective:900px}
+.sleeve .cover{position:relative;z-index:2;display:block;aspect-ratio:1;overflow:hidden;background:var(--bg3);box-shadow:0 30px 60px -28px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.06);transition:transform .7s var(--ease)}
+.sleeve .cover img{width:100%;height:100%;object-fit:cover;filter:saturate(.95) brightness(.85);transition:filter .5s}
+.sleeve .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 35%),repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 2px,transparent 2px 5px);pointer-events:none}
+.sleeve .disc{position:absolute;z-index:1;top:3%;left:3%;width:94%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--lime) 0 17%,#0b0b0d 17.5% 18.5%,transparent 19%),repeating-radial-gradient(circle,#121214 0 2px,#1c1c20 2px 3px);box-shadow:0 18px 40px -16px rgba(0,0,0,.9);display:grid;place-items:center;align-content:center;transition:transform .9s var(--ease)}
+.sleeve .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 10%,rgba(255,255,255,.13) 14%,transparent 20% 60%,rgba(255,255,255,.09) 64%,transparent 70%)}
+.sleeve .disc i{font:400 clamp(14px,1.6vw,20px)/1 var(--d);font-style:normal;color:var(--bg);letter-spacing:.12em;z-index:1}
+.sleeve .disc small{font:600 7px var(--m);letter-spacing:.2em;color:var(--bg);z-index:1;margin-top:3px}
+.sleeve:hover .disc,.sleeve:focus-visible .disc{transform:translateX(44%) rotate(200deg)}
+.sleeve:hover .cover,.sleeve:focus-visible .cover{transform:translateX(-6%) rotate(-2deg)}
+.sleeve:hover .cover img{filter:saturate(1.1) brightness(.95)}
+.stk{position:absolute;right:12px;top:12px;z-index:2;font:500 11px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--bg);background:var(--lime);border-radius:50%;width:64px;height:64px;display:grid;place-items:center;text-align:center;transform:rotate(12deg);box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.stk.s2{background:#F4F0E4}.stk.s3{background:#9d6bff;color:#fff;font-size:9px}
+.sleeve .meta{display:block;margin-top:22px}
+.sleeve .meta .mono{color:var(--lime);font-size:11px}
+.sleeve .meta b{display:block;font:400 clamp(1.8rem,2.6vw,2.6rem)/1 var(--d);text-transform:uppercase;margin:8px 0 6px}
+.sleeve .meta small{color:var(--mut);font-size:14px}
+.sleeve .pl{display:inline-block;margin-top:14px;font:500 11px var(--m);letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--lime);padding-bottom:4px;transition:color .3s}
+.sleeve:hover .pl{color:var(--lime)}
+/* arc play */
+.arcplay{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:18px}
+#arcPlay[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+.layers{display:flex;flex-wrap:wrap;gap:6px}
+.layers span{font:500 10px var(--m);letter-spacing:.14em;text-transform:uppercase;padding:7px 9px;border:1px solid var(--line);color:var(--mut2);transition:all .25s}
+.layers span.on{border-color:var(--lime);color:var(--bg);background:var(--lime);box-shadow:0 0 14px rgba(214,255,63,.35)}
+/* map */
+.mapgrid{display:grid;gap:30px}
+@media (min-width:1000px){.mapgrid{grid-template-columns:1.15fr .85fr;align-items:start}}
+.map{position:relative;border:1px solid var(--line2);overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.city{fill:rgba(244,240,228,.025);stroke:rgba(244,240,228,.18);stroke-width:1.2;stroke-dasharray:4 5}
+.ring{fill:none;stroke:rgba(214,255,63,.22);stroke-width:2}
+.road{fill:none;stroke:rgba(244,240,228,.1);stroke-width:1.4}
+.lake{fill:rgba(157,107,255,.25)}
+.area{font:500 10px var(--m);letter-spacing:.3em;fill:rgba(244,240,228,.25)}
+.pin{cursor:pointer}
+.pin circle.c{fill:var(--lime);stroke:#050506;stroke-width:2}
+.pin circle.p{fill:none;stroke:var(--lime);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:icPin 2.2s ease-out infinite}
+.pin text{font:500 10px var(--m);letter-spacing:.12em;fill:var(--ink);text-transform:uppercase}
+.pin.on circle.c{fill:#fff}
+.pin.on text{fill:var(--lime)}
+@keyframes icPin{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.mcard{position:absolute;left:16px;bottom:16px;max-width:300px;background:rgba(5,5,6,.92);border:1px solid var(--lime);padding:16px 18px;backdrop-filter:blur(8px)}
+.mcard .mono{color:var(--lime);font-size:10px}
+.mcard b{display:block;font:400 26px/1.05 var(--d);text-transform:uppercase;margin:6px 0 4px}
+.mcard small{color:var(--mut);font-size:13px}
+.mcb{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mcb button{border:1px solid var(--line2);background:none;color:var(--ink);font:500 10px var(--m);letter-spacing:.14em;text-transform:uppercase;padding:8px 10px;cursor:pointer}
+.mcb button:hover{background:var(--lime);color:var(--bg);border-color:var(--lime)}
+.mnote{position:absolute;right:14px;top:12px;font-size:9px;color:var(--mut2)}
+@media (max-width:700px){.mcard{position:relative;left:auto;bottom:auto;max-width:none;border-width:1px 0 0}}
+.vlist{list-style:none;border-top:1px solid var(--line)}
+.vlist li{display:grid;grid-template-columns:38px 1fr auto;gap:4px 12px;align-items:center;padding:16px 8px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .3s}
+.vlist li:hover,.vlist li.on{background:rgba(214,255,63,.07)}
+.vlist .n{font:500 11px var(--m);color:var(--mut2)}
+.vlist b{font:400 clamp(1.2rem,1.7vw,1.6rem)/1.05 var(--d);text-transform:uppercase}
+.vlist small{display:block;font:400 13px var(--b);color:var(--mut)}
+.vlist .g{font:500 9px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--lime);text-align:right;max-width:120px}
+.vlist .nw{font:500 9px var(--m);background:var(--lime);color:var(--bg);padding:2px 5px;margin-left:8px;vertical-align:3px;letter-spacing:.12em}
+/* now playing */
+.np{position:fixed;left:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;background:rgba(10,9,13,.92);border:1px solid var(--lime);backdrop-filter:blur(10px);color:var(--lime);transform:translateY(calc(100% + 140px));visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s;transition:transform .5s var(--ease);max-width:min(340px,calc(100vw - 36px))}
+.np.show{transform:none;visibility:visible;transition:transform .5s var(--ease),visibility 0s}
+.npt b{display:block;font:500 11px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.npt small{font:500 10px var(--m);color:var(--mut);letter-spacing:.1em}
+.npbar{width:60px;height:2px;background:var(--line2);position:relative}
+.npbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--lime)}
+#npX{width:34px;height:34px;border:1px solid var(--line2);background:none;color:var(--ink);cursor:pointer;font-size:11px}
+#npX:hover{background:var(--lime);color:var(--bg)}
+@media (max-width:899px){.np{bottom:84px;left:12px}}
+/* cursor label */
+.ic-ring span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 9px var(--m);letter-spacing:.14em;color:var(--lime);opacity:0;transition:opacity .2s;white-space:nowrap}
+.ic-ring.lbl{width:72px;height:72px;margin:-36px 0 0 -36px;background:rgba(5,5,6,.6);mix-blend-mode:normal;border-color:var(--lime)}
+.ic-ring.lbl span{opacity:1}
+/* scramble cursor */
+.scr{color:var(--lime)}
 </style>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 </head>
@@ -375,43 +484,44 @@ h2 em.in{animation:icNeon 1.1s steps(1) 1 both}
 <div class="ic-in" aria-hidden="true"><svg viewBox="0 0 640 220"><path d="M0 110 L120 110 L135 70 L150 150 L165 40 L180 180 L195 90 L210 120 L225 110 L415 110 L430 60 L445 160 L460 30 L475 190 L490 80 L505 130 L520 110 L640 110"/><text x="320" y="166" text-anchor="middle">ICEY</text></svg><small>Signal found · Bengaluru</small></div>
 <div class="wave" aria-hidden="true"><canvas id="wave" height="16"></canvas></div>
 <canvas class="ic-fx" id="fx" aria-hidden="true"></canvas>
-<div class="ic-ring" id="ring" aria-hidden="true"></div>
+<div class="ic-ring" id="ring" aria-hidden="true"><span id="ringL"></span></div>
 <div class="ic-spot" id="spot" aria-hidden="true"></div>
 <button type="button" class="ball" id="ball" aria-label="Mirror ball. Tap to throw light across the page."><i></i><span></span></button>
 
 <nav class="nav" id="nav" aria-label="Main"><div class="wrap">
  <a class="logo" href="#top" aria-label="ICEY, back to top"><b>·</b>ICEY</a>
  <ul><li><a href="#sets">Sets</a></li><li><a href="#deck">Decks</a></li><li><a href="#arc">The arc</a></li><li><a href="#live">Live</a></li><li><a href="#about">About</a></li><li><a href="#epk">EPK</a></li></ul>
- <a class="btn hot" href="#book">Book ICEY <i>↗</i></a>
+ <div class="nr"><span class="bpm" id="navBpm" aria-hidden="true"><b>---</b> BPM</span><button class="sndb" type="button" id="snd" aria-pressed="false" aria-label="Sound"><span class="eqi" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sndL">Sound</span></button><a class="btn hot" href="#book">Book ICEY <i>↗</i></a></div>
+ <p class="shint" id="shint" aria-hidden="true">Tap anywhere to start the groove</p>
 </div></nav>
 
 <header class="hero" id="top">
  <img class="poster" src="https://iceydj.in/assets/controller-shot.webp" alt="">
  <video id="hv" muted loop playsinline autoplay preload="metadata" poster="https://iceydj.in/assets/controller-shot.webp" aria-label="Sunrise set in Kodaikanal"><source src="https://iceydj.in/assets/kodai-hover-preview.mp4" type="video/mp4"></video>
  <div class="wrap">
-  <p class="eyebrow rv">Bengaluru · DJ / Artist</p>
-  <h1 class="big" id="big" aria-label="ICEY">ICEY<span aria-hidden="true">ICEY</span></h1>
+  <div class="htop rv"><p class="eyebrow">Bengaluru · DJ / Artist</p><p class="coord mono">12.97° N · 77.59° E · <span id="hTime">--:--</span></p></div>
+  <div class="eqword" id="eqword"><canvas id="eqw" aria-hidden="true"></canvas><h1 class="sr">ICEY</h1><span class="eqhint mono" aria-hidden="true">Move over the letters</span></div>
   <div class="hrow">
-   <p class="tag rv" style="--dl:.1s">Deep house. Progressive journeys. Melodic tension.</p>
-   <div class="hbtns rv" style="--dl:.18s"><button class="btn hot" type="button" data-yt="-9-3tMBFfWM">Play featured set <i>▶</i></button><a class="btn" href="#book">Book a date <i>→</i></a></div>
+   <p class="tag rv" style="--dl:.1s">Deep house. Progressive journeys.<br>Melodic tension.</p>
+   <div class="hbtns rv" style="--dl:.18s"><button class="btn hot" type="button" id="heroPlay"><span>Start the groove</span> <i>▶</i></button><button class="btn" type="button" data-yt="-9-3tMBFfWM">Watch 05:55 in Kodai <i>↗</i></button></div>
   </div>
   <div class="signal rv" style="--dl:.26s">
-   <div class="sig"><span class="dot"></span><span><b>Latest live · 29 Nov</b><small>JW Marriott Executive Apartments · Nox sundowner, opening set</small></span></div>
+   <div class="sig"><span class="dot"></span><span><b>Latest live · 29 Nov</b><small>JW Marriott Executive Apartments · Nox sundowner</small></span></div>
    <div class="sig"><span class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span><span><b>Latest release</b><small>Live at Pulse · Uncharted 017 · 57 min</small></span></div>
-   <div class="sig"><span><b id="blrT">Bengaluru</b><small id="blrS">Clubs · sundowners · private</small></span></div>
+   <div class="sig kb"><kbd>Space</kbd><span><b>Keyboard</b><small>Play or pause the groove</small></span></div>
   </div>
  </div>
 </header>
 
 <div class="marq" aria-hidden="true"><div><span>Deep house<i>✦</i>Progressive house<i>✦</i>Melodic house &amp; techno<i>✦</i>Indo house<i>✦</i>Afro house<i>✦</i></span><span>Deep house<i>✦</i>Progressive house<i>✦</i>Melodic house &amp; techno<i>✦</i>Indo house<i>✦</i>Afro house<i>✦</i></span></div></div>
 
-<section class="sec sets" id="sets"><div class="wrap">
- <div class="head"><div><p class="eyebrow rv">Selected sets</p><h2 class="rv" style="--dl:.06s">Two sides.<br><em>One sound.</em></h2></div>
- <p class="lead rv" style="--dl:.12s">From a live Bengaluru club floor to a Kodaikanal sunrise and deeper late-night territory. Full sets, start to finish, the way they were played.</p></div>
- <div class="setgrid">
-  <button class="set rv" type="button" data-yt="htuxYS1o3iI"><img src="https://iceydj.in/assets/uncharted-017-set-cover.jpg" alt="ICEY live at Pulse for Uncharted 017" loading="lazy"><span class="no">01 / 03</span><span class="in"><span class="mono">Latest live · Deep · Melodic · Progressive</span><h3>Live at Pulse<br>Uncharted 017</h3><span class="play"><i>▶</i>Watch full set · 57 min</span></span></button>
-  <button class="set rv" style="--dl:.08s" type="button" data-yt="-9-3tMBFfWM"><img src="https://iceydj.in/assets/kodai-cover.jpg" alt="05:55 AM in Kodai sunrise set" loading="lazy"><span class="no">02 / 03</span><span class="in"><span class="mono">Sunrise · deep &amp; melodic house</span><h3>05:55 AM<br>in Kodai</h3><span class="play"><i>▶</i>Watch here</span></span></button>
-  <button class="set rv" style="--dl:.16s" type="button" data-yt="IRUaIRMo6oM"><img src="https://iceydj.in/assets/time-to-recall-cover.jpg" alt="A Time to Recall, deep and melodic techno" loading="lazy"><span class="no">03 / 03</span><span class="in"><span class="mono">Deep &amp; melodic techno</span><h3>A Time<br>to Recall</h3><span class="play"><i>▶</i>Watch here</span></span></button>
+<section class="sec crate" id="sets"><div class="wrap">
+ <div class="chead"><div><p class="eyebrow rv">The crate</p><h2 class="rv" style="--dl:.06s">Pull a<br><em>record.</em></h2></div>
+ <p class="lead rv" style="--dl:.12s">Three sets, three moods. Hover to slide the record out of its sleeve, then press play to watch it start to finish.</p></div>
+ <div class="sleeves">
+  <button class="sleeve rv" type="button" data-yt="htuxYS1o3iI" aria-label="Play Live at Pulse, Uncharted 017"><span class="disc"><i>ICEY</i><small>SIDE A</small></span><span class="cover"><img src="https://iceydj.in/assets/uncharted-017-set-cover.jpg" alt="" loading="lazy"><span class="stk">57 min</span></span><span class="meta"><span class="mono">01 · Live at Pulse</span><b>Uncharted 017</b><small>Deep · melodic · progressive</small><span class="pl">▶ Play set</span></span></button>
+  <button class="sleeve rv" style="--dl:.08s" type="button" data-yt="-9-3tMBFfWM" aria-label="Play 05:55 AM in Kodai"><span class="disc"><i>ICEY</i><small>SUNRISE</small></span><span class="cover"><img src="https://iceydj.in/assets/kodai-cover.jpg" alt="" loading="lazy"><span class="stk s2">05:55</span></span><span class="meta"><span class="mono">02 · Kodaikanal</span><b>05:55 AM in Kodai</b><small>Sunrise · deep &amp; melodic house</small><span class="pl">▶ Play set</span></span></button>
+  <button class="sleeve rv" style="--dl:.16s" type="button" data-yt="IRUaIRMo6oM" aria-label="Play A Time to Recall"><span class="disc"><i>ICEY</i><small>SIDE B</small></span><span class="cover"><img src="https://iceydj.in/assets/time-to-recall-cover.jpg" alt="" loading="lazy"><span class="stk s3">late night</span></span><span class="meta"><span class="mono">03 · After hours</span><b>A Time to Recall</b><small>Deep &amp; melodic techno</small><span class="pl">▶ Play set</span></span></button>
  </div>
 </div></section>
 
@@ -431,8 +541,8 @@ h2 em.in{animation:icNeon 1.1s steps(1) 1 both}
 <section class="sec arc" id="arc"><div class="wrap arcgrid">
  <div>
   <p class="eyebrow rv">Control the arc</p>
-  <h2 class="rv" style="--dl:.06s">Patient builds.<br><em>No cheap drops.</em></h2>
-  <p class="lead rv" style="--dl:.12s;margin-top:22px">An ICEY set is a journey with a direction. Drag the curve to shape your night, from a warm opening to the peak and back down, and see where the sound goes.</p>
+  <h2 class="rv" style="--dl:.06s">Draw the night.<br><em>Hear it build.</em></h2>
+  <p class="lead rv" style="--dl:.12s;margin-top:22px">Patient builds, no cheap drops. Drag the curve to shape your night from a warm opening to the peak and back down, then press play and listen to where the sound goes.</p>
   <div class="arcpre rv" style="--dl:.18s" role="group" aria-label="Example nights">
    <button class="chip" type="button" data-pre="sundowner" aria-pressed="true">Sundowner</button><button class="chip" type="button" data-pre="club">Club night</button><button class="chip" type="button" data-pre="sunrise">Sunrise</button><button class="chip" type="button" data-pre="private">Private party</button>
   </div>
@@ -440,12 +550,13 @@ h2 em.in{animation:icNeon 1.1s steps(1) 1 both}
  <div class="arcbox rv" style="--dl:.1s">
   <canvas id="arcv" width="1200" height="675" role="img" aria-label="Energy curve of a set. Drag the points to reshape it."></canvas>
   <div class="arcread" aria-live="polite"><div><b id="aBpm">120</b><small>BPM at the peak</small></div><div><b id="aStyle">Melodic</b><small>Peak sound</small></div><div><b id="aLen">3 hrs</b><small>Suggested set</small></div></div>
-  <p class="arcnote">Drag the points, or tap a preset. Illustrative, to show how a set builds.</p>
+  <div class="arcplay"><button class="btn hot" type="button" id="arcPlay" aria-pressed="false"><span>Play this arc</span> <i>▶</i></button><div class="layers" id="layers" aria-label="Layers playing"><span data-l="kick">Kick</span><span data-l="hats">Hats</span><span data-l="clap">Clap</span><span data-l="bass">Bass</span><span data-l="pads">Pads</span><span data-l="arp">Arp</span></div></div>
+  <p class="arcnote">Drag the points while it plays and the groove follows: tempo, filters and layers. Made live in your browser, a sketch of how an ICEY set builds.</p>
  </div>
 </div></section>
 
 
-<section class="show" id="night" aria-label="How a night feels">
+<section class="lshow" id="night" aria-label="How a night feels">
  <div class="bs">
   <div class="stage3d"><canvas id="show3d" role="img" aria-label="An animated room: warm violet light at golden hour, one soft spotlight as the set builds, lime beams swinging over a crowd at the peak."></canvas></div>
   <div class="stxt"><div class="wrap">
@@ -461,17 +572,25 @@ h2 em.in{animation:icNeon 1.1s steps(1) 1 both}
  </div>
 </section>
 <section class="sec live" id="live"><div class="wrap">
- <div class="head"><div><p class="eyebrow rv">Recent floors</p><h2 class="rv" style="--dl:.06s">Live<br><em>history.</em></h2></div>
- <p class="lead rv" style="--dl:.12s">Selected performances and recurring venue appearances across Bengaluru, with video where it exists.</p></div>
- <ol class="tracks">
-  <li class="tr new rv"><span class="n">01</span><div><h3>JW Marriott Executive Apartments</h3><p class="where">Nox Collectives sundowner · Bengaluru · 29 Nov 2026</p></div><span class="g">Opening set · house to Bollywood</span><span class="clips"></span></li>
-  <li class="tr rv"><span class="n">02</span><div><h3>Pulse · Uncharted 010 &amp; 017</h3><p class="where">Indiranagar, Bengaluru</p></div><span class="g">Deep / melodic / progressive</span><span class="clips"><button type="button" data-mp4="https://iceydj.in/assets/pulse-uncharted-010.mp4">010 clip ▶</button><button type="button" data-yt="htuxYS1o3iI">017 full set ▶</button></span></li>
-  <li class="tr rv"><span class="n">03</span><div><h3>Barry's</h3><p class="where">Multiple appearances · Bengaluru</p></div><span class="g">Bollywood / commercial</span><span class="clips"></span></li>
-  <li class="tr rv"><span class="n">04</span><div><h3>The Dual Room</h3><p class="where">Indiranagar, Bengaluru</p></div><span class="g">Afro / progressive / commercial</span><span class="clips"></span></li>
-  <li class="tr rv"><span class="n">05</span><div><h3>Tropika</h3><p class="where">Multiple appearances · Marathahalli, Bengaluru</p></div><span class="g">Commercial / Afro</span><span class="clips"><button type="button" data-mp4="https://iceydj.in/assets/tropika-performance.mp4">Watch clip ▶</button></span></li>
-  <li class="tr rv"><span class="n">06</span><div><h3>NOBA · Retro commercial set</h3><p class="where">HBR Layout, Bengaluru</p></div><span class="g">Retro commercial</span><span class="clips"></span></li>
-  <li class="tr rv"><span class="n">07</span><div><h3>Jook Taproom</h3><p class="where">Multiple Bollywood nights · Yelahanka, Bengaluru</p></div><span class="g">Bollywood</span><span class="clips"><button type="button" data-mp4="https://iceydj.in/assets/jook-bollywood-night.mp4">Watch clip ▶</button></span></li>
- </ol>
+ <div class="head"><div><p class="eyebrow rv">Recent floors</p><h2 class="rv" style="--dl:.06s">Bengaluru,<br><em>mapped.</em></h2></div>
+ <p class="lead rv" style="--dl:.12s">Selected performances and recurring venues across the city. Tap a pin, or a venue, to see the sound and watch the clip.</p></div>
+ <div class="mapgrid">
+  <div class="map rv" id="map">
+   <svg viewBox="0 0 600 520" role="img" aria-label="Stylised map of Bengaluru with venue pins">
+    <defs><radialGradient id="mg" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#1b1426"/><stop offset="1" stop-color="#0a090d"/></radialGradient><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="rgba(244,240,228,.08)"/></pattern></defs>
+    <rect width="600" height="520" fill="url(#mg)"/><rect width="600" height="520" fill="url(#dots)"/>
+    <path class="city" d="M300 40C390 44 470 92 520 170C566 244 560 350 500 420C440 486 352 506 270 494C190 482 112 440 80 360C46 276 70 172 132 108C178 62 238 38 300 40Z"/>
+    <path class="ring" d="M300 120C372 122 440 166 458 236C476 306 440 374 372 400C304 426 222 410 176 356C132 304 136 226 180 176C214 138 256 118 300 120Z"/>
+    <path class="road" d="M300 40L300 260M300 260L520 330M300 260L120 420M300 260L80 250M300 260L470 120M300 260L260 494"/>
+    <ellipse class="lake" cx="338" cy="262" rx="14" ry="9"/><ellipse class="lake" cx="292" cy="142" rx="18" ry="10"/><ellipse class="lake" cx="436" cy="384" rx="26" ry="12"/>
+    <text class="area" x="300" y="268" text-anchor="middle">CENTRAL</text><text class="area" x="300" y="56" text-anchor="middle">NORTH</text>
+    <g id="pins"></g>
+   </svg>
+   <div class="mcard" id="mcard" hidden><span class="mono" id="mcA"></span><b id="mcN"></b><small id="mcG"></small><div class="mcb" id="mcB"></div></div>
+   <p class="mnote mono">Stylised · not to scale</p>
+  </div>
+  <ol class="vlist" id="vlist"></ol>
+ </div>
  <div class="clips3">
   <figure class="ph rv"><video muted loop playsinline preload="none" data-src="https://iceydj.in/assets/pulse-uncharted-010.mp4" aria-label="Clip from Pulse, Uncharted 010"></video><button class="snd" type="button" aria-pressed="false" aria-label="Sound">♪</button><figcaption><span>Pulse · Uncharted 010</span><i>Deep</i></figcaption></figure>
   <figure class="ph rv" style="--dl:.08s"><video muted loop playsinline preload="none" data-src="https://iceydj.in/assets/tropika-performance.mp4" aria-label="Clip from Tropika"></video><button class="snd" type="button" aria-pressed="false" aria-label="Sound">♪</button><figcaption><span>Tropika · Marathahalli</span><i>Afro</i></figcaption></figure>
@@ -576,6 +695,7 @@ h2 em.in{animation:icNeon 1.1s steps(1) 1 both}
  <div class="legal"><span>Concept redesign for ICEY by FirstGlance Studio. Content, photos and videos from iceydj.in and @icey.wavv.</span><span id="yr"></span></div>
 </div></footer>
 
+<div class="np" id="np" aria-live="polite"><span class="eqi on" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="npt"><b id="npT">Your arc</b><small id="npS">--- BPM</small></span><span class="npbar"><i id="npP"></i></span><button type="button" id="npX" aria-label="Stop">■</button></div>
 <div class="mbar" id="mbar"><p><b>ICEY · Bengaluru</b>Deep · progressive · melodic</p><a class="btn hot" href="#book">Book a date</a></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Video player"><button class="x" type="button" id="lbx" aria-label="Close">✕</button><div class="frame" id="lbf"></div></div>
 
@@ -586,7 +706,7 @@ const WA='917222955701',MAIL='icey.j1411@gmail.com';
 /* reveals */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 $$('.rv,#abimg,#fword,h2 em').forEach(e=>io.observe(e));
-setTimeout(()=>$('#big').classList.add('lit'),document.documentElement.classList.contains('ic-intro')?2600:400);
+
 /* nav + mbar */
 const nav=$('#nav'),mbar=$('#mbar');
 /* waveform progress */
@@ -599,26 +719,26 @@ addEventListener('scroll',onS,{passive:true});onS();
 /* hero video fallback */
 const hv=$('#hv');hv.play&&hv.play().catch(()=>{});
 /* Bengaluru live chip */
-function blr(){try{const f=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date()).toLowerCase();const H=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hour12:false}).format(new Date());
+function blr(){try{const hT=document.getElementById('hTime');if(hT)hT.textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())+' IST';if(!document.getElementById('blrT'))return;const f=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date()).toLowerCase();const H=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hour12:false}).format(new Date());
  $('#blrT').textContent=f+' in Bengaluru';$('#blrS').textContent=H>=17&&H<19?'Sundowner hour. Decks warming up':H>=19||H<1?'Club hours. Somewhere in Indiranagar, a floor is building':H>=5&&H<7?'Sunrise-set hour, like 05:55 in Kodai':'Clubs · sundowners · private events'}catch(e){}}
 blr();setInterval(blr,30000);
 /* lightbox */
 const lb=$('#lb'),lbf=$('#lbf');let lastFocus=null;
-function openYT(id){lastFocus=document.activeElement;lb.classList.remove('vert');lbf.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="ICEY set on YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';lb.classList.add('open');$('#lbx').focus()}
-function openMp4(src){lastFocus=document.activeElement;lb.classList.add('vert');lbf.innerHTML='<video src="'+src+'" controls autoplay playsinline></video>';lb.classList.add('open');$('#lbx').focus()}
+function openYT(id){window.__icEng&&window.__icEng.stop(true);window.__icNeedleOff&&window.__icNeedleOff();lastFocus=document.activeElement;lb.classList.remove('vert');lbf.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="ICEY set on YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';lb.classList.add('open');$('#lbx').focus()}
+function openMp4(src){window.__icEng&&window.__icEng.stop(true);window.__icNeedleOff&&window.__icNeedleOff();lastFocus=document.activeElement;lb.classList.add('vert');lbf.innerHTML='<video src="'+src+'" controls autoplay playsinline></video>';lb.classList.add('open');$('#lbx').focus()}
 function closeLb(){lb.classList.remove('open');lbf.innerHTML='';lastFocus&&lastFocus.focus()}
 $('#lbx').addEventListener('click',closeLb);lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLb()});
-$$('[data-yt]').forEach(b=>b.addEventListener('click',()=>openYT(b.dataset.yt)));
+$$('[data-yt]').forEach(b=>b.addEventListener('click',()=>openYT(b.dataset.yt)));window.__icYT=openYT;window.__icMp4=openMp4;
 $$('[data-mp4]').forEach(b=>b.addEventListener('click',()=>openMp4(b.dataset.mp4)));
 /* clip phones: load + play in view, one with sound */
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
 $$('.ph video').forEach(v=>vio.observe(v));
-$$('.ph .snd').forEach(b=>b.addEventListener('click',()=>{const v=b.parentElement.querySelector('video'),on=b.getAttribute('aria-pressed')!=='true';$$('.ph').forEach(p=>{p.querySelector('video').muted=true;p.querySelector('.snd').setAttribute('aria-pressed','false')});if(on){v.muted=false;v.play().catch(()=>{});b.setAttribute('aria-pressed','true')}}));
+$$('.ph .snd').forEach(b=>b.addEventListener('click',()=>{const v=b.parentElement.querySelector('video'),on=b.getAttribute('aria-pressed')!=='true';$$('.ph').forEach(p=>{p.querySelector('video').muted=true;p.querySelector('.snd').setAttribute('aria-pressed','false')});if(on){window.__icEng&&window.__icEng.stop(true);window.__icNeedleOff&&window.__icNeedleOff();v.muted=false;v.play().catch(()=>{});b.setAttribute('aria-pressed','true')}}));
 /* arc */
 const cv=$('#arcv'),c=cv.getContext('2d'),CW=1200,CH=675;
 const PRE={sundowner:[.2,.32,.48,.62,.7,.66],club:[.3,.45,.62,.8,.92,.7],sunrise:[.15,.22,.35,.5,.68,.82],private:[.35,.55,.72,.8,.86,.6]};
 const LEN={sundowner:'3 hrs',club:'2 hrs',sunrise:'2.5 hrs',private:'4 hrs'};
-let pts=PRE.sundowner.slice(),drag=-1,pre='sundowner',t0=performance.now();
+let pts=PRE.sundowner.slice(),drag=-1,pre='sundowner',t0=performance.now();window.__icPts=()=>pts;
 const X=i=>80+i*(CW-160)/(pts.length-1),Y=v=>CH-90-v*(CH-190);
 const style=v=>v<.4?'Deep':v<.62?'Progressive':v<.8?'Melodic':'Techno';
 function draw(now){c.clearRect(0,0,CW,CH);
@@ -633,7 +753,7 @@ function draw(now){c.clearRect(0,0,CW,CH);
  c.save();c.clip(fill);const ph=(now-t0)/1000;for(let x=80;x<CW-80;x+=10){const h=(Math.sin(x*.05+ph*4)*.5+.5)*14+4;c.fillStyle='rgba(214,255,63,.18)';c.fillRect(x,CH-90-h,4,h)}c.restore();
  c.strokeStyle='#D6FF3F';c.lineWidth=4;c.shadowColor='rgba(214,255,63,.7)';c.shadowBlur=14;c.stroke(path);c.shadowBlur=0;
  /* playhead */
- const px=80+((ph*60)%(CW-160));c.strokeStyle='rgba(244,240,228,.5)';c.lineWidth=1.5;c.beginPath();c.moveTo(px,80);c.lineTo(px,CH-90);c.stroke();
+ const E=window.__icEng,px=E&&E.mode()==='arc'?80+E.arcPos()*(CW-160):80+((ph*60)%(CW-160));const live=E&&E.mode()==='arc';c.strokeStyle=live?'#F4F0E4':'rgba(244,240,228,.35)';c.lineWidth=live?2.5:1.5;c.beginPath();c.moveTo(px,80);c.lineTo(px,CH-90);c.stroke();if(live){c.fillStyle='#F4F0E4';c.beginPath();c.arc(px,80,7,0,7);c.fill();c.font='500 16px "Chivo Mono", monospace';c.textAlign=px>CW-200?'right':'left';c.fillText(Math.round(E.bpm())+' BPM',px+(px>CW-200?-14:14),74);c.textAlign='left'}
  pts.forEach((v,i)=>{c.fillStyle=i===drag?'#F4F0E4':'#050506';c.strokeStyle='#D6FF3F';c.lineWidth=3;c.beginPath();c.arc(X(i),Y(v),i===drag?15:11,0,7);c.fill();c.stroke()});
  const pk=Math.max(...pts);$('#aBpm').textContent=Math.round(116+pk*12);$('#aStyle').textContent=style(pk);
  if(!RM)requestAnimationFrame(draw)}
@@ -680,13 +800,13 @@ $('#yr').textContent='© '+new Date().getFullYear()+' ICEY';
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* needle: his Pulse clip drives the deck and the lights */
 const aud=$('#aud'),nb=$('#needle'),nw=nb.closest('.needle');
-window.__vsAudio={playing:false,level:0,mids:0,src:'ICEY live at Pulse',bpm:122};
+window.__vsAudio=window.__vsAudio||{playing:false,level:0,mids:0,src:'ICEY live at Pulse',bpm:122};window.__icNeedle=setNeedle=>0;
 let t0=0,raf=0;
 const pulse=n=>{const A=window.__vsAudio;if(!A.playing){A.level=0;raf=0;return}const b=((n-t0)/1000)*(122/60),ph=b%1;A.level=Math.max(.15,Math.pow(1-ph,3)*.9+(Math.sin(n/170)*.08+.1));A.mids=.4+Math.sin(n/400)*.2;raf=requestAnimationFrame(pulse)};
-function setNeedle(on){const A=window.__vsAudio;nb.setAttribute('aria-pressed',String(on));$('#nLbl').textContent=on?'Lift the needle':'Drop the needle';nw.classList.toggle('on',on);
+function setNeedle(on){const A=window.__vsAudio;if(on&&window.__icEng)window.__icEng.stop(true);if(window.__icNP)window.__icNP(on?{t:'Live at Pulse · Uncharted 010',s:'ICEY · real set audio',stop:()=>setNeedle(false),el:aud}:null);nb.setAttribute('aria-pressed',String(on));$('#nLbl').textContent=on?'Lift the needle':'Drop the needle';nw.classList.toggle('on',on);
  window.__vsNeedleDown=on;dispatchEvent(new CustomEvent('vs:needle',{detail:{down:on}}));
  if(on){A.playing=true;t0=performance.now();if(!raf)raf=requestAnimationFrame(pulse);aud.muted=false;aud.play().catch(()=>{setNeedle(false);$('#nNow').textContent='Tap again to play'})}else{A.playing=false;aud.pause()}}
-nb.addEventListener('click',()=>setNeedle(nb.getAttribute('aria-pressed')!=='true'));
+nb.addEventListener('click',()=>setNeedle(nb.getAttribute('aria-pressed')!=='true'));window.__icNeedleOff=()=>{if(nb.getAttribute('aria-pressed')==='true')setNeedle(false)};
 /* pause the needle when another video plays */
 document.addEventListener('play',e=>{if(e.target!==aud&&nb.getAttribute('aria-pressed')==='true')setNeedle(false)},true);
 /* set card */
@@ -712,6 +832,139 @@ const go=()=>{if(!run)run=requestAnimationFrame(loop)};
 document.addEventListener('pointerdown',e=>{if(e.button||RM||e.target.closest('a,button,input,select,textarea,label,canvas,video,.set,.lb'))return;const t=performance.now(),cols=['#D6FF3F','#b8e02a','#F4F0E4','#9d6bff','#D6FF3F'];for(let k=0;k<5;k++)P.push({k:'bar',x:e.clientX-16+k*7,y:e.clientY-14,h:12+Math.random()*26,c:cols[k],t});go()},{passive:true});
 ball.addEventListener('click',()=>{const r=ball.querySelector('span').getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2,n=RM?30:140,t=performance.now(),cols=['255,255,255','214,255,63','157,107,255','244,240,228'];
  for(let k=0;k<n;k++){const an=Math.PI*.55+Math.random()*Math.PI*.9,sp=2+Math.random()*7;P.push({k:'s',x:ox,y:oy,vx:Math.cos(an)*sp,vy:Math.abs(Math.sin(an))*sp*.9+Math.random()*1.5,r:1.5+Math.random()*3,c:cols[(Math.random()*cols.length)|0],t})}go()});
+})();
+</script>
+
+<script>
+/* ===== ic-v3: ICEY groove engine (WebAudio, synthesised live) ===== */
+(()=>{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+const CH=[[57,60,64,67,71],[53,57,60,64,67],[48,52,55,59,62],[52,55,59,62,67]]; /* Am9 · Fmaj9 · Cmaj7 · Em7 */
+const BASS=[45,41,48,40];
+let ac,master,comp,an,noise,padF,bassF,dly,fb,dlg,timer=null,next=0,step=0,mode=null,energy=.35,bpm=120,arcT0=0,ARC=48,started=false;
+const act={kick:0,hats:0,clap:0,bass:0,pads:0,arp:0};
+function init(){if(ac)return;const AC=window.AudioContext||window.webkitAudioContext;ac=new AC();
+ master=ac.createGain();master.gain.value=0;comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;an=ac.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.78;
+ master.connect(comp);comp.connect(an);an.connect(ac.destination);
+ noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ padF=ac.createBiquadFilter();padF.type='lowpass';padF.Q.value=2;padF.connect(master);
+ bassF=ac.createBiquadFilter();bassF.type='lowpass';bassF.Q.value=6;bassF.connect(master);
+ dly=ac.createDelay(1.5);fb=ac.createGain();fb.gain.value=.38;dlg=ac.createGain();dlg.gain.value=.32;dly.connect(fb);fb.connect(dly);dly.connect(dlg);dlg.connect(master)}
+function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec)}
+function kick(t,e){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(44,t+.12);env(g,t,.003,.95,.42);o.connect(g);g.connect(master);o.start(t);o.stop(t+.5);act.kick=t}
+function nz(t,f,type,q,peak,dec,dest){const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise;b.type=type;b.frequency.value=f;b.Q.value=q;env(g,t,.002,peak,dec);s.connect(b);b.connect(g);g.connect(dest||master);s.start(t);s.stop(t+dec+.05)}
+function bassN(t,m,e){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o2.type='square';o.frequency.value=mtof(m);o2.frequency.value=mtof(m-12);bassF.frequency.setTargetAtTime(160+e*900,t,.05);env(g,t,.008,.16,.2);o.connect(g);o2.connect(g);g.connect(bassF);o.start(t);o2.start(t);o.stop(t+.3);o2.stop(t+.3);act.bass=t}
+function pad(t,ch,e,len){padF.frequency.setTargetAtTime(380+e*2900,t,.4);ch.slice(0,4).forEach((m,i)=>{[-7,7].forEach(dt=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=mtof(m);o.detune.value=dt;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.022,t+.6);g.gain.setValueAtTime(.022,t+len-.4);g.gain.exponentialRampToValueAtTime(0.0001,t+len+.6);o.connect(g);g.connect(padF);o.start(t);o.stop(t+len+.7)})});act.pads=t}
+function arp(t,m,e){const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type='triangle';o.frequency.value=mtof(m+12);f.type='lowpass';f.frequency.value=1800+e*3500;env(g,t,.004,.07+e*.05,.22);o.connect(f);f.connect(g);g.connect(master);g.connect(dly);o.start(t);o.stop(t+.3);act.arp=t}
+function curveAt(x){const p=(window.__icPts&&window.__icPts())||[.3,.4,.5,.6,.6,.5];const k=x*(p.length-1),i=Math.min(p.length-2,Math.floor(k)),f=k-i,s=f*f*(3-2*f);return p[i]+(p[i+1]-p[i])*s}
+function sched(){const now=ac.currentTime;
+ if(mode==='arc'){const pos=((now-arcT0)/ARC)%1;energy=curveAt(pos)}
+ const target=116+energy*12;bpm+=(target-bpm)*.08;dly.delayTime.setTargetAtTime(60/bpm*.75,now,.2);
+ while(next<now+.14){play(step,next);next+=60/bpm/4;step=(step+1)%64}}
+function play(s,t){const bar=Math.floor(s/16)%4,st=s%16,e=energy,ch=CH[bar];
+ if(st%4===0&&e>.14)kick(t,e);
+ if(st%4===2&&e>.3){nz(t,9000,'highpass',.7,.05+e*.05,.12);act.hats=t}
+ else if(st%2===1&&e>.44){nz(t,11000,'highpass',.8,.02+e*.03,.04);act.hats=t}
+ if((st===4||st===12)&&e>.52){nz(t,1500,'bandpass',.9,.16,.18);act.clap=t}
+ if(st%4===2&&e>.2)bassN(t,BASS[bar]+(st===14&&e>.6?7:0),e);
+ if(st===0)pad(t,ch,e,60/bpm*4);
+ if(e>.6&&st%2===0){const seq=[0,2,1,3,2,4,1,3];arp(t,ch[seq[(st/2)%8]],e)}}
+function start(m){init();if(ac.state==='suspended')ac.resume();window.__icNeedleOff&&window.__icNeedleOff();
+ if(m==='arc'&&mode!=='arc')arcT0=ac.currentTime;mode=m;if(!timer){next=ac.currentTime+.06;step=0;timer=setInterval(sched,25)}
+ master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(m==='arc'?.85:.55,ac.currentTime,.5);started=true;ui()}
+function stop(quick){if(!ac||!mode)return;mode=null;master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(0.0001,ac.currentTime,quick?.05:.25);setTimeout(()=>{if(!mode&&timer){clearInterval(timer);timer=null}},quick?300:1200);ui()}
+function setAmbient(e){if(mode==='ambient')energy=e}
+const eng={start,stop,mode:()=>mode,bpm:()=>bpm,energy:()=>energy,arcPos:()=>ac&&mode==='arc'?((ac.currentTime-arcT0)/ARC)%1:0,an:()=>an,act,setAmbient};
+window.__icEng=eng;
+/* ---------- UI wiring ---------- */
+const snd=$('#snd'),sndL=$('#sndL'),hint=$('#shint'),hp=$('#heroPlay'),ap=$('#arcPlay'),nb=$('#navBpm');
+function ui(){const on=!!mode;snd.setAttribute('aria-pressed',String(on));sndL.textContent=on?'Sound on':'Sound';
+ hp.querySelector('span').textContent=mode==='ambient'?'Pause the groove':'Start the groove';hp.setAttribute('aria-pressed',String(mode==='ambient'));
+ ap.setAttribute('aria-pressed',String(mode==='arc'));ap.querySelector('span').textContent=mode==='arc'?'Stop':'Play this arc';ap.querySelector('i').textContent=mode==='arc'?'■':'▶';
+ nb.classList.toggle('on',on);if(on){hint.classList.remove('show');try{sessionStorage.setItem('icSnd','1')}catch(e){}}
+ window.__icNP&&window.__icNP(on?{t:mode==='arc'?'Your arc · live sketch':'ICEY groove · live sketch',s:'',stop:()=>stop(),eng:true}:null)}
+snd.addEventListener('click',e=>{e.stopPropagation();mode?stop():start('ambient')});
+hp.addEventListener('click',()=>mode==='ambient'?stop():start('ambient'));
+ap.addEventListener('click',()=>mode==='arc'?stop():start('arc'));
+/* tap anywhere to start (once), like dropping the needle */
+let armed=true;setTimeout(()=>{if(armed&&!started)hint.classList.add('show')},document.documentElement.classList.contains('ic-intro')?3200:1400);
+document.addEventListener('pointerdown',e=>{if(!armed||started)return;if(e.target.closest('a,button,input,select,textarea,label,video,iframe,.lb,#arcv,#hero3d,.map,.sleeve'))return;armed=false;hint.classList.remove('show');start('ambient')},{passive:true});
+addEventListener('keydown',e=>{if(e.code!=='Space'||e.target.closest('input,textarea,select,button,[contenteditable]'))return;e.preventDefault();mode?stop():start('ambient')});
+/* ambient energy follows scroll position a little: deeper at top, more lift mid-page */
+addEventListener('scroll',()=>{if(mode!=='ambient')return;const h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-innerHeight);setAmbient(.32+Math.sin(p*Math.PI)*.4)},{passive:true});
+/* ---------- level loop: drives deck, light show, hero letters, layers, BPM ---------- */
+const fd=new Uint8Array(512),td=new Uint8Array(1024);window.__icSpec=fd;
+const lay=$$('#layers span');
+(function lv(){requestAnimationFrame(lv);const A=window.__vsAudio||(window.__vsAudio={playing:false,level:0,mids:0});
+ if(mode&&an){an.getByteFrequencyData(fd);an.getByteTimeDomainData(td);let sum=0;for(let i=0;i<td.length;i+=4){const v=(td[i]-128)/128;sum+=v*v}const rms=Math.sqrt(sum/(td.length/4));
+  A.playing=true;A.level=Math.min(1,rms*3.2);let m=0;for(let i=20;i<120;i++)m+=fd[i];A.mids=m/100/255;A.src='your '+(mode==='arc'?'arc':'groove');A.bpm=Math.round(bpm);window.__icLevel=A.level;
+  nb.querySelector('b').textContent=Math.round(bpm);const t=ac.currentTime;lay.forEach(el=>el.classList.toggle('on',t-act[el.dataset.l]<.28))}
+ else if(!(document.getElementById('needle')&&document.getElementById('needle').getAttribute('aria-pressed')==='true')){if(A.playing&&!mode){A.playing=false;A.level=0}fd.fill(0);window.__icLevel=0;lay.forEach(el=>el.classList.remove('on'));if(!mode)nb.querySelector('b').textContent='---'}
+})();
+})();
+</script>
+<script>
+/* ===== ic-v3: hero EQ letters, crate, map, now playing, scramble, cursor labels ===== */
+(()=>{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* hero EQ word */
+const box=$('#eqword'),cv=$('#eqw'),c=cv.getContext('2d');let W=0,H=0,DPR=1,mask=null,cols=[],mx=-1,my=-1;
+function build(){DPR=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;cv.width=W*DPR;cv.height=H*DPR;c.setTransform(DPR,0,0,DPR,0,0);
+ mask=document.createElement('canvas');mask.width=W;mask.height=H;const m=mask.getContext('2d');let fs=H*1.18;m.font='400 '+fs+'px Anton, Impact, sans-serif';const tw=m.measureText('ICEY').width;if(tw>W){fs*=W/tw;m.font='400 '+fs+'px Anton, Impact, sans-serif'}
+ m.textBaseline='alphabetic';m.fillStyle='#fff';m.fillText('ICEY',0,H*.97);
+ const data=m.getImageData(0,0,W,H).data;cols=[];const step=W<600?5:6;
+ for(let x=0;x<W;x+=step){let top=-1,bot=-1;for(let y=0;y<H;y+=2){if(data[(y*W+x)*4+3]>128){if(top<0)top=y;bot=y}}cols.push({x,top,bot,v:0})}}
+function draw(t){const spec=window.__icSpec,lvl=window.__icLevel||0;c.clearRect(0,0,W,H);
+ c.save();c.globalAlpha=.9;c.strokeStyle='rgba(244,240,228,.85)';c.lineWidth=1.4;c.font=mask?mask.getContext('2d').font:'';c.textBaseline='alphabetic';c.strokeText('ICEY',0,H*.97);c.restore();
+ const n=cols.length;for(let i=0;i<n;i++){const k=cols[i];if(k.top<0)continue;
+  let target=.34+.16*Math.sin(t/900+i*.18)+.07*Math.sin(t/330+i*.7);
+  if(spec&&lvl>0){const bin=Math.floor(2+Math.pow(i/n,1.35)*110);target=.16+Math.min(1,spec[bin]/255*1.15)}
+  if(mx>=0){const d=Math.abs(k.x-mx);if(d<120)target=Math.max(target,1-d/140)}
+  k.v+=(target-k.v)*.18;const h=(k.bot-k.top)*Math.min(1,k.v);const y=k.bot-h;
+  const g=c.createLinearGradient(0,k.bot,0,k.top);g.addColorStop(0,'#b8e02a');g.addColorStop(1,'#D6FF3F');c.fillStyle=g;
+  c.save();c.beginPath();c.rect(k.x,k.top,(W<600?3:3.6),k.bot-k.top);c.clip();c.fillRect(k.x,y,(W<600?3:3.6),h);c.restore();
+  if(k.v>.92){c.fillStyle='#F4F0E4';c.fillRect(k.x,y-4,(W<600?3:3.6),2)}}
+ if(mask){c.save();c.globalCompositeOperation='destination-in';c.drawImage(mask,0,0,W,H);c.restore();c.save();c.strokeStyle='rgba(244,240,228,.85)';c.lineWidth=1.3;c.font=mask.getContext('2d').font;c.textBaseline='alphabetic';c.strokeText('ICEY',0,H*.97);c.restore()}}
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(box);
+(document.fonts&&document.fonts.load?document.fonts.load('400 100px Anton'):Promise.resolve()).then(()=>{build();(function f(t){requestAnimationFrame(f);if(vis&&!document.hidden)draw(t)})(0)});
+addEventListener('resize',()=>{clearTimeout(window.__eqT);window.__eqT=setTimeout(build,150)});
+box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});box.addEventListener('pointerleave',()=>mx=-1);
+/* now playing */
+const np=$('#np');let cur=null;
+window.__icNP=info=>{if(!info){if(cur&&!cur.eng&&!cur.el){}np.classList.remove('show');cur=null;return}cur=info;$('#npT').textContent=info.t;np.classList.add('show')};
+$('#npX').addEventListener('click',()=>{cur&&cur.stop&&cur.stop()});
+(function npl(){requestAnimationFrame(npl);if(!cur)return;const E=window.__icEng;
+ if(cur.eng&&E){$('#npS').textContent=Math.round(E.bpm())+' BPM · '+(E.mode()==='arc'?Math.round(E.arcPos()*100)+'% through':'energy '+Math.round(E.energy()*100));$('#npP').style.width=(E.mode()==='arc'?E.arcPos()*100:E.energy()*100)+'%'}
+ else if(cur.el){const d=cur.el.duration||1;$('#npS').textContent=fmt(cur.el.currentTime)+' / '+fmt(d);$('#npP').style.width=(cur.el.currentTime/d*100)+'%'}})();
+const fmt=x=>{x=Math.max(0,x|0);return (x/60|0)+':'+String(x%60).padStart(2,'0')};
+/* map */
+const V=[{n:'JW Marriott Executive Apartments',a:'Bengaluru · 29 Nov 2026',g:'Nox sundowner · opening set · house to Bollywood',nw:1},
+ {n:'Pulse · Uncharted 010 & 017',s:'Pulse',a:'Indiranagar',g:'Deep / melodic / progressive',p:[392,286],c:[['010 clip','mp4','https://iceydj.in/assets/pulse-uncharted-010.mp4'],['017 full set','yt','htuxYS1o3iI']]},
+ {n:'The Dual Room',s:'Dual Room',lx:-12,ly:16,la:'end',a:'Indiranagar',g:'Afro / progressive / commercial',p:[372,306]},
+ {n:'Tropika',s:'Tropika',a:'Marathahalli · multiple appearances',g:'Commercial / Afro',p:[478,334],c:[['Watch clip','mp4','https://iceydj.in/assets/tropika-performance.mp4']]},
+ {n:'NOBA · Retro commercial set',s:'NOBA',a:'HBR Layout',g:'Retro commercial',p:[376,176]},
+ {n:'Jook Taproom',s:'Jook',a:'Yelahanka · multiple Bollywood nights',g:'Bollywood',p:[290,74],c:[['Watch clip','mp4','https://iceydj.in/assets/jook-bollywood-night.mp4']]},
+ {n:"Barry's",a:'Bengaluru · multiple appearances',g:'Bollywood / commercial'}];
+const pins=$('#pins'),vl=$('#vlist'),mc=$('#mcard'),NS='http://www.w3.org/2000/svg';
+V.forEach((v,i)=>{const li=document.createElement('li');li.tabIndex=0;li.dataset.i=i;li.innerHTML='<span class="n">'+String(i+1).padStart(2,'0')+'</span><span><b>'+v.n+(v.nw?'<span class="nw">NEW</span>':'')+'</b><small>'+v.a+(v.p?'':' · off map')+'</small></span><span class="g">'+v.g.split('·')[0]+'</span>';vl.appendChild(li);
+ li.addEventListener('click',()=>sel(i));li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(i)}});li.addEventListener('mouseenter',()=>hi(i));li.addEventListener('mouseleave',()=>hi(-1));
+ if(v.p){const g=document.createElementNS(NS,'g');g.setAttribute('class','pin');g.dataset.i=i;g.setAttribute('transform','translate('+v.p[0]+' '+v.p[1]+')');g.innerHTML='<circle class="p" r="7"/><circle class="c" r="6"/><text x="'+(v.lx||12)+'" y="'+(v.ly||4)+'" text-anchor="'+(v.la||'start')+'">'+v.s+'</text>';g.addEventListener('click',()=>sel(i));pins.appendChild(g)}});
+function hi(i){$$('.pin').forEach(p=>p.classList.toggle('on',+p.dataset.i===i||+p.dataset.i===curSel))}
+let curSel=-1;
+function sel(i){curSel=i;const v=V[i];$$('#vlist li').forEach(l=>l.classList.toggle('on',+l.dataset.i===i));hi(i);
+ $('#mcA').textContent=v.a;$('#mcN').textContent=v.n;$('#mcG').textContent=v.g;const b=$('#mcB');b.innerHTML='';(v.c||[]).forEach(([t,k,u])=>{const x=document.createElement('button');x.type='button';x.textContent=t+' ▶';x.addEventListener('click',()=>k==='yt'?window.__icYT(u):window.__icMp4(u));b.appendChild(x)});mc.hidden=false}
+sel(1);
+/* scramble headings */
+const G='ICEY0123456789#/<>';
+function scramble(el){if(RM||el.dataset.sc)return;el.dataset.sc=1;const nodes=[];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);while(w.nextNode())nodes.push(w.currentNode);
+ nodes.forEach(nd=>{const orig=nd.textContent;let f=0;const tot=18;const iv=setInterval(()=>{f++;nd.textContent=orig.split('').map((ch,k)=>ch===' '||k<orig.length*f/tot?ch:G[(Math.random()*G.length)|0]).join('');if(f>=tot){clearInterval(iv);nd.textContent=orig}},38)})}
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scramble(e.target);so.unobserve(e.target)}}),{threshold:.5});$$('h2').forEach(h=>so.observe(h));
+/* cursor labels */
+const ring=$('#ring'),rl=$('#ringL');
+addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-yt],.sleeve,#arcv,#hero3d,.pin,.vlist li,.eqword,[data-mp4]');let L='';
+ if(t){if(t.matches('#arcv,#hero3d'))L='DRAG';else if(t.matches('.eqword'))L='';else if(t.matches('.pin,.vlist li'))L='OPEN';else L='PLAY'}
+ rl.textContent=L;ring.classList.toggle('lbl',!!L)},{passive:true});
 })();
 </script>
 <script type="module" src="assets/ic3d.js"></script>
