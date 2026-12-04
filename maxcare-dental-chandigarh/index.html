@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Max-Care Dental Clinic · New Chandigarh · Website concept by FirstGlance Studio</title>
+<meta name="description" content="A sample website for a modern dental clinic, designed by FirstGlance Studio: interactive 3D tooth, implant explainer, smile transformation and WhatsApp booking.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0E7C74">
+<script>try{if(!sessionStorage.getItem("ivoryIntro")&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("intro");sessionStorage.setItem("ivoryIntro","1")}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F6F3EC;--paper:#FBFAF6;--ink:#0F1B24;--mut:#5E6B73;--line:rgba(15,27,36,.1);--teal:#1FA59A;--teal2:#0E7C74;--ice:#7FE3FF;--gold:#C7A66B;--night:#060B11;--night2:#0B1520;
+--serif:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}img,svg,canvas{display:block}
+.concept{background:var(--ink);color:#cfe7e4;font:500 12px var(--sans);text-align:center;padding:8px 14px}.concept b{color:var(--ice)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.eyebrow{font:700 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--teal2)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.02}
+h2{font-size:clamp(38px,5.4vw,68px)}h2 em,h1 em{font-style:italic;color:var(--teal2)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink);transition:.25s}
+.btn:hover{background:var(--ink);color:#fff}.btn.fill{background:var(--ink);color:#fff}.btn.fill:hover{background:var(--teal2);border-color:var(--teal2)}
+nav{position:sticky;top:0;z-index:50;background:rgba(246,243,236,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:24px;text-decoration:none}
+.logo svg{width:26px;height:26px}
+nav ul{display:flex;gap:30px;list-style:none;font-size:14px;font-weight:600}nav ul a{text-decoration:none;opacity:.7}nav ul a:hover{opacity:1;color:var(--teal2)}
+@media(max-width:860px){nav ul{display:none}}
+/* HERO */
+.hero{position:relative;overflow:hidden;background:radial-gradient(70% 70% at 70% 45%,#ffffff 0%,var(--ivory) 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:calc(100vh - 110px);gap:20px;padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:clamp(50px,7vw,96px)}
+.hero p.lead{font-size:19px;color:var(--mut);max-width:500px;margin:24px 0 32px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:26px;margin-top:44px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.trust b{display:block;font-family:var(--serif);font-weight:500;font-size:24px;color:var(--ink)}
+.stage{position:relative;height:min(640px,72vh)}
+#hero3d{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.tag{position:absolute;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border:1px solid var(--line);font-size:13px;box-shadow:0 14px 30px -14px rgba(15,27,36,.25);pointer-events:none}
+.tag b{display:block;font-size:14px}.tag i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:6px}
+.dragtip{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;min-height:auto}.stage{height:420px;order:-1}.tag{display:none}}
+/* TECH */
+.tech{background:radial-gradient(60% 70% at 70% 40%,#0d2233,var(--night) 70%);color:#E6F4F8;padding:120px 0;position:relative;overflow:hidden}
+.tech .eyebrow{color:var(--ice)}.tech h2 em{color:var(--ice)}
+.tech .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.tech p.l{color:#9fb7c2;max-width:460px;margin:20px 0 26px}
+.layers{display:flex;flex-direction:column;gap:10px;max-width:420px}
+.layer{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(127,227,255,.18);background:rgba(127,227,255,.04);cursor:pointer;color:#cfe7ef;text-align:left;font:500 15px var(--sans);transition:.25s}
+.layer:hover{border-color:rgba(127,227,255,.5)}
+.layer.on{background:rgba(127,227,255,.12);border-color:var(--ice);color:#fff}
+.layer .dot{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 12px currentColor}
+.layer small{display:block;color:#8aa6b2;font-size:13px}
+.holo{position:relative;height:620px}
+#holo3d{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;pointer-events:none;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#9fe9ff}
+.hud .ring{width:92px;height:92px}
+.hud b{display:block;font:500 22px var(--serif);letter-spacing:0;text-transform:none;color:#fff;margin-top:4px}
+.scanbar{position:absolute;left:8%;right:8%;bottom:18px;height:4px;border-radius:4px;background:rgba(127,227,255,.15);overflow:hidden}
+.scanbar i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--teal),var(--ice));box-shadow:0 0 12px var(--ice)}
+@media(max-width:900px){.tech .grid{grid-template-columns:1fr}.holo{height:440px}.hud.hl{display:none}}
+/* IMPLANT */
+.implant{padding:120px 0;background:var(--paper)}
+.implant .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.ibox{position:relative;height:560px;border-radius:32px;background:radial-gradient(80% 70% at 50% 40%,#fff,#EEF2F1);border:1px solid var(--line);overflow:hidden}
+#imp3d{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.slider{margin:30px 0 10px}
+.slider input{width:100%;accent-color:var(--teal2)}
+.steps{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.steps span.on{color:var(--teal2);font-weight:700}
+.stepnote{margin-top:22px;padding:20px 22px;border-radius:18px;background:var(--ivory);border:1px solid var(--line);min-height:120px}
+.stepnote b{font-family:var(--serif);font-weight:500;font-size:24px;display:block;margin-bottom:6px}
+@media(max-width:900px){.implant .grid{grid-template-columns:1fr}.ibox{height:420px}}
+/* SMILE */
+.smile{padding:120px 0}
+.smile .grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.ba{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/3;background:#f1d9cf;user-select:none;touch-action:none;cursor:ew-resize;box-shadow:0 40px 80px -40px rgba(15,27,36,.4)}
+.ba svg{position:absolute;inset:0;width:100%;height:100%}
+.ba .after{clip-path:inset(0 0 0 50%)}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.25)}
+.ba .handle:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;color:var(--ink);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.ba .lb{position:absolute;top:16px;padding:6px 12px;border-radius:20px;background:rgba(15,27,36,.75);color:#fff;font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.shades{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.shade{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:600 12px var(--sans);color:var(--mut)}
+.shade i{width:44px;height:58px;border-radius:14px 14px 22px 22px;border:2px solid transparent;box-shadow:inset 0 -8px 12px rgba(0,0,0,.06),0 6px 14px -8px rgba(0,0,0,.3)}
+.shade.on i{border-color:var(--teal2)}.shade.on{color:var(--teal2)}
+@media(max-width:900px){.smile .grid{grid-template-columns:1fr}}
+/* SERVICES */
+.services{padding:110px 0;background:var(--ink);color:#EAF2F1}
+.services .eyebrow{color:var(--ice)}.services h2 em{color:var(--ice)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.card{border-radius:24px;padding:26px;background:linear-gradient(160deg,#13242f,#0c1821);border:1px solid rgba(127,227,255,.12);min-height:250px;display:flex;flex-direction:column;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:rgba(127,227,255,.45)}
+.card svg{width:46px;height:46px;margin-bottom:auto}
+.card h3{font-size:28px;margin:22px 0 8px}.card p{font-size:14.5px;color:#9fb5bf}
+@media(max-width:980px){.cards{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cards{grid-template-columns:1fr}}
+/* ESTIMATE + BOOK */
+.plan{padding:120px 0}
+.plan .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:0 30px 60px -40px rgba(15,27,36,.35)}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);margin-top:10px;cursor:pointer;background:#fff;transition:.2s}
+.opt:hover{border-color:var(--teal)}.opt input{accent-color:var(--teal2);width:18px;height:18px}
+.opt span{flex:1}.opt small{color:var(--mut)}
+.total{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.total b{font-family:var(--serif);font-weight:500;font-size:34px}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+.lbl{display:block;font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:20px 0 10px}
+.lbl:first-child{margin-top:0}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font:600 14px var(--sans);color:var(--ink)}
+.slot.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.in{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);font:500 16px var(--sans);background:#fff}
+.msg{margin-top:16px;padding:14px 16px;border-radius:14px;background:#E7F6F3;color:#185a54;font-size:14px;white-space:pre-line}
+.panel .btn{margin-top:18px;width:100%;justify-content:center}
+@media(max-width:900px){.plan .grid{grid-template-columns:1fr}}
+/* FAQ + FOOT */
+.faq{padding:40px 0 110px}
+details{border-bottom:1px solid var(--line);padding:20px 0}summary{cursor:pointer;font:500 22px var(--serif);list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"+";color:var(--teal2)}details[open] summary:after{content:"–"}details p{color:var(--mut);margin-top:10px;max-width:760px}
+footer{background:var(--night);color:#8fa7b1;padding:60px 0 40px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer b{color:#fff;font-family:var(--serif);font-weight:500;font-size:22px}
+
+
+/* ---- FILM: knockout word ---- */
+.film{position:relative;height:280vh;background:#fff}
+.film .fs{position:sticky;top:0;height:100vh;overflow:hidden}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .knock{position:absolute;inset:0;background:#fff;mix-blend-mode:screen;display:grid;place-items:center;will-change:opacity}
+.film .knock span{font:italic 400 min(31vw,52vh) var(--serif);letter-spacing:-.05em;color:#000;line-height:1;transform-origin:47% 58%;will-change:transform;white-space:nowrap}
+.film .fcap{position:absolute;left:0;right:0;bottom:12vh;text-align:center;color:#fff;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .9s cubic-bezier(.16,1,.3,1);padding:0 24px}
+.film .fcap.on{opacity:1;transform:none}.film .fcap h2{font-size:clamp(40px,6vw,84px);text-shadow:0 4px 40px rgba(0,0,0,.35)}.film .fcap h2 em{color:var(--ice)}.film .fcap p{max-width:520px;margin:14px auto 0;opacity:.9;font-size:18px}
+.film .shade{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(6,11,17,.7));opacity:0}
+.film .hint{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font:700 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+/* ---- STUDIO strip ---- */
+.studio{position:relative;height:420vh;background:var(--paper)}
+.studio .ss{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:70px}
+.studio .head{padding:0 6vw;display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:4vh}
+.studio .count{font:400 15px var(--sans);color:var(--mut)}.studio .count b{font:400 44px var(--serif);color:var(--ink)}
+.track{display:flex;gap:3vw;padding:0 6vw;will-change:transform}
+.frame{flex:none;width:min(46vw,620px);position:relative}
+.frame .ph{height:50vh;border-radius:28px;overflow:hidden;position:relative;box-shadow:0 40px 80px -50px rgba(15,27,36,.5)}
+.frame .ph i{position:absolute;inset:-6% -14%;background-size:cover;background-position:center;will-change:transform}
+.frame .no{position:absolute;top:-.55em;right:18px;font:italic 400 120px var(--serif);color:transparent;-webkit-text-stroke:1.5px var(--teal2);opacity:.55;z-index:2;pointer-events:none}
+.frame h3{font-size:34px;margin:22px 0 6px}.frame p{color:var(--mut);max-width:440px;font-size:16px}
+.frame.cta .ph{background:linear-gradient(150deg,var(--ink),#13313c);display:grid;place-items:center;text-align:center;color:#fff}
+.frame.cta .ph h3{font-size:46px;margin:0 0 20px}.frame.cta .ph h3 em{color:var(--ice)}
+.frame.cta .btn{border-color:#fff;color:#fff}.frame.cta .btn:hover{background:#fff;color:var(--ink)}
+.sbar{margin:5vh 6vw 0;height:2px;background:var(--line);position:relative}.sbar i{position:absolute;left:0;top:0;bottom:0;background:var(--teal2);width:0}
+@media(max-width:900px){.studio{height:auto}.studio .ss{position:relative;height:auto;padding:90px 0}.track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-bottom:10px}.frame{width:82vw;scroll-snap-align:center}.frame .ph{height:52vh}.sbar{display:none}}
+/* ---- service card photos ---- */
+.card .cimg{height:150px;margin:-26px -26px 18px;background-size:cover;background-position:center;position:relative;filter:grayscale(1) contrast(1.05);transition:filter .7s,transform 1.2s cubic-bezier(.16,1,.3,1)}
+.card .cimg:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#0e1d27);}
+.card .cimg:before{content:"";position:absolute;inset:0;background:var(--teal);mix-blend-mode:multiply;opacity:.55;transition:opacity .7s}
+.card:hover .cimg{filter:none}.card:hover .cimg:before{opacity:0}
+.card svg{margin-bottom:0;margin-top:-50px;position:relative;z-index:2;background:#0e1d27;border-radius:14px;padding:8px;width:54px;height:54px;border:1px solid rgba(127,227,255,.25)}
+.card h3{margin-top:16px}
+/* ---- CARE circles ---- */
+.care{background:var(--night);color:#E6F4F8;padding:130px 0;overflow:hidden;position:relative}
+.care .eyebrow{color:var(--ice)}.care h2 em{color:var(--ice)}
+.circles{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-top:70px;align-items:center}
+.circ{position:relative;aspect-ratio:1;max-width:340px;margin:0 auto;width:100%;cursor:pointer}
+.circ:nth-child(2){transform:translateY(60px)}
+.circ .v{position:absolute;inset:14%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(127,227,255,.25),0 30px 80px -20px rgba(127,227,255,.25);transition:inset .8s cubic-bezier(.16,1,.3,1)}
+.circ:hover .v{inset:8%}
+.circ video{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.circ svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}.circ:hover svg{animation-duration:8s}
+.circ text{font:700 11.5px var(--sans);letter-spacing:.32em;fill:#9fe9ff;text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.circ h3{position:absolute;left:0;right:0;bottom:-58px;text-align:center;font-size:26px}
+@media(max-width:860px){.circles{grid-template-columns:1fr;gap:110px}.circ:nth-child(2){transform:none}}
+/* ---- SMILES wall ---- */
+.smiles{padding:130px 0 120px;background:var(--ivory)}
+.wall{columns:4;column-gap:14px;margin-top:50px}
+.wall figure{break-inside:avoid;margin:0 0 14px;border-radius:22px;overflow:hidden;position:relative;cursor:pointer;background:#ddd}
+.wall img{width:100%;display:block;filter:grayscale(1) contrast(1.08) brightness(1.02);transition:filter .9s,transform 1.4s cubic-bezier(.16,1,.3,1)}
+.wall figure:hover img,.wall figure.lit img{filter:none;transform:scale(1.05)}
+.wall figcaption{position:absolute;left:14px;bottom:14px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);font:700 12px var(--sans);letter-spacing:.08em;color:var(--ink);opacity:0;transform:translateY(10px);transition:.5s cubic-bezier(.16,1,.3,1)}
+.wall figure.lit figcaption,.wall figure:hover figcaption{opacity:1;transform:none}
+@media(max-width:900px){.wall{columns:2}}
+.spark{position:fixed;pointer-events:none;z-index:80;font-size:14px;color:var(--gold);text-shadow:0 0 10px rgba(255,255,255,.9);will-change:transform,opacity}
+.credit{font-size:11.5px;opacity:.55;width:100%;margin-top:10px}
+/* ---- motion system ---- */
+.split .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .12em 0;margin:0 -.06em -.12em 0}
+.split .wi{display:inline-block;transform:translate3d(0,108%,0) rotate(5deg);transform-origin:0 100%;transition:transform 1.25s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d)*70ms + .05s)}
+.split.shown .wi{transform:none}
+.reveal{opacity:0;transform:translate3d(0,28px,0);filter:blur(8px);transition:opacity 1.1s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1),filter 1.1s cubic-bezier(.16,1,.3,1);transition-delay:.25s}
+.reveal.shown{opacity:1;transform:none;filter:none}
+.stag>*{opacity:0;transform:translate3d(0,34px,0) scale(.97);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*90ms + .2s)}
+.stag.shown>*{opacity:1;transform:none}
+.stage{opacity:0;transition:opacity 1.6s ease .1s}.stage.shown{opacity:1}
+.hero .tag{opacity:0;transform:translateY(14px) scale(.94);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.stage.shown .tag{opacity:1;transform:none;animation:bob 6s ease-in-out infinite}
+.stage.shown .tag:nth-of-type(1){transition-delay:1.3s;animation-delay:2.2s}.stage.shown .tag:nth-of-type(2){transition-delay:1.5s;animation-delay:3.1s}.stage.shown .tag:nth-of-type(3){transition-delay:1.7s;animation-delay:4s}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.hero:before{content:"";position:absolute;width:62vw;height:62vw;right:-12vw;top:-8vw;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(127,227,255,.28),rgba(31,165,154,.10) 45%,transparent 70%);filter:blur(30px);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(-6vw,4vw) scale(1.12)}}
+.btn{will-change:transform;transition:background .25s,color .25s,border-color .25s,transform .5s cubic-bezier(.16,1,.3,1)}
+.card{position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.16,1,.3,1),border-color .35s}
+.card:hover{transform:none}
+.card:after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(127,227,255,.14),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover:after{opacity:1}
+.stepnote.swap{animation:swap .6s cubic-bezier(.16,1,.3,1)}@keyframes swap{from{opacity:0;transform:translateY(10px)}}
+.layer{transition:background .35s,border-color .35s,color .35s,transform .45s cubic-bezier(.16,1,.3,1)}.layer:hover{transform:translateX(6px)}
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--teal),var(--ice));z-index:60}
+@media(prefers-reduced-motion:reduce){.split .wi,.reveal,.stag>*,.stage,.hero .tag{transform:none!important;opacity:1!important;filter:none!important;transition:none!important;animation:none!important}}
+
+
+/* ===== artistic layer ===== */
+#polish{display:none}
+html.intro #polish{display:grid;place-items:center;position:fixed;inset:0;z-index:200;background:radial-gradient(60% 60% at 50% 45%,#fff,var(--ivory) 70%);animation:polOut .8s cubic-bezier(.7,0,.2,1) 2.15s forwards}
+#polish .pin{text-align:center;position:relative}
+#polish svg.arc{width:min(300px,62vw);display:block;margin:0 auto;overflow:visible}
+#polish .arc path{fill:none;stroke:url(#pg);stroke-width:5;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:arcDraw 1.15s cubic-bezier(.6,0,.2,1) .25s forwards}
+#polish .st{position:absolute;right:calc(50% - min(150px,31vw) - 16px);top:-8px;width:34px;height:34px;transform:scale(0) rotate(-40deg);animation:stPop .7s cubic-bezier(.2,1.6,.4,1) 1.25s forwards}
+#polish .nm{font:400 30px var(--serif);letter-spacing:-.01em;margin-top:22px;opacity:0;animation:fadeUp .8s ease .5s forwards}#polish .nm em{font-style:italic;color:var(--teal2)}
+#polish .sub{font:700 10.5px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin-top:8px;opacity:0;animation:fadeUp .8s ease .8s forwards}
+@keyframes arcDraw{to{stroke-dashoffset:0}}
+@keyframes stPop{60%{transform:scale(1.25) rotate(8deg)}to{transform:scale(1) rotate(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes polOut{to{opacity:0;visibility:hidden;transform:scale(1.04)}}
+/* eyebrow glint */
+.eyebrow::before{content:"";display:inline-block;width:11px;height:11px;margin-right:10px;vertical-align:-1px;background:var(--gold);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:twk 3.6s ease-in-out infinite}
+@keyframes twk{0%,100%{transform:scale(.7) rotate(0);opacity:.6}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+/* smile underline under the hero word */
+.hero h1 em{position:relative;display:inline-block}
+.hero h1 em::after{content:"";position:absolute;left:2%;right:4%;bottom:-.16em;height:.22em;background:no-repeat center/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 30' preserveAspectRatio='none'%3E%3Cpath d='M4 6 Q150 40 296 6' fill='none' stroke='%231FA59A' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.6,0,.2,1) 1.1s;pointer-events:none}
+.hero h1.shown em::after{clip-path:inset(0 0 0 0)}
+/* mint bubbles */
+.hero .wrap{position:relative;z-index:1}
+.bubs{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bub{position:absolute;bottom:-90px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(127,227,255,.22) 38%,rgba(31,165,154,.10) 70%,rgba(31,165,154,0) 72%);box-shadow:inset 0 0 0 1px rgba(31,165,154,.14);animation:bubUp linear infinite;opacity:0}
+@keyframes bubUp{0%{transform:translate3d(0,0,0) scale(.7);opacity:0}12%{opacity:.9}50%{transform:translate3d(18px,-52vh,0) scale(1)}88%{opacity:.7}100%{transform:translate3d(-12px,-108vh,0) scale(1.08);opacity:0}}
+/* enamel shine sweep */
+.btn.fill{position:relative;overflow:hidden}
+.btn.fill::after,.wall figure::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);pointer-events:none}
+.btn.fill::after{animation:shine 5.5s ease-in-out infinite}
+.wall figure:hover::after{animation:shine 1s ease-out}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+/* tap sparkles */
+.spk{position:fixed;z-index:150;pointer-events:none;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);background:var(--c);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:spk .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes spk{0%{transform:translate(0,0) scale(0) rotate(0)}35%{transform:translate(calc(var(--x)*.6),calc(var(--y)*.6)) scale(1.1) rotate(40deg);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(0) rotate(110deg);opacity:0}}
+/* mirror cursor */
+#mir{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid rgba(31,165,154,.55);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.55),rgba(127,227,255,.10) 55%,transparent 70%);pointer-events:none;z-index:140;opacity:0;transition:opacity .3s,width .3s,height .3s,margin .3s,border-color .3s;mix-blend-mode:multiply}
+#mir.on{opacity:1}#mir.big{width:62px;height:62px;margin:-31px 0 0 -31px;border-color:rgba(199,166,107,.8)}
+@media(hover:none){#mir{display:none}}
+/* appointment chip */
+#appt{position:fixed;right:18px;bottom:18px;z-index:120;display:flex;align-items:center;gap:10px;padding:11px 16px 11px 12px;border-radius:999px;background:rgba(15,27,36,.92);backdrop-filter:blur(10px);color:#fff;font:600 13.5px var(--sans);text-decoration:none;box-shadow:0 18px 40px -16px rgba(15,27,36,.6);transform:translateY(90px);opacity:0;transition:transform .6s cubic-bezier(.2,1.2,.3,1),opacity .4s}
+#appt.on{transform:none;opacity:1}
+#appt i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--ice));display:grid;place-items:center;font-style:normal;color:#06222a;font-size:13px}
+#appt small{display:block;font:700 9.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ice);opacity:.85}
+@media(max-width:600px){#appt{right:12px;bottom:12px}}
+.slot{transition:transform .25s cubic-bezier(.2,1.6,.4,1),background .2s,color .2s}.slot:active{transform:scale(.92)}.slot.on{transform:translateY(-2px)}
+/* FAQ plus */
+summary:after{transition:transform .35s cubic-bezier(.2,1.4,.4,1);display:inline-block}details[open] summary:after{transform:rotate(180deg)}
+details p{animation:fadeUp .5s ease}
+/* footer wordmark */
+footer{position:relative;overflow:hidden}
+.bigw{font:italic 300 clamp(110px,27vw,400px)/.8 var(--serif);letter-spacing:-.05em;text-align:center;margin:50px 0 -.12em;background:linear-gradient(100deg,rgba(127,227,255,.10) 0%,rgba(127,227,255,.10) 40%,rgba(255,255,255,.75) 50%,rgba(127,227,255,.10) 60%,rgba(127,227,255,.10) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wsh 7s ease-in-out infinite;user-select:none;white-space:nowrap}
+@keyframes wsh{0%,20%{background-position:120% 0}80%,100%{background-position:-20% 0}}
+.keep{text-align:center;font:700 10.5px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#5f7b86;margin-top:44px}
+@media(prefers-reduced-motion:reduce){html.intro #polish{display:none}.bub,.bigw,.btn.fill::after,.eyebrow::before{animation:none}.spk{display:none}}
+</style></head>
+<body>
+<div id="polish" aria-hidden="true"><div class="pin">
+ <svg class="arc" viewBox="0 0 300 70"><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#0E7C74"/><stop offset="1" stop-color="#7FE3FF"/></linearGradient></defs><path d="M10 12 Q150 92 290 12"/></svg>
+ <svg class="st" viewBox="0 0 34 34"><path d="M17 0l3 14 14 3-14 3-3 14-3-14-14-3 14-3z" fill="#C7A66B"/></svg>
+ <div class="nm">Max-Care <em>Dental</em></div><div class="sub">polishing your first glance</div>
+</div></div>
+<div id="mir"></div>
+<a id="appt" href="#book"><i>✓</i><span><small>Your pick</small><span id="apt"></span></span></a>
+<div class="progress" id="prog"></div>
+<div class="concept"><b>Made for Max-Care Dental Clinic</b> · a free website concept by FirstGlance Studio. Not the official website.</div>
+<nav><div class="wrap">
+ <a class="logo" href="#top"><svg viewBox="0 0 32 32"><path d="M9 4c-4 0-6 3-6 7 0 5 2 7 3 11 1 5 2 8 4 8s2-4 3-7c.5-1.5 1.5-2 3-2s2.5.5 3 2c1 3 1 7 3 7s3-3 4-8c1-4 3-6 3-11 0-4-2-7-6-7-3 0-4 2-7 2S12 4 9 4Z" fill="none" stroke="#0E7C74" stroke-width="2"/></svg>Max-Care Dental</a>
+ <ul><li><a href="#studio">The studio</a></li><li><a href="#tech">Technology</a></li><li><a href="#implant">Implants</a></li><li><a href="#smile">Smile makeover</a></li><li><a href="#services">Services</a></li></ul>
+ <a class="btn fill" href="#book" style="padding:11px 20px;font-size:14px">Book a visit</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="bubs" id="bubs"></div><div class="wrap">
+ <div>
+  <div class="eyebrow reveal">Modern dental studio · Est. for your city</div>
+  <h1 class="split" style="margin-top:18px">Healthy teeth.<br><em>Unforgettable</em> smiles.</h1>
+  <p class="lead reveal">Gentle check-ups, invisible aligners, same-day crowns and implants, explained in 3D before anyone picks up a tool.</p>
+  <div class="row reveal"><a class="btn fill" href="#book">Book a consultation →</a><a class="btn" href="#tech">See how we work</a></div>
+  <div class="trust stag"><span><b>3D</b>digital scans</span><span><b>Same-day</b>crowns</span><span><b>Gentle</b>care for anxious patients</span></div>
+ </div>
+ <div class="stage"><canvas id="hero3d" aria-label="3D tooth you can rotate"></canvas>
+  <div class="tag" style="left:2%;top:18%"><b><i></i>Enamel shine</b>polishing & whitening</div>
+  <div class="tag" style="right:0;top:46%"><b><i></i>Root health</b>gentle root canal care</div>
+  <div class="tag" style="left:8%;bottom:16%"><b><i></i>Crown fit</b>3D-scanned, no goo</div>
+  <div class="dragtip">⟲ drag to rotate</div>
+ </div>
+</div></header>
+
+<section class="film" id="film"><div class="fs">
+ <video id="filmv" muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=1600&q=78" src="https://videos.pexels.com/video-files/7802994/7802994-hd_1920_1078_30fps.mp4" aria-label="A dentist talking with a relaxed patient"></video>
+ <div class="shade" id="fshade"></div>
+ <div class="knock" id="knock"><span id="kw">smile.</span></div>
+ <div class="hint" id="fhint">scroll</div>
+ <div class="fcap" id="fcap"><h2>Dentistry that feels <em>like care.</em></h2><p>We talk first, explain everything, and go at your pace.</p></div>
+</div></section>
+
+<section class="studio" id="studio"><div class="ss">
+ <div class="head"><div><div class="eyebrow">Step inside</div><h2 class="split" style="margin-top:12px">A studio built <em>around you.</em></h2></div><div class="count"><b id="sn">01</b> / 06</div></div>
+ <div class="track" id="track"><div class="frame"><span class="no">01</span><div class="ph"><i style="background-image:url(https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=78)"></i></div><h3>The studio</h3><p>Bright, calm and spotless, designed to feel nothing like the dentist you remember.</p></div><div class="frame"><span class="no">02</span><div class="ph"><i style="background-image:url(https://images.unsplash.com/photo-1643660526741-094639fbe53a?auto=format&fit=crop&w=1200&q=78)"></i></div><h3>The chair</h3><p>Ergonomic chairs, a ceiling screen and a stop signal that you control.</p></div><div class="frame"><span class="no">03</span><div class="ph"><i style="background-image:url(https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=1200&q=78)"></i></div><h3>The conversation</h3><p>We talk first. Every plan is explained, with prices, before anything begins.</p></div><div class="frame"><span class="no">04</span><div class="ph"><i style="background-image:url(https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?auto=format&fit=crop&w=1200&q=78)"></i></div><h3>The scan</h3><p>Digital 3D scans replace messy impressions and take just minutes.</p></div><div class="frame"><span class="no">05</span><div class="ph"><i style="background-image:url(https://images.unsplash.com/photo-1564420228450-d9a5bc8d6565?auto=format&fit=crop&w=1200&q=78)"></i></div><h3>The aligners</h3><p>Clear, removable trays, planned in 3D from day one.</p></div><div class="frame"><span class="no">06</span><div class="ph"><i style="background-image:url(https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&w=1200&q=78)"></i></div><h3>The implant</h3><p>A permanent tooth that looks, feels and bites like your own.</p></div><div class="frame cta"><div class="ph"><div><h3>Come say <em>hello.</em></h3><a class="btn" href="#book">Book a visit →</a></div></div></div></div>
+ <div class="sbar"><i id="sbar"></i></div>
+</div></section>
+
+<section class="tech" id="tech"><div class="wrap grid">
+ <div>
+  <div class="eyebrow reveal">Precision technology</div>
+  <h2 class="split" style="margin-top:16px">See inside your tooth <em>before we treat it.</em></h2>
+  <p class="l reveal">Our 3D scan shows every layer, so you understand exactly what's happening and why. Tap a layer to explore.</p>
+  <div class="layers stag" id="layers">
+   <button class="layer on" data-l="0"><span class="dot" style="color:#7FE3FF;background:#7FE3FF"></span><span>Enamel<small>The hardest surface in your body. Whitening & bonding live here.</small></span></button>
+   <button class="layer" data-l="1"><span class="dot" style="color:#FFD58A;background:#FFD58A"></span><span>Dentin<small>Sensitive layer beneath. Fillings & crowns protect it.</small></span></button>
+   <button class="layer" data-l="2"><span class="dot" style="color:#FF7A9A;background:#FF7A9A"></span><span>Pulp & nerve<small>The living core. Root canal care keeps it pain-free.</small></span></button>
+   <button class="layer" data-l="3"><span class="dot" style="color:#B49CFF;background:#B49CFF"></span><span>Roots<small>Anchor the tooth in bone. Implants replace these.</small></span></button>
+  </div>
+ </div>
+ <div class="holo reveal"><canvas id="holo3d" aria-label="Holographic 3D scan of a tooth"></canvas>
+  <div class="hud hl" style="left:2%;top:8%"><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(127,227,255,.2)" stroke-width="4"/><circle id="g1" cx="50" cy="50" r="42" fill="none" stroke="#7FE3FF" stroke-width="4" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)"/></svg>Scan<b id="scanpct">0%</b></div>
+  <div class="hud" style="right:2%;top:10%;text-align:right">Layer<b id="layername">Enamel</b></div>
+  <div class="hud" style="right:4%;bottom:46px;text-align:right">Mode<b>3D digital scan</b></div>
+  <div class="scanbar"><i id="scanbar"></i></div>
+ </div>
+</div></section>
+
+<section class="implant" id="implant"><div class="wrap grid">
+ <div class="ibox reveal"><canvas id="imp3d" aria-label="3D dental implant assembling"></canvas></div>
+ <div>
+  <div class="eyebrow reveal">Implants, explained</div>
+  <h2 class="split" style="margin-top:16px">A new tooth, <em>built in three parts.</em></h2>
+  <p class="reveal" style="color:var(--mut);margin-top:18px">Slide to assemble a dental implant, exactly as we'd show you in the chair.</p>
+  <div class="slider reveal"><input type="range" id="assemble" min="0" max="100" value="0" aria-label="Assemble the implant"><div class="steps"><span data-s="0" class="on">Post</span><span data-s="1">Abutment</span><span data-s="2">Crown</span><span data-s="3">Done</span></div></div>
+  <div class="stepnote reveal" id="stepnote"></div>
+ </div>
+</div></section>
+
+<section class="smile" id="smile"><div class="wrap grid">
+ <div>
+  <div class="eyebrow reveal">Smile makeover</div>
+  <h2 class="split" style="margin-top:16px">Drag to see your <em>smile transformation.</em></h2>
+  <p class="reveal" style="color:var(--mut);margin-top:18px;max-width:460px">Aligners straighten, whitening brightens. Pick a shade to preview how bright you'd like to go.</p>
+  <div class="shades reveal" id="shades"></div>
+  <p class="note">Illustration only. Your dentist will recommend a natural, healthy shade.</p>
+ </div>
+ <div class="ba reveal" id="ba">
+  <svg viewBox="0 0 400 300" class="before" id="svgB"></svg>
+  <svg viewBox="0 0 400 300" class="after" id="svgA"></svg>
+  <span class="lb" style="left:16px">Before</span><span class="lb" style="right:16px">After</span>
+  <div class="handle" id="handle"></div>
+ </div>
+</div></section>
+
+<section class="services" id="services"><div class="wrap">
+ <div><div class="eyebrow reveal">What we do</div><h2 class="split" style="margin-top:16px">Everything your smile needs, <em>under one roof.</em></h2></div>
+ <div class="cards stag">
+  <div class="card"><div class="cimg" style="background-image:url(https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=700&q=78)"></div><svg viewBox="0 0 48 48" fill="none" stroke="#7FE3FF" stroke-width="2"><path d="M14 8c-5 0-8 4-8 9 0 6 3 9 4 14 1 6 3 10 5 10s3-5 4-9c.5-2 2-3 5-3s4.5 1 5 3c1 4 2 9 4 9s4-4 5-10c1-5 4-8 4-14 0-5-3-9-8-9-4 0-6 3-10 3s-6-3-10-3Z"/></svg><h3>Check-ups & cleaning</h3><p>Gentle scale & polish, digital X-rays and a clear plan, every six months.</p></div>
+  <div class="card"><div class="cimg" style="background-image:url(https://images.unsplash.com/photo-1564420228450-d9a5bc8d6565?auto=format&fit=crop&w=700&q=78)"></div><svg viewBox="0 0 48 48" fill="none" stroke="#7FE3FF" stroke-width="2"><rect x="6" y="16" width="36" height="16" rx="8"/><path d="M12 16v16M18 16v16M24 16v16M30 16v16M36 16v16"/></svg><h3>Invisible aligners</h3><p>Clear trays that straighten teeth quietly, planned in 3D from day one.</p></div>
+  <div class="card"><div class="cimg" style="background-image:url(https://images.unsplash.com/photo-1593022356769-11f762e25ed9?auto=format&fit=crop&w=700&q=78)"></div><svg viewBox="0 0 48 48" fill="none" stroke="#7FE3FF" stroke-width="2"><path d="M16 6h16l-2 10H18z"/><path d="M20 16v6h8v-6M21 22l-1 4 8 2-1 4 6 2-1 4M24 22v20"/></svg><h3>Implants & crowns</h3><p>Permanent replacements that look, feel and bite like your own teeth.</p></div>
+  <div class="card"><div class="cimg" style="background-image:url(https://images.unsplash.com/photo-1567516364473-233c4b6fcfbe?auto=format&fit=crop&w=700&q=78)"></div><svg viewBox="0 0 48 48" fill="none" stroke="#7FE3FF" stroke-width="2"><circle cx="24" cy="24" r="8"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4"/></svg><h3>Whitening</h3><p>Safe, dentist-led brightening, in the studio or with take-home trays.</p></div>
+ </div>
+</div></section>
+
+
+<section class="care" id="care"><div class="wrap">
+ <div style="max-width:720px"><div class="eyebrow reveal">The way we care</div><h2 class="split" style="margin-top:16px">Sterile. Calm. <em>Precise.</em></h2><p class="reveal" style="color:#9fb7c2;margin-top:18px;max-width:520px">Small rituals that make a big difference, every visit, every patient.</p></div>
+ <div class="circles stag">
+  <div class="circ"><svg viewBox="0 0 200 200"><defs><path id="rp6544" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#rp6544">Sterilised · every tool · every time · </textPath></text></svg><div class="v"><video muted loop playsinline autoplay preload="metadata" src="https://videos.pexels.com/video-files/32810119/13986243_720_1280_25fps.mp4"></video></div><h3>Sterile by habit</h3></div>
+  <div class="circ"><svg viewBox="0 0 200 200"><defs><path id="rp6567" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#rp6567">Your shade · your smile · matched by eye · </textPath></text></svg><div class="v"><video muted loop playsinline autoplay preload="metadata" src="https://videos.pexels.com/video-files/6630465/6630465-sd_960_506_25fps.mp4"></video></div><h3>Matched to you</h3></div>
+  <div class="circ"><svg viewBox="0 0 200 200"><defs><path id="rp5488" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#rp5488">Gentle hands · calm room · no rush · </textPath></text></svg><div class="v"><video muted loop playsinline autoplay preload="metadata" src="https://videos.pexels.com/video-files/6763242/6763242-hd_1280_720_25fps.mp4"></video></div><h3>Calm by design</h3></div>
+ </div>
+</div></section>
+
+<section class="smiles" id="smiles"><div class="wrap">
+ <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap"><div><div class="eyebrow reveal">Smiles</div><h2 class="split" style="margin-top:16px">Confidence looks good <em>on everyone.</em></h2></div><p class="reveal" style="color:var(--mut);max-width:340px">Touch a smile to bring it to life ✦</p></div>
+ <div class="wall reveal"><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2?auto=format&fit=crop&w=600&q=78"><figcaption>✦ Radiant</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1603024831285-6c56249e72d7?auto=format&fit=crop&w=600&q=78"><figcaption>✦ Confident</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=78"><figcaption>✦ Natural</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?auto=format&fit=crop&w=600&q=78"><figcaption>✦ Bright</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1570840934347-4dc56c98b8ef?auto=format&fit=crop&w=600&q=78"><figcaption>✦ Joyful</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1592234789031-94bf65f630ed?auto=format&fit=crop&w=600&q=78"><figcaption>✦ Fresh</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1562337404-3044c84ac061?auto=format&fit=crop&w=600&q=78"><figcaption>✦ Healthy</figcaption></figure><figure><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1567516364473-233c4b6fcfbe?auto=format&fit=crop&w=600&q=78"><figcaption>✦ Yours</figcaption></figure></div>
+</div></section>
+<section class="plan" id="book"><div class="wrap">
+ <div style="max-width:700px"><div class="eyebrow reveal">Plan & book</div><h2 class="split" style="margin-top:16px">Know the cost. <em>Book in 30 seconds.</em></h2></div>
+ <div class="grid" style="margin-top:46px">
+  <div class="panel reveal">
+   <span class="lbl">Estimate your treatment</span>
+   <div id="opts"></div>
+   <div class="total"><span>Estimated from</span><b id="tot">₹0</b></div>
+   <p class="note">Sample prices for this demo. Your clinic's real prices go here.</p>
+  </div>
+  <div class="panel reveal">
+   <span class="lbl">Pick a day</span><div class="slots" id="days"></div>
+   <span class="lbl">Pick a time</span><div class="slots" id="times"></div>
+   <span class="lbl">Your name</span><input class="in" id="nm" placeholder="e.g. Rohan" autocomplete="name">
+   <div class="msg" id="msg"></div>
+   <a class="btn fill" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+  </div>
+ </div>
+</div></section>
+
+<section class="faq"><div class="wrap">
+ <details class="reveal"><summary>Does it hurt?</summary><p>Most treatments are done with gentle local anaesthesia, and we go at your pace. Nervous patients can ask for extra breaks, music and a stop signal.</p></details>
+ <details class="reveal"><summary>How long do implants take?</summary><p>Usually a few months from post to crown, so the bone can heal around the implant. We'll show you each step in 3D first.</p></details>
+ <details class="reveal"><summary>Are aligners really invisible?</summary><p>They're clear and thin, so most people won't notice them in everyday conversation.</p></details>
+</div></section>
+
+<footer><div class="wrap"><div><b>Max-Care Dental Clinic</b><br>New Chandigarh, Punjab</div><div>Mon–Sat · 10am – 8pm<br>WhatsApp: +91 73407 34343</div><div>Website concept by <a href="https://firstglancestudio.in" style="color:#7FE3FF">FirstGlance Studio</a></div><div class="credit">Sample imagery: free-license photos from Unsplash and videos from Pexels, replaced with your clinic's own photos.</div></div><div class="keep">Keep smiling</div><div class="bigw" aria-hidden="true">smile.</div></footer>
+
+<script>
+
+/* split headings into masked words */
+document.querySelectorAll('.split').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(' ');return}const a=document.createElement('span');a.className='wm';const b=document.createElement('span');b.className='wi';b.style.setProperty('--d',i++);b.textContent=w;a.append(b);f.append(a)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(h)});
+document.querySelectorAll('.stag').forEach(s=>[...s.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal,.split,.stag,.stage').forEach(e=>io.observe(e));
+/* magnetic buttons */
+if(matchMedia('(hover:hover)').matches){document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+ document.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.transform=`perspective(800px) rotateX(${(.5-y)*9}deg) rotateY(${(x-.5)*11}deg) translateY(-6px)`});c.addEventListener('pointerleave',()=>c.style.transform='')})}
+/* scroll progress */
+const prog=document.getElementById('prog');addEventListener('scroll',()=>{prog.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`},{passive:true});
+
+/* ---- smile before/after ---- */
+const SH=[['B1','#FBF8F1'],['A1','#F4EEDF'],['A2','#EDE2C8'],['A3','#E4D3AE'],['B3','#DDC99A']];let shade=SH[0][1];
+function smileSVG(after){const teethC=after?shade:'#DCC58F';let t='';const xs=[96,130,163,197,231,264,298];
+ for(let i=0;i<7;i++){const w=i==3?36:i==2||i==4?34:30;let x=xs[i]-w/2+(after?0:(i==2?-6:i==4?8:0));const rot=after?0:(i==2?-9:i==5?7:i==1?4:0);const h=i==3?58:i==2||i==4?54:48;const y=after?128:(i==4?136:i==1?131:128);
+  t+=`<g transform="rotate(${rot} ${x+w/2} ${y})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${teethC}" stroke="${after?'#e8e1d2':'#b89d63'}" stroke-width="1.5"/>${after?`<rect x="${x+5}" y="${y+6}" width="${w*.25}" height="${h*.55}" rx="4" fill="#fff" opacity=".7"/>`:`<path d="M${x+4} ${y+h-12}h${w-8}" stroke="#a98d52" stroke-width="3" opacity=".45"/>`}</g>`}
+ const bottom=[110,140,170,200,230,260,290].map((x,i)=>`<rect x="${x-14+(after?0:(i==3?5:0))}" y="190" width="28" height="34" rx="8" fill="${teethC}" stroke="${after?'#e8e1d2':'#b89d63'}" stroke-width="1.2" ${after?'':(i==3?'transform="rotate(8 200 200)"':'')}/>`).join('');
+ return `<defs><radialGradient id="sk${after?1:0}" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#f3d6c8"/><stop offset="1" stop-color="#d9a891"/></radialGradient></defs><rect width="400" height="300" fill="url(#sk${after?1:0})"/>
+ <path d="M50 150 Q200 70 350 150 Q200 270 50 150Z" fill="#5a1f26"/>${t}${bottom}
+ <path d="M44 150 Q120 96 200 112 Q280 96 356 150 Q280 122 200 126 Q120 122 44 150Z" fill="#c4605f"/><path d="M44 150 Q200 300 356 150 Q280 226 200 230 Q120 226 44 150Z" fill="#cc6a68"/>
+ <path d="M150 248 Q200 262 250 248" stroke="#e79c93" stroke-width="4" fill="none" opacity=".6"/>`}
+function drawSmile(){svgB.innerHTML=smileSVG(false);svgA.innerHTML=smileSVG(true)}
+const shEl=document.getElementById('shades');SH.forEach(([n,c],i)=>{const b=document.createElement('button');b.className='shade'+(i==0?' on':'');b.innerHTML=`<i style="background:${c}"></i>${n}`;b.onclick=()=>{shade=c;shEl.querySelectorAll('.shade').forEach(x=>x.classList.toggle('on',x===b));drawSmile()};shEl.appendChild(b)});drawSmile();
+const ba=document.getElementById('ba'),hd=document.getElementById('handle');let dragBA=false;
+function setBA(p){p=Math.max(.04,Math.min(.96,p));svgA.style.clipPath=`inset(0 0 0 ${p*100}%)`;hd.style.left=p*100+'%'}
+ba.addEventListener('pointerdown',e=>{dragBA=true;ba.setPointerCapture(e.pointerId);const r=ba.getBoundingClientRect();setBA((e.clientX-r.left)/r.width)});
+ba.addEventListener('pointermove',e=>{if(!dragBA)return;const r=ba.getBoundingClientRect();setBA((e.clientX-r.left)/r.width)});ba.addEventListener('pointerup',()=>dragBA=false);
+let baAuto=true;ba.addEventListener('pointerdown',()=>baAuto=false);new IntersectionObserver(e=>{if(e[0].isIntersecting&&baAuto){let t0=performance.now();(function an(t){if(!baAuto)return;const k=(t-t0)/2400;if(k>1)return;setBA(.5+.38*Math.sin(k*Math.PI*2)*Math.exp(-k*.8));requestAnimationFrame(an)})(t0)}},{threshold:.6}).observe(ba);
+
+/* ---- FILM knockout ---- */
+const film=document.getElementById('film'),kw=document.getElementById('kw'),knock=document.getElementById('knock'),fcap=document.getElementById('fcap'),fshade=document.getElementById('fshade'),filmv=document.getElementById('filmv'),fhint=document.getElementById('fhint');
+new IntersectionObserver(e=>{e[0].isIntersecting?filmv.play().catch(()=>{}):filmv.pause()}).observe(film);
+function filmTick(){const r=film.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const z=Math.pow(Math.min(1,p/.62),2.6);kw.style.transform=`scale(${1+z*38})`;knock.style.opacity=p<.5?1:Math.max(0,1-(p-.5)/.14);fshade.style.opacity=Math.min(1,Math.max(0,(p-.6)/.15));fcap.classList.toggle('on',p>.68);fhint.style.opacity=1-p*6}
+/* ---- STUDIO horizontal ---- */
+const studio=document.getElementById('studio'),track=document.getElementById('track'),sbar=document.getElementById('sbar'),sn=document.getElementById('sn'),frs=[...track.querySelectorAll('.frame')];
+function studioTick(){if(innerWidth<=900)return;const r=studio.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const max=track.scrollWidth-innerWidth;track.style.transform=`translate3d(${-p*max}px,0,0)`;sbar.style.width=p*100+'%';sn.textContent='0'+Math.min(6,1+Math.floor(p*6.2));
+ frs.forEach(f=>{const b=f.getBoundingClientRect(),c=(b.left+b.width/2)/innerWidth-.5;const i=f.querySelector('.ph i');if(i)i.style.transform=`translate3d(${c*-12}%,0,0) scale(${1.02+Math.abs(c)*.08})`})}
+let tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{filmTick();studioTick();tk=false})},{passive:true});addEventListener('resize',()=>{filmTick();studioTick()});filmTick();studioTick();
+/* ---- care circles: play/pause offscreen ---- */
+document.querySelectorAll('.circ video').forEach(v=>new IntersectionObserver(e=>{e[0].isIntersecting?v.play().catch(()=>{}):v.pause()}).observe(v));
+/* ---- sparkles ---- */
+const SPK=['✦','✧','✦','·'];function spark(x,y,n=1,spread=30){for(let k=0;k<n;k++){const s=document.createElement('span');s.className='spark';s.textContent=SPK[Math.random()*SPK.length|0];s.style.left=x+'px';s.style.top=y+'px';s.style.color=Math.random()<.5?'#C7A66B':'#7FE3FF';s.style.fontSize=(10+Math.random()*14)+'px';document.body.appendChild(s);const a=Math.random()*6.28,d=spread*(.4+Math.random());s.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d-20}px)) scale(1) rotate(${Math.random()*180}deg)`,opacity:0}],{duration:900+Math.random()*700,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>s.remove()}}
+let lastS=0;document.querySelectorAll('.smiles,.hero,#ba').forEach(el=>el.addEventListener('pointermove',e=>{const n=performance.now();if(n-lastS>55&&matchMedia('(hover:hover)').matches){lastS=n;spark(e.clientX,e.clientY,1,26)}}));
+document.querySelectorAll('.wall figure').forEach(f=>f.addEventListener('click',e=>{f.classList.toggle('lit');spark(e.clientX,e.clientY,16,110)}));
+
+/* ---- estimator ---- */
+const TR=[['Check-up & cleaning',1200,'per visit'],['Teeth whitening',6500,'in-studio'],['Invisible aligners',65000,'full course'],['Dental implant + crown',35000,'per tooth'],['Root canal + crown',9000,'per tooth']];
+const opts=document.getElementById('opts');TR.forEach(([n,p,u],i)=>{const l=document.createElement('label');l.className='opt';l.innerHTML=`<input type="checkbox" value="${i}" ${i==0?'checked':''}><span>${n}<br><small>${u}</small></span><b>₹${p.toLocaleString('en-IN')}</b>`;opts.appendChild(l)});
+function tot(){let s=0;const sel=[];opts.querySelectorAll('input:checked').forEach(i=>{s+=TR[i.value][1];sel.push(TR[i.value][0])});document.getElementById('tot').textContent='₹'+s.toLocaleString('en-IN');return sel}
+opts.addEventListener('change',()=>{tot();upd()});
+/* ---- booking ---- */
+const days=document.getElementById('days'),times=document.getElementById('times');let day=null,time=null;
+const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];const now=new Date();
+for(let i=1;i<=5;i++){const d=new Date(now);d.setDate(now.getDate()+i);const b=document.createElement('button');b.className='slot';b.textContent=dn[d.getDay()]+' '+d.getDate();b.onclick=()=>{day=b.textContent;days.querySelectorAll('.slot').forEach(x=>x.classList.toggle('on',x===b));upd()};days.appendChild(b)}
+['10:00','11:30','13:00','16:00','17:30','19:00'].forEach(t=>{const b=document.createElement('button');b.className='slot';b.textContent=t;b.onclick=()=>{time=t;times.querySelectorAll('.slot').forEach(x=>x.classList.toggle('on',x===b));upd()};times.appendChild(b)});
+const nm=document.getElementById('nm'),msg=document.getElementById('msg'),wa=document.getElementById('wa');nm.oninput=upd;
+function upd(){const sel=tot();const t=`Hi Max-Care Dental! I'd like to book: ${sel.join(', ')||'a check-up'}.\n${day?'Day: '+day:'Day: any'}${time?' · '+time:''}\nName: ${nm.value.trim()||'—'}`;msg.textContent=t;wa.href='https://wa.me/917340734343?text='+encodeURIComponent(t)}upd();
+</script>
+
+<script>
+(function(){
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* bubbles */
+const bb=document.getElementById('bubs');if(bb&&!rm){const n=innerWidth<700?7:13;for(let i=0;i<n;i++){const b=document.createElement('span');b.className='bub';const z=14+Math.random()*58;b.style.cssText=`left:${Math.random()*96}%;width:${z}px;height:${z}px;animation-duration:${13+Math.random()*14}s;animation-delay:${-Math.random()*20}s`;bb.appendChild(b)}}
+/* tap sparkles */
+const C=['#1FA59A','#7FE3FF','#C7A66B','#ffffff'];
+function spark(x,y,k){for(let i=0;i<k;i++){const e=document.createElement('span');e.className='spk';const a=Math.random()*6.283,d=i?26+Math.random()*46:0;e.style.cssText=`left:${x}px;top:${y}px;--s:${i?8+Math.random()*10:22}px;--c:${C[i%C.length]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;animation-delay:${i*25}ms`;document.body.appendChild(e);setTimeout(()=>e.remove(),1100)}}
+if(!rm)addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('canvas,.ba,input'))return;spark(e.clientX,e.clientY,5)},{passive:true});
+/* mirror cursor */
+const m=document.getElementById('mir');if(m&&matchMedia('(hover:hover)').matches){let x=0,y=0,tx=0,ty=0,run=false;
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;m.classList.add('on');m.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,summary,.card,.frame,figure,.layer,.ba')));if(!run){run=true;x=tx;y=ty;requestAnimationFrame(loop)}},{passive:true});
+ document.addEventListener('pointerleave',()=>m.classList.remove('on'));
+ function loop(){x+=(tx-x)*.2;y+=(ty-y)*.2;m.style.transform=`translate3d(${x}px,${y}px,0)`;if(Math.abs(tx-x)+Math.abs(ty-y)>.3)requestAnimationFrame(loop);else run=false}}
+/* appointment chip */
+const ap=document.getElementById('appt'),at=document.getElementById('apt'),bk=document.getElementById('book');let inBook=false,had=false;
+function chip(){let d=null,t=null;try{d=day;t=time}catch(e){}const ok=!!(d&&t);if(ok){at.textContent=d+' · '+t;if(!had){had=true;const r=ap.getBoundingClientRect();if(!rm)spark(innerWidth-70,innerHeight-40,6)}}ap.classList.toggle('on',ok&&!inBook)}
+['days','times'].forEach(id=>{const el=document.getElementById(id);el&&el.addEventListener('click',()=>setTimeout(chip,0))});
+if(bk)new IntersectionObserver(e=>{inBook=e[0].isIntersecting;chip()},{threshold:.12}).observe(bk);
+})();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="app3d.js"></script>
+</body></html>
