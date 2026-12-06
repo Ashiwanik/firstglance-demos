@@ -1,0 +1,101 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · Live painters</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,SER='Cormorant Garamond',SAN='Instrument Sans';
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src});
+const S=n=>load('media/jh/'+n+'.jpg?v=1');
+let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function font(c,sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function wrap(c,t,x,y,mw,lh,align='left'){const ws=t.split(' ');let l='',L=[];for(const w of ws){const tt=l?l+' '+w:w;if(c.measureText(tt).width>mw&&l){L.push(l);l=w}else l=tt}L.push(l);c.textAlign=align;L.forEach((s,i)=>c.fillText(s,x,y+i*lh));c.textAlign='left';return y+L.length*lh}
+function hex(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`}
+// gallery wall: paint colour, plaster texture, picture rail, skirting shadow
+function wall(c,col,{light=false}={}){c.fillStyle=col;c.fillRect(0,0,W,H);
+ for(let i=0;i<9000;i++){const a=rnd()*.05;c.fillStyle=rnd()>.5?`rgba(255,255,255,${a})`:`rgba(0,0,0,${a})`;c.fillRect(rnd()*W,rnd()*H,1+rnd()*2,1+rnd()*2)}
+ const v=c.createRadialGradient(W/2,H*.45,200,W/2,H*.45,900);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,light?'rgba(60,40,20,.18)':'rgba(0,0,0,.42)');c.fillStyle=v;c.fillRect(0,0,W,H);
+ c.fillStyle=light?'rgba(120,90,50,.45)':'rgba(214,176,108,.55)';c.fillRect(0,150,W,3);c.fillStyle=light?'rgba(255,255,255,.5)':'rgba(255,240,210,.12)';c.fillRect(0,153,W,1);
+ const sk=c.createLinearGradient(0,H-70,0,H);sk.addColorStop(0,'rgba(0,0,0,0)');sk.addColorStop(1,light?'rgba(60,40,20,.22)':'rgba(0,0,0,.5)');c.fillStyle=sk;c.fillRect(0,H-70,W,70)}
+function spot(c,x,y,w,h,light=false){c.save();c.globalCompositeOperation=light?'soft-light':'screen';
+ const g=c.createRadialGradient(x+w/2,y-40,10,x+w/2,y+h*.35,Math.max(w,h)*.85);g.addColorStop(0,light?'rgba(255,250,235,.9)':'rgba(255,226,170,.42)');g.addColorStop(.55,light?'rgba(255,245,225,.35)':'rgba(255,214,150,.12)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H);c.restore()}
+function hook(c,x,y,light){c.strokeStyle=light?'rgba(90,70,40,.45)':'rgba(214,176,108,.45)';c.lineWidth=1.4;c.beginPath();c.moveTo(x,153);c.lineTo(x,y);c.stroke()}
+// frame: gilt or black, with a mat
+function frame(c,img,[sx,sy,sw,sh],x,y,w,h,{kind='gilt',mat=34,light=false,wire=true}={}){
+ const fw=kind==='gilt'?30:kind==='black'?18:10;const X=x-mat-fw,Y=y-mat-fw,FW=w+2*(mat+fw),FH=h+2*(mat+fw);
+ if(wire){hook(c,X+FW*.3,Y+6,light);hook(c,X+FW*.7,Y+6,light)}
+ c.save();c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=60;c.shadowOffsetY=34;c.fillStyle='#000';c.fillRect(X,Y,FW,FH);c.restore();
+ if(kind==='gilt'){const g=c.createLinearGradient(X,Y,X+FW,Y+FH);g.addColorStop(0,'#8a6526');g.addColorStop(.25,'#e6c47a');g.addColorStop(.5,'#a77d34');g.addColorStop(.75,'#f1d58f');g.addColorStop(1,'#7a5520');c.fillStyle=g;c.fillRect(X,Y,FW,FH);
+  c.strokeStyle='rgba(60,40,10,.6)';c.lineWidth=2;c.strokeRect(X+fw*.45,Y+fw*.45,FW-fw*.9,FH-fw*.9);c.strokeStyle='rgba(255,236,180,.55)';c.lineWidth=1;c.strokeRect(X+fw*.45+2,Y+fw*.45+2,FW-fw*.9-4,FH-fw*.9-4)}
+ else{c.fillStyle=kind==='black'?'#121212':'#e9e2d4';c.fillRect(X,Y,FW,FH);c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=2;c.strokeRect(X+1,Y+1,FW-2,FH-2)}
+ if(mat){c.fillStyle='#f4efe4';c.fillRect(x-mat,y-mat,w+2*mat,h+2*mat);c.strokeStyle='rgba(0,0,0,.18)';c.lineWidth=2;c.strokeRect(x-3,y-3,w+6,h+6)}
+ c.drawImage(img,sx,sy,sw,sh,x,y,w,h);
+ const gl=c.createLinearGradient(x,y,x+w,y+h);gl.addColorStop(0,'rgba(255,255,255,.07)');gl.addColorStop(.4,'rgba(255,255,255,0)');c.fillStyle=gl;c.fillRect(x,y,w,h)}
+const cropB=(img,fx,fy,fw,ar)=>{const sw=img.width*fw,sh=sw*ar;return [img.width*fx,Math.min(img.height*fy,img.height-sh),sw,sh]};
+// museum wall label
+function label(c,x,y,w,{no,title,meta,text}){font(c,20,SAN,400);const lines=[];{const ws=text.split(' ');let l='';for(const t of ws){const tt=l?l+' '+t:t;if(c.measureText(tt).width>w-56&&l){lines.push(l);l=t}else l=tt}lines.push(l)}
+ font(c,34,SER,500,true);const tl=[];{const ws=title.split(' ');let l='';for(const t of ws){const tt=l?l+' '+t:t;if(c.measureText(tt).width>w-56&&l){tl.push(l);l=t}else l=tt}tl.push(l)}
+ const h=40+(no?30:0)+tl.length*38+30+lines.length*29+26;
+ c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=18;c.shadowOffsetY=8;c.fillStyle='#fbf8f1';c.fillRect(x,y,w,h);c.restore();
+ let yy=y+40;if(no){font(c,15,SAN,600);c.letterSpacing='4px';c.fillStyle='#9a3f2a';c.fillText(no,x+28,yy);c.letterSpacing='0px';yy+=34}
+ font(c,34,SER,500,true);c.fillStyle='#1d1a16';tl.forEach((t,i)=>c.fillText(t,x+28,yy+i*38));yy+=tl.length*38-6;
+ font(c,14,SAN,600);c.letterSpacing='3px';c.fillStyle='#8a8172';c.fillText(meta.toUpperCase(),x+28,yy+22);c.letterSpacing='0px';yy+=54;
+ font(c,20,SAN,400);c.fillStyle='#3b362e';lines.forEach((t,i)=>c.fillText(t,x+28,yy+i*29));return y+h}
+function topbar(c,room,light){font(c,17,SAN,600);c.letterSpacing='5px';c.fillStyle=light?'rgba(40,30,20,.7)':'rgba(255,240,215,.75)';c.fillText('FIRSTGLANCE STUDIO',70,96);c.letterSpacing='0px';
+ font(c,30,SER,400,true);c.textAlign='right';c.fillStyle=light?'rgba(40,30,20,.75)':'rgba(255,240,215,.8)';c.fillText(room,W-70,98);c.textAlign='left'}
+function walltext(c,a,b,y,light,sz=74){font(c,sz,SER,400);c.fillStyle=light?'#1f1a14':'#f6ecdc';c.fillText(a,70,y);if(b){font(c,sz,SER,400,true);c.fillStyle=light?'#9a3f2a':'#e9b77a';c.fillText(b,70,y+sz*1.02)}}
+
+const slides=[
+// 1 cover: exhibition poster
+async c=>{wall(c,'#5b2226');topbar(c,'Exhibition · 1 of 7');
+ c.textAlign='center';font(c,18,SAN,600);c.letterSpacing='8px';c.fillStyle='rgba(255,236,205,.8)';c.fillText('A WEBSITE FOR LIVE WEDDING PAINTERS',W/2,260);c.letterSpacing='0px';
+ font(c,190,SER,400,true);c.fillStyle='#f3d9a8';c.fillText('Painted',W/2,440);font(c,68,SER,400);c.fillStyle='#f8ecd8';c.fillText('while it happens.',W/2,525);c.textAlign='left';
+ const im=await S('hero');spot(c,170,640,740,462);frame(c,im,cropB(im,0,0,1,.625),205,660,670,419,{kind:'gilt',mat:30});
+ label(c,W-70-360,1110,360,{no:'',title:'Juniper Hale, your reception',meta:'Sample website · 2026',text:'Seven rooms. Swipe to walk through.'});
+ font(c,22,SAN,500);c.fillStyle='rgba(255,236,205,.7)';c.fillText('Swipe →',70,1230)},
+// 2 triptych build
+async c=>{wall(c,'#21352c');topbar(c,'Room I');walltext(c,'Watch the night','become a painting.',270,false,70);
+ const ims=[await S('build1'),await S('build2'),await S('build3')];const bw=250,bh=372,gap=60,x0=(W-(3*bw+2*gap))/2,y0=520;
+ spot(c,x0-40,y0,3*bw+2*gap+80,bh);
+ const T=['I. The drawing','II. The underpainting','III. Oil & impasto'];
+ ims.forEach((im,i)=>{const x=x0+i*(bw+gap);frame(c,im,cropB(im,.556,.12,.35,1.42),x,y0,bw,bh,{kind:'black',mat:20});
+  font(c,24,SER,500,true);c.fillStyle='#f3e3c4';c.textAlign='center';c.fillText(T[i],x+bw/2,y0+bh+92);c.textAlign='left'});
+ label(c,70,1050,600,{no:'ROOM I · HOW IT BUILDS',title:'A first-dance photo, painted as you scroll',meta:'Interactive · three passes',text:'Sketch, then underpainting, then oil. Couples see how their painting is made before they book.'})},
+// 3 film
+async c=>{wall(c,'#151416');topbar(c,'Room II');walltext(c,'Not a photo.','A painting of the night.',270,false,66);
+ const im=await S('film');spot(c,90,500,900,562);frame(c,im,cropB(im,0,.02,1,.625),110,520,860,537,{kind:'black',mat:0});
+ label(c,W-70-420,1060,420,{no:'ROOM II · THE FILM',title:'“painted”, written in by hand',meta:'Video · opens the story',text:'The word strokes itself in, fills with gold, then the reception plays behind it.'})},
+// 4 wall to scale (light room)
+async c=>{wall(c,'#e8dcc8',{light:true});topbar(c,'Room III',true);walltext(c,'See it on your wall,','to scale.',270,true,72);
+ const im=await S('wall');spot(c,70,500,940,640,true);frame(c,im,cropB(im,.02,.45,.52,.66),110,520,860,568,{kind:'float',mat:0,light:true});
+ label(c,70,1120,560,{no:'ROOM III · YOUR CANVAS',title:'Pick a size, a scene and a frame',meta:'Interactive · live price',text:'It hangs over a real sofa at true size while the price updates.'})},
+// 5 before after
+async c=>{wall(c,'#2b3646');topbar(c,'Room IV');walltext(c,'Drag the line.','Photo to painting.',270,false,72);
+ const im=await S('like');spot(c,90,500,520,700);frame(c,im,cropB(im,.02,.17,.47,1.38),120,510,440,607,{kind:'gilt',mat:26});
+ label(c,650,720,360,{no:'ROOM IV · THE SLIDER',title:'Will it look like us?',meta:'Interactive · drag to compare',text:'One drag turns their photograph into the painted moment.'})},
+// 6 two works: prices + questions (ochre room)
+async c=>{wall(c,'#9c7434');topbar(c,'Room V');walltext(c,'Prices, clear.','Questions, answered.',260,false,68);
+ const p=await S('pack'),q=await S('faq');spot(c,60,470,960,360);
+ frame(c,p,cropB(p,.352,.315,.27,1.1),100,500,380,418,{kind:'black',mat:22});
+ frame(c,q,cropB(q,.0,.25,.66,.62),570,520,410,267,{kind:'black',mat:22});
+ label(c,570,860,410,{no:'ROOM V · PRICES & FAQ',title:'The package she circled',meta:'Packages · quick answers',text:'Three canvases, one evening. Short answers first, the full reply one tap away.'})},
+// 7 ticket CTA
+async c=>{wall(c,'#5b2226');topbar(c,'The way out');
+ c.textAlign='center';font(c,86,SER,400);c.fillStyle='#f8ecd8';c.fillText('Your paintings deserve',W/2,330);font(c,86,SER,400,true);c.fillStyle='#f3d9a8';c.fillText('a room like this.',W/2,425);c.textAlign='left';
+ // ticket
+ const tx=150,ty=520,tw=780,th=380;c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=40;c.shadowOffsetY=20;c.fillStyle='#f6eedd';
+ c.beginPath();c.moveTo(tx,ty);c.lineTo(tx+tw,ty);c.lineTo(tx+tw,ty+th/2-26);c.arc(tx+tw,ty+th/2,26,-Math.PI/2,Math.PI/2,true);c.lineTo(tx+tw,ty+th);c.lineTo(tx,ty+th);c.lineTo(tx,ty+th/2+26);c.arc(tx,ty+th/2,26,Math.PI/2,-Math.PI/2,true);c.closePath();c.fill();c.restore();
+ c.setLineDash([6,8]);c.strokeStyle='rgba(91,34,38,.4)';c.lineWidth=2;c.beginPath();c.moveTo(tx+560,ty+24);c.lineTo(tx+560,ty+th-24);c.stroke();c.setLineDash([]);
+ c.strokeStyle='rgba(91,34,38,.25)';c.strokeRect(tx+18,ty+18,tw-36,th-36);
+ font(c,16,SAN,600);c.letterSpacing='6px';c.fillStyle='#9a3f2a';c.fillText('ADMIT ONE',tx+50,ty+80);c.letterSpacing='0px';
+ font(c,60,SER,500,true);c.fillStyle='#1d1a16';c.fillText('A free sample',tx+50,ty+160);c.fillText('of your website',tx+50,ty+226);
+ font(c,21,SAN,400);c.fillStyle='#4a443a';wrap(c,'Your own paintings, packages and cities. Live painters only.',tx+50,ty+282,460,30);
+ c.save();c.translate(tx+670,ty+th/2);c.rotate(-Math.PI/2);c.textAlign='center';font(c,16,SAN,600);c.letterSpacing='6px';c.fillStyle='#9a3f2a';c.fillText('FIRSTGLANCE',0,-20);font(c,40,SER,500,true);c.letterSpacing='0px';c.fillStyle='#1d1a16';c.fillText('No. 001',0,30);c.restore();
+ c.textAlign='center';font(c,40,SER,400);c.fillStyle='#f8ecd8';c.fillText('Comment “PAINT”',W/2,1010);font(c,24,SAN,500);c.fillStyle='rgba(255,236,205,.8)';c.fillText('and we’ll reply here · or tap the link in bio',W/2,1062);
+ font(c,17,SAN,500);c.fillStyle='rgba(255,236,205,.5)';c.fillText('Sample site for a fictional painter · Stock footage and photos: Pexels',W/2,H-60);c.textAlign='left'}
+];
+(async()=>{for(const f of [`400 40px "${SER}"`,`italic 400 40px "${SER}"`,`500 40px "${SER}"`,`italic 500 40px "${SER}"`,`400 40px "${SAN}"`,`500 40px "${SAN}"`,`600 40px "${SAN}"`])await document.fonts.load(f);
+ const files=[];for(let i=0;i<slides.length;i++){seed=11+i;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e;console.error(e)});
+</script></body></html>
