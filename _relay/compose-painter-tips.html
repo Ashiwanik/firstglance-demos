@@ -1,0 +1,93 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · Painter field notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,SER='Cormorant Garamond',SAN='Instrument Sans',HAND='Caveat';
+const INK='#2a2520',GR='#5d574e',RED='#b5442c',PAPER='#f7f1e4';
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src});
+const A=n=>load('../juniper-hale/assets/'+n+'.webp');
+let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function font(c,sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function wrap(c,t,x,y,mw,lh){const ws=t.split(' ');let l='',L=[];for(const w of ws){const tt=l?l+' '+w:w;if(c.measureText(tt).width>mw&&l){L.push(l);l=w}else l=tt}L.push(l);L.forEach((s,i)=>c.fillText(s,x,y+i*lh));return y+L.length*lh}
+const TOTALN=8;
+// desk + sketchbook page
+function page(c,n){c.fillStyle='#3b2e24';c.fillRect(0,0,W,H);for(let i=0;i<260;i++){c.strokeStyle=`rgba(${rnd()>.5?'255,230,200':'0,0,0'},${rnd()*.06})`;c.lineWidth=1+rnd()*3;const y=rnd()*H;c.beginPath();c.moveTo(0,y);c.bezierCurveTo(W*.3,y+rnd()*20-10,W*.6,y+rnd()*20-10,W,y+rnd()*16-8);c.stroke()}
+ c.save();c.translate(W/2,H/2);c.rotate((rnd()-.5)*.012);c.translate(-W/2,-H/2);
+ c.save();c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=40;c.shadowOffsetY=18;c.fillStyle=PAPER;c.fillRect(44,40,W-88,H-80);c.restore();
+ for(let i=0;i<14000;i++){c.fillStyle=`rgba(${rnd()>.5?'120,100,70':'255,255,255'},${rnd()*.07})`;c.fillRect(44+rnd()*(W-88),40+rnd()*(H-80),1.4,1.4)}
+ c.fillStyle='rgba(120,100,70,.16)';for(let x=92;x<W-60;x+=36)for(let y=92;y<H-60;y+=36){c.beginPath();c.arc(x,y,1.6,0,7);c.fill()}
+ const eg=c.createLinearGradient(44,0,110,0);eg.addColorStop(0,'rgba(90,70,40,.18)');eg.addColorStop(1,'rgba(90,70,40,0)');c.fillStyle=eg;c.fillRect(44,40,70,H-80);
+ c.restore();
+ font(c,15,SAN,600);c.letterSpacing='5px';c.fillStyle=GR;c.fillText('FIELD NOTES · FOR LIVE WEDDING PAINTERS',96,104);c.letterSpacing='0px';
+ font(c,34,HAND,700);c.fillStyle=GR;c.textAlign='right';c.fillText(n+' / '+TOTALN,W-96,108);c.textAlign='left'}
+function tape(c,x,y,w,a){c.save();c.translate(x,y);c.rotate(a);c.fillStyle='rgba(236,222,180,.78)';c.beginPath();c.moveTo(-w/2,-17);for(let i=0;i<=6;i++)c.lineTo(-w/2+i*w/6,-17+(i%2?3:-2));c.lineTo(w/2,17);for(let i=6;i>=0;i--)c.lineTo(-w/2+i*w/6,17+(i%2?2:-3));c.closePath();c.fill();c.restore()}
+function photo(c,img,x,y,w,h,a=0,{fx=.5,fy=.5,cap,border=18}={}){c.save();c.translate(x+w/2,y+h/2);c.rotate(a);c.translate(-w/2,-h/2);
+ c.save();c.shadowColor='rgba(60,40,20,.35)';c.shadowBlur=24;c.shadowOffsetY=10;c.fillStyle='#fff';c.fillRect(-border,-border,w+2*border,h+2*border+(cap?54:0));c.restore();
+ const s=Math.max(w/img.width,h/img.height),dw=img.width*s,dh=img.height*s;c.save();c.beginPath();c.rect(0,0,w,h);c.clip();c.drawImage(img,(w-dw)*fx,(h-dh)*fy,dw,dh);c.restore();
+ if(cap){font(c,34,HAND,700);c.fillStyle=GR;c.fillText(cap,4,h+42)}c.restore();tape(c,x+w/2,y-14,150,a*2+(rnd()-.5)*.1)}
+function hand(c,t,x,y,sz=40,col=RED,rot=0){c.save();c.translate(x,y);c.rotate(rot);font(c,sz,HAND,700);c.fillStyle=col;c.fillText(t,0,0);c.restore()}
+function scribble(c,x1,y,x2,col=RED,w=4){c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(x1,y);const n=8;for(let i=1;i<=n;i++)c.lineTo(x1+(x2-x1)*i/n,y+(rnd()-.5)*6);c.stroke()}
+function circle(c,x,y,rx,ry,col=RED){c.strokeStyle=col;c.lineWidth=4;c.lineCap='round';c.beginPath();for(let a=0;a<=Math.PI*2.15;a+=.05){const r=1+(rnd()-.5)*.03;c.lineTo(x+Math.cos(a-.6)*rx*r,y+Math.sin(a-.6)*ry*r)}c.stroke()}
+function arrow(c,x1,y1,x2,y2,col=RED){c.strokeStyle=col;c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(x1,y1);c.quadraticCurveTo((x1+x2)/2+30,(y1+y2)/2-40,x2,y2);c.stroke();const a=Math.atan2(y2-((y1+y2)/2-40),x2-((x1+x2)/2+30));c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-22*Math.cos(a-.45),y2-22*Math.sin(a-.45));c.moveTo(x2,y2);c.lineTo(x2-22*Math.cos(a+.45),y2-22*Math.sin(a+.45));c.stroke()}
+// question slide template
+function q(c,n,quote,fixHead,fixBody){page(c,n);
+ font(c,18,SAN,600);c.letterSpacing='6px';c.fillStyle=RED;c.fillText('THEY ASK',96,186);c.letterSpacing='0px';
+ font(c,72,SER,500,true);c.fillStyle=INK;const y=wrap(c,'“'+quote+'”',96,266,880,76);return y}
+function fix(c,y,head,body){font(c,18,SAN,600);c.letterSpacing='6px';c.fillStyle=RED;c.fillText('SHOW THEM',96,y);c.letterSpacing='0px';font(c,54,SER,500);c.fillStyle=INK;const y2=wrap(c,head,96,y+66,880,60);font(c,30,SAN,400);c.fillStyle='#4a443a';return wrap(c,body,96,y2+16,870,43)}
+
+const slides=[
+// 1 cover
+async c=>{page(c,1);const g=await A('g-live');
+ font(c,44,HAND,700);c.fillStyle=RED;c.fillText('before they ever DM you…',96,206);
+ font(c,104,SER,500);c.fillStyle=INK;c.fillText('6 questions',96,320);font(c,104,SER,400,true);c.fillText('couples ask',96,420);font(c,104,SER,500);c.fillText('a live painter',96,520);
+ scribble(c,100,546,640);
+ photo(c,g,170,640,740,440,-.025,{fx:.45,cap:'everyone stops to watch. then they google you.'});
+ font(c,30,SAN,500);c.fillStyle='#4a443a';wrap(c,'…and what to show so they book without the back-and-forth.',96,1214,700,40);
+ hand(c,'swipe →',W-260,1160,46,RED,-.05)},
+// 2 will it look like us
+async c=>{let y=q(c,2,'Will it actually look like us?');const p=await A('ba-photo'),pa=await A('ba-paint');
+ photo(c,p,100,y+40,360,450,-.04,{fy:.3,cap:'their photo'});photo(c,pa,560,y+30,380,475,.03,{fy:.3,cap:'your painting'});arrow(c,470,y+220,560,y+240);
+ fix(c,y+660,'One photo beside its finished painting.','Pin it to the top of your profile and put it on your homepage. It answers the question before anyone types it.')},
+// 3 will you be in the way
+async c=>{let y=q(c,3,'Will you be in the way?');const e=await A('g-easel');
+ photo(c,e,130,y+40,530,560,-.02,{fx:.15});
+ c.strokeStyle=RED;c.lineWidth=3;c.setLineDash([10,8]);c.strokeRect(385,y+150,280,460);c.setLineDash([]);hand(c,'about this much floor',690,y+150,40,RED,-.04);hand(c,'no outlet needed',700,y+220,40,RED,-.04);hand(c,'drop cloth, own light',700,y+290,40,RED,-.04);
+ fix(c,y+720,'Your footprint, in one picture.','A photo of your setup with its size written on it. Planners and venues love it, and couples stop worrying about the dance floor.')},
+// 4 what do we take home
+async c=>{let y=q(c,4,'What do we actually get, and when?');const u=await A('d-under'),o=await A('d-oil');
+ photo(c,u,130,y+40,280,420,-.035,{cap:'end of the night'});photo(c,o,560,y+30,300,450,.03,{cap:'after the studio'});arrow(c,440,y+230,550,y+250);
+ fix(c,y+600,'The night-of canvas and the finished one.','Say how long finishing takes and how it reaches them. Clear timelines feel premium.')},
+// 5 how big
+async c=>{let y=q(c,5,'How big should we go?');const r=await A('room'),o=await A('d-oil');
+ const x=110,yy=y+40,w=860,h=500;photo(c,r,x,yy,w,h,.01,{fx:.6,fy:.5});
+ const s=Math.max(w/r.width,h/r.height),ox=(w-r.width*s)*.6;const cx=x+ox+810*s,bot=yy+(h-r.height*s)*.5+468*s;const pw=18*12*s,ph=24*12*s;
+ c.save();c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=14;c.shadowOffsetY=6;c.drawImage(o,0,150,800,1067,cx-pw/2,bot-ph,pw,ph);c.restore();
+ hand(c,'18 × 24 over a sofa',cx+pw/2+20,bot-ph+40,38,RED,-.04);
+ fix(c,yy+h+120,'Their canvas, on a real wall.','Two or three sizes shown over a sofa or bed. Nobody can picture "24 × 36" in their head.')},
+// 6 price
+async c=>{let y=q(c,6,'Roughly what does it cost?');
+ c.save();c.translate(300,y+230);c.rotate(-.06);c.fillStyle='#fffaf0';c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.moveTo(-200,-110);c.lineTo(160,-110);c.lineTo(240,0);c.lineTo(160,110);c.lineTo(-200,110);c.closePath();c.fill();c.stroke();c.beginPath();c.arc(170,0,14,0,7);c.stroke();
+ font(c,36,HAND,700);c.fillStyle=GR;c.fillText('starting from',-170,-38);font(c,96,SER,500,true);c.fillStyle=INK;c.fillText('$ ___',-170,62);c.restore();
+ hand(c,'"DM for price"',640,y+150,48,GR,-.03);scribble(c,640,y+138,940,RED,5);hand(c,'= a quiet "seen"',650,y+230,44,RED,-.03);
+ fix(c,y+470,'A "starting from" number on your page.','You don\'t need a full price list. A starting point lets the right couples say yes and saves you replies to people outside the budget.')},
+// 7 is our date free
+async c=>{let y=q(c,7,'Are you free on our date?');
+ const x0=150,y0=y+40,cw=100,ch=74;font(c,20,SAN,600);c.fillStyle=GR;['M','T','W','T','F','S','S'].forEach((d,i)=>c.fillText(d,x0+i*cw+40,y0));
+ c.strokeStyle='rgba(42,37,32,.35)';c.lineWidth=2;for(let r=0;r<5;r++)for(let i=0;i<7;i++){c.strokeRect(x0+i*cw,y0+20+r*ch,cw,ch);const dnum=r*7+i+1;if(dnum<=31){font(c,24,SER,500);c.fillStyle=INK;c.fillText(dnum,x0+i*cw+12,y0+50+r*ch)}}
+ circle(c,x0+5*cw+50,y0+20+2*ch+37,54,40);hand(c,'one tap, not three DMs',x0+330,y0+460,44,RED,-.03);
+ fix(c,y0+540,'A "check your date" button.','A short form for date, city and venue. You reply once with an answer instead of starting a thread.')},
+// 8 close
+async c=>{page(c,8);font(c,44,HAND,700);c.fillStyle=RED;c.fillText('the short version',96,206);
+ font(c,64,SER,500);c.fillStyle=INK;const L=['Show the likeness.','Show your footprint.','Show the finished piece.','Show it on a wall.','Give a starting price.','Make the date check easy.'];
+ L.forEach((t,i)=>{const y=300+i*104;font(c,40,HAND,700);c.fillStyle=RED;c.fillText('✓',100,y);font(c,58,SER,500,i%2===1);c.fillStyle=INK;c.fillText(t,160,y)});
+ scribble(c,100,948,960,'rgba(42,37,32,.35)',2);
+ font(c,30,SER,500,true);c.fillStyle=INK;wrap(c,'Save this for your next posting week. We share more notes like this for live painters, so follow along if they help.',100,1020,860,40);
+ font(c,22,SAN,600);c.letterSpacing='4px';c.fillStyle=GR;c.fillText('@FIRSTGLANCE.STUDIO',100,1200);c.letterSpacing='0px';
+ font(c,18,SAN,400);c.fillStyle='#8a8172';c.fillText('Photos: Pexels and sample artwork from our Juniper Hale demo (fictional painter).',100,1240)}
+];
+(async()=>{for(const f of [`400 40px "${SER}"`,`italic 400 40px "${SER}"`,`500 40px "${SER}"`,`italic 500 40px "${SER}"`,`400 40px "${SAN}"`,`500 40px "${SAN}"`,`600 40px "${SAN}"`,`700 40px "${HAND}"`])await document.fonts.load(f);
+ const files=[];for(let i=0;i<slides.length;i++){seed=11+i*7;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e;console.error(e)});
+</script></body></html>
