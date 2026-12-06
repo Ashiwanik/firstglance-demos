@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a1a33'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%234f8cff' stroke-width='3'/%3E%3Cellipse cx='32' cy='33' rx='11' ry='13' fill='%23cfe0ff' fill-opacity='.28'/%3E%3Cpath d='M32 8v8M32 48v8M8 32h8M48 32h8' stroke='%23e7eef9' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='12' y='30.5' width='40' height='3' rx='1.5' fill='%2322d3ee'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="description" content="Dr. Nila Raghavan, MD (Radiodiagnosis), consultant radiologist in Kochi, Kerala. MRI, CT, ultrasound and Doppler, mammography, X-ray and ultrasound-guided procedures at Marine Drive Diagnostics, plus teleradiology second opinions. Reports in 24 hours, explained in English, Malayalam, Tamil or Hindi. Fictional demo practice.">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f4ef">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060b15">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
@@ -27,6 +27,122 @@
 <meta name="geo.region" content="IN-KL"><meta name="geo.placename" content="Kochi">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<style id="nr-art">
+/* ===== Nila · artistic layer ===== */
+:root{--bg:#f6f4ef;--bg2:#efebe2;--surface:#fffdf9;--surface2:#faf7f1;--line:#e7e1d5;--line2:#d5cdbd;--ink:#0b1730;
+ --acc:#1f4fd8;--acc-ink:#1a44c4;--acc-soft:#eaeffc;--acc-line:#c3d1fa;--amber:#d9822b;--amber-soft:#fbefe1;
+ --grad:linear-gradient(100deg,#1f4fd8 0%,#3a7bff 38%,#12aebf 72%,#5fd6c5 100%);--glass:rgba(246,244,239,.82)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--amber:#f0a453;--amber-soft:rgba(240,164,83,.12)}}
+:root[data-theme="dark"]{--amber:#f0a453;--amber-soft:rgba(240,164,83,.12)}
+/* film grain over the whole page */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme="dark"] body::after{mix-blend-mode:screen;opacity:.035}
+/* eyebrow becomes a little calibration ruler with an amber marker */
+.eyebrow::before{width:46px;height:9px;opacity:.75;background:
+ linear-gradient(currentColor,currentColor) left bottom/100% 1px no-repeat,
+ repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 6px) left bottom/100% 4px no-repeat,
+ repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 15px) left bottom/100% 9px no-repeat}
+.eyebrow::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px var(--amber-soft);margin-left:-4px}
+.hero .eyebrow::before{width:30px}
+/* hero: light sweep through "every scan." and a caliper measuring it */
+.hero h1 .grad{position:relative;display:inline-block;background-image:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%),var(--grad);background-size:260% 100%,100% 100%;background-repeat:no-repeat;animation:nrSweep 6.5s cubic-bezier(.45,0,.2,1) 1.2s infinite}
+@keyframes nrSweep{0%{background-position:130% 0,0 0}55%,100%{background-position:-30% 0,0 0}}
+.nr-cal{position:absolute;left:.02em;right:.08em;bottom:-.2em;height:.16em;pointer-events:none}
+.nr-cal i{position:absolute;inset:0;border-left:2px solid var(--amber);border-right:2px solid var(--amber);background:linear-gradient(var(--amber),var(--amber)) center/100% 1.5px no-repeat;transform-origin:left;transform:scaleX(0);animation:nrCal 1.1s var(--ease) .9s forwards}
+.nr-cal b{position:absolute;right:0;top:100%;margin-top:.45em;font:500 11px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);-webkit-text-fill-color:var(--amber);white-space:nowrap;opacity:0;animation:nrFade .6s ease 1.8s forwards}
+@keyframes nrCal{to{transform:scaleX(1)}}@keyframes nrFade{to{opacity:1}}
+.hero .lede{margin-top:40px}
+/* signature under the hero buttons */
+.nr-sign{display:flex;align-items:center;gap:14px;margin-top:22px;color:var(--mut)}
+.nr-sign svg{width:132px;height:46px;flex:none;overflow:visible}
+.nr-sign text{font:700 40px "Caveat",cursive;fill:none;stroke:var(--ink);stroke-width:1.1;stroke-dasharray:420;stroke-dashoffset:420;animation:nrInk 2.6s ease 1.4s forwards}
+.nr-sign path{fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:140;stroke-dashoffset:140;animation:nrInk 1s ease 3.3s forwards}
+@keyframes nrInk{to{stroke-dashoffset:0}}
+.nr-sign small{font:500 10.5px/1.5 var(--m);letter-spacing:.14em;text-transform:uppercase}
+.nr-sign small b{color:var(--ink);font-weight:500}
+/* scan progress along the top + DICOM style slice counter */
+.nr-prog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:80;pointer-events:none;transform-origin:left;transform:scaleX(var(--p,0));background:var(--grad)}
+.nr-prog::after{content:"";position:absolute;right:-2px;top:-3px;width:8px;height:8px;border-radius:50%;background:#5fd6c5;box-shadow:0 0 12px 3px rgba(95,214,197,.7);transform:scaleX(calc(1/max(var(--p,0),.01)))}
+.nr-dicom{position:fixed;left:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 10px;border-radius:12px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);font:500 10.5px/1.2 var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s var(--ease)}
+.nr-dicom.on{opacity:1;transform:none}
+.nr-dicom i{width:22px;height:22px;border-radius:6px;background:#0b1730;position:relative;overflow:hidden;flex:none}
+.nr-dicom i::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75)}
+.nr-dicom i::after{content:"";position:absolute;left:0;right:0;height:2px;background:#5fd6c5;box-shadow:0 0 6px #5fd6c5;top:var(--sy,50%)}
+.nr-dicom b{color:var(--ink);font-weight:500}
+.nr-dicom em{font-style:normal;color:var(--amber)}
+@media(max-width:1020px){.nr-dicom{display:none}}
+/* body map */
+.nr-left{display:flex;flex-direction:column;gap:14px;min-width:0}
+.nr-body{position:relative;border-radius:var(--r);border:1px solid var(--line);background:
+ linear-gradient(var(--surface),var(--surface2));box-shadow:var(--shadow);padding:16px 16px 12px;overflow:hidden}
+.nr-body::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:22px 22px;opacity:.55;pointer-events:none;mask-image:radial-gradient(closest-side,#000,transparent)}
+.nr-body svg{position:relative;display:block;width:100%;height:270px}
+.nr-body .sk{fill:none;stroke:var(--line2);stroke-linecap:round;stroke-linejoin:round}
+.nr-body .fl{fill:none;stroke:var(--acc-soft);stroke-linecap:round}
+.nr-body .tor{fill:var(--acc-soft);stroke:var(--line2);stroke-width:1.4}
+.nr-body .sp{stroke:var(--acc);stroke-width:2;stroke-dasharray:1 5;stroke-linecap:round;opacity:.55;fill:none}
+.nr-body .lung{fill:none;stroke:var(--acc-line);stroke-width:1.2;stroke-dasharray:3 3}
+.nr-body .scan{fill:url(#nrScanG);animation:nrScan 5s ease-in-out infinite}
+@keyframes nrScan{0%{transform:translateY(-30px)}50%{transform:translateY(290px)}100%{transform:translateY(-30px)}}
+.nr-hs{cursor:pointer;outline:none}
+.nr-hs .ring{fill:none;stroke:var(--acc);stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center}
+.nr-hs .dot{fill:var(--surface);stroke:var(--acc);stroke-width:2;transition:all .35s var(--ease)}
+.nr-hs:hover .dot,.nr-hs:focus-visible .dot{fill:var(--acc-soft);r:7.5}
+.nr-hs.on .dot{fill:var(--acc);stroke:var(--surface)}
+.nr-hs.on .ring{animation:nrPing 1.8s ease-out infinite}
+@keyframes nrPing{0%{opacity:.7;transform:scale(.6)}100%{opacity:0;transform:scale(2.4)}}
+.nr-hs text{font:600 9px var(--m);letter-spacing:.08em;fill:var(--acc-ink);opacity:0;transition:opacity .3s;text-transform:uppercase}
+.nr-hs.on text,.nr-hs:hover text{opacity:1}
+.nr-cap{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;font:500 10.5px/1.3 var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.nr-cap b{color:var(--acc-ink);font-weight:600}
+@media(max-width:1020px){.nr-body svg{height:210px}.nr-body{padding:10px 12px 10px}}
+/* prices: dotted leaders + a little dose meter */
+.pl li{align-items:baseline}
+.pl li b{order:2}
+.pl li::after{content:"";order:1;flex:1;min-width:16px;border-bottom:1.5px dotted var(--line2);transform:translateY(-.3em)}
+.nr-dose{display:inline-flex;gap:3px;margin-left:10px;vertical-align:-1px}
+.nr-dose i{width:4px;height:11px;border-radius:2px;background:var(--line)}
+.nr-dose i.f{background:var(--amber)}
+.nr-dose.z i{background:var(--ok-soft,#e3f6ee);outline:1px solid rgba(6,112,73,.25)}
+/* primary buttons: a soft light sweep on hover */
+.btn:not(.ghost){overflow:hidden;position:relative;isolation:isolate}
+.btn:not(.ghost)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--ease)}
+.btn:not(.ghost):hover::before{transform:translateX(120%)}
+/* reviews: amber stars with a quiet glow, a big quote mark */
+.stars{color:var(--amber);text-shadow:0 0 10px var(--amber-soft)}
+/* footer name: a scan line passes through the outlined letters */
+.word{background:linear-gradient(180deg,transparent 46%,rgba(31,79,216,.0) 47%,rgba(18,174,191,.85) 50%,rgba(31,79,216,0) 53%,transparent 54%) 0 0/100% 300% no-repeat;-webkit-background-clip:text;background-clip:text;animation:nrWord 7s ease-in-out infinite}
+@keyframes nrWord{0%{background-position:0 100%}60%,100%{background-position:0 0%}}
+/* section headings: one amber full stop */
+.h2 .nr-dot{color:var(--amber)}
+@media (prefers-reduced-motion:reduce){.hero h1 .grad,.word,.nr-body .scan{animation:none}.nr-cal i{transform:none;animation:none}.nr-cal b{opacity:1;animation:none}.nr-sign text,.nr-sign path{stroke-dashoffset:0;animation:none}}
+.hero .lede{margin-top:50px}
+@media(min-width:1021px){.nr-left .rg small{display:none}.nr-left .rg{min-height:52px;padding:9px 14px}.nr-left .ex-list{gap:6px}}
+@media(max-width:1020px){.hero .lede{margin-top:44px}}
+
+/* body map as a glowing lightbox film */
+.nr-body{background:radial-gradient(120% 90% at 50% 40%,#13284a 0%,#0a1630 55%,#070f22 100%);border-color:#1b2d50;box-shadow:0 24px 50px -28px rgba(7,15,34,.7),inset 0 0 0 1px rgba(95,214,197,.06)}
+.nr-body::before{background-image:linear-gradient(rgba(95,214,197,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(95,214,197,.09) 1px,transparent 1px);opacity:1}
+.nr-body svg{height:300px;filter:drop-shadow(0 0 6px rgba(95,214,197,.35))}
+.nr-body .sk{stroke:rgba(95,214,197,.6)}
+.nr-body .fl{stroke:#0c1a35}
+.nr-body .bone{fill:none;stroke:rgba(207,247,240,.45);stroke-width:2.2;stroke-linecap:round}
+.nr-body .tor{fill:rgba(95,214,197,.07);stroke:rgba(95,214,197,.65);stroke-width:1.3}
+.nr-body .sp{stroke:#cff7f0;opacity:.6}
+.nr-body .lung{stroke:rgba(95,214,197,.45)}
+.nr-body .rib{fill:none;stroke:rgba(207,247,240,.18);stroke-width:1}
+.nr-hs .dot{fill:#0a1630;stroke:#5fd6c5}
+.nr-hs:hover .dot,.nr-hs:focus-visible .dot{fill:#14324d}
+.nr-hs.on .dot{fill:var(--amber);stroke:#ffe2bf}
+.nr-hs .ring{stroke:var(--amber)}
+.nr-hs text{fill:#ffd9ac}
+.nr-cap{color:rgba(207,247,240,.6)}
+.nr-cap b{color:#ffd9ac}
+.nr-corner{position:absolute;font:500 9.5px/1.4 var(--m);letter-spacing:.12em;text-transform:uppercase;color:rgba(207,247,240,.45);pointer-events:none}
+.nr-corner.ntl{left:14px;top:12px}.nr-corner.ntr{right:14px;top:12px;text-align:right}
+@media(max-width:1020px){.nr-body svg{height:236px}.nr-cal b{font-size:9px;letter-spacing:.1em}}
+</style>
 </head>
 <body>
 <script type="application/ld+json">
@@ -1301,7 +1417,7 @@ const dmq=matchMedia('(prefers-color-scheme: dark)');
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 function curTheme(){return root.dataset.theme||(dmq.matches?'dark':'light')}
 function applyTheme(t,save){root.dataset.theme=t;if(save)store.set('nr-theme',t);
- $$('meta[name="theme-color"]').forEach(m=>m.setAttribute('content',t==='dark'?'#060b15':'#f5f7fb'));
+ $$('meta[name="theme-color"]').forEach(m=>m.setAttribute('content',t==='dark'?'#060b15':'#f6f4ef'));
  const b=$('#theme');if(b)b.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to reading-room (dark) mode')}
 const saved=store.get('nr-theme');if(saved==='dark'||saved==='light')applyTheme(saved,false);else applyTheme(curTheme(),false),delete root.dataset.theme;
 dmq.addEventListener&&dmq.addEventListener('change',()=>{if(!store.get('nr-theme'))applyTheme(dmq.matches?'dark':'light',false)});
@@ -1683,6 +1799,47 @@ function favDraw(){const x=fcv.getContext('2d');if(!x||!fav)return;const t=reduc
 function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!favT){favT=setInterval(favDraw,140)}else if(!on&&favT){clearInterval(favT);favT=0}}
 favSync();if(reduce)favDraw();document.addEventListener('visibilitychange',favSync);
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details.qa'))uiTick(e.target.open?1046:880)},true);
+})();
+</script>
+<div class="nr-prog" aria-hidden="true"></div>
+<button type="button" class="nr-dicom" aria-label="Back to top"><i></i><span>SE 1 · IM <b id="nrIm">01</b>/<span id="nrTot">12</span> · <em id="nrSec">Home</em></span></button>
+<script id="nr-art-js">
+(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* caliper + signature in the hero */
+const g=$('.hero h1 .grad');if(g){const c=document.createElement('span');c.className='nr-cal';c.setAttribute('aria-hidden','true');c.innerHTML='<i></i><b>measured in plain words</b>';g.appendChild(c)}
+const cta=$('.hero .ha .cta');if(cta){const d=document.createElement('div');d.className='nr-sign';d.innerHTML='<svg viewBox="0 0 132 46" aria-hidden="true"><text x="2" y="34">Nila R.</text><path d="M4 41 C40 37 80 44 126 36"/></svg><small>Every report<br><b>read &amp; signed personally</b></small>';cta.after(d)}
+/* full stops in section headings turn amber */
+$$('.h2').forEach(h=>{const t=h.lastChild;if(t&&t.nodeType===3&&/\.\s*$/.test(t.nodeValue)){t.nodeValue=t.nodeValue.replace(/\.\s*$/,'');const s=document.createElement('span');s.className='nr-dot';s.textContent='.';h.appendChild(s)}});
+/* scan progress + slice counter */
+const bar=$('.nr-prog'),dc=$('.nr-dicom'),secs=$$('main section[id], body > section[id]').filter(s=>s.id&&s.offsetHeight>200);
+const names={top:'Home',regions:'Body regions','reading-room':'Reading room',focus:'About the role',prices:'Prices',patients:'For patients',referrers:'For doctors',cases:'Case studies',about:'About',resume:'Timeline',reviews:'Reviews',book:'Book',faq:'Questions'};
+const all=secs.length?secs:$$('section[id]');$('#nrTot').textContent=String(all.length).padStart(2,'0');
+let tk=0;function upd(){tk=0;const h=document.documentElement,mx=h.scrollHeight-innerHeight,p=mx>0?scrollY/mx:0;bar.style.setProperty('--p',p.toFixed(4));
+ let i=0;all.forEach((s,j)=>{if(s.getBoundingClientRect().top<innerHeight*.45)i=j});$('#nrIm').textContent=String(i+1).padStart(2,'0');$('#nrSec').textContent=names[all[i].id]||all[i].id;
+ dc.style.setProperty('--sy',(10+p*80)+'%');dc.classList.toggle('on',scrollY>innerHeight*.7)}
+addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();
+dc.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+/* dose meters on the price cards */
+$$('.rad-chip').forEach(el=>{const t=el.textContent.toLowerCase();let n=0;if(/very low/.test(t))n=1;else if(/low to moderate/.test(t))n=3;else if(/low/.test(t))n=2;else if(/moderate|high/.test(t))n=4;
+ const m=document.createElement('span');m.className='nr-dose'+(n?'':' z');m.setAttribute('aria-hidden','true');m.innerHTML=[0,1,2,3,4].map(k=>'<i class="'+(k<n?'f':'')+'"></i>').join('');el.appendChild(m)});
+/* body map for the regions picker */
+const list=$('#rgList');if(list){const wrap=document.createElement('div');wrap.className='nr-left';list.parentNode.insertBefore(wrap,list);
+ const HS=[['brain',100,30,'Brain'],['spine',100,118,'Spine'],['joints',83,236,'Knee'],['breast',117,101,'Breast'],['chest',86,86,'Chest'],['abdomen',100,150,'Abdomen'],['vascular',118,270,'Vessels']];
+ const limb=(d,w)=>'<path class="sk" d="'+d+'" stroke-width="'+w+'"/><path class="fl" d="'+d+'" stroke-width="'+(w-3)+'"/>';
+ const legs=['M89 168 C87 200 85 232 85 258 L85 290','M111 168 C113 200 115 232 115 258 L115 290'],arms=['M73 68 C61 92 57 120 55 148 L51 182','M127 68 C139 92 143 120 145 148 L149 182'];
+ const svg='<svg viewBox="0 0 200 300" role="group" aria-label="Body map. Choose a point to see that region.">'+
+  '<defs><linearGradient id="nrScanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd6c5" stop-opacity="0"/><stop offset=".5" stop-color="#5fd6c5" stop-opacity=".55"/><stop offset="1" stop-color="#5fd6c5" stop-opacity="0"/></linearGradient></defs>'+
+  legs.map(d=>limb(d,19)).join('')+arms.map(d=>limb(d,14)).join('')+
+  '<path class="tor" d="M70 66 C84 57 116 57 130 66 C135 92 133 122 127 150 C125 160 125 166 123 173 L77 173 C75 166 75 160 73 150 C67 122 65 92 70 66Z"/>'+
+  '<path class="sk" d="M94 50 L94 60 M106 50 L106 60" stroke-width="1.4"/><circle cx="100" cy="32" r="17.5" class="tor"/>'+
+  '<ellipse class="lung" cx="87" cy="92" rx="11" ry="19"/><ellipse class="lung" cx="113" cy="92" rx="11" ry="19"/>'+
+  '<path class="sp" d="M100 62 L100 168"/>'+[74,82,90,98,106].map(y=>'<path class="rib" d="M76 '+y+' Q100 '+(y-7)+' 124 '+y+'"/>').join('')+'<path class="rib" d="M80 158 Q100 176 120 158" style="stroke-width:1.6"/>'+legs.concat(arms).map(d=>'<path class="bone" d="'+d+'" transform="translate(0 4)"/>').join('')+'<rect class="scan" x="20" y="0" width="160" height="26"/>'+
+  HS.map(([k,x,y,n])=>{const right=x>=100;return '<g class="nr-hs" data-k="'+k+'" tabindex="0" role="button" aria-label="'+n+'"><circle class="ring" cx="'+x+'" cy="'+y+'" r="7"/><circle class="dot" cx="'+x+'" cy="'+y+'" r="6"/><text x="'+(right?x+11:x-11)+'" y="'+(y+3)+'" text-anchor="'+(right?'start':'end')+'">'+n+'</text></g>'}).join('')+'</svg>';
+ wrap.innerHTML='<div class="nr-body"><span class="nr-corner ntl">Body map<br>Front view</span><span class="nr-corner ntr">Dr N. Raghavan<br>Kochi</span>'+svg+'<div class="nr-cap"><span>Tap a point on the body</span><b id="nrCapB"></b></div></div>';wrap.appendChild(list);
+ const sync=()=>{const on=$('.rg[aria-selected="true"]',list);const k=on?on.id.replace('rg-',''):'';$$('.nr-hs',wrap).forEach(h=>h.classList.toggle('on',h.dataset.k===k));const nm=on?$('b',on).textContent:'';$('#nrCapB').textContent=nm};
+ $$('.nr-hs',wrap).forEach(h=>{const go=()=>{const b=document.getElementById('rg-'+h.dataset.k);if(b){b.click();b.scrollIntoView({block:'nearest',inline:'center',behavior:reduce?'auto':'smooth'})}};h.addEventListener('click',go);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+ new MutationObserver(sync).observe(list,{subtree:true,attributes:true,attributeFilter:['aria-selected']});sync()}
 })();
 </script>
 </body>
