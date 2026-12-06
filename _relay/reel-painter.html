@@ -1,0 +1,113 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance reel · Live wedding painters</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#111;color:#fff;font:14px system-ui;display:flex;gap:16px;padding:10px;align-items:flex-start}canvas{height:calc(100vh - 20px);width:auto;background:#000}</style></head>
+<body><canvas id="cv" width="1080" height="1920"></canvas><div id="st">Loading media…</div>
+<script>
+const W=1080,H=1920,SER='Cormorant Garamond',SAN='Instrument Sans',cv=document.getElementById('cv'),c=cv.getContext('2d'),st=document.getElementById('st');
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(src);i.src=src});
+const vid=src=>new Promise((res,rej)=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.oncanplaythrough=()=>res(v);v.onerror=()=>rej(src);v.src=src;v.load()});
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=t=>1-Math.pow(1-cl(t),3),ei=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+let M={};
+let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function font(sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+const RAIL=232;
+// wall textures cached per colour
+const WALLS={};
+function wallTex(col,light){const k=col;if(WALLS[k])return WALLS[k];const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');
+ g.fillStyle=col;g.fillRect(0,0,W,H);seed=7;for(let i=0;i<16000;i++){const a=rnd()*.05;g.fillStyle=rnd()>.5?`rgba(255,255,255,${a})`:`rgba(0,0,0,${a})`;g.fillRect(rnd()*W,rnd()*H,1+rnd()*2,1+rnd()*2)}
+ const v=g.createRadialGradient(W/2,H*.48,260,W/2,H*.48,1200);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,light?'rgba(60,40,20,.22)':'rgba(0,0,0,.5)');g.fillStyle=v;g.fillRect(0,0,W,H);
+ g.fillStyle=light?'rgba(120,90,50,.5)':'rgba(214,176,108,.6)';g.fillRect(0,RAIL,W,4);g.fillStyle=light?'rgba(255,255,255,.5)':'rgba(255,240,210,.14)';g.fillRect(0,RAIL+4,W,1);
+ const sk=g.createLinearGradient(0,H-120,0,H);sk.addColorStop(0,'rgba(0,0,0,0)');sk.addColorStop(1,light?'rgba(60,40,20,.25)':'rgba(0,0,0,.55)');g.fillStyle=sk;g.fillRect(0,H-120,W,120);
+ return WALLS[k]=o}
+function wall(col,light=false){c.drawImage(wallTex(col,light),0,0)}
+function spot(cx,cy,r,a=1,light=false){c.save();c.globalCompositeOperation=light?'soft-light':'screen';const g=c.createRadialGradient(cx,cy-r*.6,10,cx,cy,r);
+ g.addColorStop(0,light?`rgba(255,250,235,${.9*a})`:`rgba(255,226,170,${.45*a})`);g.addColorStop(.55,light?`rgba(255,245,225,${.35*a})`:`rgba(255,214,150,${.13*a})`);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H);c.restore()}
+function topbar(room,light=false,a=1){c.save();c.globalAlpha=a;font(21,SAN,600);c.letterSpacing='6px';c.fillStyle=light?'rgba(40,30,20,.7)':'rgba(255,240,215,.78)';c.fillText('FIRSTGLANCE STUDIO',72,186);c.letterSpacing='0px';
+ font(36,SER,400,true);c.textAlign='right';c.fillStyle=light?'rgba(40,30,20,.75)':'rgba(255,240,215,.82)';c.fillText(room,W-72,190);c.restore()}
+// frame around an already drawn content callback
+function frameBox(x,y,w,h,{kind='gilt',mat=34,light=false,wire=true}={},draw){
+ const fw=kind==='gilt'?34:kind==='black'?20:10;const X=x-mat-fw,Y=y-mat-fw,FW=w+2*(mat+fw),FH=h+2*(mat+fw);
+ if(wire){c.strokeStyle=light?'rgba(90,70,40,.45)':'rgba(214,176,108,.45)';c.lineWidth=1.6;[.3,.7].forEach(f=>{c.beginPath();c.moveTo(X+FW*f,RAIL+4);c.lineTo(X+FW*f,Y+8);c.stroke()})}
+ c.save();c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=70;c.shadowOffsetY=40;c.fillStyle='#000';c.fillRect(X,Y,FW,FH);c.restore();
+ if(kind==='gilt'){const g=c.createLinearGradient(X,Y,X+FW,Y+FH);g.addColorStop(0,'#8a6526');g.addColorStop(.25,'#e6c47a');g.addColorStop(.5,'#a77d34');g.addColorStop(.75,'#f1d58f');g.addColorStop(1,'#7a5520');c.fillStyle=g;c.fillRect(X,Y,FW,FH);
+  c.strokeStyle='rgba(60,40,10,.6)';c.lineWidth=2;c.strokeRect(X+fw*.45,Y+fw*.45,FW-fw*.9,FH-fw*.9);c.strokeStyle='rgba(255,236,180,.55)';c.lineWidth=1;c.strokeRect(X+fw*.45+2,Y+fw*.45+2,FW-fw*.9-4,FH-fw*.9-4)}
+ else{c.fillStyle=kind==='black'?'#121212':'#e9e2d4';c.fillRect(X,Y,FW,FH);c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=2;c.strokeRect(X+1,Y+1,FW-2,FH-2)}
+ if(mat){c.fillStyle='#f4efe4';c.fillRect(x-mat,y-mat,w+2*mat,h+2*mat);c.strokeStyle='rgba(0,0,0,.18)';c.lineWidth=2;c.strokeRect(x-3,y-3,w+6,h+6)}
+ c.save();c.beginPath();c.rect(x,y,w,h);c.clip();draw();c.restore();
+ const gl=c.createLinearGradient(x,y,x+w,y+h);gl.addColorStop(0,'rgba(255,255,255,.07)');gl.addColorStop(.4,'rgba(255,255,255,0)');c.fillStyle=gl;c.fillRect(x,y,w,h)}
+function cover(img,x,y,w,h,fx=.5,fy=.5,z=1){const iw=img.videoWidth||img.width,ih=img.videoHeight||img.height;const s=Math.max(w/iw,h/ih)*z;const dw=iw*s,dh=ih*s;c.drawImage(img,x+(w-dw)*fx,y+(h-dh)*fy,dw,dh)}
+// text that rises in
+function rise(txt,x,y,p,{sz=80,fam=SER,w=400,it=false,col='#f6ecdc',align='left',ls=0}={}){p=eo(p);if(p<=0)return;c.save();c.globalAlpha=p;font(sz,fam,w,it);c.letterSpacing=ls+'px';c.fillStyle=col;c.textAlign=align;c.fillText(txt,x,y+(1-p)*28);c.restore()}
+function label(x,y,w,{no,title,meta},a=1){if(a<=0)return;c.save();c.globalAlpha=eo(a);const h=no?178:150;c.translate(0,(1-eo(a))*20);
+ c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=22;c.shadowOffsetY=10;c.fillStyle='#fbf8f1';c.fillRect(x,y,w,h);c.restore();let yy=y+48;
+ if(no){font(18,SAN,600);c.letterSpacing='5px';c.fillStyle='#9a3f2a';c.fillText(no,x+32,yy);c.letterSpacing='0px';yy+=46}
+ font(40,SER,500,true);c.fillStyle='#1d1a16';c.fillText(title,x+32,yy);font(17,SAN,600);c.letterSpacing='4px';c.fillStyle='#8a8172';c.fillText(meta.toUpperCase(),x+32,yy+44);c.restore()}
+// brush reveal mask: ragged horizontal strokes sweeping left→right
+function brushClip(x,y,w,h,p,sd=3){c.beginPath();const n=26,bh=h/n;seed=sd;for(let i=0;i<n;i++){const d=rnd()*.45,q=cl((p*1.45-d)/1);if(q<=0)continue;const ww=w*eo(q)*1.08;c.rect(x-10,y+i*bh-3,ww,bh+6)}c.clip()}
+
+const SC=[];let T0=0;const S=(d,fn)=>{SC.push({s:T0,d,fn});T0+=d};
+// 1 hook: live painting in a gilt frame
+S(3.6,(t,T)=>{wall('#5b2226');const on=t<.12?0:t<.18?.5:t<.24?.15:eo((t-.24)/.4);spot(W/2,1050,880,on);topbar('Opening night',false,eo(t/.5));
+ rise('FOR LIVE WEDDING PAINTERS',W/2,312,(t-.2)/.5,{sz:21,fam:SAN,w:600,col:'rgba(255,236,205,.85)',align:'center',ls:8});
+ rise('You paint the night live.',W/2,420,(t-.35)/.5,{sz:84,col:'#f8ecd8',align:'center'});
+ rise('Does your website show it?',W/2,516,(t-1.1)/.5,{sz:84,it:true,col:'#f3c98a',align:'center'});
+ const z=1.04-.04*eo(t/3.6);frameBox(196,640,688,860,{kind:'gilt',mat:30},()=>{c.fillStyle='#0c0a08';c.fillRect(196,640,688,860);c.globalAlpha=.2+.8*on;cover(M.hero,196,640,688,860,.62,.5,z)});
+ label(W-72-440,1440,440,{title:'At the easel, on the night',meta:'Room 0 · Live'},(t-1.6)/.5)});
+// 2 build: sketch → underpainting → oil
+S(4.8,(t,T)=>{wall('#21352c');spot(W/2,1000,900);topbar('Room I');
+ rise('Couples watch it',72,360,(t-.1)/.5,{sz:88,col:'#f6ecdc'});rise('become a painting.',72,452,(t-.3)/.5,{sz:88,it:true,col:'#e9b77a'});
+ const x=240,y=560,w=600,h=900,p1=(t-1.1)/1.0,p2=(t-2.6)/1.0;
+ frameBox(x,y,w,h,{kind:'black',mat:26},()=>{cover(M.sk,x,y,w,h);if(p1>0){c.save();brushClip(x,y,w,h,p1,3);cover(M.un,x,y,w,h);c.restore()}if(p2>0){c.save();brushClip(x,y,w,h,p2,9);cover(M.oil,x,y,w,h);c.restore()}});
+ const stage=t<1.6?0:t<3.1?1:2,T_=['I. The drawing','II. The underpainting','III. Oil & impasto'];
+ label(W-72-470,1420,470,{no:'ROOM I · HOW IT BUILDS',title:T_[stage],meta:'Three passes · one evening'},(t-.5)/.5)});
+// 3 slider
+S(4.0,(t,T)=>{wall('#2b3646');spot(W/2,1000,900);topbar('Room II');
+ rise('Drag the line.',72,360,(t-.1)/.5,{sz:88,col:'#f6ecdc'});rise('Photo to painting.',72,452,(t-.3)/.5,{sz:88,it:true,col:'#e9b77a'});
+ const x=184,y=580,w=712,h=890;let f;const q=t-.6;f=q<0?1:q<1.4?1-.88*ei(q/1.4):q<2.4?.12+.5*ei((q-1.4)/1):.62;
+ frameBox(x,y,w,h,{kind:'gilt',mat:28},()=>{cover(M.ph,x,y,w,h);c.save();c.beginPath();c.rect(x,y,w*f,h);c.clip();cover(M.pa,x,y,w,h);c.restore();
+  const lx=x+w*f;c.fillStyle='#fff';c.fillRect(lx-2,y,4,h);c.beginPath();c.arc(lx,y+h/2,34,0,7);c.fillStyle='#fff';c.fill();c.fillStyle='#1d1a16';font(30,SAN,600);c.textAlign='center';c.fillText('‹ ›',lx,y+h/2+10);c.textAlign='left';
+  font(17,SAN,600);c.letterSpacing='4px';c.fillStyle='rgba(20,16,12,.55)';c.fillRect(x+20,y+20,150,40);c.fillRect(x+w-170,y+20,150,40);c.fillStyle='#fff';c.fillText('PAINTING',x+36,y+46);c.fillText('PHOTO',x+w-150,y+46);c.letterSpacing='0px'});
+ label(72,1440,480,{no:'ROOM II · WILL IT LOOK LIKE US?',title:'Their photo, their painting',meta:'Interactive slider'},(t-.8)/.5)});
+// 4 wall to scale
+S(3.8,(t,T)=>{wall('#e8dcc8',true);spot(W/2,1100,900,1,true);topbar('Room III',true);
+ rise('See it on your wall,',72,360,(t-.1)/.5,{sz:88,col:'#1f1a14'});rise('to scale.',72,452,(t-.3)/.5,{sz:88,it:true,col:'#9a3f2a'});
+ const px=40,py=560,pw=1000,ph=1060;
+ frameBox(px,py,pw,ph,{kind:'float',mat:0,light:true},()=>{
+  const img=M.room,s=ph/img.height,dw=img.width*s,ox=px+(pw-dw)/2-30;c.drawImage(img,ox,py,dw,ph);
+  const ppi=12*s;const sizes=[[12,16],[18,24],[24,36]];const k=t<1.1?0:t<2.1?1:2;const prev=sizes[Math.max(0,k-1)],cur=sizes[k];const kt=k===0?1:eo((t-(k===1?1.1:2.1))/.45);
+  const iw=(prev[0]+(cur[0]-prev[0])*kt)*ppi,ih=(prev[1]+(cur[1]-prev[1])*kt)*ppi;const cx=ox+810*s,bot=py+468*s;
+  c.save();c.shadowColor='rgba(40,30,20,.45)';c.shadowBlur=26;c.shadowOffsetX=8;c.shadowOffsetY=12;c.fillStyle='#000';c.fillRect(cx-iw/2,bot-ih,iw,ih);c.restore();
+  c.save();c.beginPath();c.rect(cx-iw/2,bot-ih,iw,ih);c.clip();cover(M.oil,cx-iw/2,bot-ih,iw,ih);c.restore();
+  const lab=cur[0]+' × '+cur[1]+' in · gallery-wrapped';font(24,SAN,600);const lw=c.measureText(lab).width+64;c.fillStyle='rgba(29,26,22,.78)';c.beginPath();c.roundRect(px+30,py+30,lw,56,28);c.fill();c.fillStyle='#e9b77a';c.beginPath();c.arc(px+58,py+58,7,0,7);c.fill();c.fillStyle='#fff';c.fillText(lab,px+76,py+66)});
+ label(W-72-460,1500,460,{no:'ROOM III · YOUR CANVAS',title:'Size, scene, frame',meta:'Live price as they choose'},(t-.9)/.5)});
+// 5 the website itself on a phone
+S(3.4,(t,T)=>{wall('#151416');spot(W/2,1000,820);topbar('Room IV');
+ rise('All of it lives on',72,360,(t-.1)/.5,{sz:88,col:'#f6ecdc'});rise('one website.',72,452,(t-.3)/.5,{sz:88,it:true,col:'#e9b77a'});
+ const sw=520,sh=1126,x=(W-sw)/2,y=560,img=M.mob,sc=sw/img.width;const maxY=6400,yy=maxY*ei(cl((t-.5)/2.7));
+ c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=80;c.shadowOffsetY=40;c.fillStyle='#0b0b0c';c.beginPath();c.roundRect(x-22,y-22,sw+44,sh+44,70);c.fill();c.restore();
+ c.strokeStyle='rgba(255,255,255,.14)';c.lineWidth=2;c.beginPath();c.roundRect(x-22,y-22,sw+44,sh+44,70);c.stroke();
+ c.save();c.beginPath();c.roundRect(x,y,sw,sh,52);c.clip();c.drawImage(img,0,yy,img.width,sh/sc,x,y,sw,sh);c.restore();
+ c.fillStyle='#0b0b0c';c.beginPath();c.roundRect(W/2-70,y+16,140,38,19);c.fill()});
+// 6 ticket CTA
+S(4.4,(t,T)=>{wall('#5b2226');spot(W/2,1000,900);topbar('The way out');
+ rise('Your paintings deserve',W/2,400,(t-.1)/.5,{sz:88,col:'#f8ecd8',align:'center'});rise('a room like this.',W/2,496,(t-.3)/.5,{sz:88,it:true,col:'#f3d9a8',align:'center'});
+ const a=eo((t-.6)/.6);if(a>0){c.save();c.globalAlpha=a;const tx=130,ty=640+(1-a)*40,tw=820,th=440;c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=50;c.shadowOffsetY=24;c.fillStyle='#f6eedd';
+  c.beginPath();c.moveTo(tx,ty);c.lineTo(tx+tw,ty);c.lineTo(tx+tw,ty+th/2-30);c.arc(tx+tw,ty+th/2,30,-Math.PI/2,Math.PI/2,true);c.lineTo(tx+tw,ty+th);c.lineTo(tx,ty+th);c.lineTo(tx,ty+th/2+30);c.arc(tx,ty+th/2,30,Math.PI/2,-Math.PI/2,true);c.closePath();c.fill();c.restore();
+  c.setLineDash([7,9]);c.strokeStyle='rgba(91,34,38,.4)';c.lineWidth=2;c.beginPath();c.moveTo(tx+590,ty+26);c.lineTo(tx+590,ty+th-26);c.stroke();c.setLineDash([]);c.strokeStyle='rgba(91,34,38,.25)';c.strokeRect(tx+20,ty+20,tw-40,th-40);
+  font(19,SAN,600);c.letterSpacing='7px';c.fillStyle='#9a3f2a';c.fillText('ADMIT ONE',tx+54,ty+92);c.letterSpacing='0px';font(68,SER,500,true);c.fillStyle='#1d1a16';c.fillText('A free sample',tx+54,ty+186);c.fillText('of your website',tx+54,ty+262);
+  font(24,SAN,400);c.fillStyle='#4a443a';c.fillText('Your paintings, packages and cities.',tx+54,ty+330);c.fillText('Live painters only.',tx+54,ty+366);
+  c.save();c.translate(tx+705,ty+th/2);c.rotate(-Math.PI/2);c.textAlign='center';font(18,SAN,600);c.letterSpacing='7px';c.fillStyle='#9a3f2a';c.fillText('FIRSTGLANCE',0,-22);c.letterSpacing='0px';font(46,SER,500,true);c.fillStyle='#1d1a16';c.fillText('No. 001',0,34);c.restore();c.restore()}
+ const b=eo((t-1.3)/.5);if(b>0){c.save();c.globalAlpha=b;const pulse=1+.025*Math.sin(Math.max(0,t-1.8)*5);c.translate(W/2,1270);c.scale(pulse,pulse);c.fillStyle='#f3d9a8';c.beginPath();c.roundRect(-300,-64,600,128,64);c.fill();font(54,SER,500,true);c.fillStyle='#3a1418';c.textAlign='center';c.fillText('Comment “PAINT”',0,18);c.restore()}
+ rise('and we’ll send you the link',W/2,1400,(t-1.6)/.5,{sz:28,fam:SAN,w:500,col:'rgba(255,236,205,.8)',align:'center'});
+ rise('Sample site for a fictional painter · Footage & photos: Pexels · Music: Mixkit',W/2,1560,(t-1.8)/.5,{sz:21,fam:SAN,w:500,col:'rgba(255,236,205,.5)',align:'center'})});
+const TOTAL=T0;
+function frame(T){let i=SC.findIndex(s=>T<s.s+s.d);if(i<0)i=SC.length-1;const s_=SC[i];c.save();c.letterSpacing='0px';s_.fn(T-s_.s,T);c.restore();
+ // lights down / up between rooms
+ let d=1e9;SC.forEach((s,j)=>{if(j>0)d=Math.min(d,Math.abs(T-s.s))});if(d<.28){c.fillStyle=`rgba(6,4,4,${(1-d/.28)*.96})`;c.fillRect(0,0,W,H)}
+ if(T>TOTAL-.5){c.fillStyle=`rgba(0,0,0,${cl((T-(TOTAL-.5))/.5)})`;c.fillRect(0,0,W,H)}}
+window.seek=T=>frame(T);
+(async()=>{await Promise.all([`400 40px "${SER}"`,`italic 400 40px "${SER}"`,`500 40px "${SER}"`,`italic 500 40px "${SER}"`,`400 40px "${SAN}"`,`500 40px "${SAN}"`,`600 40px "${SAN}"`].map(f=>document.fonts.load(f)));
+ const A='../juniper-hale/assets/',P='media/jh/';
+ const [hero,sk,un,oil,ph,pa,room,mob]=await Promise.all([vid(A+'hero-hd.mp4'),load(A+'d-sketch.webp'),load(A+'d-under.webp'),load(A+'d-oil.webp'),load(A+'ba-photo.webp'),load(A+'ba-paint.webp'),load(A+'room.webp'),load(P+'mfull.jpg')]);
+ M={hero,sk,un,oil,ph,pa,room,mob};st.textContent='Ready · '+TOTAL.toFixed(1)+'s';window.READY=true;frame(2.8)})().catch(e=>{st.textContent='ERR '+e;window.ERR=String(e)});
+</script></body></html>
