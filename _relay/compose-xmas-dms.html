@@ -33,13 +33,14 @@ async function dm(c,n,pid,fx,fy,msg,time,fix,detail,stick){const img=await PX(pi
  sticker(c,stick,70,H-150,-.03)}
 
 const slides=[
-async c=>{const img=await PX(5956821);cover(c,img,0,0,W,H,.5,.35);c.fillStyle='rgba(15,8,8,.45)';c.fillRect(0,0,W,H);const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(168,13,44,.9)');g.addColorStop(.45,'rgba(168,13,44,0)');g.addColorStop(1,'rgba(10,5,5,.75)');c.fillStyle=g;c.fillRect(0,0,W,H);
- seed=9;snow(c,120);brand(c);
- font(c,200,BIG,900);c.fillStyle=CREAM;c.fillText('DECEMBER',56,330);c.fillText('DMs',56,510);font(c,110,HAND,700);c.fillStyle=GOLD;c.fillText('be like…',400,500);
- const msgs=[['hiii do u deliver?? 🙏',.03],['what’s the last day to order 😭',-.04],['how much for 30??',.02],['can u send it to my mum instead',-.02],['r u open on the 24th',.035],['hello??? 👀',-.03]];
- let y=590;msgs.forEach(([m,r],i)=>{const x=i%2?360:70;const b=bubble(c,m,x,y,{sz:38,maxw:620,rot:r});y+=b.h+22});
- c.save();c.translate(940,430);c.rotate(.12);c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=20;c.fillStyle=RED;c.beginPath();c.arc(0,0,74,0,7);c.fill();c.shadowColor='transparent';c.strokeStyle=CREAM;c.lineWidth=6;c.stroke();font(c,64,BIG,900);c.fillStyle=CREAM;c.textAlign='center';c.fillText('99+',0,22);c.restore();
- font(c,36,HAND,700);c.fillStyle=CREAM;c.textAlign='center';c.fillText('a Christmas survival guide for small businesses 🎄 swipe →',W/2,H-64);c.textAlign='left'},
+async c=>{const img=await PX(6176844);cover(c,img,0,0,W,H,.5,.25);
+ const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(10,5,5,.45)');g.addColorStop(.18,'rgba(10,5,5,0)');g.addColorStop(.6,'rgba(168,13,44,0)');g.addColorStop(.82,'rgba(168,13,44,.85)');g.addColorStop(1,'rgba(150,10,38,.97)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ seed=9;snow(c,110);brand(c);font(c,30,HAND,700);c.fillStyle='rgba(255,255,255,.92)';c.fillText('a Christmas survival guide for small businesses 🎄',64,134);
+ const msgs=[['hiii do u deliver?? 🙏',40,600,-.04],['last day to order?? 😭',640,668,.04],['how much for 30??',40,738,.02],['can u send it to my mum instead',470,812,-.03],['r u open on the 24th',40,884,.035],['hello??? 👀',720,950,-.03]];
+ msgs.forEach(([m,x,y,r])=>bubble(c,m,x,y,{sz:34,maxw:560,rot:r}));
+ c.save();c.translate(905,250);c.rotate(.12);c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=20;c.fillStyle=RED;c.beginPath();c.arc(0,0,74,0,7);c.fill();c.shadowColor='transparent';c.strokeStyle=CREAM;c.lineWidth=6;c.stroke();font(c,64,BIG,900);c.fillStyle=CREAM;c.textAlign='center';c.fillText('99+',0,22);c.restore();
+ font(c,190,BIG,900);c.fillStyle=CREAM;c.fillText('DECEMBER DMs',52,1200);font(c,96,HAND,700);c.fillStyle=GOLD;c.fillText('be like…',60,1290);
+ font(c,34,HAND,700);c.fillStyle=CREAM;c.textAlign='right';c.fillText('swipe →',W-64,1290);c.textAlign='left'},
 async c=>dm(c,1,7362965,.5,.4,'hiii do u deliver?? 🙏','11:47 PM','Post your delivery days. Once.','Exact days and areas in one story and one highlight. Half these DMs answer themselves.','Delivery 21–24 Dec · (your areas)'),
 async c=>dm(c,2,6088608,.5,.5,'wait what’s the last day to order 😭','Seen 1h ago','Last order date in your bio.','Then your highlight, your pinned post and every reply. In December, nobody reads twice.','🎄 Christmas orders close 18 Dec'),
 async c=>dm(c,3,375904,.5,.5,'how much for 30 for the office party??','2:14 PM','A Christmas menu with “from” prices.','Pin it first. Items, sizes, starting prices, and a note for bulk orders.','📌 Pinned: Christmas menu'),
