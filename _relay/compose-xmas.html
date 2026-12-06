@@ -1,0 +1,86 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · Christmas advent</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&family=Playball&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,SER='Fraunces',SAN='DM Sans',SCR='Playball';
+const GREEN='#0f3b2e',DEEP='#08261d',RED='#b3263a',GOLD='#e0b860',GOLD2='#f3d98f',CREAM='#f8f0e1',INK='#1d2a24';
+let seed=5;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function font(c,sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function wrap(c,t,x,y,mw,lh,align='left'){const ws=t.split(' ');let l='',L=[];for(const w of ws){const tt=l?l+' '+w:w;if(c.measureText(tt).width>mw&&l){L.push(l);l=w}else l=tt}L.push(l);c.textAlign=align;L.forEach((s,i)=>c.fillText(s,x,y+i*lh));c.textAlign='left';return y+L.length*lh}
+function bg(c){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#134636');g.addColorStop(1,DEEP);c.fillStyle=g;c.fillRect(0,0,W,H);
+ const v=c.createRadialGradient(W/2,H*.35,100,W/2,H*.4,900);v.addColorStop(0,'rgba(255,214,140,.10)');v.addColorStop(1,'rgba(0,0,0,.35)');c.fillStyle=v;c.fillRect(0,0,W,H);
+ for(let i=0;i<9000;i++){c.fillStyle=`rgba(${rnd()>.5?'255,255,255':'0,0,0'},${rnd()*.04})`;c.fillRect(rnd()*W,rnd()*H,2,2)}
+ for(let i=0;i<70;i++){const x=rnd()*W,y=rnd()*H,r=.8+rnd()*2.6;c.fillStyle=`rgba(255,250,240,${.12+rnd()*.35})`;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+ // gold border
+ c.strokeStyle='rgba(224,184,96,.55)';c.lineWidth=2;c.strokeRect(36,36,W-72,H-72);c.strokeStyle='rgba(224,184,96,.25)';c.strokeRect(46,46,W-92,H-92)}
+function head(c,n){font(c,17,SAN,700);c.letterSpacing='6px';c.fillStyle='rgba(243,217,143,.85)';c.fillText('FIRSTGLANCE STUDIO',90,110);c.letterSpacing='0px';
+ if(n){font(c,30,SER,400,true);c.textAlign='right';c.fillStyle='rgba(243,217,143,.85)';c.fillText(n,W-90,112);c.textAlign='left'}}
+function star(c,x,y,r,col=GOLD){c.fillStyle=col;c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.42:r;c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}c.closePath();c.fill()}
+function bow(c,x,y,s=1,col=RED){c.save();c.translate(x,y);c.scale(s,s);c.fillStyle=col;c.beginPath();c.ellipse(-22,0,24,14,-.4,0,7);c.fill();c.beginPath();c.ellipse(22,0,24,14,.4,0,7);c.fill();c.fillRect(-6,0,5,34);c.fillRect(2,0,5,30);c.beginPath();c.arc(0,0,9,0,7);c.fillStyle='#8e1b2c';c.fill();c.restore()}
+// an advent door: closed or open
+function door(c,x,y,w,h,num,open=0,inside){
+ c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=24;c.shadowOffsetY=10;c.fillStyle='#2a1a10';c.fillRect(x-8,y-8,w+16,h+16);c.restore();
+ if(open>0){const g=c.createRadialGradient(x+w/2,y+h/2,20,x+w/2,y+h/2,Math.max(w,h)*.7);g.addColorStop(0,'#fff3d6');g.addColorStop(1,'#f0d7a4');c.fillStyle=g;c.fillRect(x,y,w,h);if(inside){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();inside(x,y,w,h);c.restore()}
+  // door swung open to the left (perspective)
+  const dw=w*.28;c.fillStyle=CREAM;c.beginPath();c.moveTo(x,y);c.lineTo(x-dw,y-h*.06);c.lineTo(x-dw,y+h*1.06);c.lineTo(x,y+h);c.closePath();c.fill();c.fillStyle='rgba(0,0,0,.12)';c.fill();
+  c.strokeStyle=GOLD;c.lineWidth=3;c.stroke();font(c,h*.14,SER,600);c.fillStyle=RED;c.save();c.translate(x-dw*.55,y+h*.55);c.scale(.5,1);c.textAlign='center';c.fillText(num,0,0);c.restore()}
+ else{c.fillStyle=CREAM;c.fillRect(x,y,w,h);c.strokeStyle=GOLD;c.lineWidth=3;c.strokeRect(x+6,y+6,w-12,h-12);font(c,Math.min(w,h)*.42,SER,600);c.fillStyle=RED;c.textAlign='center';c.fillText(num,x+w/2,y+h/2+Math.min(w,h)*.15);c.textAlign='left';
+  c.fillStyle=GOLD;c.beginPath();c.arc(x+w-18,y+h/2,5,0,7);c.fill()}}
+// line icons inside doors
+const ICON={
+ menu:(x,y,w,h)=>{const cx=x+w/2;c.save();c.translate(cx,y+h/2);c.rotate(-.05);c.fillStyle='#fff';c.shadowColor='rgba(0,0,0,.15)';c.shadowBlur=12;c.fillRect(-120,-150,240,300);c.shadowBlur=0;c.fillStyle=RED;c.beginPath();c.arc(0,-150,10,0,7);c.fill();
+  font(c,34,SCR,400);c.fillStyle=GREEN;c.textAlign='center';c.fillText('Christmas menu',0,-92);c.fillStyle='rgba(29,42,36,.25)';for(let i=0;i<5;i++){c.fillRect(-90,-56+i*40,120+(i%2)*30,8);c.fillRect(62,-56+i*40,28,8)}font(c,20,SAN,700);c.fillStyle=RED;c.fillText('ORDER BY 18 DEC',0,138);c.restore()},
+ cal:(x,y,w,h)=>{const cx=x+w/2,cy=y+h/2;c.fillStyle='#fff';c.fillRect(cx-130,cy-120,260,250);c.fillStyle=RED;c.fillRect(cx-130,cy-120,260,60);font(c,28,SAN,700);c.fillStyle='#fff';c.textAlign='center';c.fillText('DECEMBER',cx,cy-80);
+  font(c,20,SAN,500);c.fillStyle='rgba(29,42,36,.6)';for(let r=0;r<4;r++)for(let i=0;i<7;i++){const d=14+r*7+i-6;if(d>0&&d<=31)c.fillText(d,cx-105+i*35,cy-20+r*40)}c.strokeStyle=RED;c.lineWidth=4;c.beginPath();c.ellipse(cx-105+3*35,cy-26+40,22,18,0,0,7);c.stroke();c.textAlign='left'},
+ van:(x,y,w,h)=>{const cx=x+w/2,cy=y+h/2+10;c.fillStyle=GREEN;c.beginPath();c.roundRect(cx-150,cy-70,190,110,14);c.fill();c.beginPath();c.roundRect(cx+30,cy-30,100,70,[0,30,10,0]);c.fill();c.fillStyle='#cfe6f0';c.fillRect(cx+52,cy-20,50,30);
+  [cx-100,cx+80].forEach(wx=>{c.fillStyle=INK;c.beginPath();c.arc(wx,cy+42,26,0,7);c.fill();c.fillStyle='#ddd';c.beginPath();c.arc(wx,cy+42,10,0,7);c.fill()});bow(c,cx-55,cy-70,1.1);
+  font(c,22,SAN,700);c.fillStyle=RED;c.textAlign='center';c.fillText('PICKUP 22–23 DEC · DELIVERY 21–24',cx,cy+110);c.textAlign='left'},
+ gift:(x,y,w,h)=>{const cx=x+w/2,cy=y+h/2+20;c.fillStyle=RED;c.fillRect(cx-110,cy-60,220,150);c.fillStyle='#c93a4d';c.fillRect(cx-125,cy-95,250,45);c.fillStyle=GOLD;c.fillRect(cx-14,cy-95,28,185);bow(c,cx,cy-98,1.5,GOLD);
+  c.save();c.translate(cx+120,cy+20);c.rotate(.25);c.fillStyle='#fff';c.beginPath();c.moveTo(0,-30);c.lineTo(90,-30);c.lineTo(90,30);c.lineTo(0,30);c.lineTo(-20,0);c.closePath();c.fill();font(c,26,SCR,400);c.fillStyle=GREEN;c.fillText('for Mum',8,8);c.restore()},
+ clock:(x,y,w,h)=>{const cx=x+w/2,cy=y+h/2-10;c.fillStyle='#fff';c.beginPath();c.arc(cx,cy,110,0,7);c.fill();c.strokeStyle=GREEN;c.lineWidth=8;c.stroke();for(let i=0;i<12;i++){const a=i*Math.PI/6;c.fillStyle=GREEN;c.fillRect(cx+Math.cos(a)*88-3,cy+Math.sin(a)*88-3,6,6)}
+  c.strokeStyle=RED;c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(cx,cy);c.lineTo(cx,cy-70);c.moveTo(cx,cy);c.lineTo(cx+48,cy+20);c.stroke();bow(c,cx,cy-118,1.1);
+  font(c,22,SAN,700);c.fillStyle=RED;c.textAlign='center';c.fillText('24 DEC: OPEN TILL 2PM · 25–26: CLOSED',cx,cy+160);c.textAlign='left'},
+ link:(x,y,w,h)=>{const cx=x+w/2,cy=y+h/2;c.fillStyle='#fff';c.beginPath();c.roundRect(cx-120,cy-200,240,400,34);c.fill();c.strokeStyle='rgba(29,42,36,.2)';c.lineWidth=3;c.stroke();
+  c.fillStyle='rgba(29,42,36,.12)';c.fillRect(cx-90,cy-150,180,90);c.fillRect(cx-90,cy-45,140,10);c.fillRect(cx-90,cy-25,170,10);
+  c.fillStyle=RED;c.beginPath();c.roundRect(cx-105,cy+20,210,58,29);c.fill();font(c,19,SAN,700);c.fillStyle='#fff';c.textAlign='center';c.fillText('Order for Christmas',cx,cy+56);c.textAlign='left';
+  c.strokeStyle=GREEN;c.lineWidth=4;c.beginPath();c.moveTo(cx+40,cy+120);c.lineTo(cx+20,cy+60);c.stroke();star(c,cx+60,cy+130,18,GOLD)}
+};
+function tip(c,n,icon,title,body,eg){bg(c);head(c,'Door '+n+' of 6');
+ door(c,330,170,560,520,n,1,ICON[icon]);
+ star(c,150,250,26);star(c,200,330,14,'rgba(243,217,143,.7)');
+ font(c,62,SER,600);c.fillStyle=CREAM;let y=wrap(c,title,90,800,900,70);
+ font(c,34,SAN,400);c.fillStyle='rgba(248,240,225,.88)';y=wrap(c,body,90,y+26,890,48);
+ // gift-tag example
+ font(c,29,SAN,500);const lines=[];{const ws=eg.split(' ');let l='';for(const t of ws){const tt=l?l+' '+t:t;if(c.measureText(tt).width>780&&l){lines.push(l);l=t}else l=tt}lines.push(l)}
+ const th=66+lines.length*42,ty=Math.max(y+40,Math.min(H-110-th,y+80));c.fillStyle=CREAM;c.beginPath();c.moveTo(130,ty);c.lineTo(990,ty);c.lineTo(990,ty+th);c.lineTo(130,ty+th);c.lineTo(90,ty+th/2);c.closePath();c.fill();c.fillStyle=GREEN;c.beginPath();c.arc(120,ty+th/2,8,0,7);c.fill();
+ font(c,16,SAN,700);c.letterSpacing='5px';c.fillStyle=RED;c.fillText('TRY THIS',160,ty+36);c.letterSpacing='0px';font(c,29,SAN,500);c.fillStyle=INK;lines.forEach((t,i)=>c.fillText(t,160,ty+78+i*42))}
+
+const slides=[
+async c=>{bg(c);head(c,'');
+ font(c,40,SCR,400);c.fillStyle=GOLD2;c.textAlign='center';c.fillText('Your Christmas advent for',W/2,190);
+ font(c,92,SER,600);c.fillStyle=CREAM;c.fillText('festive orders',W/2,290);font(c,92,SER,400,true);c.fillStyle=GOLD2;c.fillText('that run smoothly',W/2,385);c.textAlign='left';
+ const cols=6,rows=4,gw=860,cw=gw/cols-14,ch=118,x0=(W-gw)/2+7,y0=450;const nums=[7,19,3,22,11,15,24,1,9,17,5,13,20,2,14,8,23,6,12,18,4,16,10,21];const open=[1,2,3,4,5,6];
+ nums.forEach((n,i)=>{const r=Math.floor(i/cols),k=i%cols,x=x0+k*(gw/cols),y=y0+r*(ch+22);door(c,x,y,cw,ch,n,0);if(open.includes(n)){c.fillStyle=RED;c.fillRect(x,y+ch/2-6,cw,12);c.fillRect(x+cw/2-6,y,12,ch);bow(c,x+cw/2,y+ch/2,.75,RED)}});
+ font(c,30,SAN,500);c.fillStyle='rgba(248,240,225,.9)';c.textAlign='center';c.fillText('6 small doors to open before the rush.',W/2,1080);
+ font(c,24,SAN,400);c.fillStyle='rgba(248,240,225,.7)';c.fillText('For bakers, decorators, gifting & party businesses',W/2,1124);
+ font(c,30,SCR,400);c.fillStyle=GOLD2;c.fillText('swipe to open →',W/2,1210);c.textAlign='left'},
+async c=>tip(c,1,'menu','Pin one Christmas menu.','Everything you’re offering this season in one post: items, sizes and the last order date. Pinned first, so nobody has to scroll.','“Our Christmas menu is pinned at the top of our page. Orders close 18 Dec.”'),
+async c=>tip(c,2,'cal','Put your last order date everywhere.','Bio, story highlight, pinned post and every reply. The rush is when people stop reading, so say it in more places.','Bio line: “🎄 Christmas orders close 18 Dec”'),
+async c=>tip(c,3,'van','Show pickup and delivery slots.','Christmas week is all logistics. Post the exact days and areas once, and half the “can you deliver to…” questions answer themselves.','A simple story slide: “Pickup 22–23 Dec · Delivery 21–24 Dec in (your areas)”'),
+async c=>tip(c,4,'gift','Make it easy to give as a gift.','Lots of festive orders are for someone else. Offer a gift note, show how it arrives wrapped, and say if you can deliver straight to them.','“Add a handwritten note at checkout. We’ll deliver straight to them.”'),
+async c=>tip(c,5,'clock','Post your holiday hours.','When you’re open on the 24th, closed on the 25th–26th, and back in the new year. One highlight saves a stack of DMs.','A highlight called “Holiday hours” with one clear slide'),
+async c=>tip(c,6,'link','Give orders one clear place to go.','During the busiest weeks, “DM to order” gets lost between messages. One form or order page with dates and options keeps everything in one place.','Link in bio → one page: pick item, date, pickup or delivery, gift note.'),
+async c=>{bg(c);head(c,'');for(let i=0;i<5;i++)star(c,180+i*180,240+(i%2)*40,i===2?40:20,i===2?GOLD:'rgba(243,217,143,.7)');
+ font(c,120,SCR,400);c.fillStyle=GOLD2;c.textAlign='center';c.fillText('Merry Christmas',W/2,470);
+ font(c,40,SER,400,true);c.fillStyle=CREAM;wrap(c,'to every baker, decorator and maker working through the busiest weeks of the year.',W/2,580,820,56,'center');
+ c.fillStyle='rgba(224,184,96,.5)';c.fillRect(W/2-120,780,240,2);
+ font(c,30,SAN,500);c.fillStyle='rgba(248,240,225,.9)';wrap(c,'Save this for your festive prep. And tell us below: what are you making most this season? 🎄',W/2,870,820,44,'center');
+ bow(c,W/2,1050,1.6,RED);
+ font(c,22,SAN,700);c.letterSpacing='6px';c.fillStyle='rgba(243,217,143,.85)';c.fillText('@FIRSTGLANCE.STUDIO',W/2,1200);c.letterSpacing='0px';c.textAlign='left'}
+];
+(async()=>{for(const f of [`400 40px "${SER}"`,`600 40px "${SER}"`,`italic 400 40px "${SER}"`,`400 40px "${SAN}"`,`500 40px "${SAN}"`,`700 40px "${SAN}"`,`400 40px "${SCR}"`])await document.fonts.load(f);
+ const files=[];for(let i=0;i<slides.length;i++){seed=5+i*13;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');window.c=c;await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e;console.error(e)});
+</script></body></html>
