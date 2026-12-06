@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · December DMs</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=DM+Sans:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,BIG='Big Shoulders Display',SAN='DM Sans',HAND='Caveat';
+const RED='#d4143a',RED2='#a80d2c',CREAM='#fff6e8',GREEN='#0d4a35',GOLD='#ffcf5c',INK='#16110f';
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=()=>rej(src);i.src=src});
+const PX=id=>load(`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1400`);
+let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function font(c,sz,fam=SAN,w=400){c.font=`${w} ${sz}px "${fam}"`}
+function cover(c,img,x,y,w,h,fx=.5,fy=.5){const s=Math.max(w/img.width,h/img.height),dw=img.width*s,dh=img.height*s;c.drawImage(img,x+(w-dw)*fx,y+(h-dh)*fy,dw,dh)}
+function wrapL(c,t,mw){const ws=t.split(' ');let l='',L=[];for(const w of ws){const tt=l?l+' '+w:w;if(c.measureText(tt).width>mw&&l){L.push(l);l=w}else l=tt}L.push(l);return L}
+function bubble(c,txt,x,y,{sz=44,maxw=700,rot=0,time}={}){font(c,sz,SAN,500);const L=wrapL(c,txt,maxw);const tw=Math.max(...L.map(l=>c.measureText(l).width));const pw=tw+sz*1.3,ph=L.length*sz*1.25+sz*.9;
+ c.save();c.translate(x,y);c.rotate(rot);c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=30;c.shadowOffsetY=12;c.fillStyle='#fff';c.beginPath();c.roundRect(0,0,pw,ph,Math.min(ph/2,sz*.95));c.fill();
+ c.beginPath();c.moveTo(6,ph-26);c.quadraticCurveTo(-4,ph+4,-18,ph+6);c.quadraticCurveTo(12,ph+2,30,ph-8);c.fill();c.shadowColor='transparent';
+ c.fillStyle=INK;L.forEach((l,i)=>c.fillText(l,sz*.65,sz*1.18+i*sz*1.25));
+ if(time){font(c,22,SAN,500);c.fillStyle='rgba(255,255,255,.9)';c.fillText(time,6,ph+42)}c.restore();return{w:pw,h:ph}}
+function sticker(c,txt,x,y,rot=-.04){font(c,36,HAND,700);const tw=c.measureText(txt).width;const w=tw+70,h=80;c.save();c.translate(x,y);c.rotate(rot);c.shadowColor='rgba(0,0,0,.25)';c.shadowBlur=16;c.shadowOffsetY=6;c.fillStyle=GOLD;c.beginPath();c.roundRect(0,0,w,h,16);c.fill();c.shadowColor='transparent';
+ c.strokeStyle='rgba(22,17,15,.85)';c.lineWidth=3;c.setLineDash([8,7]);c.beginPath();c.roundRect(8,8,w-16,h-16,10);c.stroke();c.setLineDash([]);c.fillStyle=INK;c.fillText(txt,35,54);c.restore()}
+function snow(c,n=90,y0=0,y1=H){for(let i=0;i<n;i++){const x=rnd()*W,y=y0+rnd()*(y1-y0),r=1+rnd()*3.2;c.fillStyle=`rgba(255,255,255,${.25+rnd()*.5})`;c.beginPath();c.arc(x,y,r,0,7);c.fill()}}
+function brand(c){font(c,20,SAN,700);c.letterSpacing='6px';c.fillStyle='rgba(255,255,255,.92)';c.fillText('FIRSTGLANCE STUDIO',64,84);c.letterSpacing='0px'}
+function counter(c,n){font(c,34,HAND,700);c.fillStyle='rgba(255,255,255,.92)';c.textAlign='right';c.fillText(n,W-64,86);c.textAlign='left'}
+async function dm(c,n,pid,fx,fy,msg,time,fix,detail,stick){const img=await PX(pid);const ph=720;
+ cover(c,img,0,0,W,ph+40,fx,fy);const g=c.createLinearGradient(0,0,0,ph);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(.35,'rgba(0,0,0,.05)');g.addColorStop(1,'rgba(0,0,0,.45)');c.fillStyle=g;c.fillRect(0,0,W,ph);
+ brand(c);counter(c,n+' / 6');
+ bubble(c,msg,90,ph-300,{sz:52,maxw:760,rot:-.025,time});
+ c.fillStyle=RED;c.beginPath();c.moveTo(0,ph);for(let x=0;x<=W;x+=60){c.arc(x+30,ph,30,Math.PI,0,false)}c.lineTo(W,H);c.lineTo(0,H);c.closePath();c.fill();
+ seed=n*31;snow(c,40,ph+40,H);
+ font(c,22,SAN,700);c.letterSpacing='6px';c.fillStyle='rgba(255,246,232,.85)';c.fillText('ANSWER IT BEFORE THEY ASK ↓',70,ph+96);c.letterSpacing='0px';
+ font(c,96,BIG,900);c.fillStyle=CREAM;const L=wrapL(c,fix.toUpperCase(),940);L.forEach((l,i)=>c.fillText(l,66,ph+196+i*92));let y=ph+196+(L.length-1)*92;
+ font(c,30,SAN,500);c.fillStyle='rgba(255,246,232,.92)';wrapL(c,detail,900).forEach((l,i)=>c.fillText(l,70,y+62+i*40));
+ sticker(c,stick,70,H-150,-.03)}
+
+const slides=[
+async c=>{const img=await PX(5956821);cover(c,img,0,0,W,H,.5,.35);c.fillStyle='rgba(15,8,8,.45)';c.fillRect(0,0,W,H);const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(168,13,44,.9)');g.addColorStop(.45,'rgba(168,13,44,0)');g.addColorStop(1,'rgba(10,5,5,.75)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ seed=9;snow(c,120);brand(c);
+ font(c,200,BIG,900);c.fillStyle=CREAM;c.fillText('DECEMBER',56,330);c.fillText('DMs',56,510);font(c,110,HAND,700);c.fillStyle=GOLD;c.fillText('be like…',400,500);
+ const msgs=[['hiii do u deliver?? 🙏',.03],['what’s the last day to order 😭',-.04],['how much for 30??',.02],['can u send it to my mum instead',-.02],['r u open on the 24th',.035],['hello??? 👀',-.03]];
+ let y=590;msgs.forEach(([m,r],i)=>{const x=i%2?360:70;const b=bubble(c,m,x,y,{sz:38,maxw:620,rot:r});y+=b.h+22});
+ c.save();c.translate(930,640);c.rotate(.12);c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=20;c.fillStyle=RED;c.beginPath();c.arc(0,0,74,0,7);c.fill();c.shadowColor='transparent';c.strokeStyle=CREAM;c.lineWidth=6;c.stroke();font(c,64,BIG,900);c.fillStyle=CREAM;c.textAlign='center';c.fillText('99+',0,22);c.restore();
+ font(c,36,HAND,700);c.fillStyle=CREAM;c.textAlign='center';c.fillText('a Christmas survival guide for small businesses 🎄 swipe →',W/2,H-64);c.textAlign='left'},
+async c=>dm(c,1,7362965,.5,.4,'hiii do u deliver?? 🙏','11:47 PM','Post your delivery days. Once.','Exact days and areas in one story and one highlight. Half these DMs answer themselves.','Delivery 21–24 Dec · (your areas)'),
+async c=>dm(c,2,6088608,.5,.5,'wait what’s the last day to order 😭','Seen 1h ago','Last order date in your bio.','Then your highlight, your pinned post and every reply. In December, nobody reads twice.','🎄 Christmas orders close 18 Dec'),
+async c=>dm(c,3,375904,.5,.5,'how much for 30 for the office party??','2:14 PM','A Christmas menu with “from” prices.','Pin it first. Items, sizes, starting prices, and a note for bulk orders.','📌 Pinned: Christmas menu'),
+async c=>dm(c,4,5708969,.5,.5,'can u send it to my mum instead? it’s a surprise 🤫','9:02 PM','Make gifting a one-step thing.','A gift note option and delivery straight to the person it’s for. Show how it arrives wrapped.','✍️ Add a note, we’ll deliver to them'),
+async c=>dm(c,5,14832516,.5,.5,'r u open on the 24th??','8:30 AM','Add a “holiday hours” highlight.','Open, closed, back again. One slide that saves you fifty replies.','24 Dec till 2pm · 25–26 closed'),
+async c=>dm(c,6,10284625,.4,.4,'hello??? 👀','3 hours later','One order link. Not “DM to order”.','A simple order page or form: item, date, pickup or delivery, gift note. Nothing gets lost.','🔗 Link in bio → order page'),
+async c=>{const img=await PX(6334537);cover(c,img,0,0,W,H,.5,.5);c.fillStyle='rgba(20,5,8,.55)';c.fillRect(0,0,W,H);seed=77;snow(c,140);brand(c);
+ c.textAlign='center';font(c,190,BIG,900);c.fillStyle=CREAM;c.fillText('MERRY',W/2,470);c.fillText('CHRISTMAS',W/2,650);
+ font(c,62,HAND,700);c.fillStyle=GOLD;c.fillText('to everyone replying to DMs at 11pm 🎄',W/2,760);
+ font(c,32,SAN,500);c.fillStyle='rgba(255,246,232,.92)';c.fillText('Send this to a small business friend',W/2,900);c.fillText('who’s about to have a very busy December.',W/2,946);
+ font(c,22,SAN,700);c.letterSpacing='6px';c.fillStyle='rgba(255,246,232,.85)';c.fillText('@FIRSTGLANCE.STUDIO',W/2,1180);c.letterSpacing='0px';
+ font(c,18,SAN,400);c.fillStyle='rgba(255,246,232,.55)';c.fillText('Photos: Pexels',W/2,1250);c.textAlign='left'}
+];
+(async()=>{for(const f of [`900 40px "${BIG}"`,`400 40px "${SAN}"`,`500 40px "${SAN}"`,`700 40px "${SAN}"`,`700 40px "${HAND}"`])await document.fonts.load(f);
+ const files=[];for(let i=0;i<slides.length;i++){seed=3+i*11;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e;console.error(e)});
+</script></body></html>
