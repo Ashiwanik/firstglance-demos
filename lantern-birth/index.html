@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.5' cy='.62' r='.5'%3E%3Cstop offset='0' stop-color='%23f8c979' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23f8c979' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='f' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23c2532c'/%3E%3Cstop offset='.45' stop-color='%23f0a845'/%3E%3Cstop offset='1' stop-color='%23fde3a8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%232a1530'/%3E%3Ccircle cx='32' cy='38' r='26' fill='url(%23g)'/%3E%3Cpath d='M32 10c3 9 13 15 13 27a13 13 0 0 1-26 0c0-7 4-11 7-15 1 4 3 6 5 7 0-7-1-13 1-19z' fill='url(%23f)'/%3E%3Cpath d='M32 34c2 3 5 5 5 9a5 5 0 0 1-10 0c0-4 3-6 5-9z' fill='%23fff3d6'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="description" content="Lantern Birth Co.: Ines Marlow, certified birth and postpartum doula in Toronto and the GTA. Calm preparation, continuous labour support and overnight postpartum help, alongside your midwife or doctor. Hospital, birth centre or home; VBAC and caesarean births welcome. Free 30-minute consult. From CA$1,600.">
-<meta name="theme-color" content="#f8ecdf">
+<meta name="theme-color" content="#fbf4ea">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lantern Birth Co. · Birth and postpartum doula, Toronto">
@@ -580,6 +580,29 @@ h2.lb-u.lb-in em{background-size:100% .09em}
 /* breathing room */
 .book{padding-bottom:calc(var(--pad)*.6)!important}
 #faq{padding-bottom:110px!important}
+
+/* lb-color: lantern at dusk palette */
+:root{--ground:#fbf4ea;--paper:#fffaf3;--blush:#f6e2d4;--clay:#e7bca3;--ink:#241a3d;--ink-h:#170f2c;--ink2:#463a5e;--mut:#685d78;
+--ember:#b4472f;--ember-l:#f2a083;--honey:#f2a33a;--honey-l:#ffd08a;--honey-d:#7d4a0e;
+--night:#12102a;--night2:#231c47;--dusk:#efe8f6;--sage:#eef2e7;--rose:#f9e9e2;
+--ink-rgb:36,26,61;--ground-rgb:251,244,234;--paper-rgb:255,250,243;--blush-rgb:246,226,212;--honey-rgb:242,163,58;--honey-l-rgb:255,208,138;--ember-rgb:180,71,47;--ember-l-rgb:242,160,131;--night-rgb:18,16,42}
+.hero{background:radial-gradient(55% 60% at 88% 18%,rgba(214,200,240,.55),rgba(214,200,240,0) 70%),radial-gradient(50% 55% at 8% 92%,rgba(255,208,138,.28),rgba(255,208,138,0) 70%),var(--ground)}
+.doula{background:linear-gradient(180deg,var(--ground),var(--paper))}
+.tl{background:linear-gradient(180deg,var(--paper),var(--dusk) 9%,#f3e6f0 55%,var(--blush) 91%,var(--ground))!important}
+.timer{background:radial-gradient(70% 90% at 85% 10%,rgba(242,163,58,.16),rgba(242,163,58,0) 60%),linear-gradient(160deg,#241a3d,#33275a 60%,#3d2d63)!important}
+.comfort{background:linear-gradient(180deg,var(--sage),#f4f5ec)}
+.comfort .card .f{background:#fffdf7}
+.fourth{background:linear-gradient(180deg,var(--rose),var(--ground))!important}
+.meet{background:var(--ground)}
+.pack{background:linear-gradient(180deg,var(--ground),var(--dusk) 30%,var(--dusk) 80%,var(--ground))}
+.pk3 .mid{background:linear-gradient(170deg,#2c2050,#241a3d 55%,#1a1333)}
+.book{background:linear-gradient(180deg,var(--ground),#f1e8f4 45%,var(--blush))!important}
+.flow{background:#fffdf8}
+.emerg{background:linear-gradient(160deg,#2c2050,#241a3d)}
+.lb-qc{background:rgba(255,253,248,.92)}
+footer{background:radial-gradient(60% 70% at 50% 100%,rgba(242,163,58,.12),rgba(242,163,58,0) 70%),var(--night)}
+h1 em,h2 em,h3 em{color:var(--ember)}
+::selection{background:#ffd08a;color:#241a3d}
 </style>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="nav top" id="nav" aria-label="Main"><div class="wrap">
