@@ -62,7 +62,7 @@ h=smoothstep(.3,.7,h);o=vec4(c,h);}`,
 /* graphite: flow-smoothed difference of Gaussians, plus the tone for hatching */
 xdog:HEAD+`uniform sampler2D uA,uB,uTfm;uniform float uTau,uEps,uPhi;
 float L(vec3 c){return dot(c,vec3(.299,.587,.114));}
-float e(vec2 uv){float d=L(texture(uA,uv).rgb)-uTau*L(texture(uB,uv).rgb);return d>uEps?1.:1.+tanh(uPhi*(d-uEps));}
+float e(vec2 uv){float d=L(texture(uA,uv).rgb)-uTau*L(texture(uB,uv).rgb);return d>uEps?1.:1.+tanh(clamp(uPhi*(d-uEps),-9.,9.));}
 void main(){vec2 px=vUv/uTx;float s=e(vUv);float w=1.;
 for(int sg=0;sg<2;sg++){vec2 p=px;vec2 d=texture(uTfm,vUv).xy*(sg==0?1.:-1.);for(int i=1;i<=6;i++){vec2 t=texture(uTfm,p*uTx).xy;if(dot(t,d)<0.)t=-t;d=t;p+=d;float k=exp(-float(i*i)/18.);s+=e(p*uTx)*k;w+=k;}}
 o=vec4(clamp(s/w,0.,1.),L(texture(uB,vUv).rgb),0.,1.);}`,
@@ -104,33 +104,33 @@ void main(){vec2 uv=vUv;vec2 dp=uv*uRes;vec2 wp=uv*uWork;
  float wv=weave(dp);
  vec3 gesso=vec3(.93,.905,.86);
  /* sketch */
- vec4 sk=texture(uSk,uv);float tone=smoothstep(.0,.42,sk.g);
+ vec4 oil0=texture(uOil,uv);if(any(isnan(oil0))||any(isinf(oil0)))oil0=vec4(gesso,0.);vec4 sk=texture(uSk,uv);if(any(isnan(sk))||any(isinf(sk)))sk=vec4(.97,lum(oil0.rgb),0.,1.);sk=clamp(sk,0.,1.);float tone=smoothstep(.0,.42,sk.g);
  float hd=.5+.5*sin(dot(dp,vec2(.7071,.7071))*6.2832/(4.2*uDpr)+vn(dp*.05)*2.);float hd2=.5+.5*sin(dot(dp,vec2(-.7071,.7071))*6.2832/(5.*uDpr)+vn(dp*.05+3.)*2.);
  float hatch=smoothstep(.8,.97,hd)*smoothstep(.45,.08,tone)*.8+smoothstep(.84,.97,hd2)*smoothstep(.18,.0,tone)*.6;
  float smudge=pow(1.-tone,2.6)*.2;
  float m1=q1>=1.?1.:strokes(wp,q1,uWork.x/30.,3.4,1.3,3.,0,foc);
  float graph=clamp((1.-sk.r)*.72+hatch*.3+smudge,0.,1.)*m1;
- vec3 col=gesso*(.93+.07*wv)*(1.-graph*vec3(.78,.77,.72));
+ vec3 paper=gesso*(.93+.07*wv);vec3 col=paper*(1.-graph*vec3(.78,.77,.72));if(any(isnan(col)))col=paper;vec3 safe=col;
  /* underpainting: a burnt sienna imprimatura, thin colour blocks, the drawing still showing through */
  float m2=q2<=0.?0.:q2>=1.?1.:strokes(wp,clamp((q2-.12)/.88,0.,1.),uWork.x/12.,2.6,1.05,11.,2,foc);
  /* first a toned ground glazed over the whole drawing, then the colour blocks */
- float wash=smoothstep(0.,.3,q2)*(1.-m2);col=mix(col,col*vec3(.84,.6,.44),wash*.9);
- vec3 un=texture(uUn,uv).rgb;float ul=lum(un);vec3 imp=vec3(.6,.33,.19);
+ if(isnan(m2))m2=0.;float wash=smoothstep(0.,.3,q2)*(1.-m2);col=mix(col,col*vec3(.84,.6,.44),wash*.9);if(any(isnan(col)))col=safe;safe=col;
+ vec3 un=texture(uUn,uv).rgb;if(any(isnan(un))||any(isinf(un)))un=oil0.rgb;float ul=lum(un);vec3 imp=vec3(.6,.33,.19);
  vec3 unc=mix(imp*(.5+1.25*ul),un*1.3,.55);unc=mix(unc,imp*1.2,.12);
  vec3 thin=unc*(.86+.14*wv)*(1.-(1.-sk.r)*.35);
- col=mix(col,thin,m2*.94);
+ col=mix(col,thin,m2*.94);if(any(isnan(col)))col=safe;safe=col;
  /* oil */
  float m3=q3<=0.?0.:q3>=1.?1.:strokes(wp,q3,uWork.x/34.,2.9,.95,23.,1,foc);
- vec4 oil=texture(uOil,uv);vec3 oc=oil.rgb;float ol=lum(oc);oc=mix(vec3(ol),oc,1.16);oc=pow(oc,vec3(.96,.98,1.04));
- col=mix(col,oc,m3);
+ vec4 oil=oil0;vec3 oc=oil.rgb;float ol=lum(oc);oc=mix(vec3(ol),oc,1.16);oc=pow(oc,vec3(.96,.98,1.04));
+ if(isnan(m3))m3=0.;col=mix(col,oc,m3);if(any(isnan(col)))col=safe;safe=col;
  /* raking light over the paint: ridges from the brush drag and the stroke edges, weave through thin paint */
  float H=wv*(1.-m3*.88)*.45+m3*(oil.a*.75+.2);
  float bump=uBump*uDpr;vec3 n=normalize(vec3(-dFdx(H)*bump,-dFdy(H)*bump,1.));
  vec3 Ld=normalize(vec3(uLight,.9));float dif=clamp(dot(n,Ld),0.,1.);float flat_=Ld.z;
  col*=mix(1.,.8+.2*dif/flat_+.0,1.-uFlat);
- vec3 hv=normalize(Ld+vec3(0.,0.,1.));float sp=pow(max(dot(n,hv),0.),40.)*.14*m3*(1.-uFlat);col+=sp*vec3(1.,.95,.86);
+ if(any(isnan(col)))col=safe;vec3 hv=normalize(Ld+vec3(0.,0.,1.));float sp=pow(max(dot(n,hv),0.),40.)*.14*m3*(1.-uFlat);col+=sp*vec3(1.,.95,.86);
  col=mix(col,col*vec3(1.03,1.,.95),uGrade);
- o=vec4(clamp(col,0.,1.),1.);}`
+ if(any(isnan(col))||any(isinf(col)))col=safe;o=vec4(clamp(col,0.,1.),1.);}`
 };
 function JHPaint(canvas,opts){
  opts=opts||{};

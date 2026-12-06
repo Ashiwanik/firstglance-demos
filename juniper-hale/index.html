@@ -25,6 +25,53 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" imagesrcset="assets/hero-poster-m.webp 800w, assets/hero-poster.webp 1600w" imagesizes="(max-width: 1020px) 100vw, 56vw" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style id="jh-up">
+/* film: shows straight away, no long pinned scroll */
+.film{height:auto!important}
+.film .fs{position:relative!important;height:min(92vh,880px)!important;min-height:480px;overflow:hidden}
+.film .knock,.film .knock2,.film .fin,.film .hint{display:none!important}
+.film .shade{opacity:1!important;background:linear-gradient(180deg,rgba(23,11,9,.25),rgba(23,11,9,0) 30%,rgba(23,11,9,.78))!important}
+.film .fcap{opacity:1!important;transform:none!important;z-index:3;top:auto!important;bottom:clamp(28px,6vh,72px)!important}
+.film video,.film .poster{opacity:1!important;transform:scale(1.04);animation:jhDrift 20s ease-in-out infinite alternate}
+@keyframes jhDrift{to{transform:scale(1.1) translateY(-1.5%)}}
+.jh-sig{position:absolute;left:50%;top:27%;transform:translate(-50%,-50%);width:min(56vw,700px);z-index:2;pointer-events:none;text-align:center}
+.jh-sig svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 8px 30px rgba(23,11,9,.45))}
+.jh-sigt{font:italic 400 230px/1 var(--d);fill:url(#jhG);fill-opacity:0;stroke:#f6d9a6;stroke-width:1.6;stroke-dasharray:1600;stroke-dashoffset:1600}
+.jh-swash{fill:none;stroke:#f08a62;stroke-width:9;stroke-linecap:round;stroke-dasharray:700;stroke-dashoffset:700;opacity:.9}
+.jh-sigc{margin:-6px 0 0;font:500 12px/1 var(--b);letter-spacing:.32em;text-transform:uppercase;color:#f6d9a6;opacity:0}
+.film.jh-in .jh-sigt{animation:jhWrite 3.2s cubic-bezier(.45,0,.2,1) forwards,jhFill 1.4s 2.4s ease forwards}
+.film.jh-in .jh-swash{animation:jhWrite2 1.1s 2.9s cubic-bezier(.6,0,.2,1) forwards}
+.film.jh-in .jh-sigc{animation:jhCap 1s 3.6s ease forwards}
+@keyframes jhWrite{to{stroke-dashoffset:0}}@keyframes jhFill{to{fill-opacity:1;stroke-opacity:.25}}@keyframes jhWrite2{to{stroke-dashoffset:0}}@keyframes jhCap{to{opacity:.9}}
+@media(max-width:700px){.film .fs{height:78vh!important;min-height:420px}.jh-sig{top:34%;width:94vw}}
+@media(prefers-reduced-motion:reduce){.film video,.film .poster{animation:none}.jh-sigt{stroke-dashoffset:0;fill-opacity:1}.jh-swash{stroke-dashoffset:0}.jh-sigc{opacity:.9}}
+/* hero line lengths */
+@media(min-width:1021px){.hero .eyebrow{white-space:nowrap}.hero .lead{padding-right:24px;box-sizing:border-box}.hero .trust{flex-wrap:nowrap;gap:0 30px}.hero .trust>div{white-space:nowrap}}
+/* quick answers */
+.jh-qa{padding-top:clamp(60px,7vw,110px)!important}
+.jh-qa-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(26px,3.4vw,44px)}
+.jh-qa-top .lead{max-width:340px;margin:0;color:var(--mut)}
+.jh-qa-grid{columns:3 280px;column-gap:16px}
+.jh-qc{break-inside:avoid;display:block;margin:0 0 16px;background:var(--paper);border-radius:18px;box-shadow:0 1px 0 var(--line),0 16px 34px -24px rgba(24,33,79,.45);transition:transform .4s var(--ease),box-shadow .4s}
+.jh-qc:hover{transform:translateY(-3px)}
+.jh-qc summary{list-style:none;cursor:pointer;padding:22px 22px 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;position:relative}
+.jh-qc summary::-webkit-details-marker{display:none}
+.jh-qc summary::after,.jh-qc summary::before{content:none!important;display:none!important}
+.jh-qc .ic{grid-row:1/3;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7ea,var(--gold-l));display:grid;place-items:center}
+.jh-qc .ic svg{width:24px;height:24px;fill:none;stroke:var(--rose-d);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.jh-qc .q{font:400 13.5px/1.35 var(--b);color:var(--mut);padding-right:26px;align-self:end}
+.jh-qc .a{font:500 22px/1.18 var(--d);color:var(--ink)}
+.jh-qc .pl{position:absolute;right:18px;top:18px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:400 17px/1 var(--b);color:var(--rose-d);transition:transform .4s var(--ease),background .3s}
+.jh-qc[open]{box-shadow:0 0 0 1.5px var(--rose-l),0 20px 40px -22px rgba(168,56,31,.4)}
+.jh-qc[open] .pl{transform:rotate(45deg);background:var(--rose);color:#fff;border-color:var(--rose)}
+.jh-qc p{margin:0;padding:0 22px 22px 84px;font-size:15px;line-height:1.6;color:var(--mut);animation:jhQ .5s var(--ease)}
+@keyframes jhQ{from{opacity:0;transform:translateY(-4px)}}
+.jh-qa-end{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;padding:20px 24px;border-radius:18px;background:linear-gradient(120deg,var(--ox2),var(--umber));color:var(--candle)}
+.jh-qa-end p{margin:0;flex:1;min-width:220px}.jh-qa-end b{font-weight:600;color:#fff5e6}
+.jh-qa-end .dot{width:12px;height:12px;border-radius:50%;background:var(--rose-l);box-shadow:0 0 0 6px rgba(240,138,98,.2)}
+.jh-qa-end .btn{background:var(--candle);color:var(--ox)}
+@media(max-width:600px){.jh-qc p{padding-left:22px}}
+</style>
 </head>
 <body>
 <style>
@@ -509,6 +556,10 @@ footer{background:var(--ox);color:var(--gesso);padding:var(--pad) 0 0;overflow:h
   <div class="shade" id="fshade"></div>
   <div class="fcap" id="fcap"><div class="wrap"><h2>Not a photo of the night. <em>A painting of it.</em></h2><p>Photographs freeze a second. A painting holds the whole evening at once: the light going gold, the first dance, your grandmother on the edge of the floor.</p><small>Stock footage, Pexels</small></div></div>
   <div class="hint" id="fhint">Scroll slowly</div>
+  <div class="jh-sig" aria-hidden="true"><svg viewBox="0 0 900 260"><defs><linearGradient id="jhG" x1="0" x2="1"><stop offset="0" stop-color="#f6d9a6"/><stop offset=".5" stop-color="#f08a62"/><stop offset="1" stop-color="#ecd59a"/></linearGradient></defs>
+   <text x="450" y="185" text-anchor="middle" class="jh-sigt">painted</text>
+   <path class="jh-swash" d="M150 222 C 330 250, 560 196, 760 214"/></svg>
+   <p class="jh-sigc">by hand, on the night</p></div>
  </div>
 </section>
 
@@ -649,17 +700,10 @@ footer{background:var(--ox);color:var(--gesso);padding:var(--pad) 0 0;overflow:h
  <div class="flow" id="flow"><ol class="prog" id="prog"><li class="on">Date</li><li>Venue</li><li>Canvas</li><li>Contact</li><li>Review</li></ol><div id="step"></div></div>
 </div></section>
 
-<section class="sec" id="faq" style="padding-top:0" aria-label="Questions"><div class="wrap faq">
- <div><p class="eyebrow">Questions</p><h2>Before you <em>say yes.</em></h2></div>
- <div>
-  <details open><summary>Will she be in the way of guests or the photographer?</summary><p>No. Juniper works from a corner about four by six feet, agreed with your planner in advance, with her own battery lamp and no cables. She never stands in the aisle or on the dance floor, takes reference photos without a flash, and is used to working beside photographers and videographers.</p></details>
-  <details><summary>Which photos do you need from us?</summary><p>Ten to twenty clear, well-lit photos of the two of you where you look like yourselves, sent at least two weeks before the wedding. On the night she paints from life and takes her own reference shots. Your photographer’s gallery helps with the studio finish, and is never required.</p></details>
-  <details><summary>What happens after the wedding, and when do we get it?</summary><p>The canvas goes back to the studio still wet. Juniper spends about a week on faces, hands and finishing touches, sends you photos to approve with one round of small changes, then applies a retouch varnish. Expect your painting four to six weeks after the wedding, or about two weeks with rush delivery.</p></details>
-  <details><summary>How is it varnished, framed and shipped?</summary><p>Oils need about six months to cure fully, so the painting ships with a protective retouch varnish and a free final varnish at six months (collected in the Charleston area, or a prepaid return box elsewhere). Frames are fitted in the studio. Across the Lowcountry the painting is hand-delivered; elsewhere it travels crated and insured.</p></details>
-  <details><summary>Our wedding is outdoors. What about weather?</summary><p>Juniper paints happily under a tent, a porch or a canopy, and needs cover from rain and direct midday sun. If the forecast turns, she moves with your reception. Strong wind is the one thing that stops an easel, so she brings weights and a plan B corner.</p></details>
-  <details><summary>What are the deposit and cancellation terms?</summary><p>A 30% deposit holds your date once you accept the quote. It is non-refundable because the date is turned away for you, but you can move to a new date once, free, with 90 days’ notice. The balance is due two weeks before the wedding.</p></details>
-  <details><summary>Is she insured? Our venue needs a certificate.</summary><p>Yes. Juniper carries $2M general liability insurance and sends a certificate of insurance naming your venue directly to the coordinator, usually within a day of the request.</p></details>
- </div>
+<section class="sec jh-qa" id="faq" aria-label="Questions"><div class="wrap">
+ <div class="jh-qa-top"><div><p class="eyebrow">Questions</p><h2>Before you <em>say yes.</em></h2></div><p class="lead">The short answer is on each card. Tap one for the whole story.</p></div>
+ <div class="jh-qa-grid"><details class="jh-qc"><summary><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18V9l6-4 6 4v9"/><path d="M10 18v-5h4v5"/></svg></span><span class="q">Will she be in the way of guests or the photographer?</span><b class="a">No. One quiet corner, no cables.</b><span class="pl" aria-hidden="true">+</span></summary><p>No. Juniper works from a corner about four by six feet, agreed with your planner in advance, with her own battery lamp and no cables. She never stands in the aisle or on the dance floor, takes reference photos without a flash, and is used to working beside photographers and videographers.</p></details><details class="jh-qc"><summary><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><span class="q">Which photos do you need from us?</span><b class="a">Ten to twenty photos of you two.</b><span class="pl" aria-hidden="true">+</span></summary><p>Ten to twenty clear, well-lit photos of the two of you where you look like yourselves, sent at least two weeks before the wedding. On the night she paints from life and takes her own reference shots. Your photographer’s gallery helps with the studio finish, and is never required.</p></details><details class="jh-qc"><summary><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></span><span class="q">What happens after the wedding, and when do we get it?</span><b class="a">Four to six weeks after.</b><span class="pl" aria-hidden="true">+</span></summary><p>The canvas goes back to the studio still wet. Juniper spends about a week on faces, hands and finishing touches, sends you photos to approve with one round of small changes, then applies a retouch varnish. Expect your painting four to six weeks after the wedding, or about two weeks with rush delivery.</p></details><details class="jh-qc"><summary><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5"/><rect x="7.5" y="8.5" width="9" height="7"/></svg></span><span class="q">How is it varnished, framed and shipped?</span><b class="a">Varnished, framed, hand-delivered.</b><span class="pl" aria-hidden="true">+</span></summary><p>Oils need about six months to cure fully, so the painting ships with a protective retouch varnish and a free final varnish at six months (collected in the Charleston area, or a prepaid return box elsewhere). Frames are fitted in the studio. Across the Lowcountry the painting is hand-delivered; elsewhere it travels crated and insured.</p></details><details class="jh-qc"><summary><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16a4 4 0 0 1 .5-8 5.5 5.5 0 0 1 10.5 1.5A3.5 3.5 0 0 1 17 16z"/><path d="M9 19l1-2M13 19l1-2"/></svg></span><span class="q">Our wedding is outdoors. What about weather?</span><b class="a">Under cover, she paints happily.</b><span class="pl" aria-hidden="true">+</span></summary><p>Juniper paints happily under a tent, a porch or a canopy, and needs cover from rain and direct midday sun. If the forecast turns, she moves with your reception. Strong wind is the one thing that stops an easel, so she brings weights and a plan B corner.</p></details><details class="jh-qc"><summary><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="q">What are the deposit and cancellation terms?</span><b class="a">30% holds your date.</b><span class="pl" aria-hidden="true">+</span></summary><p>A 30% deposit holds your date once you accept the quote. It is non-refundable because the date is turned away for you, but you can move to a new date once, free, with 90 days’ notice. The balance is due two weeks before the wedding.</p></details><details class="jh-qc"><summary><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="q">Is she insured? Our venue needs a certificate.</span><b class="a">Yes, $2M liability.</b><span class="pl" aria-hidden="true">+</span></summary><p>Yes. Juniper carries $2M general liability insurance and sends a certificate of insurance naming your venue directly to the coordinator, usually within a day of the request.</p></details></div>
+ <div class="jh-qa-end"><span class="dot" aria-hidden="true"></span><p><b>Something else on your mind?</b> Juniper answers within two working days.</p><a class="btn" href="#book">Ask with your date <i>→</i></a></div>
 </div></section>
 </main>
 
@@ -680,7 +724,7 @@ footer{background:var(--ox);color:var(--gesso);padding:var(--pad) 0 0;overflow:h
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="mbar" id="mbar"><p><b id="mbName">From $1,950</b><span id="mbMeta">Charleston &amp; the Southeast</span></p><a class="btn hot" href="#book">Check date</a></div>
 
-<script src="assets/painter.js"></script>
+<script src="assets/painter.js?v=2"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1046,5 +1090,8 @@ sync(false);
 requestAnimationFrame(tick);
 })();
 </script>
+<script id="jh-up-js">(function(){var f=document.getElementById('film');if(!f)return;var v=document.getElementById('filmv');
+ function go(){f.classList.add('jh-in');if(v&&!v.src){var hd=innerWidth>1020;var u=v.getAttribute(hd?'data-hd':'data-sd');if(u){v.src=u;}}try{v&&v.play().catch(function(){})}catch(e){}}
+ if(!('IntersectionObserver' in window)){go();return}new IntersectionObserver(function(e,o){if(e[0].isIntersecting){go();o.disconnect()}},{threshold:.25}).observe(f);})();</script>
 </body>
 </html>
