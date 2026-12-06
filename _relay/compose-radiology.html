@@ -1,0 +1,80 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance slide composer · We reported your website</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#222;font:14px system-ui;color:#fff}#s{padding:10px}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#g canvas{width:calc(25% - 8px);height:auto}</style></head>
+<body><div id="s">Composing…</div><div id="g"></div>
+<script>
+const W=1080,H=1350,MONO='DM Mono',SAN='DM Sans',SER='Instrument Serif',HAND='Caveat';
+const BLACK='#050608',CYAN='#5fd6c5',AMBER='#f0a453',PAPER='#f4f1ea',INK='#14161a',DIM='rgba(207,247,240,.62)';
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=()=>rej(src);i.src=src});
+const M=n=>load('media/nr/'+n+'?v=1');
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function font(c,sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+function wrapL(c,t,mw){const ws=t.split(' ');let l='',L=[];for(const w of ws){const tt=l?l+' '+w:w;if(c.measureText(tt).width>mw&&l){L.push(l);l=w}else l=tt}L.push(l);return L}
+function cover(c,img,x,y,w,h,fx=.5,fy=.5,z=1){const s=Math.max(w/img.width,h/img.height)*z,dw=img.width*s,dh=img.height*s;c.drawImage(img,x+(w-dw)*fx,y+(h-dh)*fy,dw,dh)}
+// viewer chrome: black field, DICOM corner overlays, edge ruler, orientation letters
+function viewer(c,n,{tl2='EXAM: WEBSITE REVIEW',tr2='W 400 · L 40'}={}){c.fillStyle=BLACK;c.fillRect(0,0,W,H);
+ font(c,19,MONO,500);c.fillStyle=DIM;c.fillText('FIRSTGLANCE STUDIO',56,70);c.fillText(tl2,56,98);
+ c.textAlign='right';c.fillText('SE 1 · IM '+String(n).padStart(2,'0')+'/08',W-56,70);c.fillText(tr2,W-56,98);
+ c.fillText('@FIRSTGLANCE.STUDIO',W-56,H-50);c.textAlign='left';c.fillText('NOT A MEDICAL REPORT · JUST A FUN ONE',56,H-50);
+ c.strokeStyle='rgba(95,214,197,.5)';c.lineWidth=1.5;c.beginPath();c.moveTo(30,300);c.lineTo(30,1050);c.stroke();for(let i=0;i<=30;i++){const y=300+i*25;c.beginPath();c.moveTo(30,y);c.lineTo(i%5?40:50,y);c.stroke()}
+ font(c,22,MONO,500);c.fillStyle='rgba(207,247,240,.45)';c.textAlign='center';c.fillText('A',W/2,140);c.fillText('P',W/2,H-90);c.textAlign='left';c.fillText('R',62,H/2);c.textAlign='right';c.fillText('L',W-40,H/2);c.textAlign='left'}
+function scan(c,img,x,y,w,h,fx=.5,fy=.5,z=1){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.filter='grayscale(1) contrast(1.12) brightness(1.06)';cover(c,img,x,y,w,h,fx,fy,z);c.filter='none';
+ const v=c.createRadialGradient(x+w/2,y+h/2,Math.min(w,h)*.3,x+w/2,y+h/2,Math.max(w,h)*.72);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(5,6,8,.85)');c.fillStyle=v;c.fillRect(x,y,w,h);c.restore()}
+// cyan arrow + annotation label
+function annot(c,x1,y1,x2,y2,label,col=CYAN){c.strokeStyle=col;c.fillStyle=col;c.lineWidth=3;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();const a=Math.atan2(y2-y1,x2-x1);c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-20*Math.cos(a-.45),y2-20*Math.sin(a-.45));c.lineTo(x2-20*Math.cos(a+.45),y2-20*Math.sin(a+.45));c.closePath();c.fill();
+ font(c,26,MONO,500);const tw=c.measureText(label).width;const lx=x1<x2?x1-tw-14:x1+14,ly=y1+9;c.fillStyle='rgba(5,6,8,.75)';c.fillRect(lx-10,ly-30,tw+20,42);c.fillStyle=col;c.fillText(label,lx,ly)}
+function caliper(c,x1,y,x2,label){c.strokeStyle=AMBER;c.lineWidth=2.5;c.beginPath();c.moveTo(x1,y);c.lineTo(x2,y);c.moveTo(x1,y-12);c.lineTo(x1,y+12);c.moveTo(x2,y-12);c.lineTo(x2,y+12);c.stroke();font(c,22,MONO,500);c.fillStyle=AMBER;c.fillText(label,x2+14,y+8)}
+// report paper card
+function paper(c,x,y,w,head,lines,{sz=36,lh=48,num}={}){font(c,sz,SAN,500);const L=[];lines.forEach((t,i)=>{wrapL(c,t,w-110).forEach((s,j)=>L.push({s,first:j===0,i}))});const h=110+L.length*lh+30;
+ c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=40;c.shadowOffsetY=16;c.fillStyle=PAPER;c.fillRect(x,y,w,h);c.restore();
+ c.fillStyle='rgba(20,22,26,.07)';for(let k=0;k<6;k++)c.fillRect(x,y+h-6-k*2,w,1);
+ font(c,20,MONO,500);c.letterSpacing='6px';c.fillStyle='#9a3f2a';c.fillText(head,x+50,y+68);c.letterSpacing='0px';c.fillStyle='rgba(20,22,26,.2)';c.fillRect(x+50,y+84,w-100,1.5);
+ font(c,sz,SAN,500);L.forEach((o,k)=>{const yy=y+136+k*lh;if(o.first&&num!==undefined){font(c,sz-8,MONO,500);c.fillStyle='#9a3f2a';c.fillText((num+o.i)+'.',x+50,yy);font(c,sz,SAN,500)}c.fillStyle=INK;c.fillText(o.s,x+(num!==undefined?100:50),yy)});return y+h}
+
+const slides=[
+// 1 cover
+async c=>{viewer(c,1);const b=await M('brain-04.webp');scan(c,b,90,170,900,900,.5,.5,1.02);
+ c.strokeStyle='rgba(95,214,197,.35)';c.lineWidth=1.2;c.setLineDash([6,8]);c.beginPath();c.moveTo(540,190);c.lineTo(540,1050);c.moveTo(110,620);c.lineTo(970,620);c.stroke();c.setLineDash([]);
+ c.strokeStyle=CYAN;c.lineWidth=2.5;c.beginPath();c.ellipse(600,470,150,105,-.2,0,7);c.stroke();font(c,22,MONO,500);c.fillStyle=CYAN;c.fillText('ROI: UNANSWERED QUESTIONS',600,350);
+ const g=c.createLinearGradient(0,820,0,1300);g.addColorStop(0,'rgba(5,6,8,0)');g.addColorStop(.35,'rgba(5,6,8,.92)');g.addColorStop(1,BLACK);c.fillStyle=g;c.fillRect(0,820,W,480);
+ font(c,132,SER,400);c.fillStyle='#f4f1ea';c.fillText('We reported',60,1040);font(c,132,SER,400,true);c.fillStyle=CYAN;c.fillText('your website.',60,1160);
+ font(c,28,MONO,500);c.fillStyle=AMBER;c.fillText('FINDINGS INSIDE →  NO CONTRAST NEEDED',64,1232)},
+// 2 finding: prices
+async c=>{viewer(c,2,{tl2:'FINDING 1 OF 4'});const s=await M('spine-05.webp');scan(c,s,120,160,840,640,.5,.4,1.05);
+ annot(c,770,360,600,470,'“DM for price”',AMBER);caliper(c,330,690,610,'0 prices visible');
+ paper(c,80,840,920,'FINDINGS',['Prices: not visualised. The same question arrives one DM at a time, and some patients quietly go elsewhere.'],{num:1})},
+// 3 finding: prep
+async c=>{viewer(c,3,{tl2:'FINDING 2 OF 4'});const k=await M('knee-pd.webp');scan(c,k,120,160,840,640,.5,.45,1.1);
+ annot(c,640,250,560,400,'Do I need to fast?');annot(c,300,620,470,560,'Full bladder??');
+ paper(c,80,840,920,'FINDINGS',['Prep instructions: not identified. Multiple calls noted before every scan, usually at the busiest hour of the day.'],{num:2})},
+// 4 finding: which scan
+async c=>{viewer(c,4,{tl2:'FINDING 3 OF 4'});const b=await M('brain-07.webp');scan(c,b,120,160,840,640,.5,.5,1.05);
+ annot(c,740,300,620,410,'MRI or CT?');annot(c,290,600,450,540,'Is it safe?',AMBER);
+ paper(c,80,840,920,'FINDINGS',['“Which scan do I need?” pathway: absent. Patients self-refer to search engines and arrive more anxious than they need to be.'],{num:3})},
+// 5 finding: referrals
+async c=>{viewer(c,5,{tl2:'FINDING 4 OF 4'});const p=await M('phone.jpg');
+ c.save();c.translate(540,480);c.rotate(-.06);c.fillStyle='#0d0f13';c.beginPath();c.roundRect(-190,-300,380,600,44);c.fill();c.strokeStyle='rgba(95,214,197,.4)';c.lineWidth=2;c.stroke();
+ c.beginPath();c.roundRect(-174,-284,348,568,32);c.clip();c.filter='grayscale(1) contrast(1.05) brightness(.55)';c.drawImage(p,0,0,p.width,p.width*1.63,-174,-284,348,568);c.filter='none';c.restore();
+ font(c,30,SAN,500);[['Fwd: report pic 📷',150,300],['Fwd: Fwd: scan??',610,420],['pls see this one',170,560]].forEach(([t,x,y])=>{const w=c.measureText(t).width+44;c.fillStyle='#e9fff9';c.beginPath();c.roundRect(x,y,w,58,18);c.fill();c.fillStyle=INK;c.fillText(t,x+22,y+39)});
+ paper(c,80,840,920,'FINDINGS',['Referral route: absent. Referring doctors rely on forwarded screenshots, and the clinical question gets lost on the way.'],{num:4})},
+// 6 comparison
+async c=>{viewer(c,6,{tl2:'COMPARISON: SAMPLE SITE',tr2:'SE 2 · SE 3'});const bd=await M('body.jpg'),pr=await M('prices.jpg');
+ const pane=(img,x,y,w,h,lab,fx,fy)=>{c.save();c.beginPath();c.rect(x,y,w,h);c.clip();cover(c,img,x,y,w,h,fx,fy);c.restore();c.strokeStyle='rgba(95,214,197,.6)';c.lineWidth=2;c.strokeRect(x,y,w,h);font(c,20,MONO,500);c.fillStyle=CYAN;c.fillText(lab,x+4,y-14)};
+ pane(bd,80,200,440,560,'SE 2 · TAP THE BODY',0,0);pane(pr,560,200,440,560,'SE 3 · PRICES + DOSE',0,0);
+ paper(c,80,840,920,'COMPARISON',['Marked improvement. Patients pick a region, see the usual scan, the prep and the price, and book on WhatsApp before they ever need to call.'],{sz:34,lh:46})},
+// 7 impression
+async c=>{viewer(c,7,{tl2:'IMPRESSION'});const y=paper(c,70,170,940,'IMPRESSION',['Clinically significant under-use of your expertise online.','Patients have the same questions, so answer them once, in plain words.','Recommend: a website that explains each scan, its prep and its price.','Follow-up: a free sample of your own site, at your convenience.'],{sz:38,lh:52,num:1});
+ font(c,70,HAND,700);c.fillStyle='#1d3c8f';c.fillText('FirstGlance Studio',120,y+120);c.fillStyle='rgba(20,22,26,.4)';c.fillRect(120,y+140,460,2);font(c,20,MONO,500);c.fillStyle=DIM;c.fillText('REPORTED BY · WEBSITES FOR RADIOLOGISTS',120,y+180);
+ c.save();c.translate(830,y+110);c.rotate(-.16);c.strokeStyle=AMBER;c.lineWidth=4;c.strokeRect(-130,-48,260,96);c.strokeRect(-121,-39,242,78);font(c,36,MONO,500);c.fillStyle=AMBER;c.textAlign='center';c.fillText('REPORTED',0,12);c.restore()},
+// 8 CTA
+async c=>{viewer(c,8,{tl2:'NEXT STEP'});const b=await M('brain-04.webp');c.globalAlpha=.25;scan(c,b,140,180,800,800);c.globalAlpha=1;
+ c.textAlign='center';font(c,108,SER,400);c.fillStyle='#f4f1ea';c.fillText('Want your',W/2,470);font(c,108,SER,400,true);c.fillStyle=CYAN;c.fillText('second opinion?',W/2,590);
+ c.save();c.shadowColor='rgba(95,214,197,.5)';c.shadowBlur=40;c.fillStyle=CYAN;c.beginPath();c.roundRect(W/2-330,680,660,130,65);c.fill();c.restore();font(c,56,MONO,500);c.fillStyle=BLACK;c.fillText('COMMENT “REPORT”',W/2,764);
+ font(c,32,SAN,400);c.fillStyle='rgba(244,241,234,.85)';c.fillText('and we’ll send you a free sample website',W/2,880);c.fillText('for radiologists and scan centres.',W/2,924);
+ font(c,17,MONO,400);c.fillStyle='rgba(207,247,240,.45)';['A playful “report” on websites, not a medical report.','MRI images: Wikimedia Commons · Ptrump16 (CC BY-SA 4.0), Stillwaterising (CC BY 4.0),','Christian R. Linder (CC BY-SA 3.0). Sample site for a fictional radiologist.'].forEach((t,i)=>c.fillText(t,W/2,1140+i*28));c.textAlign='left'}
+];
+(async()=>{for(const f of [`400 40px "${MONO}"`,`500 40px "${MONO}"`,`400 40px "${SAN}"`,`500 40px "${SAN}"`,`700 40px "${SAN}"`,`400 40px "${SER}"`,`italic 400 40px "${SER}"`,`700 40px "${HAND}"`])await document.fonts.load(f);
+ const files=[];for(let i=0;i<slides.length;i++){seed=7+i;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');await slides[i](c);document.getElementById('g').appendChild(cv);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));files.push({name:'slide'+(i+1)+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Composed '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e;console.error(e)});
+</script></body></html>
