@@ -30,7 +30,7 @@
 <style id="qk-art">
 /* tape measure scroll progress */
 .nav .wrap{position:relative}
-.nav .rp{height:7px;bottom:-7px;transform:none!important;border-radius:0 2px 2px 0;
+header.nav .wrap .rp{height:7px;bottom:-7px;transform:none!important;border-radius:0 2px 2px 0;
   background:
    repeating-linear-gradient(90deg,rgba(var(--ink-rgb),.75) 0 1px,transparent 1px 50px) 0 0/100% 100%,
    repeating-linear-gradient(90deg,rgba(var(--ink-rgb),.55) 0 1px,transparent 1px 10px) 0 0/100% 45%,
@@ -39,7 +39,7 @@
   box-shadow:0 1px 2px rgba(var(--ink-rgb),.18);
   clip-path:inset(0 calc((1 - var(--sp,0)) * 100%) 0 0)}
 .qk-hook{position:absolute;bottom:-9px;left:calc(var(--sp,0) * 100%);width:4px;height:11px;margin-left:-2px;border-radius:1px;background:linear-gradient(90deg,#9aa3a0,#d7dcda 50%,#8d9692);box-shadow:0 1px 2px rgba(0,0,0,.25);opacity:calc(var(--sp,0) * 60);pointer-events:none}
-.qk-read{position:absolute;bottom:-30px;left:calc(var(--sp,0) * 100%);transform:translateX(-50%) translateY(-3px);font:600 10.5px/1 var(--b);letter-spacing:.08em;color:var(--ink);background:var(--paper);border:1px solid var(--line2);border-radius:4px;padding:4px 6px;white-space:nowrap;opacity:0;transition:opacity .35s,transform .35s var(--ease);pointer-events:none;font-variant-numeric:tabular-nums}
+.qk-read{position:absolute;bottom:-30px;left:clamp(30px,calc(var(--sp,0) * 100%),calc(100% - 30px));transform:translateX(-50%) translateY(-3px);font:600 10.5px/1 var(--b);letter-spacing:.08em;color:var(--ink);background:var(--paper);border:1px solid var(--line2);border-radius:4px;padding:4px 6px;white-space:nowrap;opacity:0;transition:opacity .35s,transform .35s var(--ease);pointer-events:none;font-variant-numeric:tabular-nums}
 .qk-read.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .nav.dark .qk-read{background:var(--dk2);color:var(--oat);border-color:var(--dline)}
 /* calls open now */
