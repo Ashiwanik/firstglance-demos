@@ -2000,7 +2000,7 @@ const sw=document.querySelector('.mh-sweep');
 if(sw){
   const p0=sw.querySelector('.mh-sw0'),p1=sw.querySelector('.mh-sw1');let L=0,anim=0,off=0,last=0,vis=false;
   const draw=()=>{const W=sw.clientWidth,H=sw.clientHeight||120;sw.setAttribute('viewBox',`0 0 ${W} ${H}`);
-    const d=trace(W,H*.58,Math.max(160,W/5),H*.42);p0.setAttribute('d',d);p1.setAttribute('d',d);L=p1.getTotalLength();
+    const d=trace(W,H*.6,Math.max(180,W/4.5),H*.78);p0.setAttribute('d',d);p1.setAttribute('d',d);L=p1.getTotalLength();
     p1.style.strokeDasharray=`${Math.round(W*.16)} ${Math.round(L)}`;off=0;};
   const loop=ts=>{if(!vis){anim=0;return}const dt=Math.min(64,ts-(last||ts));last=ts;off=(off+dt*.42)%(L+sw.clientWidth*.16);p1.style.strokeDashoffset=-off+sw.clientWidth*.16;anim=requestAnimationFrame(loop)};
   draw();addEventListener('resize',draw,{passive:true});
