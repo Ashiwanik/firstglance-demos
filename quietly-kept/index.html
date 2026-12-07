@@ -26,6 +26,45 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" imagesrcset="assets/hero-poster-m.webp 800w, assets/hero-poster.webp 1280w" imagesizes="(max-width: 1020px) 100vw, 52vw" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+
+<style id="qk-art">
+/* tape measure scroll progress */
+.nav .wrap{position:relative}
+.nav .rp{height:7px;bottom:-7px;transform:none!important;border-radius:0 2px 2px 0;
+  background:
+   repeating-linear-gradient(90deg,rgba(var(--ink-rgb),.75) 0 1px,transparent 1px 50px) 0 0/100% 100%,
+   repeating-linear-gradient(90deg,rgba(var(--ink-rgb),.55) 0 1px,transparent 1px 10px) 0 0/100% 45%,
+   linear-gradient(#f4c95d,#e8b43f);
+  background-repeat:no-repeat;
+  box-shadow:0 1px 2px rgba(var(--ink-rgb),.18);
+  clip-path:inset(0 calc((1 - var(--sp,0)) * 100%) 0 0)}
+.qk-hook{position:absolute;bottom:-9px;left:calc(var(--sp,0) * 100%);width:4px;height:11px;margin-left:-2px;border-radius:1px;background:linear-gradient(90deg,#9aa3a0,#d7dcda 50%,#8d9692);box-shadow:0 1px 2px rgba(0,0,0,.25);opacity:calc(var(--sp,0) * 60);pointer-events:none}
+.qk-read{position:absolute;bottom:-30px;left:calc(var(--sp,0) * 100%);transform:translateX(-50%) translateY(-3px);font:600 10.5px/1 var(--b);letter-spacing:.08em;color:var(--ink);background:var(--paper);border:1px solid var(--line2);border-radius:4px;padding:4px 6px;white-space:nowrap;opacity:0;transition:opacity .35s,transform .35s var(--ease);pointer-events:none;font-variant-numeric:tabular-nums}
+.qk-read.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.nav.dark .qk-read{background:var(--dk2);color:var(--oat);border-color:var(--dline)}
+/* calls open now */
+.qk-now{order:8;display:flex;align-items:center;gap:9px;margin-top:16px;font:500 13.5px/1.4 var(--b);color:var(--mut)}
+.qk-now b{color:var(--ink);font-weight:600}
+.qk-now i{width:8px;height:8px;border-radius:50%;background:rgba(var(--ink-rgb),.35);flex:none}
+.qk-now.open i{background:var(--ok);animation:qkPing 2.4s infinite}
+@keyframes qkPing{0%{box-shadow:0 0 0 0 rgba(45,106,74,.45)}70%,100%{box-shadow:0 0 0 8px rgba(45,106,74,0)}}
+/* footer letters put away onto a shelf */
+.qk-word{position:relative;display:block}
+.qk-word>span{display:inline-block;transform:translateY(-.55em) rotate(calc((var(--i) - 5) * 2.4deg));opacity:0;transition:transform .9s cubic-bezier(.34,1.45,.5,1) calc(var(--i) * 70ms),opacity .4s calc(var(--i) * 70ms)}
+.qk-word .qk-sp{width:.28em}
+.qk-word.in>span{transform:none;opacity:1}
+.qk-shelf{position:absolute;left:6%;right:6%;bottom:.02em;height:.045em;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(var(--oat-rgb),.32) 8%,rgba(var(--oat-rgb),.32) 92%,transparent);transform:scaleX(0);transform-origin:50% 50%;transition:transform 1.1s var(--ease)}
+.qk-shelf::before,.qk-shelf::after{content:"";position:absolute;top:100%;width:.06em;height:.14em;background:rgba(var(--oat-rgb),.25);border-radius:0 0 2px 2px}
+.qk-shelf::before{left:12%}.qk-shelf::after{right:12%}
+.qk-word.in .qk-shelf{transform:scaleX(1)}
+.qk-word>span:hover{-webkit-text-stroke-color:var(--tom-l);transition:-webkit-text-stroke-color .2s}
+/* night section legibility */
+.night .nt h2,.night .nt .lead{text-shadow:0 2px 18px rgba(var(--dk-rgb),.85),0 1px 3px rgba(var(--dk-rgb),.7)}
+.night .nt .lead{color:var(--oat)}
+/* branded selection */
+::selection{background:rgba(var(--tom-rgb),.85);color:#fff8ee}
+@media (prefers-reduced-motion:reduce){.qk-word>span,.qk-shelf{transition:none!important;transform:none!important;opacity:1!important}.qk-now.open i{animation:none}}
+</style>
 </head>
 <body>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","ProfessionalService"],"name":"Quietly Kept","description":"Professional home organiser in Melbourne: pantries, wardrobes, kids' rooms, garages, home offices, whole-home edits, moving and downsizing, virtual coaching Australia-wide. Demo concept site for a fictional business.","founder":{"@type":"Person","name":"Tess Lacroix"},"address":{"@type":"PostalAddress","addressLocality":"Melbourne","addressRegion":"VIC","addressCountry":"AU"},"areaServed":["Inner Melbourne","Eastern suburbs of Melbourne","Bayside","Mornington Peninsula","Australia (virtual)"],"priceRange":"AUD 95–2400+","currenciesAccepted":"AUD","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:30","closes":"17:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"14:00"}],"makesOffer":[{"@type":"Offer","name":"Single Space","price":"480","priceCurrency":"AUD"},{"@type":"Offer","name":"Whole-Room Reset","price":"1150","priceCurrency":"AUD"},{"@type":"Offer","name":"Move-in Ready","price":"2400","priceCurrency":"AUD"},{"@type":"Offer","name":"Virtual coaching, per hour","price":"120","priceCurrency":"AUD"}],"sameAs":[]}</script>
@@ -487,7 +526,7 @@ footer{background:var(--dk);color:var(--oat);padding:var(--pad) 0 0;overflow:hid
   <p class="sndhint" aria-hidden="true">Click anywhere to let the music in</p>
   <a class="btn hot" href="#book"><span>Book<span class="nx"> a call</span></span></a>
  </div>
- <span class="rp" aria-hidden="true"></span>
+ <span class="rp" aria-hidden="true"></span><span class="qk-hook" aria-hidden="true"></span><span class="qk-read" aria-hidden="true" id="qkRead">0 cm</span>
 </div></header>
 <p class="vh" id="sndSt" role="status" aria-live="polite"></p>
 <main id="main">
@@ -500,6 +539,7 @@ footer{background:var(--dk);color:var(--oat);padding:var(--pad) 0 0;overflow:hid
   <p class="lead rv" style="--dl:.25s">Tess Lacroix and a team of two edit pantries, wardrobes, playrooms and whole moves across inner and eastern Melbourne and Bayside. We sort <em style="font-style:normal;font-weight:600">with</em> you, never for show, and leave systems your household will actually keep.</p>
   <div class="row rv" style="--dl:.35s"><a class="btn hot" href="#estimate">Estimate my space <i aria-hidden="true">→</i></a><a class="btn" href="#tidy">Try the tidy drawer</a></div>
   <div class="trust rv" style="--dl:.45s"><span><b class="num">$480</b>One space, four hours</span><span><b class="num">$95</b>Per organiser, per hour</span><span><b>Zero</b>judgement, or photos without consent</span></div>
+  <p class="qk-now rv" style="--dl:.55s" id="qkNow"><i></i><span>Checking Melbourne time…</span></p>
  </div>
  <div class="hstage rv" id="hstage" style="--dl:.1s">
   <div class="cab closed" id="cab">
@@ -716,7 +756,7 @@ footer{background:var(--dk);color:var(--oat);padding:var(--pad) 0 0;overflow:hid
    <div><h3>Follow</h3>Instagram <b id="handle">@quietlykept.home</b><br><button class="copy" type="button" id="copyBtn">Copy handle</button></div>
   </div>
  </div>
- <div class="word" aria-hidden="true">Quietly Kept</div>
+ <div class="word qk-word" aria-hidden="true"><span style="--i:0">Q</span><span style="--i:1">u</span><span style="--i:2">i</span><span style="--i:3">e</span><span style="--i:4">t</span><span style="--i:5">l</span><span style="--i:6">y</span><span class="qk-sp"> </span><span style="--i:8">K</span><span style="--i:9">e</span><span style="--i:10">p</span><span style="--i:11">t</span><i class="qk-shelf"></i></div>
  <div class="wrap"><p class="legal"><span>Demo concept site. Fictional business; Tess Lacroix and her team are fictional, and reviews are samples. Photos and video: Pexels (stock, not Tess’s work). Music: “Owies Ukulele” by Michael Ramir C., Mixkit.</span><span>Prices in AUD, GST included.</span></p></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1107,6 +1147,38 @@ function favDraw(){const x=fcv.getContext('2d');if(!x||!fav)return;favP+=.012;dr
 function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!favT){favT=setInterval(favDraw,110)}else if(!on&&favT){clearInterval(favT);favT=0}}
 window.__qkDrawTag=drawTag;window.__qkSound=TR;window.__qkAU=AU;window.__qkItems=items;window.__qkBK=BK;
 requestAnimationFrame(tick);
+})();
+</script>
+
+<script id="qk-art-js">
+(()=>{
+/* tape measure readout */
+const nav=document.getElementById('nav'),rd=document.getElementById('qkRead');
+if(nav&&rd){let t=0,raf=0;const LEN=480;
+  const up=()=>{raf=0;const m=document.documentElement.scrollHeight-innerHeight;const p=m>0?Math.min(1,scrollY/m):0;
+    rd.textContent=Math.round(p*LEN)+' cm';rd.classList.toggle('on',p>.004);clearTimeout(t);t=setTimeout(()=>rd.classList.remove('on'),900)};
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(up)},{passive:true});}
+/* calls open now, Melbourne time */
+const now=document.getElementById('qkNow');
+if(now){
+  const HRS={Mon:[8.5,17.5],Tue:[8.5,17.5],Wed:[8.5,17.5],Thu:[8.5,17.5],Fri:[8.5,17.5],Sat:[9,14],Sun:null};
+  const ORDER=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],FULL={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
+  const f=x=>{const H=Math.floor(x),M=Math.round((x-H)*60);const ap=H>=12?'pm':'am';return (H%12||12)+(M?':'+String(M).padStart(2,'0'):'')+' '+ap};
+  const tick=()=>{
+    const p=Object.fromEntries(new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+    const d=p.weekday.slice(0,3),t=(parseInt(p.hour,10)%24)+parseInt(p.minute,10)/60,r=HRS[d];
+    const clock=`${p.hour}:${p.minute} in Melbourne`;let open=false,msg;
+    const next=()=>{const i=ORDER.indexOf(d);for(let k=1;k<=7;k++){const n=ORDER[(i+k)%7];if(HRS[n])return (k===1?'tomorrow':FULL[n])+' at '+f(HRS[n][0])}};
+    if(r&&t>=r[0]&&t<r[1]){open=true;msg=`<b>Calls open now</b> · until ${f(r[1])}`}
+    else if(r&&t<r[0])msg=`<b>Calls open at ${f(r[0])}</b> today`;
+    else msg=`<b>Closed for the day</b> · calls from ${next()}`;
+    now.classList.toggle('open',open);
+    now.innerHTML=`<i></i><span>${msg} · ${clock}. Messages answered within one working day.</span>`;
+  };tick();setInterval(tick,30000);
+}
+/* footer letters put away onto the shelf */
+const w=document.querySelector('.qk-word');
+if(w)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){w.classList.add('in');o.disconnect()}}),{threshold:.35}).observe(w);
 })();
 </script>
 </body>
