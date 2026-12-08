@@ -510,6 +510,54 @@ footer{background:var(--dk);color:var(--cream);padding:var(--pad) 0 0;overflow:h
 .hlbl.b{transform:translate(-50%,34px)}
 @media(max-width:1180px) and (min-width:1021px){.spc{grid-template-columns:1fr}}
 </style>
+<style id="ff-art">
+::selection{background:var(--berry);color:var(--cream)}
+/* nav: the scroll line becomes a fir garland that grows as you read, berries and all */
+header.nav .wrap .rp{display:none}
+.ff-gar{position:absolute;left:0;right:0;bottom:-9px;height:18px;pointer-events:none}
+.ff-gar svg{display:block;width:100%;height:18px;overflow:visible}
+.ff-gar .st{fill:none;stroke:#5a4630;stroke-width:1.3;stroke-linecap:round;opacity:.55}
+.ff-gar .n{stroke:var(--ink);stroke-width:1.3;stroke-linecap:round;opacity:0;transform-box:fill-box;transform-origin:0 50%;transform:scale(.2);transition:opacity .25s,transform .35s cubic-bezier(.22,1.4,.36,1)}
+.ff-gar .n.on{opacity:.9;transform:scale(1)}
+.ff-gar .n.k{stroke:#2f6b4a}
+.ff-gar .br{fill:var(--berry);opacity:0;transform-box:fill-box;transform-origin:50% 50%;transform:scale(0);transition:opacity .2s,transform .45s cubic-bezier(.22,1.6,.36,1)}
+.ff-gar .br.on{opacity:1;transform:scale(1)}
+.nav.dark .ff-gar .n{stroke:#8fc4a4}.nav.dark .ff-gar .n.k{stroke:#cfe3d4}.nav.dark .ff-gar .st{stroke:var(--kraft)}.nav.dark .ff-gar .br{fill:var(--gold)}
+.nav.top .ff-gar{opacity:0;transition:opacity .4s}.nav:not(.top) .ff-gar{opacity:1;transition:opacity .4s}
+.nav.dark.top .ff-gar{opacity:1}
+/* hero: today in London, live */
+.ff-now{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:20px 0 0;padding:10px 16px 10px 12px;border:1px dashed rgba(var(--ink-rgb),.35);border-radius:14px;background:rgba(var(--paper-rgb),.7);font:500 13.5px/1.35 var(--b,inherit);color:var(--ink2);width:fit-content;max-width:100%}
+.ff-now .vn{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.ff-now .vn svg{width:22px;height:14px;flex:none}
+.ff-now.on .vn svg .wh{animation:ffRoll .9s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+.ff-now b{color:var(--ink);font-weight:600}
+.ff-now em{font-style:italic;font-family:var(--d,serif);font-size:16px;color:var(--berry)}
+.ff-now .sep{width:1px;height:14px;background:rgba(var(--ink-rgb),.25)}
+@keyframes ffRoll{to{transform:rotate(360deg)}}
+@media(max-width:900px){.hero .ff-now{order:5}}
+@media(max-width:600px){.ff-now{font-size:12.5px}.ff-now .sep{display:none}}
+/* headings: a bauble hangs off the end of the italic words and sways */
+h2 em{position:relative}
+.ff-bb{position:absolute;right:-.3em;top:.1em;width:.32em;height:.9em;pointer-events:none;transform-origin:50% 0;transform:rotate(0);font-style:normal}
+.ff-bb::before{content:"";position:absolute;left:50%;top:0;width:1px;height:.48em;background:currentColor;opacity:.35}
+.ff-bb i{position:absolute;left:50%;top:.46em;width:.26em;height:.26em;margin-left:-.13em;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75) 0 12%,transparent 30%),var(--bb,var(--berry));box-shadow:inset -2px -3px 5px rgba(0,0,0,.25)}
+.ff-bb i::before{content:"";position:absolute;left:50%;top:-.05em;width:.09em;height:.07em;margin-left:-.045em;background:var(--gold);border-radius:1px}
+.ff-bb{opacity:0;transform:translateY(-.4em) rotate(0)}
+.ff-bb.on{opacity:1;transform:none;transition:opacity .4s,transform .6s cubic-bezier(.22,1.6,.36,1);animation:ffSway 4.8s ease-in-out .7s infinite}
+.ff-bb.kick{animation:ffKick 1.6s cubic-bezier(.3,.7,.3,1) 1}
+@keyframes ffSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes ffKick{0%{transform:rotate(0)}15%{transform:rotate(-24deg)}35%{transform:rotate(17deg)}55%{transform:rotate(-10deg)}75%{transform:rotate(5deg)}100%{transform:rotate(0)}}
+/* footer word: each letter is hung like an ornament, drops in on its string and settles */
+footer .word .gl{display:inline-block;position:relative;transform-origin:50% -60%}
+footer .word .gl::before{content:"";position:absolute;left:50%;bottom:88%;width:1px;height:.2em;background:linear-gradient(rgba(var(--cream-rgb),0),rgba(var(--cream-rgb),.3));transform:scaleY(0);transform-origin:50% 100%;transition:transform .6s}
+footer .word .gl{opacity:0;transform:translateY(-.5em) rotate(-10deg)}
+footer .word.on .gl{animation:ffHang 1.5s cubic-bezier(.3,.7,.3,1) calc(var(--i)*90ms) both}
+footer .word.on .gl::before{transform:scaleY(1);transition-delay:calc(var(--i)*90ms)}
+footer .word.on .gl:hover{animation:ffKick 1.4s cubic-bezier(.3,.7,.3,1) 1}
+footer .word.on .gl.au{-webkit-text-stroke-color:rgba(var(--gold-rgb),.75)}
+@keyframes ffHang{0%{opacity:0;transform:translateY(-.55em) rotate(-12deg)}35%{opacity:1;transform:translateY(.04em) rotate(9deg)}55%{transform:translateY(0) rotate(-5deg)}75%{transform:rotate(2deg)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ff-bb,.ff-bb.on{animation:none;transform:none;opacity:1}footer .word .gl,footer .word.on .gl{animation:none;opacity:1;transform:none}.ff-now.on .vn svg .wh{animation:none}.ff-gar .n,.ff-gar .br{transition:none}}
+</style>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav top" id="nav"><div class="wrap">
  <a class="logo" href="#top" aria-label="Fir and Fable, back to top"><svg viewBox="0 0 24 30" aria-hidden="true"><g class="fr"><path class="lf" d="M12 1l6 8.5h-3.2L21 18h-3.4l5.4 7.5H1L6.4 18H3l6.2-8.5H6z" fill="#163a2c"/><rect x="10.3" y="25.3" width="3.4" height="4" rx=".6" fill="#a86233"/></g><circle cx="12" cy="1.6" r="1.8" fill="#9b2a30"/></svg>Fir <em>&amp;</em> Fable</a>
@@ -1201,6 +1249,59 @@ window.__ffDrawFir=drawFir;window.__ffSound=TR;window.__ffAU=AU;window.__ffCFG=C
 
 sync();renderStep();
 requestAnimationFrame(tick);
+})();
+</script>
+<script id="ff-art-js">
+(function(){
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- nav garland ---------- */
+const navW=document.querySelector('header.nav .wrap');
+if(navW){const box=document.createElement('div');box.className='ff-gar';box.setAttribute('aria-hidden','true');navW.appendChild(box);let parts=[];
+ function build(){const W=box.clientWidth||innerWidth,wav=x=>9+Math.sin(x/58)*2.6;
+  let d=`M0 ${wav(0).toFixed(1)}`;for(let x=8;x<=W;x+=8)d+=` L${x} ${wav(x).toFixed(1)}`;
+  let s=`<svg viewBox="0 0 ${W} 18" preserveAspectRatio="none"><path class="st" d="${d}"/>`;parts=[];
+  let k=0;for(let x=3;x<W;x+=5.5){const y=wav(x),up=k%2===0,len=4.2+((k*37)%5)*.5,ang=up?-1:1,dx=len*.62,dy=len*.78*ang;
+   s+=`<line class="n${k%3===0?' k':''}" data-x="${(x/W).toFixed(4)}" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+dx).toFixed(1)}" y2="${(y+dy).toFixed(1)}"/>`;k++}
+  for(let x=46;x<W;x+=88+((x*7)%40)){const y=wav(x);s+=`<circle class="br" data-x="${(x/W).toFixed(4)}" cx="${x.toFixed(1)}" cy="${(y+1.5).toFixed(1)}" r="2.3"/><circle class="br" data-x="${((x+4)/W).toFixed(4)}" cx="${(x+4).toFixed(1)}" cy="${(y-1).toFixed(1)}" r="1.9"/>`}
+  box.innerHTML=s+'</svg>';parts=[...box.querySelectorAll('[data-x]')];paint()}
+ function paint(){const sp=Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));for(const e of parts)e.classList.toggle('on',+e.dataset.x<=sp+.003)}
+ build();addEventListener('scroll',paint,{passive:true});let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,150)})}
+
+/* ---------- hero: today in London ---------- */
+const tz='Europe/London';
+const P=dt=>Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(dt).map(p=>[p.type,p.value]));
+const fmtD=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'});
+const lead=document.querySelector('.hero .txt .lead');
+if(lead){const el=document.createElement('p');el.className='ff-now';lead.after(el);
+ const van='<svg viewBox="0 0 22 14" aria-hidden="true"><path d="M1 2h11v8H1zM12 5h5l3 3v2h-8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5 0.5l1.6 2.2H3.4z" fill="#2f6b4a"/><circle class="wh" cx="5" cy="11.5" r="1.8" fill="var(--paper)" stroke="currentColor" stroke-width="1.2"/><circle class="wh" cx="16" cy="11.5" r="1.8" fill="var(--paper)" stroke="currentColor" stroke-width="1.2"/></svg>';
+ function upd(){const n=P(new Date()),y=+n.year,m=+n.month,d=+n.day,mins=(+n.hour)*60+(+n.minute);
+  const today=Date.UTC(y,m-1,d),start=Date.UTC(y,10,28),end=Date.UTC(y,11,20);let on=false,a,b,c;
+  if(today>=start&&today<=end){on=mins>=480&&mins<1200;
+   a=on?'Vans are out in London right now':(mins<480?'Vans head out at 8am':'Vans are back at the yard');
+   const first=Math.max(today+2*864e5,start);
+   b=first<=end?`Order today for a tree in your front room on <b>${fmtD.format(new Date(first))}</b>`:`December rounds are fully booked`}
+  else if(today<start&&m>=9){const dd=Math.round((start-today)/864e5);a='Before the season';b=`First trees are cut and delivered on <b>28 November</b>, in ${dd} days`}
+  else if(m===12&&d>20){a='Last deliveries done for this year';b='Pickups and mulching <b>4 to 9 January</b>'}
+  else if(m===1&&d<=9){a='Pickup week';on=d>=4;b='We collect trees <b>4 to 9 January</b> and take them home to the farm'}
+  else{a='Out of season';b='Booking for next December opens in <b>autumn</b>'}
+  if(m===12&&d<25){const s=Math.round((Date.UTC(y,11,25)-today)/864e5);c=`<em>${s}</em> ${s===1?'sleep':'sleeps'} to Christmas`}else if(m===12&&d===25)c='<em>Happy Christmas</em>';else c='';
+  el.classList.toggle('on',on&&!R);
+  el.innerHTML=`<span class="vn">${van}${a}</span><span class="sep" aria-hidden="true"></span><span>${b}</span>${c?`<span class="sep" aria-hidden="true"></span><span>${c}</span>`:''}`}
+ upd();setInterval(upd,30000)}
+
+/* ---------- headings: baubles on the italic words ---------- */
+const cols=['var(--berry)','var(--gold)','#2f6b4a','var(--copper)'];const bbs=[];
+document.querySelectorAll('main h2 em, footer .fcta h2 em').forEach((em,i)=>{if(em.querySelector('.ff-bb'))return;const b=document.createElement('span');b.className='ff-bb';b.setAttribute('aria-hidden','true');b.style.setProperty('--bb',cols[i%cols.length]);b.innerHTML='<i></i>';em.appendChild(b);bbs.push(b);
+ const h2=em.closest('h2');if(!R&&h2)h2.addEventListener('pointerenter',()=>{b.classList.remove('kick');void b.offsetWidth;b.classList.add('kick');setTimeout(()=>b.classList.remove('kick'),1700)})});
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});bbs.forEach(b=>io.observe(b))}else bbs.forEach(b=>b.classList.add('on'));
+
+/* ---------- footer word: letters hung like ornaments ---------- */
+const word=document.querySelector('footer .word');
+if(word&&!word.dataset.ff){word.dataset.ff=1;let i=0;
+ const wrap=node=>{[...node.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{if(ch===' '){f.appendChild(document.createTextNode(' '));return}const s=document.createElement('span');s.className='gl'+(ch==='&'?' au':'');s.style.setProperty('--i',i++);s.textContent=ch;f.appendChild(s)});c.replaceWith(f)}else if(c.nodeType===1)wrap(c)})};
+ wrap(word);
+ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){word.classList.add('on');io.disconnect()}}),{threshold:.3});io.observe(word)}else word.classList.add('on')}
 })();
 </script>
 </body>
