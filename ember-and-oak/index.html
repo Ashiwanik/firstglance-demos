@@ -501,6 +501,44 @@ footer{background:var(--ink3);padding:var(--pad) 0 0;overflow:hidden;position:re
 @media(min-width:1021px){.sl-l .stage,.sl-l .rail{margin-left:0;margin-right:auto}}
 @media(min-width:1021px) and (max-width:1320px){.days{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
+<style id="ea-art">
+::selection{background:var(--ember);color:var(--ink)}
+/* nav: the scroll line is a fuse of embers, hot at the head, sparks lifting off */
+header.nav .wrap .rp{display:none}
+.ea-fuse{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;background:rgba(var(--cream-rgb),.06)}
+.ea-fuse .burn{position:absolute;left:0;top:0;bottom:0;width:calc(var(--sp,0) * 100%);background:linear-gradient(90deg,rgba(59,16,21,.9),var(--ember-d) 55%,var(--ember) 88%,#ffd2a1);box-shadow:0 0 10px rgba(var(--ember-rgb),.55)}
+.ea-fuse .burn::after{content:"";position:absolute;right:-4px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:radial-gradient(circle,#fff3d6 0,#ffb46a 40%,rgba(232,116,59,0) 72%);animation:eaHot 1.1s ease-in-out infinite alternate}
+.nav.top .ea-fuse{opacity:0}.ea-fuse{transition:opacity .4s}
+@keyframes eaHot{from{transform:scale(.8);opacity:.75}to{transform:scale(1.35);opacity:1}}
+.ea-sp{position:absolute;width:2px;height:2px;border-radius:50%;background:#ffc58a;box-shadow:0 0 5px #ff8a3d;pointer-events:none;animation:eaRise var(--t,1.2s) ease-out forwards}
+@keyframes eaRise{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx,4px),var(--dy,-26px)) scale(.3)}}
+/* hero: tonight in New York */
+.ea-now{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:20px 0 0;padding:10px 16px 10px 12px;border-radius:12px;width:fit-content;max-width:100%;border:1px solid var(--bline);background:linear-gradient(180deg,rgba(59,16,21,.55),rgba(16,11,11,.4));backdrop-filter:blur(6px);font:500 13.5px/1.35 var(--b,inherit);color:var(--t2)}
+.ea-now .st{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--cream)}
+.ea-now .fl{width:12px;height:16px;flex:none}
+.ea-now .fl path{fill:#6b4a3d;transform-origin:50% 100%;transform-box:fill-box}
+.ea-now.on .fl path{fill:var(--ember-l);animation:eaFl 1.4s ease-in-out infinite alternate;filter:drop-shadow(0 0 4px rgba(var(--ember-rgb),.9))}
+.ea-now.on .fl path+path{fill:#ffd9a6;animation-duration:.9s}
+.ea-now b{color:var(--cream);font-weight:600}
+.ea-now em{font:italic 500 17px/1 var(--d,serif);color:var(--brass-l)}
+.ea-now .sep{width:1px;height:14px;background:var(--bline)}
+@keyframes eaFl{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.92,1.08) skewX(-4deg)}100%{transform:scale(1.04,.95) skewX(3deg)}}
+@media(max-width:900px){.hero .ea-now{order:5}}
+@media(max-width:600px){.ea-now{font-size:12.5px}.ea-now .sep{display:none}}
+/* headings: a glowing coal line under the italic words, sparks drifting up */
+h2 em{position:relative}
+.ea-coal{position:absolute;left:2%;right:2%;bottom:-.06em;height:3px;border-radius:3px;pointer-events:none;font-style:normal;background:linear-gradient(90deg,rgba(163,67,26,0),var(--ember-d) 15%,var(--ember) 40%,#ffb46a 55%,var(--ember) 70%,var(--ember-d) 88%,rgba(163,67,26,0));background-size:220% 100%;transform:scaleX(0);transform-origin:0 50%;opacity:.95;box-shadow:0 0 12px rgba(var(--ember-rgb),.45)}
+.ea-coal.on{transform:scaleX(1);transition:transform 1.1s cubic-bezier(.6,.1,.3,1) .15s;animation:eaGlow 3.4s ease-in-out 1.2s infinite}
+@keyframes eaGlow{0%,100%{background-position:0 0;filter:brightness(1)}50%{background-position:100% 0;filter:brightness(1.35)}}
+.ea-coal .ea-sp{bottom:0}
+/* footer: the name heats up like coals catching, letter by letter */
+footer .word{position:relative}
+footer .word .gl{display:inline-block;transition:color .8s,-webkit-text-stroke-color .8s,text-shadow 1.2s}
+footer .word.on .gl{color:transparent;background:linear-gradient(0deg,#ffcf8f 0%,var(--ember) 32%,var(--ember-d) 62%,#3b1015 100%);background-size:100% 260%;background-position:0 0;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke-color:transparent;text-shadow:none;filter:drop-shadow(0 0 18px rgba(232,116,59,.25));--x:0;text-shadow:0 0 0 transparent,0 0 28px rgba(var(--ember-rgb),.25);animation:eaCatch 2.6s cubic-bezier(.3,.1,.3,1) calc(var(--i)*130ms) both,eaFlick 3s ease-in-out calc(var(--i)*130ms + 2.6s) infinite}
+@keyframes eaCatch{0%{background-position:0 100%}100%{background-position:0 0}}
+@keyframes eaFlick{0%,100%{filter:brightness(1)}40%{filter:brightness(1.18)}55%{filter:brightness(.9)}70%{filter:brightness(1.1)}}
+@media(prefers-reduced-motion:reduce){.ea-fuse .burn::after,.ea-now.on .fl path,.ea-coal.on,footer .word.on .gl{animation:none}footer .word.on .gl{background-position:0 0}}
+</style>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav top" id="nav"><div class="wrap">
  <a class="logo" href="#top" aria-label="Ember and Oak Private Dining, back to top"><svg viewBox="0 0 18 28" aria-hidden="true"><path class="fl" d="M9 1c3 5 7 8 7 14a7 7 0 0 1-14 0c0-4 2-6 3.5-9 .6 2.4 1.8 3.6 3 4-.6-3.4 0-6.4.5-9z" fill="#e8743b"/><path class="fl" d="M9 11c1.8 3 3.4 4.2 3.4 7a3.4 3.4 0 0 1-6.8 0c0-2.2 1.6-3.4 3.4-7z" fill="#ffd49a"/><rect x="7.4" y="23" width="3.2" height="5" rx="1" fill="#c9a25e"/></svg>Ember <em>&amp;</em> Oak</a>
@@ -1202,6 +1240,53 @@ function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!fav
 renderDiet();gSync();render(false);
 window.__eoDrawFlame=drawFlame;window.__eoSound=TR;window.__eoAU=AU;window.__eoCF=CF;window.__eoBK=BK;window.__eoSG=SG;
 requestAnimationFrame(tick);
+})();
+</script>
+<script id="ea-art-js">
+(function(){
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function spark(host,x,y,opt){if(R)return;const s=document.createElement('i');s.className='ea-sp';s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',((Math.random()-.5)*(opt&&opt.w||10)).toFixed(1)+'px');s.style.setProperty('--dy',(-(opt&&opt.h||22)-Math.random()*(opt&&opt.h||22)).toFixed(1)+'px');s.style.setProperty('--t',(.8+Math.random()*.9).toFixed(2)+'s');host.appendChild(s);setTimeout(()=>s.remove(),1900)}
+
+/* ---------- nav fuse ---------- */
+const navW=document.querySelector('header.nav .wrap');
+if(navW){const f=document.createElement('div');f.className='ea-fuse';f.setAttribute('aria-hidden','true');f.innerHTML='<span class="burn"></span>';navW.appendChild(f);let last=0,lx=-1;
+ const upd=()=>{const sp=Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));f.style.setProperty('--sp',sp.toFixed(4));const x=sp*f.clientWidth,n=performance.now();if(lx>=0&&Math.abs(x-lx)>1.5&&n-last>40){last=n;spark(f,x,-1,{w:8,h:14})}lx=x};
+ upd();addEventListener('scroll',upd,{passive:true})}
+
+/* ---------- hero: tonight in New York ---------- */
+const tz='America/New_York';
+const P=dt=>Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(dt).map(p=>[p.type,p.value]));
+const lead=document.querySelector('.hero .txt .lead');
+if(lead){const el=document.createElement('p');el.className='ea-now';lead.after(el);
+ const fl='<svg class="fl" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0c1 3 5 5 5 9.5A5 5 0 0 1 1 9.5C1 7 3 6 3.5 3.5 4.5 5 5 6 5.5 6.5 6.5 4.5 6.5 2.5 6 0z"/><path d="M6 7c.6 1.6 2.4 2.4 2.4 4.4a2.4 2.4 0 0 1-4.8 0c0-1.2 1-2 1.4-3 .4.7.7 1 1 1.2.2-1 .1-1.8 0-2.6z"/></svg>';
+ function upd(){const n=P(new Date()),y=+n.year,m=+n.month,d=+n.day,mi=(+n.hour)*60+(+n.minute),wd=n.weekday;const today=Date.UTC(y,m-1,d);let a,b,c='',on=false;
+  const inSeason=(m===12&&d>=21)||(m===1&&d===1);
+  if(m===12&&d===24){on=mi>=16*60&&mi<23*60;a=on?`Christmas Eve service <b>under way</b>`:(mi<16*60?`Christmas Eve: chef in your kitchen at <b>4 p.m.</b>`:`Christmas Eve, plates cleared`);b=`seated <b>7 p.m.</b>, six courses`}
+  else if(m===12&&d===25){on=mi>=10*60&&mi<17*60;a=on?`Christmas Day lunch <b>cooking now</b>`:`Christmas Day`;b=`chef arrives <b>10 a.m.</b>, seated <b>1 p.m.</b>`}
+  else if(m===12&&d===31){on=mi>=17*60;a=on?`New Year’s Eve service <b>under way</b>`:`New Year’s Eve`;b=`the last course is the countdown`}
+  else if(inSeason){on=mi>=15*60&&mi<23*60;a=on?`Rosa’s team is <b>cooking in a New York kitchen</b> tonight`:`Holiday cooking season <b>is on</b>`;b=`chef arrives three hours before you sit down`}
+  else{const off=(wd!=='Sat'&&wd!=='Sun')&&mi>=600&&mi<1080;a=off?`Office open now, <b>until 6 p.m.</b>`:`Office opens <b>${wd==='Fri'&&mi>=1080||wd==='Sat'||wd==='Sun'?'Monday':'tomorrow'} at 10 a.m.</b>`;
+   const s=Date.UTC(y,11,21),dd=Math.round((s-today)/864e5);b=m===12||m>=10?`holiday cooking starts <b>Dec 21</b>${dd>0?`, in ${dd} days`:''}`:`booking for the holidays opens in the fall`}
+  if(m===12&&d<24){const e=Math.round((Date.UTC(y,11,24)-today)/864e5);c=`<em>${e}</em> ${e===1?'night':'nights'} to Christmas Eve`}
+  else if(m===12&&d>=25&&d<31){const e=31-d;c=`<em>${e}</em> ${e===1?'night':'nights'} to New Year’s Eve`}
+  el.classList.toggle('on',on);
+  el.innerHTML=`<span class="st">${fl}${a}</span><span class="sep" aria-hidden="true"></span><span>${b}</span>${c?`<span class="sep" aria-hidden="true"></span><span>${c}</span>`:''}`}
+ upd();setInterval(upd,30000)}
+
+/* ---------- headings: coal lines + sparks ---------- */
+const coals=[];
+document.querySelectorAll('main h2 em, footer .fcta h2 em').forEach(em=>{if(em.querySelector('.ea-coal'))return;const c=document.createElement('span');c.className='ea-coal';c.setAttribute('aria-hidden','true');em.appendChild(c);coals.push(c)});
+const vis=new Set();
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');vis.add(e.target)}else vis.delete(e.target)}),{rootMargin:'0px 0px -10% 0px'});coals.forEach(c=>io.observe(c))}else coals.forEach(c=>c.classList.add('on'));
+if(!R)setInterval(()=>{vis.forEach(c=>{if(Math.random()<.55){spark(c,Math.random()*c.clientWidth,0,{w:12,h:18})}})},420);
+
+/* ---------- footer: the name catches ---------- */
+const word=document.querySelector('footer .word');
+if(word&&!word.dataset.ea){word.dataset.ea=1;let i=0;
+ [...word.childNodes].forEach(c=>{if(c.nodeType!==3)return;const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{if(ch===' '){f.appendChild(document.createTextNode(' '));return}const s=document.createElement('span');s.className='gl';s.style.setProperty('--i',i++);s.textContent=ch;f.appendChild(s)});c.replaceWith(f)});
+ let on=false,tm=0;
+ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{on=e.isIntersecting;if(on)word.classList.add('on')}),{threshold:.3});io.observe(word)}else word.classList.add('on');
+ if(!R)setInterval(()=>{if(!on||!word.classList.contains('on'))return;const g=word.querySelectorAll('.gl');const t=g[Math.floor(Math.random()*g.length)];if(!t)return;const wb=word.getBoundingClientRect(),tb=t.getBoundingClientRect();spark(word,tb.left-wb.left+Math.random()*tb.width,tb.top-wb.top+tb.height*.25,{w:24,h:60})},140)}
 })();
 </script>
 </body>
