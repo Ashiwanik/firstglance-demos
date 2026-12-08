@@ -257,7 +257,16 @@ h1 em,h2 em,h3 em{font-style:italic;background:var(--foil);background-size:200% 
 .btn{white-space:nowrap}
 .qh{gap:10px;flex-wrap:wrap}.qh .eyebrow::before{width:22px}
 footer .fg>div{min-width:0}footer a{overflow-wrap:anywhere}
-@media(max-width:700px){.hero .bg img{object-position:66% 62%}.hero::before{background:linear-gradient(180deg,rgba(7,7,7,.92),rgba(7,7,7,.35) 30%,rgba(7,7,7,.25) 48%,rgba(7,7,7,.8) 72%,var(--ink) 96%)}}
+@media(max-width:700px){
+ .hero{flex-direction:column;align-items:stretch;min-height:0}
+ .hero .bg{position:relative;inset:auto;height:min(62svh,480px);z-index:0;margin-bottom:-2px}
+ .hero .bg img{object-position:58% 70%}
+ .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,7,.82),rgba(7,7,7,.35) 26%,rgba(7,7,7,0) 42%,rgba(7,7,7,0) 72%,var(--ink) 96%)}
+ .hero::before{display:none}
+ .hero .wrap{position:relative;z-index:2;margin-top:-64px;padding-bottom:56px}
+ .hero .frame{bottom:auto;height:calc(min(62svh,480px) - 28px)}
+ .badge{margin-bottom:18px}
+}
 @media(max-width:560px){footer .fg{grid-template-columns:1fr}.nav .call{letter-spacing:.06em;padding:0 14px;min-height:42px;font-size:11px}.btn{padding:0 20px;letter-spacing:.18em}.hero .acts .btn{flex:1 1 auto;justify-content:center}}
 /* nav */
 .nav{background:rgba(7,7,7,.78);border-bottom-color:var(--line)}
