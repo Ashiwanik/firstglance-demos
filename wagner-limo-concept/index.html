@@ -234,45 +234,142 @@ footer a{color:var(--snow);text-decoration:none}
 @keyframes stars{from{background-position:120% 0}to{background-position:-120% 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .l>span{transform:none}.hero .sub{opacity:1}.rv{opacity:1;transform:none}.flare{display:none}}
 </style>
+<style id="lux">
+/* ===== luxury finish ===== */
+:root{--ink:#070707;--ink2:#0c0b0a;--ink3:#13110f;--snow:#f4eee3;--mut:#a59d90;--mut2:#7a7368;--gold:#c9a86a;--gold2:#e8d3a1;--gold-ink:#1a1305;
+ --line:rgba(201,168,106,.14);--line2:rgba(201,168,106,.32);
+ --foil:linear-gradient(115deg,#7d5e27 0%,#d9bd82 18%,#b38c48 34%,#f6e7c2 50%,#a9813d 66%,#e3c98f 84%,#8a6a2f 100%)}
+body{font-weight:400;letter-spacing:.01em;font-size:15.5px}
+body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");opacity:.05;mix-blend-mode:overlay}
+h1,h2,h3{font-weight:400;letter-spacing:-.005em}
+h1 em,h2 em,h3 em{font-style:italic;background:var(--foil);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.eyebrow{font:600 10.5px/1.3 var(--b);letter-spacing:.42em;color:var(--gold)}
+.eyebrow::before{width:44px;background:linear-gradient(90deg,transparent,var(--gold))}
+.eyebrow::after{content:"";width:5px;height:5px;transform:rotate(45deg);border:1px solid var(--gold);margin-left:2px}
+.lead{color:#c9c1b4;font-weight:400}
+.ribbon{background:#0b0a08;color:#cdbf9f;letter-spacing:.06em;font-weight:500}
+/* buttons: couture, not app */
+.btn{border-radius:1px;text-transform:uppercase;letter-spacing:.24em;font:600 11px/1 var(--b);min-height:54px;padding:0 30px;border-color:var(--line2);color:var(--gold2)}
+.btn:hover{border-color:var(--gold);transform:none;background:rgba(201,168,106,.06)}
+.btn.gold{background:var(--foil);background-size:220% 100%;background-position:30% 0;color:var(--gold-ink);box-shadow:0 18px 40px -22px rgba(201,168,106,.9),inset 0 0 0 1px rgba(255,255,255,.25);transition:background-position 1.2s var(--ease),box-shadow .4s}
+.btn.gold:hover{background-position:80% 0;background-color:transparent}
+.nav .call{letter-spacing:.16em;white-space:nowrap}
+.btn{white-space:nowrap}
+.qh{gap:10px;flex-wrap:wrap}.qh .eyebrow::before{width:22px}
+footer .fg>div{min-width:0}footer a{overflow-wrap:anywhere}
+@media(max-width:700px){.hero .bg img{object-position:66% 62%}.hero::before{background:linear-gradient(180deg,rgba(7,7,7,.92),rgba(7,7,7,.35) 30%,rgba(7,7,7,.25) 48%,rgba(7,7,7,.8) 72%,var(--ink) 96%)}}
+@media(max-width:560px){footer .fg{grid-template-columns:1fr}.nav .call{letter-spacing:.06em;padding:0 14px;min-height:42px;font-size:11px}.btn{padding:0 20px;letter-spacing:.18em}.hero .acts .btn{flex:1 1 auto;justify-content:center}}
+/* nav */
+.nav{background:rgba(7,7,7,.78);border-bottom-color:var(--line)}
+.nav ul a{text-transform:uppercase;letter-spacing:.26em;font-size:10.5px;font-weight:600;color:#bfb6a7}
+.logo svg circle{stroke:url(#lg)}.logo b{font-weight:500;letter-spacing:.34em;font-size:18px}
+.logo small{letter-spacing:.42em;color:var(--gold)}
+/* hero */
+.hero{min-height:min(96vh,940px)}
+.hero::before{background:linear-gradient(180deg,rgba(7,7,7,.7),rgba(7,7,7,.1) 28%,rgba(7,7,7,.35) 58%,var(--ink) 97%),linear-gradient(90deg,rgba(7,7,7,.78),rgba(7,7,7,0) 62%)}
+.hero h1{font-size:clamp(3.2rem,8vw,7.6rem);line-height:.95}
+.badge{border-radius:1px;text-transform:uppercase;letter-spacing:.2em;font-size:10px;font-weight:600;padding:10px 16px 10px 12px;color:var(--gold2);border-color:var(--line2)}
+.badge i{border-radius:0;transform:rotate(45deg);width:18px;height:18px;background:var(--foil)}.badge i>*{display:block;transform:rotate(-45deg)}
+.hero .sub p{color:#d8d0c2}
+.hero .frame{position:absolute;inset:clamp(14px,2vw,26px);border:1px solid rgba(201,168,106,.22);pointer-events:none;z-index:1}
+.hero .frame::before,.hero .frame::after{content:"";position:absolute;width:26px;height:26px;border-color:var(--gold);border-style:solid}
+.hero .frame::before{left:-1px;top:-1px;border-width:1px 0 0 1px}.hero .frame::after{right:-1px;bottom:-1px;border-width:0 1px 1px 0}
+/* marble grounds */
+.trip,.fleet,.rev{background-color:var(--ink);background-size:cover;background-position:center;background-repeat:no-repeat}
+.trip::before{content:"";display:block}
+.trip,.fleet,.rev{position:relative}.trip>.wrap,.fleet>.wrap,.rev>.wrap{position:relative}
+.trip{background-image:linear-gradient(180deg,var(--ink),rgba(7,7,7,.35) 18%,rgba(7,7,7,.35) 82%,var(--ink)),url(assets/marble-soft.webp)}
+.fleet,.rev{background-image:linear-gradient(180deg,var(--ink),rgba(7,7,7,.5) 20%,rgba(7,7,7,.5) 80%,var(--ink)),url(assets/marble-soft.webp)}
+/* panels: hairline double frame, square corners, gold corner ticks */
+.panel{border-radius:2px;border-color:var(--line);background:linear-gradient(180deg,rgba(19,17,15,.92),rgba(10,9,8,.96));box-shadow:inset 0 0 0 7px rgba(7,7,7,.0),inset 0 0 0 8px rgba(201,168,106,.07),0 40px 80px -40px rgba(0,0,0,.9)}
+.quote{background-image:linear-gradient(180deg,rgba(12,11,10,.55),rgba(7,7,7,.75)),url(assets/marble.webp);background-size:cover,cover;background-position:center,30% 40%}
+.quote::before,.quote::after{content:"";position:absolute;width:22px;height:22px;border:solid var(--gold);pointer-events:none}
+.quote::before{left:10px;top:10px;border-width:1px 0 0 1px}.quote::after{right:10px;bottom:10px;border-width:0 1px 1px 0}
+.step>label,.step>.sl{font-size:10px;letter-spacing:.34em;color:var(--gold)}
+.types button{border-radius:1px;border-color:var(--line);background:rgba(255,255,255,.012)}
+.types button b{font-family:var(--d);font-weight:500;font-size:17px;letter-spacing:.01em}
+.types button[aria-pressed=true]{background:linear-gradient(180deg,rgba(201,168,106,.12),rgba(201,168,106,.03));border-color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
+.chips button{border-radius:1px;font-weight:500;font-size:13px;letter-spacing:.02em;border-color:var(--line);color:#d8d0c2}
+.chips button[aria-pressed=true]{background:transparent;color:var(--gold2);border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(201,168,106,.35)}
+.chips button[aria-pressed=true]::before{content:"◆ ";font-size:8px;vertical-align:2px;color:var(--gold)}
+.stepper,.opt,.from,.veh button,.when input,.contact input,#flightRow input,.map,.fc,.rc,.sg,.tag{border-radius:1px}
+.stepper button{border-color:var(--line2);color:var(--gold2)}
+.stepper b,.hours b{font-weight:400}
+.veh button[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(180deg,rgba(201,168,106,.1),transparent)}
+.opt input{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:1px solid var(--gold);border-radius:0;background:transparent;display:grid;place-items:center;cursor:pointer;transition:background .3s}.opt input::after{content:'';width:8px;height:8px;transform:rotate(45deg) scale(0);background:var(--foil);transition:transform .35s var(--ease)}.opt input:checked::after{transform:rotate(45deg) scale(1)}.opt:has(input:checked){border-color:var(--gold);background:linear-gradient(90deg,rgba(201,168,106,.08),transparent)}
+.tag{border-color:var(--line2);color:var(--gold2);letter-spacing:.24em;font-size:9px}
+.price b{font-weight:400;background:var(--foil);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.price b.gl{animation:foil 1.6s var(--ease)}@keyframes foil{from{background-position:100% 0}to{background-position:0 0}}
+.qlines li b{font-family:var(--d);font-weight:500;font-size:15px}
+.perks span{border-radius:1px;background:transparent;border-color:var(--line);font-size:11.5px;letter-spacing:.04em}
+.perks span::before{content:"◆ ";font-size:7px;vertical-align:2px}
+.when label,.contact label,#flightRow label{color:var(--gold);letter-spacing:.3em;font-size:9.5px}
+.when input,.contact input,#flightRow input{background:rgba(7,7,7,.6);border-color:var(--line2)}
+.when input:focus,.contact input:focus,#flightRow input:focus{outline:none;border-color:var(--gold)}
+.map{background:radial-gradient(90% 80% at 30% 60%,#12100d,#080706);border-color:var(--line)}
+.map .grid{stroke:rgba(201,168,106,.04)}
+.map .route{stroke-width:1.8}
+.done h3{font-weight:400}
+/* fleet & cards */
+.fc{background:radial-gradient(80% 70% at 50% 78%,rgba(201,168,106,.1),transparent 60%),linear-gradient(180deg,#100f0d,#090807);border-color:var(--line)}
+.fc h3{font-size:clamp(2rem,2.8vw,2.6rem)}
+.fc .num{-webkit-text-stroke:1px rgba(201,168,106,.22)}
+.specs svg,.sg svg,.types button svg{stroke:var(--gold)}
+.sg{background:var(--line)}.sg button{background:#080807}.sg button:hover{background:#0f0e0c}
+.sg h3{font-size:1.8rem}.sg .go{letter-spacing:.3em;font-size:10px}
+.rc{background:rgba(7,7,7,.75);border-color:var(--line);padding:32px}
+.rc p{font-size:1.18rem;line-height:1.55}
+.rc cite,.flight cite{letter-spacing:.3em;font-size:10.5px;color:var(--gold)}
+.board{border-radius:1px;border-color:var(--line2)}
+.cc{border-top-color:var(--line2)}.cc h3{font-size:1.7rem}
+footer{border-top-color:var(--line)}footer h4{color:var(--gold);letter-spacing:.3em;font-size:10px}
+.mbar{border-radius:2px;background:rgba(10,9,8,.94);border-color:var(--line2)}
+.mbar b{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.prog{background:var(--foil)}
+/* ornamental divider under section titles */
+.orn{display:flex;align-items:center;gap:14px;margin:22px 0 0;color:var(--gold)}
+.orn::before,.orn::after{content:"";height:1px;width:64px;background:linear-gradient(90deg,transparent,var(--gold))}.orn::after{transform:scaleX(-1)}
+.orn i{width:6px;height:6px;border:1px solid currentColor;transform:rotate(45deg)}
+</style>
 </head>
 <body>
 <p class="ribbon">Free concept for <b>Wagner Luxury Limousine</b> by FirstGlance Studio · built from your site and Instagram · prices are samples</p>
 <header class="nav"><div class="wrap">
- <a class="logo" href="#top" aria-label="Wagner Luxury Limousine, back to top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#d8b56a" stroke-width="1.2"/><path d="M9 12l6 17 5-11 5 11 6-17" fill="none" stroke="#f3f0ea" stroke-width="2.2" stroke-linejoin="round"/></svg><span><b>WAGNER</b><small>Luxury Limousine Service</small></span></a>
+ <a class="logo" href="#top" aria-label="Wagner Luxury Limousine, back to top"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a2f"/><stop offset=".45" stop-color="#f6e7c2"/><stop offset="1" stop-color="#a9813d"/></linearGradient></defs><circle cx="20" cy="20" r="18.5" fill="none" stroke="url(#lg)" stroke-width="1.2"/><path d="M9 12l6 17 5-11 5 11 6-17" fill="none" stroke="#f3f0ea" stroke-width="2.2" stroke-linejoin="round"/></svg><span><b>WAGNER</b><small>Luxury Limousine Service</small></span></a>
  <nav aria-label="Sections"><ul><li><a href="#trip">Instant price</a></li><li><a href="#fleet">Fleet</a></li><li><a href="#services">Services</a></li><li><a href="#reviews">Reviews</a></li></ul></nav>
  <a class="btn gold call" href="tel:+18564818020">856-481-8020</a>
 </div><span class="prog" aria-hidden="true"></span></header>
 <main id="top">
 <section class="hero" aria-labelledby="h1">
  <div class="bg"><img src="assets/suburban-front.webp" alt="A black Wagner Chevrolet Suburban, headlights on, on a cobblestone drive in front of a white manor at dusk." width="1425" height="902" fetchpriority="high"></div>
- <span class="flare" aria-hidden="true"></span>
+ <span class="flare" aria-hidden="true"></span><span class="frame" aria-hidden="true"></span>
  <div class="wrap">
-  <span class="badge"><i>1</i>Voted #1 Best Limo Company in Gloucester County 2025</span>
+  <span class="badge"><i><span>1</span></i>Voted #1 Best Limo Company in Gloucester County 2025</span>
   <h1 id="h1"><span class="l"><span>Make an entrance.</span></span><span class="l"><span><em>Leave an impression.</em></span></span></h1>
   <div class="sub"><p>Airport runs, cruise ports, weddings, concerts and corporate travel across the Tri-State Area. Pick your trip, see your price, book your ride.</p>
-   <div class="acts"><a class="btn gold" href="#trip">See my price →</a><a class="btn" href="tel:+18564818020">Call 856-481-8020</a></div></div>
+   <div class="acts"><a class="btn gold" href="#trip">Reserve a ride</a><a class="btn" href="tel:+18564818020">Call 856-481-8020</a></div></div>
  </div>
  <span class="scrollcue" aria-hidden="true">SCROLL</span>
 </section>
 
 <section class="trip" id="trip" aria-labelledby="tripH"><div class="wrap">
- <div class="head"><div><p class="eyebrow">Instant price</p><h2 id="tripH" class="rv">Your ride, <em>priced</em> in seconds.</h2></div>
+ <div class="head"><div><p class="eyebrow">Instant price</p><h2 id="tripH" class="rv">Your ride, <em>priced</em> in seconds.</h2><span class="orn" aria-hidden="true"><i></i></span></div>
   <p class="lead rv">Choose the trip, the people and the bags. The right vehicle picks itself, the route draws on the map, and you see a price before you ever pick up the phone.</p></div>
  <div class="tb">
   <div class="panel">
-   <div class="step"><label for="from">Pickup town</label><div class="from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><select id="from"></select></div></div>
-   <div class="step"><span class="sl">1 · Trip</span><div class="types" id="types"></div></div>
-   <div class="step" id="destStep"><span class="sl"><span id="destL">2 · Airport</span></span><div class="chips" id="dests"></div></div>
-   <div class="step" id="hoursStep" hidden><span class="sl"><span>2 · How long</span><span class="tag" id="minTag">3 hr minimum</span></span><div class="hours"><input type="range" id="hours" min="3" max="10" step="1" value="5" aria-label="Hours"><b id="hoursV">5 hr</b></div></div>
-   <div class="step"><span class="sl">3 · Who's riding</span><div class="row2">
+   <div class="step"><label for="from">From</label><div class="from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><select id="from"></select></div></div>
+   <div class="step"><span class="sl">I · The occasion</span><div class="types" id="types"></div></div>
+   <div class="step" id="destStep"><span class="sl"><span id="destL">II · Airport</span></span><div class="chips" id="dests"></div></div>
+   <div class="step" id="hoursStep" hidden><span class="sl"><span>II · Duration</span><span class="tag" id="minTag">3 hr minimum</span></span><div class="hours"><input type="range" id="hours" min="3" max="10" step="1" value="5" aria-label="Hours"><b id="hoursV">5 hr</b></div></div>
+   <div class="step"><span class="sl">III · Your party</span><div class="row2">
     <div class="stepper"><span>Passengers</span><div><button type="button" data-s="pax" data-d="-1" aria-label="Fewer passengers">−</button><b id="pax">2</b><button type="button" data-s="pax" data-d="1" aria-label="More passengers">+</button></div></div>
     <div class="stepper"><span>Suitcases</span><div><button type="button" data-s="bags" data-d="-1" aria-label="Fewer suitcases">−</button><b id="bags">2</b><button type="button" data-s="bags" data-d="1" aria-label="More suitcases">+</button></div></div>
    </div></div>
-   <div class="step"><span class="sl">4 · Vehicle</span><div class="veh" id="veh">
+   <div class="step"><span class="sl">IV · Your vehicle</span><div class="veh" id="veh">
     <button type="button" data-v="suv" aria-pressed="true"><span class="why" id="whySuv"></span><img src="assets/fleet-suv.webp" alt="" width="1225" height="680"><b>Executive SUV</b><small>Up to 6 riders · 6 suitcases</small><span class="seats" id="seatsSuv" aria-hidden="true"></span></button>
     <button type="button" data-v="van" aria-pressed="false"><span class="why" id="whyVan"></span><img src="assets/fleet-van.webp" alt="" width="1225" height="680"><b>Executive Transit</b><small>Up to 12 riders · 12 suitcases</small><span class="seats" id="seatsVan" aria-hidden="true"></span></button>
    </div></div>
-   <div class="step"><span class="sl">5 · Extras</span><div class="opts" id="opts">
+   <div class="step"><span class="sl">V · Refinements</span><div class="opts" id="opts">
     <label class="opt"><span><input type="checkbox" id="oRet">Return trip too</span><small>×2</small></label>
     <label class="opt" id="oMeetL"><span><input type="checkbox" id="oMeet">Meet &amp; greet inside the terminal</span><small>+$25</small></label>
     <label class="opt"><span><input type="checkbox" id="oSeat">Child seat</span><small>+$15</small></label>
@@ -290,7 +387,7 @@ footer a{color:var(--snow);text-decoration:none}
    </div>
    <div class="panel quote" id="quote">
     <div class="form">
-     <div class="qh"><span class="eyebrow" style="margin:0">Your price</span><span class="tag">Sample pricing</span></div>
+     <div class="qh"><span class="eyebrow" style="margin:0">Your fare</span><span class="tag">Sample pricing</span></div>
      <div class="price"><b id="qP">$0</b><small id="qU">one way</small></div>
      <p class="qsum" id="qS"></p>
      <ul class="qlines" id="qL"></ul>
@@ -298,7 +395,7 @@ footer a{color:var(--snow);text-decoration:none}
      <div class="when"><div><label for="bDate">Date</label><input type="date" id="bDate"></div><div><label for="bTime">Pickup time</label><input type="time" id="bTime" value="06:30"></div></div>
      <div id="flightRow"><label for="bFlight">Flight number <span style="text-transform:none;letter-spacing:0;font-weight:500">· optional, we track it</span></label><input id="bFlight" placeholder="AA 1847" autocomplete="off"></div>
      <div class="contact"><div><label for="bName">Name</label><input id="bName" autocomplete="name" placeholder="Your name" aria-describedby="bName-e"><span class="field-e" id="bName-e" aria-live="polite"></span></div><div><label for="bPhone">Mobile</label><input id="bPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(856) 555-0142" aria-describedby="bPhone-e"><span class="field-e" id="bPhone-e" aria-live="polite"></span></div></div>
-     <div class="qacts"><button class="btn gold qbtn" type="button" id="bGo">Request this ride →</button><a class="btn sms" id="bSms" href="sms:+18564818020">Or text this trip to Dillon</a></div>
+     <div class="qacts"><button class="btn gold qbtn" type="button" id="bGo">Reserve your chauffeur</button><a class="btn sms" id="bSms" href="sms:+18564818020">Or text this trip to Dillon</a></div>
      <p class="fine">A sample price from this demo. Tolls and gratuity not included. On the real site, Dillon confirms every booking by text.</p>
     </div>
     <div class="done" role="status"><h3>Ride <em>requested.</em></h3><p id="doneP"></p><p><b>This is a demo. Nothing was sent or booked.</b></p><button class="btn" type="button" id="bAgain">Price another trip</button></div>
@@ -308,7 +405,7 @@ footer a{color:var(--snow);text-decoration:none}
 </div></section>
 
 <section class="fleet" id="fleet" aria-labelledby="fleetH"><div class="wrap">
- <p class="eyebrow">Our fleet</p><h2 id="fleetH" class="rv">Step into <em>sophistication.</em></h2>
+ <p class="eyebrow">Our fleet</p><h2 id="fleetH" class="rv">Step into <em>sophistication.</em></h2><span class="orn" aria-hidden="true"><i></i></span>
  <div class="fl">
   <article class="fc rv"><span class="num" aria-hidden="true">01</span><div class="ph"><img src="assets/fleet-suv.webp" alt="Black Chevrolet Suburban, Wagner Executive SUV" width="1225" height="680" loading="lazy"></div>
    <h3>Executive SUV</h3><p>Bold, spacious and built for luxury travel. The family airport run, the wedding party, the client who needs to arrive looking sharp.</p>
@@ -322,7 +419,7 @@ footer a{color:var(--snow);text-decoration:none}
 </div></section>
 
 <section class="svc" id="services" aria-labelledby="svcH"><div class="wrap">
- <p class="eyebrow">Services</p><h2 id="svcH" class="rv">Elite service, <em>unmatched</em> standards.</h2>
+ <p class="eyebrow">Services</p><h2 id="svcH" class="rv">Elite service, <em>unmatched</em> standards.</h2><span class="orn" aria-hidden="true"><i></i></span>
  <div class="sg" id="sg"></div>
 </div></section>
 
@@ -335,7 +432,7 @@ footer a{color:var(--snow);text-decoration:none}
 </section>
 
 <section class="rev" id="reviews" aria-labelledby="revH"><div class="wrap">
- <p class="eyebrow">What our clients say</p><h2 id="revH" class="rv">Real feedback from <em>real riders.</em></h2>
+ <p class="eyebrow">What our clients say</p><h2 id="revH" class="rv">Real feedback from <em>real riders.</em></h2><span class="orn" aria-hidden="true"><i></i></span>
  <div class="rg">
   <figure class="rc rv" style="margin:0"><span class="st" aria-label="5 stars">★★★★★</span><p>“Hands-down the best option around. Dillon and his team are attentive and easy to communicate with from the booking process all the way through pickup and drop off.”</p><cite>Chris M.</cite></figure>
   <figure class="rc rv" style="margin:0;--dl:.06s"><span class="st" aria-label="5 stars">★★★★★</span><p>“The suburban was spotless, comfortable, and arrived right on time. Our driver was so nice and made the entire experience feel special and stress-free.”</p><cite>Chelsea N.</cite></figure>
@@ -344,7 +441,7 @@ footer a{color:var(--snow);text-decoration:none}
 </div></section>
 
 <section class="com" aria-labelledby="comH"><div class="wrap">
- <p class="eyebrow">Gloucester County, through and through</p><h2 id="comH" class="rv">Ride with us. <em>Give back with us.</em></h2>
+ <p class="eyebrow">Gloucester County, through and through</p><h2 id="comH" class="rv">Ride with us. <em>Give back with us.</em></h2><span class="orn" aria-hidden="true"><i></i></span>
  <div class="cg">
   <div class="cc rv"><h3>Food Bank of South Jersey</h3><p>Our Thanksgiving food drive collected donations in the Wagner vehicles and at our Swedesboro office. Every donation stays in South Jersey.</p></div>
   <div class="cc rv" style="--dl:.06s"><h3>Gloucester County 4-H Fair</h3><p>Trunk-or-treat with our friends at The Jingle Bros, right on the fairgrounds.</p></div>
@@ -355,19 +452,19 @@ footer a{color:var(--snow);text-decoration:none}
 <section class="fin" aria-labelledby="finH">
  <div class="bg"><img src="assets/suburban-side.webp" alt="" width="1425" height="902" loading="lazy"></div>
  <div class="wrap"><h2 id="finH" class="rv">We assure <em>great service.</em></h2><p class="rv">Gloucester County based, serving the Tri-State Area. Airports, cruise ports, weddings, concerts, party trips and corporate travel.</p>
-  <div class="acts rv"><a class="btn gold" href="#trip">See my price →</a><a class="btn" href="tel:+18564818020">Call 856-481-8020</a></div></div>
+  <div class="acts rv"><a class="btn gold" href="#trip">Reserve a ride</a><a class="btn" href="tel:+18564818020">Call 856-481-8020</a></div></div>
 </section>
 </main>
 <footer><div class="wrap">
  <div class="fg">
-  <div><a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#d8b56a" stroke-width="1.2"/><path d="M9 12l6 17 5-11 5 11 6-17" fill="none" stroke="#f3f0ea" stroke-width="2.2" stroke-linejoin="round"/></svg><span><b>WAGNER</b><small>Luxury Limousine Service</small></span></a><p style="margin-top:16px;max-width:26em">Luxury transportation located in Gloucester County and serving the Tri-State Area.</p></div>
+  <div><a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a2f"/><stop offset=".45" stop-color="#f6e7c2"/><stop offset="1" stop-color="#a9813d"/></linearGradient></defs><circle cx="20" cy="20" r="18.5" fill="none" stroke="url(#lg)" stroke-width="1.2"/><path d="M9 12l6 17 5-11 5 11 6-17" fill="none" stroke="#f3f0ea" stroke-width="2.2" stroke-linejoin="round"/></svg><span><b>WAGNER</b><small>Luxury Limousine Service</small></span></a><p style="margin-top:16px;max-width:26em">Luxury transportation located in Gloucester County and serving the Tri-State Area.</p></div>
   <div><h4>Call or text</h4><a href="tel:+18564818020">856-481-8020</a></div>
   <div><h4>Airports</h4>PHL · EWR · JFK<br>LGA · ACY · ILG</div>
   <div><h4>Follow</h4><a href="https://www.instagram.com/wagnerluxurylimoservice/" target="_blank" rel="noopener">@wagnerluxurylimoservice</a></div>
  </div>
  <p class="legal">A free concept made for Wagner Luxury Limousine Service by FirstGlance Studio. Photos and review text come from wagnerluxurylimo.com, details from @wagnerluxurylimoservice. Prices, distances, drive times and the flight board are samples to set together. Nothing on this page sends or books anything.</p>
 </div></footer>
-<div class="mbar" id="mbar"><p style="margin:0"><b id="mP">$0</b><small id="mS">sample price</small></p><a class="btn gold" href="#trip">Book this ride</a></div>
+<div class="mbar" id="mbar"><p style="margin:0"><b id="mP">$0</b><small id="mS">sample price</small></p><a class="btn gold" href="#trip">Reserve</a></div>
 <script>
 (function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -386,12 +483,12 @@ const P={
  LINC:{n:'Lincoln Financial Field',s:'The Linc',lat:39.901,lon:-75.168,mi:19,min:26},CBP:{n:'Citizens Bank Park',s:'CBP',lat:39.906,lon:-75.166,mi:19,min:26},CAM:{n:'Freedom Mortgage Pavilion',s:'Camden',lat:39.945,lon:-75.128,mi:21,min:28},AC:{n:'Atlantic City casinos',s:'Atlantic City',lat:39.357,lon:-74.43,mi:60,min:65},MET:{n:'MetLife Stadium',s:'MetLife',lat:40.813,lon:-74.074,mi:110,min:120},
  PHI:{n:'Center City Philadelphia',s:'Philly',lat:39.952,lon:-75.163,mi:22,min:30},LOC:{n:'Around Gloucester County',s:'Local',lat:39.73,lon:-75.18,mi:12,min:20}};
 const TYPES=[
- {k:'air',n:'Airport',d:'PHL, Newark, JFK, LGA, ACY, ILG',i:'plane',mode:'p2p',dl:'2 · Airport',dests:['PHL','ILG','ACY','EWR','LGA','JFK'],def:'PHL'},
- {k:'cruise',n:'Cruise port',d:'Bayonne, Manhattan, Brooklyn, Baltimore',i:'ship',mode:'p2p',dl:'2 · Cruise port',dests:['BAY','NYC','BKN','BAL'],def:'BAY'},
- {k:'event',n:'Concert & game',d:'The Linc, CBP, Camden, AC, MetLife',i:'note',mode:'p2p',dl:'2 · Venue',dests:['LINC','CBP','CAM','AC','MET'],def:'LINC'},
- {k:'wed',n:'Wedding',d:'By the hour, door to door',i:'ring',mode:'hr',dl:'2 · Area',dests:['LOC','PHI','AC'],def:'LOC'},
- {k:'party',n:'Party trip',d:'Bachelor, bachelorette, birthday',i:'glass',mode:'hr',dl:'2 · Heading to',dests:['PHI','AC','LOC'],def:'AC'},
- {k:'corp',n:'Corporate',d:'Meetings, roadshows, clients',i:'brief',mode:'p2p',dl:'2 · Destination',dests:['PHL','PHI','EWR','ILG'],def:'PHI'}];
+ {k:'air',n:'Airport',d:'PHL, Newark, JFK, LGA, ACY, ILG',i:'plane',mode:'p2p',dl:'II · Airport',dests:['PHL','ILG','ACY','EWR','LGA','JFK'],def:'PHL'},
+ {k:'cruise',n:'Cruise port',d:'Bayonne, Manhattan, Brooklyn, Baltimore',i:'ship',mode:'p2p',dl:'II · Cruise port',dests:['BAY','NYC','BKN','BAL'],def:'BAY'},
+ {k:'event',n:'Concert & game',d:'The Linc, CBP, Camden, AC, MetLife',i:'note',mode:'p2p',dl:'II · Venue',dests:['LINC','CBP','CAM','AC','MET'],def:'LINC'},
+ {k:'wed',n:'Wedding',d:'By the hour, door to door',i:'ring',mode:'hr',dl:'II · Area',dests:['LOC','PHI','AC'],def:'LOC'},
+ {k:'party',n:'Party trip',d:'Bachelor, bachelorette, birthday',i:'glass',mode:'hr',dl:'II · Heading to',dests:['PHI','AC','LOC'],def:'AC'},
+ {k:'corp',n:'Corporate',d:'Meetings, roadshows, clients',i:'brief',mode:'p2p',dl:'II · Destination',dests:['PHL','PHI','EWR','ILG'],def:'PHI'}];
 const LBL={BAY:[-8,4,'end'],NYC:[8,-6,'start'],BKN:[8,10,'start'],JFK:[8,8,'start'],LGA:[8,-4,'start'],EWR:[-8,-2,'end'],MET:[-8,-4,'end'],LINC:[-8,10,'end'],CBP:[-8,-2,'end'],CAM:[8,-2,'start'],PHI:[8,-4,'start'],ILG:[-8,4,'end'],LOC:[8,12,'start']};
 const RATE={suv:{base:45,mi:2.6,min:95,hr:95,hmin:3,cap:6},van:{base:70,mi:3.4,min:140,hr:135,hmin:4,cap:12}};
 const S={from:'Swedesboro',t:'air',d:'PHL',pax:2,bags:2,v:'suv',manual:false,hours:5,ret:false,meet:false,seat:false};
