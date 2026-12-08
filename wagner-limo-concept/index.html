@@ -53,7 +53,7 @@ h2{font-size:clamp(2.4rem,5vw,4.4rem)}h2 em,h1 em{font-style:italic;color:var(--
 .flare::after{content:"";position:absolute;left:-70%;right:-70%;top:50%;height:3px;margin-top:-1.5px;background:linear-gradient(90deg,rgba(200,225,255,0),rgba(225,238,255,.8) 50%,rgba(200,225,255,0));filter:blur(1px)}
 @keyframes flare{0%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1.15)}100%{opacity:.7;transform:scale(1)}}
 .hero .wrap{padding:0 0 clamp(48px,8vw,96px)}
-.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:99px;background:rgba(216,181,106,.12);border:1px solid rgba(216,181,106,.4);font:700 12px/1.2 var(--b);letter-spacing:.04em;color:var(--gold2);margin-bottom:24px}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:99px;background:linear-gradient(rgba(216,181,106,.14),rgba(216,181,106,.14)),rgba(10,10,12,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(216,181,106,.45);font:700 12px/1.2 var(--b);letter-spacing:.04em;color:var(--gold2);margin-bottom:24px}
 .badge i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#f3dc9f,#b98a3c);display:grid;place-items:center;font-style:normal;color:var(--gold-ink);font-size:11px}
 .hero h1{font-size:clamp(3.2rem,8.4vw,8rem);line-height:.92;max-width:10.5em}
 .hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em}.hero h1 .l>span{display:block;transform:translateY(105%);animation:up 1.3s var(--ease) forwards}
@@ -95,7 +95,7 @@ h2{font-size:clamp(2.4rem,5vw,4.4rem)}h2 em,h1 em{font-style:italic;color:var(--
 .stepper button:disabled{opacity:.3;cursor:default}
 .veh{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .veh button{position:relative;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);padding:10px 12px 12px;cursor:pointer;text-align:left;transition:border-color .3s,background .3s,opacity .3s}
-.veh button img{width:100%;aspect-ratio:1225/600;object-fit:contain;margin-bottom:4px;mix-blend-mode:lighten}
+.veh button img{width:100%;aspect-ratio:1225/600;object-fit:contain;margin-bottom:4px;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 60% at 50% 52%,#000 62%,transparent 100%)}
 .veh button b{display:block;font-size:13.5px}.veh button small{color:var(--mut);font-size:12px}
 .veh button[aria-pressed=true]{border-color:var(--gold);background:rgba(216,181,106,.08)}
 .veh button:disabled{opacity:.35;cursor:not-allowed}
@@ -152,7 +152,7 @@ h2{font-size:clamp(2.4rem,5vw,4.4rem)}h2 em,h1 em{font-style:italic;color:var(--
 @media(max-width:800px){.fl{grid-template-columns:1fr}}
 .fc{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(80% 70% at 50% 75%,rgba(216,181,106,.12),transparent 60%),linear-gradient(180deg,#121216,#0b0b0e);padding:26px 26px 28px}
 .fc .ph{position:relative;margin:-6px -10px 6px}
-.fc .ph img{width:100%;mix-blend-mode:lighten;transition:transform 1.2s var(--ease)}
+.fc .ph img{width:100%;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 52%,#000 64%,transparent 100%);mask-image:radial-gradient(ellipse 60% 62% at 50% 52%,#000 64%,transparent 100%);transition:transform 1.2s var(--ease)}
 .fc:hover .ph img{transform:translateX(10px) scale(1.02)}
 .fc .ph::after{content:"";position:absolute;left:12%;right:12%;bottom:6%;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.8),transparent);z-index:-1}
 .fc h3{font-size:clamp(1.8rem,2.6vw,2.4rem)}.fc p{color:#cfcbc4;margin:8px 0 16px}
@@ -208,6 +208,30 @@ footer a{color:var(--snow);text-decoration:none}
 .mbar.up{transform:none}.mbar b{font:500 20px/1 var(--d)}.mbar small{display:block;color:var(--mut);font-size:11.5px}.mbar .btn{min-height:44px;padding:0 18px}
 @media(max-width:1000px){.mbar{display:flex}.qwrap{position:static}}
 @media(max-width:560px){.when,.contact,.row2{grid-template-columns:1fr}.board{grid-template-columns:auto auto;font-size:11.5px}.board>:nth-child(3n){grid-column:1/-1}}
+/* details pass */
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(var(--sp,0));background:linear-gradient(90deg,#b98a3c,#f3dc9f)}
+.btn.gold{position:relative;overflow:hidden}.btn.gold::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);transform:translateX(-120%);transition:transform .9s var(--ease)}
+.btn.gold:hover::after{transform:translateX(120%)}
+.types button svg{transition:transform .5s var(--ease)}.types button[aria-pressed=true] svg{transform:scale(1.15) rotate(-6deg);filter:drop-shadow(0 0 6px rgba(216,181,106,.6))}
+.from{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:4px 6px 4px 14px}
+.from svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.6;flex:none}
+.from select{flex:1;min-height:42px;background:transparent;border:0;color:var(--snow);font:600 15px var(--b);cursor:pointer;color-scheme:dark}
+.from select:focus{outline:none}.from:focus-within{border-color:var(--gold)}
+.seats{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}.seats i{width:7px;height:7px;border-radius:50%;border:1px solid rgba(255,255,255,.28)}
+.seats i.f{background:var(--gold);border-color:var(--gold)}.seats i.x{background:#e07a5f;border-color:#e07a5f}
+.chips button:focus-visible,.types button:focus-visible,.veh button:focus-visible,.opt:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.quote{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .012' numOctaves='4' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -2.6 1.25'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23m)' opacity='.06'/%3E%3C/svg%3E"),linear-gradient(180deg,var(--ink2),#0d0d10);background-size:600px 600px,auto}
+.field-e{display:block;min-height:16px;font-size:12px;color:#f0a58a;margin-top:4px}
+.contact input[aria-invalid=true]{border-color:#e07a5f}
+#flightRow{margin-bottom:12px}#flightRow label{display:block;font:700 10.5px/1 var(--b);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+#flightRow input{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line2);background:#0c0c0f;color:var(--snow);padding:0 12px;font:600 15px var(--b);text-transform:uppercase;letter-spacing:.08em}
+.qacts{display:grid;gap:10px}.btn.sms{justify-content:center;border-color:rgba(216,181,106,.45);color:var(--gold2)}
+.map .glow{fill:url(#cg)}.map .ripple{fill:none;stroke:var(--gold2);stroke-width:1.4;opacity:0}
+.map .ripple.go{animation:rip 1.4s var(--ease)}@keyframes rip{0%{opacity:.9;r:5}100%{opacity:0;r:26}}
+.map .beam{fill:url(#bm)}.map .body{fill:#f6efe0}.map .tail{fill:#ff6b5a}
+.map .compass{fill:none;stroke:rgba(255,255,255,.25)}.map .ctext{fill:rgba(255,255,255,.35);font:700 8px var(--b)}
+.rc .st{display:inline-block;background:linear-gradient(90deg,var(--gold) 0 40%,#fff1cc 50%,var(--gold) 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:stars 4s linear infinite}
+@keyframes stars{from{background-position:120% 0}to{background-position:-120% 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .l>span{transform:none}.hero .sub{opacity:1}.rv{opacity:1;transform:none}.flare{display:none}}
 </style>
 </head>
@@ -217,7 +241,7 @@ footer a{color:var(--snow);text-decoration:none}
  <a class="logo" href="#top" aria-label="Wagner Luxury Limousine, back to top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#d8b56a" stroke-width="1.2"/><path d="M9 12l6 17 5-11 5 11 6-17" fill="none" stroke="#f3f0ea" stroke-width="2.2" stroke-linejoin="round"/></svg><span><b>WAGNER</b><small>Luxury Limousine Service</small></span></a>
  <nav aria-label="Sections"><ul><li><a href="#trip">Instant price</a></li><li><a href="#fleet">Fleet</a></li><li><a href="#services">Services</a></li><li><a href="#reviews">Reviews</a></li></ul></nav>
  <a class="btn gold call" href="tel:+18564818020">856-481-8020</a>
-</div></header>
+</div><span class="prog" aria-hidden="true"></span></header>
 <main id="top">
 <section class="hero" aria-labelledby="h1">
  <div class="bg"><img src="assets/suburban-front.webp" alt="A black Wagner Chevrolet Suburban, headlights on, on a cobblestone drive in front of a white manor at dusk." width="1425" height="902" fetchpriority="high"></div>
@@ -236,6 +260,7 @@ footer a{color:var(--snow);text-decoration:none}
   <p class="lead rv">Choose the trip, the people and the bags. The right vehicle picks itself, the route draws on the map, and you see a price before you ever pick up the phone.</p></div>
  <div class="tb">
   <div class="panel">
+   <div class="step"><label for="from">Pickup town</label><div class="from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><select id="from"></select></div></div>
    <div class="step"><span class="sl">1 · Trip</span><div class="types" id="types"></div></div>
    <div class="step" id="destStep"><span class="sl"><span id="destL">2 · Airport</span></span><div class="chips" id="dests"></div></div>
    <div class="step" id="hoursStep" hidden><span class="sl"><span>2 · How long</span><span class="tag" id="minTag">3 hr minimum</span></span><div class="hours"><input type="range" id="hours" min="3" max="10" step="1" value="5" aria-label="Hours"><b id="hoursV">5 hr</b></div></div>
@@ -244,8 +269,8 @@ footer a{color:var(--snow);text-decoration:none}
     <div class="stepper"><span>Suitcases</span><div><button type="button" data-s="bags" data-d="-1" aria-label="Fewer suitcases">−</button><b id="bags">2</b><button type="button" data-s="bags" data-d="1" aria-label="More suitcases">+</button></div></div>
    </div></div>
    <div class="step"><span class="sl">4 · Vehicle</span><div class="veh" id="veh">
-    <button type="button" data-v="suv" aria-pressed="true"><span class="why" id="whySuv"></span><img src="assets/fleet-suv.webp" alt="" width="1225" height="680"><b>Executive SUV</b><small>Up to 6 riders · 6 suitcases</small></button>
-    <button type="button" data-v="van" aria-pressed="false"><span class="why" id="whyVan"></span><img src="assets/fleet-van.webp" alt="" width="1225" height="680"><b>Executive Transit</b><small>Up to 12 riders · 12 suitcases</small></button>
+    <button type="button" data-v="suv" aria-pressed="true"><span class="why" id="whySuv"></span><img src="assets/fleet-suv.webp" alt="" width="1225" height="680"><b>Executive SUV</b><small>Up to 6 riders · 6 suitcases</small><span class="seats" id="seatsSuv" aria-hidden="true"></span></button>
+    <button type="button" data-v="van" aria-pressed="false"><span class="why" id="whyVan"></span><img src="assets/fleet-van.webp" alt="" width="1225" height="680"><b>Executive Transit</b><small>Up to 12 riders · 12 suitcases</small><span class="seats" id="seatsVan" aria-hidden="true"></span></button>
    </div></div>
    <div class="step"><span class="sl">5 · Extras</span><div class="opts" id="opts">
     <label class="opt"><span><input type="checkbox" id="oRet">Return trip too</span><small>×2</small></label>
@@ -255,11 +280,12 @@ footer a{color:var(--snow);text-decoration:none}
   </div>
   <div class="qwrap">
    <div class="map" aria-hidden="true">
-    <span class="mlabel"><i></i>From Gloucester County</span>
-    <svg viewBox="0 0 600 400" id="msvg"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#f3f0ea"/><stop offset="1" stop-color="#d8b56a"/></linearGradient></defs>
+    <span class="mlabel"><i></i><span id="mFrom">From Swedesboro</span></span>
+    <svg viewBox="0 0 600 400" id="msvg"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#f3f0ea"/><stop offset="1" stop-color="#d8b56a"/></linearGradient><radialGradient id="cg"><stop offset="0" stop-color="#ffcf86" stop-opacity=".22"/><stop offset="1" stop-color="#ffcf86" stop-opacity="0"/></radialGradient><linearGradient id="bm" x1="0" x2="1"><stop offset="0" stop-color="#fff6dc" stop-opacity=".75"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></linearGradient></defs>
      <g id="mgrid"></g><g id="mbase"></g><path class="route-glow" id="rglow" d=""/><path class="route" id="route" d=""/><g id="mdests"></g>
      <g class="home" id="mhome"><circle class="pulse" r="6"/><circle r="5"/><text x="-9" y="16" text-anchor="end" style="fill:#f3f0ea;font:700 8.5px Manrope,sans-serif;letter-spacing:.08em">SWEDESBORO</text></g>
-     <g id="mcar" opacity="0"><circle class="carhalo" r="11"/><circle class="car" r="4.2"/></g></svg>
+     <circle class="ripple" id="ripple" r="5"/><g id="mcar" opacity="0"><g id="mcarR"><path class="beam" d="M5 -1.6 L30 -9 L30 9 L5 1.6 Z"/><circle class="carhalo" r="10"/><rect class="body" x="-5.5" y="-2.8" width="11" height="5.6" rx="2"/><rect class="tail" x="-5.8" y="-2.4" width="1" height="1.4"/><rect class="tail" x="-5.8" y="1" width="1" height="1.4"/></g></g>
+     <g transform="translate(572,30)"><circle class="compass" r="11"/><path d="M0 -8 L3 2 L0 0 L-3 2 Z" fill="rgba(255,255,255,.45)"/><text class="ctext" x="-3" y="-14">N</text></g></svg>
     <div class="eta"><b id="etaT">25 min</b><span id="etaD">about 17 miles</span></div>
    </div>
    <div class="panel quote" id="quote">
@@ -270,8 +296,9 @@ footer a{color:var(--snow);text-decoration:none}
      <ul class="qlines" id="qL"></ul>
      <div class="perks" id="perks"></div>
      <div class="when"><div><label for="bDate">Date</label><input type="date" id="bDate"></div><div><label for="bTime">Pickup time</label><input type="time" id="bTime" value="06:30"></div></div>
-     <div class="contact"><div><label for="bName">Name</label><input id="bName" autocomplete="name" placeholder="Your name"></div><div><label for="bPhone">Mobile</label><input id="bPhone" type="tel" autocomplete="tel" placeholder="(856) 555-0142"></div></div>
-     <button class="btn gold qbtn" type="button" id="bGo">Request this ride →</button>
+     <div id="flightRow"><label for="bFlight">Flight number <span style="text-transform:none;letter-spacing:0;font-weight:500">· optional, we track it</span></label><input id="bFlight" placeholder="AA 1847" autocomplete="off"></div>
+     <div class="contact"><div><label for="bName">Name</label><input id="bName" autocomplete="name" placeholder="Your name" aria-describedby="bName-e"><span class="field-e" id="bName-e" aria-live="polite"></span></div><div><label for="bPhone">Mobile</label><input id="bPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(856) 555-0142" aria-describedby="bPhone-e"><span class="field-e" id="bPhone-e" aria-live="polite"></span></div></div>
+     <div class="qacts"><button class="btn gold qbtn" type="button" id="bGo">Request this ride →</button><a class="btn sms" id="bSms" href="sms:+18564818020">Or text this trip to Dillon</a></div>
      <p class="fine">A sample price from this demo. Tolls and gratuity not included. On the real site, Dillon confirms every booking by text.</p>
     </div>
     <div class="done" role="status"><h3>Ride <em>requested.</em></h3><p id="doneP"></p><p><b>This is a demo. Nothing was sent or booked.</b></p><button class="btn" type="button" id="bAgain">Price another trip</button></div>
@@ -348,7 +375,10 @@ const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
 const I={plane:'<path d="M2.5 13.5l7-1.5 6-8.5c.6-.8 2-.6 2.2.4.1.4 0 .8-.2 1.1L13 12l6.5 1.5-1 2-6.5-.5-3 4.5H7l1.5-4.5-5-1z"/>',ship:'<path d="M3 16l1.8 4h14.4L21 16H3zM6 16V9h12v7M9 9V5h6v4M12 5V3"/>',note:'<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',ring:'<circle cx="12" cy="14" r="6"/><path d="M9 4h6l-3 4z"/>',glass:'<path d="M6 3h12l-1 7a5 5 0 0 1-10 0zM12 15v6M8 21h8"/>',brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'};
 const svgI=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';
 /* places, from the flyers */
+const TOWNS=[['Swedesboro',39.747,-75.31],['Woolwich',39.74,-75.33],['Mullica Hill',39.739,-75.224],['Mickleton',39.79,-75.238],['Logan Township',39.8,-75.35],['Woodbury',39.838,-75.153],['Deptford',39.831,-75.116],['Sewell',39.765,-75.106],['Pitman',39.733,-75.131],['Glassboro',39.702,-75.112],['Washington Township',39.749,-75.06],['Cherry Hill',39.935,-75.031],['Haddonfield',39.891,-75.038],['Voorhees',39.851,-74.962],['Moorestown',39.969,-74.949],['Wilmington, DE',39.746,-75.547]];
 const HOME={n:'Swedesboro',lat:39.747,lon:-75.31};
+const hav=(a,b,c,d)=>{const R=3958.8,t=Math.PI/180,x=Math.sin((c-a)*t/2)**2+Math.cos(a*t)*Math.cos(c*t)*Math.sin((d-b)*t/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+function leg(d){const mi=Math.max(3,Math.round(hav(HOME.lat,HOME.lon,d.lat,d.lon)*1.22+1.5)),min=Math.round(mi<25?mi*1.3+8:mi*.98+14);return{mi,min}}
 const P={
  PHL:{n:'Philadelphia (PHL)',s:'PHL',lat:39.874,lon:-75.242,mi:17,min:25},ILG:{n:'Wilmington (ILG)',s:'ILG',lat:39.679,lon:-75.607,mi:20,min:26},ACY:{n:'Atlantic City (ACY)',s:'ACY',lat:39.457,lon:-74.577,mi:52,min:58},
  EWR:{n:'Newark (EWR)',s:'EWR',lat:40.69,lon:-74.174,mi:95,min:100},LGA:{n:'LaGuardia (LGA)',s:'LGA',lat:40.777,lon:-73.872,mi:120,min:135},JFK:{n:'JFK',s:'JFK',lat:40.641,lon:-73.778,mi:125,min:140},
@@ -364,7 +394,7 @@ const TYPES=[
  {k:'corp',n:'Corporate',d:'Meetings, roadshows, clients',i:'brief',mode:'p2p',dl:'2 · Destination',dests:['PHL','PHI','EWR','ILG'],def:'PHI'}];
 const LBL={BAY:[-8,4,'end'],NYC:[8,-6,'start'],BKN:[8,10,'start'],JFK:[8,8,'start'],LGA:[8,-4,'start'],EWR:[-8,-2,'end'],MET:[-8,-4,'end'],LINC:[-8,10,'end'],CBP:[-8,-2,'end'],CAM:[8,-2,'start'],PHI:[8,-4,'start'],ILG:[-8,4,'end'],LOC:[8,12,'start']};
 const RATE={suv:{base:45,mi:2.6,min:95,hr:95,hmin:3,cap:6},van:{base:70,mi:3.4,min:140,hr:135,hmin:4,cap:12}};
-const S={t:'air',d:'PHL',pax:2,bags:2,v:'suv',manual:false,hours:5,ret:false,meet:false,seat:false};
+const S={from:'Swedesboro',t:'air',d:'PHL',pax:2,bags:2,v:'suv',manual:false,hours:5,ret:false,meet:false,seat:false};
 /* type buttons */
 const tEl=$('#types');TYPES.forEach(t=>{const b=document.createElement('button');b.type='button';b.dataset.t=t.k;b.setAttribute('aria-pressed',t.k===S.t);b.innerHTML=svgI(t.i)+'<b>'+t.n+'</b><small>'+t.d+'</small>';b.addEventListener('click',()=>setType(t.k));tEl.appendChild(b)});
 /* services grid mirrors trip types */
@@ -373,6 +403,8 @@ TYPES.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b
 $$('[data-pick]').forEach(b=>b.addEventListener('click',()=>{S.manual=true;S.v=b.dataset.pick;if(S.v==='suv'&&S.pax>6)S.pax=6;render(true);$('#trip').scrollIntoView({behavior:RM?'auto':'smooth'})}));
 function T(){return TYPES.find(t=>t.k===S.t)}
 function setType(k){S.t=k;const t=T();if(!t.dests.includes(S.d))S.d=t.def;render(true)}
+/* pickup towns */
+{const sel=$('#from');sel.innerHTML=TOWNS.map(t=>'<option>'+t[0]+'</option>').join('');sel.addEventListener('change',()=>{const t=TOWNS.find(x=>x[0]===sel.value);HOME.n=t[0];HOME.lat=t[1];HOME.lon=t[2];S.from=t[0];placeHome();render(true)})}
 /* destinations */
 function renderDests(){const t=T(),el=$('#dests');$('#destL').textContent=t.dl;el.innerHTML='';t.dests.forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=P[k].n;b.setAttribute('aria-pressed',k===S.d);b.addEventListener('click',()=>{S.d=k;render(true)});el.appendChild(b)})}
 /* steppers */
@@ -386,24 +418,25 @@ const SV=$('#msvg'),X=lon=>(lon+77)*176+10,Y=lat=>(41.05-lat)*176+20;
  /* a loose, stylised shoreline and the Delaware, for orientation only */
  const sh=[[-73.7,40.58],[-73.95,40.56],[-74.05,40.47],[-74.0,40.2],[-74.05,39.95],[-74.12,39.75],[-74.3,39.5],[-74.48,39.32],[-74.67,39.13],[-74.9,38.95],[-74.96,38.93]].map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' L');
  const dr=[[-74.75,40.35],[-74.86,40.15],[-75.05,40.0],[-75.14,39.95],[-75.2,39.88],[-75.35,39.83],[-75.5,39.73],[-75.56,39.6],[-75.45,39.4],[-75.2,39.2],[-75.05,39.05],[-74.96,38.93]].map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' L');
- let b='<path class="coast" d="M'+sh+'"/><path class="coast" d="M'+dr+'" style="stroke-dasharray:2 4"/>';
+ let b=[[-75.16,39.95,46],[-73.98,40.75,60],[-74.43,39.36,30],[-76.61,39.29,34],[-75.55,39.74,22]].map(c=>'<circle class="glow" cx="'+X(c[0])+'" cy="'+Y(c[1])+'" r="'+c[2]+'"/>').join('')+'<path class="coast" d="M'+sh+'"/><path class="coast" d="M'+dr+'" style="stroke-dasharray:2 4"/>';
  [['Philadelphia',-75.16,40.06],['New York',-73.95,40.9],['Atlantic City',-74.43,39.24]].forEach(c=>{b+='<text class="clab" x="'+(X(c[1]))+'" y="'+(Y(c[2]))+'" text-anchor="middle">'+c[0]+'</text>'});$('#mbase').innerHTML=b}
-$('#mhome').setAttribute('transform','translate('+X(HOME.lon)+','+Y(HOME.lat)+')');
+function placeHome(){$('#mhome').setAttribute('transform','translate('+X(HOME.lon)+','+Y(HOME.lat)+')');const tx=$('#mhome text');if(tx)tx.textContent=HOME.n.replace(', DE','').toUpperCase();$('#mFrom').textContent='From '+HOME.n}
+placeHome();
 let rAnim=0;
 function drawRoute(animate){const t=T();const g=$('#mdests');g.innerHTML='';
  t.dests.forEach(k=>{const p=P[k];const on=k===S.d;const x=X(p.lon),y=Y(p.lat);const o=LBL[k]||[8,3,'start'];g.insertAdjacentHTML('beforeend','<g class="dest'+(on?' on':'')+'"><circle cx="'+x+'" cy="'+y+'" r="'+(on?5:3.6)+'"/><text x="'+(x+o[0])+'" y="'+(y+o[1])+'" text-anchor="'+o[2]+'">'+p.s+'</text></g>')});
  const d=P[S.d],x0=X(HOME.lon),y0=Y(HOME.lat),x1=X(d.lon),y1=Y(d.lat),mx=(x0+x1)/2,my=(y0+y1)/2,dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,bend=Math.min(60,L*.22);
  const cx=mx-dy/L*bend,cy=my+dx/L*bend,path='M'+x0.toFixed(1)+','+y0.toFixed(1)+' Q'+cx.toFixed(1)+','+cy.toFixed(1)+' '+x1.toFixed(1)+','+y1.toFixed(1);
  const r=$('#route'),gl=$('#rglow'),car=$('#mcar');r.setAttribute('d',path);gl.setAttribute('d',path);const len=r.getTotalLength();
- cancelAnimationFrame(rAnim);if(!animate||RM){r.style.strokeDasharray='none';gl.style.strokeDasharray='none';const e=r.getPointAtLength(len);car.setAttribute('transform','translate('+e.x+','+e.y+')');car.setAttribute('opacity',1);return}
+ cancelAnimationFrame(rAnim);if(!animate||RM){r.style.strokeDasharray='none';gl.style.strokeDasharray='none';const e=r.getPointAtLength(len),e0=r.getPointAtLength(Math.max(0,len-2));car.setAttribute('transform','translate('+e.x+','+e.y+')');$('#mcarR').setAttribute('transform','rotate('+(Math.atan2(e.y-e0.y,e.x-e0.x)*57.3)+')');car.setAttribute('opacity',1);return}
  r.style.strokeDasharray=len+' '+len;gl.style.strokeDasharray=len+' '+len;car.setAttribute('opacity',1);const t0=performance.now(),D=Math.min(1700,700+len*4);
- const f=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);const off=len*(1-e);r.style.strokeDashoffset=off;gl.style.strokeDashoffset=off;const p=r.getPointAtLength(len*e);car.setAttribute('transform','translate('+p.x+','+p.y+')');if(k<1)rAnim=requestAnimationFrame(f)};rAnim=requestAnimationFrame(f)}
+ const f=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);const off=len*(1-e);r.style.strokeDashoffset=off;gl.style.strokeDashoffset=off;const p=r.getPointAtLength(len*e),q=r.getPointAtLength(Math.min(len,len*e+2));car.setAttribute('transform','translate('+p.x+','+p.y+')');if(Math.hypot(q.x-p.x,q.y-p.y)>.2)$('#mcarR').setAttribute('transform','rotate('+(Math.atan2(q.y-p.y,q.x-p.x)*57.3)+')');if(k<1)rAnim=requestAnimationFrame(f);else{const rp=$('#ripple');rp.setAttribute('cx',x1);rp.setAttribute('cy',y1);rp.classList.remove('go');void rp.getBBox();rp.classList.add('go')}};rAnim=requestAnimationFrame(f)}
 /* price */
 let shown=0,pRaf=0;
 function tween(to){const from=shown,t0=performance.now(),D=RM?0:650,el=$('#qP');cancelAnimationFrame(pRaf);
  const f=now=>{const k=D?Math.min(1,(now-t0)/D):1,e=1-Math.pow(1-k,4);shown=from+(to-from)*e;el.textContent=usd(shown);$('#mP').textContent=usd(shown);if(k<1)pRaf=requestAnimationFrame(f);else{el.classList.remove('gl');void el.offsetWidth;el.classList.add('gl')}};pRaf=requestAnimationFrame(f)}
 function fmtMin(m){const h=Math.floor(m/60),mm=m%60;return h?(h+' h'+(mm?' '+mm+' min':'')):(mm+' min')}
-function render(moved){const t=T(),d=P[S.d];
+function render(moved){const t=T(),d=P[S.d],L=leg(d);
  $$('#types button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.t));
  renderDests();
  const hr=t.mode==='hr';$('#hoursStep').hidden=!hr;
@@ -417,25 +450,39 @@ function render(moved){const t=T(),d=P[S.d];
  $('#oMeetL').hidden=t.k!=='air';if(t.k!=='air')S.meet=false;$('#oMeet').checked=S.meet;
  const lines=[];let total;
  if(hr){total=R.hr*hrs;lines.push([hrs+' hours · '+(S.v==='suv'?'Executive SUV':'Executive Transit'),usd(R.hr)+'/hr'])}
- else{const one=Math.max(R.min,Math.round((R.base+R.mi*d.mi)/5)*5);total=one*(S.ret?2:1);lines.push(['Swedesboro → '+d.s+' · '+(S.v==='suv'?'SUV':'Transit'),usd(one)]);if(S.ret)lines.push(['Return trip',usd(one)])}
+ else{const one=Math.max(R.min,Math.round((R.base+R.mi*L.mi)/5)*5);total=one*(S.ret?2:1);lines.push([HOME.n.replace(', DE','')+' → '+d.s+' · '+(S.v==='suv'?'SUV':'Transit'),usd(one)]);if(S.ret)lines.push(['Return trip',usd(one)])}
  if(S.meet){total+=25;lines.push(['Meet & greet','+$25'])}if(S.seat){total+=15;lines.push(['Child seat','+$15'])}
  $('#qL').innerHTML=lines.map(l=>'<li><span>'+l[0]+'</span><b>'+l[1]+'</b></li>').join('');
  $('#qU').textContent=hr?'for '+hrs+' hours':(S.ret?'round trip':'one way');
  $('#qS').textContent=S.pax+' rider'+(S.pax>1?'s':'')+', '+S.bags+' suitcase'+(S.bags!==1?'s':'')+' · '+(hr?t.n.toLowerCase()+', '+d.n:d.n);
  const perks=['Chauffeur in black','Water on board','Door to door'];if(t.k==='air')perks.unshift('Flight tracked');if(t.k==='cruise')perks.unshift('Luggage handled');if(t.k==='wed')perks.unshift('Red-carpet arrival');if(t.k==='event')perks.unshift('Gate drop-off');
  $('#perks').innerHTML=perks.map(p=>'<span>'+p+'</span>').join('');
- $('#etaT').textContent=fmtMin(d.min);$('#etaD').textContent='about '+d.mi+' miles'+(hr?' · plus your hours':'');
+ $('#etaT').textContent=fmtMin(L.min);$('#etaD').textContent='about '+L.mi+' miles'+(hr?' · plus your hours':'');
+ /* who fits: one dot per seat */
+ const dots=(cap)=>{let s='';for(let i=0;i<cap;i++)s+='<i class="'+(i<S.pax?'f':'')+'"></i>';for(let i=cap;i<S.pax;i++)s+='<i class="x"></i>';return s};$('#seatsSuv').innerHTML=dots(6);$('#seatsVan').innerHTML=dots(12);
+ $('#flightRow').hidden=t.k!=='air';
+ const sum=t.n+' · '+(hr?hrs+' hr · ':'')+HOME.n+' → '+d.n+' · '+S.pax+' rider'+(S.pax>1?'s':'')+', '+S.bags+' bag'+(S.bags!==1?'s':'')+' · '+(S.v==='suv'?'Executive SUV':'Executive Transit')+(S.ret?' · return trip':'')+(S.meet?' · meet & greet':'')+(S.seat?' · child seat':'');
+ S.sum=sum;S.total=total;smsLink();
  $('#mS').textContent=(hr?hrs+' hr ':'')+t.n.toLowerCase()+' · sample';
  tween(total);if(moved!==false)drawRoute(moved);}
 /* booking (demo) */
 {const d=new Date();d.setDate(d.getDate()+3);$('#bDate').value=d.toISOString().slice(0,10)}
-$('#bGo').addEventListener('click',()=>{const n=$('#bName').value.trim()||'there',t=T(),d=P[S.d];$('#doneP').textContent='Thanks, '+n.split(' ')[0]+'. '+t.n+' to '+d.n+' on '+($('#bDate').value||'your date')+' at '+($('#bTime').value||'your time')+', '+$('#qP').textContent+'. On the real site, Dillon texts you to confirm.';$('#quote').classList.add('sent')});
+const niceDate=v=>{if(!v)return'';const d=new Date(v+'T12:00');return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})},niceTime=v=>{if(!v)return'';const [H,M]=v.split(':').map(Number);return((H%12)||12)+':'+String(M).padStart(2,'0')+(H<12?' am':' pm')};
+function smsLink(){const fl=($('#bFlight')||{}).value||'',body='Hi Dillon, I\'d like to book: '+(S.sum||'')+'. '+($('#bDate').value?niceDate($('#bDate').value)+' ':'')+($('#bTime').value?'at '+niceTime($('#bTime').value)+'. ':'')+(fl?'Flight '+fl.toUpperCase()+'. ':'')+'Sample price '+usd(S.total||0)+'.';$('#bSms').href='sms:+18564818020?&body='+encodeURIComponent(body)}
+['#bDate','#bTime','#bFlight'].forEach(s=>$(s).addEventListener('input',smsLink));
+const fe=(id,m)=>{const i=$('#'+id),e=$('#'+id+'-e');i.setAttribute('aria-invalid',m?'true':'false');e.textContent=m;return!m};
+['bName','bPhone'].forEach(id=>$('#'+id).addEventListener('input',()=>fe(id,'')));
+$('#bPhone').addEventListener('blur',e=>{const d=e.target.value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');if(d.length===10)e.target.value='('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6)});
+$('#bGo').addEventListener('click',()=>{const ok1=fe('bName',$('#bName').value.trim().length<2?'Add your name so Dillon knows who to greet.':''),ph=$('#bPhone').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,''),ok2=fe('bPhone',ph.length!==10?'A 10-digit mobile, so Dillon can text to confirm.':'');if(!ok1||!ok2){const bad=$('.contact [aria-invalid=true]');if(bad){bad.focus({preventScroll:true});bad.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}return}
+ const n=$('#bName').value.trim(),t=T(),d=P[S.d];const fl=$('#bFlight').value.trim();$('#doneP').textContent='Thanks, '+n.split(' ')[0]+'. '+t.n+' from '+HOME.n+' to '+d.n+(fl&&t.k==='air'?' (flight '+fl.toUpperCase()+', tracked)':'')+' on '+(niceDate($('#bDate').value)||'your date')+' at '+(niceTime($('#bTime').value)||'your time')+', '+$('#qP').textContent+'. On the real site, Dillon texts you to confirm.';$('#quote').classList.add('sent')});
 $('#bAgain').addEventListener('click',()=>$('#quote').classList.remove('sent'));
 render(true);
 /* reveals */
 if('IntersectionObserver'in window&&!RM){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach(el=>io.observe(el))}else $$('.rv').forEach(el=>el.classList.add('in'));
 /* flight board flips when seen */
 {const st=$('#fStat'),dv=$('#fDrv');if('IntersectionObserver'in window&&!RM){st.textContent='ON TIME';dv.textContent='EN ROUTE';const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(()=>{st.textContent='DELAYED 2H 40M'},900);setTimeout(()=>{dv.textContent='ADJUSTED · ON TIME'},1900)}},{threshold:.6});io.observe($('.board'))}}
+/* gold scroll progress under the nav */
+{const pg=$('.prog');const sp=()=>pg.style.setProperty('--sp',(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)).toFixed(4));addEventListener('scroll',sp,{passive:true});sp()}
 /* mobile bar */
 const mbar=$('#mbar'),trip=$('#trip');addEventListener('scroll',()=>{const r=trip.getBoundingClientRect();mbar.classList.toggle('up',scrollY>innerHeight*.7&&!(r.top<innerHeight&&r.bottom>innerHeight*.4))},{passive:true});
 /* hero flare sits on the visible headlight */
