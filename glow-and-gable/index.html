@@ -560,8 +560,8 @@ html.gg-ig .hero h1{margin-bottom:.32em}
 @media(max-width:700px){html.gg-ig .hero h1{margin-bottom:.42em}}
 .hero h1 em{position:relative}
 .gg-h1s{position:absolute;left:-.02em;right:.1em;bottom:-.3em;height:.3em;overflow:visible;pointer-events:none}
-.gg-h1s path{fill:none;stroke:rgba(178,180,189,.34);stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.65,0,.35,1)}
-.hero.ig-s .gg-h1s path{stroke-dashoffset:0}
+.gg-h1s path{fill:none;stroke:rgba(196,176,150,.38);stroke-width:1.1;vector-effect:non-scaling-stroke;clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.65,0,.35,1)}
+.hero.ig-s .gg-h1s path{clip-path:inset(0 0 0 0)}
 .gg-h1s .bb{opacity:0;transform-box:fill-box;transform-origin:50% 0;transform:scale(.4) translateY(-2px);transition:opacity .35s ease var(--d),transform .5s cubic-bezier(.34,1.56,.64,1) var(--d)}
 .gg-h1s .bb .g{fill:#ffd590;filter:drop-shadow(0 0 2px rgba(255,200,110,.95)) drop-shadow(0 0 6px rgba(255,160,60,.6))}
 .gg-h1s .bb .c{fill:rgba(60,64,80,.9)}
@@ -595,7 +595,7 @@ html.gg-ig .hero h1{margin-bottom:.32em}
 <section class="hero" id="top" aria-labelledby="h1"><div class="wrap">
  <div class="hhead">
   <div class="t">
-   <p class="eyebrow rv">Christmas light installation · Denver metro</p>
+   <p class="eyebrow rv"><span>Christmas light installation <span style="white-space:nowrap">· Denver metro</span></span></p>
    <h1 id="h1" class="rv"><span class="line-r"><span>Light up</span></span><span class="line-r"><span style="--dl:.12s"><em>your house.</em></span></span></h1>
    <p class="hsnd" id="hsnd"><span id="hsndT">Sound on · a little Christmas jazz</span></p>
   </div>
@@ -1021,7 +1021,7 @@ function buildBulbs(){seed=7;const B=[];const bt=S.bulb;let ci=0;
  {const [cx,cy,r]=GEO.wreath;for(let i=0;i<22;i++){const a=i/22*6.283;push('wreath',cx+Math.cos(a)*r,cy+Math.sin(a)*r,'wreath',i/22,i)}}
  BULBS=B;S.dirtyLM=true}
 /* colours: warm 2,700 K, cool 5,000 K, classic multi (red, green, blue, amber, gold) */
-const PAL={warm:[[[255,234,200],[255,156,64]]],cool:[[[240,247,255],[160,196,255]]],chase:[[[255,234,200],[255,156,64]]],
+const PAL={warm:[[[255,234,200],[255,156,64]],[[255,226,182],[255,138,48]],[[255,242,220],[255,174,92]]],cool:[[[240,247,255],[160,196,255]]],chase:[[[255,234,200],[255,156,64]]],
  multi:[[[255,140,120],[255,38,26]],[[170,255,180],[20,215,80]],[[180,195,255],[40,95,255]],[[255,215,150],[255,130,16]],[[255,244,180],[255,205,40]]]};
 function sprite(core,glow,n){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),g=x.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2),cs=a=>'rgba('+core.join(',')+','+a+')',gs=a=>'rgba('+glow.join(',')+','+a+')';
  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.06,cs(1));g.addColorStop(.12,gs(.75));g.addColorStop(.22,gs(.32));g.addColorStop(.42,gs(.1));g.addColorStop(.7,gs(.025));g.addColorStop(1,gs(0));x.fillStyle=g;x.fillRect(0,0,n,n);return c}
@@ -1030,6 +1030,15 @@ function soft(col,n){const c=document.createElement('canvas');c.width=c.height=n
 function bodySprite(col,n){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),g=x.createRadialGradient(n*.42,n*.4,0,n/2,n/2,n/2);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.35,'rgba('+col.join(',')+',.9)');g.addColorStop(.8,'rgba('+col.map(v=>v*.55|0).join(',')+',.85)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,n,n);return c}
 const SPR={},SPILL={},BODY={};
 Object.entries(PAL).forEach(([k,list])=>{SPR[k]=list.map(p=>sprite(p[0],p[1],96));SPILL[k]=list.map(p=>soft(p[1].map(v=>Math.round(v*.5+127)),64));BODY[k]=list.map(p=>bodySprite(k==='multi'?p[1]:[236,228,210],24))});
+function cablePart(x,p,f){if(f<=0)return;let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);let want=L*Math.min(1,f),acc=0;
+ let [sx,sy]=P(p[0][0],p[0][1]);x.moveTo(sx*V.dpr,sy*V.dpr);for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],sl=Math.hypot(b[0]-a[0],b[1]-a[1]);if(acc+sl>=want){const u=(want-acc)/sl,[qx,qy]=P(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u);x.lineTo(qx*V.dpr,qy*V.dpr);return}const [qx,qy]=P(b[0],b[1]);x.lineTo(qx*V.dpr,qy*V.dpr);acc+=sl}}
+function drawCable(x,now,dm){if(dm>.6)return;const pal=S.style,col=pal==='multi'?'255,214,170':pal==='cool'?'200,220,255':'255,176,96';
+ x.save();x.globalCompositeOperation='lighter';x.lineCap='round';x.lineJoin='round';x.lineWidth=Math.max(1,1.1*V.s*V.dpr);
+ for(const k of ['roof','eaves','windows']){const p=(now-S.t[k])/1000,on=S.on[k];let lvl=on?1:1-clamp(p/.28);if(lvl<=0)continue;const sp=(S.sp&&S.sp[k])||1,f=on?clamp(p/(.62*sp)):1;
+  x.strokeStyle='rgba('+col+','+(.16*lvl*(1-dm)).toFixed(3)+')';x.beginPath();
+  if(k==='windows')GEO.windows.forEach(([x0,y0,x1,y1])=>cablePart(x,[[x0,y1],[x0,y0],[x1,y0],[x1,y1],[x0,y1]],f));else GEO[k].forEach(q=>cablePart(x,q,f));x.stroke()}
+ x.restore()}
+const GLINT=soft([255,196,128],24);
 const FLAKE=soft([255,255,255],24);
 
 const stage=$('#stage'),cv=$('#hc'),cx=cv.getContext('2d'),hbase=$('#hbase'),hotsEl=$('#hots');
@@ -1088,7 +1097,7 @@ tDay.addEventListener('click',()=>setDay(1));tDusk.addEventListener('click',()=>
 function buildLM(){const pal=S.style;ZK.forEach(k=>{const c=zoneLM[k],x=c.getContext('2d');x.globalCompositeOperation='source-over';x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='lighter';
   const f=c.width/V.W;for(const b of BULBS){if(b.z!==k)continue;const K=KIND[b.k],sp=SPILL[pal][pal==='multi'?b.c:0],r=K.sr*V.s*f*(b.k==='stake'?1.2:1),[px,py]=P(b.x,b.y+(k==='eaves'||k==='roof'?5:0));
    x.globalAlpha=K.sa*b.a;if(b.k==='stake'){x.drawImage(sp,px*f-r,py*f-r*.55,2*r,1.1*r)}else x.drawImage(sp,px*f-r,py*f-r,2*r,2*r)}x.globalAlpha=1});S.dirtyLM=false;S.dirty=true}
-let lastLv='';
+let lastLv='',LMD=null;
 function zoneLevel(k,now){const p=(now-S.t[k])/1000;return S.on[k]?clamp(reduce?1:p/(.9*((S.sp&&S.sp[k])||1))):1-clamp(reduce?1:p/.3)}
 function dayMix(now){const p=reduce?1:clamp((now-S.dayT)/1100);const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;return S.day?e:1-e}
 function gradeNight(x,dm){const g=(1-dm)*(S.gradeA==null?1:S.gradeA);if(g<=.005)return;const W=x.canvas.width,H=x.canvas.height;x.save();x.globalCompositeOperation='multiply';x.globalAlpha=g;
@@ -1098,9 +1107,9 @@ function gradeNight(x,dm){const g=(1-dm)*(S.gradeA==null?1:S.gradeA);if(g<=.005)
 function drawBase(x,dm){x.globalCompositeOperation='source-over';x.globalAlpha=1;const im=V.img;if(!im)return;
  const dw=IW*V.s*V.dpr,dh=IH*V.s*V.dpr;x.drawImage(im,V.ox*V.dpr,V.oy*V.dpr,dw,dh);if(dm>0&&V.day){x.globalAlpha=dm;x.drawImage(V.day,V.ox*V.dpr,V.oy*V.dpr,dw,dh);x.globalAlpha=1}gradeNight(x,dm)}
 function rebuildCache(now,dm){const lv=ZK.map(k=>zoneLevel(k,now).toFixed(3)).join()+'|'+dm.toFixed(3)+'|'+(S.gradeA==null?1:S.gradeA).toFixed(3);if(!S.dirty&&lv===lastLv)return;lastLv=lv;S.dirty=false;
- drawBase(cc,dm);const any=ZK.some(k=>zoneLevel(k,now)>0),sk=1-dm*.85;if(!any||sk<=0)return;
+ drawBase(cc,dm);const any=ZK.some(k=>zoneLevel(k,now)>0),sk=1-dm*.85;if(!any||sk<=0){LMD=null;return}
  lc.globalCompositeOperation='source-over';lc.fillStyle='#000';lc.fillRect(0,0,lm.width,lm.height);lc.globalCompositeOperation='lighter';
- ZK.forEach(k=>{const l=zoneLevel(k,now);if(l<=0)return;lc.globalAlpha=l;lc.drawImage(zoneLM[k],0,0)});lc.globalAlpha=1;
+ ZK.forEach(k=>{const l=zoneLevel(k,now);if(l<=0)return;lc.globalAlpha=l;lc.drawImage(zoneLM[k],0,0)});lc.globalAlpha=1;try{LMD=lc.getImageData(0,0,lm.width,lm.height)}catch(e){LMD=null}
  /* the photo, lit by the light map: base x light, added back. Then a little of the light itself, scattered by the fog */
  tc.globalCompositeOperation='source-over';tc.globalAlpha=1;tc.drawImage(cache,0,0);tc.globalCompositeOperation='multiply';tc.imageSmoothingEnabled=true;tc.drawImage(lm,0,0,tmp.width,tmp.height);tc.globalCompositeOperation='source-over';
  cc.globalCompositeOperation='lighter';cc.globalAlpha=sk;cc.drawImage(tmp,0,0);cc.globalAlpha=sk*.8;cc.drawImage(tmp,0,0);cc.globalAlpha=sk*.34;cc.drawImage(lm,0,0,cache.width,cache.height);cc.globalAlpha=1;cc.globalCompositeOperation='source-over'}
@@ -1112,7 +1121,7 @@ function draw(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;const dpr=V
  cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.drawImage(cache,0,0);
  const t=now/1000,pal=S.style,chase=pal==='chase',spr=SPR[pal],bod=BODY[pal],dimDay=1-.8*dm;
  cx.globalCompositeOperation='lighter';
- const bx=BLc;bx.globalCompositeOperation='source-over';bx.globalAlpha=1;bx.clearRect(0,0,BL.width,BL.height);bx.globalCompositeOperation='lighter';let nB=0;
+ const bx=BLc;bx.globalCompositeOperation='source-over';bx.globalAlpha=1;bx.clearRect(0,0,BL.width,BL.height);bx.globalCompositeOperation='lighter';let nB=0;drawCable(bx,now,dm);
  let animating=false;
  for(const b of BULBS){const k=b.z,on=S.on[k];const p=(now-S.t[k])/1000;let v;
   let pop=0;if(on){const sp=(S.sp&&S.sp[k])||1;v=reduce?1:clamp((p-b.s*.62*sp)/.12);if(v<1&&v>0){v*=.55+.45*(Math.sin(now*.09+b.ph*9)>0?1:.3);animating=true}else if(v===0)animating=true;if(!reduce){const ig=p-b.s*.62*sp-.12;if(ig>0&&ig<.9){pop=Math.exp(-ig*6)*(sp>1?1:.55);animating=true}}}
@@ -1120,7 +1129,7 @@ function draw(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;const dpr=V
   if(v<=0)continue;
   let tw;if(reduce)tw=1;else if(chase){const w=.5+.5*Math.cos(6.283*(b.ln*.11-t*.55));tw=(b.k==='tree'||b.k==='net')?.35+.65*(.5+.5*Math.sin(t*2.6+b.ph*5)):.18+.82*w*w}else tw=.9+.1*Math.sin(t*1.4+b.ph)+(b.r>.985?.25*Math.max(0,Math.sin(t*2.2+b.ph)):0);
   const K=KIND[b.k],a=v*tw*b.a*dimDay*(1+.6*pop),R=Math.max(K.r*V.s*dpr,2.6*dpr)*(.85+.15*tw)*(1+.8*pop),[px,py]=P(b.x,b.y);
-  bx.globalAlpha=clamp(a);bx.drawImage(spr[pal==='multi'?b.c:0],px*dpr-R,py*dpr-R,2*R,2*R);nB++}
+  bx.globalAlpha=clamp(a);bx.drawImage(spr[b.c%spr.length],px*dpr-R,py*dpr-R,2*R,2*R);nB++}
  /* bulbs onto the photo, then bloom at two scales: a tight halo and a wide haze in the fog */
  if(nB){cx.globalCompositeOperation='lighter';cx.globalAlpha=1;cx.drawImage(BL,0,0);
   BM1c.globalCompositeOperation='copy';BM1c.drawImage(BL,0,0,BM1.width,BM1.height);BM2c.globalCompositeOperation='copy';BM2c.drawImage(BM1,0,0,BM2.width,BM2.height);
@@ -1130,7 +1139,8 @@ function draw(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;const dpr=V
  /* snow */
  cx.globalCompositeOperation='source-over';const W=cv.width,H=cv.height;
  for(const f of FL){if(!reduce){f.y+=dt*(.035+.05*f.z);f.x+=dt*(.006*Math.sin(t*.5+f.ph)+.004);if(f.y>1.02){f.y=-.02;f.x=Math.random()}if(f.x>1.02)f.x=-.02}
-  const r=(1+f.z*2.2)*dpr*(V.W<700?.8:1);cx.globalAlpha=(.22+.5*f.z)*(1-dm*.4);cx.drawImage(FLAKE,f.x*W-r,f.y*H-r,2*r,2*r)}
+  const r=(1+f.z*2.2)*dpr*(V.W<700?.8:1);cx.globalAlpha=(.22+.5*f.z)*(1-dm*.4);cx.drawImage(FLAKE,f.x*W-r,f.y*H-r,2*r,2*r);
+  if(LMD&&dm<.5){const ix=(f.x*LMD.width)|0,iy=(f.y*LMD.height)|0;if(ix>=0&&iy>=0&&ix<LMD.width&&iy<LMD.height){const q=LMD.data[(iy*LMD.width+ix)*4]/255;if(q>.03){cx.globalCompositeOperation='lighter';cx.globalAlpha=Math.min(1,q*3.2)*(.35+.65*f.z)*(1-dm*2);cx.drawImage(GLINT,f.x*W-r*1.8,f.y*H-r*1.8,r*3.6,r*3.6);cx.globalCompositeOperation='source-over'}}}}
  cx.globalAlpha=1;
  if(Math.abs(dm-(S.day?1:0))>.001)animating=true;
  need=animating}
