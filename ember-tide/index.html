@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Ember Tide Saunas · Mobile Wood-Fired Sauna Rental, Vancouver</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/svg+xml" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%2313110f'/%3E%3Cpath d='M32 10c3 9 13 14 13 27a13 13 0 0 1-26 0c0-7 4-11 6-15 1 5 3 7 5 8-1-8 0-14 2-20z' fill='%23ef6a2e'/%3E%3Cpath d='M32 34c2 4 6 6 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z' fill='%23ffc27a'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="description" content="Ember Tide Saunas tows wood-fired barrel and panorama saunas, plus cold-plunge tubs, to your home, cottage, beach or event across Metro Vancouver and the North Shore. Delivered, lit and picked up. Weekend rentals from $495 CAD.">
+<meta name="theme-color" content="#13110f">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ember Tide Saunas · Wood-fired sauna rental, Vancouver">
+<meta property="og:description" content="A wood-fired sauna and a cold plunge, delivered and lit wherever the cold is. Metro Vancouver and the North Shore. Weekends from $495.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Looking out of a dark wooden sauna at grey dunes and the sea, beside the words: Wood-fired heat, wherever the cold is. Ember Tide Saunas, Vancouver.">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ember Tide Saunas · Vancouver">
+<meta name="twitter:description" content="Wood-fired saunas and cold plunges, delivered and lit. Weekends from $495.">
+<meta name="twitter:image" content="assets/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" imagesrcset="assets/hero-poster-m.webp 640w, assets/hero-poster.webp 1200w" imagesizes="(max-width: 1020px) 100vw, 56vw" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap">
+</head>
+<body>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness"],"name":"Ember Tide Saunas","description":"Mobile wood-fired sauna and cold-plunge rentals in Metro Vancouver: weekend rentals, multi-day bundles, events, corporate wellness days and guided contrast sessions. Demo concept site for a fictional business.","founder":[{"@type":"Person","name":"Freya Lindqvist"},{"@type":"Person","name":"Jordan Chen"}],"address":{"@type":"PostalAddress","addressLocality":"Vancouver","addressRegion":"BC","addressCountry":"CA"},"areaServed":["Vancouver","Burnaby","North Vancouver","West Vancouver","Richmond","Delta","New Westminster","Coquitlam","Port Moody","Surrey","Langley","White Rock","Squamish (by request)","Whistler (by request)"],"priceRange":"CAD 295–1200+","currenciesAccepted":"CAD","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"20:00"}],"makesOffer":[{"@type":"Offer","name":"Weekend Barrel","price":"495","priceCurrency":"CAD"},{"@type":"Offer","name":"Weekend Barrel + Plunge","price":"695","priceCurrency":"CAD"},{"@type":"Offer","name":"Panorama Event Day","price":"1200","priceCurrency":"CAD"}]}</script>
+<style>
+/* metric-matched fallbacks so the web fonts swap in without moving the layout */
+@font-face{font-family:"FG fb";src:local("Arial"),local("Helvetica"),local("Liberation Sans"),local("Arimo");size-adjust:98%;ascent-override:96%;descent-override:26%;line-gap-override:0%}
+@font-face{font-family:"IS fb";src:local("Georgia"),local("Times New Roman"),local("Liberation Serif"),local("Tinos");size-adjust:92%;ascent-override:94%;descent-override:26%;line-gap-override:0%}
+/* Concept: hot and cold, side by side. Charred cedar and steam-white type for the heat; sea-mist grey and glacial blue
+   for the practical, cold half of the page. One ember for the action, one glacier for the cold. Familjen Grotesk (a Swedish
+   grotesk) does the work; Instrument Serif italic is the breath between words. */
+:root{color-scheme:dark;
+--char:#13110f;--char2:#1b1815;--char3:#0c0b0a;--cedar:#2a211b;--steam:#f3efe8;--smut:#b9b3ab;--sline:rgba(243,239,232,.14);--sline2:rgba(243,239,232,.28);
+--ember:#ef6a2e;--ember-h:#ff7d42;--ember-l:#ffb37a;--ember-d:#b4471a;--glow:#ffc27a;
+--glacier:#8cc6dc;--glacier-l:#c4e4ef;--glacier-d:#285f75;--sea:#0b1316;--sea2:#122027;
+--mist:#e2e7e6;--mist2:#d4dcdc;--paper:#f4f6f4;--ink:#141a1c;--ink2:#36413f;--mut:#55605f;--line:rgba(20,26,28,.14);--line2:rgba(20,26,28,.3);--err:#b3361b;--ok:#2d6b52;
+--char-rgb:19,17,15;--steam-rgb:243,239,232;--ember-rgb:239,106,46;--glacier-rgb:140,198,220;--mist-rgb:226,231,230;--ink-rgb:20,26,28;--sea-rgb:11,19,22;
+--d:"Familjen Grotesk","FG fb",system-ui,-apple-system,"Segoe UI",sans-serif;--s:"Instrument Serif","IS fb",Georgia,serif;
+--pad:clamp(84px,11vw,170px);--ease:cubic-bezier(.22,1,.36,1);--soft:cubic-bezier(.45,0,.2,1);--snap:cubic-bezier(.2,1.3,.4,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+p,li,dd,figcaption,.lead,summary{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+.num,.price,.tmr,.sum,.cal,.review dd,.mbar b,.trust b,.cnt b,.rd b,.tv,.tot,.stp output,.chip small,.zl small{font-variant-numeric:tabular-nums lining-nums}
+html{scroll-behavior:smooth;background:var(--char)}
+@media(pointer:fine){html{scrollbar-width:thin;scrollbar-color:rgba(243,239,232,.3) var(--char)}}
+body{background:var(--char);color:var(--steam);font:400 17px/1.6 var(--d);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:var(--ember);color:var(--char)}
+a{color:inherit}img,canvas,video,svg{display:block}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--ember-l);outline-offset:3px;border-radius:4px}
+.lt :focus-visible{outline-color:var(--ember-d)}
+h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:none}
+.skip{position:fixed;left:max(16px,env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:100;background:var(--steam);color:var(--char);padding:14px 20px;border-radius:999px;font:600 12px/1 var(--d);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transform:translateY(-180%);transition:transform .5s var(--ease)}
+.skip:focus{transform:none}
+.wrap{max-width:1440px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media(min-width:700px){.wrap{padding-left:max(44px,env(safe-area-inset-left,0px));padding-right:max(44px,env(safe-area-inset-right,0px))}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* light ("cold") sections */
+.lt{background:var(--mist);color:var(--ink);color-scheme:light}
+.lt ::selection{background:var(--ink);color:var(--mist)}
+/* ---------- type ---------- */
+.eyebrow{font:600 11.5px/1.35 var(--d);letter-spacing:.24em;text-transform:uppercase;color:var(--smut);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--glow),var(--ember) 60%);box-shadow:0 0 12px rgba(var(--ember-rgb),.7)}
+.eyebrow.c::before{background:radial-gradient(circle at 35% 35%,#fff,var(--glacier) 60%);box-shadow:0 0 12px rgba(var(--glacier-rgb),.7)}
+.lt .eyebrow{color:var(--mut)}.lt .eyebrow::before{box-shadow:none}.lt .eyebrow.c::before{background:var(--glacier-d)}
+h1,h2,h3{font-family:var(--d);font-weight:600;line-height:.95;letter-spacing:-.035em}
+h1 em,h2 em,h3 em{font-family:var(--s);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--ember);padding-right:.04em}
+h2 em.c,h1 em.c{color:var(--glacier)}
+.lt h2 em,.lt h3 em{color:var(--ember-d)}.lt h2 em.c{color:var(--glacier-d)}
+h2{font-size:clamp(2.6rem,6vw,5.8rem)}
+.lead{font-size:clamp(1.04rem,1.2vw,1.17rem);color:var(--smut);max-width:34em}
+.lt .lead{color:var(--ink2)}
+.sample{display:inline-block;font:600 10px/1 var(--d);letter-spacing:.12em;text-transform:uppercase;color:var(--smut);border:1px solid var(--sline2);border-radius:99px;padding:4px 8px 3px;vertical-align:middle;white-space:nowrap}
+.lt .sample{color:var(--mut);border-color:var(--line2)}
+.cap{font-size:12.5px;letter-spacing:.02em;color:var(--smut)}.lt .cap{color:var(--mut)}
+/* ---------- buttons ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 26px;border:1.5px solid var(--sline2);border-radius:999px;background:transparent;font:600 15px/1 var(--d);letter-spacing:.01em;text-decoration:none;cursor:pointer;white-space:nowrap;translate:var(--mx,0px) var(--my,0px);transition:background .45s var(--soft),color .45s,border-color .45s,transform .6s var(--ease),box-shadow .6s var(--ease),translate .6s var(--ease)}
+.btn i{font-style:normal;transition:transform .6s var(--ease)}.btn:hover i{transform:translateX(4px)}
+.btn:hover{border-color:var(--steam);transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.97);transition-duration:.12s}
+.btn.hot{background:var(--ember);border-color:var(--ember);color:var(--char);box-shadow:0 14px 34px -16px rgba(var(--ember-rgb),.9),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.hot:hover{background:var(--ember-h);border-color:var(--ember-h);box-shadow:0 20px 44px -14px rgba(var(--ember-rgb),1),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--paper)}.btn.ink:hover{background:#000;border-color:#000}
+.lt .btn:not(.hot):not(.ink){border-color:var(--line2)}.lt .btn:not(.hot):not(.ink):hover{border-color:var(--ink)}
+.btn:disabled{opacity:.42;cursor:default;transform:none}
+.tbtn{background:none;border:0;padding:10px 2px;min-height:44px;font:600 14px/1 var(--d);color:inherit;text-decoration:underline;text-decoration-color:var(--sline2);text-underline-offset:5px;cursor:pointer;transition:text-decoration-color .3s}.tbtn:hover{text-decoration-color:var(--ember)}
+.lt .tbtn{text-decoration-color:var(--line2)}
+/* reveals: start visible; only elements below the fold are hidden, by script */
+.rv{transition:opacity 1.1s var(--ease),transform 1.3s var(--ease);transition-delay:var(--dl,0s)}.rv.pre{opacity:0;transform:translateY(24px)}
+.line-r{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}.line-r>span{display:block;transition:transform 1.3s var(--ease);transition-delay:var(--dl,0s)}
+.pre .line-r>span{transform:translateY(110%)}
+/* ---------- nav ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--char)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;color:var(--steam);background:rgba(var(--char-rgb),.82);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid var(--sline);transition:background .5s,color .5s,border-color .5s,transform .6s var(--ease)}
+.nav.top{background:rgba(var(--char-rgb),0);border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav.lite{background:rgba(var(--mist-rgb),.86);color:var(--ink);border-color:var(--line)}
+@media(max-width:1020px){.nav.hid:not(:focus-within){transform:translateY(calc(-100% - 2px))}}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:18px}
+.nav .rp{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:linear-gradient(90deg,var(--glacier),var(--ember));transform-origin:0 50%;transform:scaleX(var(--sp,0));pointer-events:none}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font:700 21px/1 var(--d);letter-spacing:-.03em;white-space:nowrap}
+.logo em{font:italic 400 23px/1 var(--s);letter-spacing:0;color:var(--ember);margin-left:-3px}.nav.lite .logo em{color:var(--ember-d)}
+.logo svg{width:28px;height:28px;flex:none;overflow:visible}
+.logo .fl{transform-origin:14px 24px;transition:transform 1s var(--ease)}.logo:hover .fl{transform:scale(1.08) rotate(-3deg)}
+.nav ul{display:flex;gap:26px;list-style:none;font:500 14px/1 var(--d)}
+.nav ul a{position:relative;display:inline-block;padding:9px 0;text-decoration:none;opacity:.76;transition:opacity .3s;white-space:nowrap}.nav ul a:hover,.nav ul a[aria-current]{opacity:1}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--ember);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
+.nav ul a:hover::after,.nav ul a[aria-current]::after{transform:scaleX(1)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:14px}
+.nav.lite .btn:not(.hot){border-color:var(--line2)}
+.nr{display:flex;align-items:center;gap:10px;position:relative}
+.snd{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1.5px solid var(--sline2);border-radius:999px;background:transparent;color:inherit;font:600 12px/1 var(--d);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:border-color .4s}
+.snd:hover{border-color:currentColor}.snd:active{transform:scale(.95)}.nav.lite .snd{border-color:var(--line2)}
+.snd-wait .snd{animation:sw 2.6s var(--soft) infinite}@keyframes sw{0%{box-shadow:0 0 0 0 rgba(var(--ember-rgb),.5)}70%,100%{box-shadow:0 0 0 11px rgba(var(--ember-rgb),0)}}
+.snd .eq{display:flex;align-items:flex-end;gap:2px;width:15px;height:13px;transform:scaleY(calc(.8 + var(--lv,0)*.4));transform-origin:50% 100%}
+.snd .eq i{flex:1;height:100%;background:currentColor;border-radius:1px;transform-origin:50% 100%;transform:scaleY(.18);transition:transform .6s}
+.snd[aria-pressed=true]{border-color:rgba(var(--ember-rgb),.65)}.snd[aria-pressed=true] .eq i{background:var(--ember);animation:eq 1.6s ease-in-out infinite alternate}
+.nav.lite .snd[aria-pressed=true] .eq i{background:var(--ember-d)}
+.snd .eq i:nth-child(2){animation-duration:1.1s!important;animation-delay:-.4s!important}.snd .eq i:nth-child(3){animation-duration:1.9s!important;animation-delay:-.9s!important}.snd .eq i:nth-child(4){animation-duration:1.35s!important;animation-delay:-.6s!important}
+@keyframes eq{0%{transform:scaleY(.22)}100%{transform:scaleY(.95)}}
+.sndhint{position:absolute;right:0;top:calc(100% + 14px);margin:0;padding:9px 14px 9px 12px;border-radius:8px;background:var(--steam);color:var(--char);font:500 12.5px/1 var(--d);white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(-6px);transition:opacity .6s var(--soft),transform .8s var(--ease);display:flex;align-items:center;gap:8px;box-shadow:0 12px 30px -14px rgba(0,0,0,.6)}
+.sndhint::before{content:"";position:absolute;left:30px;top:-5px;width:10px;height:10px;background:inherit;transform:rotate(45deg);border-radius:2px 0 0 0}
+.sndhint::after{content:"";order:-1;width:6px;height:6px;border-radius:50%;background:var(--ember)}
+.snd-wait.hint-on .sndhint{opacity:1;transform:none}
+.hsnd{display:none}
+@media(max-width:1180px){.nav ul{gap:18px;font-size:13.5px}.snd{width:44px;padding:0;justify-content:center}.snd .sl{display:none}}
+@media(max-width:1020px){.nav ul{display:none}.nav .wrap{height:62px}.logo{font-size:19px}.logo em{font-size:21px}.nav .btn{padding:0 14px;font-size:13.5px}.sndhint{display:none}
+ .hsnd{display:flex;align-items:center;gap:10px;margin:14px 0 0;font:600 11px/1.3 var(--d);letter-spacing:.18em;text-transform:uppercase;color:var(--smut)}
+ .hsnd::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ember);flex:none;transition:background .5s}
+ .snd-wait .hsnd::before{animation:bdot 2.6s var(--soft) infinite}.hsnd.off::before{background:var(--sline2)}}
+@keyframes bdot{0%,100%{transform:scale(.7)}40%{transform:scale(1.3)}}
+@media(max-width:400px){.nav .nx{display:none}.logo{font-size:18px}.logo svg{width:24px;height:24px}.nav .wrap{gap:8px}}
+/* ---------- hero ---------- */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(80% 70% at 78% 40%,#231a14 0%,var(--char) 62%)}
+.hero .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;min-height:min(calc(100vh - 73px),920px);padding-block:28px 64px}
+.hero .txt{grid-column:1/7;grid-row:1;position:relative;z-index:3}
+.hero h1{font-size:clamp(3rem,6.3vw,6.6rem);margin:24px 0 28px;letter-spacing:-.045em;line-height:.93}
+.hero h1 em{display:inline-block;font-size:1.06em;line-height:.8}
+.hero .lead{max-width:30em}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;align-items:center}
+.trust{display:flex;gap:clamp(18px,2.4vw,40px);margin-top:42px;padding-top:20px;border-top:1px solid var(--sline);font-size:13.5px;color:var(--smut);flex-wrap:wrap}
+.trust b{display:block;font:600 26px/1.05 var(--d);letter-spacing:-.02em;color:var(--steam);margin-bottom:4px}
+.hstage{grid-column:7/13;grid-row:1;position:relative;z-index:1;margin:24px 0 0 clamp(0px,1vw,20px)}
+.frame{position:relative;border-radius:22px 22px 22px 22px;overflow:hidden;aspect-ratio:5/4;background:#4f4d47;box-shadow:0 60px 90px -50px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06);transform-origin:50% 30%;will-change:transform;isolation:isolate}
+.frame .hv{position:absolute;inset:0;will-change:transform}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame video{opacity:0;transition:opacity 1.2s var(--soft)}.frame video.on{opacity:1}
+.frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at var(--lx,30%) 92%,rgba(255,160,80,.22),rgba(255,160,80,0) 70%),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.28))}
+.tchip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 12px;border-radius:999px;background:rgba(19,17,15,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);font:500 12.5px/1 var(--d);color:var(--steam);white-space:nowrap}
+.tchip b{font:600 15px/1 var(--d);letter-spacing:-.01em}
+.tchip i{width:8px;height:8px;border-radius:50%;flex:none}
+.tchip.h{left:18px;bottom:18px}.tchip.h i{background:var(--ember);box-shadow:0 0 10px var(--ember)}
+.tchip.c{right:18px;top:18px}.tchip.c i{background:var(--glacier);box-shadow:0 0 10px var(--glacier)}
+.plaque{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:12.5px;color:var(--smut)}.plaque b{color:var(--steam);font-weight:600}
+@media(max-width:1020px){.hero .wrap{display:flex;flex-direction:column;min-height:0;padding-block:14px 56px}.hero .txt{display:contents}.hstage{align-self:stretch;width:100%}.hero .eyebrow{order:1}.hero h1{order:2}.hstage{order:3}.hero .lead{order:4;margin-top:22px}.hsnd{order:5}.hero .row{order:6}.trust{order:7}.hero h1{margin:16px 0 18px;font-size:clamp(2.7rem,11.4vw,4.4rem)}
+ .hstage{margin:20px 0 0}.frame{border-radius:16px}.hero .row{margin-top:24px}.trust{margin-top:30px}.hero .lead{font-size:1.02rem}}
+@media(max-width:560px){.trust{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:12px}.trust b{font-size:20px}.tchip{font-size:11px;padding:8px 11px 8px 10px}.tchip b{font-size:13px}.tchip.h{left:10px;bottom:10px}.tchip.c{right:10px;top:10px}.plaque{flex-direction:column;gap:2px}
+ .hero .row .btn{flex:1 1 auto;padding:0 18px}}
+/* ---------- film: STEAM ---------- */
+.film{position:relative;height:300vh;background:var(--char)}
+.film .fs{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--char)}
+.film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .knock{position:absolute;inset:0;background:var(--char);mix-blend-mode:darken;display:grid;place-items:center}
+.film .knock span{font:700 min(30vw,62vh)/.8 var(--d);letter-spacing:-.06em;color:#fff;white-space:nowrap;transform-origin:50% 50%;will-change:transform;padding:.12em .04em 0}
+.film .ftop{position:absolute;left:0;right:0;top:calc(72px + 6vh);text-align:center;z-index:2;font:600 11px/1.4 var(--d);letter-spacing:.3em;text-transform:uppercase;color:var(--smut)}
+.film .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--char-rgb),0) 25%,rgba(var(--char-rgb),.86));opacity:0}
+.film .fcap{position:absolute;left:0;right:0;bottom:9vh;opacity:0;transform:translateY(30px);transition:opacity 1.1s,transform 1.4s var(--ease)}
+.film .fcap.on{opacity:1;transform:none}
+.film .fcap h2{font-size:clamp(2.6rem,6vw,5.8rem);max-width:11em}
+.film .fcap p{max-width:32em;margin-top:18px;font-size:18px;color:rgba(var(--steam-rgb),.9)}
+.film .fcap small{display:block;margin-top:14px;font-size:12px;letter-spacing:.04em;color:rgba(var(--steam-rgb),.68)}
+.film .hint{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font:600 11px var(--d);letter-spacing:.28em;text-transform:uppercase;color:var(--smut)}
+@media(max-width:700px){.film .knock span{font-size:31vw}.film .ftop{top:calc(62px + 9vh)}.film .fcap p{font-size:16px}}
+/* ---------- signature: hot / cold ---------- */
+.hc{position:relative;padding:var(--pad) 0;background:linear-gradient(180deg,var(--char) 0%,#16120f 50%,var(--char) 100%)}
+.hcg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.hcg .l{grid-column:1/6;position:sticky;top:110px}
+.hcg .l h2{margin:18px 0 24px}
+.hcg .r{grid-column:6/13}
+.rd{display:flex;align-items:flex-end;gap:18px;margin:34px 0 10px}
+.rd b{font:600 clamp(4.4rem,8vw,7.4rem)/.82 var(--d);letter-spacing:-.06em;color:var(--tc,var(--steam));transition:color .4s}
+.rd b sup{font-size:.36em;vertical-align:top;position:relative;top:.16em;margin-left:.04em;letter-spacing:0}
+.rd span{padding-bottom:6px;font:500 14px/1.35 var(--d);color:var(--smut)}.rd span strong{display:block;color:var(--steam);font-size:17px;font-weight:600}
+.hcact{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hcact .btn{min-height:48px;padding:0 20px;font-size:14px}
+.thow{margin-top:22px;}@media(pointer:coarse){.thow{display:none}}.thow{font-size:13.5px;color:var(--smut)}
+kbd{font:600 11.5px/1 var(--d);padding:3px 6px 2px;border:1px solid var(--sline2);border-radius:5px;background:rgba(255,255,255,.04)}
+.lt kbd{border-color:var(--line2);background:#fff}
+.stage{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#7a6a58;box-shadow:0 60px 90px -60px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.06);touch-action:pan-y;user-select:none;-webkit-user-select:none;width:min(100%,calc((100vh - 150px)*.8));margin-left:auto}
+.stage img.fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .2s linear}
+.stage img.fb.c{opacity:var(--co,0)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s var(--soft)}
+.stage.gl canvas{opacity:1}
+.stage video{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
+.stage .lab{position:absolute;left:20px;top:18px;z-index:3;display:flex;gap:8px}
+.stage .lab span{font:600 11px/1 var(--d);letter-spacing:.18em;text-transform:uppercase;padding:8px 11px 7px;border-radius:99px;background:rgba(19,17,15,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--steam);opacity:.45;transition:opacity .5s,background .5s}
+.stage .lab span.on{opacity:1;background:rgba(19,17,15,.72)}
+/* the thermometer */
+.thermo{position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:4;width:64px;height:min(78%,520px);display:flex;justify-content:center;touch-action:none;cursor:ns-resize}
+.thermo .tube{position:relative;width:16px;height:100%;border-radius:99px;background:rgba(19,17,15,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.thermo .fill{position:absolute;left:4px;right:4px;bottom:4px;border-radius:99px;height:calc((100% - 8px) * var(--t,.7));background:linear-gradient(0deg,var(--glacier) 0%,#c9d8d6 38%,var(--glow) 60%,var(--ember) 100%);background-size:100% calc(100% / max(var(--t,.7),.05));background-position:bottom}
+.thermo .bulb{position:absolute;left:50%;bottom:-20px;width:34px;height:34px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 38% 35%,rgba(255,255,255,.65),rgba(255,255,255,0) 40%),var(--bc,var(--ember));box-shadow:0 0 0 4px rgba(19,17,15,.55),0 0 24px var(--bc,var(--ember));transition:background .4s,box-shadow .4s}
+.thermo .tick{position:absolute;left:-9px;width:6px;height:1.5px;background:rgba(255,255,255,.55)}
+.thermo .knob{position:absolute;left:50%;bottom:calc(4px + (100% - 8px) * var(--t,.7));width:46px;height:46px;transform:translate(-50%,50%);border-radius:50%;border:0;background:var(--steam);color:var(--char);box-shadow:0 10px 24px -8px rgba(0,0,0,.7),0 0 0 6px rgba(243,239,232,.16);display:grid;place-items:center;cursor:grab;transition:box-shadow .3s,transform .3s var(--ease)}
+.thermo .knob:active,.thermo.drag .knob{cursor:grabbing;transform:translate(-50%,50%) scale(1.08);box-shadow:0 10px 24px -8px rgba(0,0,0,.7),0 0 0 10px rgba(243,239,232,.2)}
+.thermo .knob svg{width:18px;height:18px}
+.thermo .knob:focus-visible{outline:3px solid var(--ember-l);outline-offset:4px}
+.thermo .hl{position:absolute;right:calc(100% + 2px);font:600 10.5px/1 var(--d);letter-spacing:.16em;text-transform:uppercase;color:var(--steam);text-shadow:0 1px 8px rgba(0,0,0,.6);white-space:nowrap}
+.thermo .hl.t{top:0}.thermo .hl.b{bottom:0}
+.hc .sum{display:flex;justify-content:space-between;gap:16px;margin-top:14px}
+.hcnudge{position:absolute;right:calc(100% + 4px);bottom:calc(4px + (100% - 8px) * var(--t,.7));transform:translateY(50%);z-index:4;white-space:nowrap;font:600 12px/1.2 var(--d);color:var(--steam);background:rgba(19,17,15,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:9px 12px;border-radius:10px;pointer-events:none;transition:opacity .6s;display:flex;align-items:center;gap:8px}
+.hcnudge.off{opacity:0}.thermo.drag .hcnudge{opacity:0}
+.hcnudge::after{content:"";width:0;height:0;border:6px solid transparent;border-left-color:rgba(19,17,15,.6);position:absolute;right:-12px;top:50%;transform:translateY(-50%)}
+@media(max-width:1020px){.hcg{display:block}.hcg .l{position:static}.hcg .r{margin-top:30px}.stage{width:100%;border-radius:16px}.rd{margin-top:24px}}
+@media(max-width:560px){.thermo{right:8px;width:56px}.stage .lab{left:12px;top:12px}.hcnudge{font-size:11px}}
+/* ---------- contrast timer ---------- */
+.tm{position:relative;overflow:hidden;padding:var(--pad) 0;background:var(--sea);isolation:isolate;--pc:var(--steam)}
+.tm .bgs{position:absolute;inset:0;z-index:-1}
+.tm .bgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s var(--soft);filter:saturate(.9)}
+.tm .bgs img.on{opacity:.34}
+.tm .bgs::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 70% 50%,rgba(var(--sea-rgb),.35),rgba(var(--sea-rgb),.92) 80%),linear-gradient(180deg,var(--sea) 0%,rgba(var(--sea-rgb),0) 22%,rgba(var(--sea-rgb),0) 78%,var(--sea))}
+.tmh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.tmh>div{grid-column:1/8}.tmh .lead{grid-column:8/13}
+.tmh h2{margin-top:18px}
+.tmg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.tcfg{grid-column:1/5;display:grid;gap:22px;padding:28px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--sline)}
+.tcfg h3{font-size:22px;letter-spacing:-.02em}
+.tcfg fieldset{border:0}.tcfg legend{font:600 12px/1.3 var(--d);letter-spacing:.16em;text-transform:uppercase;color:var(--smut);margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-flex;align-items:center;justify-content:center;min-width:56px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--sline2);font:600 14px/1 var(--d);transition:background .3s,color .3s,border-color .3s}
+.seg label:hover span{border-color:var(--steam)}
+.seg input:checked+span{background:var(--steam);border-color:var(--steam);color:var(--char)}
+.seg input:focus-visible+span{outline:2.5px solid var(--ember-l);outline-offset:2px}
+.seg.h input:checked+span{background:var(--ember);border-color:var(--ember)}
+.seg.c input:checked+span{background:var(--glacier);border-color:var(--glacier)}
+.lt .seg span{border-color:var(--line2);background:#fff}.lt .seg label:hover span{border-color:var(--ink)}.lt .seg input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.lt .seg input:focus-visible+span{outline-color:var(--ember-d)}
+.tcfg .sw{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--smut)}
+.tog{position:relative;display:inline-flex;align-items:center;gap:12px;cursor:pointer;min-height:44px;color:var(--steam);font-weight:500}
+.tog input{position:absolute;opacity:0;pointer-events:none}
+.tog .tr{width:46px;height:26px;border-radius:99px;background:rgba(255,255,255,.16);position:relative;transition:background .3s;flex:none}
+.tog .tr::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--steam);transition:transform .4s var(--ease)}
+.tog input:checked+.tr{background:var(--ember)}.tog input:checked+.tr::after{transform:translateX(20px);background:var(--char)}
+.tog input:focus-visible+.tr{outline:2.5px solid var(--ember-l);outline-offset:3px}
+.tcfg .tot{font-size:14px;color:var(--smut);border-top:1px solid var(--sline);padding-top:16px}.tcfg .tot b{color:var(--steam);font-weight:600}
+.tclock{grid-column:5/10;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ring{position:relative;width:min(100%,460px);aspect-ratio:1}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{fill:none;stroke:rgba(255,255,255,.09);stroke-width:5}
+.ring .fg{fill:none;stroke:var(--pc);stroke-width:5;stroke-linecap:round;transition:stroke .8s var(--soft)}
+.ring .breath{position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(var(--br,.6));background:radial-gradient(circle,rgba(var(--glacier-rgb),.22),rgba(var(--glacier-rgb),0) 70%);box-shadow:inset 0 0 0 1px rgba(var(--glacier-rgb),.35);opacity:0;transition:opacity .8s}
+.tm[data-ph=cold] .ring .breath{opacity:1}
+.ring .glow{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle,rgba(var(--ember-rgb),.28),rgba(var(--ember-rgb),0) 70%);opacity:0;transition:opacity 1s;animation:pulse 3.2s ease-in-out infinite}
+.tm[data-ph=heat] .ring .glow{opacity:1}
+@keyframes pulse{50%{transform:scale(1.06);filter:brightness(1.2)}}
+.ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.ring .ph{font:600 12px/1 var(--d);letter-spacing:.26em;text-transform:uppercase;color:var(--pc);transition:color .8s}
+.tv{font:600 clamp(4.6rem,10vw,8.6rem)/.84 var(--d);letter-spacing:-.06em}
+.ring .rn{font-size:14px;color:var(--smut)}
+.ring .cue{min-height:1.4em;font:italic 400 22px/1.2 var(--s);color:var(--glacier-l)}
+.tbtns{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;justify-content:center}
+.tbtns .btn{min-height:50px}
+.plan-l{display:flex;gap:4px;margin-top:22px;width:min(100%,460px)}
+.plan-l i{flex:var(--w,1);height:6px;border-radius:3px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+.plan-l i::after{content:"";position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--p,0));background:currentColor}
+.plan-l i.h{color:var(--ember)}.plan-l i.c{color:var(--glacier)}.plan-l i.r{color:#9aa3a1}
+.tsafe{grid-column:10/13;font-size:14px;color:var(--smut);padding-top:6px}
+.tsafe h3{font-size:18px;color:var(--steam);margin-bottom:12px;letter-spacing:-.01em}
+.tsafe li{list-style:none;padding:10px 0;border-top:1px solid var(--sline)}.tsafe li b{color:var(--steam);font-weight:600}
+@media(max-width:1100px){.tcfg{grid-column:1/6}.tclock{grid-column:6/13}.tsafe{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);column-gap:24px;margin-top:40px}.tsafe h3{grid-column:1/-1}}
+@media(max-width:1020px){.tmh,.tmg{display:block}.tmh .lead{margin-top:18px}.tclock{margin-top:34px}.tsafe{display:block}}
+@media(max-width:560px){.tcfg{padding:20px}.ring{width:min(100%,340px)}}
+/* ---------- how it works & what you need (light) ---------- */
+.how{padding:var(--pad) 0}
+.howh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+.howh>div{grid-column:1/8}.howh .lead{grid-column:8/13}
+.howh h2{margin-top:18px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,28px);margin-top:clamp(44px,6vw,80px);counter-reset:s}
+.steps li{position:relative;padding-top:26px;border-top:1.5px solid var(--ink)}
+.steps .n{font:italic 400 64px/1 var(--s);color:transparent;-webkit-text-stroke:1.2px var(--ink);display:block;margin-bottom:12px}
+.steps h3{font-size:clamp(1.4rem,2vw,1.8rem);margin-bottom:10px;letter-spacing:-.025em}
+.steps p{font-size:15.5px;color:var(--ink2);max-width:24em}
+.steps small{display:inline-block;margin-top:14px;font:600 11px/1 var(--d);letter-spacing:.16em;text-transform:uppercase;color:var(--ember-d)}
+.steps li:nth-child(3) small{color:var(--glacier-d)}
+.need{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;margin-top:clamp(70px,9vw,140px);align-items:center}
+.need .site{grid-column:1/7;background:var(--paper);border-radius:18px;padding:clamp(18px,2.4vw,34px);box-shadow:0 30px 60px -44px rgba(20,26,28,.5)}
+.need .site svg{width:100%;height:auto}
+.need .site figcaption{margin-top:12px;font-size:12.5px;color:var(--mut)}
+.need .nl{grid-column:8/13}
+.need h2{font-size:clamp(2.4rem,4.4vw,4.2rem);margin:18px 0 26px}
+.need ul{list-style:none}
+.need li{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line2);font-size:15.5px;color:var(--ink2)}
+.need li b{display:block;color:var(--ink);font-size:17px;font-weight:600;margin-bottom:2px}
+.need li svg{width:40px;height:40px;color:var(--ink)}
+.incl{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.incl span{font:600 12.5px/1 var(--d);padding:10px 14px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+@media(max-width:1020px){.howh,.need{display:block}.howh .lead{margin-top:18px}.steps{grid-template-columns:1fr 1fr;row-gap:40px}.need .nl{margin-top:44px}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.steps .n{font-size:54px}}
+/* ---------- gallery: where we've parked ---------- */
+.gal{position:relative;height:420vh;background:var(--char)}
+.gal .ss{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+.gal .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:0 max(44px,env(safe-area-inset-right,0px)) 0 max(44px,env(safe-area-inset-left,0px));max-width:1528px;width:100%;margin:0 auto 28px}
+.gal h2{font-size:clamp(2.6rem,5vw,5rem);margin-top:16px}
+.cnt{font:500 14px/1 var(--d);color:var(--smut);white-space:nowrap}.cnt b{font:600 40px/1 var(--d);color:var(--steam);letter-spacing:-.03em;margin-right:6px}
+.track{display:flex;gap:clamp(20px,2.2vw,36px);padding:clamp(34px,5vh,56px) 44px 0;padding-left:max(44px,env(safe-area-inset-left,0px));width:max-content;will-change:transform;outline:none}
+.gcard{position:relative;flex:none;width:clamp(300px,28vw,420px)}
+.gcard.w{width:clamp(420px,46vw,680px)}
+.gcard .no{position:absolute;left:-.06em;top:-.58em;z-index:2;font:italic 400 clamp(4.6rem,7vw,7.4rem)/1 var(--s);color:transparent;-webkit-text-stroke:1.2px var(--steam);pointer-events:none}
+.gcard .ph{position:relative;height:min(52vh,540px);border-radius:12px;overflow:hidden;background:var(--cedar)}
+.gcard .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:opacity 1s var(--soft)}
+.gcard .ph .tag{position:absolute;left:14px;bottom:14px;z-index:2;font:600 11px/1 var(--d);letter-spacing:.16em;text-transform:uppercase;padding:9px 12px 8px;border-radius:99px;background:rgba(19,17,15,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.gcard .ph .sample{position:absolute;right:12px;top:12px;background:rgba(19,17,15,.6);border-color:transparent;color:var(--steam)}
+.gcard h3{font-size:22px;margin:16px 0 6px;letter-spacing:-.02em}.gcard p{font-size:14.5px;color:var(--smut);max-width:28em}
+.gcard.cta .ph{background:linear-gradient(160deg,#3a1c0e,var(--ember-d) 70%,var(--ember));display:flex;align-items:flex-end;padding:30px}
+.gcard.cta .ph h3{font-size:clamp(2.2rem,3vw,3rem);margin:0 0 22px;line-height:.95}
+.gcard.cta .btn{background:var(--steam);border-color:var(--steam);color:var(--char)}
+.gbar{position:relative;height:2px;background:var(--sline);margin:34px max(44px,env(safe-area-inset-right,0px)) 0 max(44px,env(safe-area-inset-left,0px));max-width:1440px}
+.gbar i{position:absolute;left:0;top:0;height:100%;width:0;background:var(--ember)}
+@media(max-width:1020px){.gal{height:auto;padding:var(--pad) 0}.gal .ss{position:static;height:auto;padding:0}.gal .head{padding:0 max(16px,env(safe-area-inset-left,0px));margin-bottom:20px}.cnt{display:none}
+ .track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(16px,env(safe-area-inset-left,0px));padding:46px max(16px,env(safe-area-inset-left,0px)) 10px;scrollbar-width:none;transform:none!important}.track::-webkit-scrollbar{display:none}
+ .gcard,.gcard.w{width:min(78vw,380px);scroll-snap-align:start}.gcard .ph{height:min(98vw,460px)}.gcard .no{font-size:4rem}.gbar{display:none}.gcard .ph img{transform:none!important}}
+/* ---------- packages (light) ---------- */
+.pr{padding:var(--pad) 0 calc(var(--pad)*.6)}
+.prh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+.prh>div{grid-column:1/8}.prh .lead{grid-column:8/13}.prh h2{margin-top:18px}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(40px,5vw,70px);align-items:stretch}
+.pk article{position:relative;display:flex;flex-direction:column;padding:clamp(24px,2.6vw,38px);border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.pk h3{font-size:clamp(1.5rem,2vw,1.9rem);letter-spacing:-.025em}
+.pk .ph{font-size:14px;color:var(--mut);margin-top:6px}
+.pk .price{font:600 clamp(3rem,4.4vw,4.2rem)/1 var(--d);letter-spacing:-.05em;margin:26px 0 4px}
+.pk .price small{font:500 14px/1 var(--d);letter-spacing:0;color:var(--mut);margin-left:6px}
+.pk .per{font-size:13.5px;color:var(--mut)}
+.pk ul{list-style:none;margin:22px 0 28px;display:grid;gap:9px;font-size:15px;color:var(--ink2)}
+.pk li{display:flex;gap:10px}.pk li::before{content:"";width:6px;height:6px;margin-top:.62em;border-radius:50%;background:var(--ember-d);flex:none}
+.pk .btn{margin-top:auto}
+.pk .mid{background:var(--char);color:var(--steam);border-color:var(--char);transform:translateY(-14px);box-shadow:0 40px 70px -40px rgba(20,16,12,.8)}
+.pk .mid .ph,.pk .mid .per,.pk .mid ul{color:var(--smut)}.pk .mid li::before{background:var(--ember)}
+.pk .mid .flag{position:absolute;top:0;right:22px;transform:translateY(-50%);box-shadow:0 6px 18px rgba(0,0,0,.25);font:600 11px/1 var(--d);letter-spacing:.16em;text-transform:uppercase;padding:8px 11px 7px;border-radius:99px;background:var(--ember);color:var(--char)}
+.pk .mid .btn:not(.hot){border-color:var(--sline2)}
+.pk .mid :focus-visible{outline-color:var(--ember-l)}
+.corp{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:18px;padding:24px clamp(24px,2.6vw,38px);border-radius:18px;border:1.5px dashed var(--line2)}
+.corp h3{font-size:22px;letter-spacing:-.02em}.corp p{font-size:15px;color:var(--ink2);margin-top:4px;max-width:46em}
+@media(max-width:1020px){.prh{display:block}.prh .lead{margin-top:18px}.pk{grid-template-columns:1fr;gap:24px}.pk .mid{transform:none}.corp{flex-direction:column;align-items:flex-start}}
+/* ---------- plan your rental (light) ---------- */
+.pl{padding:calc(var(--pad)*.6) 0 var(--pad)}
+.plh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;margin-bottom:clamp(34px,4vw,56px)}
+.plh>div{grid-column:1/8}.plh .lead{grid-column:8/13}.plh h2{margin-top:18px}
+.plg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.plf{grid-column:1/9;display:grid;gap:18px}
+.blk{background:var(--paper);border-radius:18px;padding:clamp(20px,2.4vw,32px);border:1px solid var(--line)}
+.blk>header{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:18px}
+.blk h3{font-size:22px;letter-spacing:-.02em}.blk h3 small{font:500 14px/1 var(--d);letter-spacing:0;color:var(--mut);margin-left:8px}
+.blk>header .note{font-size:13px;color:var(--mut);text-align:right}
+/* calendar */
+.cals{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cal .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;min-height:44px}.cal .ch b{font:600 16px/1 var(--d)}
+.cal .ch button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line2);background:#fff;cursor:pointer;font-size:18px;display:grid;place-items:center}.cal .ch button:disabled{opacity:.3;cursor:default}
+.cal .ch button:hover:not(:disabled){border-color:var(--ink)}
+.cal .gr{display:grid;grid-template-columns:repeat(7,1fr);gap:3px 0}
+.cal .wd{font-size:11px;font-weight:600;color:var(--mut);text-align:center;padding:4px 0}
+.cal .gr button{position:relative;aspect-ratio:1;min-height:40px;border:0;background:none;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink);transition:background .2s,color .2s;border-radius:0}
+.cal .gr button span{position:relative;z-index:1}
+.cal .gr button::before{content:"";position:absolute;inset:3px;border-radius:9px;background:transparent;transition:background .2s}
+.cal .gr button:hover:not(:disabled)::before{background:rgba(var(--ink-rgb),.08)}
+.cal .gr button:disabled{color:rgba(var(--ink-rgb),.3);cursor:default}
+.cal .gr button.tk{color:rgba(var(--ink-rgb),.42);text-decoration:line-through}
+.cal .gr button.tk::before{background:repeating-linear-gradient(135deg,rgba(var(--ink-rgb),.04) 0 4px,rgba(var(--ink-rgb),.1) 4px 8px)}
+.cal .gr button.in{background:rgba(239,106,46,.14)}
+.cal .gr button.s,.cal .gr button.e{color:var(--paper)}
+.cal .gr button.s::before,.cal .gr button.e::before{background:var(--ink)}
+.cal .gr button.s{background:linear-gradient(90deg,transparent 50%,rgba(239,106,46,.14) 50%)}.cal .gr button.e{background:linear-gradient(90deg,rgba(239,106,46,.14) 50%,transparent 50%)}
+.cal .gr button.s.e{background:none}
+.cal .gr button.wk:not(:disabled):not(.s):not(.e)::after{content:"";position:absolute;left:50%;bottom:6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ember-d);opacity:.55}
+.callg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:12.5px;color:var(--mut);align-items:center}
+.callg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:var(--ink)}
+.callg i.t{background:repeating-linear-gradient(135deg,rgba(var(--ink-rgb),.05) 0 3px,rgba(var(--ink-rgb),.16) 3px 6px)}.callg i.w{width:6px;height:6px;border-radius:50%;background:var(--ember-d);vertical-align:1px}
+.rangeo{margin-top:14px;font-size:14.5px;color:var(--ink2);min-height:1.5em}.rangeo b{color:var(--ink)}
+/* map */
+.mapw{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:start}
+.map{position:relative;border-radius:14px;overflow:hidden;background:#c7d5d8}
+.map svg{width:100%;height:auto}
+.map .z{cursor:pointer;transition:fill .35s,opacity .35s}
+.map .z:hover{filter:brightness(.96)}
+.map text{font:600 11px var(--d);letter-spacing:.06em;fill:var(--ink);pointer-events:none}
+.map text.w{font:italic 400 15px var(--s);letter-spacing:.02em;fill:#4f6b73}
+.zl{display:grid;gap:8px}
+.zl label{position:relative;cursor:pointer;display:block}
+.zl input{position:absolute;opacity:0;pointer-events:none}
+.zl span{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 12px;padding:12px 14px;border:1.5px solid var(--line2);border-radius:12px;background:#fff;transition:border-color .3s,background .3s,box-shadow .3s}
+.zl span i{grid-row:span 2;width:14px;height:14px;border-radius:4px;background:var(--zc)}
+.zl span b{font-size:15px;font-weight:600}.zl span small{grid-column:3;grid-row:1;font-size:14px;font-weight:600}.zl span em{grid-column:2/4;font-style:normal;font-size:12.5px;color:var(--mut)}
+.zl label:hover span{border-color:var(--ink)}
+.zl input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.zl input:focus-visible+span{outline:2.5px solid var(--ember-d);outline-offset:2px}
+/* units */
+.units{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.unit{position:relative;cursor:pointer;display:block}
+.unit input{position:absolute;opacity:0;pointer-events:none}
+.unit>span{display:block;height:100%;border:1.5px solid var(--line2);border-radius:14px;background:#fff;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.unit img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--mist2)}
+.unit .ut{display:block;padding:14px 16px 16px}
+.unit b{display:flex;justify-content:space-between;gap:10px;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.unit b small{font-size:14px;font-weight:600;color:var(--ember-d);white-space:nowrap}
+.unit em{display:block;font-style:normal;font-size:13.5px;color:var(--mut);margin-top:4px}
+.unit:hover>span{border-color:var(--ink)}
+.unit input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink),0 18px 40px -30px rgba(20,26,28,.6)}
+.unit input:focus-visible+span{outline:2.5px solid var(--ember-d);outline-offset:2px}
+.unit .ck{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:var(--paper);transition:background .3s}
+.unit .ck svg{width:14px;height:14px;opacity:0;transition:opacity .3s}
+.unit input:checked+span .ck{background:var(--ink)}.unit input:checked+span .ck svg{opacity:1}
+.plunge{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:center;margin-top:14px;padding:12px;border:1.5px solid var(--line2);border-radius:14px;background:#fff;cursor:pointer;transition:border-color .3s,box-shadow .3s}
+.plunge img{width:150px;aspect-ratio:4/3;object-fit:cover;border-radius:9px}
+.plunge b{display:block;font-size:17px;font-weight:600}.plunge em{display:block;font-style:normal;font-size:13.5px;color:var(--mut);margin-top:2px}
+.plunge:has(input:checked){border-color:var(--glacier-d);box-shadow:inset 0 0 0 1.5px var(--glacier-d)}
+.plunge .tog{color:var(--ink)}.plunge .tog .tr{background:rgba(var(--ink-rgb),.16)}.plunge .tog input:checked+.tr{background:var(--glacier-d)}.plunge .tog input:checked+.tr::after{background:#fff}
+.plunge .tog input:focus-visible+.tr{outline-color:var(--ember-d)}
+/* add-ons */
+.adds{display:grid;gap:0}
+.add{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.add:first-child{border-top:0;padding-top:0}
+.add b{display:block;font-size:16px;font-weight:600}.add em{display:block;font-style:normal;font-size:13.5px;color:var(--mut)}
+.stp{display:flex;align-items:center;gap:4px;border:1.5px solid var(--line2);border-radius:999px;padding:3px;background:#fff}
+.stp button{width:40px;height:40px;border-radius:50%;border:0;background:none;cursor:pointer;font-size:20px;line-height:1;display:grid;place-items:center;transition:background .2s}
+.stp button:hover:not(:disabled){background:rgba(var(--ink-rgb),.08)}.stp button:disabled{opacity:.3;cursor:default}
+.stp output{min-width:28px;text-align:center;font-weight:600}
+.plo{grid-column:9/13;position:sticky;top:96px}
+.quote{background:var(--char);color:var(--steam);border-radius:18px;padding:clamp(22px,2.4vw,32px);box-shadow:0 40px 70px -40px rgba(20,16,12,.8)}
+.quote .sample{color:var(--smut);border-color:var(--sline2)}
+.quote .big{display:flex;align-items:baseline;gap:10px;margin:16px 0 4px}
+.quote .big b{font:600 clamp(3rem,4.4vw,4rem)/1 var(--d);letter-spacing:-.05em}
+.quote .big small{font-size:14px;color:var(--smut)}
+.quote .sub{font-size:14px;color:var(--smut)}
+.quote dl{display:grid;grid-template-columns:1fr auto;gap:9px 16px;margin:20px 0;padding:18px 0;border-top:1px solid var(--sline);border-bottom:1px solid var(--sline);font-size:14.5px}
+.quote dt{color:var(--smut)}.quote dd{text-align:right;font-variant-numeric:tabular-nums}
+.quote .dep{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px}
+.quote .dep b{font:600 24px/1 var(--d);color:var(--ember);letter-spacing:-.02em}
+.quote .btn{width:100%;margin-top:20px}
+.quote .fine{font-size:12.5px;color:var(--smut);margin-top:14px}
+.quote :focus-visible{outline-color:var(--ember-l)}
+.flash{animation:fl .8s var(--ease)}@keyframes fl{0%{opacity:.4;transform:translateY(6px)}100%{opacity:1;transform:none}}
+@media(max-width:1100px){.cals{grid-template-columns:1fr}.cals .cal+.cal{display:none}.mapw{grid-template-columns:1fr}}
+@media(max-width:1020px){.plh,.plg{display:block}.plh .lead{margin-top:18px}.plo{position:static;margin-top:18px}}
+@media(max-width:560px){.units{grid-template-columns:1fr}.plunge{grid-template-columns:96px 1fr;gap:12px}.plunge img{width:96px}.plunge .tog{grid-column:1/-1}.blk>header{flex-direction:column;align-items:flex-start;gap:4px}.blk>header .note{text-align:left}}
+/* ---------- interlude: twenty minutes, then the sea ---------- */
+.dusk{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:#1d2530}
+.dusk .bg{position:absolute;inset:0;z-index:-1}
+.dusk .bg img,.dusk .bg canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dusk .bg canvas{opacity:0;transition:opacity 1.4s var(--soft)}.dusk .bg.live canvas{opacity:1}
+.dusk::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,14,18,.3) 0%,rgba(12,14,18,0) 30%,rgba(12,14,18,.15) 55%,rgba(12,14,18,.86) 100%)}
+.dusk .wrap{width:100%;padding-block:var(--pad) clamp(48px,8vh,96px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+.dusk .t{grid-column:1/8}
+.dusk h2{font-size:clamp(2.8rem,6.6vw,6.4rem);margin:18px 0 22px}
+.dusk .lead{color:rgba(var(--steam-rgb),.9)}
+.dusk .side{grid-column:9/13;font-size:15px;color:rgba(var(--steam-rgb),.86)}
+.dusk .side ol{list-style:none;display:grid;gap:12px}
+.dusk .side li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2)}
+.dusk .side li b{font:italic 400 24px/1 var(--s);color:var(--glow)}.dusk .side li:nth-child(2) b{color:var(--glacier-l)}
+.dusk .cap{margin-top:18px;color:rgba(var(--steam-rgb),.7)}
+@media(max-width:1020px){.dusk .wrap{display:block}.dusk .side{margin-top:34px}.dusk{min-height:0}.dusk .wrap{padding-top:52vh}}
+/* ---------- safety (light) ---------- */
+.sf{padding:var(--pad) 0}
+.sfg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.sfg .l{grid-column:1/5}.sfg h2{margin:18px 0 22px}
+.sfl{grid-column:6/13;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;list-style:none}
+.sfl li{padding:20px 0;border-top:1px solid var(--line2)}
+.sfl b{display:block;font-size:18px;font-weight:600;letter-spacing:-.01em;margin-bottom:4px}
+.sfl p{font-size:15px;color:var(--ink2)}
+.sfl li.k b{color:var(--err)}
+@media(max-width:1020px){.sfg{display:block}.sfl{margin-top:34px}}
+@media(max-width:620px){.sfl{grid-template-columns:1fr}}
+/* ---------- reviews ---------- */
+.rvw{padding:var(--pad) 0;background:var(--char)}
+.rg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+.rg .q{grid-column:1/8}
+.rg blockquote{font:500 clamp(1.8rem,3.4vw,3.2rem)/1.12 var(--d);letter-spacing:-.03em;margin:24px 0 22px}
+.rg blockquote em{font-family:var(--s);font-style:italic;font-weight:400;color:var(--ember)}
+.rg cite{font-style:normal;font-size:14px;color:var(--smut)}
+.rg .side{grid-column:9/13;display:grid;gap:26px}
+.rg .score b{display:block;font:600 clamp(4rem,7vw,6rem)/.9 var(--d);letter-spacing:-.05em}
+.rg .score{font-size:14px;color:var(--smut)}
+.rg .side p{font-size:16px}.rg .side>div{padding-top:18px;border-top:1px solid var(--sline)}
+@media(max-width:1020px){.rg{display:block}.rg .side{margin-top:44px}}
+/* ---------- booking (light) ---------- */
+.book{padding:var(--pad) 0}
+.bk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.bk .l{grid-column:1/5;position:sticky;top:100px}.flow{grid-column:6/13}
+.bk h2{margin:18px 0 20px}
+.assure{list-style:none;margin-top:30px;display:grid;gap:14px;font-size:14.5px;color:var(--ink2)}
+.assure li{padding-top:14px;border-top:1px solid var(--line2)}.assure b{display:block;color:var(--ink);font-size:16px}
+.flow{background:var(--paper);border-radius:18px;padding:clamp(22px,3vw,44px);box-shadow:0 30px 60px -44px rgba(20,26,28,.5);border:1px solid var(--line)}
+.prog{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:30px}
+.prog li{font:600 11px/1.2 var(--d);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding-top:12px;border-top:3px solid rgba(var(--ink-rgb),.12);transition:border-color .5s,color .5s}
+.prog li.on{border-color:var(--ink);color:var(--ink)}.prog li[aria-current]{border-color:var(--ember)}
+@media(max-width:560px){.prog li{font-size:0;padding-top:0}.prog li[aria-current]{font-size:11px;padding-top:10px;white-space:nowrap}}
+.flow h3{font-size:clamp(1.6rem,2.4vw,2.1rem);letter-spacing:-.025em;margin-bottom:8px}
+.flow .hintp{font-size:14px;color:var(--mut);margin-top:6px}
+.field{margin-top:18px}.field>label,.field .sub{display:block;font:600 13.5px/1.3 var(--d);margin-bottom:8px;color:var(--ink)}
+.field input,.field select,.field textarea{width:100%;min-height:52px;padding:12px 16px;border:1.5px solid var(--line2);border-radius:10px;background:#fff;font-size:16px;color:var(--ink);transition:border-color .3s,box-shadow .3s}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(var(--ink-rgb),.14)}
+.field [aria-invalid=true]{border-color:var(--err);box-shadow:0 0 0 3px rgba(179,54,27,.12)}
+.err{display:block;min-height:1.2em;margin-top:6px;font-size:13.5px;color:var(--err);font-weight:500}.err:empty{min-height:0;margin:0}.err.ok{color:var(--ok)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:560px){.cols2{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{position:relative;cursor:pointer}.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--line2);border-radius:999px;background:#fff;font-size:14.5px;font-weight:500;transition:background .3s,color .3s,border-color .3s}
+.chip span small{font-size:12.5px;color:var(--mut);font-weight:600}
+.chip:hover span{border-color:var(--ink)}.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper)}.chip input:checked+span small{color:rgba(244,246,244,.75)}
+.chip input:focus-visible+span{outline:2.5px solid var(--ember-d);outline-offset:2px}
+.warn{margin-top:12px;padding:12px 14px;border-radius:10px;background:#f6e7dc;color:#6b2c10;font-size:14px}
+.warn.okk{background:#e1efe8;color:#1f4d3b}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-size:15px;cursor:pointer}.check input{width:22px;height:22px;margin-top:1px;accent-color:var(--ink);flex:none}
+.review{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin-top:16px;font-size:15px}.review dt{color:var(--mut);font-weight:500}.review dd{color:var(--ink)}
+.fnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.back{background:none;border:0;min-height:44px;padding:0 4px;font:600 15px/1 var(--d);color:var(--ink2);cursor:pointer}.back:hover{color:var(--ink)}
+.demo{margin-top:20px;padding:16px 18px;border-radius:12px;background:var(--mist);font-size:14.5px;color:var(--ink2)}
+.bsum{margin-top:18px;padding:16px 18px;border-radius:12px;background:var(--char);color:var(--steam);display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:14px}
+.bsum b{font:600 22px/1 var(--d);letter-spacing:-.02em}.bsum span{color:var(--smut)}
+.bsum strong{color:var(--ember);font-weight:600}
+.flow .cal{border:1.5px solid var(--line2);border-radius:12px;padding:12px;background:#fff}.flow .cal .gr button{aspect-ratio:auto;height:46px}
+@media(max-width:1020px){.bk{display:block}.bk .l{position:static}.flow{margin-top:34px}}
+/* ---------- FAQ (light) ---------- */
+.faq{padding:0 0 var(--pad)}
+.fq{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.fq>div:first-child{grid-column:1/5}.fq>div:last-child{grid-column:6/13}
+.fq h2{margin-top:18px}
+details{border-bottom:1px solid var(--line2)}details:first-child{border-top:1px solid var(--line2)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font:600 clamp(1.08rem,1.5vw,1.3rem)/1.25 var(--d);letter-spacing:-.015em;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--ink),var(--ink)) center/14px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) center/2px 14px no-repeat;transition:transform .5s var(--ease)}
+details[open]:not(.closing) summary::after{transform:rotate(45deg)}
+summary:hover{color:var(--ember-d)}
+details .ans{overflow:hidden}details p{padding:0 0 22px;max-width:42em;color:var(--ink2);font-size:16px}
+@media(max-width:1020px){.fq{display:block}.fq>div:last-child{margin-top:30px}}
+/* ---------- footer ---------- */
+footer{background:var(--char);color:var(--steam);padding:var(--pad) 0 0;overflow:hidden;position:relative}
+.fcta{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-bottom:clamp(40px,6vw,80px);border-bottom:1px solid var(--sline)}
+.fcta h2{font-size:clamp(2.8rem,6.4vw,6.2rem)}
+.fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:40px 0;font-size:15px;color:var(--smut)}
+.fcols h3{font:600 12px/1.3 var(--d);letter-spacing:.2em;text-transform:uppercase;color:var(--steam);margin-bottom:12px}
+.fcols b{color:var(--steam);font-weight:600}
+.copy{margin-top:8px;background:none;border:1.5px solid var(--sline2);border-radius:99px;min-height:40px;padding:0 14px;font:600 13px/1 var(--d);cursor:pointer;color:var(--steam)}.copy:hover{border-color:var(--steam)}
+.word{font:700 clamp(5rem,18vw,19rem)/1 var(--d);letter-spacing:-.065em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.2px rgba(var(--steam-rgb),.28);text-align:center;margin:10px 0 0;padding-bottom:.04em;user-select:none}
+.word em{font-family:var(--s);font-style:italic;font-weight:400;letter-spacing:-.02em;-webkit-text-stroke:1.2px rgba(var(--ember-rgb),.55)}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 calc(28px + env(safe-area-inset-bottom,0px));font-size:12.5px;color:var(--smut);border-top:1px solid var(--sline)}
+@media(max-width:1020px){.fcols{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fcols{grid-template-columns:1fr}}
+/* ---------- mobile bar, toast ---------- */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(var(--char-rgb),.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--sline);transform:translateY(110%);transition:transform .6s var(--ease)}
+.mbar.up{transform:none}.mbar p{font-size:12.5px;color:var(--smut);line-height:1.25}.mbar b{display:block;font:600 17px/1.1 var(--d);color:var(--steam)}
+.mbar .btn{min-height:48px;padding:0 20px}
+@media(max-width:1020px){.mbar{display:flex}}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:80;transform:translate(-50%,20px);opacity:0;background:var(--steam);color:var(--char);padding:12px 18px;border-radius:99px;font-size:14px;pointer-events:none;transition:opacity .4s,transform .6s var(--ease);max-width:calc(100vw - 32px);text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
+img.lz{opacity:0}img{transition:opacity .8s var(--soft)}
+/* ---------- reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+ .film{height:auto}.film .fs{position:relative;height:auto;aspect-ratio:16/9;max-height:90vh}.film .knock,.film .ftop,.film .hint{display:none}.film .shade{opacity:1}.film .fcap{opacity:1;transform:none}
+ .gal{height:auto;padding:var(--pad) 0}.gal .ss{position:static;height:auto}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:44px;padding-bottom:12px}.gcard{scroll-snap-align:start}.gbar,.cnt{display:none}
+ .rv,.line-r>span{transition:none}.ring .glow{animation:none}.snd .eq i{animation:none!important}.snd-wait .snd{animation:none}
+ *{scroll-behavior:auto}}
+</style>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav top" id="nav"><div class="wrap">
+ <a class="logo" href="#top" aria-label="Ember Tide Saunas, back to top"><svg viewBox="0 0 28 28" aria-hidden="true"><g class="fl"><path d="M14 2.5c1.4 4.4 6.6 7 6.6 13.4a6.6 6.6 0 0 1-13.2 0c0-3.6 2-5.6 3-7.6.5 2.6 1.5 3.6 2.6 4.1-.5-4 0-7 1-9.9z" fill="#ef6a2e"/><path d="M14 14.6c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1.6 1.5-3 3-5z" fill="#ffc27a"/></g><path d="M3 25.5c2.2-1.4 4.4-1.4 6.6 0s4.4 1.4 6.6 0 4.4-1.4 6.6 0" fill="none" stroke="#8cc6dc" stroke-width="1.8" stroke-linecap="round"/></svg>Ember <em>Tide</em></a>
+ <nav aria-label="Sections"><ul>
+  <li><a href="#hotcold">Hot / cold</a></li><li><a href="#timer">Session timer</a></li><li><a href="#how">How it works</a></li><li><a href="#prices">Prices</a></li><li><a href="#plan">Plan a rental</a></li><li><a href="#faq">Questions</a></li>
+ </ul></nav>
+ <div class="nr">
+  <button class="snd" id="snd" type="button" aria-pressed="true" data-snd aria-describedby="sndSt"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sl" id="sndLbl">Sound on</span></button>
+  <p class="sndhint" aria-hidden="true">Click anywhere to let the music in</p>
+  <a class="btn hot" href="#plan"><span>Book<span class="nx"> a sauna</span></span></a>
+ </div>
+ <span class="rp" aria-hidden="true"></span>
+</div></header>
+<p class="vh" id="sndSt" role="status" aria-live="polite"></p>
+<main id="main">
+<!-- hero -->
+<section class="hero" id="top" aria-labelledby="h1"><div class="wrap">
+ <div class="txt">
+  <p class="eyebrow rv">Mobile wood-fired saunas · Metro Vancouver</p>
+  <h1 id="h1" class="rv"><span class="line-r"><span>Wood-fired heat,</span></span><span class="line-r"><span style="--dl:.12s">wherever the <em class="c">cold</em> is.</span></span></h1>
+  <p class="lead rv" style="--dl:.25s">We tow a cedar sauna and a cold-plunge tub to your backyard, cottage, beach or event, light the stove, and leave you to it. Then we come back for everything, ash included.</p>
+  <p class="hsnd" id="hsnd"><span id="hsndT">Sound on · slow, warm ambient</span></p>
+  <div class="row rv" style="--dl:.35s"><a class="btn hot" href="#plan">Plan your rental <i aria-hidden="true">→</i></a><a class="btn" href="#hotcold">Feel hot / cold</a></div>
+  <div class="trust rv" style="--dl:.45s"><span><b class="num">$495</b>A weekend, delivered</span><span><b class="num">85 °C</b>In about an hour</span><span><b>Included</b>Wood, towels, setup</span></div>
+ </div>
+ <div class="hstage rv" id="hstage" style="--dl:.1s">
+  <div class="frame" id="frame">
+   <div class="hv" id="hv">
+    <img src="assets/hero-poster.webp" srcset="assets/hero-poster-m.webp 640w, assets/hero-poster.webp 1200w" sizes="(max-width: 1020px) 100vw, 56vw" width="1200" height="960" alt="Looking out from a dark wooden sauna, past two slatted benches, to grey dunes and the sea." fetchpriority="high">
+    <video id="heroV" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-hd="assets/hero-hd.mp4" data-sd="assets/hero-sd.mp4"></video>
+   </div>
+   <span class="tchip h" aria-hidden="true"><i></i>Bench <b id="tcH">84 °C</b></span>
+   <span class="tchip c" aria-hidden="true"><i></i>Outside <b>6 °C</b></span>
+  </div>
+  <p class="plaque"><b>Heat on the inside, sea on the outside</b><span>Stock footage (Pexels), not our trailer</span></p>
+ </div>
+</div></section>
+
+<!-- film: STEAM -->
+<section class="film" id="film" aria-label="Sweat, plunge, breathe">
+ <div class="fs">
+  <img class="poster" src="assets/film-poster.webp" width="1600" height="844" alt="" loading="lazy" decoding="async">
+  <video id="filmv" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-hd="assets/film-hd.mp4" data-sd="assets/film-sd.mp4"></video>
+  <div class="knock" id="knock" aria-hidden="true"><span id="kw">STEAM</span></div>
+  <p class="ftop" id="ftop" aria-hidden="true">Löyly · the steam that rises off the stones</p>
+  <div class="shade" id="fshade"></div>
+  <div class="fcap" id="fcap"><div class="wrap"><h2>Sweat. Plunge. <em>Breathe.</em> Repeat.</h2><p>Contrast bathing is an old Nordic habit with a simple rhythm: heat until you are properly warm, cold until you are properly awake, then rest and let your body sort out the difference.</p><small>Stock footage (Pexels). Not one of our guests.</small></div></div>
+  <p class="hint" id="fhint" aria-hidden="true">Keep scrolling</p>
+ </div>
+</section>
+
+<!-- signature: hot / cold -->
+<section class="hc" id="hotcold" aria-labelledby="hcH"><div class="wrap hcg">
+ <div class="l">
+  <p class="eyebrow rv">Try it · drag the thermometer</p>
+  <h2 id="hcH" class="rv">Hot, <em>then</em> <em class="c">cold.</em></h2>
+  <p class="lead rv">Push the mercury up and the cedar warms, the stove glows and the steam rolls in. Pull it down past the deck and you are standing in the lake. Most people do this three or four times.</p>
+  <div class="rd rv" id="rd"><b id="rdT">78<sup>°C</sup></b><span><strong id="rdL">Top bench</strong><span id="rdS">Dry heat, eucalyptus on the stones</span></span></div>
+  <div class="hcact rv"><button class="btn hot" type="button" id="loyly">Ladle water on the stones</button><button class="btn" type="button" id="plungeB">Step into the plunge</button></div>
+  <p class="thow rv">Keyboard: focus the thermometer, then <kbd>↑</kbd> <kbd>↓</kbd> to change the heat, <kbd>Home</kbd> for the plunge and <kbd>End</kbd> for the top bench.</p>
+ </div>
+ <div class="r rv" style="--dl:.08s">
+  <div class="stage" id="stage">
+   <img class="fb" src="assets/hot.webp" width="1100" height="1375" alt="Inside a cedar barrel sauna: two long benches and a round window looking out to a lake." loading="lazy" decoding="async">
+   <img class="fb c" src="assets/cold.webp" width="1100" height="1375" alt="A man wading into a grey, misty lake on a cold morning." loading="lazy" decoding="async">
+   <canvas id="hcv" aria-hidden="true"></canvas>
+   <video id="steamV" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-src="assets/steam.mp4"></video>
+   <div class="lab" aria-hidden="true"><span id="labH" class="on">Sauna</span><span id="labC">Plunge</span></div>
+   <div class="thermo" id="thermo">
+    <p class="hcnudge" id="hcnudge" aria-hidden="true">Drag me</p><span class="hl t" aria-hidden="true">95°</span><span class="hl b" aria-hidden="true">4°</span>
+    <div class="tube"><div class="fill"></div><div class="bulb"></div></div>
+    <button class="knob" id="knob" type="button" role="slider" aria-label="Temperature" aria-valuemin="4" aria-valuemax="95" aria-valuenow="78" aria-valuetext="78 degrees, top bench" aria-describedby="rdS"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 7l4-4 4 4M5 11l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+   </div>
+  </div>
+  <div class="sum cap"><span>Stock photos (Pexels): a barrel sauna interior, and a lake on a cold morning. Not our sauna.</span><span>Steam, glow, frost and ripples are drawn live.</span></div>
+ </div>
+</div></section>
+
+<!-- contrast session timer -->
+<section class="tm" id="timer" aria-labelledby="tmH" data-ph="idle">
+ <div class="bgs" aria-hidden="true"><img id="tbH" src="assets/t-hot.webp" width="1200" height="801" alt="" loading="lazy" decoding="async"><img id="tbC" src="assets/t-cold.webp" width="1200" height="900" alt="" loading="lazy" decoding="async"></div>
+ <div class="wrap">
+  <div class="tmh"><div><p class="eyebrow c rv">Guided contrast session</p><h2 id="tmH" class="rv">A timer that <em>knows</em> the <em class="c">rhythm.</em></h2></div>
+   <p class="lead rv">Choose your rounds and your minutes, press start, and put the phone on the deck rail. A low bell marks each change. During the cold it breathes with you, so you are not counting.</p></div>
+  <div class="tmg">
+   <form class="tcfg rv" id="tcfg" novalidate>
+    <h3>Your session</h3>
+    <fieldset><legend>Rounds</legend><div class="seg" role="radiogroup" aria-label="Rounds"><label><input type="radio" name="tr" value="3" checked><span>3</span></label><label><input type="radio" name="tr" value="4"><span>4</span></label></div></fieldset>
+    <fieldset><legend>Heat, minutes</legend><div class="seg h" role="radiogroup" aria-label="Heat minutes"><label><input type="radio" name="th" value="10"><span>10</span></label><label><input type="radio" name="th" value="12" checked><span>12</span></label><label><input type="radio" name="th" value="15"><span>15</span></label><label><input type="radio" name="th" value="20"><span>20</span></label></div></fieldset>
+    <fieldset><legend>Cold, minutes</legend><div class="seg c" role="radiogroup" aria-label="Cold minutes"><label><input type="radio" name="tc" value="1"><span>1</span></label><label><input type="radio" name="tc" value="2" checked><span>2</span></label><label><input type="radio" name="tc" value="3"><span>3</span></label></div></fieldset>
+    <fieldset><legend>Rest, minutes</legend><div class="seg" role="radiogroup" aria-label="Rest minutes"><label><input type="radio" name="trs" value="5"><span>5</span></label><label><input type="radio" name="trs" value="8" checked><span>8</span></label><label><input type="radio" name="trs" value="10"><span>10</span></label></div></fieldset>
+    <label class="tog"><input type="checkbox" id="tFast"><span class="tr"></span>Demo speed (a minute every 4 seconds)</label>
+    <p class="tot" id="tTot">Session: <b>66 minutes</b>, three rounds.</p>
+   </form>
+   <div class="tclock rv" style="--dl:.08s">
+    <div class="ring" id="ring">
+     <div class="glow"></div><div class="breath" id="breath"></div>
+     <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="94"/><circle class="fg" id="ringFg" cx="100" cy="100" r="94" stroke-dasharray="590.6" stroke-dashoffset="0"/></svg>
+     <div class="in"><span class="ph" id="tPh">Ready</span><span class="tv" id="tV" role="timer" aria-live="off">12:00</span><span class="rn" id="tRn">Round 1 of 3 · heat first</span><span class="cue" id="tCue" aria-live="polite"></span></div>
+    </div>
+    <div class="tbtns"><button class="btn hot" type="button" id="tGo">Start session</button><button class="btn" type="button" id="tSkip" disabled>Next phase</button><button class="tbtn" type="button" id="tReset">Reset</button></div>
+    <div class="plan-l" id="planL" aria-hidden="true"></div>
+    <p class="vh" id="tLive" aria-live="assertive"></p>
+   </div>
+   <aside class="tsafe rv" style="--dl:.14s" aria-labelledby="tsH">
+    <h3 id="tsH">Before you start</h3>
+    <ul>
+     <li><b>Drink water</b> before, between rounds and after. A litre over a session is normal.</li>
+     <li><b>Leave the heat</b> if you feel dizzy, sick or too hot. The timer is a guide, not a dare.</li>
+     <li><b>Never plunge alone.</b> Keep someone on the deck, and get out if you start to shiver hard.</li>
+     <li><b>Heart, blood pressure or pregnancy?</b> Ask your doctor first. Skip alcohol until you are done.</li>
+    </ul>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<!-- how it works + what you need -->
+<section class="how lt" id="how" aria-labelledby="howH"><div class="wrap">
+ <div class="howh"><div><p class="eyebrow rv">How it works</p><h2 id="howH" class="rv">You sweat. <em>We do</em> the rest.</h2></div>
+  <p class="lead rv">Delivery, setup, the first fire, firewood, towels, a safety walk-through and pickup are all in the price. You need a flat spot, a garden hose and a couple of hours before your guests arrive.</p></div>
+ <ol class="steps">
+  <li class="rv"><span class="n">01</span><h3>Book</h3><p>Pick dates, a sauna and a plunge if you want one. We check your site from a few photos and confirm within a day.</p><small>30% holds the dates</small></li>
+  <li class="rv" style="--dl:.06s"><span class="n">02</span><h3>We deliver &amp; light</h3><p>We back the trailer in, level it, fill the plunge, light the stove and walk you through the fire, the door and the safety kit.</p><small>About 45 minutes</small></li>
+  <li class="rv" style="--dl:.12s"><span class="n">03</span><h3>You sweat &amp; plunge</h3><p>It reaches 80 to 90 °C in about an hour. Feed the stove a log every 30 minutes and keep the plunge lid on between dips.</p><small>Text us any time</small></li>
+  <li class="rv" style="--dl:.18s"><span class="n">04</span><h3>We pick up</h3><p>We empty the ash, drain the tub, wipe the benches and tow it away. Leave the towels in the bin, and that is it.</p><small>You don’t clean</small></li>
+ </ol>
+ <div class="need">
+  <figure class="site rv">
+   <svg viewBox="0 0 560 380" role="img" aria-labelledby="siteT siteD"><title id="siteT">Site plan</title><desc id="siteD">A top-down sketch of a backyard: a flat 3 by 5 metre pad for the sauna trailer, the round plunge tub beside it, a garden hose running from the house tap, and 3 metres of clearance from fences and branches.</desc>
+    <rect x="0" y="0" width="560" height="380" rx="12" fill="#e7ece6"/>
+    <rect x="0" y="0" width="560" height="64" fill="#cfd6d2"/><text x="20" y="38" font-family="Familjen Grotesk, sans-serif" font-size="13" font-weight="600" letter-spacing="2" fill="#36413f">HOUSE</text>
+    <circle cx="470" cy="64" r="7" fill="#285f75"/><text x="482" y="88" font-family="Familjen Grotesk, sans-serif" font-size="12" fill="#36413f">Tap</text>
+    <path d="M470 71 C 470 140, 420 150, 380 180 S 330 250, 340 262" fill="none" stroke="#285f75" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <rect x="96" y="128" width="250" height="150" rx="6" fill="none" stroke="#b4471a" stroke-width="2" stroke-dasharray="8 6"/>
+    <rect x="56" y="88" width="330" height="230" rx="18" fill="none" stroke="#55605f" stroke-width="1.2" stroke-dasharray="3 5" opacity=".7"/>
+    <text x="64" y="108" font-family="Familjen Grotesk, sans-serif" font-size="11" fill="#55605f">3 m clearance from fences, sheds, branches</text>
+    <rect x="128" y="160" width="186" height="86" rx="43" fill="#2a211b"/><rect x="140" y="170" width="162" height="66" rx="33" fill="none" stroke="#6b5442" stroke-width="2"/>
+    <circle cx="300" cy="203" r="15" fill="#8cc6dc" opacity=".55"/><rect x="166" y="194" width="26" height="18" rx="3" fill="#ef6a2e"/>
+    <circle cx="372" cy="262" r="30" fill="#c4e4ef" stroke="#285f75" stroke-width="2"/><text x="372" y="306" text-anchor="middle" font-family="Familjen Grotesk, sans-serif" font-size="12" fill="#36413f">Plunge</text>
+    <path d="M96 296 H346" stroke="#141a1c" stroke-width="1.2"/><path d="M96 290 v12 M346 290 v12" stroke="#141a1c" stroke-width="1.2"/><text x="221" y="318" text-anchor="middle" font-family="Familjen Grotesk, sans-serif" font-size="13" font-weight="600" fill="#141a1c">5 m</text>
+    <path d="M78 128 V278" stroke="#141a1c" stroke-width="1.2"/><path d="M72 128 h12 M72 278 h12" stroke="#141a1c" stroke-width="1.2"/><text x="64" y="208" text-anchor="end" font-family="Familjen Grotesk, sans-serif" font-size="13" font-weight="600" fill="#141a1c">3 m</text>
+    <path d="M20 352 H120" stroke="#141a1c" stroke-width="1.2"/><path d="M20 346 v12 M120 346 v12" stroke="#141a1c" stroke-width="1.2"/><text x="132" y="357" font-family="Familjen Grotesk, sans-serif" font-size="12" fill="#36413f">Gate or path: 1.6 m wide for the Barrel</text>
+   </svg>
+   <figcaption>A typical backyard set-up. Not to scale. We confirm every site from photos before the day.</figcaption>
+  </figure>
+  <div class="nl">
+   <p class="eyebrow c rv">What you need</p>
+   <h2 class="rv">A flat spot, a hose, <em>two hours.</em></h2>
+   <ul>
+    <li class="rv"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="12" width="30" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/><path d="M5 33h30" stroke="currentColor" stroke-width="2"/></svg><div><b>A level 3 × 5 m space</b>Grass, gravel, pavers or a sturdy deck. We level small slopes with blocks.</div></li>
+    <li class="rv"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 8v8a6 6 0 0 0 6 6h12a6 6 0 0 1 6 6v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="7" r="3" fill="currentColor"/></svg><div><b>A garden hose within 25 m</b>Only to fill the plunge tub. No power needed: the stove burns wood and the lights run on batteries.</div></li>
+    <li class="rv"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 11v9l6 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><div><b>Two hours before guests</b>Forty-five minutes to set up and about an hour to heat. Earlier is fine; we will happily light it at noon.</div></li>
+    <li class="rv"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30h28M10 30V14l10-6 10 6v16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 30v-8h6v8" fill="none" stroke="currentColor" stroke-width="2"/></svg><div><b>A way in</b>The Barrel trailer needs a 1.6 m gate or path. The Panorama needs driveway or road access.</div></li>
+   </ul>
+   <div class="incl rv" aria-label="Included in every rental"><span>Firewood for the day</span><span>Towels</span><span>Delivery &amp; setup</span><span>Fire extinguisher &amp; blanket</span><span>Thermometer &amp; timer</span><span>Pickup &amp; cleaning</span></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- gallery: where we've parked -->
+<section class="gal" id="parked" aria-labelledby="galH"><div class="ss">
+ <div class="head"><div><p class="eyebrow">Where we’ve parked</p><h2 id="galH">Anywhere flat, <em>near the cold.</em></h2></div><p class="cnt" aria-hidden="true"><b id="gn">01</b>/ 05</p></div>
+ <div class="track" id="track">
+  <article class="gcard w"><span class="no" aria-hidden="true">01</span><div class="ph" style="background:#5e5e5e"><img src="assets/g-beach.webp" width="1200" height="801" alt="Two women sitting in a modern sauna with a glass wall, looking out at grey dunes." loading="lazy" decoding="async"><span class="tag">Beach</span><span class="sample">Stock photo</span></div><h3>A beach, by permit</h3><p>Beach set-ups need a park permit. We know the forms for Ambleside, Spanish Banks and White Rock, and we time the plunge with the tide.</p></article>
+  <article class="gcard"><span class="no" aria-hidden="true">02</span><div class="ph" style="background:#9b958f"><img src="assets/g-lake.webp" width="800" height="1200" alt="A woman in a black swimsuit at the edge of a wooden tub, looking out over a calm lake." loading="lazy" decoding="async"><span class="tag">Cottage</span><span class="sample">Stock photo</span></div><h3>A lake that is already cold</h3><p>At a cottage the lake can be your plunge. We still bring the tub for people who would rather not swim in October.</p></article>
+  <article class="gcard"><span class="no" aria-hidden="true">03</span><div class="ph" style="background:#5b6067"><img src="assets/g-mtn.webp" width="800" height="1200" alt="A wooden tub on a deck under string lights, with snowy peaks behind at dusk." loading="lazy" decoding="async"><span class="tag">Sea-to-Sky</span><span class="sample">Stock photo</span></div><h3>Up the highway</h3><p>Squamish and Whistler by request, for cabins, chalets and retreat weekends. Two nights minimum up there.</p></article>
+  <article class="gcard w"><span class="no" aria-hidden="true">04</span><div class="ph" style="background:#b7b3b0"><img src="assets/g-snow.webp" width="1200" height="802" alt="A snowy backyard with a fence, evergreens and two people making snow angels." loading="lazy" decoding="async"><span class="tag">Backyard</span><span class="sample">Stock photo</span></div><h3>The first snow</h3><p>Snow is the best plunge there is. The stove does not mind the cold, and we shovel a path to the door.</p></article>
+  <article class="gcard"><span class="no" aria-hidden="true">05</span><div class="ph" style="background:#4d3527"><img src="assets/g-stones.webp" width="800" height="1000" alt="Two people relaxing in a cedar sauna while water is ladled onto a column of hot stones and steam rises." loading="lazy" decoding="async"><span class="tag">Retreat</span><span class="sample">Stock photo</span></div><h3>Wellness days &amp; retreats</h3><p>Teams, yoga retreats and birthdays. Our host runs the rounds, the löyly and the cold so nobody has to.</p></article>
+  <article class="gcard cta"><div class="ph"><div><h3>Your yard is next.</h3><a class="btn" href="#plan">Check your dates <i aria-hidden="true">→</i></a></div></div><h3>Anywhere flat</h3><p>Backyards, beaches, cottages, rooftops with a crane, office car parks.</p></article>
+ </div>
+ <div class="gbar" aria-hidden="true"><i id="gbar"></i></div>
+</div></section>
+
+<!-- packages -->
+<section class="pr lt" id="prices" aria-labelledby="prH"><div class="wrap">
+ <div class="prh"><div><p class="eyebrow rv">Prices · CAD, before tax</p><h2 id="prH" class="rv">Three ways to <em>get warm.</em></h2></div>
+  <p class="lead rv">Every rental includes delivery in Vancouver and Burnaby, setup, the first fire, firewood for the day, towels, a safety walk-through and pickup. Other areas have a small delivery fee.</p></div>
+ <div class="pk">
+  <article class="rv"><h3>Weekend Barrel</h3><p class="ph">Friday to Sunday, up to 6 people</p><p class="price">$495</p><p class="per">Then $100 a day</p><ul><li>Cedar barrel sauna with window</li><li>Firewood for three days</li><li>Towels for six</li><li>Delivered, lit and picked up</li></ul><a class="btn" href="#plan" data-pkg="barrel">Plan a Barrel weekend</a></article>
+  <article class="mid rv" style="--dl:.08s"><span class="flag">Most booked</span><h3>Barrel + Plunge</h3><p class="ph">The full contrast weekend, up to 6 people</p><p class="price">$695</p><p class="per">Then $125 a day</p><ul><li>Everything in Weekend Barrel</li><li>Cold-plunge tub, filled and lidded</li><li>Session timer and a laminated guide</li><li>Birch whisk to try</li></ul><a class="btn hot" href="#plan" data-pkg="barrelplunge">Plan the full weekend <i aria-hidden="true">→</i></a></article>
+  <article class="rv" style="--dl:.16s"><h3>Panorama Event Day</h3><p class="ph">Glass-wall sauna for up to 8, with a host</p><p class="price"><small style="margin:0 6px 0 0">from</small>$1,200</p><p class="per">One day, up to 6 hours hosted</p><ul><li>Panorama sauna and plunge tub</li><li>Host runs rounds and löyly</li><li>Robes for eight</li><li>Birthdays, launches, weddings</li></ul><a class="btn" href="#plan" data-pkg="panorama">Plan an event day</a></article>
+ </div>
+ <div class="corp rv"><div><h3>Corporate wellness days</h3><p>Two saunas, three plunges, a host and a schedule for up to 60 people, at your office, a park or an offsite. We handle permits and insurance certificates.</p></div><a class="btn ink" href="#book" data-pkg="corporate">Ask for a quote</a></div>
+</div></section>
+
+<!-- plan your rental -->
+<section class="pl lt" id="plan" aria-labelledby="plH"><div class="wrap">
+ <div class="plh"><div><p class="eyebrow c rv">Plan your rental</p><h2 id="plH" class="rv">Dates, place, <em>price.</em></h2></div>
+  <p class="lead rv">Pick a start and an end, tell us where, choose a sauna and the extras. The price on the right updates as you go and carries straight into the booking.</p></div>
+ <div class="plg">
+  <div class="plf">
+   <div class="blk rv"><header><h3>1 · Dates</h3><p class="note">Tap a start day, then an end day. Up to 7 days.</p></header>
+    <div class="cals" id="pCal"></div>
+    <div class="callg"><span><i></i>Your dates</span><span><i class="t"></i>Booked</span><span><i class="w"></i>Weekend</span><span class="sample">Sample availability</span></div>
+    <p class="rangeo" id="pRange" aria-live="polite"></p>
+   </div>
+   <div class="blk rv"><header><h3>2 · Delivery zone</h3><p class="note">Sample fees. Not to scale.</p></header>
+    <div class="mapw">
+     <div class="map">
+      <svg viewBox="0 0 600 440" role="img" aria-labelledby="mapT"><title id="mapT">Map of Metro Vancouver delivery zones</title>
+       <rect width="600" height="440" fill="#b9ccd1"/>
+       <g id="zs">
+        <path class="z" data-z="ns" d="M60,0 L600,0 L600,150 L452,150 L436,118 L428,150 L380,160 L330,150 L270,152 L215,140 L170,128 L140,100 L110,60 L80,30 Z"/>
+        <path class="z" data-z="van" d="M118,190 L150,176 L190,182 L228,170 L262,176 L300,170 L350,176 L400,174 L432,172 L440,200 L444,250 L440,290 L380,292 L320,296 L250,294 L190,292 L140,286 L112,260 L104,220 Z"/>
+        <path class="z" data-z="tri" d="M432,172 L470,165 L530,160 L600,156 L600,262 L540,268 L490,280 L446,290 L444,250 L440,200 Z"/>
+        <path class="z" data-z="rich" d="M100,306 L190,304 L260,308 L330,312 L380,318 L360,350 L330,384 L300,420 L262,440 L170,440 L120,410 L96,360 Z"/>
+        <path class="z" data-z="sur" d="M392,316 L446,302 L494,292 L546,280 L600,276 L600,440 L300,440 L322,410 L346,380 L372,348 Z"/>
+        <rect class="z" data-z="s2s" x="14" y="14" width="132" height="58" rx="10"/>
+       </g>
+       <path d="M432,160 L436,110 L446,40 L452,0" fill="none" stroke="#b9ccd1" stroke-width="9" stroke-linecap="round"/>
+       <text class="w" x="20" y="250">Strait of</text><text class="w" x="20" y="268">Georgia</text>
+       <text class="w" x="236" y="166" style="font-size:12px">Burrard Inlet</text>
+       <text class="w" x="150" y="301" style="font-size:12px">Fraser River</text>
+       <text x="300" y="92" text-anchor="middle">NORTH SHORE</text>
+       <text x="275" y="238" text-anchor="middle">VANCOUVER</text><text x="275" y="254" text-anchor="middle">BURNABY</text>
+       <text x="524" y="212" text-anchor="middle">NEW WEST</text><text x="524" y="228" text-anchor="middle">TRI-CITIES</text>
+       <text x="232" y="372" text-anchor="middle">RICHMOND</text><text x="232" y="388" text-anchor="middle">DELTA</text>
+       <text x="490" y="366" text-anchor="middle">SURREY · LANGLEY</text><text x="490" y="382" text-anchor="middle">WHITE ROCK</text>
+       <text x="80" y="40" text-anchor="middle">↑ SEA-TO-SKY</text><text x="80" y="58" text-anchor="middle" style="font-weight:500;letter-spacing:0">Squamish · Whistler</text>
+       <g aria-hidden="true"><circle cx="400" cy="232" r="6" fill="#141a1c"/><circle cx="400" cy="232" r="12" fill="none" stroke="#141a1c" stroke-width="1.5" opacity=".4"/><text x="388" y="214" text-anchor="end" style="font-weight:500;letter-spacing:0;font-size:10.5px">Our yard</text></g>
+      </svg>
+     </div>
+     <div class="zl" id="zl" role="radiogroup" aria-label="Delivery zone"></div>
+    </div>
+   </div>
+   <div class="blk rv"><header><h3>3 · Sauna</h3><p class="note">Both are wood-fired, cedar-lined and towable.</p></header>
+    <div class="units" role="radiogroup" aria-label="Sauna">
+     <label class="unit"><input type="radio" name="unit" value="barrel" checked><span><img src="assets/u-barrel.webp" width="900" height="675" alt="A dark cedar barrel sauna with a glass end, parked on grass beside two wooden chairs." loading="lazy" decoding="async"><span class="ck"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ut"><b>The Barrel <small>$295 + $100/day</small></b><em>Up to 6 people. Round window end. Needs a 1.6 m gate.</em></span></span></label>
+     <label class="unit"><input type="radio" name="unit" value="panorama"><span><img src="assets/u-pano.webp" width="900" height="675" alt="A timber sauna with a full glass wall, two people inside, dune grass outside." loading="lazy" decoding="async"><span class="ck"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ut"><b>The Panorama <small>$450 + $150/day</small></b><em>Up to 8 people. A full glass wall. Driveway access.</em></span></span></label>
+    </div>
+    <label class="plunge"><img src="assets/u-plunge.webp" width="900" height="675" alt="A galvanised steel tub on a small timber deck by a pond, a towel over its edge." loading="lazy" decoding="async"><span><b>Add a cold-plunge tub</b><em>Filled from your hose, 4 to 10 °C with ice. $150, then $25 a day.</em></span><span class="tog"><input type="checkbox" id="pPlunge" checked><span class="tr"></span><span class="vh">Add a cold-plunge tub</span></span></label>
+    <p class="cap" style="margin-top:10px">Stock photos (Pexels), shown to give the idea. Not our units.</p>
+   </div>
+   <div class="blk rv"><header><h3>4 · Extras</h3><p class="note">Towels and firewood for the day are always included.</p></header>
+    <div class="adds" id="adds"></div>
+   </div>
+  </div>
+  <aside class="plo"><div class="quote" id="quote" aria-live="polite" aria-atomic="true">
+   <span class="sample">Sample quote</span>
+   <p class="big"><b id="qT">$695</b><small>before tax</small></p>
+   <p class="sub" id="qSub">Barrel + plunge, 3 days, Vancouver.</p>
+   <dl id="qL"></dl>
+   <p class="dep"><span>30% deposit holds the dates</span><b id="qD">$234</b></p>
+   <button class="btn hot" type="button" id="qBook">Book these dates <i aria-hidden="true">→</i></button>
+   <p class="fine" id="qFine">Taxes are GST 5% and PST 7%. A $250 damage hold is placed on your card at delivery and released at pickup.</p>
+  </div></aside>
+ </div>
+</div></section>
+
+<!-- interlude -->
+<section class="dusk" id="dusk" aria-labelledby="duskH">
+ <div class="bg" id="dbg"><img src="assets/dusk-m.webp" srcset="assets/dusk-m.webp 1100w, assets/dusk.webp 2000w" sizes="100vw" width="2000" height="1333" alt="" loading="lazy" decoding="async"><canvas id="dcv" aria-hidden="true"></canvas></div>
+ <div class="wrap">
+  <div class="t"><p class="eyebrow rv">At the end of the day</p><h2 id="duskH" class="rv">Twenty minutes, <em class="c">then the sea.</em></h2><p class="lead rv">The best round is the last one, as the light goes. Heat until the stones tick, walk down to the water, and come back to a bench that is still warm.</p><p class="cap">Stock photo (Pexels): a bathing hut on a lake at dusk. The rising steam is drawn live.</p></div>
+  <div class="side rv"><ol><li><b>20 min</b><span>On the top bench, a ladle of water every five minutes.</span></li><li><b>1 min</b><span>In the sea, or the tub. Shoulders under, slow breaths.</span></li><li><b>10 min</b><span>Wrapped in a robe, watching the steam come off you.</span></li></ol></div>
+ </div>
+</section>
+
+<!-- safety -->
+<section class="sf lt" id="safety" aria-labelledby="sfH"><div class="wrap sfg">
+ <div class="l"><p class="eyebrow rv">Safety</p><h2 id="sfH" class="rv">Hot is good. <em>Careful</em> is better.</h2><p class="lead rv">Every rental starts with a ten-minute walk-through of the stove, the door and the plunge, and a laminated card that stays on the wall.</p></div>
+ <ul class="sfl">
+  <li class="rv"><b>Hydrate</b><p>Water before, between rounds and after. Sweating out a litre in an hour is normal.</p></li>
+  <li class="rv"><b>Alcohol after, not during</b><p>Drinking in the heat or before a plunge is how people get hurt. Save the toast for the robe.</p></li>
+  <li class="rv k"><b>Heart, blood pressure, pregnancy</b><p>If you have a heart condition, high or low blood pressure, are pregnant or take medication that affects them, talk to your doctor before you book.</p></li>
+  <li class="rv k"><b>Never plunge alone</b><p>Cold water takes your breath. Always have someone on the deck, enter slowly, and get out if you shiver hard.</p></li>
+  <li class="rv"><b>Kids, with you</b><p>Children are welcome with an adult beside them, on the lower bench, for shorter rounds.</p></li>
+  <li class="rv"><b>Fire safety</b><p>A spark arrestor on every chimney, an extinguisher and blanket on every trailer, 3 m clearance, and we check local burn bans before we light.</p></li>
+ </ul>
+</div></section>
+
+<!-- reviews -->
+<section class="rvw" aria-labelledby="rvH"><div class="wrap rg">
+ <div class="q"><p class="eyebrow" id="rvH">Kind words <span class="sample">Sample reviews</span></p>
+  <blockquote>“Twelve of us, a backyard in Kits and a February night. By the third round nobody was on their phone. <em>Best birthday</em> I’ve thrown.”</blockquote><cite>Maya, Kitsilano · Barrel + Plunge, 3 days</cite></div>
+ <div class="side"><p class="score"><b class="num">4.9</b>average across 112 sample reviews</p>
+  <div><p>“Freya lit it at noon and showed us the löyly. The plunge was 6 °C. I have never slept better.”</p><cite class="cap">Dev &amp; Sam, North Vancouver · Weekend Barrel</cite></div>
+  <div><p>“We ran a wellness day for forty people. Jordan’s team handled the permit, the insurance letter and the timing.”</p><cite class="cap">People team, Mount Pleasant · Corporate day</cite></div></div>
+</div></section>
+
+<!-- booking -->
+<section class="book lt" id="book" aria-labelledby="bookH"><div class="wrap bk">
+ <div class="l"><p class="eyebrow">Book</p><h2 id="bookH" tabindex="-1">Hold your <em>dates.</em></h2><p class="lead">Five short steps. Nothing is charged and, on this demo site, nothing is sent.</p>
+  <ul class="assure"><li><b>We reply within a day</b>Every day, 8 a.m. to 8 p.m. Saturdays fill first from October to March.</li><li><b>30% deposit holds the dates</b>Only after we have checked your site. The rest is due at delivery.</li><li><b>Free date change up to 7 days out</b>Weather we can’t work in, like a burn ban or a windstorm, is always a free move.</li></ul></div>
+ <div class="flow" id="flow"><ol class="prog" id="prog"><li>Dates</li><li>Sauna</li><li>Site</li><li>Contact</li><li>Review</li></ol><div id="step"></div></div>
+</div></section>
+
+<!-- FAQ -->
+<section class="faq lt" id="faq" aria-labelledby="faqH"><div class="wrap fq">
+ <div><p class="eyebrow">Questions</p><h2 id="faqH">Before you <em>book.</em></h2></div>
+ <div>
+  <details open><summary>How hot does it get?</summary><div class="ans"><p>The top bench sits between 80 and 90 °C, the lower bench around 65 °C. You control it with the stove: more wood for more heat, the door open a crack to cool it down. Löyly, water on the stones, makes it feel hotter without changing the number much.</p></div></details>
+  <details><summary>How long does it take to heat up?</summary><div class="ans"><p>About an hour from a cold start, a little longer in snow. We light it when we set up, so it is ready around the time we leave. After that, one log every 30 minutes keeps it there.</p></div></details>
+  <details><summary>What if it rains or snows?</summary><div class="ans"><p>It is better in the rain, honestly. The saunas are sealed and the stove does not mind. We only move a booking for a burn ban, a windstorm warning, or roads we cannot tow on, and that move is free.</p></div></details>
+  <details><summary>Will the smoke bother my neighbours?</summary><div class="ans"><p>We burn dry, kiln-dried hardwood, which smokes for a few minutes at lighting and very little after. The chimney has a spark arrestor and sits above head height. A friendly note next door never hurts; we can give you one.</p></div></details>
+  <details><summary>I live in a strata or a condo. Can I still book?</summary><div class="ans"><p>Often, yes, in a visitor parking area, a courtyard or a rooftop with strata approval. We send your strata council a short letter with our insurance certificate and fire safety details, and they decide.</p></div></details>
+  <details><summary>Are you insured?</summary><div class="ans"><p>Yes. Ember Tide carries commercial general liability insurance, and we can name your strata, venue or employer as additional insured for events. Certificates are free and usually same day.</p></div></details>
+  <details><summary>Who cleans the sauna?</summary><div class="ans"><p>We do. Benches are scrubbed and aired between every rental, the plunge is drained, sanitised and refilled fresh for every booking, and towels are washed hot. You just leave it as you would a hotel room.</p></div></details>
+  <details><summary>What is the cancellation policy?</summary><div class="ans"><p>Move your dates for free up to 7 days before delivery. Cancel more than 7 days out and the deposit comes back in full; inside 7 days it becomes credit for another date within a year. Weather and burn-ban moves are always free.</p></div></details>
+  <details><summary>Can kids use the sauna?</summary><div class="ans"><p>Children are welcome with an adult right beside them, on the lower bench, for short rounds of five to ten minutes. The plunge is for over-12s with a parent on the deck. Renters must be 21 or over.</p></div></details>
+  <details><summary>Is it accessible?</summary><div class="ans"><p>The Panorama has a wide door, a low step and a lower bench at seat height, and we can bring a ramp and a grab rail for the plunge. The Barrel has a higher step. Tell us what you need when you book and we will plan the set-up around it.</p></div></details>
+ </div>
+</div></section>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="fcta"><h2>Light the <em>fire.</em></h2><a class="btn hot" href="#plan">Plan your rental <i aria-hidden="true">→</i></a></div>
+  <div class="fcols">
+   <div><h3>Where</h3>Vancouver, BC. Metro Vancouver and the North Shore. Squamish and Whistler by request.</div>
+   <div><h3>Hours</h3>Every day, 8 a.m. to 8 p.m.<br>Deliveries from 9 a.m.<br>Messages answered within a day.</div>
+   <div><h3>Who</h3><b>Freya Lindqvist</b> and <b>Jordan Chen</b>, founders, with a small crew of drivers and hosts.</div>
+   <div><h3>Follow</h3>Instagram <b id="handle">@embertide.saunas</b><br><button class="copy" type="button" id="copyBtn">Copy handle</button></div>
+  </div>
+ </div>
+ <div class="word" aria-hidden="true">Ember <em>Tide</em></div>
+ <div class="wrap"><p class="legal"><span>Demo concept site. Fictional business: Ember Tide, Freya Lindqvist and Jordan Chen are invented, reviews and availability are samples. Photos and video: Pexels (stock, not our saunas or guests). Music: “Ambient” by Arulo, Mixkit Stock Music Free License.</span><span>Prices in CAD, before GST and PST.</span></p></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="mbar" id="mbar"><p><b>From $495</b><span>A weekend, delivered &amp; lit</span></p><a class="btn hot" href="#plan">Plan a rental</a></div>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,k)=>a+(b-a)*k,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),cad=n=>'$'+Math.round(n).toLocaleString('en-CA');
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* in-page links: smooth; package buttons preset the planner; the skip link moves focus */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1),t=document.getElementById(id);if(!t)return;e.preventDefault();
+ if(a.dataset.pkg)preset(a.dataset.pkg);t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});if(a.classList.contains('skip')){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}});
+/* reveals: only what starts below the fold is hidden, so content reads even if observers never fire */
+if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ $$('.rv').forEach(el=>{if(el.closest('.hero'))return;if(el.getBoundingClientRect().top>innerHeight*.92){el.classList.add('pre');io.observe(el)}});
+ requestAnimationFrame(()=>$$('.hero .rv').forEach(el=>{el.classList.add('pre');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('pre')))}))}
+$$('img[loading=lazy]').forEach(im=>{if(im.complete&&im.naturalWidth)return;im.classList.add('lz');const d=()=>im.classList.remove('lz');im.addEventListener('load',d,{once:true});im.addEventListener('error',d,{once:true})});
+const toastEl=$('#toast');let toastT=0;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2800)}
+
+/* ---------- audio: one context, one bus. The music and every generated sound pass through it. Nothing is noise-based, so nothing hisses ---------- */
+const AU={ctx:null};window.__etAudio={level:0,playing:false};
+function auInit(){if(AU.ctx)return true;const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;const c=AU.ctx=new C();
+ AU.out=c.createGain();AU.out.gain.value=.78;const lim=c.createDynamicsCompressor();lim.threshold.value=-6;lim.knee.value=6;lim.ratio.value=8;lim.attack.value=.005;lim.release.value=.25;AU.out.connect(lim);lim.connect(c.destination);
+ AU.an=c.createAnalyser();AU.an.fftSize=1024;AU.an.smoothingTimeConstant=.6;
+ AU.cue=c.createGain();AU.cue.gain.value=.6;AU.cue.connect(AU.out);return true}
+function meter(){const A=window.__etAudio;if(!AU.an)return;if(!AU.td)AU.td=new Float32Array(AU.an.fftSize);AU.an.getFloatTimeDomainData(AU.td);let e=0;for(let i=0;i<AU.td.length;i++)e+=AU.td[i]*AU.td[i];const rms=Math.sqrt(e/AU.td.length);
+ AU.avg=AU.avg?AU.avg+(rms-AU.avg)*.015:rms;A.rms=rms;A.level=clamp(.35+(rms/Math.max(1e-4,AU.avg)-1)*1.4)}
+/* pure tones with soft envelopes: a bell is a few inharmonic sine partials, a thud is a falling low sine */
+function tone(f,f2,dur,peak,type,when,att){const c=AU.ctx,t=c.currentTime+(when||0),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur*.4);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+(att||.006));g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AU.cue);o.start(t);o.stop(t+dur+.05)}
+function bell(f,peak,ratios,when){(ratios||[1,2.01,3.02]).forEach((r,i)=>tone(f*r,0,(2.6-i*.55),peak/(1+i*1.4),'sine',(when||0)+i*.004,.008))}
+const SFX={last:0,ok(){if(!TR.live||!AU.ctx)return false;const n=performance.now();if(n-this.last<40)return false;this.last=n;return true},
+ tick(){if(!this.ok())return;tone(1180,960,.14,.022,'sine')},
+ pick(){if(!this.ok())return;tone(620,700,.09,.02,'sine')},
+ notch(hot){if(!this.ok())return;tone(hot?330:880,hot?300:820,.22,.02,'sine')},
+ heat(){if(!TR.live||!AU.ctx)return;bell(196,.06,[1,2.01,3.02]);tone(82,52,.5,.08,'sine',0,.01)},
+ cold(){if(!TR.live||!AU.ctx)return;bell(587,.045,[1,2.76,5.4])},
+ rest(){if(!TR.live||!AU.ctx)return;tone(70,46,.6,.07,'sine',0,.012);bell(392,.025,[1,2.01])},
+ /* water on the stones: a soft low swell and a warm thump. Deliberately no hiss */
+ loyly(){if(!TR.live||!AU.ctx)return;tone(98,60,.7,.09,'sine',0,.02);tone(196,150,1.4,.03,'sine',.05,.25);tone(294,262,1.8,.012,'sine',.1,.5)},
+ ripple(){if(!TR.live||!AU.ctx)return;tone(740,520,.4,.025,'sine');tone(1110,820,.3,.01,'sine',.06)},
+ done(){if(!TR.live||!AU.ctx)return;[392,494,587,784].forEach((f,i)=>bell(f,.035,[1,2.01],i*.32))}};
+
+/* ---------- music: Mixkit "Ambient" by Arulo, a seamless 57 s loop. Sound is on by default ---------- */
+const TR={on:true,live:false,starting:false,buf:null,ab:null,dec:null,src:null,zone:'',LOOP:57.03};
+const sndBtn=$('#snd'),sndLbl=$('#sndLbl'),sndSt=$('#sndSt'),hsnd=$('#hsnd'),hsndT=$('#hsndT');
+if(store.get('et-sound')==='0')TR.on=false;
+const pref=v=>store.set('et-sound',v?'1':'0');
+function sndUI(){sndBtn.setAttribute('aria-pressed',TR.on);sndLbl.textContent=TR.on?'Sound on':'Sound off';sndBtn.setAttribute('aria-label',TR.on?'Sound on, turn off':'Sound off, turn on');const w=TR.on&&!TR.live&&!TR.starting;document.body.classList.toggle('snd-wait',w);
+ hsndT.textContent=w?'Tap anywhere to let the music in':TR.on?'Sound on · slow, warm ambient':'Sound off';hsnd.classList.toggle('off',!TR.on);tmSoundNote()}
+function trFetch(){if(TR.ab)return TR.ab;const a=document.createElement('audio'),op=a.canPlayType('audio/webm; codecs="opus"'),list=op?['assets/track.webm','assets/track.mp3']:['assets/track.mp3','assets/track.webm'];
+ TR.ab=fetch(list[0]).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>null).then(first=>({first,list}));return TR.ab}
+function dec(ab){return new Promise((res,rej)=>{try{const p=AU.ctx.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej)}catch(e){rej(e)}})}
+function trLoad(){if(TR.dec)return TR.dec;
+ TR.dec=trFetch().then(async({first,list})=>{let b=null;if(first)try{b=await dec(first)}catch(e){}
+  if(!b){const r=await fetch(list[1]);if(!r.ok)throw 0;b=await dec(await r.arrayBuffer())}
+  const d=b.getChannelData(0);let lead=0;while(lead<4096&&Math.abs(d[lead])<1e-5)lead++;TR.ls=lead/b.sampleRate;TR.le=Math.min(b.duration,TR.ls+TR.LOOP);TR.buf=b;return b});
+ TR.dec.catch(()=>{TR.dec=null;TR.ab=null});return TR.dec}
+function trChain(){if(TR.lp)return;const c=AU.ctx;TR.lp=c.createBiquadFilter();TR.lp.type='lowpass';TR.lp.frequency.value=20000;TR.lp.Q.value=.5;
+ TR.mix=c.createGain();TR.fade=c.createGain();TR.fade.gain.value=0;TR.lvl=c.createGain();TR.lvl.gain.value=.72;
+ TR.lp.connect(TR.mix);TR.mix.connect(TR.lvl);TR.lvl.connect(TR.fade);TR.fade.connect(AU.out);TR.fade.connect(AU.an)}
+const hold=p=>{const n=AU.ctx.currentTime;p.cancelAndHoldAtTime?p.cancelAndHoldAtTime(n):(p.cancelScheduledValues(n),p.setValueAtTime(p.value,n))};
+function say(m){sndSt.textContent=m}
+function begin(){if(!auInit()){say('This browser cannot play audio.');return}const c=AU.ctx;
+ try{const u=c.createBufferSource();u.buffer=c.createBuffer(1,1,22050);u.connect(c.destination);u.start(0)}catch(e){}
+ const p=c.resume();if(c.state==='running')go();else if(p&&p.then)p.then(()=>{if(c.state==='running')go()}).catch(()=>{})}
+function go(){if(!TR.on||TR.live||TR.starting)return;const c=AU.ctx;TR.starting=true;trChain();sndUI();
+ trLoad().then(()=>{if(!TR.on||!TR.starting)return;const st=c.currentTime+.05,s=c.createBufferSource();s.buffer=TR.buf;s.loop=true;s.loopStart=TR.ls;s.loopEnd=TR.le;s.connect(TR.lp);s.start(st,TR.ls);
+  if(TR.src){try{TR.src.stop(st+3)}catch(e){}}TR.src=s;hold(TR.fade.gain);TR.fade.gain.setValueAtTime(TR.fade.gain.value,st);TR.fade.gain.setTargetAtTime(1,st,reduce?.2:1.4);
+  TR.starting=false;TR.live=true;sndUI();say('Sound on. Ambient, by Arulo, from Mixkit.')})
+ .catch(()=>{TR.starting=false;say('The music could not load. Everything else works without it.');sndUI()})}
+function soundOff(){TR.on=false;pref(0);const was=TR.live||TR.starting;TR.live=false;TR.starting=false;sndUI();say('Sound off.');if(!AU.ctx||!was)return;
+ const c=AU.ctx,n=c.currentTime;hold(TR.fade.gain);TR.fade.gain.setTargetAtTime(0,n,.4);const s=TR.src;setTimeout(()=>{if(TR.src===s&&!TR.live&&!TR.starting){try{s.stop()}catch(e){}TR.src=null}},3000)}
+function toggle(){if(TR.live||TR.starting){soundOff();return}TR.on=true;pref(1);sndUI();begin()}
+sndBtn.addEventListener('click',toggle);
+/* on by default: try at once, else start on the first gesture anywhere. The gesture is never swallowed */
+const GEV=['pointerdown','pointerup','touchend','keydown','click'];
+function firstGesture(e){if(!TR.on||TR.live||TR.starting){if(TR.live||!TR.on)disarm();return}
+ if(e.type==='pointerdown'&&e.pointerType!=='mouse')return;if(e.type==='pointerup'&&e.pointerType==='mouse')return;if(e.type==='keydown'&&(e.key==='Escape'||e.key==='Tab'||e.repeat))return;
+ if(e.target&&e.target.closest&&e.target.closest('[data-snd]'))return;begin()}
+const disarm=()=>GEV.forEach(t=>removeEventListener(t,firstGesture,true));GEV.forEach(t=>addEventListener(t,firstGesture,true));
+function tryAutoplay(){if(!TR.on)return;
+ const pol=navigator.getAutoplayPolicy?(()=>{try{return navigator.getAutoplayPolicy('audiocontext')}catch(e){return''}})():'';
+ if(pol==='allowed'){begin();return}if(pol==='disallowed'||pol==='allowed-muted')return;
+ const sr=8000,n=800,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>[...s].forEach((ch,i)=>v.setUint8(o+i,ch.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ const url=URL.createObjectURL(new Blob([b],{type:'audio/wav'})),a=new Audio(url);a.volume=.01;
+ const done=()=>setTimeout(()=>URL.revokeObjectURL(url),4000);const p=a.play();if(p&&p.then)p.then(()=>{a.pause();done();if(TR.on&&!TR.live&&!TR.starting)begin()}).catch(done)}
+document.body.classList.add('hint-on');setTimeout(()=>document.body.classList.remove('hint-on'),7000);
+document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend();else AU.ctx.resume()});
+
+/* ---------- one rAF loop for every scroll-linked value ---------- */
+const film=$('#film'),kw=$('#kw'),ftop=$('#ftop'),knock=$('#knock'),fcap=$('#fcap'),fshade=$('#fshade'),fhint=$('#fhint'),filmv=$('#filmv');
+const gal=$('#parked'),track=$('#track'),gbar=$('#gbar'),gn=$('#gn'),cards=$$('.gcard'),nav=$('#nav'),mbar=$('#mbar'),bookSec=$('#book'),planSec=$('#plan'),foot=$('footer');
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
+let fp=0,gp=0,lastY=scrollY,navHid=false,curLink=null;
+const navLinks=$$('.nav ul a').map(a=>[a,document.getElementById(a.getAttribute('href').slice(1))]);
+const lights=$$('section.lt');
+/* scroll mix: open over the footage, softer where you read, price and book; the hot/cold zone follows the thermometer */
+const ZN=[['hero',$('#top'),20000,1],['film',film,20000,1],['hotcold',$('#hotcold'),6000,.92],['timer',$('#timer'),5200,.8],['how',$('#how'),3000,.62],['parked',gal,16000,.95],['prices',$('#prices'),2600,.58],['plan',planSec,2200,.52],['dusk',$('#dusk'),9000,.95],['safety',$('#safety'),2200,.55],['reviews',$('.rvw'),3000,.62],['book',bookSec,1600,.46],['faq',$('#faq'),1600,.46],['footer',foot,2400,.55]];
+let hcCut=0;
+function auFrame(){const A=window.__etAudio,c=AU.ctx;A.playing=!!TR.live;favSync();
+ if(c&&A.playing)meter();else A.level=0;
+ sndBtn.style.setProperty('--lv',reduce||!TR.live?0:(A.level||0).toFixed(3));
+ if(TR.lp){const y=innerHeight*.5;let z=ZN[0];for(const q of ZN){if(!q[1])continue;const r=q[1].getBoundingClientRect();if(r.top<=y&&r.bottom>y){z=q;break}}
+  let cut=z[2];if(z[0]==='hotcold')cut=Math.round(lerp(11000,2600,HC.t)/200)*200;
+  if(z[0]!==TR.zone||cut!==hcCut){const n=c.currentTime;hold(TR.lp.frequency);TR.lp.frequency.setTargetAtTime(cut,n,.8);if(z[0]!==TR.zone){hold(TR.mix.gain);TR.mix.gain.setTargetAtTime(z[3],n,.9)}TR.zone=z[0];hcCut=cut;A.zone=z[0]}
+  A.cutoff=TR.lp.frequency.value;A.trGain=TR.mix.gain.value*TR.fade.gain.value}}
+function tick(now){const desk=innerWidth>1020;
+ if(!reduce){fp+=(prog(film)-fp)*.12;
+  const z=Math.pow(clamp((fp-.06)/.54),2.6);kw.style.transform='scale('+(1+z*36).toFixed(3)+')';ftop.style.opacity=Math.max(0,1-fp*8);
+  knock.style.opacity=fp<.5?1:Math.max(0,1-(fp-.5)/.12);fshade.style.opacity=clamp((fp-.56)/.16);fcap.classList.toggle('on',fp>.64);fhint.style.opacity=Math.max(0,1-fp*7)}
+ if(desk&&!reduce){gp+=(prog(gal)-gp)*.1;const max=track.scrollWidth-innerWidth;track.style.transform='translate3d('+(-gp*max).toFixed(1)+'px,0,0)';gbar.style.width=(gp*100).toFixed(2)+'%';gn.textContent='0'+Math.min(5,1+Math.floor(gp*5.4));
+  cards.forEach(f=>{const im=f.querySelector('img');if(!im)return;const b=f.getBoundingClientRect(),c=(b.left+b.width/2)/innerWidth-.5;im.style.transform='translate3d('+(c*-6).toFixed(2)+'%,0,0) scale(1.08)'})}
+ const nh=nav.offsetHeight/2;let lite=false;for(const s of lights){const r=s.getBoundingClientRect();if(r.top<nh&&r.bottom>nh){lite=true;break}}
+ if(nav.classList.contains('lite')!==lite)nav.classList.toggle('lite',lite);
+ const br=bookSec.getBoundingClientRect(),pr=planSec.getBoundingClientRect(),fr=foot.getBoundingClientRect();
+ mbar.classList.toggle('up',scrollY>innerHeight*.8&&!(br.top<innerHeight*.9&&br.bottom>0)&&!(pr.top<innerHeight*.6&&pr.bottom>innerHeight*.3)&&!(fr.top<innerHeight*.95));
+ const sy=scrollY;nav.classList.toggle('top',sy<8);nav.style.setProperty('--sp',(sy/Math.max(1,document.documentElement.scrollHeight-innerHeight)).toFixed(4));
+ if(sy>innerHeight)document.body.classList.remove('hint-on');
+ if(!desk){const d=sy-lastY;if(Math.abs(d)>8){navHid=d>0&&sy>innerHeight*.8;lastY=sy}}else navHid=false;
+ if(nav.classList.contains('hid')!==navHid)nav.classList.toggle('hid',navHid);
+ if(desk){const y=innerHeight*.4;let on=null;for(const [a,t] of navLinks){if(!t)continue;const r=t.getBoundingClientRect();if(r.top<=y&&r.bottom>y){on=a;break}}
+  if(on!==curLink){if(curLink)curLink.removeAttribute('aria-current');if(on)on.setAttribute('aria-current','true');curLink=on}}
+ heroFrame(now);hcFrame(now);tmFrame(now);duskFrame();auFrame();
+ requestAnimationFrame(tick)}
+
+/* ---------- hero: real footage in a frame that eases closer as you scroll ---------- */
+const frame=$('#frame'),hv=$('#hv'),heroV=$('#heroV'),heroSec=$('#top'),tcH=$('#tcH');let hp=0,hlx=.3,hlt=.3,tcN=0;
+function heroFrame(now){const r=heroSec.getBoundingClientRect();if(r.bottom<0)return;
+ if(!reduce)hp+=(clamp(-r.top/Math.max(1,r.height))-hp)*.14;
+ hv.style.transform=hp>.001?'scale('+(1+hp*.14).toFixed(4)+')':'';frame.style.transform=hp>.001?'translate3d(0,'+(hp*70).toFixed(1)+'px,0) scale('+(1+hp*.05).toFixed(4)+')':'';
+ hlx+=(hlt-hlx)*.06;frame.style.setProperty('--lx',(hlx*100).toFixed(1)+'%');
+ if(!reduce&&now-tcN>2600){tcN=now;tcH.textContent=(83+Math.round(Math.random()*3))+' °C'}}
+if(!reduce&&matchMedia('(pointer:fine)').matches)$('#hstage').addEventListener('pointermove',e=>{const r=frame.getBoundingClientRect();hlt=clamp((e.clientX-r.left)/r.width)},{passive:true});
+function heroVideo(){if(reduce||heroV.src)return;heroV.src=innerWidth<=1020?heroV.dataset.sd:heroV.dataset.hd;heroV.addEventListener('playing',()=>heroV.classList.add('on'),{once:true});
+ new IntersectionObserver(e=>{e[0].isIntersecting&&!document.hidden?heroV.play().catch(()=>{}):heroV.pause()}).observe(frame);
+ document.addEventListener('visibilitychange',()=>{document.hidden?heroV.pause():frame.getBoundingClientRect().bottom>0&&heroV.play().catch(()=>{})})}
+const onLoad=(f,d)=>document.readyState==='complete'?setTimeout(f,d):addEventListener('load',()=>setTimeout(f,d));
+onLoad(heroVideo,300);
+onLoad(()=>{if(reduce)return;const fsrc=()=>{if(!filmv.src)filmv.src=(innerWidth<=1020?filmv.dataset.sd:filmv.dataset.hd)};addEventListener('scroll',fsrc,{passive:true,once:true});new IntersectionObserver(e=>{if(e[0].isIntersecting&&e[0].intersectionRatio>0){fsrc();filmv.play().catch(()=>{})}else filmv.pause()},{threshold:[0,.002]}).observe(film)},800);
+if(reduce){filmv.src=filmv.dataset.sd;filmv.removeAttribute('loop')}
+track.setAttribute('tabindex','0');track.setAttribute('role','region');track.setAttribute('aria-label','Five places we have parked, scroll sideways or use the arrow keys');
+track.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const dir=e.key==='ArrowRight'?1:-1;
+ if(innerWidth>1020&&!reduce){const H=gal.offsetHeight-innerHeight;scrollBy({top:dir*H/5,behavior:'smooth'})}else track.scrollBy({left:dir*track.clientWidth*.8,behavior:reduce?'auto':'smooth'})});
+
+/* ---------- signature: hot / cold. Real photographs; the heat, steam, glow, frost and ripples are drawn in WebGL ---------- */
+const stage=$('#stage'),hcv=$('#hcv'),thermo=$('#thermo'),knob=$('#knob'),steamV=$('#steamV'),rdT=$('#rdT'),rdL=$('#rdL'),rdS=$('#rdS'),labH=$('#labH'),labC=$('#labC'),hcnudge=$('#hcnudge'),coldImg=stage.querySelector('img.fb.c');
+const HC={t:.78,tt:.78,burst:0,rip:[[0,0,-99],[0,0,-99],[0,0,-99],[0,0,-99]],ri:0,gl:null,vis:false,zone:'',touched:false};window.__etHC=HC;
+const TA=[[0,4],[.42,12],[.56,16],[.68,60],[.85,82],[1,95]];
+function tempOf(t){for(let i=1;i<TA.length;i++)if(t<=TA[i][0]){const a=TA[i-1],b=TA[i];return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0])}return 95}
+const ZT=[[.18,'The plunge','Breathe out slowly. Count to sixty.','c'],[.42,'Cold water','Shoulders under. The first ten seconds are the worst.','c'],[.56,'On the deck','Wrapped in a towel, steaming in the air.','m'],[.75,'Lower bench','Gentle heat. Start your first round here.','h'],[.9,'Top bench','Dry heat, eucalyptus on the stones.','h'],[1.01,'Löyly','Water on the stones. The steam rolls down to you.','h']];
+function zoneOf(t){return ZT.find(z=>t<z[0])||ZT[ZT.length-1]}
+function hcSet(t,src){HC.tt=clamp(t);if(src!=='anim'){HC.t=HC.tt}hcUI();if(!HC.touched&&src){HC.touched=true;hcnudge.classList.add('off')}}
+function hcUI(){const t=HC.t,z=zoneOf(t),deg=Math.round(tempOf(t));
+ thermo.style.setProperty('--t',t.toFixed(4));
+ rdT.innerHTML=deg+'<sup>°C</sup>';rdL.textContent=z[1];rdS.textContent=z[2];
+ const col=z[3]==='c'?'var(--glacier)':z[3]==='m'?'var(--steam)':t>.9?'var(--ember-l)':'var(--ember)';$('#rd').style.setProperty('--tc',col);
+ thermo.style.setProperty('--bc',t<.42?'var(--glacier)':'var(--ember)');
+ knob.setAttribute('aria-valuenow',deg);knob.setAttribute('aria-valuetext',deg+' degrees, '+z[1].toLowerCase());
+ labH.classList.toggle('on',t>=.45);labC.classList.toggle('on',t<.45);
+ coldImg.style.setProperty('--co',(1-clamp((t-.34)/.22)).toFixed(3));
+ if(z[1]!==HC.zone){const was=HC.zone;HC.zone=z[1];if(was){const hot=z[3]==='h';if(was&&((zoneOf(t)[3]==='c')!==(ZT.find(q=>q[1]===was)[3]==='c'))){hot?SFX.heat():SFX.cold()}else SFX.notch(hot)}}}
+let tdrag=null;
+function tFromY(y){const tb=thermo.querySelector('.tube').getBoundingClientRect();return clamp(1-(y-tb.top-4)/(tb.height-8))}
+thermo.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();tdrag=e.pointerId;thermo.setPointerCapture(e.pointerId);thermo.classList.add('drag');knob.focus({preventScroll:true});hcSet(tFromY(e.clientY),'drag');SFX.pick()});
+thermo.addEventListener('pointermove',e=>{if(tdrag!==e.pointerId)return;hcSet(tFromY(e.clientY),'drag')});
+const tEnd=e=>{if(tdrag!==e.pointerId)return;tdrag=null;thermo.classList.remove('drag')};thermo.addEventListener('pointerup',tEnd);thermo.addEventListener('pointercancel',tEnd);
+knob.addEventListener('keydown',e=>{const k=e.key;let n=null;const st=e.shiftKey?.1:.03;
+ if(k==='ArrowUp'||k==='ArrowRight')n=HC.tt+st;else if(k==='ArrowDown'||k==='ArrowLeft')n=HC.tt-st;else if(k==='PageUp')n=HC.tt+.1;else if(k==='PageDown')n=HC.tt-.1;else if(k==='Home')n=0;else if(k==='End')n=1;
+ if(n!=null){e.preventDefault();hcSet(n,'key')}});
+/* tap the water to make ripples (cold side only), pour water on the stones (hot side) */
+function ripple(x,y){HC.rip[HC.ri%4]=[x,y,performance.now()/1000];HC.ri++}
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.thermo'))return;if(HC.t<.45){const r=stage.getBoundingClientRect();ripple((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);SFX.ripple()}});
+let anim=0;function animTo(t,then){cancelAnimationFrame(anim);const from=HC.t,t0=performance.now(),dur=reduce?1:900;const st=n=>{const k=clamp((n-t0)/dur),e=1-Math.pow(1-k,3);HC.tt=HC.t=from+(t-from)*e;hcUI();if(k<1)anim=requestAnimationFrame(st);else if(then)then()};anim=requestAnimationFrame(st)}
+$('#loyly').addEventListener('click',()=>{HC.touched=true;hcnudge.classList.add('off');const pour=()=>{HC.burst=1;SFX.loyly();rdS.textContent='Löyly. A wave of steam rolls down from the ceiling.'};if(HC.t<.86)animTo(.93,pour);else pour()});
+$('#plungeB').addEventListener('click',()=>{HC.touched=true;hcnudge.classList.add('off');const dip=()=>{ripple(.5,.62);setTimeout(()=>ripple(.42,.7),240);setTimeout(()=>ripple(.6,.66),480);SFX.ripple()};if(HC.t>.2)animTo(.08,dip);else dip()});
+/* WebGL */
+const HVS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}';
+const HFS=`precision highp float;varying vec2 v;uniform sampler2D tH,tC,tS;uniform float time,t,burst,hasV,asp;uniform vec3 r0,r1,r2,r3;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x),u.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*noise(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
+vec2 cover(vec2 uv){float ia=.8;vec2 s=asp>ia?vec2(1.,ia/asp):vec2(asp/ia,1.);return (uv-.5)*s+.5;}
+vec2 rip(vec3 r,vec2 uv){float age=time-r.z;if(age<0.||age>4.5)return vec2(0.);vec2 d=(uv-r.xy)*vec2(asp,1.);float l=length(d)+1e-4;float front=age*.32;
+ float w=sin(l*70.-age*11.)*exp(-age*.9)*smoothstep(front+.03,front-.18,l)*smoothstep(0.,.02,l);return d/l*w*.011;}
+void main(){vec2 uv=v;
+ float w=smoothstep(.5,1.,t),c=smoothstep(.44,.02,t),m=smoothstep(.34,.56,t);
+ vec2 hu=cover(uv);hu.x+=(noise(vec2(uv.x*16.,uv.y*9.-time*1.6))-.5)*.006*w*(1.-uv.y*.6);
+ vec3 H=texture2D(tH,hu).rgb;
+ vec2 cu=cover(uv);float wm=smoothstep(.34,.5,cu.y);
+ vec2 dp=rip(r0,uv)+rip(r1,uv)+rip(r2,uv)+rip(r3,uv);
+ dp+=vec2(noise(vec2(uv.x*7.,uv.y*26.+time*.7))-.5,noise(vec2(uv.x*6.+3.,uv.y*22.-time*.55))-.5)*.0045*wm;
+ vec3 C=texture2D(tC,cu+dp*wm).rgb;C+=vec3(.9,.96,1.)*length(dp)*9.*wm;
+ vec3 col=mix(C,H,m);
+ col=mix(col,col*vec3(1.16,.95,.78)+vec3(.04,.012,0.),w);
+ col=mix(col,col*col*(3.-2.*col),w*.3);
+ float pulse=.8+.13*sin(time*1.7)+.07*sin(time*4.3+1.);
+ vec2 g=(uv-vec2(.5,.57))*vec2(asp*1.25,1.);float gl=exp(-dot(g,g)*10.)*w*pulse;
+ col+=vec3(1.,.43,.12)*gl*.5;col+=vec3(1.,.5,.2)*smoothstep(.55,1.,uv.y)*w*.07*pulse;
+ vec2 sp=vec2(uv.x*2.1*asp,uv.y*1.5+time*.06);
+ vec2 q=vec2(fbm(sp+vec2(0.,time*.05)),fbm(sp+vec2(5.2,1.3)-vec2(0.,time*.03)));
+ float n=fbm(sp+q*1.7+vec2(0.,time*.09));
+ float dens=smoothstep(.4,.86,n)*(w*.62+burst*.95)*(.5+.5*smoothstep(.95,.05,uv.y));
+ float sv=hasV>.5?texture2D(tS,vec2(uv.x,clamp(uv.y*.85+.15,0.,1.))).r:0.;
+ col=mix(col,vec3(1.,.97,.93),clamp(dens*.64,0.,.8));
+ col=1.-(1.-col)*(1.-vec3(1.,.95,.9)*sv*(w*.34+burst*.6)*hasV);
+ float l=dot(col,vec3(.299,.587,.114));
+ col=mix(col,mix(vec3(l),col,.5)*vec3(.86,.98,1.12),c*.85);
+ vec2 e=(uv-.5)*vec2(asp*1.1,1.);vec2 fu=uv*vec2(asp,1.);
+ float fr=fbm(fu*12.)*.6+fbm(fu*38.)*.35;
+ float frost=smoothstep(.52,.98,length(e)*1.3+fr*.5-.25)*c;
+ col=mix(col,vec3(.88,.95,1.),frost*.85);
+ col+=vec3(.7,.86,1.)*pow(hash(floor(fu*240.)),36.)*frost*1.4;
+ float vg=smoothstep(1.35,.35,length((uv-.5)*vec2(1.,1.1)));col*=mix(.7,1.,vg);
+ gl_FragColor=vec4(col,1.);}`;
+function glProg(gl,vs,fs){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o};
+ const a=sh(gl.VERTEX_SHADER,vs),b=sh(gl.FRAGMENT_SHADER,fs);if(!a||!b)return null;const p=gl.createProgram();gl.attachShader(p,a);gl.attachShader(p,b);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return null;gl.useProgram(p);
+ const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(p,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);return p}
+function tex(gl,unit,src){const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tx);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ if(src)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0]));return tx}
+function hcInit(){if(HC.gl||HC.busy)return;HC.busy=true;let gl=null;try{gl=hcv.getContext('webgl',{alpha:false,antialias:false,premultipliedAlpha:false,powerPreference:'low-power'})}catch(e){}if(!gl){HC.busy=false;return}
+ const pr=glProg(gl,HVS,HFS);if(!pr){HC.busy=false;return}
+ const ld=s=>{const im=new Image();im.decoding='async';im.src=s;return im.decode().then(()=>im)};
+ Promise.all([ld('assets/hot.webp'),ld('assets/cold.webp')]).then(([h,c])=>{tex(gl,0,h);tex(gl,1,c);HC.stx=tex(gl,2,null);
+  HC.u={};['tH','tC','tS','time','t','burst','hasV','asp','r0','r1','r2','r3'].forEach(n=>HC.u[n]=gl.getUniformLocation(pr,n));gl.uniform1i(HC.u.tH,0);gl.uniform1i(HC.u.tC,1);gl.uniform1i(HC.u.tS,2);
+  HC.gl=gl;HC.busy=false;stage.classList.add('gl');
+  if(!reduce){steamV.src=steamV.dataset.src;steamV.addEventListener('canplay',()=>{HC.vok=true;steamV.play().catch(()=>{})},{once:true})}}).catch(()=>{HC.busy=false});
+ hcv.addEventListener('webglcontextlost',e=>{e.preventDefault();HC.gl=null;stage.classList.remove('gl')})}
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{HC.vis=es[0].isIntersecting;if(HC.vis)hcInit();if(HC.vok){HC.vis?steamV.play().catch(()=>{}):steamV.pause()}},{rootMargin:'300px 0px'}).observe(stage);
+let hcLast=0;
+function hcFrame(now){const gl=HC.gl;if(HC.burst>0)HC.burst=Math.max(0,HC.burst-(now-hcLast)/1000/4.5);hcLast=now;
+ if(!gl||!HC.vis||document.hidden)return;const d=Math.min(1.5,devicePixelRatio||1),w=Math.round(hcv.clientWidth*d),h=Math.round(hcv.clientHeight*d);if(!w||!h)return;
+ if(hcv.width!==w||hcv.height!==h){hcv.width=w;hcv.height=h;gl.viewport(0,0,w,h)}
+ const U=HC.u,tm=now/1000;gl.uniform1f(U.time,reduce?3:tm);gl.uniform1f(U.t,HC.t);gl.uniform1f(U.burst,HC.burst);gl.uniform1f(U.asp,w/h);
+ let hv=0;if(HC.vok&&steamV.readyState>=2&&!reduce){gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,HC.stx);try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,steamV);hv=1}catch(e){HC.vok=false}}
+ gl.uniform1f(U.hasV,hv);HC.rip.forEach((r,i)=>gl.uniform3f(U['r'+i],r[0],r[1],r[2]));
+ gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+hcUI();HC.zone=zoneOf(HC.t)[1];
+
+/* ---------- guided contrast session timer ---------- */
+const tmSec=$('#timer'),tcfg=$('#tcfg'),tV=$('#tV'),tPh=$('#tPh'),tRn=$('#tRn'),tCue=$('#tCue'),tGo=$('#tGo'),tSkip=$('#tSkip'),ringFg=$('#ringFg'),breath=$('#breath'),planL=$('#planL'),tLive=$('#tLive'),tTot=$('#tTot'),tbH=$('#tbH'),tbC=$('#tbC');
+const RC=590.6,PHN={heat:'Heat',cold:'Cold',rest:'Rest'},PHC={heat:'var(--ember)',cold:'var(--glacier)',rest:'#c9cfcd'};
+const TM={ph:[],i:0,rem:0,dur:0,run:false,done:false,last:0,half:false,br:.6};window.__etTM=TM;
+function tmCfg(){const v=n=>+tcfg.querySelector('[name='+n+']:checked').value;return{r:v('tr'),h:v('th'),c:v('tc'),s:v('trs')}}
+const words=['zero','one','two','three','four','five'];
+function tmBuild(){const c=tmCfg();TM.ph=[];for(let r=1;r<=c.r;r++){TM.ph.push({k:'heat',m:c.h,r},{k:'cold',m:c.c,r},{k:'rest',m:c.s,r})}
+ TM.i=0;TM.dur=TM.rem=TM.ph[0].m*60000;TM.run=false;TM.done=false;TM.half=false;
+ const tot=c.r*(c.h+c.c+c.s);tTot.innerHTML='Session: <b>'+tot+' minutes</b>, '+words[c.r]+' rounds.';
+ planL.innerHTML=TM.ph.map(p=>'<i class="'+p.k[0]+'" style="--w:'+p.m+'"></i>').join('');tmPaint();tmUI()}
+function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function tmPaint(){const p=TM.ph[TM.i];tV.textContent=fmt(TM.rem);ringFg.style.strokeDashoffset=(RC*(TM.done?0:1-TM.rem/TM.dur)).toFixed(1);
+ [...planL.children].forEach((el,j)=>el.style.setProperty('--p',j<TM.i||TM.done?1:j===TM.i?(1-TM.rem/TM.dur).toFixed(3):0))}
+function tmUI(){const p=TM.ph[TM.i],idle=!TM.run&&TM.i===0&&TM.rem===TM.dur&&!TM.done;
+ const ph=TM.done?'done':idle?'idle':p.k;tmSec.dataset.ph=ph;tmSec.style.setProperty('--pc',TM.done?'var(--steam)':idle?'var(--steam)':PHC[p.k]);
+ tPh.textContent=TM.done?'Done':idle?'Ready':PHN[p.k]+(TM.run?'':' · paused');
+ tRn.textContent=TM.done?'Session complete':'Round '+p.r+' of '+(TM.ph.length/3)+(idle?' · heat first':' · '+PHN[p.k].toLowerCase());
+ tGo.textContent=TM.done?'Start again':TM.run?'Pause':idle?'Start session':'Resume';tSkip.disabled=idle||TM.done;
+ [...tcfg.querySelectorAll('fieldset')].forEach(f=>f.disabled=!idle&&!TM.done);
+ tbH.classList.toggle('on',ph==='heat');tbC.classList.toggle('on',ph==='cold');
+ if(ph!=='cold'){breath.style.setProperty('--br',.6)}
+ tCue.textContent=TM.done?'Drink a glass of water.':idle?'':ph==='heat'?'Sit tall. Breathe through your nose.':ph==='rest'?'Robe on. Sip water. Let it settle.':'';tmSoundNote()}
+function tmSoundNote(){if(!tCue)return;const n=$('#tSnd');const need=!TR.on&&TM.run;if(need&&!n){const p=document.createElement('p');p.id='tSnd';p.className='cap';p.style.marginTop='12px';p.textContent='Sound is off, so the bells are silent. Turn it on in the menu bar.';planL.after(p)}else if(!need&&n)n.remove()}
+function tmEnter(sound){const p=TM.ph[TM.i];TM.dur=TM.rem=p.m*60000;TM.half=false;
+ if(sound){p.k==='heat'?SFX.heat():p.k==='cold'?SFX.cold():SFX.rest()}
+ tLive.textContent='Round '+p.r+', '+PHN[p.k].toLowerCase()+', '+p.m+' minute'+(p.m>1?'s':'')+'.';tmUI();tmPaint()}
+function tmNext(){if(TM.i>=TM.ph.length-1){TM.done=true;TM.run=false;SFX.done();tLive.textContent='Session complete. Drink a glass of water.';tmUI();tmPaint();return}TM.i++;tmEnter(true)}
+tGo.addEventListener('click',()=>{if(TM.done){tmBuild();}if(TM.run){TM.run=false;tmUI();return}const fresh=TM.i===0&&TM.rem===TM.dur;TM.run=true;TM.last=performance.now();if(fresh){tmEnter(true)}else tmUI()});
+tSkip.addEventListener('click',()=>{tmNext();TM.last=performance.now()});
+$('#tReset').addEventListener('click',()=>{tmBuild();SFX.tick()});
+tcfg.addEventListener('change',()=>{SFX.tick();tmBuild()});tcfg.addEventListener('submit',e=>e.preventDefault());
+function tmFrame(now){if(!TM.run)return;const fast=$('#tFast').checked?15:1;const dt=Math.min(250,now-TM.last);TM.last=now;TM.rem-=dt*fast;const p=TM.ph[TM.i];
+ if(p.k==='heat'&&!TM.half&&TM.rem<TM.dur/2){TM.half=true;SFX.notch(true);tCue.textContent='Halfway. A ladle of water, if you like.'}
+ if(p.k==='cold'){const cyc=(now/1000)%10,inh=cyc<4,k=inh?cyc/4:1-(cyc-4)/6,e=.5-.5*Math.cos(k*Math.PI);breath.style.setProperty('--br',(.62+e*.38).toFixed(3));const txt=inh?'Breathe in…':'…and out, slowly';if(tCue.textContent!==txt)tCue.textContent=txt}
+ if(TM.rem<=0){tmNext();return}tmPaint()}
+tmBuild();
+
+/* ---------- plan your rental: dates, zone, sauna, extras, live price ---------- */
+const DAY=864e5,today=new Date();today.setHours(12,0,0,0);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fromIso=s=>new Date(s+'T12:00:00');
+const nice=(s,o)=>fromIso(s).toLocaleDateString('en-CA',o||{weekday:'short',day:'numeric',month:'short'});
+/* sample availability: nothing in the next 2 days, a deterministic sprinkle of booked days, busier at weekends */
+const taken=d=>{const n=(d.getDate()*37+d.getMonth()*11+d.getFullYear()*3)%23,wk=d.getDay()===6||d.getDay()===0;return wk?n<6:n<3};
+const unavailable=d=>(d-today)/DAY<2.5||(d-today)/DAY>150;
+const ZONES=[['van','Vancouver & Burnaby',0,'Included','#e7c0a6'],['ns','North Shore',60,'North & West Vancouver','#d7ccb8'],['rich','Richmond & Delta',60,'Incl. Tsawwassen','#cfd2bd'],['tri','New West & Tri-Cities',60,'Coquitlam, Port Moody, PoCo','#d4cfc2'],['sur','Surrey, Langley & White Rock',95,'South of the Fraser','#c9cdbf'],['s2s','Sea-to-Sky, by request',240,'Squamish, Whistler · 2-day minimum','#bfcdd0']];
+const ADDS=[['wood','Extra firewood','A bundle burns about three hours. Two a day are included.',35,10],['robes','Robes','Waffle cotton, washed hot. Towels are always included.',15,8],['host','A host for a guided session','Two hours of rounds, löyly and the cold, run for you.',160,4],['whisk','Birch or eucalyptus whisk','Fresh-tied, yours to keep.',28,8]];
+const UNITS={barrel:['The Barrel',295,100,6],panorama:['The Panorama',450,150,8]};
+const PL={s:null,e:null,zone:'van',unit:'barrel',plunge:true,adds:{wood:0,robes:0,host:0,whisk:0}};window.__etPL=PL;
+let calM=new Date(today.getFullYear(),today.getMonth(),1,12);
+function firstWeekend(){let d=new Date(today);for(let i=0;i<120;i++){d=new Date(today.getTime()+i*DAY);if(d.getDay()===5&&!unavailable(d)){const a=d,b=new Date(d.getTime()+2*DAY);if(![0,1,2].some(k=>taken(new Date(a.getTime()+k*DAY))))return[a,b]}}return[null,null]}
+{const [a,b]=firstWeekend();if(a){PL.s=iso(a);PL.e=iso(b);calM=new Date(a.getFullYear(),a.getMonth(),1,12)}}
+const days=()=>PL.s&&PL.e?Math.round((fromIso(PL.e)-fromIso(PL.s))/DAY)+1:0;
+function rangeBad(a,b){for(let t=fromIso(a).getTime();t<=fromIso(b).getTime();t+=DAY){const d=new Date(t);if(taken(d)||unavailable(d))return true}return false}
+function calHTML(m,withPrev,withNext,id){const y=m.getFullYear(),mo=m.getMonth(),first=new Date(y,mo,1,12),dn=new Date(y,mo+1,0).getDate(),lead=(first.getDay()+6)%7;
+ const minM=new Date(today.getFullYear(),today.getMonth(),1,12),maxM=new Date(today.getFullYear(),today.getMonth()+4,1,12);
+ let g='';['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(d=>g+='<span class="wd" aria-hidden="true">'+d+'</span>');for(let i=0;i<lead;i++)g+='<span></span>';
+ for(let d=1;d<=dn;d++){const dt=new Date(y,mo,d,12),k=iso(dt),un=unavailable(dt),tk=!un&&taken(dt),dis=un||tk,wk=dt.getDay()===5||dt.getDay()===6||dt.getDay()===0;
+  const s=PL.s===k,e=PL.e===k||(PL.s===k&&!PL.e),inr=PL.s&&PL.e&&k>PL.s&&k<PL.e;
+  g+='<button type="button" data-d="'+k+'"'+(dis?' disabled':'')+' class="'+(tk?'tk ':'')+(wk?'wk ':'')+(s?'s ':'')+(e?'e ':'')+(inr?'in':'')+'" aria-label="'+nice(k,{weekday:'long',day:'numeric',month:'long'})+(tk?', booked':un?', unavailable':s?', start':e?', end':inr?', in your dates':', available')+'"'+(s||e||inr?' aria-pressed="true"':'')+'><span>'+d+'</span></button>'}
+ return '<div class="cal" data-cal="'+id+'"><div class="ch">'+(withPrev?'<button type="button" data-m="-1" aria-label="Previous month"'+(m>minM?'':' disabled')+'>‹</button>':'<span></span>')+'<b aria-live="polite">'+first.toLocaleDateString('en-CA',{month:'long',year:'numeric'})+'</b>'+(withNext?'<button type="button" data-m="1" aria-label="Next month"'+(m<maxM?'':' disabled')+'>›</button>':'<span></span>')+'</div><div class="gr">'+g+'</div></div>'}
+const pCal=$('#pCal');
+function renderCal(){const two=innerWidth>1100;pCal.innerHTML=calHTML(calM,true,!two,'a')+(two?calHTML(new Date(calM.getFullYear(),calM.getMonth()+1,1,12),false,true,'b'):'');rangeText()}
+function rangeText(){const el=$('#pRange');if(!PL.s){el.textContent='Pick a start day.';return}if(!PL.e){el.innerHTML='Start <b>'+nice(PL.s)+'</b>. Now pick an end day, or tap it again for a single day.';return}
+ const n=days();el.innerHTML='<b>'+nice(PL.s)+(n>1?' → '+nice(PL.e):'')+'</b> · '+n+' day'+(n>1?'s':'')+(n===3&&fromIso(PL.s).getDay()===5?', a full weekend':'')+'.'}
+function pickDay(k){if(!PL.s||PL.e){PL.s=k;PL.e=null;return}
+ if(k<PL.s){PL.s=k;return}
+ const n=Math.round((fromIso(k)-fromIso(PL.s))/DAY)+1;if(n>7){toast('Seven days is the longest rental. Ask us about longer.');return}
+ if(rangeBad(PL.s,k)){toast('A booked day sits inside that range. Try different dates.');return}PL.e=k}
+function calClick(e,re){const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.m){calM=new Date(calM.getFullYear(),calM.getMonth()+ +t.dataset.m,1,12);re();const b=e.currentTarget.querySelector('[data-m="'+t.dataset.m+'"]');if(b&&!b.disabled)b.focus();else e.currentTarget.querySelector('[data-m]:not([disabled])')?.focus();return}
+ if(t.dataset.d){pickDay(t.dataset.d);SFX.tick();re();quote();e.currentTarget.querySelector('[data-d="'+t.dataset.d+'"]')?.focus()}}
+pCal.addEventListener('click',e=>calClick(e,renderCal));
+/* zones */
+const zl=$('#zl');zl.innerHTML=ZONES.map(z=>'<label><input type="radio" name="zone" value="'+z[0]+'"'+(PL.zone===z[0]?' checked':'')+'><span style="--zc:'+z[4]+'"><i></i><b>'+z[1]+'</b><small>'+(z[2]?'+'+cad(z[2]):'Free')+'</small><em>'+z[3]+'</em></span></label>').join('');
+const zpaths=$$('#zs .z');
+function paintZones(){zpaths.forEach(p=>{const z=ZONES.find(q=>q[0]===p.dataset.z),on=PL.zone===p.dataset.z;p.setAttribute('fill',on?'#ef6a2e':z[4]);p.setAttribute('stroke',on?'#141a1c':'rgba(20,26,28,.25)');p.setAttribute('stroke-width',on?'2':'1');if(p.tagName==='rect')p.setAttribute('stroke-dasharray',on?'':'5 4')});
+ $$('#zl input').forEach(i=>i.checked=i.value===PL.zone)}
+zl.addEventListener('change',e=>{PL.zone=e.target.value;paintZones();SFX.tick();quote()});
+zpaths.forEach(p=>p.addEventListener('click',()=>{PL.zone=p.dataset.z;paintZones();SFX.tick();quote();const i=$('#zl input[value="'+PL.zone+'"]');i&&i.focus({preventScroll:true})}));
+/* units + plunge */
+$$('input[name=unit]').forEach(i=>i.addEventListener('change',()=>{PL.unit=i.value;SFX.tick();quote()}));
+$('#pPlunge').addEventListener('change',e=>{PL.plunge=e.target.checked;SFX.tick();quote()});
+/* extras */
+const addsEl=$('#adds');addsEl.innerHTML=ADDS.map(a=>'<div class="add"><div><b id="ad-'+a[0]+'">'+a[1]+' <span style="font-weight:500;color:var(--mut)">'+cad(a[3])+(a[0]==='host'?' a session':' each')+'</span></b><em>'+a[2]+'</em></div><div class="stp" role="group" aria-labelledby="ad-'+a[0]+'"><button type="button" data-a="'+a[0]+'" data-v="-1" aria-label="Fewer">−</button><output id="ao-'+a[0]+'" aria-live="polite">0</output><button type="button" data-a="'+a[0]+'" data-v="1" aria-label="More">+</button></div></div>').join('');
+addsEl.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=ADDS.find(x=>x[0]===b.dataset.a);PL.adds[a[0]]=clamp(PL.adds[a[0]]+ +b.dataset.v,0,a[4]);SFX.tick();syncAdds();quote()});
+function syncAdds(){ADDS.forEach(a=>{const v=PL.adds[a[0]];$('#ao-'+a[0]).textContent=v;const bs=addsEl.querySelectorAll('[data-a="'+a[0]+'"]');bs[0].disabled=v<=0;bs[1].disabled=v>=a[4]})}
+/* price */
+function price(){const n=Math.max(1,days()),u=UNITS[PL.unit],z=ZONES.find(q=>q[0]===PL.zone);
+ const lines=[[u[0]+', '+n+' day'+(n>1?'s':''),u[1]+u[2]*(n-1)]];if(PL.plunge)lines.push(['Cold-plunge tub',150+25*(n-1)]);
+ lines.push(['Delivery, '+z[1].replace(', by request',''),z[2]]);
+ ADDS.forEach(a=>{const v=PL.adds[a[0]];if(v)lines.push([a[1].replace('A host for a guided session','Host')+' × '+v,a[3]*v])});
+ const sub=lines.reduce((s,l)=>s+l[1],0),tax=Math.round(sub*.12),tot=sub+tax,dep=Math.round(tot*.3);return{n,lines,sub,tax,tot,dep,u,z}}
+function quote(){const p=price(),q=$('#quote');$('#qT').textContent=cad(p.sub);
+ $('#qSub').textContent=(PL.unit==='barrel'?'Barrel':'Panorama')+(PL.plunge?' + plunge':'')+', '+(days()?p.n+' day'+(p.n>1?'s':''):'pick your dates')+', '+p.z[1].split(/[,&]/)[0].trim()+'.';
+ $('#qL').innerHTML=p.lines.map(l=>'<dt>'+esc(l[0])+'</dt><dd>'+(l[1]?cad(l[1]):'Free')+'</dd>').join('')+'<dt>GST + PST (12%)</dt><dd>'+cad(p.tax)+'</dd><dt style="color:var(--steam);font-weight:600">Total</dt><dd style="font-weight:600">'+cad(p.tot)+'</dd>';
+ $('#qD').textContent=cad(p.dep);
+ const warn=PL.zone==='s2s'&&days()&&days()<2?'Sea-to-Sky has a two-day minimum. ':'';
+ $('#qFine').textContent=warn+'Taxes are GST 5% and PST 7%. A $250 damage hold is placed on your card at delivery and released at pickup.';
+ $('#qBook').disabled=!PL.s;
+ if(!reduce){const b=$('#qT');b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}
+ if(BK&&BK.step<=1&&!BK.sent&&stepEl.querySelector('#bkSum'))stepEl.querySelector('#bkSum').outerHTML=bsum()}
+function syncPlanUI(){$$('input[name=unit]').forEach(i=>i.checked=i.value===PL.unit);$('#pPlunge').checked=PL.plunge;syncAdds();paintZones();renderCal();quote()}
+function preset(k){if(k==='corporate'){BK.occasion='Corporate wellness day';BK.sent=false;BK.step=3;renderStep();toast('Tell us about your team in the notes. We will quote within a day.');return}
+ PL.adds={wood:0,robes:0,host:0,whisk:0};
+ if(k==='barrel'){PL.unit='barrel';PL.plunge=false}else if(k==='barrelplunge'){PL.unit='barrel';PL.plunge=true;PL.adds.whisk=0}
+ else if(k==='panorama'){PL.unit='panorama';PL.plunge=true;PL.adds.host=3;PL.adds.robes=8;if(PL.s)PL.e=PL.s}
+ if(k!=='panorama'&&PL.s&&days()<3){const s=fromIso(PL.s),e=new Date(s.getTime()+2*DAY);if(!rangeBad(PL.s,iso(e)))PL.e=iso(e)}
+ syncPlanUI();toast(k==='panorama'?'Panorama event day loaded: sauna, plunge, a host for six hours and eight robes.':k==='barrel'?'Weekend Barrel loaded. Add a plunge any time.':'Barrel + Plunge weekend loaded.')}
+addEventListener('resize',()=>{const two=innerWidth>1100;if(two!==!!pCal.querySelector('[data-cal=b]'))renderCal()});
+$('#qBook').addEventListener('click',()=>{if(!PL.s){toast('Pick your dates first.');return}if(!PL.e)PL.e=PL.s;renderCal();BK.sent=false;BK.step=2;renderStep();
+ bookSec.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});setTimeout(()=>{$('#bookH').focus({preventScroll:true})},reduce?0:700);toast('Dates, sauna and extras added to your booking.')});
+
+/* ---------- interlude: steam drawn rising off a real photo of a bathing hut at dusk ---------- */
+const dusk=$('#dusk'),dbg=$('#dbg'),dcv=$('#dcv');const DG={gl:null,vis:false,img:null};
+const DFS=`precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 res,isz;uniform float time;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x),u.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*noise(p);p=p*2.02+vec2(3.1,1.7);a*=.5;}return s;}
+vec2 cover(vec2 uv){float ra=res.x/res.y,ia=isz.x/isz.y;vec2 s=ra>ia?vec2(1.,ia/ra):vec2(ra/ia,1.);vec2 o=(1.-s)*vec2(.44,.5);return uv*s+o;}
+void main(){vec2 uv=cover(v);float hz=.505;
+ vec2 tu=uv;if(uv.y>hz){float k=smoothstep(hz,hz+.08,uv.y);tu.x+=(noise(vec2(uv.x*40.,uv.y*120.-time*.8))-.5)*.0035*k;tu.y+=(noise(vec2(uv.x*30.+4.,uv.y*90.+time*.6))-.5)*.002*k;}
+ vec3 c=texture2D(t,tu).rgb;
+ vec2 src=vec2(.432,.27);vec2 d=uv-src;float up=-d.y;
+ float wid=.024+max(up,0.)*.5;float drift=up*up*1.6+up*.12;
+ float across=(d.x-drift)/wid;
+ vec2 np=vec2(d.x*7.-drift*5.,up*5.-time*.22);float n=fbm(np+fbm(np*1.3+time*.05));
+ float plume=exp(-across*across*1.4)*smoothstep(-.01,.03,up)*smoothstep(.5,.06,up)*smoothstep(.3,.66,n);
+ float wisp=smoothstep(.55,.85,fbm(vec2(uv.x*3.-time*.02,uv.y*6.+time*.05)))*smoothstep(.5,.2,uv.y)*.12;
+ vec3 sc=mix(vec3(.96,.82,.66),vec3(.78,.84,.95),smoothstep(.2,.0,uv.y));
+ c=mix(c,sc,clamp(plume*.8+wisp*1.4,0.,.78));
+ float gw=exp(-dot((uv-vec2(.432,.36))*vec2(2.2,4.),(uv-vec2(.432,.36))*vec2(2.2,4.))*30.)*(.9+.1*sin(time*1.3));c+=vec3(1.,.6,.3)*gw*.06;
+ gl_FragColor=vec4(c,1.);}`;
+function duskInit(){if(DG.gl||DG.busy||reduce)return;DG.busy=true;let gl=null;try{gl=dcv.getContext('webgl',{alpha:false,antialias:false,premultipliedAlpha:false,powerPreference:'low-power'})}catch(e){}if(!gl){DG.busy=false;return}
+ const pr=glProg(gl,HVS,DFS);if(!pr){DG.busy=false;return}
+ const im=new Image();im.decoding='async';im.src=innerWidth<=1020?'assets/dusk-m.webp':'assets/dusk.webp';
+ im.decode().then(()=>{tex(gl,0,im);DG.u={};['t','res','isz','time'].forEach(n=>DG.u[n]=gl.getUniformLocation(pr,n));gl.uniform1i(DG.u.t,0);DG.gl=gl;DG.img=im;DG.busy=false;dbg.classList.add('live')}).catch(()=>{DG.busy=false});
+ dcv.addEventListener('webglcontextlost',e=>{e.preventDefault();DG.gl=null;dbg.classList.remove('live')})}
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{DG.vis=es[0].isIntersecting;if(DG.vis)duskInit()},{rootMargin:'400px 0px'}).observe(dusk);
+function duskFrame(){const gl=DG.gl;if(!gl||!DG.vis||document.hidden)return;const d=Math.min(1.5,devicePixelRatio||1)*.8,w=Math.round(dcv.clientWidth*d),h=Math.round(dcv.clientHeight*d);if(!w||!h)return;
+ if(dcv.width!==w||dcv.height!==h){dcv.width=w;dcv.height=h;gl.viewport(0,0,w,h)}const U=DG.u;
+ gl.uniform2f(U.res,w,h);gl.uniform2f(U.isz,DG.img.naturalWidth,DG.img.naturalHeight);gl.uniform1f(U.time,performance.now()/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+dusk.querySelector('.bg img').style.objectPosition='44% 50%';
+
+/* ---------- booking: five steps, validated, and nothing leaves the page ---------- */
+const BK={step:0,slot:'',people:'',addr:'',surface:'',access:'',hose:'',site:'',name:'',email:'',phone:'',pref:'email',occasion:'',notes:'',ok:false,sent:false};window.__etBK=BK;
+const stepEl=$('#step'),progLis=$$('#prog li');
+const SURF=['Grass','Gravel','Pavers or concrete','Deck','Sand or beach','Not sure'],ACC=['Wider than 1.6 m','1.2 to 1.6 m','Narrower than 1.2 m','Not sure'],HOSE=['Yes','No','Not sure'],SITE=['House or cottage','Strata or condo','Park or beach','Venue or office'];
+const OCC=['A weekend at home','Birthday or celebration','Cottage or cabin','Corporate wellness day','Retreat','Something else'];
+function bsum(){const p=price();return'<div class="bsum" id="bkSum"><div><span>'+(PL.s?esc(nice(PL.s)+(PL.e&&PL.e!==PL.s?' → '+nice(PL.e):''))+' · ':'')+esc(p.u[0])+(PL.plunge?' + plunge':'')+'</span><br><b>'+cad(p.tot)+'</b> <span>incl. tax</span></div><div style="text-align:right"><span>Deposit</span><br><strong>'+cad(p.dep)+'</strong></div></div>'}
+function field(id,lab,type,val,extra){return'<div class="field"><label for="'+id+'">'+lab+'</label><input id="'+id+'" type="'+type+'" value="'+esc(val||'')+'" '+(extra||'')+' aria-describedby="'+id+'-e"><span class="err" id="'+id+'-e" aria-live="polite"></span></div>'}
+function chips(name,list,val,label){return'<div class="field"><span class="sub" id="'+name+'L">'+label+'</span><div class="chips" role="radiogroup" aria-labelledby="'+name+'L">'+list.map(t=>'<label class="chip"><input type="radio" name="'+name+'" value="'+esc(t)+'"'+(val===t?' checked':'')+'><span>'+esc(t)+'</span></label>').join('')+'</div></div>'}
+function renderStep(focus){const s=BK.step;progLis.forEach((li,i)=>{li.classList.toggle('on',i<=s||BK.sent);i===s&&!BK.sent?li.setAttribute('aria-current','step'):li.removeAttribute('aria-current')});
+ let h='';
+ if(BK.sent){const p=price();h='<h3 tabindex="-1">Thank you, '+esc(BK.name.split(' ')[0])+'. That’s a demo request.</h3><p class="lead" style="font-size:16px">On the real site, Freya or Jordan would check your site details and reply within a day to confirm the dates and take the deposit. <b>This is a demo. Nothing was sent, saved or charged.</b></p>'+
+  '<div class="demo">Your request: '+esc(p.u[0])+(PL.plunge?' and a cold plunge':'')+', '+esc(nice(PL.s,{weekday:'long',day:'numeric',month:'long'}))+(PL.e!==PL.s?' to '+esc(nice(PL.e,{weekday:'long',day:'numeric',month:'long'})):'')+', '+esc(BK.addr)+'. Sample total '+cad(p.tot)+', deposit '+cad(p.dep)+'.</div><div class="fnav"><span></span><button class="btn ink" type="button" data-again>Start again</button></div>';
+  stepEl.innerHTML=h;if(focus)stepEl.querySelector('h3').focus();return}
+ if(s===0){h='<h3 tabindex="-1">When do you want it?</h3><p class="hintp">Tap a start day, then an end day. This is the same calendar as the planner above.</p><div id="bkCal" style="margin-top:16px">'+calHTML(calM,true,true,'k')+'</div><p class="rangeo" id="bkRange"></p>'+
+  chips('slot',['Morning, 9–11','Midday, 11–1','Afternoon, 1–4'],BK.slot,'Delivery window on the first day')+'<span class="err" id="date-e" aria-live="polite"></span>'}
+ if(s===1){h='<h3 tabindex="-1">Which sauna, and who is coming?</h3>'+
+  '<div class="field"><span class="sub" id="uL">Sauna</span><div class="chips" role="radiogroup" aria-labelledby="uL">'+Object.entries(UNITS).map(([k,u])=>'<label class="chip"><input type="radio" name="bunit" value="'+k+'"'+(PL.unit===k?' checked':'')+'><span>'+u[0]+' <small>up to '+u[3]+'</small></span></label>').join('')+'</div></div>'+
+  '<div class="field"><span class="sub" id="plL">Cold plunge</span><div class="chips" role="radiogroup" aria-labelledby="plL"><label class="chip"><input type="radio" name="bpl" value="1"'+(PL.plunge?' checked':'')+'><span>Yes, add the tub <small>+$150</small></span></label><label class="chip"><input type="radio" name="bpl" value="0"'+(PL.plunge?'':' checked')+'><span>No plunge</span></label></div></div>'+
+  chips('people',['2 to 4','5 or 6','7 or 8','More than 8'],BK.people,'How many people?')+'<span class="err" id="people-e" aria-live="polite"></span>'+
+  '<p class="hintp">Extras: '+(ADDS.filter(a=>PL.adds[a[0]]).map(a=>a[1].replace('A host for a guided session','host')+' × '+PL.adds[a[0]]).join(', ')||'none yet')+'. <a href="#plan">Change them in the planner</a>.</p>'+bsum()}
+ if(s===2){h='<h3 tabindex="-1">Where, and what is the ground like?</h3><p class="hintp">This is our site check. It saves a wasted trip, and a photo or two later helps even more.</p>'+
+  '<div class="field"><label for="bkZone">Delivery zone</label><select id="bkZone">'+ZONES.map(z=>'<option value="'+z[0]+'"'+(PL.zone===z[0]?' selected':'')+'>'+z[1]+(z[2]?' (+'+cad(z[2])+')':' (free)')+'</option>').join('')+'</select></div>'+
+  field('bkAddr','Neighbourhood or address','text',BK.addr,'autocomplete="street-address" placeholder="For example: Kitsilano, or 2150 W 4th Ave"')+
+  chips('site',SITE,BK.site,'Type of place')+chips('surface',SURF,BK.surface,'Surface where the sauna will sit')+chips('access',ACC,BK.access,'Narrowest gate or path on the way in')+chips('hose',HOSE,BK.hose,'A garden hose within 25 m?')+
+  '<div id="siteNote" aria-live="polite"></div><span class="err" id="site-e" aria-live="polite"></span>'}
+ if(s===3){h='<h3 tabindex="-1">How do we reach you?</h3>'+field('bkName','Your name','text',BK.name,'autocomplete="name"')+'<div class="cols2">'+field('bkEmail','Email','email',BK.email,'autocomplete="email" inputmode="email"')+field('bkPhone','Mobile <span style="color:var(--mut);font-weight:500">optional</span>','tel',BK.phone,'autocomplete="tel" inputmode="tel" placeholder="604 555 0123"')+'</div>'+
+  '<div class="field"><label for="bkOcc">What’s the occasion?</label><select id="bkOcc">'+OCC.map(o=>'<option'+(BK.occasion===o?' selected':'')+'>'+o+'</option>').join('')+'</select></div>'+
+  chips('pref',['Email','Text message','A call'],BK.pref==='email'?'Email':BK.pref,'Best way to reply')+
+  '<div class="field"><label for="bkNotes">Anything else? <span style="color:var(--mut);font-weight:500">Optional</span></label><textarea id="bkNotes" placeholder="For example: it is a surprise, or we would love the host for the first round.">'+esc(BK.notes)+'</textarea></div>'}
+ if(s===4){const p=price();const rows=[['Dates',nice(PL.s,{weekday:'long',day:'numeric',month:'long'})+(PL.e!==PL.s?' to '+nice(PL.e,{weekday:'long',day:'numeric',month:'long'}):'')+' · '+p.n+' day'+(p.n>1?'s':'')+' · '+BK.slot],['Sauna',p.u[0]+(PL.plunge?' + cold plunge':'')+' · '+BK.people+' people'],['Extras',ADDS.filter(a=>PL.adds[a[0]]).map(a=>a[1]+' × '+PL.adds[a[0]]).join(', ')||'None'],['Place',BK.addr+' · '+p.z[1]+' · '+BK.site],['Site',BK.surface+' · access '+BK.access.toLowerCase()+' · hose: '+BK.hose.toLowerCase()],['Contact',BK.name+' · '+BK.email+(BK.phone?' · '+BK.phone:'')+' · '+BK.pref],['Occasion',BK.occasion||OCC[0]]];
+  if(BK.notes)rows.push(['Notes',BK.notes]);
+  h='<h3 tabindex="-1">Check and send</h3><dl class="review">'+rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl>'+bsum()+'<label class="check"><input type="checkbox" id="bkOk"'+(BK.ok?' checked':'')+'>I understand this is a demo and nothing will be sent.</label><span class="err" id="ok-e" aria-live="polite"></span>'}
+ h+='<div class="fnav">'+(s>0?'<button class="back" type="button" data-back>← Back</button>':'<span></span>')+'<button class="btn '+(s===4?'hot':'ink')+'" type="button" data-next>'+(s===4?'Send request (demo)':'Continue')+' <i aria-hidden="true">→</i></button></div>';
+ stepEl.innerHTML=h;if(s===0)bkRange();if(s===2)siteNote();if(focus){const t=stepEl.querySelector('h3');t&&t.focus({preventScroll:true})}}
+function bkRange(){const el=$('#bkRange');if(!el)return;el.innerHTML=$('#pRange').innerHTML}
+function siteNote(){const el=$('#siteNote');if(!el)return;const g=n=>(stepEl.querySelector('[name='+n+']:checked')||{}).value||'';const acc=g('access'),hose=g('hose'),site=g('site'),surf=g('surface');const z=($('#bkZone')||{}).value||PL.zone;const m=[];
+ if(acc==='1.2 to 1.6 m'&&PL.unit==='barrel')m.push(['Tight for the Barrel, but often fine: we can hand-guide the trailer the last few metres. A photo of the gate helps.']);
+ if(acc==='Narrower than 1.2 m')m.push(['Too narrow for either trailer. We can usually set up out front, on a driveway or a parking pad. We will suggest a spot.']);
+ if(PL.unit==='panorama'&&acc&&acc!=='Wider than 1.6 m')m.push(['The Panorama needs a driveway or road. We will look at your photos and plan where it can sit.']);
+ if(hose==='No'&&PL.plunge)m.push(['No hose? We can bring water for the plunge tub for $40.']);
+ if(site==='Strata or condo')m.push(['We will send your strata council a letter with our insurance certificate and fire safety details.']);
+ if(site==='Park or beach')m.push(['Parks and beaches need a permit. We apply for it; allow two to three weeks.']);
+ if(surf==='Sand or beach')m.push(['On sand we bring boards to spread the load. No problem.']);
+ if(z==='s2s'&&days()<2)m.push(['Sea-to-Sky bookings have a two-day minimum. Go back a step to add a day.']);
+ el.innerHTML=m.length?m.map(x=>'<p class="warn">'+x[0]+'</p>').join(''):(acc&&surf&&hose?'<p class="warn okk">That all sounds workable. We will confirm from a photo or two.</p>':'')}
+function err(id,m){const e=$('#'+id+'-e');if(e){e.textContent=m;e.classList.remove('ok')}const i=$('#'+id);if(i){i.setAttribute('aria-invalid',m?'true':'false')}return!m}
+function collect(){const s=BK.step,g=n=>(stepEl.querySelector('[name='+n+']:checked')||{}).value||'';
+ if(s===0){BK.slot=g('slot');if(PL.s&&!PL.e)PL.e=PL.s;return err('date',!PL.s?'Pick your dates in the calendar.':!BK.slot?'Pick a delivery window.':'')}
+ if(s===1){PL.unit=g('bunit')||PL.unit;PL.plunge=g('bpl')!=='0';BK.people=g('people');syncPlanUI();
+  return err('people',!BK.people?'Tell us roughly how many people.':BK.people==='More than 8'?'':(BK.people==='7 or 8'&&PL.unit==='barrel')?'The Barrel seats six. Choose the Panorama, or go with two rounds.':'')}
+ if(s===2){BK.addr=$('#bkAddr').value.trim();BK.site=g('site');BK.surface=g('surface');BK.access=g('access');BK.hose=g('hose');PL.zone=$('#bkZone').value;paintZones();quote();
+  const a=err('bkAddr',BK.addr.length<2?'Tell us the neighbourhood, at least, so we can plan the drive.':'');const b=err('site',!BK.site||!BK.surface||!BK.access||!BK.hose?'Answer the four site questions; “Not sure” is fine.':(PL.zone==='s2s'&&days()<2)?'Sea-to-Sky needs at least two days.':'');return a&&b}
+ if(s===3){BK.name=$('#bkName').value.trim();BK.email=$('#bkEmail').value.trim();BK.phone=$('#bkPhone').value.trim();BK.occasion=$('#bkOcc').value;BK.notes=$('#bkNotes').value.trim();const p=g('pref');BK.pref=p||'Email';
+  const a=err('bkName',BK.name.length<2?'Please tell us your name.':''),b=err('bkEmail',!BK.email?'We need an email to reply.':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(BK.email)?'':'That email looks incomplete. Check the part after the @.');
+  const ph=BK.phone.replace(/[\s().-]/g,''),c=err('bkPhone',(BK.pref!=='Email'&&!ph)?'Add a mobile number so we can '+(BK.pref==='A call'?'call':'text')+' you.':ph&&!/^(\+?1)?[2-9]\d{2}[2-9]\d{6}$/.test(ph)?'Use a Canadian number, like 604 555 0123.':'');
+  const bad=stepEl.querySelector('[aria-invalid=true]');if(bad)bad.focus();return a&&b&&c}
+ if(s===4){BK.ok=$('#bkOk').checked;return err('ok',BK.ok?'':'Please tick the box to confirm.')}return true}
+stepEl.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.hasAttribute('data-next')){if(!collect())return;if(BK.step===4){BK.sent=true;SFX.done();renderStep(true);return}BK.step++;SFX.tick();renderStep(true);return}
+ if(t.hasAttribute('data-back')){BK.step--;renderStep(true);return}
+ if(t.hasAttribute('data-again')){Object.assign(BK,{step:0,sent:false,ok:false});renderStep(true);return}
+ if(t.closest('#bkCal')){const sl=stepEl.querySelector('[name=slot]:checked');BK.slot=sl?sl.value:BK.slot;
+  calClick({target:t,currentTarget:$('#bkCal')},()=>{$('#bkCal').innerHTML=calHTML(calM,true,true,'k');renderCal();bkRange()});const e2=$('#date-e');if(e2&&PL.s){e2.textContent='';}}});
+stepEl.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true'){e.target.setAttribute('aria-invalid','false');const m=$('#'+e.target.id+'-e');if(m)m.textContent=''}});
+stepEl.addEventListener('change',e=>{if(e.target.matches('.chip input'))SFX.tick();if(BK.step===2)siteNote();if(BK.step===1&&e.target.name==='bunit'){PL.unit=e.target.value;syncPlanUI();$('#bkSum').outerHTML=bsum()}if(BK.step===1&&e.target.name==='bpl'){PL.plunge=e.target.value==='1';syncPlanUI();$('#bkSum').outerHTML=bsum()}if(e.target.id==='bkZone'){PL.zone=e.target.value;paintZones();quote()}});
+stepEl.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=checkbox]):not([type=radio])')){e.preventDefault();stepEl.querySelector('[data-next]')?.click()}});
+
+/* ---------- FAQ: animate open and close ---------- */
+$$('details').forEach(d=>{const s=d.querySelector('summary'),a=d.querySelector('.ans');s.addEventListener('click',e=>{if(reduce)return;e.preventDefault();if(d.classList.contains('closing'))return;
+ if(d.open){const h=a.offsetHeight;d.classList.add('closing');a.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:420,easing:'cubic-bezier(.45,0,.2,1)'}).onfinish=()=>{d.open=false;d.classList.remove('closing')}}
+ else{d.open=true;const h=a.offsetHeight;a.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:520,easing:'cubic-bezier(.22,1,.36,1)'});SFX.tick()}})});
+
+/* ---------- small things ---------- */
+$('#copyBtn').addEventListener('click',()=>{const t=$('#handle').textContent;const ok=()=>toast('Copied '+t);if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,()=>toast('Instagram: '+t));else toast('Instagram: '+t)});
+if(!reduce&&matchMedia('(pointer:fine)').matches)$$('.btn.hot').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left-r.width/2)*.14).toFixed(1)+'px');b.style.setProperty('--my',((e.clientY-r.top-r.height/2)*.22).toFixed(1)+'px')});b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','0px');b.style.setProperty('--my','0px')})});
+
+/* ---------- tab icon: a flame that cools into a snowflake, and back ---------- */
+const fav=document.getElementById('fav'),fcv=document.createElement('canvas');fcv.width=fcv.height=64;let favT=0,favP=0;
+const FL=typeof Path2D!=='undefined'?new Path2D('M32 10c3 9 13 14 13 27a13 13 0 0 1-26 0c0-7 4-11 6-15 1 5 3 7 5 8-1-8 0-14 2-20z'):null,FC=typeof Path2D!=='undefined'?new Path2D('M32 34c2 4 6 6 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z'):null;
+function drawIcon(x,S,ph){const u=S/64,k=ph%1,e=t=>t<0?0:t>1?1:t*t*(3-2*t);x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,S,S);
+ x.fillStyle='#13110f';x.beginPath();x.roundRect?x.roundRect(2*u,2*u,60*u,60*u,15*u):x.rect(2*u,2*u,60*u,60*u);x.fill();
+ /* 0-.42 flame, .42-.52 cool, .52-.9 snowflake, .9-1 warm again */
+ const fA=k<.42?1:k<.52?1-e((k-.42)/.1):k<.9?0:e((k-.9)/.1),sA=1-fA;
+ if(fA>0.01&&FL){const fl=1+Math.sin(k*90)*.03+Math.sin(k*53)*.02;x.save();x.globalAlpha=fA;x.translate(32*u,52*u);x.scale(u*(.55+.45*fA),u*(.55+.45*fA)*fl);x.translate(-32,-52);
+  const g=x.createLinearGradient(0,10,0,50);g.addColorStop(0,'#ff9a52');g.addColorStop(1,'#e2531c');x.fillStyle=g;x.fill(FL);x.fillStyle='#ffc27a';x.fill(FC);x.restore()}
+ if(sA>0.01){x.save();x.globalAlpha=sA;x.translate(32*u,32*u);x.rotate((k-.5)*1.4+(1-sA)*.8);x.scale(.6+.4*sA,.6+.4*sA);x.strokeStyle='#8cc6dc';x.lineCap='round';x.lineWidth=3.6*u;
+  for(let i=0;i<6;i++){x.save();x.rotate(i*Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-20*u);x.moveTo(0,-11*u);x.lineTo(-6*u,-17*u);x.moveTo(0,-11*u);x.lineTo(6*u,-17*u);x.stroke();x.restore()}
+  x.fillStyle='#c4e4ef';x.beginPath();x.arc(0,0,3.2*u,0,7);x.fill();x.restore()}}
+function favDraw(){const x=fcv.getContext('2d');if(!x||!fav)return;favP+=.0075;drawIcon(x,64,favP);try{fav.setAttribute('href',fcv.toDataURL('image/png'))}catch(e){}}
+function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!favT){favT=setInterval(favDraw,110)}else if(!on&&favT){clearInterval(favT);favT=0}}
+window.__etDrawIcon=drawIcon;window.__etSound=TR;window.__etAU=AU;
+
+paintZones();syncAdds();renderCal();quote();renderStep();sndUI();tryAutoplay();
+if(TR.on){const pre=()=>{['scroll','pointermove','touchstart'].forEach(k=>removeEventListener(k,pre));if(TR.on)trFetch()};['scroll','pointermove','touchstart'].forEach(k=>addEventListener(k,pre,{passive:true}))}
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
