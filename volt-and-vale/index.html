@@ -26,6 +26,47 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" imagesrcset="assets/hero-poster-m.webp 720w, assets/hero-poster.webp 1200w" imagesizes="(max-width: 1020px) 100vw, 56vw" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<style id="vvup">
+@property --vva{syntax:"<angle>";inherits:false;initial-value:0deg}
+.vv-grid{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.6s var(--ease)}
+.vv-grid.on{opacity:1}
+/* frame: a slow edge light that runs round the bezel */
+.frame::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+ background:conic-gradient(from var(--vva),rgba(var(--volt-rgb),0) 0deg,rgba(var(--volt-rgb),0) 250deg,rgba(var(--volt-rgb),.85) 318deg,#fff 330deg,rgba(var(--volt-rgb),0) 360deg);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ animation:vvspin 7s linear infinite;opacity:.9}
+@keyframes vvspin{to{--vva:360deg}}
+.frame::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:-1;
+ box-shadow:0 0 0 1px rgba(var(--volt-rgb),.05),0 0 60px -12px rgba(var(--volt-rgb),calc(.10 + var(--lv,0)*.25))}
+/* the readout bar had collapsed to the width of the number */
+.hero .hud .bar{width:clamp(120px,14vw,190px)!important;position:relative}
+.hud .bar i{position:relative;overflow:hidden}
+.hud .bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);width:40%;transform:translateX(-120%);animation:vvflow 1.8s var(--soft) infinite}
+@keyframes vvflow{to{transform:translateX(320%)}}
+.hero .hud .soc{display:inline-block;transition:text-shadow .5s,transform .5s var(--snap)}
+.hero .hud .soc.bump{text-shadow:0 0 18px rgba(var(--volt-rgb),.85);transform:translateY(-2px)}
+.vv-cost{display:block;margin-top:2px;color:rgba(255,255,255,.62);font-size:11px}
+/* meter ticks follow the charge rate and the music */
+.ticks i{transform-origin:50% 100%;transform:scaleY(var(--h,1));transition:background .3s}
+.ticks i.hot{background:var(--volt)!important;box-shadow:0 0 6px rgba(var(--volt-rgb),.8)}
+/* headline: current runs through the lit words */
+.hero h1 em{background:linear-gradient(100deg,var(--volt) 0 38%,#fbffe6 47%,#ffffff 50%,#fbffe6 53%,var(--volt) 62% 100%);background-size:260% 100%;background-position:100% 0;
+ -webkit-background-clip:text;background-clip:text;color:transparent;animation:vvsweep 7s var(--soft) 2.2s infinite;filter:drop-shadow(0 0 0 rgba(var(--volt-rgb),0))}
+@keyframes vvsweep{0%{background-position:100% 0}22%,100%{background-position:0 0}}
+.hero h1 em.vv-strike{animation:vvstrike 1.1s steps(1) .9s both,vvsweep 7s var(--soft) 2.2s infinite}
+@keyframes vvstrike{0%{opacity:.15}10%{opacity:1}16%{opacity:.3}24%{opacity:1}30%{opacity:.55}38%,100%{opacity:1}}
+.hero h1 em:hover{filter:drop-shadow(0 0 14px rgba(var(--volt-rgb),.55))}
+/* stats count up */
+.stats .num{transition:color .4s}
+.stats .num.vv-go{color:#fff}
+/* a light that follows the pointer over the field */
+.hero::after{content:"";position:absolute;left:var(--px,-999px);top:var(--py,-999px);width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;
+ background:radial-gradient(closest-side,rgba(var(--volt-rgb),.07),transparent);pointer-events:none;z-index:-1;transition:opacity .6s;opacity:var(--po,0)}
+@media(max-width:1020px){.frame::after{animation-duration:9s}.hero::after{display:none}.vv-grid.on{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.vv-grid{display:none}.hero h1 em{background:none;color:var(--volt)}}
+.vv-calm .vv-grid{display:none}.vv-calm .frame::after{animation:none;opacity:.5}
+.vv-calm .hero h1 em{animation:none;background:none;color:var(--volt)}.vv-calm .hud .bar i::after{animation:none;display:none}
+</style>
 </head>
 <body>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","Electrician"],"name":"Volt & Vale","description":"Home EV charger installation in Bristol, Bath, North Somerset and South Gloucestershire: 7 kW smart chargers, consumer unit upgrades, load management, solar-ready and workplace charging. Demo concept site for a fictional business.","founder":{"@type":"Person","name":"Dev Patel"},"address":{"@type":"PostalAddress","addressLocality":"Bristol","addressCountry":"GB"},"areaServed":["Bristol","Bath","North Somerset","South Gloucestershire"],"priceRange":"GBP 899–1590+","currenciesAccepted":"GBP","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:30","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"13:00"}],"makesOffer":[{"@type":"Offer","name":"Essential","price":"899","priceCurrency":"GBP"},{"@type":"Offer","name":"Smart Home","price":"1149","priceCurrency":"GBP"},{"@type":"Offer","name":"Smart + Unit Upgrade","price":"1590","priceCurrency":"GBP"}]}</script>
@@ -522,7 +563,7 @@ footer{background:var(--ink);color:var(--dtx);padding:var(--pad) 0 0;overflow:hi
 <p class="vh" id="sndSt" role="status" aria-live="polite"></p>
 <main id="main">
 <!-- hero -->
-<section class="hero" id="top" aria-labelledby="h1"><div class="wrap">
+<section class="hero" id="top" aria-labelledby="h1"><canvas class="vv-grid" id="vvGrid" aria-hidden="true"></canvas><div class="wrap">
  <div class="txt">
   <p class="eyebrow rv">Home EV chargers · Bristol &amp; Bath</p>
   <h1 id="h1" class="rv"><span class="line-r"><span>Charge at home,</span></span><span class="line-r"><span style="--dl:.12s"><em>fitted in a morning.</em></span></span></h1>
@@ -540,7 +581,7 @@ footer{background:var(--ink);color:var(--dtx);padding:var(--pad) 0 0;overflow:hi
      <video id="heroV" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-hd="assets/hero-hd.mp4" data-sd="assets/hero-sd.mp4"></video>
     </div>
     <div class="htop" aria-hidden="true"><span>Type 2 · Single phase</span><span>Off-peak</span></div>
-    <div class="hud" aria-hidden="true"><div><span class="soc" id="soc">62<small>%</small></span><div class="bar" id="socBar"><i></i></div></div><div class="r"><span class="live">Charging</span><br><span id="kw">7.2 kW</span> · <span id="eta">full by 05:40</span></div></div>
+    <div class="hud" aria-hidden="true"><div><span class="soc" id="soc">62<small>%</small></span><div class="bar" id="socBar"><i></i></div></div><div class="r"><span class="live">Charging</span><br><span id="kw">7.2 kW</span> · <span id="eta">full by 05:40</span><span class="vv-cost" id="vvCost" aria-hidden="true"></span></div></div>
    </div>
   </div>
   <p class="plaque"><b>Readout: illustration</b><span>Stock footage (Pexels), not our install</span></p>
@@ -1122,6 +1163,76 @@ function drawBolt(x,S,ph){const u=S/64;x.clearRect(0,0,S,S);x.fillStyle='#0e1214
 function favDraw(){const x=fcv.getContext('2d');if(!x||!fav)return;favP+=.02;drawBolt(x,64,favP);try{fav.setAttribute('href',fcv.toDataURL('image/png'))}catch(e){}}
 function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!favT){favT=setInterval(favDraw,120)}else if(!on&&favT){clearInterval(favT);favT=0}}
 window.__vvDrawBolt=drawBolt;window.__vvSound=TR;window.__vvBK=BK;window.__vvPL=PL;window.__vvPlan={w2p,p2w,ws,view,lengths,quote:()=>quoteState};window.__vvNC=NC;
+/* vvup */
+;(()=>{
+const calm=reduce||/Instagram|FBAN|FBAV|FB_IAB/.test(navigator.userAgent);
+if(calm)document.documentElement.classList.add('vv-calm');
+const hero=$('#top'),cv=$('#vvGrid'),frameEl=$('#frame'),fine=matchMedia('(pointer:fine)').matches;
+/* headline strike-on, once */
+const em=$('.hero h1 em');if(em&&!calm)em.classList.add('vv-strike');
+/* readout: bump + tonight's cost */
+const costEl=$('#vvCost');const _paint=socPaint;
+socPaint=function(){_paint();if(costEl){const kwh=Math.max(0,(soc-20))/100*60;costEl.textContent='tonight £'+(kwh*.075).toFixed(2)+' at 7.5p';}
+ if(!calm){socEl.classList.add('bump');setTimeout(()=>socEl.classList.remove('bump'),420)}};
+socPaint();
+/* stats count up when the hero settles */
+if(!calm){const nums=$$('.hero .stats .num');nums.forEach(n=>{const h=n.innerHTML,m=h.match(/^([£~]?)(\d+)/);if(!m)return;const to=+m[2],t0=performance.now()+700,d=1300;
+ const rest=h.slice(m[0].length);n.innerHTML=m[1]+'0'+rest;const f=t=>{const p=clamp((t-t0)/d),e=1-Math.pow(1-p,3);n.innerHTML=m[1]+Math.round(to*e)+rest;if(p<1)requestAnimationFrame(f);else{n.classList.add('vv-go');setTimeout(()=>n.classList.remove('vv-go'),500)}};requestAnimationFrame(f)})}
+/* ticks */
+const ticks=$$('.ticks i');
+/* circuit field */
+if(!cv||calm)return;
+const ctx=cv.getContext('2d');let W=0,H=0,dpr=1,paths=[],pulses=[],tgt=null,vis=true,mx=-1e4,my=-1e4,last=0;
+const G=24;
+function build(){const r=hero.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;
+ const f=frameEl.getBoundingClientRect();const ox=f.left-r.left,oy=f.top-r.top;tgt={x:ox,y:oy,w:f.width,h:f.height};
+ const mob=innerWidth<=1020;const n=mob?9:20;paths=[];
+ const snap=v=>Math.round(v/G)*G;let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+ for(let i=0;i<n;i++){
+  // every trace ends on the bezel of the charger frame
+  const side=mob?(i%2?'top':'bottom'):(i%3===0?'top':i%3===1?'left':'bottom');
+  let ex,ey,pts=[];
+  if(side==='left'){ex=tgt.x;ey=snap(tgt.y+tgt.h*(.2+.65*rnd()));const lo=Math.max(W*.37,tgt.x-150),sx=snap(lo+(tgt.x-36-lo)*rnd());pts=[[sx,H+10],[sx,ey],[ex,ey]]}
+  else if(side==='top'){ex=snap(tgt.x+tgt.w*(.1+.8*rnd()));ey=tgt.y-16;const sx=snap(ex+(rnd()-.5)*W*.5),sy=-10;const my2=snap(Math.max(30,ey*(.3+.5*rnd())));pts=[[sx,sy],[sx,my2],[ex,my2],[ex,ey]]}
+  else{ex=snap(tgt.x+tgt.w*(.1+.8*rnd()));ey=tgt.y+tgt.h;const sx=snap(ex+(rnd()-.5)*W*.6),sy=H+10;const my2=snap(ey+(H-ey)*(.3+.5*rnd()));pts=[[sx,sy],[sx,my2],[ex,my2],[ex,ey]]}
+  let L=0;const seg=[];for(let k=1;k<pts.length;k++){const d=Math.abs(pts[k][0]-pts[k-1][0])+Math.abs(pts[k][1]-pts[k-1][1]);seg.push(d);L+=d}
+  paths.push({pts,seg,L,side})}
+ pulses=[];for(let i=0;i<(mob?6:14);i++)pulses.push(newPulse(true))}
+function newPulse(any){const p=paths[(Math.random()*paths.length)|0];return{p,t:any?Math.random():0,v:.0016+Math.random()*.0022,len:40+Math.random()*70}}
+function at(p,d){d=clamp(d,0,p.L);for(let k=0;k<p.seg.length;k++){if(d<=p.seg[k]){const a=p.pts[k],b=p.pts[k+1],u=p.seg[k]?d/p.seg[k]:0;return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]}d-=p.seg[k]}return p.pts[p.pts.length-1]}
+let flash=0;
+function draw(t){if(!vis||document.hidden){last=0;return requestAnimationFrame(draw)}
+ const dt=last?Math.min(50,t-last):16;last=t;const lv=(window.__vvAudio&&window.__vvAudio.level)||0;
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.lineWidth=1;ctx.lineJoin='round';
+ // traces
+ for(const p of paths){ctx.beginPath();ctx.moveTo(p.pts[0][0]+.5,p.pts[0][1]+.5);for(let k=1;k<p.pts.length;k++)ctx.lineTo(p.pts[k][0]+.5,p.pts[k][1]+.5);
+  ctx.strokeStyle='rgba(242,239,231,.055)';ctx.stroke();
+  for(let k=1;k<p.pts.length-1;k++){const q=p.pts[k],dd=Math.hypot(q[0]-mx,q[1]-my),a=.08+Math.max(0,1-dd/220)*.5;ctx.fillStyle='rgba(242,239,231,'+a.toFixed(3)+')';ctx.fillRect(q[0]-1,q[1]-1,3,3)}
+  const e=p.pts[p.pts.length-1];ctx.fillStyle='rgba(215,255,58,.35)';ctx.fillRect(e[0]-1.5,e[1]-1.5,4,4)}
+ // pointer light on nearby copper
+ if(mx>-1e3){const g=ctx.createRadialGradient(mx,my,0,mx,my,200);g.addColorStop(0,'rgba(215,255,58,.10)');g.addColorStop(1,'rgba(215,255,58,0)');
+  ctx.save();ctx.globalCompositeOperation='lighter';for(const p of paths){ctx.beginPath();ctx.moveTo(p.pts[0][0]+.5,p.pts[0][1]+.5);for(let k=1;k<p.pts.length;k++)ctx.lineTo(p.pts[k][0]+.5,p.pts[k][1]+.5);ctx.strokeStyle=g;ctx.lineWidth=1.4;ctx.stroke()}ctx.restore()}
+ // current
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ for(let i=0;i<pulses.length;i++){const u=pulses[i];u.t+=u.v*dt*(1+lv*1.6);
+  if(u.t>=1){flash=1;pulses[i]=newPulse(false);continue}
+  const head=u.t*u.p.L,N=14;let prev=at(u.p,head-u.len);
+  for(let k=1;k<=N;k++){const d=head-u.len+u.len*k/N,c=at(u.p,d),a=(k/N);ctx.strokeStyle='rgba(215,255,58,'+(a*a*.75).toFixed(3)+')';ctx.lineWidth=1+a*1.2;ctx.beginPath();ctx.moveTo(prev[0],prev[1]);ctx.lineTo(c[0],c[1]);ctx.stroke();prev=c}
+  const h=at(u.p,head);const g=ctx.createRadialGradient(h[0],h[1],0,h[0],h[1],10);g.addColorStop(0,'rgba(245,255,200,.9)');g.addColorStop(1,'rgba(215,255,58,0)');ctx.fillStyle=g;ctx.fillRect(h[0]-10,h[1]-10,20,20)}
+ ctx.restore();
+ // bezel answers each arriving pulse
+ flash*=.9;frameEl.style.setProperty('--lv',Math.min(1,flash*.8+lv*.6).toFixed(3));
+ // meter ticks
+ for(let i=0;i<ticks.length;i++){const w=.55+.45*Math.sin(t/420+i*.7)*Math.sin(t/1300+i*.23)+lv*.9*Math.abs(Math.sin(i*1.7+t/180));ticks[i].style.setProperty('--h',(.35+Math.max(0,w)).toFixed(2));ticks[i].classList.toggle('hot',w>.95)}
+ requestAnimationFrame(draw)}
+build();requestAnimationFrame(()=>cv.classList.add('on'));requestAnimationFrame(draw);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,180)},{passive:true});
+document.fonts&&document.fonts.ready.then(()=>setTimeout(build,60));
+new IntersectionObserver(e=>{vis=e[0].isIntersecting},{rootMargin:'60px'}).observe(hero);
+if(fine){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;hero.style.setProperty('--px',mx+'px');hero.style.setProperty('--py',my+'px');hero.style.setProperty('--po',1)},{passive:true});
+ hero.addEventListener('pointerleave',()=>{mx=my=-1e4;hero.style.setProperty('--po',0)})}
+})();
+/* /vvup */
 requestAnimationFrame(tick);
 })();
 </script>
