@@ -455,6 +455,48 @@ img.lz{opacity:0}img{transition:opacity .8s var(--soft)}
 .mlead{display:none}
 @media(max-width:600px){.hhead .lead{display:none}.mlead{display:block;margin:16px 0 0;font-size:15.5px;line-height:1.55;color:var(--snow2)}.mlead small{display:block;margin-top:6px;font-size:11.5px;color:var(--mut)}.stage .scap{display:none}}
 </style>
+<style id="gg-art">
+::selection{background:var(--gold);color:var(--gold-ink)}
+/* nav: the scroll bar becomes a string of lights that switch on as you read */
+header.nav .wrap .rp{display:none}
+.gg-str{position:absolute;left:0;right:0;bottom:-15px;height:22px;pointer-events:none;overflow:visible}
+.gg-str svg{display:block;width:100%;height:22px;overflow:visible}
+.gg-str .w{fill:none;stroke:rgba(var(--snow-rgb),.22);stroke-width:1}
+.nav.lt .gg-str .w{stroke:rgba(11,19,40,.28)}
+.nav.top .gg-str{opacity:0;transition:opacity .4s}
+.nav:not(.top) .gg-str{opacity:1;transition:opacity .4s}
+.gg-str .b{fill:#3a3f52;transition:fill .25s,filter .25s}
+.nav.lt .gg-str .b{fill:#c9c3b3}
+.gg-str .b.on{fill:var(--gold-h);filter:drop-shadow(0 0 calc(3px + var(--lv,.4)*5px) rgba(var(--gold-rgb),.95))}
+.nav.lt .gg-str .b.on{fill:#e0a73e;filter:drop-shadow(0 0 3px rgba(224,167,62,.8))}
+/* hero: tonight in Denver, live */
+.gg-tn{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:18px 0 0;padding:9px 14px 9px 12px;border:1px solid var(--line2);border-radius:999px;font:500 13px/1.3 var(--b);color:var(--snow2);background:rgba(var(--ink-rgb),.35);backdrop-filter:blur(6px)}
+.gg-tn .dot{width:9px;height:9px;border-radius:50%;background:#4a4f62;flex:none}
+.gg-tn.lit .dot{background:var(--gold-h);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.18),0 0 12px rgba(var(--gold-rgb),.9);animation:ggPulse 2.4s ease-in-out infinite}
+.gg-tn b{color:var(--snow);font-weight:600}
+.gg-tn .sep{width:1px;height:14px;background:var(--line2)}
+.gg-tn em{font:italic 400 15px/1 var(--d);color:var(--gold)}
+@keyframes ggPulse{50%{box-shadow:0 0 0 6px rgba(var(--gold-rgb),.06),0 0 18px rgba(var(--gold-rgb),1)}}
+@media(max-width:600px){.gg-tn{border-radius:14px;font-size:12.5px}.gg-tn .sep{display:none}}
+/* section headings: a short run of bulbs swags under the italic word and lights up in a chase */
+h2 em{position:relative}
+.gg-run{position:absolute;left:2%;right:2%;bottom:-.26em;height:.32em;pointer-events:none;font-style:normal}
+.gg-run svg{display:block;width:100%;height:100%;overflow:visible}
+.gg-run .w{fill:none;stroke:currentColor;stroke-width:1;opacity:.3;vector-effect:non-scaling-stroke}
+.gg-run .b{fill:currentColor;opacity:.22;transition:opacity .2s,filter .2s,fill .2s}
+.gg-run.on .b{fill:var(--gold-h);opacity:1;filter:drop-shadow(0 0 3px rgba(var(--gold-rgb),.95));transition-delay:calc(var(--i)*90ms + 250ms)}
+.gg-run.on .b:nth-child(3n+2){animation:ggTw 3.2s calc(var(--i)*.37s + 1.4s) ease-in-out infinite}
+@keyframes ggTw{0%,100%{opacity:1}48%{opacity:1}50%{opacity:.35}54%{opacity:1}}
+/* footer word: each letter is a bulb that warms up in turn */
+footer .word .gl{-webkit-text-stroke:1px rgba(var(--snow-rgb),.22)}
+footer .word>span:not(.gl) .gl{-webkit-text-stroke:1px rgba(var(--gold-rgb),.55)}
+footer .word .gl{display:inline-block;transition:color .5s,-webkit-text-stroke-color .5s,text-shadow .6s}
+footer .word.on .gl{color:rgba(var(--gold-rgb),.92);-webkit-text-stroke-color:rgba(255,217,143,.9);text-shadow:0 0 18px rgba(var(--gold-rgb),.55),0 0 60px rgba(var(--gold-rgb),.25);transition-delay:calc(var(--i)*110ms)}
+footer .word.on .gl.fl{animation:ggFl .55s steps(1) calc(var(--i)*110ms) 1 both}
+footer .word .gl.hv{animation:ggFl .5s steps(1) 1}
+@keyframes ggFl{0%{opacity:.25}20%{opacity:1}35%{opacity:.4}55%{opacity:1}70%{opacity:.7}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.gg-run.on .b{transition-delay:0s;animation:none}footer .word.on .gl{transition-delay:0s}footer .word .gl,footer .word.on .gl.fl,footer .word .gl.hv,.gg-tn.lit .dot{animation:none}}
+</style>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav top" id="nav"><div class="wrap">
  <a class="logo" href="#top" aria-label="Glow and Gable, back to top"><svg viewBox="0 0 30 24" aria-hidden="true"><path class="gab" d="M2 15 15 3l13 12M5.5 13v9.5h19V13"/><circle class="bl" cx="2.6" cy="14.4" r="1.7"/><circle class="bl" cx="8.8" cy="8.8" r="1.7"/><circle class="bl" cx="15" cy="3" r="1.8"/><circle class="bl" cx="21.2" cy="8.8" r="1.7"/><circle class="bl" cx="27.4" cy="14.4" r="1.7"/></svg><span>Glow <em>&amp;</em> Gable</span></a>
@@ -1146,6 +1188,73 @@ function favDraw(){const x=fcv.getContext('2d');if(!x||!fav)return;drawFav(x,64,
 function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!favT){favT=setInterval(favDraw,160)}else if(!on&&favT){clearInterval(favT);favT=0}}
 window.__gg={S,V,BK,TR,AU,NG,draw,drawFav,toggleZone,setDay,renderQuote};
 requestAnimationFrame(tick);
+})();
+</script>
+<script id="gg-art-js">
+(function(){
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches,NS='http://www.w3.org/2000/svg';
+const root=document.documentElement;
+/* bulbs breathe with the music when it plays */
+(function lv(){const A=window.__ggAudio;root.style.setProperty('--lv',A&&A.playing?Math.min(1,A.level||0).toFixed(2):'.4');if(!R)requestAnimationFrame(lv)})();
+
+/* ---------- nav light string ---------- */
+const navW=document.querySelector('header.nav .wrap');
+if(navW){const box=document.createElement('div');box.className='gg-str';box.setAttribute('aria-hidden','true');navW.appendChild(box);
+ let bulbs=[];
+ function build(){const W=box.clientWidth||innerWidth,span=Math.max(90,Math.min(150,W/9)),n=Math.max(2,Math.round(W/span)),sw=W/n;
+  let d='M0 2';for(let i=0;i<n;i++){const x0=i*sw,x1=x0+sw;d+=` Q${x0+sw/2} 14 ${x1} 2`}
+  let s=`<svg viewBox="0 0 ${W} 22" preserveAspectRatio="none"><path class="w" d="${d}"/>`;
+  const per=Math.max(3,Math.round(sw/30));bulbs=[];
+  for(let i=0;i<n;i++)for(let k=1;k<per;k++){const t=k/per,x=i*sw+t*sw,y=2+2*(1-t)*t*12;s+=`<ellipse class="b" data-x="${(x/W).toFixed(4)}" cx="${x.toFixed(1)}" cy="${(y+3.2).toFixed(1)}" rx="2.1" ry="3.1"/>`}
+  box.innerHTML=s+'</svg>';bulbs=[...box.querySelectorAll('.b')];paint()}
+ function paint(){const sp=Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));for(const b of bulbs)b.classList.toggle('on',+b.dataset.x<=sp+.004)}
+ build();addEventListener('scroll',paint,{passive:true});let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,150)})}
+
+/* ---------- hero: tonight in Denver ---------- */
+function sunsetUTC(d){/* NOAA approximation, Denver 39.7392 N, 104.9903 W */
+ const lat=39.7392,lng=-104.9903,rad=Math.PI/180;
+ const start=Date.UTC(d.getUTCFullYear(),0,0),N=Math.floor((Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-start)/864e5);
+ const lh=lng/15,t=N+((18-lh)/24),M=.9856*t-3.289;let L=M+1.916*Math.sin(M*rad)+.020*Math.sin(2*M*rad)+282.634;L=(L+360)%360;
+ let RA=Math.atan(.91764*Math.tan(L*rad))/rad;RA=(RA+360)%360;RA=(RA+(Math.floor(L/90)*90-Math.floor(RA/90)*90))/15;
+ const sD=.39782*Math.sin(L*rad),cD=Math.cos(Math.asin(sD)),cH=(Math.cos(90.833*rad)-sD*Math.sin(lat*rad))/(cD*Math.cos(lat*rad));
+ const H=Math.acos(cH)/rad/15,T=H+RA-.06571*t-6.622;const UT=((T-lh)%24+24)%24;
+ return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())+UT*36e5)}
+const tz='America/Denver',fmtT=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'});
+const parts=dt=>Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(dt).map(p=>[p.type,p.value]));
+const hhT=document.querySelector('.hhead .t');
+if(hhT){const el=document.createElement('p');el.className='gg-tn';el.setAttribute('aria-live','off');hhT.appendChild(el);
+ function upd(){const now=new Date(),P=parts(now);
+  /* sunset for the Denver calendar day: build a UTC date that sits on that local day */
+  const dayRef=new Date(Date.UTC(+P.year,+P.month-1,+P.day,19));let ss=sunsetUTC(dayRef);
+  const offHour=23,mins=(+P.hour)*60+(+P.minute);let lit=false,msg;
+  const ssP=parts(ss),ssMin=(+ssP.hour)*60+(+ssP.minute);
+  if(mins<ssMin){const d=ssMin-mins,h=Math.floor(d/60),m=d%60;msg=`Lights would switch on in <b>${h?h+'h ':''}${m}m</b>`}
+  else if(mins<offHour*60){lit=true;msg=`Lights would be <b>on right now</b>, timer off at 11:00 pm`}
+  else{ss=sunsetUTC(new Date(dayRef.getTime()+864e5));msg=`Lights off till dusk tomorrow`}
+  const yr=+P.year,mo=+P.month,dy=+P.day;let xm;
+  if(mo===12&&dy<25){const dd=Math.round((Date.UTC(yr,11,25)-Date.UTC(yr,mo-1,dy))/864e5);xm=`<em>${dd}</em> ${dd===1?'night':'nights'} to Christmas`}
+  else if(mo===12&&dy===25)xm=`<em>Merry Christmas</em>`;
+  else if(mo===12||(mo===1&&dy<=31))xm=`Up until your takedown day in January`;
+  else{const dd=Math.round((Date.UTC(mo>11?yr+1:yr,10,1)-Date.UTC(yr,mo-1,dy))/864e5);xm=`Install season opens in <em>${Math.max(0,dd)}</em> days`}
+  el.classList.toggle('lit',lit);
+  el.innerHTML=`<span class="dot" aria-hidden="true"></span><span>Tonight in Denver · sunset <b>${fmtT.format(ss).toLowerCase()}</b></span><span class="sep" aria-hidden="true"></span><span>${msg}</span><span class="sep" aria-hidden="true"></span><span>${xm}</span>`}
+ upd();setInterval(upd,30000)}
+
+/* ---------- h2: bulb runs under the italic word ---------- */
+const runs=[];
+document.querySelectorAll('main h2 em, footer .fcta h2 em').forEach(em=>{if(em.querySelector('.gg-run'))return;const sp=document.createElement('span');sp.className='gg-run';sp.setAttribute('aria-hidden','true');
+ const n=Math.max(4,Math.min(9,Math.round((em.textContent||'').length*.9)));let s='<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path class="w" d="M0 1 Q50 9 100 1"/>';
+ for(let i=0;i<n;i++){const t=(i+.5)/n,x=t*100,y=1+2*(1-t)*t*8;s+=`<ellipse class="b" style="--i:${i}" cx="${x.toFixed(1)}" cy="${(y+2).toFixed(2)}" rx="1.1" ry="2.4"/>`}
+ sp.innerHTML=s+'</svg>';em.appendChild(sp);runs.push(sp)});
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});runs.forEach(r=>io.observe(r))}else runs.forEach(r=>r.classList.add('on'));
+
+/* ---------- footer word: letters warm up one by one ---------- */
+const word=document.querySelector('footer .word');
+if(word&&!word.dataset.gg){word.dataset.gg=1;let i=0;
+ const wrap=node=>{[...node.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{if(ch===' '){f.appendChild(document.createTextNode(' '));return}const s=document.createElement('span');s.className='gl'+(Math.random()<.35?' fl':'');s.style.setProperty('--i',i++);s.textContent=ch;f.appendChild(s)});c.replaceWith(f)}else if(c.nodeType===1)wrap(c)})};
+ wrap(word);
+ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){word.classList.add('on');io.disconnect()}}),{threshold:.35});io.observe(word)}else word.classList.add('on');
+ if(!R)word.querySelectorAll('.gl').forEach(g=>g.addEventListener('pointerenter',()=>{g.classList.remove('hv');void g.offsetWidth;g.classList.add('hv')}))}
 })();
 </script>
 </body>
