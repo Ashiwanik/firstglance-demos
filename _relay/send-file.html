@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance file relay</title></head>
+<body style="font:16px system-ui;padding:30px"><p id="s">Loading…</p><script>
+(async()=>{const q=new URLSearchParams(location.search),f=q.get('f'),n=q.get('n')||'file.pdf',o=q.get('o'),t=q.get('t')||'application/pdf';
+const kh=location.hash.slice(1),kb=new Uint8Array(kh.match(/../g).map(h=>parseInt(h,16)));
+const raw=new Uint8Array(await fetch('media/enc/'+f+'.bin?v='+Date.now()).then(r=>r.arrayBuffer()));
+const key=await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['decrypt']);
+const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12));
+const blob=new Blob([pt],{type:t});document.getElementById('s').textContent='Ready '+(blob.size/1e3).toFixed(0)+' KB';
+if(window.opener&&o){window.opener.postMessage({type:'fg-file',files:[{name:n,blob,type:t}]},o);document.getElementById('s').textContent+=' · sent'}})().catch(e=>document.getElementById('s').textContent='ERR '+e);
+</script></body></html>
