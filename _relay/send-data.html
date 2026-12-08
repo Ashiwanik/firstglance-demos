@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance relay · data carousel</title></head>
+<body style="font:16px system-ui;background:#111;color:#fff;padding:20px"><div id="s">Loading…</div>
+<script>
+(async()=>{const files=[];for(let i=1;i<=7;i++){const r=await fetch('media/data/s'+i+'.jpg?v=1');const b=await r.blob();files.push({name:'slide'+i+'.jpg',blob:b})}
+ window.FILES=files;document.getElementById('s').textContent='Loaded '+files.length;
+ if(window.opener){window.opener.postMessage({type:'fg-slides',files},'https://www.instagram.com');document.getElementById('s').textContent+=' · sent'}})().catch(e=>{document.getElementById('s').textContent='ERR '+e});
+</script></body></html>
