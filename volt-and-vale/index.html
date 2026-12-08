@@ -832,7 +832,7 @@ function trLoad(){if(TR.dec)return TR.dec;
   const d=b.getChannelData(0);let lead=0;while(lead<4096&&Math.abs(d[lead])<1e-5)lead++;TR.ls=lead/b.sampleRate;TR.le=Math.min(b.duration,TR.ls+TR.LOOP);TR.buf=b;return b});
  TR.dec.catch(()=>{TR.dec=null;TR.ab=null});return TR.dec}
 function trChain(){if(TR.lp)return;const c=AU.ctx;TR.lp=c.createBiquadFilter();TR.lp.type='lowpass';TR.lp.frequency.value=20000;TR.lp.Q.value=.5;
- TR.mix=c.createGain();TR.fade=c.createGain();TR.fade.gain.value=0;TR.trim=c.createGain();TR.trim.gain.value=1.25;
+ TR.mix=c.createGain();TR.fade=c.createGain();TR.fade.gain.value=0;TR.trim=c.createGain();TR.trim.gain.value=.5;
  TR.lp.connect(TR.trim);TR.trim.connect(TR.mix);TR.mix.connect(TR.fade);TR.fade.connect(AU.out);TR.fade.connect(AU.an)}
 const hold=p=>{const n=AU.ctx.currentTime;p.cancelAndHoldAtTime?p.cancelAndHoldAtTime(n):(p.cancelScheduledValues(n),p.setValueAtTime(p.value,n))};
 function say(m){sndSt.textContent=m}
