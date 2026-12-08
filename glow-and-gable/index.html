@@ -503,13 +503,13 @@ footer .word .gl.hv{animation:ggFl .5s steps(1) 1}
 .stage canvas{transition:opacity .8s,filter 2.8s cubic-bezier(.45,0,.2,1),transform 3.6s cubic-bezier(.22,1,.36,1)}
 .stage .base{transition:filter 2.8s cubic-bezier(.45,0,.2,1),transform 3.6s cubic-bezier(.22,1,.36,1)}
 .stage.gi-dusk .base,.stage.gi-dusk canvas,.stage.gi-dusk .gg-spark{transform:scale(1.075)}
-.stage.gi-dusk .base,.stage.gi-dusk canvas{filter:brightness(1.6) saturate(.62) contrast(.86) hue-rotate(-10deg)}
+.stage.gi-dusk .base,.stage.gi-dusk canvas{filter:brightness(1.14) saturate(1.12) contrast(.96)}
 .stage.gi-dusk.gi-fall .base,.stage.gi-dusk.gi-fall canvas,.stage.gi-dusk.gi-fall .gg-spark{transform:scale(1);filter:none}
 .stage .gg-spark{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;transition:transform 3.6s cubic-bezier(.22,1,.36,1)}
-.gg-sky{position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(150,176,222,.42),rgba(110,140,196,.16) 38%,rgba(0,0,0,0) 62%);opacity:0;transition:opacity 2.8s cubic-bezier(.45,0,.2,1)}
+.gg-sky{position:absolute;inset:0;pointer-events:none;z-index:1;mix-blend-mode:screen;background:linear-gradient(180deg,rgba(58,86,170,.55) 0%,rgba(112,104,188,.38) 26%,rgba(214,140,150,.26) 44%,rgba(255,178,128,.2) 52%,rgba(0,0,0,0) 66%);opacity:0;transition:opacity 3.2s cubic-bezier(.45,0,.2,1)}
 .stage.gi-dusk .gg-sky{opacity:1}.stage.gi-dusk.gi-fall .gg-sky{opacity:0}
 .gg-stars{position:absolute;left:0;right:0;top:0;height:30%;pointer-events:none;z-index:1}
-.gg-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 4px 1px rgba(200,220,255,.7);opacity:0;transition:opacity 1.6s ease var(--d)}
+.gg-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#f4f6ff;box-shadow:0 0 4px 1px rgba(190,210,255,.65);opacity:0;transition:opacity 1.6s ease var(--d)}
 .stage.gi-fall .gg-stars i,.stage:not(.gi-dusk) .gg-stars i{opacity:var(--o);animation:ggtw 3.4s ease-in-out var(--d) infinite alternate}
 @keyframes ggtw{to{opacity:calc(var(--o) * .35)}}
 /* hotspots and controls arrive after the lights */
@@ -529,28 +529,31 @@ footer .word .gl.hv{animation:ggFl .5s steps(1) 1}
 @keyframes ggrp{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.9)}}
 /* the house lights the page: a warm spill behind the photo, tied to how much is lit */
 .gg-amb{position:absolute;left:-7%;right:-7%;top:6%;bottom:-14%;z-index:-1;pointer-events:none;border-radius:50%;
- background:radial-gradient(60% 55% at 50% 45%,rgba(255,176,86,.55),rgba(255,140,60,.18) 45%,rgba(255,140,60,0) 70%);filter:blur(46px);opacity:var(--lit,0);transition:opacity .25s linear}
+ background:radial-gradient(58% 52% at 50% 46%,rgba(255,164,72,.5),rgba(255,124,48,.16) 46%,rgba(255,124,48,0) 72%);filter:blur(52px);opacity:var(--lit,0);transition:opacity .25s linear}
 /* pointer: a gentle tilt and a warm torch on the glass */
 @media (hover:hover) and (pointer:fine) and (min-width:900px){
  .stagewrap{perspective:1600px}
  .stage{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:flat;will-change:transform}
  .gg-sheen{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;mix-blend-mode:screen;opacity:0;transition:opacity .6s;
-  background:radial-gradient(240px 200px at var(--mx,50%) var(--my,40%),rgba(255,214,160,.13),rgba(255,214,160,0) 70%),linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.05) var(--sh,50%),rgba(255,255,255,0) 70%)}
+  background:radial-gradient(240px 200px at var(--mx,50%) var(--my,40%),rgba(255,214,160,.13),rgba(255,214,160,0) 70%),linear-gradient(115deg,rgba(255,255,255,0) 12%,rgba(255,255,255,.022) var(--sh,50%),rgba(255,255,255,0) 88%)}
  .stagewrap:hover .gg-sheen{opacity:1}}
 /* headline: letters warm up like filaments, then a light string under 'your house.' */
-html.gg-ig .hero h1 .gi{color:rgba(244,240,230,.17)}
-html.gg-ig .hero h1 em .gi{color:rgba(242,196,109,.16)}
+html.gg-ig .hero h1 .gi{color:rgba(168,180,220,.2)}
+html.gg-ig .hero h1 em .gi{color:rgba(178,184,222,.2)}
+.hero.ig-ov h1 .line-r{overflow:visible}
 html.gg-ig .hero.ig h1 .gi{animation:ggfil 1.25s cubic-bezier(.2,.7,.2,1) calc(var(--i)*58ms) forwards}
 html.gg-ig .hero.ig h1 em .gi{animation-name:ggfile}
-@keyframes ggfil{0%{color:rgba(244,240,230,.17);text-shadow:none}
- 22%{color:#fffaf0;text-shadow:0 0 .14em rgba(255,244,220,.95),0 0 .5em rgba(255,196,110,.8),0 0 1.15em rgba(255,160,70,.45)}
- 38%{color:rgba(255,236,206,.78);text-shadow:0 0 .1em rgba(255,220,170,.6),0 0 .4em rgba(255,180,90,.35)}
- 52%{color:#fff8ec;text-shadow:0 0 .12em rgba(255,240,210,.8),0 0 .45em rgba(255,190,100,.55)}
+@keyframes ggfil{0%{color:rgba(168,180,220,.2);text-shadow:none}
+ 18%{color:#ffb070;text-shadow:0 0 .08em rgba(255,140,60,.7)}
+ 30%{color:#fff1d8;text-shadow:0 0 .12em rgba(255,226,170,.95),0 0 .42em rgba(255,168,80,.7),0 0 1em rgba(255,128,48,.38)}
+ 42%{color:rgba(255,214,168,.74);text-shadow:0 0 .1em rgba(255,190,120,.5),0 0 .35em rgba(255,150,70,.28)}
+ 56%{color:#fff6ea;text-shadow:0 0 .12em rgba(255,232,190,.8),0 0 .4em rgba(255,176,90,.45)}
  100%{color:var(--snow);text-shadow:0 0 .6em rgba(255,190,110,0)}}
-@keyframes ggfile{0%{color:rgba(242,196,109,.16);text-shadow:none}
- 22%{color:#fff1cf;text-shadow:0 0 .14em rgba(255,240,200,.95),0 0 .5em rgba(255,190,90,.85),0 0 1.2em rgba(255,150,50,.5)}
- 38%{color:rgba(250,206,130,.75);text-shadow:0 0 .1em rgba(255,210,140,.5)}
- 52%{color:#ffe3a6;text-shadow:0 0 .12em rgba(255,230,180,.8),0 0 .5em rgba(255,180,80,.55)}
+@keyframes ggfile{0%{color:rgba(178,184,222,.2);text-shadow:none}
+ 18%{color:#ff9e58;text-shadow:0 0 .08em rgba(255,130,50,.75)}
+ 30%{color:#ffe9c0;text-shadow:0 0 .12em rgba(255,226,160,.95),0 0 .45em rgba(255,170,70,.8),0 0 1.1em rgba(255,128,40,.45)}
+ 42%{color:rgba(246,190,110,.72);text-shadow:0 0 .1em rgba(255,190,110,.45)}
+ 56%{color:#ffdc98;text-shadow:0 0 .12em rgba(255,226,170,.8),0 0 .45em rgba(255,170,70,.5)}
  100%{color:var(--gold-h);text-shadow:0 0 .55em rgba(242,196,109,.22)}}
 .hero h1 .line-r:last-child{padding-bottom:.34em;margin-bottom:-.34em}
 html.gg-ig .hero h1{margin-bottom:.32em}
@@ -831,16 +834,17 @@ function spFrame(now){spRaf=0;if(!G)return;const x=spk.getContext('2d'),d=spk._d
  x.globalCompositeOperation='source-over';
  if(live)spRaf=requestAnimationFrame(spFrame);else{sparkRuns=[];x.clearRect(0,0,spk.width,spk.height)}}
 function reveal(){if(done)return;done=true;timers.forEach(clearTimeout);timers=[];
- stage.classList.add('gi-fall');stage.classList.remove('gi-pre');stage.classList.add('gi-in');hero.classList.add('ig','ig-s');setTimeout(()=>hero.classList.add('ig-done'),2200);
+ stage.classList.add('gi-fall');stage.classList.remove('gi-pre');stage.classList.add('gi-in');hero.classList.add('ig','ig-s','ig-ov');if(S){S.gradeA=1;S.dirty=true}setTimeout(()=>hero.classList.add('ig-done'),2200);
  ZN.forEach((z,n)=>z.el&&z.el.style.setProperty('--n',n));
  if(S)setTimeout(()=>{S.sp={}},2600)}
 let ZN=[];
 window.__ggIntro=function(){G=window.__gg;if(!G){return}S=G.S;S.sp=S.sp||{};ZN=G.ZONES;ZN.forEach((z,n)=>z.el&&z.el.style.setProperty('--n',n));
  sizeSpk();new ResizeObserver(sizeSpk).observe(stage);
- stage.classList.add('gi-dusk','gi-pre');void stage.offsetWidth;
+ stage.classList.add('gi-dusk','gi-pre');void stage.offsetWidth;S.gradeA=0;S.dirty=true;{const t0=performance.now()+150,D=3000;const gf=now=>{const k=Math.min(1,Math.max(0,(now-t0)/D)),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;S.gradeA=e;S.dirty=true;G.kick();if(k<1&&!S.touched)requestAnimationFrame(gf);else{S.gradeA=1;S.dirty=true;G.kick()}};requestAnimationFrame(gf)}
  requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.add('gi-fall')));
  const guard=f=>()=>{if(S.touched){reveal();return}f()};
  at(1250,guard(()=>{hero.classList.add('ig');S.sp.roof=2.7;G.toggleZone('roof',true,true,true);runSpark(G.GEO.roof,.62*2.7*1000)}));
+ at(1700,()=>hero.classList.add('ig-ov'));
  at(2300,guard(()=>{hero.classList.add('ig-s')}));
  at(2450,guard(()=>{S.sp.eaves=2.3;G.toggleZone('eaves',true,true,true);runSpark(G.GEO.eaves,.62*2.3*1000)}));
  at(3900,guard(()=>{stage.classList.remove('gi-pre');stage.classList.add('gi-in');hero.classList.add('ig-done')}));
@@ -1017,7 +1021,7 @@ function buildBulbs(){seed=7;const B=[];const bt=S.bulb;let ci=0;
  {const [cx,cy,r]=GEO.wreath;for(let i=0;i<22;i++){const a=i/22*6.283;push('wreath',cx+Math.cos(a)*r,cy+Math.sin(a)*r,'wreath',i/22,i)}}
  BULBS=B;S.dirtyLM=true}
 /* colours: warm 2,700 K, cool 5,000 K, classic multi (red, green, blue, amber, gold) */
-const PAL={warm:[[[255,236,204],[255,170,88]]],cool:[[[240,247,255],[160,196,255]]],chase:[[[255,236,204],[255,170,88]]],
+const PAL={warm:[[[255,234,200],[255,156,64]]],cool:[[[240,247,255],[160,196,255]]],chase:[[[255,234,200],[255,156,64]]],
  multi:[[[255,140,120],[255,38,26]],[[170,255,180],[20,215,80]],[[180,195,255],[40,95,255]],[[255,215,150],[255,130,16]],[[255,244,180],[255,205,40]]]};
 function sprite(core,glow,n){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),g=x.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2),cs=a=>'rgba('+core.join(',')+','+a+')',gs=a=>'rgba('+glow.join(',')+','+a+')';
  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.06,cs(1));g.addColorStop(.12,gs(.75));g.addColorStop(.22,gs(.32));g.addColorStop(.42,gs(.1));g.addColorStop(.7,gs(.025));g.addColorStop(1,gs(0));x.fillStyle=g;x.fillRect(0,0,n,n);return c}
@@ -1030,13 +1034,14 @@ const FLAKE=soft([255,255,255],24);
 
 const stage=$('#stage'),cv=$('#hc'),cx=cv.getContext('2d'),hbase=$('#hbase'),hotsEl=$('#hots');
 const cache=document.createElement('canvas'),cc=cache.getContext('2d'),tmp=document.createElement('canvas'),tc=tmp.getContext('2d'),lm=document.createElement('canvas'),lc=lm.getContext('2d');
+const BL=document.createElement('canvas'),BLc=BL.getContext('2d'),BM1=document.createElement('canvas'),BM1c=BM1.getContext('2d'),BM2=document.createElement('canvas'),BM2c=BM2.getContext('2d');BM1c.imageSmoothingQuality=BM2c.imageSmoothingQuality='high';
 const zoneLM={};ZK.forEach(k=>{const c=document.createElement('canvas');zoneLM[k]=c});
 const V={W:0,H:0,dpr:1,s:1,ox:0,oy:0,vis:true,img:null,day:null,dayLoading:false};
 function layout(){const r=stage.getBoundingClientRect();const W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));
  const dpr=Math.min(devicePixelRatio||1,W<700?2:1.6);V.W=W;V.H=H;V.dpr=dpr;
  const s=Math.max(W/IW,H/IH);V.s=s;V.ox=clamp(W/2-FX*s,W-IW*s,0);V.oy=clamp(H/2-FY*s,H-IH*s,0);
  const ex=W-IW*s,ey=H-IH*s;hbase.style.objectPosition=(ex?V.ox/ex*100:50)+'% '+(ey?V.oy/ey*100:50)+'%';
- [cv,cache,tmp].forEach(c=>{c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)});
+ [cv,cache,tmp,BL].forEach(c=>{c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)});BM1.width=Math.max(2,Math.round(W*dpr/4));BM1.height=Math.max(2,Math.round(H*dpr/4));BM2.width=Math.max(2,Math.round(W*dpr/14));BM2.height=Math.max(2,Math.round(H*dpr/14));
  const lw=Math.max(2,Math.round(W*dpr/4)),lh=Math.max(2,Math.round(H*dpr/4));lm.width=lw;lm.height=lh;ZK.forEach(k=>{zoneLM[k].width=lw;zoneLM[k].height=lh});
  S.dirtyLM=true;S.dirty=true;placeHots();if(reduce)draw(performance.now())}
 const P=(x,y)=>[(V.ox+x*V.s),(V.oy+y*V.s)];
@@ -1086,15 +1091,19 @@ function buildLM(){const pal=S.style;ZK.forEach(k=>{const c=zoneLM[k],x=c.getCon
 let lastLv='';
 function zoneLevel(k,now){const p=(now-S.t[k])/1000;return S.on[k]?clamp(reduce?1:p/(.9*((S.sp&&S.sp[k])||1))):1-clamp(reduce?1:p/.3)}
 function dayMix(now){const p=reduce?1:clamp((now-S.dayT)/1100);const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;return S.day?e:1-e}
+function gradeNight(x,dm){const g=(1-dm)*(S.gradeA==null?1:S.gradeA);if(g<=.005)return;const W=x.canvas.width,H=x.canvas.height;x.save();x.globalCompositeOperation='multiply';x.globalAlpha=g;
+ const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgb(62,78,150)');gr.addColorStop(.32,'rgb(116,128,192)');gr.addColorStop(.55,'rgb(198,196,226)');gr.addColorStop(.78,'rgb(176,172,204)');gr.addColorStop(1,'rgb(104,106,146)');x.fillStyle=gr;x.fillRect(0,0,W,H);
+ const rg=x.createRadialGradient(W*.52,H*.56,Math.min(W,H)*.3,W*.52,H*.56,Math.hypot(W,H)*.62);rg.addColorStop(0,'rgb(255,255,255)');rg.addColorStop(1,'rgb(132,134,176)');x.fillStyle=rg;x.fillRect(0,0,W,H);
+ x.restore()}
 function drawBase(x,dm){x.globalCompositeOperation='source-over';x.globalAlpha=1;const im=V.img;if(!im)return;
- const dw=IW*V.s*V.dpr,dh=IH*V.s*V.dpr;x.drawImage(im,V.ox*V.dpr,V.oy*V.dpr,dw,dh);if(dm>0&&V.day){x.globalAlpha=dm;x.drawImage(V.day,V.ox*V.dpr,V.oy*V.dpr,dw,dh);x.globalAlpha=1}}
-function rebuildCache(now,dm){const lv=ZK.map(k=>zoneLevel(k,now).toFixed(3)).join()+'|'+dm.toFixed(3);if(!S.dirty&&lv===lastLv)return;lastLv=lv;S.dirty=false;
+ const dw=IW*V.s*V.dpr,dh=IH*V.s*V.dpr;x.drawImage(im,V.ox*V.dpr,V.oy*V.dpr,dw,dh);if(dm>0&&V.day){x.globalAlpha=dm;x.drawImage(V.day,V.ox*V.dpr,V.oy*V.dpr,dw,dh);x.globalAlpha=1}gradeNight(x,dm)}
+function rebuildCache(now,dm){const lv=ZK.map(k=>zoneLevel(k,now).toFixed(3)).join()+'|'+dm.toFixed(3)+'|'+(S.gradeA==null?1:S.gradeA).toFixed(3);if(!S.dirty&&lv===lastLv)return;lastLv=lv;S.dirty=false;
  drawBase(cc,dm);const any=ZK.some(k=>zoneLevel(k,now)>0),sk=1-dm*.85;if(!any||sk<=0)return;
  lc.globalCompositeOperation='source-over';lc.fillStyle='#000';lc.fillRect(0,0,lm.width,lm.height);lc.globalCompositeOperation='lighter';
  ZK.forEach(k=>{const l=zoneLevel(k,now);if(l<=0)return;lc.globalAlpha=l;lc.drawImage(zoneLM[k],0,0)});lc.globalAlpha=1;
  /* the photo, lit by the light map: base x light, added back. Then a little of the light itself, scattered by the fog */
  tc.globalCompositeOperation='source-over';tc.globalAlpha=1;tc.drawImage(cache,0,0);tc.globalCompositeOperation='multiply';tc.imageSmoothingEnabled=true;tc.drawImage(lm,0,0,tmp.width,tmp.height);tc.globalCompositeOperation='source-over';
- cc.globalCompositeOperation='lighter';cc.globalAlpha=sk;cc.drawImage(tmp,0,0);cc.globalAlpha=sk*.8;cc.drawImage(tmp,0,0);cc.globalAlpha=sk*.2;cc.drawImage(lm,0,0,cache.width,cache.height);cc.globalAlpha=1;cc.globalCompositeOperation='source-over'}
+ cc.globalCompositeOperation='lighter';cc.globalAlpha=sk;cc.drawImage(tmp,0,0);cc.globalAlpha=sk*.8;cc.drawImage(tmp,0,0);cc.globalAlpha=sk*.34;cc.drawImage(lm,0,0,cache.width,cache.height);cc.globalAlpha=1;cc.globalCompositeOperation='source-over'}
 /* snow: soft flakes in three depths, drifting */
 const FL=[];for(let i=0;i<(innerWidth<700?70:120);i++)FL.push({x:Math.random(),y:Math.random(),z:.35+Math.random()*.65,ph:Math.random()*6.28});
 let lastT=performance.now(),need=true;
@@ -1103,6 +1112,7 @@ function draw(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;const dpr=V
  cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.drawImage(cache,0,0);
  const t=now/1000,pal=S.style,chase=pal==='chase',spr=SPR[pal],bod=BODY[pal],dimDay=1-.8*dm;
  cx.globalCompositeOperation='lighter';
+ const bx=BLc;bx.globalCompositeOperation='source-over';bx.globalAlpha=1;bx.clearRect(0,0,BL.width,BL.height);bx.globalCompositeOperation='lighter';let nB=0;
  let animating=false;
  for(const b of BULBS){const k=b.z,on=S.on[k];const p=(now-S.t[k])/1000;let v;
   let pop=0;if(on){const sp=(S.sp&&S.sp[k])||1;v=reduce?1:clamp((p-b.s*.62*sp)/.12);if(v<1&&v>0){v*=.55+.45*(Math.sin(now*.09+b.ph*9)>0?1:.3);animating=true}else if(v===0)animating=true;if(!reduce){const ig=p-b.s*.62*sp-.12;if(ig>0&&ig<.9){pop=Math.exp(-ig*6)*(sp>1?1:.55);animating=true}}}
@@ -1110,7 +1120,11 @@ function draw(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;const dpr=V
   if(v<=0)continue;
   let tw;if(reduce)tw=1;else if(chase){const w=.5+.5*Math.cos(6.283*(b.ln*.11-t*.55));tw=(b.k==='tree'||b.k==='net')?.35+.65*(.5+.5*Math.sin(t*2.6+b.ph*5)):.18+.82*w*w}else tw=.9+.1*Math.sin(t*1.4+b.ph)+(b.r>.985?.25*Math.max(0,Math.sin(t*2.2+b.ph)):0);
   const K=KIND[b.k],a=v*tw*b.a*dimDay*(1+.6*pop),R=Math.max(K.r*V.s*dpr,2.6*dpr)*(.85+.15*tw)*(1+.8*pop),[px,py]=P(b.x,b.y);
-  cx.globalAlpha=clamp(a);cx.drawImage(spr[pal==='multi'?b.c:0],px*dpr-R,py*dpr-R,2*R,2*R)}
+  bx.globalAlpha=clamp(a);bx.drawImage(spr[pal==='multi'?b.c:0],px*dpr-R,py*dpr-R,2*R,2*R);nB++}
+ /* bulbs onto the photo, then bloom at two scales: a tight halo and a wide haze in the fog */
+ if(nB){cx.globalCompositeOperation='lighter';cx.globalAlpha=1;cx.drawImage(BL,0,0);
+  BM1c.globalCompositeOperation='copy';BM1c.drawImage(BL,0,0,BM1.width,BM1.height);BM2c.globalCompositeOperation='copy';BM2c.drawImage(BM1,0,0,BM2.width,BM2.height);
+  cx.imageSmoothingEnabled=true;const bk=1-dm*.75;cx.globalAlpha=.62*bk;cx.drawImage(BM1,0,0,cv.width,cv.height);cx.globalAlpha=.85*bk;cx.drawImage(BM2,0,0,cv.width,cv.height);cx.globalAlpha=1}
  /* by day the glow is weak, so show the bulbs themselves */
  if(dm>.02){cx.globalCompositeOperation='source-over';for(const b of BULBS){if(!S.on[b.z])continue;const K=KIND[b.k],r=Math.max(K.r*.24*V.s*dpr,1.1*dpr),[px,py]=P(b.x,b.y);cx.globalAlpha=dm*.85*b.a;cx.drawImage(bod[pal==='multi'?b.c:0],px*dpr-r,py*dpr-r,2*r,2*r)}}
  /* snow */
