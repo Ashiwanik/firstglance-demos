@@ -57,6 +57,8 @@
 #etTherm .rd{position:absolute;right:30px;font:600 11px var(--d);color:var(--steam);background:rgba(19,17,15,.7);padding:3px 8px;border-radius:999px;white-space:nowrap;transform:translateY(50%);transition:color .4s;backdrop-filter:blur(6px)}
 .lt ~ #etTherm .rd{color:var(--ink)}
 @media (max-width:760px){#etTherm{display:none}}
+@media(max-width:1020px){.etLive{order:8;margin-top:18px}}
+@media(max-width:640px){.etLadle{left:12px;top:12px;font-size:9.5px;padding:7px 11px;letter-spacing:.14em}}
 /* footer fire */
 footer{isolation:isolate}
 #etFire{position:absolute;left:0;right:0;top:0;height:100%;z-index:-1;pointer-events:none}
@@ -1473,7 +1475,7 @@ if(hero&&FINE){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingC
 /* hero frame: steam + embers + ladle-water burst */
 const frame=$('#frame');let fx,fctx,FW=0,FH=0,parts=[],steam=[],ptr=null,burst=0;
 if(frame&&!RM){fx=document.createElement('canvas');fx.id='etFx';frame.appendChild(fx);fctx=fx.getContext('2d');
- const lad=document.createElement('span');lad.className='etLadle';lad.textContent='Tap to ladle water on the stones';frame.appendChild(lad);
+ const lad=document.createElement('span');lad.className='etLadle';lad.textContent=innerWidth<640?'Tap to ladle water':'Tap to ladle water on the stones';frame.appendChild(lad);
  const rs=()=>{const b=frame.getBoundingClientRect();FW=b.width;FH=b.height;fx.width=FW*DPR;fx.height=FH*DPR;fctx.setTransform(DPR,0,0,DPR,0,0)};rs();addEventListener('resize',rs);
  frame.addEventListener('pointermove',e=>{const b=frame.getBoundingClientRect();ptr={x:e.clientX-b.left,y:e.clientY-b.top}});
  frame.addEventListener('pointerleave',()=>ptr=null);
