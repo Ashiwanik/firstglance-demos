@@ -298,8 +298,8 @@ fetch('photos.json').then(r => r.json()).then(d => {
   $('#cT').textContent = T.length; $('#cB').textContent = B.length; $('#cG').textContent = G.length; $('#cM').textContent = M.length;
   fill($('#gT'), T, 'print'); fill($('#gB'), B, ''); fill($('#gG'), G, ''); fill($('#gM'), M, '');
   if (T.length) {
-    let k = 0; const img = $('#heroImg'), blur = $('#heroBlur');
-    const next = () => { const src = 'photos/' + T[k % T.length].file; img.style.opacity = 0; setTimeout(() => { img.src = src; blur.style.setProperty('--hero', 'url(' + src + ')'); img.onload = () => img.style.opacity = 1; }, 450); k++; };
+    let k = 0; const img = $('#heroImg'), blur = $('#heroBlur'); const H = [T[2], T[5]].filter(Boolean);
+    const next = () => { const src = 'photos/' + H[k % H.length].file; img.style.opacity = 0; setTimeout(() => { img.src = src; blur.style.setProperty('--hero', 'url(' + src + ')'); img.onload = () => img.style.opacity = 1; }, 450); k++; };
     next(); setInterval(next, 6000);
   }
   const secs = ['together', 'ritu', 'neelambuj', 'memories'].map(id => document.getElementById(id));
