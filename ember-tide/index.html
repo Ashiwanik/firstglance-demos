@@ -72,6 +72,49 @@ footer{isolation:isolate}
 @media (hover:none),(pointer:coarse){#etTrail{display:none}}
 @media (prefers-reduced-motion:reduce){#etTrail,#etFx,#etFire{display:none}.etHeat,#h1 em.c{animation:none}}
 </style>
+<style id="etdet">
+/* ---- Ember Tide: tiny details ---- */
+/* 1. eyebrow dots breathe: embers flicker, cold drops shimmer */
+.eyebrow::before{animation:etDot 3.2s ease-in-out infinite}
+.eyebrow.c::before{animation:etDrop 4.4s ease-in-out infinite}
+@keyframes etDot{0%,100%{transform:scale(1);filter:brightness(1)}18%{transform:scale(1.18);filter:brightness(1.35)}22%{transform:scale(.96)}40%{transform:scale(1.08);filter:brightness(1.15)}}
+@keyframes etDrop{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.5px) scale(.92,1.08)}}
+/* 2. "Most booked" flag catches the light */
+.flag{overflow:hidden;isolation:isolate}
+.flag::after{content:"";position:absolute;inset:-2px;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);transform:translateX(-120%);animation:etShine 5.5s ease-in-out 1.5s infinite;z-index:-1}
+@keyframes etShine{0%,70%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+/* 3. heading wisps: a hand-drawn steam line writes itself under italic words */
+h2 em{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 12 C30 7 55 19 90 11 S150 7 198 9' fill='none' stroke='%23ef6a2e' stroke-opacity='.6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:0 96%;background-size:0% .3em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.5s cubic-bezier(.22,1,.36,1) .35s;padding-bottom:.06em}
+.lt h2 em{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 12 C30 7 55 19 90 11 S150 7 198 9' fill='none' stroke='%23b4471a' stroke-opacity='.6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+h2 em.c{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 12 C30 7 55 19 90 11 S150 7 198 9' fill='none' stroke='%238cc6dc' stroke-opacity='.6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.lt h2 em.c{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 12 C30 7 55 19 90 11 S150 7 198 9' fill='none' stroke='%23285f75' stroke-opacity='.6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+h2 em.etw-on{background-size:100% .3em}
+/* 4. price numbers warm up on hover */
+.pk .price{transition:color .5s,text-shadow .6s}
+.pk article:hover .price{text-shadow:0 0 28px rgba(var(--ember-rgb),.35)}
+/* 5. thermometer: tick marks + ready state */
+#etTherm .ticks{position:absolute;left:21px;top:0;bottom:22px;width:6px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.28) 0 1px,transparent 1px 20%);background-position:0 100%;opacity:.7}
+#etTherm.ready .bulb{animation:etBulb 1.6s ease-in-out infinite}
+@keyframes etBulb{50%{box-shadow:0 0 30px rgba(239,106,46,.9)}}
+#etTherm .rd small{font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-left:6px;opacity:.8}
+/* 6. footer word: the outline glows where your cursor (or the fire) is */
+footer .word{position:relative}
+footer .word .etHot{position:absolute;inset:0;color:transparent;-webkit-text-stroke:0;background:radial-gradient(240px circle at var(--hx,50%) var(--hy,60%),var(--glow),var(--ember) 35%,transparent 70%);-webkit-background-clip:text;background-clip:text;pointer-events:none;opacity:0;transition:opacity .5s}
+footer .word.hot .etHot{opacity:1}
+footer .word .etHot em{color:transparent}
+/* 7. copy button morphs */
+.copy{transition:background .4s,color .4s,border-color .4s}
+.copy.done{background:var(--ember);color:var(--char);border-color:var(--ember)}
+/* 8. live clock in the live line */
+.etLive .clk{font-variant-numeric:tabular-nums}
+/* 9. links in body copy get a warm underline that grows */
+main p a:not(.btn){text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.22,1,.36,1)}
+main p a:not(.btn):hover{background-size:100% 1px}
+/* 10. nav link hover: a tiny ember dot instead of a line */
+nav ul a::before{content:"";position:absolute;left:50%;bottom:0;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ember);box-shadow:0 0 8px var(--ember);transform:scale(0);transition:transform .4s cubic-bezier(.22,1,.36,1)}
+nav ul a:hover::before{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.eyebrow::before,.eyebrow.c::before,.flag::after,#etTherm.ready .bulb{animation:none}h2 em{transition:none;background-size:100% .3em}}
+</style>
 </head>
 <body>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness"],"name":"Ember Tide Saunas","description":"Mobile wood-fired sauna and cold-plunge rentals in Metro Vancouver: weekend rentals, multi-day bundles, events, corporate wellness days and guided contrast sessions. Demo concept site for a fictional business.","founder":[{"@type":"Person","name":"Freya Lindqvist"},{"@type":"Person","name":"Jordan Chen"}],"address":{"@type":"PostalAddress","addressLocality":"Vancouver","addressRegion":"BC","addressCountry":"CA"},"areaServed":["Vancouver","Burnaby","North Vancouver","West Vancouver","Richmond","Delta","New Westminster","Coquitlam","Port Moody","Surrey","Langley","White Rock","Squamish (by request)","Whistler (by request)"],"priceRange":"CAD 295–1200+","currenciesAccepted":"CAD","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"20:00"}],"makesOffer":[{"@type":"Offer","name":"Weekend Barrel","price":"495","priceCurrency":"CAD"},{"@type":"Offer","name":"Weekend Barrel + Plunge","price":"695","priceCurrency":"CAD"},{"@type":"Offer","name":"Panorama Event Day","price":"1200","priceCurrency":"CAD"}]}</script>
@@ -1496,6 +1539,52 @@ function loop(now){const dt=Math.min(50,now-last)/16.67;last=now;
  if(trx){trx.clearRect(0,0,innerWidth,innerHeight);trail.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.l-=.03*dt;const c=p.cold?'140,198,220':'255,150,70';trx.fillStyle=`rgba(${c},${Math.max(0,p.l*.8)})`;trx.beginPath();trx.arc(p.x,p.y,p.r*p.l+.3,0,7);trx.fill()});trail=trail.filter(p=>p.l>0)}
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
+})();
+</script>
+<script id="etdet-js">
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* heading wisps */
+const ns='http://www.w3.org/2000/svg';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('etw-on');io.unobserve(e.target)}}),{threshold:.6});
+$$('h2 em').forEach(e=>io.observe(e));
+
+/* tab title + flickering favicon while you're away */
+const fav=$('#fav'),favA=fav?fav.href:'',title0=document.title;
+const favB="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%2313110f'/%3E%3Cpath d='M32 13c4 9 12 13 12 25a12 12 0 0 1-24 0c0-6 3-10 5-14 1 5 3 7 5 8-1-8 0-13 2-19z' fill='%23ff7d42'/%3E%3Cpath d='M32 33c2 4 7 6 7 11a7 7 0 0 1-14 0c0-3 3-7 7-11z' fill='%23ffd9a0'/%3E%3C/svg%3E";
+let flick=null;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){document.title='The fire is still going…';if(fav&&!RM){let k=0;flick=setInterval(()=>{fav.href=(k++%2)?favA:favB},700)}}else{document.title=title0;clearInterval(flick);if(fav)fav.href=favA}});
+
+/* thermometer ticks + ready */
+const th=$('#etTherm');if(th&&!th.querySelector('.ticks')){const t=document.createElement('div');t.className='ticks';th.appendChild(t)}
+addEventListener('scroll',()=>{if(!th)return;const h=document.documentElement.scrollHeight-innerHeight,p=scrollY/Math.max(1,h);th.classList.toggle('ready',p>.985);const rd=th.querySelector('.rd');if(rd&&p>.985&&!rd.querySelector('small')){rd.insertAdjacentHTML('beforeend','<small>ready</small>')}},{passive:true});
+
+/* footer word heat */
+const w=$('footer .word');
+if(w&&!w.querySelector('.etHot')){const hot=document.createElement('span');hot.className='etHot';hot.setAttribute('aria-hidden','true');hot.innerHTML=w.innerHTML;w.appendChild(hot);
+ const set=(x,y)=>{const r=w.getBoundingClientRect();w.style.setProperty('--hx',((x-r.left)/r.width*100)+'%');w.style.setProperty('--hy',((y-r.top)/r.height*100)+'%')};
+ if(FINE){w.style.pointerEvents='auto';w.addEventListener('pointermove',e=>{w.classList.add('hot');set(e.clientX,e.clientY)});w.addEventListener('pointerleave',()=>w.classList.remove('hot'))}
+ else if(!RM){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){w.classList.add('hot');let t0=performance.now();const run=now=>{const r=w.getBoundingClientRect();const k=((now-t0)/3200)%1;set(r.left+r.width*k,r.top+r.height*.6);if(w.classList.contains('hot'))requestAnimationFrame(run)};requestAnimationFrame(run)}else w.classList.remove('hot')}),{threshold:.4});io2.observe(w)}}
+
+/* copy button morph */
+const cb=$('#copyBtn');if(cb){const lbl=cb.textContent;cb.addEventListener('click',()=>{cb.classList.add('done');cb.textContent='Copied ✓';setTimeout(()=>{cb.classList.remove('done');cb.textContent=lbl},1800)})}
+
+/* live Vancouver clock appended to the live line */
+const live=$('#etLiveT');
+function clk(){if(!live||!/Vancouver/.test(live.textContent))return;let c=live.querySelector('.clk');const t=new Date().toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit',timeZone:'America/Vancouver'}).replace('a.m.','am').replace('p.m.','pm');
+ if(!c){live.insertAdjacentHTML('afterbegin','<span class="clk"></span> · ');c=live.querySelector('.clk')}c.textContent=t}
+setTimeout(clk,2500);setInterval(clk,20000);
+
+/* sparks off the hot buttons + a tiny ember pop where you click (desktop) */
+if(FINE&&!RM){const cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:9997';document.body.appendChild(cv);const cx=cv.getContext('2d');const D=Math.min(devicePixelRatio||1,2);
+ const rs=()=>{cv.width=innerWidth*D;cv.height=innerHeight*D;cx.setTransform(D,0,0,D,0,0)};rs();addEventListener('resize',rs);let ps=[],hov=null;
+ $$('.btn.hot').forEach(b=>{b.addEventListener('pointerenter',()=>hov=b);b.addEventListener('pointerleave',()=>{if(hov===b)hov=null})});
+ addEventListener('pointerdown',e=>{for(let i=0;i<10;i++){const a=Math.random()*Math.PI*2,v=1+Math.random()*2.4;ps.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:1,r:.8+Math.random()*1.4})}},{passive:true});
+ (function lp(){cx.clearRect(0,0,innerWidth,innerHeight);if(hov&&Math.random()<.5){const r=hov.getBoundingClientRect();ps.push({x:r.left+Math.random()*r.width,y:r.top+2,vx:(Math.random()-.5)*.6,vy:-.6-Math.random()*1.2,l:1,r:.7+Math.random()*1.2})}
+  ps=ps.filter(p=>p.l>0);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.02;p.l-=.022;cx.fillStyle=`rgba(255,${150+Math.round(60*p.l)},70,${p.l})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});requestAnimationFrame(lp)})()}
 })();
 </script>
 </body>
