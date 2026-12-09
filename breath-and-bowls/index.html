@@ -410,11 +410,126 @@ footer .cols{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;
 footer a{text-decoration:none}footer a:hover{color:var(--honey)}
 footer .credit{margin-top:26px;font-size:12px;opacity:.6;text-align:center;letter-spacing:.06em}
 
+/* MOBILE: menu, dock, touch polish */
+#menuBtn{display:none;width:42px;height:42px;border-radius:50%;border:1px solid currentColor;background:transparent;cursor:pointer;position:relative;opacity:.85}
+#menuBtn i{position:absolute;left:12px;right:12px;height:1.5px;background:currentColor;transition:transform .5s var(--ease),top .5s var(--ease)}
+#menuBtn i:first-child{top:16px}#menuBtn i:last-child{top:24px}
+body.mopen #menuBtn i:first-child{top:20px;transform:rotate(45deg)}body.mopen #menuBtn i:last-child{top:20px;transform:rotate(-45deg)}
+#mmenu{position:fixed;inset:0;z-index:99;background:var(--night);color:var(--cream);clip-path:circle(0% at calc(100% - 40px) 40px);transition:clip-path .9s var(--ease);display:flex;align-items:center;padding:100px 32px 40px}
+body.mopen #mmenu{clip-path:circle(150% at calc(100% - 40px) 40px)}
+body.mopen nav{background:transparent!important;color:var(--cream)!important;box-shadow:none!important;transform:none!important}
+.mm-in{width:100%}
+.mm-om{font-size:40px;color:var(--gold2);margin-bottom:20px;opacity:.8}
+#mmenu a{display:flex;justify-content:space-between;align-items:baseline;font:300 40px/1.15 var(--serif);text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(207,167,98,.16);opacity:0;transform:translateY(20px);transition:opacity .6s,transform .8s var(--ease)}
+#mmenu a small{font-size:16px;color:var(--gold2)}
+body.mopen #mmenu a{opacity:1;transform:none}
+body.mopen #mmenu a:nth-child(3){transition-delay:.08s}body.mopen #mmenu a:nth-child(4){transition-delay:.14s}body.mopen #mmenu a:nth-child(5){transition-delay:.2s}body.mopen #mmenu a:nth-child(6){transition-delay:.26s}body.mopen #mmenu a:nth-child(7){transition-delay:.32s}
+#mmenu a.mm-book{margin-top:26px;border:0;font:500 16px var(--sans);letter-spacing:.06em;background:var(--gold2);color:var(--night);justify-content:center;padding:18px;border-radius:999px}
+#dock{display:none}
+@media(max-width:980px){#menuBtn{display:block}}
+@media(max-width:620px){
+  body:after{animation:none;opacity:.14}
+  .concept{display:none}
+  #fab{display:none}
+  #dock{display:grid;grid-template-columns:1fr 1fr 1fr 1.5fr;gap:4px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:115;background:rgba(28,20,13,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(207,167,98,.25);border-radius:22px;padding:6px;box-shadow:0 20px 40px -16px rgba(0,0,0,.6);transform:translateY(150%);transition:transform .7s var(--ease)}
+  #dock.on{transform:none}
+  .dk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;border-radius:16px;background:none;border:0;color:var(--honey);text-decoration:none;font:400 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;-webkit-tap-highlight-color:transparent}
+  .dk:active{background:rgba(207,167,98,.15)}
+  .dk svg{width:22px;height:22px;fill:var(--honey);stroke:var(--honey);stroke-width:1}
+  .dkb{flex-direction:row;gap:8px;background:var(--gold2);color:var(--night);font:500 14px var(--sans);letter-spacing:.04em;text-transform:none}
+  nav .wrap{height:66px}
+  .logo svg{width:32px;height:32px}.logo span{font-size:20px}
+  #snd span{display:none}#snd{padding:12px}
+  /* hero: bowl sits on the arch, headline below */
+  .hero{padding:96px 0 70px;min-height:auto}
+  .portal{width:80%;margin-top:6px}
+  .strike{left:50%;bottom:-48px;margin-left:-48px;width:96px;height:96px}
+  .strike svg.txt{inset:-22px;width:calc(100% + 44px);height:calc(100% + 44px)}
+  .cap{left:50%;transform:translateX(-50%);top:18px;bottom:auto;background:rgba(28,20,13,.5);padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+  .hero .wrap{gap:84px}
+  .hero h1{font-size:clamp(54px,16vw,72px)}
+  .hero .sh{font-size:10px;letter-spacing:.24em}.hero .sh:after{display:none}
+  .hero .row .btn{flex:1;justify-content:center}
+  .hero .foot{margin-top:38px;gap:8px}.hero .foot span{border:1px solid rgba(207,167,98,.3);border-radius:999px;padding:6px 12px}
+  .scrollcue{display:none}
+  #mandala{width:170%}
+  /* tabs become a swipe row */
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:10px;border:0;padding:4px 0 10px;margin:0 calc(var(--pad)*-1) 30px;padding-left:var(--pad);padding-right:var(--pad);scroll-snap-type:x mandatory}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;font-size:22px;border:1px solid rgba(47,34,25,.15);border-radius:999px;padding:10px 20px;scroll-snap-align:start;color:rgba(47,34,25,.55)}
+  .tab.on{background:var(--cocoa);color:var(--cream);border-color:var(--cocoa)}
+  .tab sup{display:none}
+  #tabLine{display:none}
+  .fimg{max-width:none;aspect-ratio:1;border-radius:200px 200px 16px 16px}
+  .fnum{font-size:80px}
+  .acts .btn{flex:1;justify-content:center}
+  /* breathe: orb first, big, chips */
+  .breathe .wrap{display:flex;flex-direction:column;gap:20px;align-items:stretch}
+  .breathe .wrap>div:first-child{display:contents}
+  .breathe .sh{order:1}.breathe h2{order:2;align-self:stretch;text-align:left}.breathe p{order:3;margin:0}
+  .orbBox{order:4;max-width:none;width:100%;margin:10px 0}
+  .pat{order:5;display:flex;gap:8px;border:0;overflow-x:auto;margin:0}
+  .pat button{flex:none;border:1px solid rgba(207,167,98,.3);border-radius:999px;padding:10px 16px;font-size:18px;gap:10px}
+  .pat button.on{padding-left:16px;background:rgba(207,167,98,.15)}
+  .breathe .cycles{order:6;text-align:center}
+  .breathe .cta{order:7;margin-top:6px}.breathe .cta .btn{width:100%;justify-content:center}
+  /* chakra */
+  .cimg{max-width:none}
+  .chakra .wrap{gap:36px}
+  .swipeHint{display:block!important}
+  .ck .facts b{font-size:26px}
+  /* sessions: swipe cards */
+  .slist{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;border:0;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 18px;scrollbar-width:none}
+  .slist::-webkit-scrollbar{display:none}
+  .srow{flex:none;width:80vw;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:0 0 22px;border:0;background:var(--paper);border-radius:20px;overflow:hidden;scroll-snap-align:center}
+  .srow:before{display:none}
+  .srow .thumb{display:block;width:100%;height:auto;aspect-ratio:4/3.4;border-radius:0;order:0}
+  .srow .n{display:block;position:absolute;left:16px;top:14px;background:rgba(250,245,236,.92);border-radius:999px;padding:2px 10px;font-size:16px}
+  .srow h3,.srow p,.srow .meta{padding:0 20px}
+  .srow h3{font-size:30px;margin-top:6px}
+  .srow .meta{display:flex;gap:10px;align-items:baseline;text-align:left}
+  .srow .meta b{display:inline}
+  .srow .go{position:absolute;right:14px;top:14px;background:rgba(250,245,236,.92);border:0}
+  .dots{display:flex!important}
+  /* journey, seva, meet, stats */
+  .seva blockquote:before{left:-.1em;top:-.55em}
+  .stats b{font-size:32px}
+  .meet .big{font-size:26px}
+  .meet .cta .btn,.seva .cta .btn{flex:1;justify-content:center}
+  /* reels */
+  .reel{width:68vw}.reel:nth-child(even){margin-top:0}
+  .rrow{gap:14px}
+  /* booking */
+  .panel{border-radius:20px}
+  .opt{padding:15px 16px}
+  footer{padding-bottom:100px}
+}
+.dots{display:none;justify-content:center;gap:7px;margin-top:6px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(47,34,25,.2);transition:width .4s var(--ease),background .4s}
+.dots i.on{width:20px;border-radius:4px;background:var(--gold)}
+.swipeHint{display:none;text-align:center;font:400 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-top:14px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.mask{opacity:1;transform:none;clip-path:none}.split .ln>span{transform:none}}
 </style>
 </head>
 <body>
 
+<div id="mmenu" aria-hidden="true">
+  <div class="mm-in">
+    <div class="dv mm-om">ॐ</div>
+    <a href="#feel" data-close>Find your calm<small class="dv">शान्ति</small></a>
+    <a href="#breathe" data-close>Breathe<small class="dv">प्राण</small></a>
+    <a href="#chakra" data-close>Chakras<small class="dv">चक्र</small></a>
+    <a href="#sessions" data-close>Sessions<small class="dv">सत्र</small></a>
+    <a href="#reels" data-close>Watch<small class="dv">दर्शन</small></a>
+    <a href="#book" data-close class="mm-book">Book a session →</a>
+  </div>
+</div>
+<div id="dock" role="navigation" aria-label="Quick actions">
+  <a href="#breathe" class="dk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8" opacity=".5"/><circle cx="12" cy="12" r="11" opacity=".25"/></svg><span>Breathe</span></a>
+  <button class="dk" id="dkBowl"><svg viewBox="0 0 24 24"><path d="M3 10h18c0 5-4 9-9 9s-9-4-9-9z"/><path d="M8 6c2-2 6-2 8 0" fill="none"/></svg><span>Strike</span></button>
+  <a href="#reels" class="dk"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3" fill="none"/><path d="M10 9l5 3-5 3z"/></svg><span>Reels</span></a>
+  <a href="#book" class="dk dkb">Book <span class="ar">→</span></a>
+</div>
 <a href="#book" id="fab" aria-label="Book a session"><span class="pulse"></span>Book a session <span class="ar">→</span></a>
 <div id="cur"></div><div id="dot"></div><div id="prog"></div>
 
@@ -449,7 +564,7 @@ footer .credit{margin-top:26px;font-size:12px;opacity:.6;text-align:center;lette
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 120 120"><use href="#monoSym"/></svg><div><span>Breath &amp; Bowls</span><small>by Neha Mehtani</small></div></a>
   <ul><li><a href="#feel">Find your calm</a></li><li><a href="#breathe">Breathe</a></li><li><a href="#sessions">Sessions</a></li><li><a href="#seva">Story</a></li><li><a href="#reels">Watch</a></li></ul>
-  <div class="nr"><button id="snd" aria-pressed="false"><i><b></b><b></b><b></b></i><span>Sound</span></button><a class="btn lt nbook" href="#book" id="navBook">Book</a></div>
+  <div class="nr"><button id="menuBtn" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button><button id="snd" aria-pressed="false"><i><b></b><b></b><b></b></i><span>Sound</span></button><a class="btn lt nbook" href="#book" id="navBook">Book</a></div>
 </div></nav>
 
 <!-- HERO -->
@@ -524,6 +639,7 @@ footer .credit{margin-top:26px;font-size:12px;opacity:.6;text-align:center;lette
     <div class="ph"><img src="media/portrait.jpg" alt="Neha meditating on a rock beside the Ganga in Rishikesh"></div>
     <div id="spine"></div>
     <div id="cpts"></div>
+    <div class="swipeHint">swipe the photo ← → or tap a point</div>
   </div>
   <div class="ck">
     <div class="sh rv"><b>iv.</b>Tap where you feel it</div>
@@ -535,6 +651,7 @@ footer .credit{margin-top:26px;font-size:12px;opacity:.6;text-align:center;lette
 <section class="sessions" id="sessions"><div class="toran" aria-hidden="true"></div><div class="wrap">
   <div class="top"><div><div class="sh rv"><b>v.</b>Sessions</div><h2 class="split" data-split>Ways to<br><i>work with Neha</i></h2></div><p class="lede rv d2">Every session blends gentle breathwork, the healing sound of the bowls and deep rest. Come as you are.</p></div>
   <div class="slist" id="slist"></div>
+  <div class="dots" id="sdots"></div>
   <p class="note">Session details and prices are placeholders. Neha will confirm the final list.</p>
 </div></section>
 <div id="float"><img id="floatImg" alt=""></div>
@@ -751,11 +868,11 @@ function startB(){run=true;t0=performance.now();lastPh=-1;$('#orbBtn').classList
 function stopB(msg){run=false;$('#orbBtn').classList.remove('run');$('#oWord').textContent='tap';$('#oSec').textContent='to begin';$('#cyc').innerHTML=msg||cycIdle}
 $('#orbBtn').onclick=()=>run?stopB():startB();
 const ease=p=>.5-Math.cos(Math.PI*p)/2;
-function oloop(now){ox.clearRect(0,0,OW,OH);const cx=OW/2,cy=OH/2,R=Math.min(OW,OH)/2;let target=.36,ph=-1,left=0;
+function oloop(now){ox.clearRect(0,0,OW,OH);const cx=OW/2,cy=OH/2,R=Math.min(OW,OH)/2;const B0=innerWidth<620?.5:.36,B1=innerWidth<620?.92:.86;let target=B0,ph=-1,left=0;
   if(run){const el=(now-t0)/1000;if(el>60){stopB('One minute of calm. Well done · tap to go again');if(soundOn)bowl(164.8,.8,10)}else{
     const tot=pat.reduce((a,b)=>a+b,0);let x=el%tot,acc=0;for(let i=0;i<4;i++){if(pat[i]===0)continue;if(x<acc+pat[i]){ph=i;left=pat[i]-(x-acc);const p=(x-acc)/pat[i];
-      target=i===0?.36+.5*ease(p):i===1?.86:i===2?.86-.5*ease(p):.36;break}acc+=pat[i]}
-    if(ph!==lastPh){lastPh=ph;$('#oWord').textContent=PH[ph];if(soundOn)bowl(ph===0?220:ph===2?174.6:196,.3,4)}
+      target=i===0?B0+(B1-B0)*ease(p):i===1?B1:i===2?B1-(B1-B0)*ease(p):B0;break}acc+=pat[i]}
+    if(ph!==lastPh){lastPh=ph;buzz(ph===1?[8,60,8]:12);$('#oWord').textContent=PH[ph];if(soundOn)bowl(ph===0?220:ph===2?174.6:196,.3,4)}
     $('#oSec').textContent=Math.ceil(left)+'';$('#cyc').textContent=`${Math.max(0,Math.ceil(60-el))} seconds left · tap the circle to stop`}}
   scale+=(target-scale)*.05;glow+=((ph===1?1:.4)-glow)*.05;const r=R*scale;
   const g=ox.createRadialGradient(cx,cy,r*.05,cx,cy,r*1.6);g.addColorStop(0,`rgba(255,236,200,${.5*glow+.22})`);g.addColorStop(.45,'rgba(217,148,74,.16)');g.addColorStop(1,'rgba(217,148,74,0)');
@@ -848,6 +965,26 @@ $('#bBack').onclick=()=>go(step-1);
 $('#bAgain').onclick=()=>{Object.keys(B).forEach(k=>B[k]=null);$$('.panel .opt.on,.panel .day.on').forEach(x=>x.classList.remove('on'));$('#bName').value='';$('#bNote').value='';go(1)};
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-ses]');if(a&&!a.closest('#fTxt')&&!a.closest('#slist'))preSes(a.dataset.ses)});
 function preSes(k){const o=$(`#bSes .opt[data-k="${k}"]`);if(o){o.click();go(1)}}
+
+/* ---------- MOBILE ---------- */
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+const _strike=strike;
+$('#bowl').onclick=()=>{buzz(18);_strike()};
+$('#dkBowl').onclick=()=>{if(!soundOn)setSound(true);buzz(18);window.scrollTo({top:0,behavior:RM?'auto':'smooth'});setTimeout(_strike,500)};
+const mb=$('#menuBtn');mb.onclick=()=>{const o=document.body.classList.toggle('mopen');mb.setAttribute('aria-expanded',o);$('#mmenu').setAttribute('aria-hidden',!o)};
+$$('#mmenu [data-close]').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('mopen');mb.setAttribute('aria-expanded',false)}));
+addEventListener('scroll',()=>{const y=scrollY,hh=$('.hero').offsetHeight,bk=$('#book').getBoundingClientRect();$('#dock').classList.toggle('on',y>hh*.6&&!(bk.top<innerHeight*.5&&bk.bottom>0))},{passive:true});
+// session dots
+const sl=$('#slist'),sd=$('#sdots');sd.innerHTML=SES.map(()=>'<i></i>').join('');
+const sdu=()=>{const cards=[...sl.children];let best=0,bd=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.getBoundingClientRect().left+c.offsetWidth/2-innerWidth/2);if(d<bd){bd=d;best=i}});[...sd.children].forEach((d,i)=>d.classList.toggle('on',i===best))};
+sl.addEventListener('scroll',sdu,{passive:true});sdu();
+// chakra swipe
+let sx=null,cur=4;const ph=$('.cimg');
+ph.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+ph.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)<40)return;cur=Math.max(0,Math.min(6,cur+(dx<0?1:-1)));buzz(10);ck(cur)},{passive:true});
+$$('.cp').forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;buzz(10)}));
+// tabs: keep active chip in view
+$$('.tab').forEach(t=>t.addEventListener('click',()=>t.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})));
 
 /* ---------- REVEAL ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
