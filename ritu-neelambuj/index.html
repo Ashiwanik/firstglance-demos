@@ -290,7 +290,7 @@ function fill(el, group, kind) {
     const f = document.createElement('figure');
     if (kind) f.className = kind;
     f.tabIndex = 0;
-    const cap = kind === 'print' ? LOVE[i % LOVE.length] : nice(p.album);
+    const cap = kind === 'print' ? (p.caption || LOVE[i % LOVE.length]) : nice(p.album);
     f.innerHTML = '<img loading="lazy" src="thumbs/' + p.file + '" alt="' + (kind === 'print' ? 'Ritu and Neelambuj' : cap) + '"><figcaption>' + cap + '</figcaption>';
     f.onclick = () => openLb(group, i);
     f.onkeydown = e => { if (e.key === 'Enter') openLb(group, i); };
@@ -304,7 +304,7 @@ fetch('photos.json').then(r => r.json()).then(d => {
   $('#cT').textContent = T.length; $('#cB').textContent = B.length; $('#cG').textContent = G.length; $('#cM').textContent = M.length;
   fill($('#gT'), T, 'print'); fill($('#gB'), B, ''); fill($('#gG'), G, ''); fill($('#gM'), M, '');
   if (T.length) {
-    let k = 0; const img = $('#heroImg'), blur = $('#heroBlur'); const H = [T[2], T[5]].filter(Boolean);
+    let k = 0; const img = $('#heroImg'), blur = $('#heroBlur'); const H = T.filter(p => p.caption === 'my favourite person' || p.caption === 'forever'); if (!H.length) H.push(T[0]);
     const next = () => { const src = 'photos/' + H[k % H.length].file; img.style.opacity = 0; setTimeout(() => { img.src = src; blur.style.setProperty('--hero', 'url(' + src + ')'); img.onload = () => img.style.opacity = 1; }, 450); k++; };
     next(); setInterval(next, 6000);
   }
