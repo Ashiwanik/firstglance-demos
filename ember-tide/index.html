@@ -1471,11 +1471,11 @@ if(FINE&&!RM){tr=document.createElement('canvas');tr.id='etTrail';document.body.
  try{const [w,m]=await Promise.all([
    fetch('https://api.open-meteo.com/v1/forecast?latitude=49.28&longitude=-123.12&current=temperature_2m,apparent_temperature&daily=sunset&timezone=America%2FVancouver&forecast_days=1').then(r=>r.json()),
    fetch('https://marine-api.open-meteo.com/v1/marine?latitude=49.30&longitude=-123.20&current=sea_surface_temperature').then(r=>r.json()).catch(()=>null)]);
-  const t=Math.round(w.current.temperature_2m),f=Math.round(w.current.apparent_temperature),ss=fmt(w.daily.sunset[0]);
+  const t=Math.round(w.current.temperature_2m),f=Math.round(w.current.apparent_temperature),ss=fmt(w.daily.sunset[0]),after=(w.current.time||'')>(w.daily.sunset[0]||'z'),sun=after?`dark since <b>${ss}</b>, sauna under the stars`:`sunset <b>${ss}</b>`;
   const sea=m&&m.current&&m.current.sea_surface_temperature!=null?Math.round(m.current.sea_surface_temperature):null;
   const chip=$('.tchip.c b');if(chip)chip.textContent=t+' °C';
   const mood=t<=8?'proper sauna weather':t<=15?'good sauna weather':'cool plunge weather';
-  tx.innerHTML=`Right now in Vancouver: <b class="c">${t} °C</b>${f!==t?` (feels ${f})`:''}${sea!=null?` · sea <b class="c">${sea} °C</b>`:''} · sunset <b>${ss}</b> · <span class="h">${mood}</span>`;
+  tx.innerHTML=`Right now in Vancouver: <b class="c">${t} °C</b>${f!==t?` (feels ${f})`:''}${sea!=null?` · sea <b class="c">${sea} °C</b>`:''} · ${sun} · <span class="h">${mood}</span>`;
   el.classList.add('on')}catch(e){tx.textContent='Cold outside, 85 °C on the top bench. That is the whole idea.';el.classList.add('on')}})();
 
 /* one shared loop */
