@@ -298,7 +298,7 @@ function fill(el, group, kind) {
   });
 }
 
-fetch('photos.json').then(r => r.json()).then(d => {
+fetch('photos.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(d => {
   const by = c => d.filter(p => p.cat === c);
   const T = by('Together'), B = by('Bride'), G = by('Groom'), M = by('Memories');
   $('#cT').textContent = T.length; $('#cB').textContent = B.length; $('#cG').textContent = G.length; $('#cM').textContent = M.length;
