@@ -83,8 +83,8 @@ body.sound #snd i b{animation:eq 1s ease-in-out infinite}
 .stage{position:relative;aspect-ratio:1;width:100%;max-width:560px;margin:auto}
 #ripple{position:absolute;inset:-18%;width:136%;height:136%;pointer-events:none}
 .arch{position:absolute;inset:6% 12% 16%;border-radius:999px 999px 26px 26px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(47,34,25,.55)}
-.arch img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 2.4s var(--ease)}
-.ready .arch img{transform:scale(1)}
+.arch video{width:100%;height:100%;object-fit:cover;object-position:center 30%;transform:scale(1.08);transition:transform 2.4s var(--ease)}
+.ready .arch video{transform:scale(1)}
 .arch:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(47,34,25,0) 45%,rgba(47,34,25,.55))}
 .bowlBtn{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:62%;cursor:pointer;background:none;border:0;filter:drop-shadow(0 22px 26px rgba(47,34,25,.38));-webkit-tap-highlight-color:transparent}
 .bowlBtn svg{width:100%;height:auto;display:block;transition:transform .5s var(--ease)}
@@ -170,7 +170,7 @@ body.sound #snd i b{animation:eq 1s ease-in-out infinite}
 .card{background:var(--cream);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .6s var(--ease),box-shadow .6s;position:relative}
 .card:hover{transform:translateY(-8px);box-shadow:0 30px 60px -36px rgba(47,34,25,.55)}
 .card .ph{height:220px;overflow:hidden;position:relative}
-.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:transform 1.4s var(--ease)}
 .card:hover .ph img{transform:scale(1.06)}
 .card .tag{position:absolute;left:16px;top:16px;background:rgba(251,247,240,.92);border-radius:999px;padding:5px 12px;font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase}
 .card .bd{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
@@ -199,8 +199,8 @@ body.sound #snd i b{animation:eq 1s ease-in-out infinite}
 .seva .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
 .seva .pics{position:relative;height:540px}
 .seva .pics img{position:absolute;border-radius:22px;object-fit:cover;box-shadow:0 30px 60px -36px rgba(47,34,25,.6)}
-.seva .pics img:nth-child(1){left:0;top:0;width:68%;height:72%}
-.seva .pics img:nth-child(2){right:0;bottom:0;width:56%;height:56%;border:8px solid var(--sage2)}
+.seva .pics img:nth-child(1){left:0;top:0;width:60%;height:84%;object-position:center 20%}
+.seva .pics img:nth-child(2){right:0;bottom:4%;width:62%;height:40%;border:8px solid var(--sage2)}
 .seva blockquote{font:300 italic clamp(28px,3vw,40px)/1.2 var(--serif);color:var(--cocoa);margin:26px 0}
 .seva p{color:#5d5a4b}
 .seva .sig{margin-top:24px;font:400 italic 26px var(--serif);color:var(--gold)}
@@ -217,6 +217,30 @@ body.sound #snd i b{animation:eq 1s ease-in-out infinite}
 .meet .stats span{font-size:13.5px;color:var(--mut)}
 @media(max-width:860px){.meet .wrap{grid-template-columns:1fr}.portrait{max-width:380px}}
 
+.pwrap{position:relative}
+.hansa{position:absolute;right:-26px;bottom:-34px;width:42%;background:var(--paper);padding:8px 8px 10px;border-radius:16px;box-shadow:0 24px 50px -24px rgba(47,34,25,.55);transform:rotate(3deg);transition:transform .6s var(--ease)}
+.hansa:hover{transform:rotate(0) scale(1.04)}
+.hansa img{border-radius:10px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.hansa figcaption{font:400 italic 15px/1.2 var(--serif);text-align:center;margin-top:8px;color:var(--cocoa2)}
+.moments{margin-top:90px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mtrack{display:flex;gap:18px;width:max-content;animation:mq 60s linear infinite}
+.moments:hover .mtrack{animation-play-state:paused}
+.mtrack img{height:260px;width:auto;border-radius:18px;object-fit:cover}
+@media(max-width:860px){.hansa{right:-6px;width:46%}.mtrack img{height:190px}}
+/* REELS */
+.reels{padding:120px 0 110px;background:var(--paper);overflow:hidden}
+.reels .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.rrow{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 28px 30px;margin:0 -28px;scrollbar-width:none}
+.rrow::-webkit-scrollbar{display:none}
+.reel{flex:none;width:250px;scroll-snap-align:start;cursor:pointer}
+.reel .ph{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#1b130c;box-shadow:0 30px 50px -30px rgba(47,34,25,.6);border:6px solid var(--cocoa)}
+.reel video,.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .pl{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .4s;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.45))}
+.reel .pl div{width:64px;height:64px;border-radius:50%;background:rgba(251,247,240,.9);display:grid;place-items:center}
+.reel.playing .pl{opacity:0}
+.reel h4{font:400 22px/1.15 var(--serif);margin-top:16px}
+.reel p{font-size:13.5px;color:var(--mut)}
+@media(max-width:620px){.reel{width:200px}}
 /* YT */
 .yt{background:var(--cocoa);color:var(--cream);padding:120px 0}
 .yt .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
@@ -317,7 +341,7 @@ footer .credit{margin-top:28px;font-size:12.5px;opacity:.6;text-align:center}
   </defs>
 </svg>
 
-<div class="concept"><b>Concept for Breath &amp; Bowls by Neha</b> · made by FirstGlance Studio · photos are placeholders until we add yours</div>
+<div class="concept"><b>Concept for Breath &amp; Bowls by Neha</b> · made by FirstGlance Studio · made with Neha's own photos and reels</div>
 
 <nav><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 120 120"><use href="#monoSym"/></svg><div><span>Breath &amp; Bowls</span><small>by Neha Mehtani</small></div></a>
@@ -336,7 +360,7 @@ footer .credit{margin-top:28px;font-size:12.5px;opacity:.6;text-align:center}
   </div>
   <div class="stage">
     <canvas id="ripple"></canvas>
-    <div class="arch"><img src="https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?auto=format&fit=crop&w=900&q=75" alt="A singing bowl and striker with soft incense smoke" fetchpriority="high"></div>
+    <div class="arch"><video id="heroV" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="auto" aria-label="Neha playing singing bowls at a sound bath"></video></div>
     <div class="word" id="word">receive</div>
     <button class="bowlBtn" id="bowl" aria-label="Strike the singing bowl">
       <svg viewBox="0 0 300 150"><ellipse cx="150" cy="140" rx="95" ry="8" fill="rgba(47,34,25,.25)"/><path d="M30 40h240c0 58-54 98-120 98S30 98 30 40z" fill="url(#brass)"/><path d="M52 64c22 34 60 50 98 50" stroke="rgba(255,240,210,.45)" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="150" cy="40" rx="120" ry="17" fill="url(#brassIn)"/><ellipse cx="150" cy="40" rx="120" ry="17" fill="none" stroke="#f0d6a2" stroke-width="2"/><path d="M80 80h140M95 98h110" stroke="rgba(90,60,22,.25)" stroke-width="1.2"/></svg>
@@ -423,36 +447,41 @@ footer .credit{margin-top:28px;font-size:12.5px;opacity:.6;text-align:center}
 <!-- SEVA -->
 <section class="seva" id="seva"><div class="wrap">
   <div class="pics rv">
-    <span class="phbadge">Your Rishikesh photos go here</span>
-    <img src="https://images.unsplash.com/photo-1593810451410-8fbb422cc15e?auto=format&fit=crop&w=800&q=72" alt="Hands holding a brass singing bowl" loading="lazy">
-    <img src="https://images.unsplash.com/photo-1758466872878-dbbf0bd60df9?auto=format&fit=crop&w=700&q=72" alt="Brass bowls and flowers" loading="lazy">
+    <img src="media/seva1.jpg" alt="Neha sharing the sound of a singing bowl at a patient's bedside in Rishikesh" loading="lazy">
+    <img src="media/seva2.jpg" alt="Neha leading a sound bath at Ganga Prem Hospice" loading="lazy">
   </div>
   <div>
     <div class="eyebrow rv">Sound as service · Rishikesh</div>
     <h2 class="rv d1">I went there to give. <i>I came back receiving.</i></h2>
     <blockquote class="rv d2">"Sometimes, we arrive thinking we are there to give, only to realise how much we receive."</blockquote>
     <p class="rv d3">At Ganga Prem Hospice in Rishikesh, Neha shared mindful practices, gentle breathwork and a soulful sound bath with cancer patients, and watched everyone slowly relax into peaceful rest. It is the heart of why she does this work: to share peace through sound, wherever it is needed.</p>
-    <div class="sig rv d3">Neha</div>
+    <div class="sig rv d3">Neha</div><button class="btn rv d3" style="margin-top:22px" data-reel="rishi">Watch the Rishikesh reel</button>
   </div>
 </div></section>
 
 <!-- MEET -->
 <section class="meet" id="meet"><div class="wrap">
-  <div class="portrait rv"><span class="phbadge">Neha's portrait goes here</span><img src="https://images.unsplash.com/photo-1619969403139-65ed6035f460?auto=format&fit=crop&w=800&q=72" alt="Singing bowl with a wooden mallet beside crystals" loading="lazy"></div>
+  <div class="pwrap rv"><div class="portrait"><img src="media/portrait.jpg" alt="Neha meditating on a rock by the Ganga in Rishikesh" loading="lazy"></div><figure class="hansa"><img src="media/hansa3.jpg" alt="Neha with Hansaji of The Yoga Institute" loading="lazy"><figcaption>With Hansaji, The Yoga Institute</figcaption></figure></div>
   <div>
     <div class="eyebrow rv">Meet Neha</div>
     <h2 class="rv d1">Neha <i>Mehtani</i></h2>
     <p class="lede rv d2" style="margin-top:22px">Sound healer, breathwork facilitator and yoga teacher. Neha guides people through stress, anxiety and sleepless nights with the healing sound of singing bowls, the breath and stillness, in intimate private sessions, group sound baths, workshops and live online sessions.</p>
     <p class="rv d3" style="color:var(--mut);margin-top:16px">She also teaches yoga online as <a href="https://www.instagram.com/nehayogagrace/" target="_blank" rel="noopener" style="color:var(--gold)">@nehayogagrace</a>, helping women stay strong, mobile and balanced at every age.</p>
-    <div class="stats rv d3"><div><b>3,300+</b><span>people in the community</span></div><div><b>Zoom</b><span>LIVE sessions, anywhere</span></div><div><b>Seva</b><span>Sound for hospice patients, Rishikesh</span></div></div>
+    <div class="stats rv d3" style="margin-top:44px"><div><b>3,300+</b><span>people in the community</span></div><div><b>Zoom</b><span>LIVE sessions, anywhere</span></div><div><b>Seva</b><span>Sound for hospice patients, Rishikesh</span></div></div>
   </div>
+</div>
+<div class="moments" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
+</section>
+<!-- REELS -->
+<section class="reels" id="reels"><div class="wrap">
+  <div class="head"><div><div class="eyebrow rv">Feel it before you book</div><h2 class="rv d1">Moments from <i>Neha's circles</i></h2></div><p class="lede rv d2">Real sessions, real reactions. Tap a reel to watch with sound.</p></div>
+  <div class="rrow" id="rrow"></div>
 </div></section>
-
 <!-- YOUTUBE -->
 <section class="yt" id="watch"><div class="wrap">
   <div class="head"><div><div class="eyebrow">On YouTube</div><h2>Practise with <i>Neha</i> at home</h2></div><div class="tagl">Breathe · Balance · Heal · Become</div></div>
   <div class="player" id="player">
-    <img src="https://images.unsplash.com/photo-1758466873790-c8df1fada4ea?auto=format&fit=crop&w=1400&q=70" alt="Tibetan singing bowls with flowers" loading="lazy">
+    <img src="media/stream.jpg" alt="Neha practising yoga by a mountain stream" loading="lazy" style="object-position:center 45%">
     <div class="play"><div><svg width="30" height="30" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#2f2219"/></svg></div><span>Play Neha's latest videos</span></div>
   </div>
   <div style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="https://www.youtube.com/@nehayogagrace" target="_blank" rel="noopener">Visit the channel</a></div>
@@ -504,7 +533,7 @@ footer .credit{margin-top:28px;font-size:12.5px;opacity:.6;text-align:center}
     <div><b style="color:var(--cream);font-weight:500">Breath &amp; Bowls by Neha Mehtani</b><br>Sound healing · Breathwork · Meditation</div>
     <div><a href="https://www.instagram.com/breathandbowlsbyneha/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@nehayogagrace" target="_blank" rel="noopener">YouTube</a> · <a href="#book">Book</a></div>
   </div>
-  <div class="credit">Concept website by FirstGlance Studio · sample photos from Unsplash until we add Neha's own</div>
+  <div class="credit">Concept website by FirstGlance Studio · photos and reels by Breath &amp; Bowls by Neha</div>
 </div></footer>
 
 <script>
@@ -562,13 +591,13 @@ if(!RM)rloop();
 
 /* ---------- FEEL ---------- */
 const FEEL={
- stress:{img:'photo-1767328173806-cd46338aab6e',t:'When everything feels like too much',p:'Stress lives in the breath and the shoulders. The bowls give your nervous system something slow and steady to follow, so it can finally let go.',rx:['Try now: Box breath, 1 minute','Session: Private sound healing','At home: Neha\'s calming videos on YouTube'],pat:0,ses:'private'},
- anxiety:{img:'photo-1593810451410-8fbb422cc15e',t:'When the mind won\'t slow down',p:'Long, gentle exhales tell the body it is safe. Paired with the steady hum of the bowls, racing thoughts begin to quieten on their own.',rx:['Try now: Balance breath 5·5','Session: Breathwork journey','Group option: Community sound bath'],pat:2,ses:'breath'},
- sleep:{img:'photo-1758466873790-c8df1fada4ea',t:'When rest won\'t come',p:'Low tones and slow breathing guide you from busy to drowsy. Many people drift into the deepest rest they\'ve had in weeks.',rx:['Try now: Sleep breath 4·7·8 before bed','Session: Evening sound bath, Zoom LIVE','At home: a short wind-down from Neha'],pat:1,ses:'zoom'},
- balance:{img:'photo-1768410961811-36f496526c5d',t:'When you feel out of tune',p:'Breath, sound and gentle movement bring body and mind back into one rhythm. Leave feeling grounded, light and more like yourself.',rx:['Try now: tap a centre below to hear its tone','Session: Group sound bath','Practice: Online yoga with Neha'],pat:2,ses:'group'}
+ stress:{img:'stress.jpg',t:'When everything feels like too much',p:'Stress lives in the breath and the shoulders. The bowls give your nervous system something slow and steady to follow, so it can finally let go.',rx:['Try now: Box breath, 1 minute','Session: Private sound healing','At home: Neha\'s calming videos on YouTube'],pat:0,ses:'private'},
+ anxiety:{img:'anxiety.jpg',t:'When the mind won\'t slow down',p:'Long, gentle exhales tell the body it is safe. Paired with the steady hum of the bowls, racing thoughts begin to quieten on their own.',rx:['Try now: Balance breath 5·5','Watch: Neha\'s 4 grounding techniques for panic','Session: Breathwork journey'],pat:2,ses:'breath'},
+ sleep:{img:'sleep.jpg',t:'When rest won\'t come',p:'Low tones and slow breathing guide you from busy to drowsy. Many people drift into the deepest rest they\'ve had in weeks.',rx:['Try now: Sleep breath 4·7·8 before bed','Session: Evening sound bath, Zoom LIVE','At home: a short wind-down from Neha'],pat:1,ses:'zoom'},
+ balance:{img:'stream.jpg',t:'When you feel out of tune',p:'Breath, sound and gentle movement bring body and mind back into one rhythm. Leave feeling grounded, light and more like yourself.',rx:['Try now: tap a centre below to hear its tone','Session: Group sound bath','Practice: Online yoga with Neha'],pat:2,ses:'group'}
 };
 const tick='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="none" stroke="#a87a35"/><path d="M7 12.5l3 3 7-7" fill="none" stroke="#a87a35" stroke-width="1.6" stroke-linecap="round"/></svg>';
-function feel(k){const d=FEEL[k];const im=$('#fImg');im.style.opacity=0;setTimeout(()=>{im.src=U(d.img);im.alt='';im.onload=()=>im.style.opacity=1},300);
+function feel(k){const d=FEEL[k];const im=$('#fImg');im.style.opacity=0;setTimeout(()=>{im.src='media/'+d.img;im.alt='';im.onload=()=>im.style.opacity=1},300);
   $('#fTxt').innerHTML=`<div class="swap"><div class="eyebrow">For ${k==='balance'?'mind-body balance':k}</div><h3>${d.t}</h3><p>${d.p}</p><div class="rx">${d.rx.map(x=>`<div>${tick}<span>${x}</span></div>`).join('')}</div><div class="acts"><a class="btn fill" href="#breathe" data-pat="${d.pat}">Try the breath</a><a class="btn" href="#book" data-ses="${d.ses}">Book this</a></div></div>`;
   $$('#fTxt [data-pat]').forEach(a=>a.onclick=()=>$$('#pat button')[+a.dataset.pat].click());
   $$('#fTxt [data-ses]').forEach(a=>a.onclick=()=>preSes(a.dataset.ses));
@@ -618,21 +647,42 @@ CK.forEach((c,i)=>{const g=document.createElementNS('http://www.w3.org/2000/svg'
   g.innerHTML=`<circle class="halo" cx="100" cy="${c.y}" r="12" fill="${c.c}"/><circle class="c" cx="100" cy="${c.y}" r="9" fill="${c.c}" stroke="#fbf7f0" stroke-width="2.5"/>`;
   g.onclick=()=>ck(i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ck(i)}};ptsG.appendChild(g)});
 function ck(i){const c=CK[i];$$('.pt').forEach((p,j)=>p.classList.toggle('on',j===i));
-  $('#ckBox').innerHTML=`<div class="swap"><h3>${c.n}</h3><div class="sk">${c.s}</div><p>${c.p}</p><div class="facts"><div><small>Seed sound</small><b>${c.m}</b></div><div><small>Bowl note</small><b>${c.f}</b></div><div><small>Colour</small><b style="color:${c.c}">●</b></div></div>${c.ram?`<div class="ramNote">"Ram" is the seed sound of Manipura. Neha explored why Neem Karoli Baba asked devotees to chant "Ram Ram", and its yogic link to this centre, in one of her most-loved reels.</div>`:''}<div style="margin-top:22px"><button class="btn" id="ckPlay">Hear the ${c.f} bowl</button></div></div>`;
+  $('#ckBox').innerHTML=`<div class="swap"><h3>${c.n}</h3><div class="sk">${c.s}</div><p>${c.p}</p><div class="facts"><div><small>Seed sound</small><b>${c.m}</b></div><div><small>Bowl note</small><b>${c.f}</b></div><div><small>Colour</small><b style="color:${c.c}">●</b></div></div>${c.ram?`<div class="ramNote">"Ram" is the seed sound of Manipura. Neha explored why Neem Karoli Baba asked devotees to chant "Ram Ram", and its yogic link to this centre, in one of her most-loved reels. <a href="#reels" data-reel="ram" style="color:var(--gold)">Watch it →</a></div>`:''}<div style="margin-top:22px"><button class="btn" id="ckPlay">Hear the ${c.f} bowl</button></div></div>`;
   $('#ckPlay').onclick=()=>{if(!soundOn)setSound(true);bowl(c.hz/2,.9,9)};
   if(soundOn)bowl(c.hz/2,.8,8)}
 ck(4);
 
 /* ---------- SESSIONS ---------- */
 const SES=[
- {k:'private',n:'Private sound healing',tag:'1:1 · in person',d:'A deeply personal session shaped around what you are carrying, with breathwork, bowls and guided rest.',dur:'60–75 min',img:'photo-1619969403139-65ed6035f460'},
- {k:'group',n:'Group sound bath',tag:'Community',d:'Lie back and let the sound wash over you, together. Regular gatherings and special Reset evenings.',dur:'90 min',img:'photo-1758466873017-39678408763a'},
- {k:'breath',n:'Breathwork journey',tag:'Breath',d:'Guided breathing to release stress and calm the nervous system, closing with a soft bowl meditation.',dur:'60 min',img:'photo-1767328173806-cd46338aab6e'},
- {k:'zoom',n:'Zoom LIVE sessions',tag:'Online',d:'Sound and breath from the comfort of home. Join from anywhere, with headphones and a cosy blanket.',dur:'45–60 min',img:'photo-1593811167562-9cef47bfc4d7'},
- {k:'work',n:'Workshops & events',tag:'Delhi & beyond',d:'Immersive workshops and Soul Reset events for communities, studios and retreats.',dur:'Half day',img:'photo-1758466872878-dbbf0bd60df9'},
- {k:'corp',n:'Corporate wellness',tag:'Teams',d:'Stress relief for busy teams: a calming sound bath and simple breath tools people can use at their desks.',dur:'Custom',img:'photo-1768410961811-36f496526c5d'}];
-$('#grid').innerHTML=SES.map((s,i)=>`<article class="card rv ${['','d1','d2'][i%3]}"><div class="ph"><img src="${U(s.img)}" alt="" loading="lazy"><span class="tag">${s.tag}</span></div><div class="bd"><h3>${s.n}</h3><p>${s.d}</p><div class="ft"><span>${s.dur}</span><a href="#book" data-ses="${s.k}">Book →</a></div></div></article>`).join('');
+ {k:'private',n:'Private sound healing',tag:'1:1 · in person',d:'A deeply personal session shaped around what you are carrying, with breathwork, bowls and guided rest.',dur:'60–75 min',img:'private.jpg'},
+ {k:'group',n:'Group sound bath',tag:'Community',d:'Lie back and let the sound wash over you, together. Regular gatherings and special Reset evenings.',dur:'90 min',img:'group.jpg'},
+ {k:'breath',n:'Breathwork journey',tag:'Breath',d:'Guided breathing to release stress and calm the nervous system, closing with a soft bowl meditation.',dur:'60 min',img:'reaction.jpg'},
+ {k:'zoom',n:'Zoom LIVE sessions',tag:'Online',d:'Sound and breath from the comfort of home. Join from anywhere, with headphones and a cosy blanket.',dur:'45–60 min',img:'zoom.jpg'},
+ {k:'work',n:'Workshops & events',tag:'Delhi & beyond',d:'Immersive workshops and Soul Reset events for communities, studios and retreats.',dur:'Half day',img:'workshop.jpg'},
+ {k:'corp',n:'Corporate wellness',tag:'Teams',d:'Stress relief for busy teams: a calming sound bath and simple breath tools people can use at their desks.',dur:'Custom',img:'corporate.jpg'}];
+$('#grid').innerHTML=SES.map((s,i)=>`<article class="card rv ${['','d1','d2'][i%3]}"><div class="ph"><img src="media/${s.img}" alt="" loading="lazy"><span class="tag">${s.tag}</span></div><div class="bd"><h3>${s.n}</h3><p>${s.d}</p><div class="ft"><span>${s.dur}</span><a href="#book" data-ses="${s.k}">Book →</a></div></div></article>`).join('');
 $$('#grid [data-ses]').forEach(a=>a.onclick=()=>preSes(a.dataset.ses));
+
+
+/* ---------- REELS ---------- */
+const REELS=[
+ {k:'pause',t:'You deserve this pause',d:'A group sound bath, and what people felt after',},
+ {k:'rishi',t:'Sound as service',d:'A sound healing session at Ganga Prem Hospice, Rishikesh'},
+ {k:'ram',t:'Why "Ram Ram"?',d:'The yogic link between the chant and Manipura'},
+ {k:'slow',t:'Your sign to slow down',d:'An evening circle with bowls and breath'},
+ {k:'dirgha',t:'The three-part breath',d:'Dirgha Pranayama, step by step'},
+ {k:'panic',t:'When panic rises',d:'Four grounding techniques to try'}];
+const play='<div><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#2f2219"/></svg></div>';
+$('#rrow').innerHTML=REELS.map((r,i)=>`<div class="reel rv ${['','d1','d2'][i%3]}" data-k="${r.k}"><div class="ph"><video preload="none" playsinline poster="media/rp_${r.k}.jpg" src="media/reel_${r.k}.mp4"></video><div class="pl">${play}</div></div><h4>${r.t}</h4><p>${r.d}</p></div>`).join('');
+function playReel(el){const v=el.querySelector('video');$$('.reel').forEach(o=>{if(o!==el){o.querySelector('video').pause();o.classList.remove('playing')}});
+  if(v.paused){stopDrone();v.muted=false;v.play();el.classList.add('playing')}else{v.pause();el.classList.remove('playing')}
+  v.onended=()=>el.classList.remove('playing')}
+$$('.reel').forEach(el=>el.onclick=()=>playReel(el));
+document.addEventListener('click',e=>{const a=e.target.closest('[data-reel]');if(!a)return;e.preventDefault();const el=$(`.reel[data-k="${a.dataset.reel}"]`);
+  $('#reels').scrollIntoView({behavior:RM?'auto':'smooth'});el.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});setTimeout(()=>playReel(el),700)});
+/* moments strip */
+const M=['hansa1.jpg','stream.jpg','hansa5.jpg','private.jpg','hansa2.jpg','group.jpg','hansa4.jpg','portrait.jpg'];
+$('#mtrack').innerHTML=[...M,...M].map(f=>`<img src="media/${f}" alt="" loading="lazy">`).join('');
 
 /* ---------- YOUTUBE ---------- */
 $('#player').onclick=function(){if(this.querySelector('iframe'))return;stopDrone();
