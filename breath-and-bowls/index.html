@@ -183,12 +183,19 @@ body.sound #snd i b{animation:eq 1.1s ease-in-out infinite}
 .pat button small{font:400 12px var(--sans);letter-spacing:.2em;color:var(--gold)}
 .pat button:hover{color:var(--cream)}
 .pat button.on{color:var(--cream);font-style:italic;padding-left:14px}
-.orbBox{position:relative;aspect-ratio:1;width:100%;max-width:560px;margin:auto;display:grid;place-items:center}
+.orbBox{position:relative;aspect-ratio:1;width:100%;max-width:560px;margin:auto;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent;border-radius:50%}
+.orbBox:focus-visible{outline:1px solid var(--honey);outline-offset:-40px}
+.orbTxt{display:block}
+.orbBox:not(.run) .orbTxt b{animation:breatheTxt 4s ease-in-out infinite}
+@keyframes breatheTxt{0%,100%{opacity:.75;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+.orbTxt b{display:block}
+.orbBox.run #oSec{display:block;margin-top:10px;font:300 italic 34px var(--serif);letter-spacing:0;text-transform:none;color:var(--honey)}
+.hintDot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--honey);margin-right:10px;vertical-align:middle;animation:live 2s infinite}
 #orbC{position:absolute;inset:0;width:100%;height:100%}
 .orbTxt{position:relative;text-align:center;pointer-events:none}
 .orbTxt b{display:block;font:300 italic clamp(42px,5vw,70px) var(--serif);color:#fff;font-weight:300}
 .orbTxt span{font:400 12px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--honey)}
-.cycles{margin-top:18px;font-size:13px;letter-spacing:.08em;color:var(--mut2)}
+.cycles{margin-top:6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--honey)}
 @media(max-width:860px){.breathe .wrap{grid-template-columns:1fr}.orbBox{max-width:400px}}
 
 /* CHAKRA */
@@ -468,16 +475,15 @@ footer .credit{margin-top:26px;font-size:12px;opacity:.6;text-align:center;lette
   <div>
     <div class="sh"><b>iii.</b>One minute of calm</div>
     <h2 class="split" data-split>Breathe with<br><i>the bowl</i></h2>
-    <p>Follow the light. Breathe in as it grows, hold as it glows, breathe out as it softens. A soft bowl marks each change, so you can close your eyes.</p>
+    <p>Tap the circle and follow the light. Breathe in as it grows, hold as it glows, breathe out as it softens. A soft bowl marks each change, so you can close your eyes.</p>
     <div class="pat" id="pat">
       <button class="on" data-p="4,4,4,4">Box breath <small>4 · 4 · 4 · 4</small></button>
       <button data-p="4,7,8,0">Sleep breath <small>4 · 7 · 8</small></button>
       <button data-p="5,0,5,0">Balance breath <small>5 · 5</small></button>
     </div>
-    <button class="btn gl" id="bStart">Begin · one minute</button>
-    <div class="cycles" id="cyc">Ready when you are.</div>
+    <div class="cycles" id="cyc"><span class="hintDot"></span>Tap the circle to begin · one minute</div>
   </div>
-  <div class="orbBox"><canvas id="orbC"></canvas><div class="orbTxt"><b id="oWord">ready</b><span id="oSec">tap begin</span></div></div>
+  <button class="orbBox" id="orbBtn" aria-label="Tap to begin one minute of guided breathing"><canvas id="orbC"></canvas><span class="orbTxt"><b id="oWord">tap</b><span id="oSec">to begin</span></span></button>
 </div></section>
 
 <!-- CHAKRA -->
@@ -702,16 +708,17 @@ let pat=[4,4,4,4],run=false,t0=0,scale=.36,glow=0,parts=[];
 for(let i=0;i<90;i++)parts.push({a:Math.random()*7,r:.5+Math.random()*.7,s:.001+Math.random()*.003,z:Math.random()});
 $$('#pat button').forEach(b=>b.onclick=()=>{$$('#pat button').forEach(x=>x.classList.remove('on'));b.classList.add('on');pat=b.dataset.p.split(',').map(Number);if(run)stopB()});
 const PH=['breathe in','hold','breathe out','rest'];let lastPh=-1;
-function startB(){run=true;t0=performance.now();lastPh=-1;$('#bStart').textContent='Stop';if(soundOn)bowl(196,.6,7)}
-function stopB(){run=false;$('#bStart').textContent='Begin · one minute';$('#oWord').textContent='ready';$('#oSec').textContent='tap begin';$('#cyc').textContent='Ready when you are.'}
-$('#bStart').onclick=()=>run?stopB():startB();
+const cycIdle='<span class="hintDot"></span>Tap the circle to begin · one minute';
+function startB(){run=true;t0=performance.now();lastPh=-1;$('#orbBtn').classList.add('run');if(soundOn)bowl(196,.6,7)}
+function stopB(msg){run=false;$('#orbBtn').classList.remove('run');$('#oWord').textContent='tap';$('#oSec').textContent='to begin';$('#cyc').innerHTML=msg||cycIdle}
+$('#orbBtn').onclick=()=>run?stopB():startB();
 const ease=p=>.5-Math.cos(Math.PI*p)/2;
 function oloop(now){ox.clearRect(0,0,OW,OH);const cx=OW/2,cy=OH/2,R=Math.min(OW,OH)/2;let target=.36,ph=-1,left=0;
-  if(run){const el=(now-t0)/1000;if(el>60){stopB();$('#cyc').textContent='One minute of calm. Well done.';if(soundOn)bowl(164.8,.8,10)}else{
+  if(run){const el=(now-t0)/1000;if(el>60){stopB('One minute of calm. Well done · tap to go again');if(soundOn)bowl(164.8,.8,10)}else{
     const tot=pat.reduce((a,b)=>a+b,0);let x=el%tot,acc=0;for(let i=0;i<4;i++){if(pat[i]===0)continue;if(x<acc+pat[i]){ph=i;left=pat[i]-(x-acc);const p=(x-acc)/pat[i];
       target=i===0?.36+.5*ease(p):i===1?.86:i===2?.86-.5*ease(p):.36;break}acc+=pat[i]}
     if(ph!==lastPh){lastPh=ph;$('#oWord').textContent=PH[ph];if(soundOn)bowl(ph===0?220:ph===2?174.6:196,.3,4)}
-    $('#oSec').textContent=Math.ceil(left)+'';$('#cyc').textContent=`${Math.max(0,Math.ceil(60-el))} seconds left`}}
+    $('#oSec').textContent=Math.ceil(left)+'';$('#cyc').textContent=`${Math.max(0,Math.ceil(60-el))} seconds left · tap the circle to stop`}}
   scale+=(target-scale)*.05;glow+=((ph===1?1:.4)-glow)*.05;const r=R*scale;
   const g=ox.createRadialGradient(cx,cy,r*.05,cx,cy,r*1.6);g.addColorStop(0,`rgba(255,236,200,${.5*glow+.22})`);g.addColorStop(.45,'rgba(217,148,74,.16)');g.addColorStop(1,'rgba(217,148,74,0)');
   ox.fillStyle=g;ox.beginPath();ox.arc(cx,cy,r*1.6,0,7);ox.fill();
