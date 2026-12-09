@@ -26,6 +26,57 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" imagesrcset="assets/hero-poster-m.webp 720w, assets/hero-poster.webp 1280w" imagesizes="(max-width: 1020px) 100vw, 50vw" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Instrument+Sans:wght@400;500;600&display=swap">
+
+
+
+<style id="kwup">
+/* live Auckland line */
+.kwLive{display:flex;align-items:center;gap:10px;margin-top:22px;font:500 13.5px/1.35 var(--b,inherit);color:var(--mut);letter-spacing:.005em;min-height:1.35em}
+.kwLive i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--kow);box-shadow:0 0 0 0 rgba(var(--kow-rgb),.55);animation:kwPing 2.6s var(--ease) infinite}
+.kwLive b{color:var(--ink);font-weight:600}
+.kwLive .clk{font-variant-numeric:tabular-nums}
+@keyframes kwPing{0%{box-shadow:0 0 0 0 rgba(var(--kow-rgb),.55)}70%,100%{box-shadow:0 0 0 9px rgba(var(--kow-rgb),0)}}
+/* blossoms */
+#kwFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.hero{position:relative}
+#kwFoot{position:absolute;left:0;right:0;pointer-events:none;z-index:2}
+/* tape measure */
+.kwTape{position:absolute;left:0;right:0;bottom:-11px;height:10px;pointer-events:none;overflow:visible;opacity:0;transition:opacity .5s}
+.nav.kwT .kwTape{opacity:1}
+.kwTape b{position:absolute;left:0;top:0;height:10px;width:100%;transform-origin:0 50%;transform:scaleX(var(--sp,0));background:
+ repeating-linear-gradient(90deg,rgba(30,35,32,.55) 0 1px,transparent 1px 8px) 0 0/100% 4px no-repeat,
+ repeating-linear-gradient(90deg,rgba(30,35,32,.8) 0 1px,transparent 1px 40px) 0 0/100% 7px no-repeat,
+ var(--kow);box-shadow:0 2px 6px -2px rgba(0,0,0,.25);border-radius:0 2px 2px 0}
+.kwTape span{position:absolute;top:13px;left:calc(var(--sp,0)*100%);transform:translateX(-100%);font:600 10.5px/1 var(--b,inherit);letter-spacing:.04em;color:var(--ink);background:var(--card);border:1px solid var(--line2);padding:4px 7px;border-radius:5px;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 4px 12px -6px rgba(0,0,0,.3)}
+.kwTape span:after{content:"";position:absolute;right:-1px;top:-5px;width:1px;height:5px;background:var(--ink)}
+.nav .rp{opacity:0}
+/* pencil underline under h2 em */
+h2 em.kwP{background-image:var(--kwPen);background-repeat:no-repeat;background-position:0 96%;background-size:0% .32em;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-bottom:.06em;transition:background-size 1.1s var(--ease) .25s}
+h2 em.kwP.on{background-size:100% .32em}
+.night h2 em.kwP,.film h2 em.kwP,.gal h2 em.kwP,.pr h2 em.kwP,footer h2 em.kwP{--kwPen:var(--kwPenL)}
+/* dimension cursor on hero drawing */
+.kwDim{position:fixed;left:0;top:0;pointer-events:none;z-index:60;opacity:0;transition:opacity .25s;font:600 10.5px/1 var(--b,inherit);letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.kwDim.on{opacity:1}
+.kwDim .x{position:fixed;left:0;width:1px;background:repeating-linear-gradient(0deg,rgba(168,100,58,.7) 0 4px,transparent 4px 8px)}
+.kwDim .y{position:fixed;top:0;height:1px;background:repeating-linear-gradient(90deg,rgba(168,100,58,.7) 0 4px,transparent 4px 8px)}
+.kwDim .t{position:fixed;background:var(--ink);color:var(--paper);padding:5px 8px;border-radius:5px;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
+.kwDim .t i{font-style:normal;color:var(--kow)}
+/* price per m2 */
+.kwPm{display:block;margin-top:6px;font:500 12.5px/1.3 var(--b,inherit);color:var(--mut);letter-spacing:.01em;opacity:.0;transform:translateY(-3px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.pk article:hover .kwPm,.pk article:focus-within .kwPm,.pk article.kwSeen .kwPm{opacity:1;transform:none}
+.pk .mid .kwPm{color:rgba(var(--paper-rgb),.7)}
+.kwPm b{font-weight:600;color:inherit}
+/* sunset line in night section */
+.kwSun{margin-top:18px;font:500 14px/1.45 var(--b,inherit);color:var(--dmut);min-height:1.45em;max-width:34em}
+.kwSun b{color:var(--glow);font-weight:600}
+/* sawdust */
+#kwDust{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:70}
+/* footer word blossom hint */
+footer .word{position:relative;cursor:default}
+.kwShake{display:block;text-align:center;margin-top:6px;font:500 12px/1 var(--b,inherit);letter-spacing:.16em;text-transform:uppercase;color:rgba(var(--paper-rgb),.4);user-select:none}
+@media (max-width:1020px){.kwLive{order:8;margin-top:18px;font-size:13px;align-items:flex-start}.kwLive i{margin-top:4px}.kwTape span{font-size:10px}}
+@media (prefers-reduced-motion:reduce){.kwLive i{animation:none}h2 em.kwP{transition:none}.kwPm{transition:none}}
+</style>
 </head>
 <body>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","HomeAndConstructionBusiness"],"name":"Kowhai Studios","description":"Design-and-build backyard studios, home offices, sleepouts and minor dwellings up to 60 m² in Auckland, with consent guidance, foundations, services and interiors. Demo concept site for a fictional business.","founder":[{"@type":"Person","name":"Mere Rangi"},{"@type":"Person","name":"Tom Rangi"}],"address":{"@type":"PostalAddress","addressLocality":"Auckland","addressRegion":"Auckland","addressCountry":"NZ"},"areaServed":["Auckland","North Shore","West Auckland","South Auckland","East Auckland"],"priceRange":"NZD 39000–189000+","currenciesAccepted":"NZD","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:30","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"13:00"}],"makesOffer":[{"@type":"Offer","name":"The Nook, 10 m²","price":"39000","priceCurrency":"NZD"},{"@type":"Offer","name":"The Studio, 25 m²","price":"79000","priceCurrency":"NZD"},{"@type":"Offer","name":"Minor Dwelling, 50 m²","price":"189000","priceCurrency":"NZD"}],"sameAs":[]}</script>
@@ -512,6 +563,7 @@ footer{background:var(--nt);color:var(--paper);padding:var(--pad) 0 0;overflow:h
    <p class="lead rv" style="--dl:.2s">Home offices, teen retreats, guest sleepouts and minor dwellings up to 60&nbsp;m², designed around your section and built by one Auckland team: consent paperwork, foundations, plumbing, joinery and the last coat of oil.</p>
    <div class="row rv" style="--dl:.28s"><a class="btn hot" href="#place">Place your studio <i aria-hidden="true">→</i></a><a class="btn" href="#book">Book a free site visit</a></div>
    <div class="trust rv" style="--dl:.36s"><div><b class="num">$39k</b>Nook from, GST incl.</div><div><b>Fixed</b>quote after a site visit</div><div><b class="num">8–16 wks</b>design to handover</div></div>
+<p class="kwLive rv" id="kwLive" style="--dl:.42s" aria-live="polite"><i aria-hidden="true"></i><span id="kwLiveT">Kia ora from Tāmaki Makaurau</span></p>
   </div>
   <div class="hstage" id="hstage">
    <div class="drw" id="drw">
@@ -684,7 +736,8 @@ footer{background:var(--nt);color:var(--paper);padding:var(--pad) 0 0;overflow:h
    <h2 id="nightH" class="rv">Lights on at the bottom of the <em>garden.</em></h2>
    <p class="lead rv">Warm-white LEDs on a dimmer, insulated walls and roof, and double-glazed joinery: a winter evening out there feels like a room, not a shed.</p>
    <button class="lsw rv" id="lsw" type="button" aria-pressed="false"><span class="knob" aria-hidden="true"></span><span id="lswT">Turn the lights on</span></button>
-   <div class="nfacts rv"><div><b>R2.8</b>wall insulation</div><div><b>R4.0</b>in the roof</div><div><b>2-pane</b>glazing, min.</div></div>
+<p class="kwSun rv" id="kwSun" aria-live="polite"></p>
+<div class="nfacts rv"><div><b>R2.8</b>wall insulation</div><div><b>R4.0</b>in the roof</div><div><b>2-pane</b>glazing, min.</div></div>
    <p class="ncap">Stock photo (Pexels); the window glow and fireflies are drawn live by this page.</p>
   </div>
  </div>
@@ -1214,6 +1267,108 @@ function favDraw(){const x=fcv.getContext('2d');if(!x||!fav)return;favP+=.02;dra
 function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!favT){favT=setInterval(favDraw,120)}else if(!on&&favT){clearInterval(favT);favT=0}}
 window.__ksDrawHouse=drawHouse;window.__ksSound=TR;window.__ksAU=AU;window.__ksBK=BK;window.__ksCF=CF;window.__ksSetModel=setModel;window.__ksRender=()=>{dirty=true};
 requestAnimationFrame(tick);
+})();
+</script>
+
+
+
+<script id="kwup-js">
+(()=>{
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const pen=c=>`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9.5C40 7 80 11 120 8.4S200 6 240 8.8 290 7.6 297 6.8' fill='none' stroke='${c}' stroke-width='2.1' stroke-linecap='round' stroke-opacity='.85'/%3E%3Cpath d='M18 11.6C70 10 130 12 190 10.4S265 10 288 9.6' fill='none' stroke='${c}' stroke-width='1.1' stroke-linecap='round' stroke-opacity='.45'/%3E%3C/svg%3E")`;
+document.documentElement.style.setProperty('--kwPen',pen('%23a8643a'));
+document.documentElement.style.setProperty('--kwPenL',pen('%23ffc978'));
+
+/* 1. pencil underline on h2 em */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+$$('h2 em').forEach(em=>{em.classList.add('kwP');R?em.classList.add('on'):io.observe(em)});
+
+/* 2. tape measure scroll progress */
+const nav=$('#nav');
+if(nav){const t=document.createElement('div');t.className='kwTape';t.setAria='';t.setAttribute('aria-hidden','true');t.innerHTML='<b></b><span>0 mm</span>';nav.appendChild(t);
+ const lab=t.querySelector('span');let raf=0;
+ const up=()=>{raf=0;const h=document.documentElement.scrollHeight-innerHeight,p=h>0?Math.min(1,Math.max(0,scrollY/h)):0;t.style.setProperty('--sp',p.toFixed(4));
+  nav.classList.toggle('kwT',scrollY>40);
+  const mm=Math.round(p*42000/10)*10;lab.textContent=(mm>=1000?(mm/1000).toFixed(1)+' m':mm+' mm')+(p>.985?' · end of the garden':'');
+  lab.style.transform=p<.12?'translateX(-6%)':'translateX(-100%)'};
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(up)},{passive:true});up()}
+
+/* 3. live Auckland line + sunset */
+const tz='Pacific/Auckland',liveT=$('#kwLiveT'),sun=$('#kwSun');
+const hhmm=iso=>{const m=/T(\d\d):(\d\d)/.exec(iso||'');if(!m)return null;return {h:+m[1],m:+m[2]}};
+const fmt=o=>{if(!o)return'';let h=o.h%12||12;return h+':'+String(o.m).padStart(2,'0')+(o.h<12?' am':' pm')};
+const now=()=>{const p=new Intl.DateTimeFormat('en-NZ',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=k=>+p.find(x=>x.type===k).value;return {h:g('hour')%24,m:g('minute')}};
+const greet=h=>h>=5&&h<12?'Mōrena':h>=12&&h<18?'Kia ora':h>=18&&h<22?'Ahiahi pai':'Pō mārie';
+let W=null;
+const paint=()=>{const n=now(),mins=n.h*60+n.m;let parts=[`<b>${greet(n.h)}</b> from Tāmaki Makaurau`,`<span class="clk">${fmt(n)}</span>`];
+ if(W){parts.push(`${Math.round(W.t)}°C`);const ss=hhmm(W.ss),sr=hhmm(W.sr);
+  if(ss&&sr){const sm=ss.h*60+ss.m,rm=sr.h*60+sr.m;
+   if(mins<rm)parts.push(`sunrise ${fmt(sr)}`);
+   else if(mins<sm){const left=sm-mins;parts.push(`${left>=60?Math.floor(left/60)+'h '+(left%60)+'m':left+'m'} of garden light left`)}
+   else parts.push('studio lights on')}
+  if(sun&&ss){if(mins<(ss.h*60+ss.m)&&mins>=((hhmm(W.sr)||{h:0,m:0}).h*60)){const left=ss.h*60+ss.m-mins;sun.innerHTML=`Auckland sunset tonight <b>${fmt(ss)}</b>. The lights go on in ${left>=60?Math.floor(left/60)+' h '+(left%60)+' min':left+' min'}.`}
+   else sun.innerHTML=`It’s dark in Auckland now. Sun went down at <b>${fmt(ss)}</b>, so the studio lights would be on.`}}
+ if(liveT)liveT.innerHTML=parts.join(' · ')};
+paint();setInterval(paint,30000);
+fetch('https://api.open-meteo.com/v1/forecast?latitude=-36.85&longitude=174.76&current=temperature_2m,is_day&daily=sunrise,sunset&timezone=Pacific%2FAuckland&forecast_days=1').then(r=>r.json()).then(d=>{W={t:d.current.temperature_2m,ss:d.daily.sunset[0],sr:d.daily.sunrise[0]};paint()}).catch(()=>{});
+
+/* 4. kōwhai blossoms in hero + tap shower */
+const hero=$('.hero');let cv,cx,P=[],run=false,vis=true,last=0;
+const bloom=(x,y,burst)=>{const r=4+Math.random()*4.5;P.push({x,y,vx:(Math.random()-.5)*(burst?2.6:.5),vy:burst?-1.2-Math.random()*1.8:.25+Math.random()*.5,r,a:Math.random()*6.28,va:(Math.random()-.5)*.06,sw:Math.random()*6.28,l:1,hue:44+Math.random()*8})};
+const drawB=b=>{cx.save();cx.translate(b.x,b.y);cx.rotate(b.a);cx.globalAlpha=Math.min(1,b.l)*.92;
+ const g=cx.createLinearGradient(0,-b.r*1.4,0,b.r*1.4);g.addColorStop(0,`hsl(${b.hue},96%,66%)`);g.addColorStop(1,`hsl(${b.hue-8},92%,45%)`);
+ cx.fillStyle=g;cx.beginPath();cx.moveTo(0,-b.r*1.5);cx.bezierCurveTo(b.r*1.1,-b.r*.9,b.r*.9,b.r*1.1,0,b.r*1.5);cx.bezierCurveTo(-b.r*.5,b.r*.6,-b.r*.4,-b.r*.8,0,-b.r*1.5);cx.fill();
+ cx.strokeStyle='rgba(111,83,0,.35)';cx.lineWidth=.7;cx.beginPath();cx.moveTo(0,-b.r*1.3);cx.quadraticCurveTo(b.r*.35,0,0,b.r*1.3);cx.stroke();cx.restore()};
+if(hero&&!R){cv=document.createElement('canvas');cv.id='kwFx';cv.setAttribute('aria-hidden','true');hero.appendChild(cv);cx=cv.getContext('2d');
+ const size=()=>{const d=Math.min(2,devicePixelRatio||1);cv.width=hero.offsetWidth*d;cv.height=hero.offsetHeight*d;cx.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',size);
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!run){run=true;requestAnimationFrame(tick)}}).observe(hero);
+ const tick=t=>{if(!vis||document.hidden){run=false;return}
+  const W2=hero.offsetWidth,H2=hero.offsetHeight;cx.clearRect(0,0,W2,H2);
+  if(t-last>(innerWidth<700?1500:950)&&P.length<26){last=t;bloom(Math.random()*W2,-14,false)}
+  P=P.filter(b=>b.y<H2+20&&b.l>0);
+  for(const b of P){b.sw+=.025;b.vy=Math.min(b.vy+.012,1.05);b.vx*=.985;b.x+=b.vx+Math.sin(b.sw)*.45;b.y+=b.vy;b.a+=b.va+Math.sin(b.sw)*.01;if(b.y>H2-60)b.l-=.02;drawB(b)}
+  requestAnimationFrame(tick)};
+ run=true;requestAnimationFrame(tick);
+ const stage=$('#hstage');
+ if(stage)stage.addEventListener('pointerdown',e=>{const r=hero.getBoundingClientRect();for(let k=0;k<14;k++)bloom(e.clientX-r.left+(Math.random()-.5)*30,e.clientY-r.top+(Math.random()-.5)*20,true)});
+}
+
+/* 5. dimension cursor over the hero drawing (desktop) */
+const fr=$('#frame');
+if(fr&&fine){const d=document.createElement('div');d.className='kwDim';d.setAttribute('aria-hidden','true');d.innerHTML='<i class="x"></i><i class="y"></i><span class="t"></span>';document.body.appendChild(d);
+ const X=d.querySelector('.x'),Y=d.querySelector('.y'),T=d.querySelector('.t');
+ fr.addEventListener('pointermove',e=>{const r=fr.getBoundingClientRect();const mx=Math.round((e.clientX-r.left)/r.width*6000/10)*10,my=Math.round((1-(e.clientY-r.top)/r.height)*2700/10)*10;
+  X.style.cssText=`left:${e.clientX}px;top:${r.top}px;height:${r.height}px`;Y.style.cssText=`top:${e.clientY}px;left:${r.left}px;width:${r.width}px`;
+  T.innerHTML=`<i>${mx.toLocaleString('en-NZ').replace(',',' ')}</i> × <i>${my.toLocaleString('en-NZ').replace(',',' ')}</i> mm`;T.style.left=(e.clientX+14)+'px';T.style.top=(e.clientY+14)+'px';d.classList.add('on')});
+ fr.addEventListener('pointerleave',()=>d.classList.remove('on'));
+ fr.style.cursor='crosshair'}
+
+/* 6. price per square metre */
+$$('.pk article').forEach(a=>{const p=a.querySelector('.price'),sz=a.querySelector('.sz');if(!p||!sz||a.querySelector('.kwPm'))return;
+ const price=+(p.textContent.replace(/[^\d]/g,'')),m2=+(/(\d+)\s*m²/.exec(sz.textContent)||[])[1];if(!price||!m2)return;
+ const s2=document.createElement('span');s2.className='kwPm';s2.innerHTML=`≈ <b>$${Math.round(price/m2).toLocaleString('en-NZ')}</b> per m² · starting price`;p.after(s2)});
+if(!fine){const pio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('kwSeen');pio.unobserve(e.target)}}),{threshold:.6});$$('.pk article').forEach(a=>pio.observe(a))}
+
+/* 7. sawdust off the yellow buttons (desktop) */
+if(fine&&!R){const c=document.createElement('canvas');c.id='kwDust';c.setAttribute('aria-hidden','true');document.body.appendChild(c);const g=c.getContext('2d');let D=[],on=false;
+ const sz=()=>{const d=Math.min(2,devicePixelRatio||1);c.width=innerWidth*d;c.height=innerHeight*d;g.setTransform(d,0,0,d,0,0)};sz();addEventListener('resize',sz);
+ const step=()=>{g.clearRect(0,0,innerWidth,innerHeight);D=D.filter(p=>p.l>0);for(const p of D){p.vy+=.09;p.x+=p.vx;p.y+=p.vy;p.l-=.025;g.globalAlpha=Math.max(0,p.l);g.fillStyle=p.c;g.fillRect(p.x,p.y,p.s,p.s*.6)}if(D.length)requestAnimationFrame(step);else on=false};
+ $$('.btn.hot').forEach(b=>b.addEventListener('pointerenter',()=>{const r=b.getBoundingClientRect();for(let k=0;k<16;k++)D.push({x:r.left+Math.random()*r.width,y:r.bottom-2,vx:(Math.random()-.5)*1.6,vy:-Math.random()*1.4,l:1,s:1.5+Math.random()*2.2,c:Math.random()<.5?'#c9925c':'#e3b27a'});if(!on){on=true;requestAnimationFrame(step)}}))}
+
+/* 8. footer: shake the kōwhai */
+const word=$('footer .word'),foot=$('footer');
+if(word&&foot&&!R){const c=document.createElement('canvas');c.id='kwFoot';c.setAttribute('aria-hidden','true');foot.style.position='relative';foot.appendChild(c);const g=c.getContext('2d');let B=[],on=false;
+ const hint=document.createElement('span');hint.className='kwShake';hint.textContent=fine?'Hover the word to shake the kōwhai':'Tap the word to shake the kōwhai';word.after(hint);
+ const place=()=>{const fr2=foot.getBoundingClientRect(),wr=word.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);c.style.top=(wr.top-fr2.top-60)+'px';c.style.height=(wr.height+220)+'px';c.width=foot.offsetWidth*d;c.height=(wr.height+220)*d;g.setTransform(d,0,0,d,0,0)};
+ const drop=(x)=>{const wr=word.getBoundingClientRect(),fr2=foot.getBoundingClientRect();for(let k=0;k<3;k++)B.push({x:x-fr2.left+(Math.random()-.5)*60,y:60+wr.height*.25+Math.random()*wr.height*.4,vx:(Math.random()-.5)*.8,vy:Math.random()*.6,r:4+Math.random()*4,a:Math.random()*6.28,va:(Math.random()-.5)*.08,sw:Math.random()*6,l:1,hue:44+Math.random()*8});if(!on){on=true;requestAnimationFrame(st)}};
+ const st=()=>{const H=c.height/Math.min(2,devicePixelRatio||1);g.clearRect(0,0,c.width,c.height);B=B.filter(b=>b.l>0);const sv=cx;cx=g;for(const b of B){b.sw+=.03;b.vy=Math.min(b.vy+.03,1.6);b.x+=b.vx+Math.sin(b.sw)*.5;b.y+=b.vy;b.a+=b.va;if(b.y>H-40)b.l-=.04;drawB(b)}cx=sv;if(B.length)requestAnimationFrame(st);else on=false};
+ place();addEventListener('resize',place);addEventListener('scroll',()=>{},{passive:true});
+ let lx=0;word.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-lx)>40&&B.length<90){lx=e.clientX;place();drop(e.clientX)}});
+ word.addEventListener('pointerdown',e=>{place();const wr=word.getBoundingClientRect();for(let k=0;k<7;k++)drop(wr.left+Math.random()*wr.width)})}
+
+/* 9. hidden tab */
+const t0=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'The studio light is still on…':t0});
 })();
 </script>
 </body>
