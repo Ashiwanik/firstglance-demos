@@ -1,0 +1,93 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>FirstGlance reel · Tin Horse Bar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Josefin+Sans:wght@300;400;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#111;color:#fff;font:14px system-ui;display:flex;gap:16px;padding:10px;align-items:flex-start}canvas{height:calc(100vh - 20px);width:auto;background:#000}</style></head>
+<body><canvas id="cv" width="1080" height="1920"></canvas><div id="st">Loading media…</div>
+<script>
+const W=1080,H=1920,SER='Cormorant Garamond',SAN='Josefin Sans',HAND='Caveat',cv=document.getElementById('cv'),c=cv.getContext('2d'),st=document.getElementById('st');
+const GREEN='#0f2b23',GREEN2='#163a2f',CREAM='#f3ead8',BRASS='#c9a25a',BRASS2='#e7c98a',MUT='#b9c2b3';
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(src);i.src=src});
+const vid=src=>new Promise((res,rej)=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.oncanplaythrough=()=>res(v);v.onerror=()=>rej(src);v.src=src;v.load()});
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=t=>1-Math.pow(1-cl(t),3),ei=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},eb=t=>{t=cl(t);const s=1.70158;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+function cover(img,x,y,w,h,fx=.5,fy=.5,z=1){const iw0=img.videoWidth||img.width,ih0=img.videoHeight||img.height;const r=Math.max(w/iw0,h/ih0)*z,iw=iw0*r,ih=ih0*r;c.drawImage(img,x+(w-iw)*fx,y+(h-ih)*fy,iw,ih)}
+function rr(x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function font(sz,fam=SAN,w=400,it=false){c.font=`${it?'italic ':''}${w} ${sz}px "${fam}"`}
+const brassG=(x,w)=>{const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'#b88b3e');g.addColorStop(.5,BRASS2);g.addColorStop(1,'#b88b3e');return g};
+function bg(){const L=c.createLinearGradient(0,0,0,H);L.addColorStop(0,GREEN2);L.addColorStop(1,'#0a1f19');c.fillStyle=L;c.fillRect(0,0,W,H);
+ const g=c.createRadialGradient(W*.72,H*.22,0,W*.72,H*.22,900);g.addColorStop(0,'rgba(231,201,138,.15)');g.addColorStop(1,'rgba(231,201,138,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+function festoon(y0,n,sag,T,a=1){c.save();c.globalAlpha*=a;c.strokeStyle='rgba(20,20,14,.9)';c.lineWidth=3;c.beginPath();c.moveTo(-20,y0);c.quadraticCurveTo(W/2,y0+sag*2,W+20,y0);c.stroke();
+ for(let i=0;i<n;i++){const t=(i+.5)/n,x=-20+(W+40)*t,y=(1-t)*(1-t)*y0+2*(1-t)*t*(y0+sag*2)+t*t*y0;const on=.75+.25*Math.sin(T*3+i*1.7);
+  const g=c.createRadialGradient(x,y+20,0,x,y+20,70);g.addColorStop(0,`rgba(255,214,140,${.5*on})`);g.addColorStop(1,'rgba(255,214,140,0)');c.fillStyle=g;c.fillRect(x-75,y-50,150,150);
+  c.fillStyle='#2a2a1e';c.fillRect(x-7,y+2,14,9);c.fillStyle=`rgba(255,243,207,${.7+.3*on})`;c.beginPath();c.ellipse(x,y+24,12,16,0,0,7);c.fill()}c.restore()}
+function caps(s,x,y,sz,t,col=CREAM,align='left'){const k=eo(t);if(k<=0)return;c.save();c.globalAlpha*=k;font(sz,SAN,300);c.letterSpacing=Math.round(sz*.05)+'px';c.fillStyle=col;c.textAlign=align;c.fillText(s.toUpperCase(),x,y+(1-k)*30);c.restore()}
+function ital(s,x,y,sz,t,align='left'){const k=eo(t);if(k<=0)return;c.save();c.globalAlpha*=k;font(sz,SER,500,true);const w=c.measureText(s).width;c.fillStyle=brassG(align==='center'?x-w/2:x,w);c.textAlign=align;c.fillText(s,x,y+(1-k)*30);c.restore()}
+function eyebrow(s,x,y,t,align='left'){const k=eo(t);if(k<=0)return;c.save();c.globalAlpha*=k;font(26,SAN,700);c.letterSpacing='7px';c.fillStyle=BRASS;c.textAlign=align;c.fillText(s.toUpperCase(),x,y);c.restore()}
+function body(s,x,y,t,sz=36,col=MUT,align='left',mw=940){const k=eo(t);if(k<=0)return;c.save();c.globalAlpha*=k;font(sz,SAN,300);c.fillStyle=col;c.textAlign=align;const words=s.split(' ');let line='',yy=y;for(const w of words){const tt=line?line+' '+w:w;if(c.measureText(tt).width>mw&&line){c.fillText(line,x,yy);yy+=sz*1.4;line=w}else line=tt}c.fillText(line,x,yy);c.restore()}
+function hand(s,x,y,t,sz=60,rot=-.04,col=BRASS2){const k=eo(t);if(k<=0)return;c.save();c.globalAlpha*=k;c.translate(x,y);c.rotate(rot);font(sz,HAND,700);c.fillStyle=col;c.fillText(s,0,0);c.restore()}
+function shadowBox(x,y,w,h,r){c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=80;c.shadowOffsetY=40;c.fillStyle='#000';rr(x,y,w,h,r);c.fill();c.restore()}
+function framed(img,x,y,w,h,{sx=0,sy=0,sw,sh,r=26,z=1,fx=.5,fy=.5}={}){sw=sw||img.width;sh=sh||img.height;shadowBox(x,y,w,h,r);c.save();rr(x,y,w,h,r);c.clip();
+ const cw=sw/z,ch=sh/z;c.drawImage(img,sx+(sw-cw)*fx,sy+(sh-ch)*fy,cw,ch,x,y,w,h);c.restore();c.strokeStyle='rgba(201,162,90,.55)';c.lineWidth=2;rr(x+1,y+1,w-2,h-2,r);c.stroke()}
+function phone(img,x,y,w,cropH){const h=w*cropH/img.width;c.save();c.shadowColor='rgba(0,0,0,.65)';c.shadowBlur=80;c.shadowOffsetY=40;c.fillStyle='#111';rr(x-20,y-20,w+40,h+40,70);c.fill();c.restore();
+ c.strokeStyle='rgba(201,162,90,.6)';c.lineWidth=3;rr(x-20,y-20,w+40,h+40,70);c.stroke();c.save();rr(x,y,w,h,54);c.clip();c.drawImage(img,0,0,img.width,cropH,x,y,w,h);c.restore();c.fillStyle='#111';rr(x+w/2-75,y+12,150,34,17);c.fill()}
+function polaroid(img,x,y,w,rot,cap,t){const k=eb(t);if(t<=0)return;c.save();c.translate(x,y);c.rotate(rot*k);c.scale(k,k);c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=40;c.shadowOffsetY=20;c.fillStyle='#f7f1e3';c.fillRect(-w/2,-w/2-10,w,w*1.18);c.shadowColor='transparent';
+ c.save();c.beginPath();c.rect(-w/2+16,-w/2+6,w-32,w-32);c.clip();cover(img,-w/2+16,-w/2+6,w-32,w-32);c.restore();font(40,HAND,700);c.fillStyle='#3a3226';c.textAlign='center';c.fillText(cap,0,w/2+w*.1);c.restore()}
+let M={};
+const SC=[];let T0=0;const S=(d,fn)=>{SC.push({s:T0,d,fn});T0+=d};
+// 0 hook over film
+S(4.4,(t,T)=>{cover(M.film,0,0,W,H,.5,.5,1.05+.02*t);const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(10,31,25,.55)');g.addColorStop(.45,'rgba(10,31,25,.35)');g.addColorStop(1,'rgba(10,31,25,.9)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ festoon(130,9,40,T,eo(t/.6));eyebrow('For mobile & horsebox bars',W/2,560,(t-.2)/.5,'center');
+ caps('Your bar turns',W/2,700,92,(t-.4)/.5,CREAM,'center');caps('heads at every',W/2,810,92,(t-.6)/.5,CREAM,'center');ital('wedding.',W/2,960,150,(t-.8)/.5,'center');
+ const k=eo((t-2.2)/.5);if(k>0){c.save();c.globalAlpha=k;font(64,SAN,300);c.fillStyle=CREAM;c.textAlign='center';c.fillText('Does your website?',W/2,1180+(1-k)*24);c.fillStyle=brassG(W/2-260,520);c.fillRect(W/2-240*k,1215,480*k,3);c.restore()}});
+// 1 meet the site
+S(4.6,(t,T)=>{bg();festoon(-20,8,60,T,.9);eyebrow('Concept site',90,250,t/.4);caps('The bar arrives',90,370,82,(t-.1)/.5);ital('by horsebox.',90,500,130,(t-.25)/.5);
+ const k=eo((t-.3)/.7);c.save();c.globalAlpha=k;phone(M.phone,W/2-210,700+(1-k)*200,420,M.phone.width*1.95);c.restore();
+ polaroid(M.toast,230,1250,340,-.1,'the toast',(t-.9)*1.6);polaroid(M.dance,850,1100,330,.09,'last dance',(t-1.2)*1.6);
+ body('Tin Horse Bar Co. · a design for horsebox bars',W/2,1820,(t-1.6)/.4,28,'rgba(243,234,216,.55)','center')});
+// 2 mixer
+S(4.6,(t,T)=>{bg();eyebrow('01 · Mix your signature',90,220,t/.4);caps('Guests design',90,340,80,(t-.1)/.5);ital('their cocktail.',90,470,124,(t-.25)/.5);
+ body('Pick the glass, spirit and garnish. It pours in 3D and lands on their bar menu.',90,580,(t-.45)/.5,36);
+ const k=eo((t-.4)/.6);c.save();c.globalAlpha=k;framed(M.mix,60,780+(1-k)*120,960,620,{sx:200,sy:120,sw:1675,sh:1080,z:1+.03*t});c.restore();
+ // chip highlight cycling over the chips column (right side of frame)
+ const rows=[.255,.43,.675,.905];const ci=Math.floor(cl((t-1.1)/.6,0,3.99));if(t>1.1&&k>.99){const fy=rows[ci];const p=(t-1.1)%.6/.6;c.save();c.strokeStyle=`rgba(231,201,138,${1-p*.5})`;c.lineWidth=5;rr(60+960*.47,780+620*fy-30,960*.52,60,14);c.stroke();c.restore()}
+ hand('it actually pours 🍹',520,1560,(t-1.4)/.5,64)});
+// 3 calculator (drawn live)
+S(4.6,(t,T)=>{c.fillStyle=CREAM;c.fillRect(0,0,W,H);eyebrow('02 · Drinks calculator',90,220,t/.4);caps('How much bar',90,340,80,(t-.1)/.5,GREEN);
+ {const k=eo((t-.25)/.5);if(k>0){c.save();c.globalAlpha=k;font(124,SER,500,true);c.fillStyle='#8a6a2c';c.fillText('do you need?',90,470+(1-k)*30);c.restore()}}
+ body('Couples slide their numbers and see serves, bartenders and the right package.',90,580,(t-.45)/.5,36,'#4d5a50');
+ const p=ei(cl((t-.8)/2.4));const guests=Math.round(40+80*p),serves=Math.round(guests*5.5),bt=guests>90?2:1;
+ const gx=90,gy=760,gw=900;const full=serves/100;for(let i=0;i<10;i++){const x=gx+i*92,lvl=cl(full-i);c.fillStyle='rgba(15,43,35,.08)';c.beginPath();c.moveTo(x,gy);c.lineTo(x+70,gy);c.lineTo(x+62,gy+260);c.lineTo(x+8,gy+260);c.closePath();c.fill();
+  if(lvl>0){const hh=260*lvl;const g=c.createLinearGradient(0,gy+260-hh,0,gy+260);g.addColorStop(0,'#e7c98a');g.addColorStop(1,'#a8772d');c.fillStyle=g;c.beginPath();c.moveTo(x+8-8*(hh/260)+0,gy+260-hh);c.lineTo(x+62+8*(hh/260),gy+260-hh);c.lineTo(x+62,gy+260);c.lineTo(x+8,gy+260);c.closePath();c.fill()}}
+ font(24,SAN,600);c.fillStyle='rgba(15,43,35,.5)';c.letterSpacing='4px';c.fillText('EACH GLASS IS 100 SERVES',gx,gy+310);c.letterSpacing='0px';
+ // slider
+ const sy=1160;c.fillStyle='rgba(15,43,35,.18)';c.fillRect(gx,sy,gw,4);c.fillStyle=BRASS;c.fillRect(gx,sy,gw*(guests-20)/180,4);c.save();c.translate(gx+gw*(guests-20)/180,sy+2);c.rotate(Math.PI/4);c.fillStyle='#8a6a2c';c.fillRect(-16,-16,32,32);c.restore();
+ font(26,SAN,600);c.fillStyle='rgba(15,43,35,.6)';c.letterSpacing='5px';c.fillText('GUESTS',gx,sy-40);c.letterSpacing='0px';font(80,SAN,300);c.fillStyle=GREEN;c.textAlign='right';c.fillText(String(guests),gx+gw,sy-30);c.textAlign='left';
+ const stats=[[String(serves),'SERVES POURED'],[String(bt),'BARTENDERS'],[guests>90?'Full Pour':'The Tipple','BEST-FIT PACKAGE']];
+ stats.forEach(([v,l],i)=>{const x=gx+i*320;i===2?(font(70,SER,500,true),c.fillStyle='#8a6a2c'):(font(96,SAN,300),c.fillStyle=GREEN);c.fillText(v,x,1370);font(22,SAN,600);c.fillStyle='rgba(15,43,35,.55)';c.letterSpacing='4px';c.fillText(l,x,1415);c.letterSpacing='0px'});
+ hand(guests>=120?'120 guests? sorted.':'',560,1640,(t-3.1)/.4,64,-.04,'#8a6a2c')});
+// 4 horsebox
+S(4.4,(t,T)=>{c.fillStyle='#0a1f19';c.fillRect(0,0,W,H);cover(M.box,0,560,W,1000,.5,.55,1.02+.08*t);
+ const g=c.createLinearGradient(0,560,0,1560);g.addColorStop(0,'rgba(10,31,25,1)');g.addColorStop(.15,'rgba(10,31,25,0)');g.addColorStop(.85,'rgba(10,31,25,0)');g.addColorStop(1,'rgba(10,31,25,1)');c.fillStyle=g;c.fillRect(0,560,W,1000);
+ festoon(640,10,30,T,eo((t-.6)/.6));
+ eyebrow('03 · The horsebox, in 3D',90,220,t/.4);caps('It arrives.',90,360,96,(t-.1)/.5);ital('It opens.',90,500,140,(t-.3)/.5);
+ hand('scroll and the hatch lifts ✨',150,1720,(t-1.4)/.5,62)});
+// 5 quote
+S(3.8,(t,T)=>{bg();eyebrow('04 · Fixed quote in 4 steps',90,220,t/.4);caps('No more',90,340,84,(t-.1)/.5);ital('“how much?” DMs.',90,480,118,(t-.25)/.5);
+ const k=eo((t-.3)/.6);c.save();c.globalAlpha=k;framed(M.book,60,640+(1-k)*120,960,720,{sx:840,sy:280,sw:1080,sh:810});c.restore();
+ const steps=['Event','Venue','Guests','Details'];steps.forEach((s,i)=>{const on=t>1+i*.45;const x=90+i*240,y=1500;c.fillStyle=on?BRASS:'rgba(243,234,216,.15)';c.beginPath();c.arc(x+30,y,30,0,7);c.fill();font(30,SAN,700);c.fillStyle=on?GREEN:'rgba(243,234,216,.5)';c.textAlign='center';c.fillText(on?'✓':String(i+1),x+30,y+11);font(28,SAN,400);c.fillStyle=on?CREAM:'rgba(243,234,216,.45)';c.fillText(s,x+30,y+80);c.textAlign='left'});
+ hand('enquiries that close',300,1760,(t-2.6)/.4,62)});
+// 6 CTA
+S(2.6,(t,T)=>{bg();festoon(150,11,40,T);
+ eyebrow('Your bar, online',W/2,640,t/.4,'center');caps('Want one made',W/2,770,92,(t-.15)/.5,CREAM,'center');ital('for your bar?',W/2,920,140,(t-.3)/.5,'center');
+ body('Comment “BAR” and I’ll design a free homepage concept with your own trailer and drinks 🍸',W/2,1050,(t-.5)/.4,40,'rgba(243,234,216,.85)','center',860);
+ const bk=eb(cl((t-.8)*2.2));if(t>.8){c.save();c.translate(W/2,1290);const s=bk*(1+.025*Math.sin(t*7));c.scale(s,s);c.fillStyle=brassG(-310,620);rr(-310,-66,620,132,66);c.fill();font(46,SAN,700);c.letterSpacing='6px';c.fillStyle=GREEN;c.textAlign='center';c.fillText('COMMENT BAR',0,16);c.restore()}
+ body('Agreement first · nothing to pay upfront',W/2,1440,(t-1.1)/.4,30,'rgba(243,234,216,.7)','center');
+ body('Concept design for a fictional bar company · Photos and films: Pexels',W/2,1830,(t-1.3)/.4,24,'rgba(243,234,216,.45)','center')});
+const TOTAL=T0;
+function wipe(T){SC.forEach((s,i)=>{if(i===0)return;const b=s.s,p=(T-(b-.3))/.6;if(p<=0||p>=1)return;let x0,x1;if(p<.5){x0=-40;x1=ei(p*2)*(W+80)-40}else{x0=ei((p-.5)*2)*(W+80)-40;x1=W+40}
+ c.save();c.beginPath();c.rect(x0,0,x1-x0,H);c.clip();c.fillStyle=GREEN;c.fillRect(0,0,W,H);c.restore();const edge=p<.5?x1:x0;c.fillStyle=brassG(edge-8,16);c.fillRect(edge-5,0,10,H)})}
+function frame(T){let i=SC.findIndex(s=>T<s.s+s.d);if(i<0)i=SC.length-1;const S_=SC[i];c.save();c.globalAlpha=1;c.letterSpacing='0px';S_.fn(T-S_.s,T);c.restore();c.save();wipe(T);c.restore()}
+window.seek=T=>{frame(T)};
+(async()=>{await Promise.all([`italic 500 40px "${SER}"`,`300 40px "${SAN}"`,`400 40px "${SAN}"`,`600 40px "${SAN}"`,`700 40px "${SAN}"`,`700 40px "${HAND}"`].map(f=>document.fonts.load(f)));
+ const A='../tin-horse-bar/assets/',P='media/bar/';
+ const [film,box,toast,dance,phoneI,mix,book]=await Promise.all([vid(A+'film-hd.mp4'),load(A+'box-still.webp'),load(A+'g-toast.webp'),load(A+'g-dance.webp'),load(P+'phone.jpg'),load(P+'mix.jpg'),load(P+'book.jpg')]);
+ M={film,box,toast,dance,phone:phoneI,mix,book};st.textContent='Ready · '+TOTAL.toFixed(1)+'s';window.READY=true;frame(2.8)})().catch(e=>{st.textContent='ERR '+e;window.ERR=String(e)});
+</script></body></html>
