@@ -29,11 +29,15 @@ a{color:inherit}
 /* ---------- INVITATION COVER ---------- */
 #cover{position:fixed;inset:0;z-index:100;display:grid;place-items:center;perspective:1800px}
 #cover .door{position:absolute;top:0;bottom:0;width:50%;background:
-  radial-gradient(circle at 50% 50%,rgba(255,200,61,.16) 0 2px,transparent 3px) 0 0/26px 26px,
+  url(mandala.svg) no-repeat,
+  radial-gradient(circle at 50% 50%,rgba(255,200,61,.14) 0 1.5px,transparent 2.5px) 0 0/26px 26px,
   linear-gradient(160deg,var(--rani) 0%,var(--rani-deep) 100%);
   transition:transform 1.6s cubic-bezier(.7,0,.2,1);box-shadow:inset 0 0 0 14px var(--rani-deep),inset 0 0 0 16px var(--gold-soft),inset 0 0 0 24px var(--rani-deep),inset 0 0 0 25px rgba(227,194,122,.6)}
-#cover .left{left:0;transform-origin:left center}
-#cover .right{right:0;transform-origin:right center}
+#cover .left{left:0;transform-origin:left center;background-size:min(118vmin,1100px) auto,auto,auto;background-position:right calc(min(118vmin,1100px) / -2) center,0 0,0 0}
+#cover .door::after{content:"";position:absolute;top:0;bottom:0;width:9px;background:linear-gradient(90deg,#C9962E,#FFE39A 45%,#B8893B);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 11%,transparent 16%,transparent 60%,#000 66%);mask-image:linear-gradient(180deg,#000 0,#000 11%,transparent 16%,transparent 60%,#000 66%)}
+#cover .left::after{right:0}
+#cover .right::after{left:0}
+#cover .right{right:0;transform-origin:right center;background-size:min(118vmin,1100px) auto,auto,auto;background-position:left calc(min(118vmin,1100px) / -2) center,0 0,0 0}
 #cover.open .left{transform:rotateY(-105deg)}
 #cover.open .right{transform:rotateY(105deg)}
 #cover .card{position:relative;z-index:2;text-align:center;color:var(--paper);padding:24px;transition:opacity .6s ease}
@@ -42,12 +46,22 @@ a{color:inherit}
 #cover h1{font-size:clamp(52px,10vw,112px);color:var(--paper);text-shadow:0 2px 0 var(--rani-deep)}
 #cover h1 span{display:block;font-size:.42em;color:var(--gold-soft);margin:6px 0}
 #cover .sub{font-size:clamp(17px,2.2vw,21px);margin-top:14px;opacity:.9}
-.seal{margin:34px auto 0;width:118px;height:118px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;
-  background:radial-gradient(circle at 35% 30%,#FFE08A 0%,var(--marigold) 45%,#C97A00 100%);
-  box-shadow:0 0 0 6px rgba(255,200,61,.25),0 14px 30px rgba(0,0,0,.35);color:var(--rani-deep);font-family:'Rozha One',serif;font-size:34px;letter-spacing:.02em;transition:transform .3s}
-.seal:hover{transform:scale(1.05)}
-.seal small{display:block;font-family:Mukta,sans-serif;font-size:11px;font-weight:600;margin-top:-6px}
-#cover .hint{margin-top:16px;font-size:16px;color:var(--gold-soft)}
+.seal{position:relative;margin:38px auto 0;width:132px;height:132px;border:0;background:none;cursor:pointer;display:block;animation:breathe 3.2s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(60,0,20,.45))}
+.seal .mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Rozha One',serif;font-size:34px;color:var(--rani-deep);text-shadow:0 1px 0 rgba(255,231,163,.8),0 -1px 0 rgba(120,60,0,.35)}
+.seal .mono i{font-style:normal;font-size:.55em;margin:0 3px;position:relative;top:-2px;color:#8A3B12}
+.seal .shine{position:absolute;inset:14%;border-radius:50%;overflow:hidden;pointer-events:none}
+.seal .shine::before{content:"";position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:shine 4.5s ease-in-out infinite 1s}
+.seal::before,.seal::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px solid rgba(255,200,61,.7);animation:ripple 2.8s ease-out infinite;pointer-events:none}
+.seal::after{animation-delay:1.4s}
+.seal:hover{animation-play-state:paused;transform:scale(1.06)}
+.seal:focus{outline:none}
+.seal:focus-visible{outline:2px solid var(--haldi);outline-offset:8px;border-radius:50%}
+@keyframes ripple{0%{transform:scale(.95);opacity:.9}100%{transform:scale(1.75);opacity:0}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+#cover.open .seal{transform:scale(1.4);opacity:0;transition:transform .7s ease,opacity .6s ease}
+#cover .flourish{display:block;width:180px;height:18px;margin:18px auto 0;color:var(--gold-soft)}
 #cover.gone{display:none}
 
 /* ---------- TORAN ---------- */
@@ -149,7 +163,7 @@ footer p{font-size:20px;margin-top:10px;color:var(--gold-soft)}
   section{padding:72px 18px 60px}
   .music .lbl{display:none}.music{padding:6px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal{display:none}.seal::before,.seal::after{display:none}}
 </style>
 </head>
 <body class="sealed">
@@ -166,8 +180,15 @@ footer p{font-size:20px;margin-top:10px;color:var(--gold-soft)}
     <div class="pre">Together, always</div>
     <h1 class="display">Ritu<span>&amp;</span>Neelambuj</h1>
     <p class="sub">are getting married on Saturday, 12 December 2026</p>
-    <button class="seal" id="openBtn" aria-label="Open the invitation">R&nbsp;N</button>
-    <p class="hint">Tap the seal to open the invitation</p>
+    <svg class="flourish" viewBox="0 0 180 18" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2 9 H70 M110 9 H178"/><path d="M90 2 C 84 2, 82 9, 90 16 C 98 9, 96 2, 90 2 z"/><circle cx="76" cy="9" r="1.8"/><circle cx="104" cy="9" r="1.8"/></svg>
+    <button class="seal" id="openBtn" aria-label="Open the invitation">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="wax" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFE7A3"/><stop offset=".45" stop-color="#F2A20C"/><stop offset="1" stop-color="#A86400"/></radialGradient></defs>
+        <path d="M94.00,50.00 Q101.47,57.40 92.22,62.40 Q97.30,71.60 87.02,73.79 Q89.30,84.05 78.81,83.25 Q78.11,93.75 68.28,90.02 Q64.65,99.89 56.26,93.55 Q50.00,102.00 43.74,93.55 Q35.35,99.89 31.72,90.02 Q21.89,93.75 21.19,83.25 Q10.70,84.05 12.98,73.79 Q2.70,71.60 7.78,62.40 Q-1.47,57.40 6.00,50.00 Q-1.47,42.60 7.78,37.60 Q2.70,28.40 12.98,26.21 Q10.70,15.95 21.19,16.75 Q21.89,6.25 31.72,9.98 Q35.35,0.11 43.74,6.45 Q50.00,-2.00 56.26,6.45 Q64.65,0.11 68.28,9.98 Q78.11,6.25 78.81,16.75 Q89.30,15.95 87.02,26.21 Q97.30,28.40 92.22,37.60 Q101.47,42.60 94.00,50.00Z" fill="url(#wax)"/>
+        <circle cx="50" cy="50" r="35" fill="none" stroke="#7E0B39" stroke-opacity=".55" stroke-width="1"/>
+        <circle cx="50" cy="50" r="31.5" fill="none" stroke="#7E0B39" stroke-opacity=".4" stroke-width=".6" stroke-dasharray="1.2 2"/>
+      </svg>
+      <span class="mono">R<i>&amp;</i>N</span><span class="shine"></span>
+    </button>
   </div>
 </div>
 
@@ -351,7 +372,6 @@ function openInvite() {
 }
 $('#openBtn').onclick = openInvite;
 $('#cover').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openInvite(); });
-$('#openBtn').focus();
 </script>
 </body>
 </html>
