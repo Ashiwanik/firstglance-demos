@@ -26,6 +26,52 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" imagesrcset="assets/hero-poster-m.webp 640w, assets/hero-poster.webp 1200w" imagesizes="(max-width: 1020px) 100vw, 56vw" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap">
+<style id="etup">
+/* ---- Ember Tide upgrade pass ---- */
+.hero{--px:30%;--py:40%;--mix:0}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.9;
+ background:radial-gradient(600px 460px at var(--px) var(--py),color-mix(in srgb,var(--ember) calc((1 - var(--mix))*100%),var(--glacier)) 0%,transparent 70%);
+ mix-blend-mode:screen;filter:blur(10px);opacity:.16;transition:opacity .6s}
+.hero>.wrap{position:relative;z-index:1}
+.etHeat{position:relative;color:var(--ember-l);background:linear-gradient(90deg,var(--ember-l),var(--glow),var(--ember),var(--ember-l));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:etFlame 5s ease-in-out infinite;text-shadow:none;filter:drop-shadow(0 0 18px rgba(239,106,46,.35))}
+@keyframes etFlame{0%,100%{background-position:0% 50%;filter:drop-shadow(0 0 14px rgba(239,106,46,.3))}40%{filter:drop-shadow(0 0 26px rgba(255,125,66,.55))}50%{background-position:100% 50%}70%{filter:drop-shadow(0 0 16px rgba(239,106,46,.35))}}
+#h1 em.c{background:linear-gradient(100deg,var(--glacier) 0%,var(--glacier) 40%,#fff 50%,var(--glacier) 60%,var(--glacier) 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:etFrost 6s ease-in-out infinite}
+@keyframes etFrost{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+.etLive{display:flex;align-items:center;gap:10px;margin-top:22px;font:500 13px/1.4 var(--d);color:var(--smut);letter-spacing:.01em;opacity:0;transform:translateY(6px);transition:opacity .8s,transform .8s}
+.etLive.on{opacity:1;transform:none}
+.etLive i{width:8px;height:8px;border-radius:50%;background:var(--glacier);box-shadow:0 0 0 0 rgba(140,198,220,.6);animation:etPing 2.2s infinite;flex:none}
+.etLive b{color:var(--steam);font-weight:600}.etLive .h{color:var(--ember-l)}.etLive .c{color:var(--glacier-l)}
+@keyframes etPing{70%{box-shadow:0 0 0 9px rgba(140,198,220,0)}100%{box-shadow:0 0 0 0 rgba(140,198,220,0)}}
+#etFx{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.frame{cursor:pointer}
+.etLadle{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;font:600 11px var(--d);letter-spacing:.18em;text-transform:uppercase;color:var(--steam);background:rgba(19,17,15,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12);pointer-events:none;transition:opacity .6s}
+.frame.ladled .etLadle{opacity:0}
+.hv img,.hv video{filter:url(#etShimmer)}
+@media (prefers-reduced-motion:reduce){.hv img,.hv video{filter:none}}
+/* scroll thermometer */
+#etTherm{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:60;width:28px;height:min(46vh,380px);pointer-events:none;opacity:0;transition:opacity .6s}
+#etTherm.on{opacity:1}
+#etTherm .tube{position:absolute;left:10px;top:0;bottom:22px;width:8px;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);overflow:hidden;backdrop-filter:blur(4px)}
+#etTherm .fill{position:absolute;left:0;right:0;bottom:0;height:0;border-radius:8px;background:linear-gradient(0deg,var(--glacier) 0%,var(--glow) 60%,var(--ember) 100%);background-size:100% 380px;background-position:bottom}
+#etTherm .bulb{position:absolute;left:4px;bottom:0;width:20px;height:20px;border-radius:50%;background:var(--glacier);box-shadow:0 0 16px rgba(140,198,220,.5);border:1px solid rgba(255,255,255,.25);transition:background .4s,box-shadow .4s}
+#etTherm .rd{position:absolute;right:30px;font:600 11px var(--d);color:var(--steam);background:rgba(19,17,15,.7);padding:3px 8px;border-radius:999px;white-space:nowrap;transform:translateY(50%);transition:color .4s;backdrop-filter:blur(6px)}
+.lt ~ #etTherm .rd{color:var(--ink)}
+@media (max-width:760px){#etTherm{display:none}}
+/* footer fire */
+footer{isolation:isolate}
+#etFire{position:absolute;left:0;right:0;top:0;height:100%;z-index:-1;pointer-events:none}
+.fcta{position:relative;cursor:pointer}
+.etStoke{display:inline-block;margin-left:14px;font:600 11px var(--d);letter-spacing:.16em;text-transform:uppercase;color:var(--ember-l);opacity:.75;vertical-align:middle;animation:pulseSt 2.6s ease-in-out infinite}
+@keyframes pulseSt{0%,100%{opacity:.4}50%{opacity:.95}}
+/* price cards: pointer glow + tilt */
+.pk article{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.1,1),box-shadow .5s;position:relative}
+.pk article:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(320px circle at var(--gx,50%) var(--gy,0%),rgba(239,106,46,.16),transparent 60%);opacity:0;transition:opacity .4s}
+.pk article:hover:after{opacity:1}
+/* ember cursor trail */
+#etTrail{position:fixed;inset:0;pointer-events:none;z-index:9998;width:100vw;height:100vh}
+@media (hover:none),(pointer:coarse){#etTrail{display:none}}
+@media (prefers-reduced-motion:reduce){#etTrail,#etFx,#etFire{display:none}.etHeat,#h1 em.c{animation:none}}
+</style>
 </head>
 <body>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness"],"name":"Ember Tide Saunas","description":"Mobile wood-fired sauna and cold-plunge rentals in Metro Vancouver: weekend rentals, multi-day bundles, events, corporate wellness days and guided contrast sessions. Demo concept site for a fictional business.","founder":[{"@type":"Person","name":"Freya Lindqvist"},{"@type":"Person","name":"Jordan Chen"}],"address":{"@type":"PostalAddress","addressLocality":"Vancouver","addressRegion":"BC","addressCountry":"CA"},"areaServed":["Vancouver","Burnaby","North Vancouver","West Vancouver","Richmond","Delta","New Westminster","Coquitlam","Port Moody","Surrey","Langley","White Rock","Squamish (by request)","Whistler (by request)"],"priceRange":"CAD 295–1200+","currenciesAccepted":"CAD","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"20:00"}],"makesOffer":[{"@type":"Offer","name":"Weekend Barrel","price":"495","priceCurrency":"CAD"},{"@type":"Offer","name":"Weekend Barrel + Plunge","price":"695","priceCurrency":"CAD"},{"@type":"Offer","name":"Panorama Event Day","price":"1200","priceCurrency":"CAD"}]}</script>
@@ -582,11 +628,12 @@ img.lz{opacity:0}img{transition:opacity .8s var(--soft)}
 <section class="hero" id="top" aria-labelledby="h1"><div class="wrap">
  <div class="txt">
   <p class="eyebrow rv">Mobile wood-fired saunas · Metro Vancouver</p>
-  <h1 id="h1" class="rv"><span class="line-r"><span>Wood-fired heat,</span></span><span class="line-r"><span style="--dl:.12s">wherever the <em class="c">cold</em> is.</span></span></h1>
+  <h1 id="h1" class="rv"><span class="line-r"><span>Wood-fired <span class="etHeat">heat</span>,</span></span><span class="line-r"><span style="--dl:.12s">wherever the <em class="c">cold</em> is.</span></span></h1>
   <p class="lead rv" style="--dl:.25s">We tow a cedar sauna and a cold-plunge tub to your backyard, cottage, beach or event, light the stove, and leave you to it. Then we come back for everything, ash included.</p>
   <p class="hsnd" id="hsnd"><span id="hsndT">Sound on · slow, warm ambient</span></p>
   <div class="row rv" style="--dl:.35s"><a class="btn hot" href="#plan">Plan your rental <i aria-hidden="true">→</i></a><a class="btn" href="#hotcold">Feel hot / cold</a></div>
   <div class="trust rv" style="--dl:.45s"><span><b class="num">$495</b>A weekend, delivered</span><span><b class="num">85 °C</b>In about an hour</span><span><b>Included</b>Wood, towels, setup</span></div>
+  <p class="etLive" id="etLive" aria-live="polite"><i></i><span id="etLiveT">Checking tonight in Vancouver…</span></p>
  </div>
  <div class="hstage rv" id="hstage" style="--dl:.1s">
   <div class="frame" id="frame">
@@ -1358,6 +1405,97 @@ window.__etDrawIcon=drawIcon;window.__etSound=TR;window.__etAU=AU;
 paintZones();syncAdds();renderCal();quote();renderStep();sndUI();tryAutoplay();
 if(TR.on){const pre=()=>{['scroll','pointermove','touchstart'].forEach(k=>removeEventListener(k,pre));if(TR.on)trFetch()};['scroll','pointermove','touchstart'].forEach(k=>addEventListener(k,pre,{passive:true}))}
 requestAnimationFrame(tick);
+})();
+</script>
+<script id="etup-js">
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const DPR=Math.min(devicePixelRatio||1,2);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+
+/* heat-shimmer filter (subtle, animated) */
+const svgNS='http://www.w3.org/2000/svg';
+if(!$('#etShimmerSvg')){const sv=document.createElementNS(svgNS,'svg');sv.id='etShimmerSvg';sv.setAttribute('width','0');sv.setAttribute('height','0');sv.style.position='absolute';
+ sv.innerHTML='<filter id="etShimmer" x="0" y="0" width="100%" height="100%"><feTurbulence id="etTurb" type="fractalNoise" baseFrequency="0.008 0.03" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>';
+ document.body.appendChild(sv)}
+const turb=$('#etTurb');let tt=0;
+
+/* hero: hot/cold pointer light */
+const hero=$('#top');
+if(hero&&FINE){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+ hero.style.setProperty('--px',(x*100).toFixed(1)+'%');hero.style.setProperty('--py',(y*100).toFixed(1)+'%');hero.style.setProperty('--mix',clamp((x-.35)/.5).toFixed(3))})}
+
+/* hero frame: steam + embers + ladle-water burst */
+const frame=$('#frame');let fx,fctx,FW=0,FH=0,parts=[],steam=[],ptr=null,burst=0;
+if(frame&&!RM){fx=document.createElement('canvas');fx.id='etFx';frame.appendChild(fx);fctx=fx.getContext('2d');
+ const lad=document.createElement('span');lad.className='etLadle';lad.textContent='Tap to ladle water on the stones';frame.appendChild(lad);
+ const rs=()=>{const b=frame.getBoundingClientRect();FW=b.width;FH=b.height;fx.width=FW*DPR;fx.height=FH*DPR;fctx.setTransform(DPR,0,0,DPR,0,0)};rs();addEventListener('resize',rs);
+ frame.addEventListener('pointermove',e=>{const b=frame.getBoundingClientRect();ptr={x:e.clientX-b.left,y:e.clientY-b.top}});
+ frame.addEventListener('pointerleave',()=>ptr=null);
+ frame.addEventListener('click',e=>{const b=frame.getBoundingClientRect();ladle(e.clientX-b.left,e.clientY-b.top);frame.classList.add('ladled')});}
+function spark(x,y,big){parts.push({x:x??Math.random()*FW,y:y??FH+4,vx:(Math.random()-.5)*(big?1.8:.4),vy:-(big?1.2+Math.random()*2.2:.35+Math.random()*.7),r:big?1+Math.random()*1.8:.6+Math.random()*1.2,l:1,d:.004+Math.random()*.006,f:Math.random()*6})}
+function puff(x,y,big){steam.push({x:x??FW*(.15+Math.random()*.7),y:y??FH*(.9+Math.random()*.1),r:(big?40:26)+Math.random()*(big?60:40),vy:-(big?.9:.25)-Math.random()*.35,vx:(Math.random()-.5)*.3,a:big?.22:.07,l:1,d:big?.006:.0025})}
+function ladle(x,y){burst=1;for(let i=0;i<16;i++)puff(x+(Math.random()-.5)*80,y+(Math.random()-.5)*30,true);for(let i=0;i<28;i++)spark(x+(Math.random()-.5)*40,y,true);hiss();if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}}
+function hiss(){const A=window.__etAudio;if(!A||!A.playing)return;try{const C=window.AudioContext||window.webkitAudioContext;const c=hiss.c||(hiss.c=new C());const t=c.currentTime,len=c.sampleRate*1.6,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,1.8);
+ const src=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();src.buffer=b;bp.type='bandpass';bp.frequency.setValueAtTime(5200,t);bp.frequency.exponentialRampToValueAtTime(1800,t+1.4);bp.Q.value=.7;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+1.5);src.connect(bp);bp.connect(g);g.connect(c.destination);src.start(t)}catch(e){}}
+
+/* scroll thermometer */
+let th=null;if(!RM){th=document.createElement('div');th.id='etTherm';th.setAttribute('aria-hidden','true');th.innerHTML='<div class="tube"><div class="fill"></div></div><div class="bulb"></div><span class="rd">6 °C</span>';document.body.appendChild(th)}
+function thermo(){if(!th)return;const h=document.documentElement.scrollHeight-innerHeight,p=clamp(scrollY/Math.max(1,h));th.classList.toggle('on',scrollY>innerHeight*.4);
+ const tube=th.querySelector('.tube'),H=tube.offsetHeight;th.querySelector('.fill').style.height=(p*100).toFixed(1)+'%';const T=Math.round(6+p*79);const rd=th.querySelector('.rd');rd.textContent=T+' °C';rd.style.bottom=(22+p*H)+'px';
+ const hot=p>.45;th.querySelector('.bulb').style.background=hot?'var(--ember)':'var(--glacier)';th.querySelector('.bulb').style.boxShadow=hot?'0 0 18px rgba(239,106,46,.6)':'0 0 16px rgba(140,198,220,.5)';rd.style.color=hot?'var(--ember-l)':'var(--glacier-l)'}
+addEventListener('scroll',thermo,{passive:true});thermo();
+
+/* footer: fire you can stoke */
+const foot=document.querySelector('footer');let fc,fcx,FCW=0,FCH=0,fparts=[],stoke=0;
+if(foot&&!RM){fc=document.createElement('canvas');fc.id='etFire';foot.prepend(fc);fcx=fc.getContext('2d');
+ const rs2=()=>{FCW=foot.offsetWidth;FCH=foot.offsetHeight;fc.width=FCW*DPR;fc.height=FCH*DPR;fcx.setTransform(DPR,0,0,DPR,0,0)};rs2();addEventListener('resize',rs2);
+ const cta=$('.fcta');if(cta){const h=cta.querySelector('h2');if(h&&!h.querySelector('.etStoke')){const s=document.createElement('span');s.className='etStoke';s.textContent='tap to stoke';h.appendChild(s)}
+  cta.addEventListener('click',e=>{if(e.target.closest('a'))return;stoke=1;for(let i=0;i<70;i++)fparts.push(fp(true));hiss()})}}
+function fp(big){return{x:Math.random()*FCW,y:FCH+6,vx:(Math.random()-.5)*(big?1.4:.4),vy:-(big?1.6+Math.random()*3:.4+Math.random()*1.1),r:big?1+Math.random()*2.2:.6+Math.random()*1.4,l:1,d:big?.004+Math.random()*.005:.0025+Math.random()*.004,f:Math.random()*6}}
+
+/* price cards: tilt + glow */
+if(FINE)$$('.pk article').forEach(a=>{a.addEventListener('pointermove',e=>{const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;a.style.setProperty('--gx',(x*100)+'%');a.style.setProperty('--gy',(y*100)+'%');a.style.transform=`perspective(900px) rotateX(${((.5-y)*5).toFixed(2)}deg) rotateY(${((x-.5)*6).toFixed(2)}deg) translateY(-4px)`});a.addEventListener('pointerleave',()=>{a.style.transform=''})});
+
+/* ember cursor trail */
+let tr,trx,trail=[],mx=-99,my=-99,lastMx=0,lastMy=0;
+if(FINE&&!RM){tr=document.createElement('canvas');tr.id='etTrail';document.body.appendChild(tr);trx=tr.getContext('2d');
+ const rs3=()=>{tr.width=innerWidth*DPR;tr.height=innerHeight*DPR;trx.setTransform(DPR,0,0,DPR,0,0)};rs3();addEventListener('resize',rs3);
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const d=Math.hypot(mx-lastMx,my-lastMy);if(d>6){const cold=!!document.elementFromPoint(mx,my)?.closest('.c,.cold,[data-cold],.hc .r');trail.push({x:mx,y:my,vx:(Math.random()-.5)*.6,vy:-.4-Math.random()*.6,r:1+Math.random()*1.6,l:1,cold});lastMx=mx;lastMy=my;if(trail.length>60)trail.shift()}},{passive:true})}
+
+/* live Vancouver conditions */
+(async()=>{const el=$('#etLive'),tx=$('#etLiveT');if(!el)return;
+ const fmt=iso=>{try{return new Date(iso).toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit',timeZone:'America/Vancouver'}).replace('a.m.','am').replace('p.m.','pm')}catch(e){return ''}};
+ try{const [w,m]=await Promise.all([
+   fetch('https://api.open-meteo.com/v1/forecast?latitude=49.28&longitude=-123.12&current=temperature_2m,apparent_temperature&daily=sunset&timezone=America%2FVancouver&forecast_days=1').then(r=>r.json()),
+   fetch('https://marine-api.open-meteo.com/v1/marine?latitude=49.30&longitude=-123.20&current=sea_surface_temperature').then(r=>r.json()).catch(()=>null)]);
+  const t=Math.round(w.current.temperature_2m),f=Math.round(w.current.apparent_temperature),ss=fmt(w.daily.sunset[0]);
+  const sea=m&&m.current&&m.current.sea_surface_temperature!=null?Math.round(m.current.sea_surface_temperature):null;
+  const chip=$('.tchip.c b');if(chip)chip.textContent=t+' °C';
+  const mood=t<=8?'proper sauna weather':t<=15?'good sauna weather':'cool plunge weather';
+  tx.innerHTML=`Right now in Vancouver: <b class="c">${t} °C</b>${f!==t?` (feels ${f})`:''}${sea!=null?` · sea <b class="c">${sea} °C</b>`:''} · sunset <b>${ss}</b> · <span class="h">${mood}</span>`;
+  el.classList.add('on')}catch(e){tx.textContent='Cold outside, 85 °C on the top bench. That is the whole idea.';el.classList.add('on')}})();
+
+/* one shared loop */
+let last=performance.now();
+function loop(now){const dt=Math.min(50,now-last)/16.67;last=now;
+ // shimmer
+ if(turb&&!RM){tt+=.004*dt;turb.setAttribute('baseFrequency',(0.008+Math.sin(tt)*0.002).toFixed(4)+' '+(0.03+Math.cos(tt*1.3)*0.006).toFixed(4))}
+ // hero frame fx (only when visible)
+ if(fctx){const r=frame.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){fctx.clearRect(0,0,FW,FH);
+  if(Math.random()<.06*dt)puff();if(Math.random()<.18*dt)spark(FW*(.05+Math.random()*.4));
+  steam=steam.filter(p=>p.l>0);steam.forEach(p=>{p.y+=p.vy*dt;p.x+=p.vx*dt+Math.sin((p.y+p.r)*.02)*.2;p.r+=.15*dt;p.l-=p.d*dt;const g=fctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);g.addColorStop(0,`rgba(243,239,232,${p.a*p.l})`);g.addColorStop(1,'rgba(243,239,232,0)');fctx.fillStyle=g;fctx.beginPath();fctx.arc(p.x,p.y,p.r,0,7);fctx.fill()});
+  parts=parts.filter(p=>p.l>0&&p.y>-10);fctx.globalCompositeOperation='lighter';parts.forEach(p=>{if(ptr){const dx=ptr.x-p.x,dy=ptr.y-p.y,d=Math.hypot(dx,dy);if(d<120){p.vx+=dx/d*.03*dt;p.vy+=dy/d*.01*dt}}p.x+=p.vx*dt+Math.sin(now/300+p.f)*.25;p.y+=p.vy*dt;p.l-=p.d*dt;const fl=.6+.4*Math.sin(now/90+p.f*3);fctx.fillStyle=`rgba(255,${150+Math.round(60*fl)},${70},${(p.l*fl).toFixed(3)})`;fctx.beginPath();fctx.arc(p.x,p.y,p.r,0,7);fctx.fill();fctx.fillStyle=`rgba(239,106,46,${(p.l*.18).toFixed(3)})`;fctx.beginPath();fctx.arc(p.x,p.y,p.r*4,0,7);fctx.fill()});fctx.globalCompositeOperation='source-over'}}
+ // footer fire
+ if(fcx){const r=foot.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){fcx.clearRect(0,0,FCW,FCH);if(Math.random()<.5*dt)fparts.push(fp(false));
+  const g=fcx.createLinearGradient(0,FCH,0,FCH*.55);g.addColorStop(0,`rgba(239,106,46,${.16+stoke*.18})`);g.addColorStop(1,'rgba(239,106,46,0)');fcx.fillStyle=g;fcx.fillRect(0,FCH*.55,FCW,FCH*.45);stoke*=.98;
+  fparts=fparts.filter(p=>p.l>0&&p.y>-10);fcx.globalCompositeOperation='lighter';fparts.forEach(p=>{p.x+=p.vx*dt+Math.sin(now/400+p.f)*.35;p.y+=p.vy*dt;p.l-=p.d*dt;const fl=.6+.4*Math.sin(now/80+p.f*3);fcx.fillStyle=`rgba(255,${140+Math.round(70*fl)},70,${(p.l*fl).toFixed(3)})`;fcx.beginPath();fcx.arc(p.x,p.y,p.r,0,7);fcx.fill()});fcx.globalCompositeOperation='source-over'}}
+ // cursor trail
+ if(trx){trx.clearRect(0,0,innerWidth,innerHeight);trail.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.l-=.03*dt;const c=p.cold?'140,198,220':'255,150,70';trx.fillStyle=`rgba(${c},${Math.max(0,p.l*.8)})`;trx.beginPath();trx.arc(p.x,p.y,p.r*p.l+.3,0,7);trx.fill()});trail=trail.filter(p=>p.l>0)}
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
 })();
 </script>
 </body>
