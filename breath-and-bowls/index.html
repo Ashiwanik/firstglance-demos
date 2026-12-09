@@ -63,6 +63,15 @@ section{position:relative}
 #dot{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--gold2);pointer-events:none;z-index:401;opacity:0}
 @media(hover:hover) and (pointer:fine){#cur,#dot{opacity:1}}
 
+/* floating book */
+#fab{position:fixed;right:18px;bottom:18px;z-index:115;display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;background:var(--gold2);color:var(--night);font:500 14px var(--sans);letter-spacing:.05em;text-decoration:none;box-shadow:0 18px 40px -14px rgba(28,20,13,.6);transform:translateY(140%);opacity:0;transition:transform .7s var(--ease),opacity .5s,background .4s}
+#fab.on{transform:none;opacity:1}
+#fab:hover{background:var(--honey)}
+#fab .pulse{width:8px;height:8px;border-radius:50%;background:var(--night);box-shadow:0 0 0 0 rgba(28,20,13,.5);animation:fabp 2s infinite}
+@keyframes fabp{70%{box-shadow:0 0 0 10px rgba(28,20,13,0)}100%{box-shadow:0 0 0 0 rgba(28,20,13,0)}}
+@media(max-width:620px){#fab{left:12px;right:12px;bottom:12px;justify-content:center;padding:16px}.concept{bottom:76px}}
+.cta{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.cta small{font-size:13px;color:var(--mut);letter-spacing:.04em}
 /* progress */
 #prog{position:fixed;left:0;top:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--honey));width:0;z-index:120}
 
@@ -391,6 +400,7 @@ footer .credit{margin-top:26px;font-size:12px;opacity:.6;text-align:center;lette
 </head>
 <body>
 
+<a href="#book" id="fab" aria-label="Book a session"><span class="pulse"></span>Book a session <span class="ar">→</span></a>
 <div id="cur"></div><div id="dot"></div><div id="prog"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -482,6 +492,7 @@ footer .credit{margin-top:26px;font-size:12px;opacity:.6;text-align:center;lette
       <button data-p="5,0,5,0">Balance breath <small>5 · 5</small></button>
     </div>
     <div class="cycles" id="cyc"><span class="hintDot"></span>Tap the circle to begin · one minute</div>
+    <div class="cta"><a class="btn lt" href="#book" data-ses="breath">Book a breathwork session <span class="ar">→</span></a></div>
   </div>
   <button class="orbBox" id="orbBtn" aria-label="Tap to begin one minute of guided breathing"><canvas id="orbC"></canvas><span class="orbTxt"><b id="oWord">tap</b><span id="oSec">to begin</span></span></button>
 </div></section>
@@ -518,6 +529,7 @@ footer .credit{margin-top:26px;font-size:12px;opacity:.6;text-align:center;lette
     <div class="jstep rv d3"><div class="r">iv</div><h4>Rest</h4><p>The body softens. The mind becomes quieter.</p></div>
     <div class="jstep rv d4"><div class="r">v</div><h4>Return</h4><p>Come back lighter, with a practice to take home.</p></div>
   </div>
+  <div class="cta rv"><a class="btn fill" href="#book">Book your first session <span class="ar">→</span></a><small>New to sound healing? Neha will guide you.</small></div>
 </div></section>
 
 <!-- SEVA -->
@@ -532,7 +544,7 @@ footer .credit{margin-top:26px;font-size:12px;opacity:.6;text-align:center;lette
     <blockquote class="rv d1">Sometimes, we arrive thinking we are there to give, only to realise how much we receive.</blockquote>
     <p class="rv d2">At Ganga Prem Hospice in Rishikesh, Neha shared mindful practices, gentle breathwork and a soulful sound bath with cancer patients, and watched everyone slowly relax into peaceful rest. It is the heart of why she does this work: to share peace through sound, wherever it is needed.</p>
     <div class="sig rv d3">— Neha</div>
-    <button class="btn rv d3" data-reel="rishi">Watch the Rishikesh reel <span class="ar">→</span></button>
+    <div class="cta" style="margin-top:0"><button class="btn rv d3" data-reel="rishi">Watch the Rishikesh reel <span class="ar">→</span></button><a class="btn fill rv d3" href="#book">Book a session</a></div>
   </div>
 </div></section>
 
@@ -544,6 +556,7 @@ footer .credit{margin-top:26px;font-size:12px;opacity:.6;text-align:center;lette
     <h2 class="split" data-split>Neha<br><i>Mehtani</i></h2>
     <p class="big rv d1">Sound healer, breathwork guide and yoga teacher, helping people through <i>stress, anxiety</i> and <i>sleepless nights</i>.</p>
     <p class="rv d2" style="color:var(--mut);max-width:520px">Through the healing sound of singing bowls, the breath and stillness, Neha holds intimate private sessions, group sound baths, workshops and live online sessions. She also teaches yoga online as <a href="https://www.instagram.com/nehayogagrace/" target="_blank" rel="noopener" style="color:var(--gold)">@nehayogagrace</a>, helping women stay strong, mobile and balanced at every age.</p>
+    <div class="cta rv d3" style="margin-top:30px"><a class="btn fill" href="#book">Book with Neha <span class="ar">→</span></a><a class="btn" href="https://ig.me/m/breathandbowlsbyneha" target="_blank" rel="noopener">Message on Instagram</a></div>
     <div class="stats rv d3"><div><b>3,300+</b><span>people in the community</span></div><div><b>Zoom</b><span>LIVE sessions, from anywhere</span></div><div><b>Seva</b><span>Sound for hospice patients</span></div></div>
   </div>
 </div>
@@ -554,6 +567,7 @@ footer .credit{margin-top:26px;font-size:12px;opacity:.6;text-align:center;lette
 <section class="reels" id="reels"><div class="wrap">
   <div class="top"><div><div class="sh rv"><b>ix.</b>Feel it before you book</div><h2 class="split" data-split>Moments from<br><i>Neha's circles</i></h2></div><p class="lede rv d2">Real sessions, real reactions. Tap a reel to watch with sound.</p></div>
   <div class="rrow" id="rrow"></div>
+  <div class="cta rv"><a class="btn gl" href="#book">Feel ready? Book a session <span class="ar">→</span></a></div>
 </div></section>
 
 <!-- YOUTUBE -->
@@ -575,6 +589,7 @@ footer .credit{margin-top:26px;font-size:12px;opacity:.6;text-align:center;lette
     <div class="rvc rv d1"><span class="ph-tag">Placeholder</span><div class="q">We only use genuine feedback, set beautifully with names you approve.</div><div class="who">Client name</div></div>
     <div class="rvc rv d2"><span class="ph-tag">Placeholder</span><div class="q">Short video reactions from your sessions can play here too.</div><div class="who">Client name</div></div>
   </div>
+  <div class="cta rv"><a class="btn fill" href="#book">Experience it yourself <span class="ar">→</span></a></div>
 </div></section>
 
 <!-- BOOK -->
@@ -658,7 +673,8 @@ if(FINE){let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;const cur=$('#cur'),do
 let lastY=0;const nav=$('#nav');
 addEventListener('scroll',()=>{const y=scrollY,h=document.body.scrollHeight-innerHeight;$('#prog').style.width=(y/h*100)+'%';
   const heroH=$('.hero').offsetHeight;nav.classList.toggle('solid',y>heroH-90);$('#navBook').classList.toggle('lt',y<=heroH-90);
-  nav.classList.toggle('hide',y>lastY&&y>400);lastY=y},{passive:true});
+  nav.classList.toggle('hide',y>lastY&&y>400);lastY=y;
+  const bk=$('#book').getBoundingClientRect();$('#fab').classList.toggle('on',y>heroH*.7&&!(bk.top<innerHeight*.6&&bk.bottom>0))},{passive:true});
 
 /* ---------- HERO RIPPLES + WAVE ---------- */
 const rc=$('#ripple'),rx=rc.getContext('2d');let rings=[],RW,RH;
@@ -742,7 +758,7 @@ $('#cpts').innerHTML=CK.map((c,i)=>`<button class="cp" style="left:${CX}%;top:${
 $$('.cp').forEach(b=>b.onclick=()=>ck(+b.dataset.i));
 function ck(i,first){const c=CK[i];$$('.cp').forEach((p,j)=>p.classList.toggle('on',j===i));
   const sp=$('#spine');sp.style.top=c.y+'%';sp.style.height=(61-c.y+4)+'%';
-  $('#ckBox').innerHTML=`<div class="swap"><h2 class="nm">${c.n}</h2><div class="sk">${c.s}</div><p>${c.p}</p><div class="facts"><div><small>Seed sound</small><b>${c.m}</b></div><div><small>Bowl note</small><b>${c.f}</b></div><div><small>Colour</small><b style="color:${c.c}">●</b></div></div>${c.ram?`<div class="ramNote">"Ram" is the seed sound of Manipura. Neha explored why Neem Karoli Baba asked devotees to chant "Ram Ram", and its yogic link to this centre, in one of her most-loved reels. <a href="#reels" data-reel="ram">Watch it →</a></div>`:''}<button class="btn" id="ckPlay">Hear the ${c.f} bowl</button></div>`;
+  $('#ckBox').innerHTML=`<div class="swap"><h2 class="nm">${c.n}</h2><div class="sk">${c.s}</div><p>${c.p}</p><div class="facts"><div><small>Seed sound</small><b>${c.m}</b></div><div><small>Bowl note</small><b>${c.f}</b></div><div><small>Colour</small><b style="color:${c.c}">●</b></div></div>${c.ram?`<div class="ramNote">"Ram" is the seed sound of Manipura. Neha explored why Neem Karoli Baba asked devotees to chant "Ram Ram", and its yogic link to this centre, in one of her most-loved reels. <a href="#reels" data-reel="ram">Watch it →</a></div>`:''}<div class="acts"><button class="btn" id="ckPlay">Hear the ${c.f} bowl</button><a class="btn fill" href="#book" data-ses="private">Book a session <span class="ar">→</span></a></div></div>`;
   $('#ckPlay').onclick=()=>{if(!soundOn)setSound(true);bowl(c.hz/2,.9,9)};
   if(!first&&soundOn)bowl(c.hz/2,.8,8)}
 ck(4,true);
@@ -808,6 +824,7 @@ function go(s){step=s;$$('.stp').forEach(x=>x.classList.toggle('on',+x.dataset.s
 $('#bNext').onclick=()=>{if(!ok())return;if(step===4){try{navigator.clipboard.writeText(msg())}catch(e){}if(soundOn)bowl(196,.8,9);go(5)}else go(step+1)};
 $('#bBack').onclick=()=>go(step-1);
 $('#bAgain').onclick=()=>{Object.keys(B).forEach(k=>B[k]=null);$$('.panel .opt.on,.panel .day.on').forEach(x=>x.classList.remove('on'));$('#bName').value='';$('#bNote').value='';go(1)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-ses]');if(a&&!a.closest('#fTxt')&&!a.closest('#slist'))preSes(a.dataset.ses)});
 function preSes(k){const o=$(`#bSes .opt[data-k="${k}"]`);if(o){o.click();go(1)}}
 
 /* ---------- REVEAL ---------- */
