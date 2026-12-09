@@ -572,6 +572,7 @@ body.mopen #mmenu a:nth-child(3){transition-delay:.08s}body.mopen #mmenu a:nth-c
 </style>
 
 
+
 <style id="ytup">
 .ytwrap{position:relative;margin:0 calc(var(--pad)*-1)}
 .ytstrip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--pad) 26px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
@@ -585,7 +586,7 @@ body.mopen #mmenu a:nth-child(3){transition-delay:.08s}body.mopen #mmenu a:nth-c
 .ytc.live .ytv{opacity:1}
 .ytv iframe{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(1.02);border:0;pointer-events:none}
 .ytc.snd .ytv iframe{pointer-events:auto}
-.ytg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,20,13,0) 45%,rgba(28,20,13,.88));pointer-events:none;transition:opacity .5s}
+.ytg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,20,13,0) 58%,rgba(28,20,13,.82) 74%,rgba(28,20,13,.97));pointer-events:none;transition:opacity .5s}
 .ytm{position:absolute;left:16px;right:16px;bottom:16px;color:#fff;pointer-events:none;transition:opacity .5s}
 .ytm b{display:block;font:400 21px/1.12 var(--serif)}
 .ytm span{display:block;margin-top:6px;font:400 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--honey)}
@@ -1089,7 +1090,7 @@ const M=['hansa1.webp','stream.webp','hansa5.webp','private.webp','hansa2.webp',
 $('#mtrack').innerHTML=[...M,...M].map(f=>`<img src="media/${f}" alt="" loading="lazy">`).join('');
 
 /* ---------- YOUTUBE ---------- */
-if($('#player'))if($('#player'))$('#player').onclick=function(){if(this.querySelector('iframe'))return;stopDrone();$$('.reel video').forEach(v=>v.pause());
+if($('#player'))if($('#player'))if($('#player'))$('#player').onclick=function(){if(this.querySelector('iframe'))return;stopDrone();$$('.reel video').forEach(v=>v.pause());
   this.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUolqV26ZxD3cmTU05OIWaaw&autoplay=1" title="Neha\'s YouTube videos" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'};
 
 /* ---------- BOOKING ---------- */
@@ -1150,6 +1151,7 @@ const fb=$('#fbig');fb.innerHTML=[...fb.textContent].map(ch=>`<span>${ch===' '?'
 fb.onclick=()=>{[...fb.children].forEach((s,i)=>setTimeout(()=>{s.style.transform='translateY(-18px)';s.style.color='#e7c992';setTimeout(()=>{s.style.transform='';s.style.color=''},600)},i*45));if(soundOn){bowl(130.8,1,12);setTimeout(()=>bowl(196,.6,10),300)}};
 })();
 </script>
+
 
 
 <script id="ytup-js">
