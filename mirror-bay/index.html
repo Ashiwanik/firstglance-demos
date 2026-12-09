@@ -26,6 +26,45 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" imagesrcset="assets/hero-poster-m.webp 760w, assets/hero-poster.webp 1280w" imagesizes="(max-width: 1020px) 100vw, 50vw" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Geist+Mono:wght@400;500&display=swap">
+
+
+
+
+<style id="mbup">
+.mbLive{display:flex;align-items:center;gap:10px;margin-top:20px;font:500 11.5px/1.45 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);min-height:1.4em}
+.mbLive i{flex:none;width:8px;height:8px;border-radius:50%;background:#ffb020;box-shadow:0 0 0 0 rgba(255,176,32,.6);animation:mbPing 2.4s infinite}
+.mbLive b{color:var(--ink);font-weight:500}
+.mbLive .hot{color:#ffb020}
+@keyframes mbPing{70%,100%{box-shadow:0 0 0 9px rgba(255,176,32,0)}}
+/* water beading */
+#mbWater{position:absolute;inset:1.5px;border-radius:16.5px;z-index:3;pointer-events:none;width:calc(100% - 3px);height:calc(100% - 3px)}
+.mbTap{position:absolute;right:16px;bottom:16px;z-index:4;font:500 10.5px/1 var(--m);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(9,9,11,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);padding:8px 11px;border-radius:99px;pointer-events:none;transition:opacity .6s}
+.mbTap b{color:#8fd3ff;font-weight:500}
+#frame{cursor:crosshair}
+/* PTG reading chip */
+.mbPtg{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;padding:9px 13px 9px 11px;border-radius:12px;background:rgba(9,9,11,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);font:500 11px/1.2 var(--m);letter-spacing:.06em;text-transform:uppercase;color:#cfd4da;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s var(--ease);pointer-events:none}
+.mbPtg.on{opacity:1;transform:none}
+.mbPtg .dial{width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--red) calc(var(--v,0)*1turn),rgba(255,255,255,.12) 0);display:grid;place-items:center}
+.mbPtg .dial:after{content:"";width:22px;height:22px;border-radius:50%;background:#0b0c0e}
+.mbPtg b{display:block;text-transform:none;font-size:15px;color:#fff;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.mbPtg small{display:block;color:#7d848d;font-size:9.5px;margin-top:2px}
+/* glossy package cards */
+.pk article{overflow:hidden}
+.pk article:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 260px at var(--mx,50%) var(--my,-40%),rgba(255,255,255,.09),transparent 60%);opacity:0;transition:opacity .4s}
+.pk article:hover:before{opacity:1}
+/* gloss sweep on hot buttons */
+.btn.hot{position:relative;overflow:hidden}
+.btn.hot:after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-18deg);transition:left .7s var(--ease);pointer-events:none}
+.btn.hot:hover:after{left:120%}
+/* footer word: light + reflection */
+footer .word{position:relative;display:block}
+footer .word .mbW{display:block;background:radial-gradient(260px 160px at var(--wx,50%) var(--wy,50%),#fff,rgba(255,255,255,.55) 30%,transparent 62%);-webkit-background-clip:text;background-clip:text;transition:background-position .2s}
+footer .word .mbRef{display:block;transform:scaleY(-1);margin-top:-.16em;opacity:.55;-webkit-mask-image:linear-gradient(0deg,rgba(0,0,0,.55),transparent 55%);mask-image:linear-gradient(0deg,rgba(0,0,0,.55),transparent 55%);pointer-events:none;height:.55em;overflow:hidden;line-height:1}
+.mbHint{display:block;text-align:center;margin-top:4px;font:500 10.5px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:1020px){.mbLive{order:8;margin-top:14px}}
+@media(max-width:640px){.mbTap{right:auto;left:50%;bottom:auto;top:58%;transform:translateX(-50%);white-space:nowrap}.mbPtg{right:10px;bottom:76px;padding:7px 10px}.mbPtg b{font-size:13px}.mbLive{font-size:10.5px;align-items:flex-start}.mbLive i{margin-top:3px}}
+@media(prefers-reduced-motion:reduce){.mbLive i{animation:none}.btn.hot:after{display:none}}
+</style>
 </head>
 <body>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["AutoRepair","LocalBusiness"],"name":"Mirror Bay Detailing","description":"Paint correction, ceramic coating, paint protection film, ceramic window tint, interior protection and maintenance washes in Scottsdale, Arizona. Demo concept site for a fictional business.","founder":{"@type":"Person","name":"Luis Ortega"},"address":{"@type":"PostalAddress","addressLocality":"Scottsdale","addressRegion":"AZ","addressCountry":"US"},"areaServed":["Scottsdale","Phoenix","Paradise Valley","Tempe","Chandler","Gilbert","Mesa","Fountain Hills","Cave Creek"],"priceRange":"USD 795–8,500+","currenciesAccepted":"USD","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"14:00"}],"makesOffer":[{"@type":"Offer","name":"Gloss Enhancement","price":"795","priceCurrency":"USD"},{"@type":"Offer","name":"Signature Ceramic, 5-year","price":"1895","priceCurrency":"USD"},{"@type":"Offer","name":"Front PPF + Ceramic","price":"2950","priceCurrency":"USD"},{"@type":"Offer","name":"Full Body PPF","price":"6800","priceCurrency":"USD"}],"sameAs":[]}</script>
@@ -483,6 +522,7 @@ img.lz{opacity:0}img{transition:opacity .8s var(--soft)}
   <p class="lead rv" style="--dl:.22s">Paint correction, ceramic coatings and clear film for the car you researched for months. Every panel is measured before we touch it, every finish is read with a gloss meter after, and every warranty is written down.</p>
   <div class="row rv" style="--dl:.32s"><a class="btn hot" href="#book">Book a bay <i aria-hidden="true">→</i></a><a class="btn" href="#difference">See the difference</a></div>
   <dl class="trust rv" style="--dl:.42s"><div><dt>From</dt><dd class="num">$795</dd></div><div><dt>Warranty</dt><dd class="num">Up to 9 yrs</dd></div><div><dt>Avg. gloss after</dt><dd class="num">93 GU<small>sample</small></dd></div></dl>
+<p class="mbLive rv" id="mbLive" style="--dl:.5s" aria-live="polite"><i aria-hidden="true"></i><span id="mbLiveT">Scottsdale, Arizona</span></p>
  </div>
  <div class="hstage rv" id="hstage" style="--dl:.08s">
   <div class="frame" id="frame">
@@ -724,7 +764,7 @@ img.lz{opacity:0}img{transition:opacity .8s var(--soft)}
    <div><h3>Follow</h3>Instagram <b id="handle">@mirrorbay.az</b><br><button class="copy" type="button" id="copyBtn">Copy handle</button></div>
   </div>
  </div>
- <div class="word" aria-hidden="true">MIRROR BAY</div>
+ <div class="word" aria-hidden="true"><span class="mbW">MIRROR BAY</span><span class="mbRef">MIRROR BAY</span></div>
  <div class="wrap"><p class="legal"><span>Demo concept site. Fictional business; Luis Ortega and the team are fictional, reviews, readings and availability are samples. Photos and video: Pexels (stock, not Mirror Bay’s work). Music: “House 02” by Lily J, Mixkit.</span><span>Prices in USD, before sales tax.</span></p></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1126,6 +1166,82 @@ function favDraw(){const x=fcv.getContext('2d');if(!x||!fav)return;favP+=.016;dr
 function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!favT){favT=setInterval(favDraw,110)}else if(!on&&favT){clearInterval(favT);favT=0}}
 window.__mbDrop=drawDrop;window.__mbSound=TR;window.__mbAU=AU;window.__mbCalc=calc;
 requestAnimationFrame(tick);
+})();
+</script>
+
+
+
+
+<script id="mbup-js">
+(()=>{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+
+/* 1. live Scottsdale line: clock, temperature, UV */
+const tz='America/Phoenix',T=$('#mbLiveT');
+const now=()=>new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'}).format(new Date());
+const hr=()=>+new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',hourCycle:'h23'}).format(new Date());
+const uvWord=u=>u>=11?'extreme':u>=8?'very high':u>=6?'high':u>=3?'moderate':'low';
+let W=null;
+const paint=()=>{const p=[`<b>Scottsdale</b> ${now()}`];
+ if(W){p.push(`${Math.round(W.t)}°F`);const h=hr();
+  if(W.uv>=3)p.push(`<span class="hot">UV ${Math.round(W.uv)} · ${uvWord(W.uv)}</span>: bare clear coat is taking it right now`);
+  else if(h>=6&&h<19)p.push(`UV ${Math.round(W.uv)} now, peaking at ${Math.round(W.mx)} today`);
+  else p.push(`UV peaked at <span class="hot">${Math.round(W.mx)}</span> today. Coatings don’t take days off`)}
+ if(T)T.innerHTML=p.join(' · ')};
+paint();setInterval(paint,30000);
+fetch('https://api.open-meteo.com/v1/forecast?latitude=33.49&longitude=-111.92&current=temperature_2m,uv_index&daily=uv_index_max&temperature_unit=fahrenheit&timezone=America%2FPhoenix&forecast_days=1').then(r=>r.json()).then(d=>{W={t:d.current.temperature_2m,uv:d.current.uv_index||0,mx:(d.daily.uv_index_max||[0])[0]||0};paint()}).catch(()=>{});
+
+/* 2. water beading on the hero paint */
+const fr=$('#frame');
+if(fr){const cv=document.createElement('canvas');cv.id='mbWater';cv.setAttribute('aria-hidden','true');fr.appendChild(cv);const g=cv.getContext('2d');
+ const tip=document.createElement('span');tip.className='mbTap';tip.innerHTML=(fine?'Click':'Tap')+' the paint · <b>watch water bead off</b>';fr.appendChild(tip);
+ let D=[],run=false,used=false;
+ const size=()=>{const d=Math.min(2,devicePixelRatio||1);cv.width=cv.offsetWidth*d;cv.height=cv.offsetHeight*d;g.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',size);
+ const drop=(x,y,r)=>D.push({x,y,r,vy:0,vx:(Math.random()-.5)*.25,hold:55+Math.random()*70,trail:[]});
+ const draw=b=>{ // trail (thin wet streak that dries fast)
+  for(const t of b.trail){g.globalAlpha=t.a*.35;g.fillStyle='rgba(200,230,255,1)';g.beginPath();g.ellipse(t.x,t.y,b.r*.35,b.r*.5,0,0,6.283);g.fill();t.a*=.9}
+  b.trail=b.trail.filter(t=>t.a>.03);g.globalAlpha=1;
+  const gr=g.createRadialGradient(b.x-b.r*.35,b.y-b.r*.4,b.r*.1,b.x,b.y,b.r);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(.25,'rgba(200,225,245,.45)');gr.addColorStop(.75,'rgba(40,60,80,.25)');gr.addColorStop(1,'rgba(255,255,255,.55)');
+  g.fillStyle=gr;g.beginPath();g.ellipse(b.x,b.y,b.r,b.r*(1+Math.min(.5,b.vy*.06)),0,0,6.283);g.fill();
+  g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(b.x+b.r*.2,b.y+b.r*.95,b.r*.7,b.r*.18,0,0,6.283);g.fill();
+  g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(b.x-b.r*.35,b.y-b.r*.38,b.r*.2,0,6.283);g.fill()};
+ const step=()=>{const H=cv.offsetHeight;g.clearRect(0,0,cv.width,cv.height);
+  for(const b of D){if(b.hold>0){b.hold--}else{b.vy+=.07+b.r*.003;b.x+=b.vx;b.y+=b.vy;if(Math.random()<.5)b.trail.push({x:b.x,y:b.y-b.r*.6,a:1});
+    for(const o of D){if(o!==b&&o.r&&Math.hypot(o.x-b.x,o.y-b.y)<(o.r+b.r)*.8&&o.r<=b.r){b.r=Math.min(20,Math.sqrt(b.r*b.r+o.r*o.r));o.r=0}}}
+   draw(b)}
+  D=D.filter(b=>b.r>0&&(b.y-b.r<H+20||b.trail.length));
+  if(D.length)requestAnimationFrame(step);else run=false};
+ const splash=(e)=>{const r=cv.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;
+  for(let k=0;k<(R?6:18);k++){const a=Math.random()*6.283,d=Math.random()*70;drop(x+Math.cos(a)*d*1.4,y+Math.sin(a)*d,4+Math.random()*9)}
+  if(!used){used=true;tip.innerHTML='9H ceramic · <b>water just leaves</b>';setTimeout(()=>tip.style.opacity='0',2600)}
+  if(!run){run=true;requestAnimationFrame(step)}};
+ fr.addEventListener('pointerdown',splash)}
+
+/* 3. PTG (paint thickness) reading chip */
+const map=[['top','Hood',124],['film','Roof',118],['difference','Door · LF',109],['build','Fender · LR',131],['bay','Trunk',115],['process','Quarter · RR',122],['lights','Bumper · F',96],['packages','A-pillar',112],['care','Door · RF',107],['book','Hood · centre',126],['faq','Mirror cap',88]];
+const chip=document.createElement('div');chip.className='mbPtg';chip.setAttribute('aria-hidden','true');chip.innerHTML='<span class="dial"></span><span><b>— µm</b><small>PTG · sample reading</small></span>';document.body.appendChild(chip);
+const cb=chip.querySelector('b'),cs=chip.querySelector('small'),dl=chip.querySelector('.dial');let cur='',cv2=0,tv=0,raf=0;
+const anim=()=>{cv2+=(tv-cv2)*.12;cb.textContent=Math.round(cv2)+' µm';dl.style.setProperty('--v',(cv2/160).toFixed(3));if(Math.abs(tv-cv2)>.4)raf=requestAnimationFrame(anim);else{cb.textContent=tv+' µm';raf=0}};
+const secs=map.map(m=>[document.getElementById(m[0]),m]).filter(x=>x[0]);
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const m=secs.find(x=>x[0]===e.target)[1];if(m[0]!==cur){cur=m[0];tv=m[2];cs.textContent='PTG · '+m[1]+' · sample';if(!raf)raf=requestAnimationFrame(anim)}}})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(x=>io.observe(x[0]));
+addEventListener('scroll',()=>chip.classList.toggle('on',scrollY>innerHeight*.6),{passive:true});
+
+/* 4. glossy cards follow the pointer */
+if(fine)$$('.pk article').forEach(a=>a.addEventListener('pointermove',e=>{const r=a.getBoundingClientRect();a.style.setProperty('--mx',(e.clientX-r.left)+'px');a.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+
+/* 5. footer word: move the light across the chrome */
+const w=$('footer .word');
+if(w){const hint=document.createElement('span');hint.className='mbHint';hint.textContent=fine?'Move your cursor across the name to light it':'Tap the name to light it';w.after(hint);
+ const W2=w.querySelector('.mbW');const set=(x,y)=>{const r=W2.getBoundingClientRect();W2.style.setProperty('--wx',(x-r.left)+'px');W2.style.setProperty('--wy',(y-r.top)+'px')};
+ W2.style.setProperty('--wx','-400px');
+ w.addEventListener('pointermove',e=>set(e.clientX,e.clientY));
+ w.addEventListener('pointerleave',()=>W2.style.setProperty('--wx','-400px'));
+ if(!fine){w.addEventListener('pointerdown',e=>{const r=W2.getBoundingClientRect();let x=r.left-100;const go=()=>{x+=14;set(x,r.top+r.height/2);if(x<r.right+120)requestAnimationFrame(go);else W2.style.setProperty('--wx','-400px')};go()})}}
+
+/* 6. hidden tab */
+const t0=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'Your paint is still out in the sun ☀︎':t0});
 })();
 </script>
 </body>
