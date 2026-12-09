@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritu &amp; Neelambuj — Two Souls, One Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#fbf6f1;--blush:#f4e1da;--rose:#b5646b;--wine:#5a2a32;--sage:#8f9c80;--gold:#c6a26b;--ink:#3b2a2c;--muted:#8d7a77}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:radial-gradient(rgba(181,100,107,.08) 1px,transparent 1px);background-size:22px 22px}
+.script{font-family:'Pinyon Script',cursive;font-weight:400}
+.ui{font-family:Jost,sans-serif;font-weight:300;letter-spacing:.28em;text-transform:uppercase;font-size:12px}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;padding:90px 20px 70px;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) saturate(.7) brightness(1.15);opacity:.45;z-index:-2;transform:scale(1.1)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(251,246,241,.55) 0%,rgba(251,246,241,.92) 60%,var(--ivory) 100%)}
+.hero .kicker{color:var(--rose);margin-bottom:26px}
+.arch{position:relative;width:min(330px,72vw);aspect-ratio:3/4;margin:0 auto 34px;border-radius:999px 999px 18px 18px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(90,42,50,.45);outline:1px solid rgba(198,162,107,.7);outline-offset:10px;animation:rise 1.6s ease both}
+.arch{background:var(--blush)}
+.arch::before{content:"";position:absolute;inset:-30px;background:var(--hero) center/cover no-repeat;filter:blur(22px) brightness(1.08) saturate(.85);opacity:.85}
+.arch img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;transition:opacity 1.4s ease}
+.hero h1{font-size:clamp(58px,11vw,120px);line-height:.95;color:var(--wine);animation:rise 1.6s .25s ease both}
+.hero h1 .amp{color:var(--rose);font-size:.8em;padding:0 .08em}
+.hero .tag{font-style:italic;font-size:clamp(19px,2.6vw,24px);color:var(--muted);margin-top:18px;animation:rise 1.6s .45s ease both}
+.garland{width:min(520px,88vw);height:auto;margin:20px auto 0;display:block;color:var(--gold);animation:rise 1.6s .6s ease both}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--rose);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-cue span{width:1px;height:42px;background:linear-gradient(var(--rose),transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:30;display:flex;justify-content:center;gap:6px;padding:14px 10px;background:rgba(251,246,241,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(198,162,107,.25);flex-wrap:wrap}
+nav a{font-family:Jost,sans-serif;font-weight:300;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:9px 18px;border-radius:999px;transition:.3s}
+nav a:hover,nav a.on{background:var(--wine);color:var(--ivory)}
+nav a small{opacity:.6;margin-left:5px;letter-spacing:0}
+
+/* SECTIONS */
+section{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:110px 22px 40px}
+.head{text-align:center;margin-bottom:56px}
+.head h2{font-size:clamp(52px,8vw,86px);color:var(--wine);line-height:1}
+.head p{font-style:italic;color:var(--muted);font-size:21px;margin-top:10px}
+.divider{width:220px;height:26px;margin:16px auto 0;color:var(--gold)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* POLAROIDS — Together */
+.polaroids{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 28px;padding:10px 0 30px}
+.polaroid{background:#fff;padding:12px 12px 48px;width:min(300px,82vw);box-shadow:0 18px 40px -18px rgba(90,42,50,.35),0 2px 6px rgba(0,0,0,.05);cursor:zoom-in;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;position:relative}
+.polaroid:nth-child(odd){transform:rotate(-2.4deg)}.polaroid:nth-child(even){transform:rotate(2deg)}.polaroid:nth-child(3n){transform:rotate(-.8deg)}
+.polaroid:hover{transform:rotate(0) translateY(-8px) scale(1.03);box-shadow:0 30px 60px -20px rgba(90,42,50,.5);z-index:2}
+.polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:saturate(.92) contrast(1.02)}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:'Pinyon Script',cursive;font-size:24px;color:var(--wine)}
+.polaroid::before{content:"";position:absolute;top:-10px;left:50%;width:78px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(244,225,218,.85);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+
+/* MASONRY — Bride / Groom */
+.masonry{columns:4 250px;column-gap:16px}
+.masonry figure{break-inside:avoid;margin:0 0 16px;position:relative;overflow:hidden;border-radius:14px;cursor:zoom-in;background:var(--blush)}
+.masonry figure:nth-child(7n+1){border-radius:160px 160px 14px 14px}
+.masonry img{width:100%;display:block;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .8s;filter:saturate(.9)}
+.masonry figure:hover img{transform:scale(1.06);filter:saturate(1.05)}
+.masonry figure::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(90,42,50,.55));opacity:0;transition:.6s}
+.masonry figure:hover::after{opacity:1}
+.masonry figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#fff;font-style:italic;font-size:17px;z-index:1;opacity:0;transform:translateY(8px);transition:.6s}
+.masonry figure:hover figcaption{opacity:1;transform:none}
+
+.quote{text-align:center;max-width:760px;margin:40px auto 0;padding:70px 22px;position:relative;z-index:1}
+.quote q{font-size:clamp(26px,3.6vw,36px);font-style:italic;color:var(--wine);line-height:1.35;quotes:"“" "”"}
+.quote .ui{display:block;margin-top:22px;color:var(--rose)}
+
+footer{text-align:center;padding:60px 20px 80px;position:relative;z-index:1}
+footer .script{font-size:54px;color:var(--wine)}
+footer p{color:var(--muted);font-style:italic;margin-top:6px}
+
+/* LIGHTBOX */
+#lb{position:fixed;inset:0;z-index:50;background:rgba(44,20,25,.94);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s}
+#lb.open{opacity:1;pointer-events:auto}
+#lb img{max-width:90vw;max-height:82vh;border:10px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.96);transition:transform .5s}
+#lb.open img{transform:none}
+#lb .cap{position:absolute;bottom:22px;color:#e9d6d0;font-style:italic;font-size:18px}
+#lb button{position:absolute;background:none;border:0;color:#f4e1da;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:46px;padding:18px;opacity:.75;transition:.3s}
+#lb button:hover{opacity:1}
+#lb .x{top:6px;right:14px;font-size:36px}#lb .p{left:6px}#lb .n{right:6px}
+
+/* PETALS */
+.petal{position:fixed;top:-40px;z-index:40;pointer-events:none;width:14px;height:18px;background:radial-gradient(ellipse at 30% 30%,#f9d9d6,#e7a9ac 70%);border-radius:150% 0 150% 0;opacity:.75;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate3d(0,-5vh,0) rotate(0)}100%{transform:translate3d(var(--drift),110vh,0) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.petal{display:none}.reveal{opacity:1;transform:none}*{animation:none!important}}
+@media (max-width:600px){body{font-size:17px}section{padding-top:80px}.polaroid{padding:10px 10px 42px}}
+
+/* MUSIC */
+#yt{position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;opacity:0;pointer-events:none}
+.music{position:fixed;right:20px;bottom:20px;z-index:45;display:flex;align-items:center;gap:10px;background:rgba(251,246,241,.92);backdrop-filter:blur(8px);border:1px solid rgba(198,162,107,.5);border-radius:999px;padding:8px 16px 8px 8px;box-shadow:0 12px 30px -12px rgba(90,42,50,.45);cursor:pointer;font-family:Jost,sans-serif;font-weight:300;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--wine)}
+.music .disc{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,var(--ivory) 0 18%,var(--wine) 19% 100%);display:grid;place-items:center;color:var(--ivory);font-size:14px}
+.music.on .disc{animation:spin 4s linear infinite}
+.music .bars{display:none;gap:2px;align-items:flex-end;height:14px}
+.music.on .bars{display:flex}
+.music .bars i{width:2px;background:var(--rose);animation:eq 1s ease-in-out infinite}
+.music .bars i:nth-child(2){animation-delay:.2s}.music .bars i:nth-child(3){animation-delay:.4s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes eq{0%,100%{height:3px}50%{height:14px}}
+@media (max-width:600px){.music .lbl{display:none}.music{padding:6px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div>
+    <div class="ui kicker">Together · Always</div>
+    <div class="arch"><img id="heroImg" alt="Ritu and Neelambuj together"></div>
+    <h1 class="script">Ritu <span class="amp">&amp;</span> Neelambuj</h1>
+    <p class="tag">Two souls, one story — remembered in the little moments at IIM Jammu</p>
+    <svg class="garland" viewBox="0 0 520 60" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true">
+      <path d="M10 32 C 90 10, 170 52, 260 30 S 430 10, 510 32"/>
+      <g opacity=".9">
+        <path d="M70 22 q8 -14 20 -10 q-6 12 -20 10z"/><path d="M118 38 q10 10 22 4 q-10 -10 -22 -4z"/>
+        <path d="M176 26 q6 -15 19 -13 q-4 13 -19 13z"/><path d="M330 22 q-8 -14 -20 -10 q6 12 20 10z"/>
+        <path d="M382 38 q-10 10 -22 4 q10 -10 22 -4z"/><path d="M440 26 q-6 -15 -19 -13 q4 13 19 13z"/>
+      </g>
+      <g transform="translate(260 30)"><circle r="5"/><path d="M0 -5 q6 -10 0 -16 q-6 6 0 16z M5 0 q10 -6 16 0 q-6 6 -16 0z M0 5 q6 10 0 16 q-6 -6 0 -16z M-5 0 q-10 6 -16 0 q6 -6 16 0z"/></g>
+    </svg>
+  </div>
+  <a class="scroll-cue ui" href="#together">Begin<span></span></a>
+</header>
+
+<nav id="nav">
+  <a href="#together">Together <small id="nT"></small></a>
+  <a href="#bride">Ritu <small id="nB"></small></a>
+  <a href="#groom">Neelambuj <small id="nG"></small></a>
+  <a href="#memories">Memories <small id="nM"></small></a>
+</nav>
+
+<section id="together">
+  <div class="head reveal">
+    <div class="ui" style="color:var(--rose);margin-bottom:6px">Ritu &amp; Neelambuj</div>
+    <h2 class="script">Together</h2>
+    <p>Before the vows, there were these moments.</p>
+    <svg class="divider" viewBox="0 0 220 26" fill="none" stroke="currentColor" stroke-width="1"><path d="M4 13 H86 M134 13 H216"/><path d="M110 4 C 98 4, 96 13, 110 22 C 124 13, 122 4, 110 4 z"/><circle cx="92" cy="13" r="2"/><circle cx="128" cy="13" r="2"/></svg>
+  </div>
+  <div class="polaroids" id="gTogether"></div>
+</section>
+
+<div class="quote reveal">
+  <q>Somewhere between the classrooms, the festivals and the late-night laughter, a story quietly began.</q>
+  <span class="ui">— Chapter One</span>
+</div>
+
+<section id="bride">
+  <div class="head reveal">
+    <div class="ui" style="color:var(--rose);margin-bottom:6px">The Bride</div>
+    <h2 class="script">Ritu</h2>
+    <p>Grace, laughter, and a smile that lit up every room.</p>
+    <svg class="divider" viewBox="0 0 220 26" fill="none" stroke="currentColor" stroke-width="1"><path d="M4 13 H86 M134 13 H216"/><path d="M110 4 C 98 4, 96 13, 110 22 C 124 13, 122 4, 110 4 z"/><circle cx="92" cy="13" r="2"/><circle cx="128" cy="13" r="2"/></svg>
+  </div>
+  <div class="masonry" id="gBride"></div>
+</section>
+
+<section id="groom">
+  <div class="head reveal">
+    <div class="ui" style="color:var(--rose);margin-bottom:6px">The Groom</div>
+    <h2 class="script">Neelambuj</h2>
+    <p>Easy charm, warm heart, and always the life of the party.</p>
+    <svg class="divider" viewBox="0 0 220 26" fill="none" stroke="currentColor" stroke-width="1"><path d="M4 13 H86 M134 13 H216"/><path d="M110 4 C 98 4, 96 13, 110 22 C 124 13, 122 4, 110 4 z"/><circle cx="92" cy="13" r="2"/><circle cx="128" cy="13" r="2"/></svg>
+  </div>
+  <div class="masonry" id="gGroom"></div>
+</section>
+
+<section id="memories">
+  <div class="head reveal">
+    <div class="ui" style="color:var(--rose);margin-bottom:6px">Friends, Trips &amp; Late Nights</div>
+    <h2 class="script">Memories</h2>
+    <p>The people, the places and the laughter that shaped their story.</p>
+    <svg class="divider" viewBox="0 0 220 26" fill="none" stroke="currentColor" stroke-width="1"><path d="M4 13 H86 M134 13 H216"/><path d="M110 4 C 98 4, 96 13, 110 22 C 124 13, 122 4, 110 4 z"/><circle cx="92" cy="13" r="2"/><circle cx="128" cy="13" r="2"/></svg>
+  </div>
+  <div class="masonry" id="gMem"></div>
+</section>
+
+<footer class="reveal">
+  <div class="script">Forever begins now</div>
+  <p>Ritu &amp; Neelambuj — with love, from every frame we found of you.</p>
+</footer>
+
+<div id="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous">‹</button><img alt=""><button class="n" aria-label="Next">›</button><div class="cap"></div></div>
+
+<script>
+const $ = s => document.querySelector(s);
+let all = [], list = [], cur = 0;
+const lb = $('#lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.cap');
+const nice = a => (a || '').replace(/_/g, ' ').replace(/Dibnner/i, 'Dinner').replace(/\bMBA0?(\d)/i, 'MBA $1').replace(/\s+/g, ' ').trim();
+
+function open(group, i) { list = group; show(i); lb.classList.add('open'); }
+function show(i) { cur = (i + list.length) % list.length; const p = list[cur]; lbImg.src = 'photos/' + p.file; lbCap.textContent = nice(p.album) + '  ·  ' + (cur + 1) + ' / ' + list.length; }
+lb.querySelector('.x').onclick = () => lb.classList.remove('open');
+lb.querySelector('.p').onclick = e => { e.stopPropagation(); show(cur - 1); };
+lb.querySelector('.n').onclick = e => { e.stopPropagation(); show(cur + 1); };
+lb.onclick = e => { if (e.target === lb) lb.classList.remove('open'); };
+document.addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') lb.classList.remove('open'); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+
+const LOVE = ['you & me', 'always', 'my favourite person', 'home', 'just us', 'forever', 'our little moments'];
+function fill(el, group, kind) {
+  group.forEach((p, i) => {
+    const f = document.createElement('figure');
+    f.className = (kind ? kind + ' ' : '') + 'reveal';
+    f.innerHTML = '<img loading="lazy" src="thumbs/' + p.file + '" alt="">' + '<figcaption>' + (kind === 'polaroid' ? LOVE[i % LOVE.length] : nice(p.album)) + '</figcaption>';
+    f.onclick = () => open(group, i);
+    el.appendChild(f);
+  });
+}
+
+function petals() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const n = innerWidth < 600 ? 8 : 16;
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement('div'); d.className = 'petal';
+    const s = 0.6 + Math.random() * 0.8;
+    d.style.left = Math.random() * 100 + 'vw';
+    d.style.width = 14 * s + 'px'; d.style.height = 18 * s + 'px';
+    d.style.setProperty('--drift', (Math.random() * 160 - 80) + 'px');
+    d.style.animationDuration = (11 + Math.random() * 10) + 's';
+    d.style.animationDelay = (-Math.random() * 20) + 's';
+    d.style.opacity = 0.45 + Math.random() * 0.4;
+    document.body.appendChild(d);
+  }
+}
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+
+fetch('photos.json').then(r => r.json()).then(d => {
+  all = d;
+  const T = d.filter(p => p.cat === 'Together'), B = d.filter(p => p.cat === 'Bride'), G = d.filter(p => p.cat === 'Groom');
+  $('#nT').textContent = T.length; $('#nB').textContent = B.length; $('#nG').textContent = G.length;
+  fill($('#gTogether'), T, 'polaroid'); fill($('#gBride'), B, ''); fill($('#gGroom'), G, ''); const M = d.filter(p => p.cat === 'Memories'); $('#nM').textContent = M.length; fill($('#gMem'), M, '');
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  if (T.length) {
+    let k = 0; const hero = $('#heroImg'), bg = $('#heroBg');
+    const set = () => { const src = 'photos/' + T[k % T.length].file; hero.style.opacity = 0; setTimeout(() => { hero.src = src; bg.style.backgroundImage = 'url(' + src + ')'; document.querySelector('.arch').style.setProperty('--hero', 'url(' + src + ')'); hero.onload = () => hero.style.opacity = 1; }, 500); k++; };
+    set(); setInterval(set, 6000);
+  }
+  const secs = ['together', 'bride', 'groom', 'memories'].map(id => document.getElementById(id));
+  addEventListener('scroll', () => { const y = scrollY + 140; let on = ''; secs.forEach(s => { if (s.offsetTop <= y) on = s.id; }); document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + on)); }, { passive: true });
+  petals();
+});
+</script>
+<div id="yt"></div>
+<button class="music" id="music" aria-label="Play or pause the song"><span class="disc">♪</span><span class="lbl" id="mlbl">Tap to play our song</span><span class="bars"><i></i><i></i><i></i></span></button>
+<script>
+(function(){
+  const VID = 'vGJTaP6anOU';
+  const btn = document.getElementById('music'), lbl = document.getElementById('mlbl');
+  let player = null, ready = false, wanted = true, playing = false;
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+  window.onYouTubeIframeAPIReady = function(){
+    player = new YT.Player('yt', { width: 1, height: 1, videoId: VID,
+      playerVars: { autoplay: 1, controls: 0, loop: 1, playlist: VID, playsinline: 1, rel: 0 },
+      events: {
+        onReady: function(){ ready = true; player.setVolume(70); if (wanted) player.playVideo(); },
+        onStateChange: function(e){
+          if (e.data === YT.PlayerState.ENDED) { player.seekTo(0); player.playVideo(); }
+          playing = (e.data === YT.PlayerState.PLAYING);
+          btn.classList.toggle('on', playing);
+          lbl.textContent = playing ? "Can't Help Falling in Love" : 'Tap to play our song';
+        }
+      }});
+  };
+  function start(){ if (ready && wanted && !playing) player.playVideo(); }
+  ['pointerdown','keydown','touchstart'].forEach(ev => document.addEventListener(ev, function(e){ if (e.target.closest && e.target.closest('#music')) return; start(); }, { passive: true }));
+  btn.addEventListener('click', function(){
+    if (!ready) return;
+    if (playing) { wanted = false; player.pauseVideo(); } else { wanted = true; player.playVideo(); }
+  });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) start(); });
+})();
+</script>
+</body>
+</html>
