@@ -5,6 +5,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#B0124F">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Ritu & Neelambuj — Together, always</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,6 +65,8 @@ a{color:inherit}
 .names h2{font-size:clamp(64px,9.5vw,128px);color:var(--teal-deep);margin:10px 0 0;letter-spacing:-.01em}
 .names h2 .and{display:block;font-size:.45em;color:var(--marigold);margin:4px 0 8px .1em}
 .names .devanagari{font-family:'Rozha One',serif;font-size:clamp(24px,2.6vw,30px);color:var(--gold);margin-top:18px}
+.names .date{font-size:clamp(20px,2.2vw,24px);font-weight:400;color:var(--rani);margin-top:16px}
+.names .date span{display:block;font-size:16px;font-weight:300;color:var(--muted)}
 .names p.lede{max-width:34ch;font-size:20px;color:var(--muted);margin-top:18px}
 .petal{position:absolute;top:-30px;width:12px;height:16px;border-radius:60% 0 60% 0;background:radial-gradient(circle at 30% 30%,var(--haldi),var(--marigold) 70%);opacity:.8;pointer-events:none;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(520deg)}}
@@ -160,7 +165,7 @@ footer p{font-size:20px;margin-top:10px;color:var(--gold-soft)}
   <div class="card">
     <div class="pre">Together, always</div>
     <h1 class="display">Ritu<span>&amp;</span>Neelambuj</h1>
-    <p class="sub">are getting married</p>
+    <p class="sub">are getting married on Saturday, 12 December 2026</p>
     <button class="seal" id="openBtn" aria-label="Open the invitation">R&nbsp;N</button>
     <p class="hint">Tap the seal to open the invitation</p>
   </div>
@@ -179,6 +184,7 @@ footer p{font-size:20px;margin-top:10px;color:var(--gold-soft)}
       <div class="hindi display">Together, always</div>
       <h2 class="display">Ritu<span class="and">&amp;</span>Neelambuj</h2>
       <div class="devanagari">रितु और नीलाम्बुज</div>
+      <div class="date">Saturday, 12 December 2026<span id="countdown"></span></div>
       <p class="lede">From the classrooms, festivals and late nights of IIM Jammu to a lifetime together.</p>
     </div>
   </div>
@@ -222,7 +228,7 @@ footer p{font-size:20px;margin-top:10px;color:var(--gold-soft)}
 <footer>
   <svg class="toran" id="toranBottom" viewBox="0 0 1200 84" preserveAspectRatio="none" aria-hidden="true"></svg>
   <div class="big display">Forever begins now</div>
-  <p>With love for Ritu &amp; Neelambuj</p>
+  <p>Ritu &amp; Neelambuj, 12 December 2026</p>
 </footer>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous photo">‹</button><img alt=""><button class="n" aria-label="Next photo">›</button><div class="cap"></div></div>
@@ -327,6 +333,15 @@ window.onYouTubeIframeAPIReady = function () {
 function play() { wanted = true; if (ready) player.playVideo(); }
 mbtn.onclick = () => { if (playing) { wanted = false; player.pauseVideo(); } else play(); };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && wanted && ready && !playing) player.playVideo(); });
+
+/* Countdown to 12 December 2026 (IST) */
+(function () {
+  const el = document.getElementById('countdown'); if (!el) return;
+  const ist = new Date(Date.now() + (330 + new Date().getTimezoneOffset()) * 60000);
+  const today = Date.UTC(ist.getFullYear(), ist.getMonth(), ist.getDate());
+  const days = Math.round((Date.UTC(2026, 11, 12) - today) / 86400000);
+  el.textContent = days > 1 ? days + ' days to go' : days === 1 ? 'Tomorrow' : days === 0 ? 'Today is the day' : 'Married on 12 December 2026';
+})();
 
 /* Open the invitation */
 function openInvite() {
