@@ -26,6 +26,47 @@
 <link rel="preload" as="image" href="assets/hero.webp" type="image/webp" fetchpriority="high" media="(min-width: 761px)">
 <link rel="preload" as="image" href="assets/hero-m.webp" type="image/webp" fetchpriority="high" media="(max-width: 760px)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Source+Sans+3:wght@400;600&display=swap">
+
+
+
+<style id="efup">
+.efLive{display:flex;align-items:flex-start;gap:10px;margin-top:18px;font:400 14px/1.5 var(--b);color:var(--mut);max-width:34em;min-height:1.5em}
+.efLive i{flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 rgba(var(--amber-rgb),.5);animation:efGlow 3.6s ease-in-out infinite}
+.efLive b{color:var(--ink);font-weight:600}
+@keyframes efGlow{50%{box-shadow:0 0 0 7px rgba(var(--amber-rgb),0)}}
+/* breathe */
+.efBreath{display:flex;align-items:center;gap:22px;margin:30px 0 18px;max-width:560px}
+.efBreath .orb{position:relative;flex:none;width:118px;height:118px;border-radius:50%;border:0;background:none;cursor:pointer;color:var(--moon);font:inherit}
+.efBreath .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(243,230,210,.35)}
+.efBreath .core{position:absolute;inset:12px;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(255,236,205,.95),rgba(var(--amber-rgb),.55) 55%,rgba(var(--amber-rgb),0) 72%);transform:scale(.8);transition:transform 5s cubic-bezier(.45,0,.55,1);box-shadow:0 0 60px rgba(var(--amber-rgb),.25)}
+.efBreath.in .core{transform:scale(1.12)}
+.efBreath .lbl{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:400 italic 14px/1.15 var(--d);color:#2a2230;padding:0 22px;pointer-events:none}
+.efBreath .efBn{font:400 15.5px/1.55 var(--b);color:rgba(243,230,210,.8);margin:0}
+/* candle */
+.efCandle{margin-top:44px;padding:30px;border-radius:24px;background:var(--dusk);color:var(--moon);position:relative;overflow:hidden}
+.efCandle:before{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(var(--amber-rgb),.22),transparent 70%)}
+.efCandle .eyebrow{color:var(--amber-l)}
+.efCandle h3{font:400 clamp(1.5rem,2.4vw,2rem)/1.1 var(--d);margin:12px 0 8px}
+.efCandle p{color:rgba(243,230,210,.75);font-size:15px;margin:0}
+.efCandle form{position:relative;display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.efCandle input{flex:1 1 200px;min-height:52px;border-radius:999px;border:1px solid rgba(243,230,210,.3);background:rgba(255,255,255,.06);color:var(--moon);padding:0 20px;font:400 16px var(--b)}
+.efCandle input::placeholder{color:rgba(243,230,210,.45)}
+.efCandle input:focus{outline:none;border-color:var(--amber)}
+.efCandle .row{position:relative;display:flex;flex-wrap:wrap;gap:18px 22px;margin-top:24px;min-height:10px}
+.efC{display:flex;flex-direction:column;align-items:center;gap:8px;width:74px;animation:efRise 1.4s var(--ease) both}
+.efC .fl{position:relative;width:14px;height:24px}
+.efC .fl:before{content:"";position:absolute;inset:0;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6dc,#ffcf7a 45%,rgba(224,164,88,.2) 75%,transparent);filter:blur(.3px);transform-origin:50% 100%;animation:efFlick 2.8s ease-in-out infinite}
+.efC .fl:after{content:"";position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:radial-gradient(circle,rgba(var(--amber-rgb),.28),transparent 65%);animation:efHalo 2.8s ease-in-out infinite}
+.efC .wx{width:22px;height:34px;border-radius:5px 5px 3px 3px;background:linear-gradient(90deg,#efe4d1,#fbf5ea 45%,#e2d4bd)}
+.efC span{font:400 italic 14px/1.2 var(--d);color:var(--moon);text-align:center;word-break:break-word}
+@keyframes efFlick{0%,100%{transform:scaleY(1) rotate(-1deg)}30%{transform:scaleY(1.08) rotate(1.5deg)}60%{transform:scaleY(.94) rotate(-1.5deg)}}
+@keyframes efHalo{50%{opacity:.7;transform:scale(1.08)}}
+@keyframes efRise{from{opacity:0;transform:translateY(10px)}}
+/* footer word: evening light */
+footer.close .word{background:linear-gradient(180deg,rgba(243,211,166,0) 0%,rgba(243,211,166,0) var(--ef,100%),rgba(243,211,166,.55) calc(var(--ef,100%) + 18%),rgba(224,164,88,.35));-webkit-background-clip:text;background-clip:text}
+@media(max-width:760px){.efBreath{flex-direction:column;align-items:flex-start;gap:14px}.efCandle{padding:24px 20px}.efC{width:64px}}
+@media(prefers-reduced-motion:reduce){.efLive i,.efC .fl:before,.efC .fl:after,.efC{animation:none}.efBreath .core{transition:none}}
+</style>
 </head>
 <body>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VeterinaryCare","name":"Evenfall Home Pet Care (fictional demo)","description":"Fictional demo business. Mobile veterinarian offering in-home euthanasia, quality-of-life consultations, hospice visits and aftercare.","areaServed":["Seattle","Eastside","North King County","South King County"],"address":{"@type":"PostalAddress","addressLocality":"Seattle","addressRegion":"WA","addressCountry":"US"},"telephone":"+1-206-555-0148","priceRange":"$160–$595","openingHours":"Mo-Su 07:00-22:00","employee":{"@type":"Person","name":"Dr. Hannah Lowe, DVM (fictional)"}}</script>
@@ -486,6 +527,7 @@ dialog.sheet[open]{animation:fadein .5s ease}
     <li>Euthanasia from $495</li>
     <li>Answering 7&nbsp;am–10&nbsp;pm, every day</li>
    </ul>
+<!-- EFLIVE --><p class="efLive" id="efLive" aria-live="polite"><i aria-hidden="true"></i><span id="efLiveT">Seattle</span></p><!-- /EFLIVE -->
   </div>
   <figure>
    <div class="arch"><picture><source media="(max-width:760px)" srcset="assets/hero-m.webp" width="800" height="880"><img src="assets/hero.webp" width="1000" height="1250" alt="An old brown dog asleep on a wooden floor, stretched out in a patch of warm evening sunlight." fetchpriority="high" decoding="async"></picture></div>
@@ -573,7 +615,12 @@ dialog.sheet[open]{animation:fadein .5s ease}
   <p class="eyebrow rv">An interlude</p>
   <h2 id="rush-h" class="rv">You don’t have to <em>rush</em>.</h2>
   <p class="rv">Take the time you need. We can sit with you for as long as you like before anything begins, and you can pause or stop at any point. If today isn’t the day after all, that’s all right too.</p>
-  <p class="cap rv">Stock photograph (Pexels)</p>
+  
+<!-- EFBREATH --><div class="efBreath rv" id="efBreath">
+ <button type="button" class="orb" id="efOrb" aria-pressed="false" aria-label="Breathe with us. Press to start or stop a slow breathing guide."><span class="ring"></span><span class="core"></span><span class="lbl" id="efOrbL">Breathe with us</span></button>
+ <p class="efBn" id="efBn">If this moment feels heavy, take a slow breath here first. In for five, out for five.</p>
+</div><!-- /EFBREATH -->
+<p class="cap rv">Stock photograph (Pexels)</p>
  </div>
 </section>
 
@@ -732,6 +779,11 @@ dialog.sheet[open]{animation:fadein .5s ease}
     <li class="rv"><span class="k">For children</span><div><b>Saying goodbye, explained simply</b><p>A short printed guide we leave with families, with honest words for different ages and ideas for a small remembrance.</p></div></li>
     <li class="rv"><span class="k">From us</span><div><b>A card, and a call if you’d like one</b><p>Dr. Lowe writes to every family. A week later, we check in, only if you’ve said that’s welcome.</p></div></li>
    </ul>
+<!-- EFCANDLE --><div class="efCandle rv" id="efCandle">
+ <div class="top"><div><p class="eyebrow">A small light</p><h3>Light a candle for them</h3><p>Write their name, and we’ll keep a quiet light here for them. It stays on this device only.</p></div></div>
+ <form id="efCF" autocomplete="off"><label class="vh" for="efCN">Their name</label><input id="efCN" maxlength="24" placeholder="Their name, like Biscuit"><button class="btn soft" type="submit">Light a candle</button></form>
+ <div class="row" id="efCR" aria-live="polite"></div>
+</div><!-- /EFCANDLE -->
   </div>
  </div>
 </section>
@@ -1173,6 +1225,47 @@ d.addEventListener('visibilitychange',()=>{if(!au||!on)return;if(d.hidden)au.pau
   x.fillStyle='rgba(239,231,219,.85)';x.fillRect(10,42,44,2.4);x.fillStyle='rgba(239,231,219,.4)';x.fillRect(18,48,28,2);
   try{fav.href=c.toDataURL('image/png')}catch(e){return}requestAnimationFrame(f)}
  requestAnimationFrame(f)})();
+})();
+</script>
+
+
+
+<script id="efup-js">
+(()=>{
+const $=q=>document.querySelector(q);const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 1. Seattle line: time, phones open or not, sunset */
+const tz='America/Los_Angeles',T=$('#efLiveT');
+const parts=()=>{const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=k=>+f.find(p=>p.type===k).value;return{h:g('hour')%24,m:g('minute')}};
+const fmt=(h,m)=>((h%12)||12)+':'+String(m).padStart(2,'0')+(h<12?' am':' pm');
+let SS=null;
+const paint=()=>{if(!T)return;const n=parts(),t=n.h*60+n.m;let a=`<b>Seattle, ${fmt(n.h,n.m)}.</b> `;
+ a+=(t>=7*60&&t<22*60)?'Phones are answered now, by a calm voice.':'Our phones open at 7 am. A text sent now is read first thing.';
+ if(SS){const m=/T(\d\d):(\d\d)/.exec(SS);if(m){const sh=+m[1],sm=+m[2];a+=(t<sh*60+sm)?` Sunset today at ${fmt(sh,sm)}.`:` The sun set at ${fmt(sh,sm)}; evening visits run until 9 pm.`}}
+ T.innerHTML=a};
+paint();setInterval(paint,30000);
+fetch('https://api.open-meteo.com/v1/forecast?latitude=47.61&longitude=-122.33&daily=sunset&timezone=America%2FLos_Angeles&forecast_days=1').then(r=>r.json()).then(d=>{SS=d.daily.sunset[0];paint()}).catch(()=>{});
+
+/* 2. breathe with us */
+const box=$('#efBreath'),orb=$('#efOrb'),L=$('#efOrbL');let on=false,tm=0,cnt=0;
+const cycle=()=>{if(!on)return;const inh=!box.classList.contains('in');box.classList.toggle('in',inh);L.textContent=inh?'Breathe in…':'And out…';if(!inh)cnt++;
+ if(cnt>=6){stop();L.textContent='Thank you';setTimeout(()=>{if(!on)L.textContent='Breathe with us'},3000);return}tm=setTimeout(cycle,5000)};
+const stop=()=>{on=false;clearTimeout(tm);box.classList.remove('in');orb.setAttribute('aria-pressed','false');L.textContent='Breathe with us'};
+if(orb)orb.addEventListener('click',()=>{if(on){stop();return}on=true;cnt=0;orb.setAttribute('aria-pressed','true');cycle()});
+
+/* 3. light a candle (kept on this device) */
+const KEY='evenfall-candles',row=$('#efCR'),form=$('#efCF'),inp=$('#efCN');
+let C=[];try{C=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){C=[]}
+const esc=x=>x.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const draw=()=>{if(!row)return;row.innerHTML=C.slice(-12).map(n=>`<div class="efC"><div class="fl"></div><div class="wx"></div><span>${esc(n)}</span></div>`).join('')};
+draw();
+if(form)form.addEventListener('submit',e=>{e.preventDefault();const n=inp.value.trim().slice(0,24);if(!n){inp.focus();return}C.push(n);try{localStorage.setItem(KEY,JSON.stringify(C.slice(-24)))}catch(e){}draw();inp.value='';inp.placeholder='Another name, if you’d like'});
+
+/* 4. footer word fills with evening light as you arrive */
+const w=document.querySelector('footer.close .word');
+if(w&&!R){const up=()=>{const r=w.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh-r.top)/(vh*.8)));w.style.setProperty('--ef',(100-p*100).toFixed(1)+'%')};addEventListener('scroll',up,{passive:true});up()}
+
+/* 5. hidden tab */
+const t0=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'Take all the time you need.':t0});
 })();
 </script>
 </body>
