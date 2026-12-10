@@ -26,6 +26,41 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" imagesrcset="assets/hero-poster-m.webp 800w, assets/hero-poster.webp 1280w" imagesizes="(max-width: 1020px) 100vw, 58vw" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Geist:wght@400;500;600&display=swap">
+<style id="lsup">
+/* live flight check */
+.lsSky{grid-column:1/13;margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(90deg,rgba(var(--cyan-rgb),.06),rgba(var(--gold-rgb),.04));font:400 14.5px/1.45 var(--b);color:var(--tx2)}
+.lsSky .lbl{display:inline-flex;align-items:center;gap:8px;font:500 11.5px/1 var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.lsSky .lbl i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 2.4s var(--soft) infinite}
+.lsSky b{font-weight:500;color:var(--tx)}
+.lsSky .v{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font:500 13px/1 var(--b);border:1px solid var(--line2)}
+.lsSky .v.go{color:#9ff0c4;border-color:rgba(159,240,196,.35);background:rgba(159,240,196,.07)}
+.lsSky .v.watch{color:var(--gold-h);border-color:rgba(var(--gold-rgb),.4);background:rgba(var(--gold-rgb),.08)}
+.lsSky .v.hold{color:#ffb3c8;border-color:rgba(var(--mag-rgb),.4);background:rgba(var(--mag-rgb),.08)}
+.lsSky .moon{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:5px;background:#e9ecff;box-shadow:0 0 8px rgba(233,236,255,.5)}
+.lsSky small{flex-basis:100%;font-size:12px;color:var(--mut)}
+/* altitude meter */
+.lsAlt{position:fixed;right:18px;top:50%;z-index:40;height:min(46vh,380px);transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;opacity:0;transition:opacity .6s}
+.lsAlt.on{opacity:1}
+.lsAlt .tr{position:relative;flex:1;width:2px;background:linear-gradient(0deg,rgba(190,200,255,.08),rgba(190,200,255,.22));border-radius:2px}
+.lsAlt .tr:before{content:"";position:absolute;left:-4px;right:-4px;top:0;bottom:0;background:repeating-linear-gradient(0deg,transparent 0 calc(10% - 1px),rgba(190,200,255,.28) calc(10% - 1px) 10%);-webkit-mask:linear-gradient(90deg,#000 0 3px,transparent 3px 7px,#000 7px)}
+.lsAlt .dr{position:absolute;left:50%;bottom:0;width:12px;height:12px;margin:0 0 -6px -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(var(--cyan-rgb),.25),0 0 18px var(--cyan),0 0 40px rgba(var(--cyan-rgb),.6)}
+.lsAlt .n{font:500 11px/1.2 var(--b);letter-spacing:.12em;color:var(--mut);text-align:center;white-space:nowrap}
+.lsAlt .n b{display:block;font:500 15px/1.1 var(--d);letter-spacing:-.02em;color:var(--tx)}
+.lsAlt .cap{font:500 10px/1 var(--b);letter-spacing:.14em;color:var(--mut)}
+@media (max-width:1020px),(pointer:coarse){.lsAlt{display:none}}
+/* cursor drone */
+.lsCur{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:100%;height:100%}
+/* footer swarm word */
+footer .lsWordWrap{position:relative}
+footer .lsWordWrap canvas{position:absolute;inset:-30px 0;width:100%;height:calc(100% + 60px);pointer-events:none}
+footer .lsWordWrap.live .word{-webkit-text-stroke-color:rgba(var(--tx-rgb),.06);background:none}
+footer .lsHint{text-align:center;font:500 12px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:-14px 0 26px}
+/* twinkles on headline words */
+h2 em{position:relative}
+.lsTw{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff,0 0 16px var(--cyan);opacity:0;pointer-events:none;animation:lsTw 3.2s ease-in-out infinite}
+@keyframes lsTw{0%,100%{opacity:0;transform:scale(.3)}45%{opacity:.95;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.lsTw{display:none}}
+</style>
 </head>
 <body>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","EntertainmentBusiness"],"name":"Lumen Swarm","description":"Drone light shows of 100 to 1,000 drones for weddings, proposals, New Year’s Eve, brand launches, councils, festivals and sport, with custom logo and animation design, aviation approvals, safety and insurance handled. Demo concept site for a fictional business.","founder":[{"@type":"Person","name":"Ava Nguyen"},{"@type":"Person","name":"Sam Whitlock"}],"address":{"@type":"PostalAddress","addressLocality":"Brisbane","addressRegion":"QLD","addressCountry":"AU"},"areaServed":["Brisbane","Gold Coast","Sunshine Coast","Queensland","Australia"],"priceRange":"AUD 9500–78000+","currenciesAccepted":"AUD","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:30"}],"makesOffer":[{"@type":"Offer","name":"Proposal, 100 drones","price":"9500","priceCurrency":"AUD"},{"@type":"Offer","name":"Celebration, 200 drones","price":"18000","priceCurrency":"AUD"},{"@type":"Offer","name":"Spectacular, 500 drones","price":"42000","priceCurrency":"AUD"}],"sameAs":[]}</script>
@@ -420,6 +455,7 @@ footer{position:relative;padding:var(--pad) 0 calc(28px + env(safe-area-inset-bo
  <span class="rp" aria-hidden="true"></span>
 </div></header>
 <p class="vh" id="sndSt" role="status" aria-live="polite"></p>
+<!-- LSALT --><div class="lsAlt" id="lsAlt" aria-hidden="true"><span class="cap">120 m</span><span class="tr"><i class="dr" id="lsDr"></i></span><span class="n"><b id="lsAltN">0 m</b>altitude</span></div><!-- /LSALT -->
 <main id="main">
 
 <!-- hero -->
@@ -449,6 +485,7 @@ footer{position:relative;padding:var(--pad) 0 calc(28px + env(safe-area-inset-bo
   <li><b class="num">$20M</b>public liability</li>
   <li><b class="num">4.9</b>across 86 sample reviews</li>
  </ul>
+  <!-- LSSKY --><p class="lsSky rv" id="lsSky" style="--dl:.5s"><span class="lbl"><i></i>Tonight over Brisbane</span><span id="lsSkyT">Checking the sky…</span><small>Live wind and sunset from Open-Meteo. Go / watch / hold is a sample guide; on a real night the pilot and safety officer make the call.</small></p><!-- /LSSKY -->
 </div></section>
 
 <!-- film -->
@@ -1074,6 +1111,96 @@ function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!fav
 window.__lsDrawFav=drawFav;window.__lsSound=TR;window.__lsAU=AU;window.__lsBK=BK;window.__lsD=D;window.__lsSW=SW;window.__lsPLAY=PLAY;window.__lsHS=HS;window.__lsShape=shapePts;window.__lsDrawStill=drawStill;window.__lsSprite=sprFor;
 if(reduce){heroStep(0);heroStep(0);HS.draw(0);SW.light(1,0);SW.lit.fill(1);preview(lastShape,true);SW.draw(0)}
 requestAnimationFrame(tick);
+})();
+</script>
+<script id="lsup-js">
+(function(){
+const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+/* ---- live flight check: Brisbane time, sunset, dark-enough time, wind, moon ---- */
+const tz='Australia/Brisbane',T=$('#lsSkyT');
+const fmt=d=>d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit',timeZone:tz}).replace(' ','').toLowerCase();
+function moon(){const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14)/864e5,age=((Date.now()/864e5-ref)%syn+syn)%syn,f=age/syn;
+ const names=[[.03,'New moon, the darkest sky'],[.22,'Waxing crescent'],[.28,'First quarter'],[.47,'Waxing gibbous'],[.53,'Full moon'],[.72,'Waning gibbous'],[.78,'Last quarter'],[.97,'Waning crescent'],[1.01,'New moon, the darkest sky']];
+ return names.find(n=>f<n[0])[1]}
+let W=null;
+function render(){if(!T)return;const now=new Date(),t=fmt(now);let h='<b>'+t+'</b> in Brisbane.';
+ if(W){const ss=W.ss,dark=new Date(ss.getTime()+30*6e4);
+  if(now<ss)h+=' Sunset at <b>'+fmt(ss)+'</b>, dark enough for drones from about <b>'+fmt(dark)+'</b>.';
+  else if(now<dark)h+=' The sun just set. Dark enough for drones from about <b>'+fmt(dark)+'</b>.';
+  else h+=' It’s dark now, so this is show time.';
+  const w=Math.round(W.wind),g=Math.round(W.gust);let cls='go',v='Good flying';
+  if(w>=35||g>=45){cls='hold';v='We’d hold'}else if(w>=25||g>=35){cls='watch';v='Breezy, we’d watch it'}
+  h+=' Wind <b>'+w+' km/h</b>'+(g>w+3?' (gusts '+g+')':'')+'. <span class="v '+cls+'">'+v+'</span>'}
+ h+=' <span><i class="moon" style="background:'+(moon().startsWith('New')?'#2a2f55':'#e9ecff')+'"></i>'+moon()+'</span>';
+ T.innerHTML=h}
+fetch('https://api.open-meteo.com/v1/forecast?latitude=-27.47&longitude=153.03&current=wind_speed_10m,wind_gusts_10m&daily=sunset&timezone=Australia%2FBrisbane&forecast_days=1')
+ .then(r=>r.json()).then(j=>{const ss=j.daily&&j.daily.sunset&&j.daily.sunset[0];if(!ss)throw 0;
+  W={ss:new Date(ss+':00+10:00'),wind:j.current.wind_speed_10m,gust:j.current.wind_gusts_10m};render()}).catch(()=>{render()});
+render();setInterval(render,30000);
+
+/* ---- altitude meter: scroll is the climb to 120 m ---- */
+const A=$('#lsAlt'),D=$('#lsDr'),N=$('#lsAltN');let shown=false;
+function alt(){if(!A)return;const max=document.documentElement.scrollHeight-innerHeight,p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+ D.style.bottom=(p*100)+'%';N.textContent=Math.round(p*120)+' m';const on=scrollY>innerHeight*.6;if(on!==shown){shown=on;A.classList.toggle('on',on)}}
+addEventListener('scroll',alt,{passive:true});addEventListener('resize',alt);alt();
+
+/* ---- cursor drone with a fading LED trail (mouse only) ---- */
+if(fine&&!reduce){const c=document.createElement('canvas');c.className='lsCur';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+ const x=c.getContext('2d');let dpr=Math.min(2,devicePixelRatio||1),mx=-99,my=-99,px=-99,py=-99,dots=[],last=0,act=0;
+ const size=()=>{c.width=innerWidth*dpr;c.height=innerHeight*dpr};size();addEventListener('resize',size);
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;act=performance.now()},{passive:true});
+ document.addEventListener('mouseleave',()=>{mx=my=-99});
+ const cols=['107,228,255','246,197,111','255,108,181'];
+ function f(t){requestAnimationFrame(f);if(document.hidden)return;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,innerWidth,innerHeight);
+  if(mx<0){return}
+  px+=(mx-px)*.22;py+=(my-py)*.22;if(px<-50){px=mx;py=my}
+  const over=document.elementFromPoint(mx,my),busy=over&&over.closest('input,textarea,select,label,button,a,.panel,#stage');
+  if(t-last>38&&t-act<900&&!busy){last=t;dots.push({x:px,y:py,b:t,c:cols[dots.length%3]});if(dots.length>26)dots.shift()}
+  x.globalCompositeOperation='lighter';
+  for(const d of dots){const a=1-(t-d.b)/1400;if(a<=0)continue;const r=2.2*a+.6;const g=x.createRadialGradient(d.x,d.y,0,d.x,d.y,r*5);g.addColorStop(0,'rgba(255,255,255,'+(.9*a)+')');g.addColorStop(.3,'rgba('+d.c+','+(.6*a)+')');g.addColorStop(1,'rgba('+d.c+',0)');x.fillStyle=g;x.beginPath();x.arc(d.x,d.y,r*5,0,7);x.fill()}
+  if(!busy){const g=x.createRadialGradient(px,py,0,px,py,14);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.25,'rgba(107,228,255,.55)');g.addColorStop(1,'rgba(107,228,255,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,14,0,7);x.fill()}
+  x.globalCompositeOperation='source-over'}
+ requestAnimationFrame(f)}
+
+/* ---- footer word becomes a swarm: drones scatter from the cursor and fly home ---- */
+const word=document.querySelector('footer .word');
+if(word){const wrap=document.createElement('div');wrap.className='lsWordWrap';word.parentNode.insertBefore(wrap,word);wrap.appendChild(word);
+ const hint=document.createElement('p');hint.className='lsHint';hint.setAttribute('aria-hidden','true');hint.textContent=fine?'Move through the swarm':'Touch the swarm';wrap.after(hint);
+ const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');wrap.appendChild(cv);const x=cv.getContext('2d');
+ let P=[],W2=0,H2=0,dpr=Math.min(2,devicePixelRatio||1),pt={x:-999,y:-999},vis=false,auto=0;
+ function build(){const r=cv.getBoundingClientRect();W2=r.width;H2=r.height;if(!W2||!H2)return;cv.width=W2*dpr;cv.height=H2*dpr;
+  const o=document.createElement('canvas');o.width=Math.round(W2);o.height=Math.round(H2);const ox=o.getContext('2d');const cs=getComputedStyle(word);
+  ox.fillStyle='#fff';ox.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;ox.textAlign='center';ox.textBaseline='middle';
+  try{ox.letterSpacing=cs.letterSpacing}catch(e){}
+  const wr=word.getBoundingClientRect();ox.fillText(word.textContent,W2/2,(wr.top-r.top)+wr.height/2);
+  const d=ox.getImageData(0,0,o.width,o.height).data,step=Math.max(3,Math.round(W2/170));const old=P;P=[];
+  for(let y=0;y<o.height;y+=step)for(let xx=0;xx<o.width;xx+=step){if(d[(y*o.width+xx)*4+3]>128){const p={hx:xx,hy:y,x:xx+(Math.random()-.5)*W2*.6,y:y+(Math.random()-.5)*H2*2,vx:0,vy:0,c:Math.random()<.12?1:Math.random()<.1?2:0,ph:Math.random()*6.28};P.push(p)}}
+  if(reduce)P.forEach(p=>{p.x=p.hx;p.y=p.hy});
+  wrap.classList.toggle('live',P.length>0)}
+ const ro=new ResizeObserver(()=>build());ro.observe(wrap);
+ document.fonts&&document.fonts.ready.then(build);
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting},{rootMargin:'100px'}).observe(wrap);
+ const mv=e=>{const r=cv.getBoundingClientRect();pt.x=e.clientX-r.left;pt.y=e.clientY-r.top};
+ wrap.parentNode.addEventListener('pointermove',mv,{passive:true});wrap.parentNode.addEventListener('pointerdown',mv,{passive:true});
+ wrap.parentNode.addEventListener('pointerleave',()=>{pt.x=pt.y=-999});
+ const C=['255,255,255','246,197,111','107,228,255'];
+ function f(t){requestAnimationFrame(f);if(!vis||document.hidden||!P.length)return;
+  let ax=pt.x,ay=pt.y;
+  if(!fine&&pt.x<-900&&!reduce){auto+=.012;ax=W2*(.5+.45*Math.sin(auto));ay=H2*(.5+.25*Math.sin(auto*1.7))}
+  x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W2,H2);x.globalCompositeOperation='lighter';
+  const R=Math.max(60,W2*.07);
+  for(const p of P){if(!reduce){const dx=p.x-ax,dy=p.y-ay,dd=dx*dx+dy*dy;if(dd<R*R){const k=(1-Math.sqrt(dd)/R)*2.4,a=Math.atan2(dy,dx);p.vx+=Math.cos(a)*k;p.vy+=Math.sin(a)*k}
+    p.vx+=(p.hx-p.x)*.035;p.vy+=(p.hy-p.y)*.035;p.vx*=.84;p.vy*=.84;p.x+=p.vx;p.y+=p.vy}
+   const tw=.65+.35*Math.sin(t/600+p.ph);x.fillStyle='rgba('+C[p.c]+','+(.85*tw)+')';x.beginPath();x.arc(p.x,p.y,1.5,0,7);x.fill();
+   x.fillStyle='rgba('+C[p.c]+','+(.12*tw)+')';x.beginPath();x.arc(p.x,p.y,4.5,0,7);x.fill()}
+  x.globalCompositeOperation='source-over'}
+ requestAnimationFrame(f)}
+
+/* ---- twinkles on headline words ---- */
+if(!reduce)document.querySelectorAll('h2 em').forEach((em,i)=>{for(let k=0;k<2;k++){const s=document.createElement('i');s.className='lsTw';s.setAttribute('aria-hidden','true');s.style.left=(15+Math.random()*75)+'%';s.style.top=(k?-.15:.1)*100+'%';s.style.animationDelay=(i*.7+k*1.6+Math.random())+'s';em.appendChild(s)}});
+
+/* ---- away tab ---- */
+const t0=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'✦ The drones are holding position…':t0});
 })();
 </script>
 </body>
