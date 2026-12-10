@@ -26,6 +26,44 @@
 <link rel="preload" as="image" href="assets/hero-poster.webp" type="image/webp" fetchpriority="high" media="(min-width: 701px)">
 <link rel="preload" as="image" href="assets/hero-poster-m.webp" type="image/webp" fetchpriority="high" media="(max-width: 700px)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@400;500;600&display=swap">
+<style id="ssup">
+/* live: the van today */
+.ssLive{margin-top:22px;max-width:560px;padding:14px 16px;border-radius:18px;background:rgba(var(--paper-rgb),.8);box-shadow:0 0 0 1px var(--line),0 20px 40px -30px rgba(var(--ink-rgb),.5);font:400 14.5px/1.5 var(--b);color:var(--ink2)}
+.ssLive .lbl{display:flex;align-items:center;gap:8px;font:700 11px/1 var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.ssLive .lbl i{width:8px;height:8px;border-radius:50%;background:var(--sea);box-shadow:0 0 0 3px rgba(var(--sea-rgb),.2)}
+.ssLive.off .lbl i{background:var(--sun);box-shadow:0 0 0 3px rgba(var(--sun-rgb),.25)}
+.ssLive b{color:var(--ink);font-weight:600}
+.ssLive .paw{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(var(--sun-rgb),.14);color:var(--ink)}
+.ssLive .paw.cool{background:rgba(var(--sea-rgb),.1)}
+.ssLive .paw:before{content:"";flex:none;width:20px;height:20px;margin-top:1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%230b3a45'%3E%3Cellipse cx='16' cy='21' rx='7' ry='6'/%3E%3Cellipse cx='7.5' cy='13' rx='3' ry='3.8'/%3E%3Cellipse cx='13' cy='8' rx='3' ry='3.8'/%3E%3Cellipse cx='19' cy='8' rx='3' ry='3.8'/%3E%3Cellipse cx='24.5' cy='13' rx='3' ry='3.8'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.ssLive small{display:block;margin-top:8px;font-size:11.5px;color:var(--mut)}
+@media (max-width:1020px){.hero .ssLive{order:8;max-width:none}}
+/* soap bubbles in the hero */
+.ssBub{position:absolute;z-index:5;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,.15) 18%,rgba(212,236,232,.12) 50%,rgba(255,209,158,.28) 72%,rgba(242,123,127,.22) 86%,rgba(255,255,255,.55) 100%);box-shadow:inset 0 0 6px rgba(255,255,255,.6);animation:ssRise linear forwards}
+.ssBub.pop{animation:ssPop .28s ease-out forwards!important}
+@keyframes ssRise{from{transform:translate(0,0) scale(.6);opacity:0}10%{opacity:1}to{transform:translate(var(--dx),-115%) scale(1);opacity:.9}}
+@keyframes ssPop{to{transform:scale(1.6);opacity:0}}
+.ssPopTxt{position:absolute;z-index:6;font:700 12px/1 var(--b);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4);pointer-events:none;animation:ssPt .7s ease-out forwards}
+@keyframes ssPt{to{transform:translateY(-22px);opacity:0}}
+.ssHint{position:absolute;left:16px;top:16px;z-index:6;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.85);font:700 11.5px/1 var(--b);color:var(--ink);pointer-events:none;transition:opacity .6s}
+/* paw prints walking down the page */
+.ssPaws{position:fixed;left:14px;top:0;bottom:0;width:46px;z-index:30;pointer-events:none}
+.ssPaws i{position:absolute;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%230b3a45'%3E%3Cellipse cx='16' cy='21' rx='7' ry='6'/%3E%3Cellipse cx='7.5' cy='13' rx='3' ry='3.8'/%3E%3Cellipse cx='13' cy='8' rx='3' ry='3.8'/%3E%3Cellipse cx='19' cy='8' rx='3' ry='3.8'/%3E%3Cellipse cx='24.5' cy='13' rx='3' ry='3.8'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:0;animation:ssPw 2.6s ease-out forwards}
+@keyframes ssPw{12%{opacity:.35}70%{opacity:.25}to{opacity:0}}
+@media (max-width:1020px),(pointer:coarse){.ssPaws{display:none}}
+/* bubbles off the headline words */
+h2 em{position:relative}
+h2 em .ssEb{position:absolute;bottom:60%;width:.22em;height:.22em;min-width:7px;min-height:7px;border-radius:50%;border:1.5px solid rgba(var(--sea-rgb),.55);background:rgba(255,255,255,.35);opacity:0;pointer-events:none}
+h2 em.ssGo .ssEb{animation:ssEb 1.6s ease-out forwards}
+@keyframes ssEb{0%{opacity:0;transform:translateY(0) scale(.4)}20%{opacity:1}85%{opacity:.9;transform:translateY(-1.1em) scale(1)}100%{opacity:0;transform:translateY(-1.2em) scale(1.5)}}
+@media (prefers-reduced-motion:reduce){h2 em .ssEb{display:none}}
+/* wash the footer word */
+footer .ssWash{position:relative}
+footer .ssWash canvas{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+footer .ssWash.live .word{color:rgba(var(--sun-l-rgb),.9);-webkit-text-stroke-color:rgba(var(--sun-l-rgb),.9);text-shadow:0 0 30px rgba(var(--sun-l-rgb),.35)}
+footer .ssWh{text-align:center;font:700 11.5px/1 var(--b);letter-spacing:.16em;text-transform:uppercase;color:rgba(var(--sun-l-rgb),.75);margin:4px 0 22px}
+footer .ssWh.done{color:var(--sun-l)}
+</style>
 </head>
 <body>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","additionalType":"https://schema.org/PetGrooming","name":"Suds & Scruff (demo, fictional business)","description":"Mobile dog grooming van in San Diego. One dog at a time, no cages. Demo concept site.","areaServed":["Pacific Beach","North Park","La Jolla","Point Loma","Mission Hills","Clairemont","Coronado"],"address":{"@type":"PostalAddress","addressLocality":"San Diego","addressRegion":"CA","addressCountry":"US"},"priceRange":"$65 to $210","openingHours":"Mo-Sa 08:00-17:00","currenciesAccepted":"USD"}</script>
@@ -432,6 +470,7 @@ footer{background:var(--deep2);color:var(--sand);padding:var(--pad) 0 0;overflow
  <a class="btn hot" href="#book"><span>Book<span class="nx"> a groom</span></span></a></div>
 </div><span class="rp" aria-hidden="true"></span></nav>
 
+<!-- SSPAW --><div class="ssPaws" id="ssPaws" aria-hidden="true"></div><!-- /SSPAW -->
 <main id="main">
 <header class="hero" id="top"><div class="wrap">
  <div class="txt">
@@ -440,6 +479,7 @@ footer{background:var(--deep2);color:var(--sand);padding:var(--pad) 0 0;overflow
   <p class="lead rv" style="--dl:.28s">A fully equipped grooming van with warm water, quiet dryers and one dog at a time. No cages, no car rides, no waiting room. Full grooms from $115 in Pacific Beach, North Park, La Jolla, Point Loma, Mission Hills and Clairemont.</p>
   <div class="row rv" style="--dl:.34s"><a class="btn hot" href="#book">Book a groom <i>→</i></a><a class="btn" href="#route">When’s the van near me?</a></div>
   <div class="trust rv" style="--dl:.4s"><div><b>4.9 / 5</b>from 310 dogs <span class="sample">sample</span></div><div><b>1 dog</b>at a time, always</div><div><b>0 cages</b>ever, in the van</div></div>
+  <!-- SSLIVE --><div class="ssLive rv" id="ssLive" style="--dl:.45s"><p class="lbl"><i></i><span id="ssLbl">The van today</span></p><div id="ssTxt">Checking San Diego…</div><div class="paw" id="ssPaw" hidden></div><small>Live San Diego weather from Open-Meteo. Van status is a sample, based on our hours.</small></div><!-- /SSLIVE -->
   <p class="hsnd" id="hsnd" aria-hidden="true"><span id="hsndT">Tap anywhere for a little bossa</span></p>
  </div>
  <div class="hframe" id="hframe">
@@ -998,6 +1038,83 @@ if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){let mag=null
 document.addEventListener('change',e=>{if(e.target.closest('#step .chip,#hList'))pop(560,.7)});
 window.__ssSound=TR;window.__ssAU=AU;window.__ssCfg=cfg;window.__ssBk=bk;window.__ssBG=BG;window.__ssRt=rt;
 requestAnimationFrame(tick);
+})();
+</script>
+<script id="ssup-js">
+(function(){
+const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---- live: the van today + paw check ---- */
+const tz='America/Los_Angeles',L=$('#ssLive'),T=$('#ssTxt'),PW=$('#ssPaw');
+const tf=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:tz}).replace(' AM',' am').replace(' PM',' pm');
+function open(now){const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(now),g=k=>p.find(x=>x.type===k).value,d=g('weekday'),m=(+g('hour')%24)*60+ +g('minute');
+ return d!=='Sun'&&m>=480&&m<1020}
+let W=null;
+function render(){const now=new Date(),on=open(now);L.classList.toggle('off',!on);
+ let h='<b>'+tf(now)+'</b> in San Diego. '+(on?'The van is out grooming right now.':'The van is parked for the night. Texts are still read first thing.');
+ if(W){const f=Math.round(W.t);h+=' It’s <b>'+f+'°F</b>'+(W.uv>=6?' with a strong sun (UV '+Math.round(W.uv)+')':'')+'. ';
+  const ss=W.ss;h+=now<ss?'Sunset at <b>'+tf(ss)+'</b>, a lovely time for a walk.':'The sun has set. Cooler paws, happy dogs.';
+  let tip,cool=false;
+  if(f>=85&&now<ss)tip='Hot pavement today. Try the 7-second test: back of your hand on the sidewalk. Too hot for you is too hot for paws.';
+  else if(f>=75&&now<ss)tip='Warm out. Walk on grass or in the shade, and check the pavement with your hand before a long walk.';
+  else{tip='Paw-friendly out there. Our dryers are warm, never hot, so the groom is comfy too.';cool=true}
+  PW.hidden=false;PW.textContent=tip;PW.classList.toggle('cool',cool)}
+ T.innerHTML=h}
+fetch('https://api.open-meteo.com/v1/forecast?latitude=32.72&longitude=-117.16&current=temperature_2m,uv_index&daily=sunset&temperature_unit=fahrenheit&timezone=America%2FLos_Angeles&forecast_days=1')
+ .then(r=>r.json()).then(j=>{const off=j.utc_offset_seconds||-28800,sg=off<0?'-':'+',a=Math.abs(off),z=sg+String(Math.floor(a/3600)).padStart(2,'0')+':'+String(Math.floor(a%3600/60)).padStart(2,'0');
+  W={t:j.current.temperature_2m,uv:j.current.uv_index||0,ss:new Date(j.daily.sunset[0]+':00'+z)};render()}).catch(render);
+render();setInterval(render,30000);
+
+/* ---- soap bubbles over the hero video: tap to pop ---- */
+const hf=$('#hframe');if(hf&&!reduce){let n=0,pops=0;const hint=document.createElement('span');hint.className='ssHint';hint.textContent='Pop the bubbles 🫧';hint.setAttribute('aria-hidden','true');hf.appendChild(hint);
+ function pop(b,e){if(b.classList.contains('pop'))return;b.classList.add('pop');pops++;if(pops===1)hint.style.opacity=0;
+  const r=hf.getBoundingClientRect(),br=b.getBoundingClientRect(),t=document.createElement('span');t.className='ssPopTxt';t.textContent=['pop!','pip!','plip!'][pops%3];t.style.left=(br.left-r.left+br.width/2-12)+'px';t.style.top=(br.top-r.top)+'px';hf.appendChild(t);setTimeout(()=>t.remove(),700);setTimeout(()=>b.remove(),300)}
+ function spawn(){if(document.hidden||n>=9)return;const b=document.createElement('i');b.className='ssBub';b.setAttribute('aria-hidden','true');const z=18+Math.random()*46;
+  b.style.cssText='width:'+z+'px;height:'+z+'px;left:'+(8+Math.random()*80)+'%;bottom:-'+z+'px;--dx:'+((Math.random()-.5)*80)+'px;animation-duration:'+(6+Math.random()*5)+'s';
+  b.addEventListener('pointerdown',e=>{e.stopPropagation();pop(b,e)});b.addEventListener('animationend',e=>{if(e.animationName==='ssRise'){b.remove();n--}});
+  hf.appendChild(b);n++}
+ const tm=setInterval(spawn,1100);for(let i=0;i<3;i++)setTimeout(spawn,i*300)}
+
+/* ---- paw prints walking down the page (desktop) ---- */
+const PS=$('#ssPaws');if(PS&&!reduce){let last=scrollY,side=0;
+ addEventListener('scroll',()=>{const d=Math.abs(scrollY-last);if(d<120)return;last=scrollY;side^=1;const p=document.createElement('i');const down=true;
+  p.style.left=(side?22:4)+'px';p.style.top=(innerHeight*.55+(Math.random()*30-15))+'px';p.style.transform='rotate('+(side?14:-14)+'deg)';
+  PS.appendChild(p);setTimeout(()=>p.remove(),2700)},{passive:true})}
+
+/* ---- little bubbles float off the italic headline words ---- */
+document.querySelectorAll('h2 em').forEach(em=>{for(let k=0;k<3;k++){const b=document.createElement('i');b.className='ssEb';b.setAttribute('aria-hidden','true');b.style.left=(20+k*28+Math.random()*10)+'%';b.style.animationDelay=(k*.22)+'s';em.appendChild(b)}
+ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>em.classList.add('ssGo'),400)}},{threshold:.7}).observe(em)});
+
+/* ---- wash the footer word: rub the mud off ---- */
+const word=document.querySelector('footer .word');
+if(word){const wrap=document.createElement('div');wrap.className='ssWash';word.parentNode.insertBefore(wrap,word);wrap.appendChild(word);
+ const hint=document.createElement('p');hint.className='ssWh';hint.textContent=matchMedia('(pointer:fine)').matches?'Muddy pup! Rub to wash':'Muddy pup! Swipe to wash';hint.setAttribute('aria-hidden','true');wrap.after(hint);
+ const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');wrap.appendChild(cv);const x=cv.getContext('2d');let W2=0,H2=0,dpr=Math.min(2,devicePixelRatio||1),done=false,last=null,chk=0;
+ function mud(){const r=wrap.getBoundingClientRect();W2=r.width;H2=r.height;if(!W2||!H2)return;cv.width=W2*dpr;cv.height=H2*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  if(done){x.clearRect(0,0,W2,H2);return}
+  x.globalCompositeOperation='source-over';const g=x.createLinearGradient(0,0,0,H2);g.addColorStop(0,'#5b3d28');g.addColorStop(1,'#3e2a1c');x.fillStyle=g;x.fillRect(0,0,W2,H2);
+  for(let i=0;i<220;i++){x.fillStyle='rgba('+(70+Math.random()*50|0)+','+(45+Math.random()*30|0)+','+(25+Math.random()*20|0)+','+(.25+Math.random()*.5)+')';x.beginPath();x.arc(Math.random()*W2,Math.random()*H2,4+Math.random()*26,0,7);x.fill()}
+  // a few paw prints in the mud
+  for(let i=0;i<6;i++){const px=W2*(.1+i*.15),py=H2*(i%2?.35:.65);x.fillStyle='rgba(30,18,10,.55)';x.beginPath();x.ellipse(px,py+6,9,7,0,0,7);x.fill();[[-9,-5],[-3,-11],[4,-11],[10,-5]].forEach(([a,b])=>{x.beginPath();x.ellipse(px+a,py+b,3.4,4.2,0,0,7);x.fill()})}
+  wrap.classList.add('live')}
+ new ResizeObserver(()=>mud()).observe(wrap);
+ const R=()=>Math.max(26,W2*.035);
+ function scrub(px,py){if(done)return;x.globalCompositeOperation='destination-out';
+  const pts=last?Math.ceil(Math.hypot(px-last.x,py-last.y)/8):1;for(let i=0;i<=pts;i++){const k=pts?i/pts:1,qx=last?last.x+(px-last.x)*k:px,qy=last?last.y+(py-last.y)*k:py;
+   const g=x.createRadialGradient(qx,qy,0,qx,qy,R());g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.7,'rgba(0,0,0,.8)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(qx,qy,R(),0,7);x.fill()}
+  last={x:px,y:py};x.globalCompositeOperation='source-over';
+  // suds
+  for(let i=0;i<2;i++){x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=1;x.beginPath();x.arc(px+(Math.random()-.5)*R()*1.6,py+(Math.random()-.5)*R()*1.2,2+Math.random()*5,0,7);x.stroke()}
+  if(++chk%12===0)check()}
+ function check(){const step=14*dpr,d=x.getImageData(0,0,cv.width,cv.height).data;let tot=0,clr=0;for(let yy=0;yy<cv.height;yy+=step)for(let xx=0;xx<cv.width;xx+=step){tot++;if(d[(yy*cv.width+xx)*4+3]<60)clr++}
+  if(tot&&clr/tot>.62){done=true;let a=1;(function fade(){a-=.06;x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.25)';x.fillRect(0,0,W2,H2);if(a>0)requestAnimationFrame(fade);else x.clearRect(0,0,W2,H2)})();
+   hint.textContent='Squeaky clean! 🫧 Your dog will be too.';hint.classList.add('done')}}
+ const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons||e.pressure>0){const [a,b]=pos(e);scrub(a,b)}});
+ cv.addEventListener('pointerdown',e=>{last=null;const [a,b]=pos(e);scrub(a,b)});
+ cv.addEventListener('pointerleave',()=>{last=null});cv.addEventListener('pointerup',()=>{last=null})}
+
+/* ---- away tab ---- */
+const t0=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'🐶 Somebody’s waiting by the door…':t0});
 })();
 </script>
 </body>
