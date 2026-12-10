@@ -26,6 +26,63 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" imagesrcset="assets/hero-poster-m.webp 800w, assets/hero-poster.webp 1440w" imagesizes="(max-width: 1020px) 100vw, 50vw" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;600;700&display=swap">
+<style id="crup">
+/* live: today on Manchester roads */
+.crLive{margin-top:22px;max-width:600px;padding:14px 16px;border:1px solid var(--dline);border-radius:14px;background:rgba(255,255,255,.04);font:400 14.5px/1.5 var(--b);color:var(--dmut)}
+.crLive .lbl{display:flex;align-items:center;gap:8px;font:700 11px/1 var(--b);letter-spacing:.18em;text-transform:uppercase;color:var(--white);opacity:.8;margin-bottom:8px}
+.crLive .lbl i{width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 3px rgba(31,138,76,.25)}
+.crLive.off .lbl i{background:var(--amb);box-shadow:0 0 0 3px rgba(var(--amb-rgb),.25)}
+.crLive b{color:var(--white);font-weight:600}
+.crLive .tip{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding-top:10px;border-top:1px dashed var(--dline);color:var(--white)}
+.crLive .tip:before{content:"";flex:none;width:22px;height:22px;margin-top:1px;border-radius:5px;background:var(--amb) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4 3 20h18z' fill='none' stroke='%2316181b' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M12 10v4.5M12 17v.5' stroke='%2316181b' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.crLive small{display:block;margin-top:8px;font-size:11.5px;opacity:.75}
+.hero .crLive{order:8}
+/* stopping distance */
+.crStop{background:var(--asph);color:var(--white);padding:var(--pad) 0;position:relative;overflow:hidden}
+.crStop .eyebrow{color:var(--dmut)}
+.crStop h2 em{color:var(--amb)}
+.crStop .lead{color:var(--dmut);margin-top:18px}
+.crSg{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,80px);align-items:end}
+.crCtl{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.crCtl button{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--dline);background:transparent;color:var(--white);font:700 14px/1 var(--b);cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.crCtl button[aria-pressed="true"]{background:var(--white);color:var(--ink);border-color:var(--white)}
+.crCtl .wet[aria-pressed="true"]{background:var(--sky);border-color:var(--sky)}
+.crRd{position:relative;height:150px;border-radius:18px;background:linear-gradient(#2b2f35,#24282d);overflow:hidden;box-shadow:inset 0 0 0 1px var(--dline)}
+.crRd:before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 34px,transparent 34px 60px)}
+.crRd .th,.crRd .br{position:absolute;top:22px;height:30px;border-radius:6px;transition:width .6s cubic-bezier(.2,.8,.2,1),left .6s cubic-bezier(.2,.8,.2,1)}
+.crRd .th{left:56px;background:rgba(var(--amb-rgb),.85)}
+.crRd .br{background:rgba(var(--red-rgb),.85)}
+.crRd .car{position:absolute;left:14px;bottom:24px;width:44px;height:22px;border-radius:7px 10px 5px 5px;background:var(--white);transition:left .6s}
+.crRd .car:before{content:"L";position:absolute;right:-2px;top:-14px;width:14px;height:14px;border-radius:2px;background:#fff;border:1.5px solid var(--red);color:var(--red);font:900 10px/12px var(--d);text-align:center}
+.crRd .stopl{position:absolute;bottom:14px;width:3px;height:44px;background:var(--white);transition:left .6s cubic-bezier(.2,.8,.2,1)}
+.crRd .lab{position:absolute;top:28px;font:700 11.5px/1 var(--b);color:var(--ink);white-space:nowrap;padding-left:8px;transition:left .6s cubic-bezier(.2,.8,.2,1)}
+.crOut{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:18px;font-size:14px;color:var(--dmut)}
+.crOut b{display:block;font:800 34px/1 var(--d);color:var(--white);margin-bottom:4px}
+.crOut .tot b{color:var(--amb)}
+.crStop small.src{display:block;margin-top:16px;font-size:12px;color:var(--dmut)}
+@media (max-width:900px){.crSg{grid-template-columns:1fr}}
+/* traffic-light scroll meter */
+.crTL{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 8px;border-radius:14px;background:#111316;box-shadow:0 10px 30px -10px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none;opacity:0;transition:opacity .5s}
+.crTL.on{opacity:1}
+.crTL i{width:14px;height:14px;border-radius:50%;background:#2a2d31;transition:background .3s,box-shadow .3s}
+.crTL i.r.lit{background:#ff3b3b;box-shadow:0 0 14px #ff3b3b}
+.crTL i.a.lit{background:var(--amb);box-shadow:0 0 14px var(--amb)}
+.crTL i.g.lit{background:#2fd16f;box-shadow:0 0 14px #2fd16f}
+.crTL span{position:absolute;right:42px;top:50%;transform:translateY(-50%);font:700 10.5px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);white-space:nowrap;background:rgba(255,255,255,.85);padding:6px 8px;border-radius:6px}
+@media (max-width:1020px),(pointer:coarse){.crTL{display:none}}
+/* lane dashes under headline words */
+h2 em{position:relative}
+h2 em .crLn{position:absolute;left:0;right:0;bottom:-.08em;height:.07em;min-height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--amb) 0 .5em,transparent .5em .85em);background-size:.85em 100%;transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+h2 em .crLn.on{transform:none;animation:crLn 1.2s linear infinite}
+@keyframes crLn{to{background-position:.85em 0}}
+@media (prefers-reduced-motion:reduce){h2 em .crLn.on{animation:none}}
+/* bay park in the footer */
+.crBay{position:relative;margin-top:clamp(30px,5vw,60px);border-radius:20px;overflow:hidden;background:#24282d;box-shadow:inset 0 0 0 1px var(--dline)}
+.crBay canvas{display:block;width:100%;height:140px;touch-action:pan-y;cursor:ew-resize}
+.crBay p{position:absolute;left:18px;top:14px;font:700 11px/1 var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--dmut);pointer-events:none}
+.crBay .ok{position:absolute;left:50%;top:12px;margin-left:-70px;padding:7px 12px;border-radius:999px;background:var(--grn);color:#fff;font:700 12.5px/1 var(--b);opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .4s;pointer-events:none}
+.crBay .ok.on{opacity:1;transform:none}
+</style>
 </head>
 <body>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","DrivingSchool"],"name":"Clear Road Driving School","description":"Manual and automatic driving lessons in Manchester: intensive and semi-intensive courses, motorway confidence lessons, and refresher lessons for nervous or returning drivers. Demo concept site for a fictional business.","founder":{"@type":"Person","name":"Aisha Rahman"},"address":{"@type":"PostalAddress","addressLocality":"Manchester","addressRegion":"Greater Manchester","addressCountry":"GB"},"areaServed":["South Manchester","Central Manchester","Stockport","Trafford","Salford"],"priceRange":"GBP 44–1350","currenciesAccepted":"GBP","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"16:00"}],"makesOffer":[{"@type":"Offer","name":"Single lesson, manual, per hour","price":"44","priceCurrency":"GBP"},{"@type":"Offer","name":"Single lesson, automatic, per hour","price":"46","priceCurrency":"GBP"},{"@type":"Offer","name":"10-hour block, manual","price":"420","priceCurrency":"GBP"},{"@type":"Offer","name":"Semi-intensive, 20 hours, manual","price":"860","priceCurrency":"GBP"},{"@type":"Offer","name":"Intensive, 30 hours with test booking support, manual","price":"1290","priceCurrency":"GBP"},{"@type":"Offer","name":"Motorway confidence lesson, per hour","price":"50","priceCurrency":"GBP"}]}</script>
@@ -527,6 +584,7 @@ footer{background:var(--asph);color:var(--white);padding:var(--pad) 0 0;overflow
  <span class="rp" aria-hidden="true"></span>
 </div></header>
 <p class="vh" id="sndSt" role="status" aria-live="polite"></p>
+<!-- CRTL --><div class="crTL" id="crTL" aria-hidden="true"><i class="r lit"></i><i class="a"></i><i class="g"></i><span id="crTLs">Wait</span></div><!-- /CRTL -->
 <main id="main">
 
 <!-- hero -->
@@ -538,6 +596,7 @@ footer{background:var(--asph);color:var(--white);padding:var(--pad) 0 0;overflow
   <p class="lead rv" style="--dl:.25s">Manual and automatic lessons with approved driving instructors across South and Central Manchester, Stockport, Trafford and Salford. Pickups from home, college or work, and a plan that gets you to test day ready, not rushed.</p>
   <div class="row rv" style="--dl:.35s"><a class="btn hot" href="#book">Book your first lesson <i aria-hidden="true">→</i></a><a class="btn lite" href="#ready">Am I test-ready?</a></div>
   <div class="trust rv" style="--dl:.45s"><span><b class="num">£44</b>An hour, manual</span><span><b class="num">£46</b>An hour, automatic</span><span><b class="num">71%</b>First-time passes <span class="sample">Sample</span></span></div>
+  <!-- CRLIVE --><div class="crLive rv" id="crLive" style="--dl:.5s"><p class="lbl"><i></i><span id="crLbl">Today on Manchester roads</span></p><div id="crTxt">Checking the roads…</div><div class="tip" id="crTip" hidden></div><small>Live Manchester weather and sunset from Open-Meteo. Tips are general, not a lesson.</small></div><!-- /CRLIVE -->
  </div>
  <div class="hstage rv" id="hstage" style="--dl:.1s">
   <div class="screen" id="screen">
@@ -697,6 +756,17 @@ footer{background:var(--asph);color:var(--white);padding:var(--pad) 0 0;overflow
 </section>
 
 <!-- prices -->
+<!-- CRSTOP --><section class="crStop" id="stopping" aria-labelledby="crStopH"><div class="wrap crSg">
+ <div><p class="eyebrow rv">Highway Code · typical stopping distances</p><h2 id="crStopH" class="rv">How far to <em>stop?</em></h2>
+  <p class="lead rv">Pick a speed. Amber is thinking distance, red is braking. Then make the road wet and watch it grow. This is the kind of thing we explain on the road, not just for the theory test.</p>
+  <div class="crCtl" role="group" aria-label="Speed"><button type="button" data-v="20">20 mph</button><button type="button" data-v="30" aria-pressed="true">30 mph</button><button type="button" data-v="40">40 mph</button><button type="button" data-v="50">50 mph</button><button type="button" data-v="60">60 mph</button><button type="button" data-v="70">70 mph</button><button type="button" class="wet" id="crWet" aria-pressed="false">Wet road</button></div>
+ </div>
+ <div>
+  <div class="crRd" aria-hidden="true"><i class="car"></i><i class="th" id="crTh"></i><i class="br" id="crBr"></i><i class="stopl" id="crSl"></i><span class="lab" id="crLab"></span></div>
+  <div class="crOut" aria-live="polite"><span><b id="crT">9 m</b>thinking</span><span><b id="crB">14 m</b>braking</span><span class="tot"><b id="crS">23 m</b>to stop, <span id="crC">about 6 car lengths</span></span></div>
+  <small class="src">Figures from the Highway Code’s typical stopping distances. In the wet, the Highway Code says stopping distances will be at least double; shown here as double.</small>
+ </div>
+</div></section><!-- /CRSTOP -->
 <section class="pr" id="prices" aria-labelledby="prH"><div class="wrap">
  <div class="prh"><div><p class="eyebrow rv">Prices · GBP</p><h2 id="prH" class="rv">Clear prices, <em>block discounts.</em></h2></div>
   <div class="prr rv"><p class="lead">Pay as you go, or save with a block. Parents can pay directly, and blocks split into interest-free instalments.</p>
@@ -756,6 +826,7 @@ footer{background:var(--asph);color:var(--white);padding:var(--pad) 0 0;overflow
    <div><h3>Follow</h3>Instagram <b id="handle">@clearroad.mcr</b><br><button class="copy" type="button" id="copyBtn">Copy handle</button></div>
   </div>
  </div>
+ <!-- CRBAY --><div class="wrap"><div class="crBay" id="crBay"><canvas id="crBc" role="img" aria-label="A small road: move your pointer or finger left and right to drive the learner car, and stop it inside the parking bay."></canvas><p id="crBh">Drive into the bay and stop</p><span class="ok" id="crOk">Perfect bay park ✓</span></div></div><!-- /CRBAY -->
  <div class="word" aria-hidden="true">Clear Road</div>
  <div class="wrap"><p class="legal"><span>Demo concept site. Fictional business: Clear Road, Aisha Rahman and the instructors are fictional; reviews, pass rate and availability are samples. Photos and video: Pexels (stock, not Clear Road’s learners or cars). Music: “Just Keep Walking” by Michael Ramir C., Mixkit.</span><span>Prices in GBP.</span></p></div>
 </footer>
@@ -1154,6 +1225,91 @@ function favDraw(){const x=fcv.getContext('2d');if(!x||!fav)return;favP+=.009;dr
 function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!favT){favT=setInterval(favDraw,90)}else if(!on&&favT){clearInterval(favT);favT=0}}
 window.__crDrawPlate=drawPlate;window.__crSound=TR;window.__crBK=BK;window.__crRT=RT;window.__crEst=()=>est;
 requestAnimationFrame(tick);
+})();
+</script>
+<script id="crup-js">
+(function(){
+const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---- live: today on Manchester roads ---- */
+const tz='Europe/London',L=$('#crLive'),T=$('#crTxt'),TP=$('#crTip');
+const tf=d=>d.toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:tz}).replace(' ','').toLowerCase();
+function open(now){const p=new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(now),g=k=>p.find(x=>x.type===k).value,d=g('weekday'),m=+g('hour')*60+ +g('minute');
+ if(d==='Sun')return false;if(d==='Sat')return m>=480&&m<960;return m>=420&&m<1200}
+let W=null;
+function render(){const now=new Date(),on=open(now);L.classList.toggle('off',!on);
+ let h='<b>'+tf(now)+'</b> in Manchester. '+(on?'Lessons are on the road right now.':'No lessons on the road at the moment. Messages are answered the same day.');
+ let tip='';
+ if(W){const c=Math.round(W.t),ss=W.ss,dark=now>ss||now<W.sr;
+  h+=' It’s <b>'+c+'°C</b>'+(W.rain?' and <b>wet</b>':'')+'. '+(now<W.sr?'Lights on until sunrise at <b>'+tf(W.sr)+'</b>.':dark?'Lights on: it got dark at '+tf(ss)+'.':'Lighting-up time today is about <b>'+tf(ss)+'</b>.');
+  if(c<=3)tip='Near freezing. Ice can hide in shade and on bridges, and stopping distances can be up to ten times longer.';
+  else if(W.rain)tip='Wet roads: leave at least double the gap, and brake earlier and more gently.';
+  else if(dark)tip='Driving in the dark: dip your headlights for oncoming traffic, and look for cyclists’ lights at junctions.';
+  else if(W.wind>=40)tip='Gusty today: keep both hands on the wheel and give cyclists and high-sided vehicles extra room.';
+  else tip='Good conditions. A lovely day for a first lesson on quiet roads.'}
+ T.innerHTML=h;if(tip){TP.hidden=false;TP.textContent=tip}}
+fetch('https://api.open-meteo.com/v1/forecast?latitude=53.48&longitude=-2.24&current=temperature_2m,precipitation,rain,wind_gusts_10m,weather_code&daily=sunrise,sunset&timezone=Europe%2FLondon&forecast_days=1')
+ .then(r=>r.json()).then(j=>{const off=j.utc_offset_seconds||0,sg=off<0?'-':'+',a=Math.abs(off),z=sg+String(Math.floor(a/3600)).padStart(2,'0')+':'+String(Math.floor(a%3600/60)).padStart(2,'0'),c=j.current,wc=c.weather_code||0;
+  W={t:c.temperature_2m,rain:(c.precipitation||0)>0||(c.rain||0)>0||(wc>=51&&wc<=67)||(wc>=80&&wc<=82),wind:c.wind_gusts_10m||0,ss:new Date(j.daily.sunset[0]+':00'+z),sr:new Date(j.daily.sunrise[0]+':00'+z)};render()}).catch(render);
+render();setInterval(render,30000);
+
+/* ---- stopping distances (Highway Code typical figures) ---- */
+const SD={20:[6,6],30:[9,14],40:[12,24],50:[15,38],60:[18,55],70:[21,75]};let v=30,wet=false;
+const th=$('#crTh'),br=$('#crBr'),sl=$('#crSl'),lab=$('#crLab'),rd=$('.crRd');
+function stop(){if(!th)return;const [t,b]=SD[v],bb=wet?b*2+t:b,tot=t+bb,W2=rd.clientWidth-80,max=171,px=m=>m/max*W2;
+ th.style.width=px(t)+'px';br.style.left=(56+px(t))+'px';br.style.width=px(bb)+'px';sl.style.left=(56+px(tot))+'px';
+ lab.style.left=(56+px(tot)+4)+'px';lab.textContent='';
+ $('#crT').textContent=t+' m';$('#crB').textContent=bb+' m';$('#crS').textContent=tot+' m';$('#crC').textContent='about '+Math.round(tot/4)+' car lengths'}
+document.querySelectorAll('.crCtl button[data-v]').forEach(b=>b.addEventListener('click',()=>{v=+b.dataset.v;document.querySelectorAll('.crCtl button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));stop()}));
+const wb=$('#crWet');wb&&wb.addEventListener('click',()=>{wet=!wet;wb.setAttribute('aria-pressed',wet);wb.textContent=wet?'Wet road ✓':'Wet road';stop()});
+addEventListener('resize',stop);stop();
+
+/* ---- traffic light scroll meter ---- */
+const TLb=$('#crTL'),TLs=$('#crTLs');
+function tl(){if(!TLb)return;const m=document.documentElement.scrollHeight-innerHeight,p=m>0?scrollY/m:0,st=p<.4?0:p<.8?1:2;
+ TLb.classList.toggle('on',scrollY>innerHeight*.6);TLb.querySelectorAll('i').forEach((e,i)=>e.classList.toggle('lit',st===0?i===0:st===1?i<=1&&i>=0&&(i===1||i===0):i===2));
+ TLs.textContent=['Wait','Get ready','Go'][st]}
+addEventListener('scroll',tl,{passive:true});tl();
+
+/* ---- lane dashes under headline words ---- */
+document.querySelectorAll('h2 em').forEach(em=>{const l=document.createElement('i');l.className='crLn';l.setAttribute('aria-hidden','true');em.appendChild(l);
+ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>l.classList.add('on'),300)}},{threshold:.6}).observe(em)});
+
+/* ---- bay park in the footer ---- */
+const cv=$('#crBc');if(cv){const x=cv.getContext('2d'),OK=$('#crOk'),H=$('#crBh');let W2=0,H2=0,dpr=Math.min(2,devicePixelRatio||1),car={x:60,vx:0},target=60,blink=0,dirPrev=0,held=0,parked=false,auto=true,at=0;
+ const size=()=>{const r=cv.getBoundingClientRect();W2=r.width;H2=r.height;cv.width=W2*dpr;cv.height=H2*dpr};new ResizeObserver(size).observe(cv);
+ const bay=()=>({x:W2*.78,w:Math.max(84,W2*.1)});
+ const mv=e=>{const r=cv.getBoundingClientRect();target=Math.max(40,Math.min(W2-40,e.clientX-r.left));auto=false;H.style.opacity=.4};
+ cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);
+ new IntersectionObserver(e=>{if(e[0].isIntersecting&&auto){at=performance.now()}}).observe(cv);
+ function f(t){requestAnimationFrame(f);if(document.hidden||!W2)return;
+  if(auto&&!reduce){target=60+(W2*.55)*(.5-.5*Math.cos((t-at)/2600))}
+  const B=bay(),dx=target-car.x;car.vx+=dx*.012;car.vx*=.86;if(reduce)car.x=target;else car.x+=car.vx;
+  const dir=Math.abs(car.vx)>.4?Math.sign(car.vx):0;if(dir&&dir!==dirPrev)blink=t;if(dir)dirPrev=dir;
+  const inBay=Math.abs(car.x-(B.x+B.w/2))<B.w/2-30&&Math.abs(car.vx)<.15;
+  if(inBay&&!auto){held+=1;if(held>35&&!parked){parked=true;OK.classList.add('on')}}else{held=0;if(parked&&Math.abs(car.vx)>.6){parked=false;OK.classList.remove('on')}}
+  x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W2,H2);
+  // kerb + lanes
+  x.fillStyle='#3a3f46';x.fillRect(0,H2-26,W2,26);x.fillStyle='rgba(255,255,255,.08)';for(let i=0;i<W2;i+=26)x.fillRect(i,H2-26,2,26);
+  x.fillStyle='rgba(255,255,255,.55)';for(let i=(-(t/40)%0)|0;i<W2;i+=60)x.fillRect(i,46,32,3);
+  // bay
+  x.strokeStyle=inBay&&!auto?'#2fd16f':'rgba(255,255,255,.75)';x.lineWidth=2.5;x.beginPath();x.moveTo(B.x,H2-26);x.lineTo(B.x,H2-74);x.lineTo(B.x+B.w,H2-74);x.lineTo(B.x+B.w,H2-26);x.stroke();
+  x.fillStyle='rgba(255,255,255,.5)';x.font='700 11px system-ui';x.textAlign='center';x.fillText('P',B.x+B.w/2,H2-80);
+  // car
+  const cx=car.x,cy=H2-52;x.save();x.translate(cx,cy);
+  x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(0,20,34,5,0,0,7);x.fill();
+  x.fillStyle='#f8f7f3';x.beginPath();x.roundRect(-34,-6,68,22,6);x.fill();x.beginPath();x.roundRect(-20,-20,40,16,[8,8,2,2]);x.fill();
+  x.fillStyle='#9fd0ff';x.fillRect(-16,-17,14,11);x.fillRect(2,-17,14,11);
+  x.fillStyle='#16181b';x.beginPath();x.arc(-20,16,7,0,7);x.arc(20,16,7,0,7);x.fill();
+  // L plate
+  x.fillStyle='#fff';x.fillRect(-6,-2,12,12);x.strokeStyle='#d4202c';x.lineWidth=1;x.strokeRect(-6,-2,12,12);x.fillStyle='#d4202c';x.font='900 10px system-ui';x.fillText('L',0,8);
+  // indicators blink for ~1.2s after a change of direction
+  const bl=(t-blink)<1300&&Math.floor((t-blink)/220)%2===0;x.fillStyle=bl?'#ffb21e':'rgba(255,178,30,.25)';
+  const side=dirPrev>0?32:-36;x.fillRect(side,-2,4,6);
+  x.restore()}
+ requestAnimationFrame(f)}
+
+/* ---- away tab ---- */
+const t0=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'🚦 Mirror, signal… come back when you’re ready':t0});
 })();
 </script>
 </body>
