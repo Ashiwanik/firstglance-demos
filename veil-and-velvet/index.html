@@ -26,6 +26,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" imagesrcset="assets/hero-poster-m.webp 480w, assets/hero-poster.webp 720w" imagesizes="(max-width: 1020px) 86vw, 34vw" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Albert+Sans:wght@400;500;600&display=swap">
+<style id="vvup">
+/* live: Dublin hair forecast */
+.vvLive{margin-top:22px;max-width:560px;padding:14px 16px;border-radius:18px;background:rgba(var(--paper-rgb),.75);box-shadow:0 0 0 1px var(--line),0 22px 40px -30px rgba(var(--ink-rgb),.5);font:400 14.5px/1.5 var(--b);color:var(--ink2)}
+.vvLive .lbl{display:flex;align-items:center;gap:8px;font:600 11px/1 var(--b);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.vvLive .lbl i{width:8px;height:8px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 3px rgba(var(--rose-rgb),.35)}
+.vvLive b{color:var(--ink);font-weight:600}
+.vvLive .hf{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(var(--rose-rgb),.22);color:var(--ink)}
+.vvLive .hf:before{content:"✦";flex:none;color:var(--wine);font-size:14px;line-height:1.5}
+.vvLive .gh{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 10px;border-radius:999px;background:linear-gradient(90deg,rgba(233,216,191,.7),rgba(239,185,180,.55));font:600 12.5px/1 var(--b);color:var(--ink)}
+.vvLive small{display:block;margin-top:8px;font-size:11.5px;color:var(--mut)}
+@media (max-width:1020px){.hero .vvLive{order:8;max-width:none}}
+/* petal burst */
+.vvPet{position:fixed;z-index:95;pointer-events:none;width:12px;height:9px;border-radius:70% 0 70% 0;opacity:.95}
+/* highlighter shimmer trail */
+.vvGlow{position:fixed;inset:0;z-index:90;pointer-events:none;width:100%;height:100%}
+/* lipstick swipe under headline words */
+h2 em{position:relative;z-index:0}
+h2 em .vvLip{position:absolute;left:-3%;right:-3%;bottom:.02em;height:.32em;z-index:-1;border-radius:.3em .5em .25em .6em;background:linear-gradient(90deg,rgba(194,125,130,.0),rgba(194,125,130,.38) 12%,rgba(125,31,54,.28) 70%,rgba(194,125,130,.12));transform:scaleX(0) skewX(-12deg);transform-origin:left;transition:transform .9s cubic-bezier(.3,.8,.2,1);pointer-events:none}
+h2 em .vvLip.on{transform:scaleX(1) skewX(-12deg)}
+.film h2 em .vvLip,.quiet h2 em .vvLip,footer h2 em .vvLip{background:linear-gradient(90deg,rgba(239,185,180,0),rgba(239,185,180,.35) 15%,rgba(194,125,130,.3) 70%,rgba(239,185,180,.08))}
+/* gilded footer word under the cursor */
+footer .word.vvGild{background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#fff6e3 0,#e9d8bf 8%,#b18c58 18%,rgba(177,140,88,0) 34%);-webkit-background-clip:text;background-clip:text}
+footer .vvGh{text-align:center;font:600 11px/1 var(--b);letter-spacing:.18em;text-transform:uppercase;color:rgba(var(--ivory-rgb),.5);margin:-4px 0 26px}
+</style>
 </head>
 <body>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","HealthAndBeautyBusiness"],"name":"Veil & Velvet","description":"On-location bridal hair and makeup team in Dublin and Wicklow: brides, bridesmaids, mothers and flower girls, studio trials, touch-up stay-on, elopements, civil ceremonies and engagement shoots. Demo concept site for a fictional business.","founder":{"@type":"Person","name":"Niamh O’Connell"},"address":{"@type":"PostalAddress","addressLocality":"Dublin","addressCountry":"IE"},"areaServed":["Dublin","Wicklow","Kildare","Meath","Ireland (by request)"],"priceRange":"€40–€1,250+","currenciesAccepted":"EUR","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"06:00","closes":"16:00"}],"makesOffer":[{"@type":"Offer","name":"Bride hair and makeup","price":"395","priceCurrency":"EUR"},{"@type":"Offer","name":"Bridal Party (bride + 3)","price":"1250","priceCurrency":"EUR"},{"@type":"Offer","name":"Elopement","price":"295","priceCurrency":"EUR"},{"@type":"Offer","name":"Bridal trial (credited)","price":"150","priceCurrency":"EUR"}]}</script>
@@ -556,6 +580,7 @@ footer{background:var(--dk);color:var(--ivory);padding:var(--pad) 0 0;overflow:h
   <p class="lead rv" style="--dl:.25s">Niamh O’Connell and a team of six artists come to your hotel suite or family home and get everyone ready: you, your bridesmaids, both mums and the flower girls. Every chair is scheduled to the minute, so you finish calm, 45 minutes before the car.</p>
   <div class="row rv" style="--dl:.35s"><a class="btn hot" href="#planner">Plan my morning <i aria-hidden="true">→</i></a><a class="btn" href="#book">Check my date</a></div>
   <div class="trust rv" style="--dl:.45s"><span><b class="num">€395</b>Bride, hair &amp; makeup</span><span><b class="num">€150</b>Trial, credited to the day</span><span><b>6 + 1</b>Artists, so nobody waits</span></div>
+  <!-- VVLIVE --><div class="vvLive rv" id="vvLive" style="--dl:.5s"><p class="lbl"><i></i>Dublin hair forecast</p><div id="vvTxt">Checking the Dublin sky…</div><div class="hf" id="vvHf" hidden></div><span class="gh" id="vvGh" hidden></span><small>Live Dublin weather and sunset from Open-Meteo. Golden hour is an estimate for photos.</small></div><!-- /VVLIVE -->
  </div>
  <div class="hstage rv" id="hstage" style="--dl:.1s">
   <div class="mir" id="mir">
@@ -1169,6 +1194,62 @@ function favDraw(){const x=fcv.getContext('2d');if(!x||!fav)return;favP+=.009;dr
 function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!favT){favT=setInterval(favDraw,110)}else if(!on&&favT){clearInterval(favT);favT=0}}
 window.__vvDraw=drawStroke;window.__vvSound=TR;window.__vvAU=AU;window.__vvP=P;window.__vvBK=BK;window.__vvRender=()=>{renderWho();render()};
 requestAnimationFrame(tick);
+})();
+</script>
+<script id="vvup-js">
+(function(){
+const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+/* ---- live: Dublin hair forecast ---- */
+const tz='Europe/Dublin',T=$('#vvTxt'),HF=$('#vvHf'),GH=$('#vvGh');
+const tf=d=>d.toLocaleTimeString('en-IE',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:tz});
+let W=null;
+function render(){const now=new Date();let h='<b>'+tf(now)+'</b> in Dublin.';
+ if(W){h+=' It’s <b>'+Math.round(W.t)+'°C</b>, humidity <b>'+Math.round(W.h)+'%</b>, wind <b>'+Math.round(W.w)+' km/h</b>'+(W.rain?', and raining':'')+'.';
+  let tip;
+  if(W.rain)tip='Wet one out there. We’d keep curls pinned until the last minute, and pack a clear umbrella for the walk from the car.';
+  else if(W.h>=85)tip='Very humid today, so we’d prep with an anti-frizz base and choose an updo or soft waves with a firmer hold.';
+  else if(W.w>=30)tip='Breezy! Veils get extra pins, and a low bun or braid keeps everything in place for outdoor photos.';
+  else if(W.h>=70)tip='A little humid, typical Dublin. A light setting spray and a touch-up kit will keep the look fresh all day.';
+  else tip='Lovely hair weather. Loose curls and down-dos will hold beautifully today.';
+  HF.hidden=false;HF.textContent=tip;
+  const gh=new Date(W.ss.getTime()-45*6e4);GH.hidden=false;GH.textContent=now<W.ss?'Golden hour for photos from about '+tf(gh)+' to '+tf(W.ss):'Golden hour has passed. Sunset was at '+tf(W.ss)}
+ T.innerHTML=h}
+fetch('https://api.open-meteo.com/v1/forecast?latitude=53.35&longitude=-6.26&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation,weather_code&daily=sunset&timezone=Europe%2FDublin&forecast_days=1')
+ .then(r=>r.json()).then(j=>{const off=j.utc_offset_seconds||0,sg=off<0?'-':'+',a=Math.abs(off),z=sg+String(Math.floor(a/3600)).padStart(2,'0')+':'+String(Math.floor(a%3600/60)).padStart(2,'0'),c=j.current,wc=c.weather_code||0;
+  W={t:c.temperature_2m,h:c.relative_humidity_2m,w:c.wind_speed_10m,rain:(c.precipitation||0)>0||(wc>=51&&wc<=67)||(wc>=80&&wc<=82),ss:new Date(j.daily.sunset[0]+':00'+z)};render()}).catch(render);
+render();setInterval(render,30000);
+
+/* ---- rose petals burst from the main buttons ---- */
+const PC=['#efb9b4','#f1e0d7','#c27d82','#e9d8bf','#fff'];
+function petals(x0,y0,n){if(reduce)return;for(let i=0;i<n;i++){const p=document.createElement('i');p.className='vvPet';p.setAttribute('aria-hidden','true');p.style.background=PC[i%PC.length];p.style.left=x0+'px';p.style.top=y0+'px';document.body.appendChild(p);
+  const a=-Math.PI/2+(Math.random()-.5)*2.2,v=4+Math.random()*6,dx=Math.cos(a)*v,dy=Math.sin(a)*v,rot=Math.random()*360,sp=(Math.random()-.5)*16;let x=0,y=0,vx=dx,vy=dy,r=rot,t=0;
+  (function f(){t++;vy+=.18;vx*=.985;vy*=.985;x+=vx+Math.sin(t/8)*.6;y+=vy;r+=sp;p.style.transform='translate('+x+'px,'+y+'px) rotate('+r+'deg)';p.style.opacity=Math.max(0,1-t/90);if(t<90)requestAnimationFrame(f);else p.remove()})()}}
+document.addEventListener('click',e=>{const b=e.target.closest('.btn.hot');if(!b)return;const r=b.getBoundingClientRect();petals(r.left+r.width/2,r.top+r.height/2,18)});
+const mir=$('#mir');mir&&mir.addEventListener('pointerdown',e=>petals(e.clientX,e.clientY,14));
+
+/* ---- highlighter shimmer that follows the mouse ---- */
+if(fine&&!reduce){const c=document.createElement('canvas');c.className='vvGlow';c.setAttribute('aria-hidden','true');document.body.appendChild(c);const x=c.getContext('2d');
+ let dpr=Math.min(2,devicePixelRatio||1),P=[],lx=-1,ly=-1;const size=()=>{c.width=innerWidth*dpr;c.height=innerHeight*dpr};size();addEventListener('resize',size);
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const over=e.target.closest&&e.target.closest('input,textarea,select,label,button,a,.panel,form');if(over)return;
+  const d=Math.hypot(e.clientX-lx,e.clientY-ly);if(d<10)return;lx=e.clientX;ly=e.clientY;for(let i=0;i<2;i++)P.push({x:e.clientX+(Math.random()-.5)*10,y:e.clientY+(Math.random()-.5)*10,vy:-.15-Math.random()*.4,b:performance.now(),r:1+Math.random()*2.2,g:Math.random()<.5});if(P.length>70)P.splice(0,P.length-70)},{passive:true});
+ (function f(t){requestAnimationFrame(f);if(document.hidden)return;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,innerWidth,innerHeight);
+  for(const p of P){const a=1-(t-p.b)/1100;if(a<=0)continue;p.y+=p.vy;const tw=.6+.4*Math.sin((t-p.b)/70);
+   x.fillStyle=(p.g?'rgba(233,216,191,':'rgba(239,185,180,')+(a*.9*tw)+')';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
+   if(p.r>2.4){x.strokeStyle='rgba(255,250,240,'+(a*.8)+')';x.lineWidth=.8;x.beginPath();x.moveTo(p.x-4,p.y);x.lineTo(p.x+4,p.y);x.moveTo(p.x,p.y-4);x.lineTo(p.x,p.y+4);x.stroke()}}
+  P=P.filter(p=>t-p.b<1100)})(performance.now())}
+
+/* ---- lipstick swipe under the italic headline words ---- */
+document.querySelectorAll('h2 em').forEach(em=>{const l=document.createElement('i');l.className='vvLip';l.setAttribute('aria-hidden','true');em.appendChild(l);
+ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>l.classList.add('on'),350)}},{threshold:.6}).observe(em)});
+
+/* ---- footer word: gold leaf that catches the light where you point ---- */
+const word=document.querySelector('footer .word');if(word){word.classList.add('vvGild');const h=document.createElement('p');h.className='vvGh';h.setAttribute('aria-hidden','true');h.textContent=fine?'Move across to catch the light':'Touch to catch the light';word.after(h);
+ const mv=e=>{const r=word.getBoundingClientRect();word.style.setProperty('--gx',((e.clientX-r.left)/r.width*100)+'%');word.style.setProperty('--gy',((e.clientY-r.top)/r.height*100)+'%')};
+ word.parentNode.addEventListener('pointermove',mv,{passive:true});word.parentNode.addEventListener('pointerdown',mv,{passive:true});
+ if(!fine&&!reduce){let k=0;new IntersectionObserver(e=>{if(e[0].isIntersecting&&!k){k=1;let t0=performance.now();(function f(t){const p=(t-t0)/2600;word.style.setProperty('--gx',(p*120-10)+'%');word.style.setProperty('--gy','55%');if(p<1)requestAnimationFrame(f);else k=0})(t0)}}).observe(word)}}
+
+/* ---- away tab ---- */
+const t0=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'💄 Hold still, nearly done…':t0});
 })();
 </script>
 </body>
