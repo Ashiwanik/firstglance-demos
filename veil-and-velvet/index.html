@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="The whole bridal party, ready and calm. Dublin, Wicklow, nationwide by request. Bride from €395.">
 <meta name="twitter:image" content="assets/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" imagesrcset="assets/hero-poster-m.webp 480w, assets/hero-poster.webp 720w" imagesizes="(max-width: 1020px) 86vw, 34vw" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="https://images.pexels.com/videos/16268879/pexels-photo-16268879.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=600&amp;w=480 480w, https://images.pexels.com/videos/16268879/pexels-photo-16268879.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=900&amp;w=720 720w" imagesizes="(max-width: 1020px) 86vw, 34vw" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Albert+Sans:wght@400;500;600&display=swap">
 <style id="vvup">
 /* live: Dublin hair forecast */
@@ -62,6 +62,9 @@ footer .vvGh{text-align:center;font:600 11px/1 var(--b);letter-spacing:.18em;tex
 .vvBokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,240,220,.85),rgba(255,214,190,.35) 45%,rgba(255,214,190,0) 70%);mix-blend-mode:screen;animation:vvBk linear infinite}
 @keyframes vvBk{0%{transform:translateY(20px) scale(.7);opacity:0}15%{opacity:.9}85%{opacity:.7}100%{transform:translateY(-140px) scale(1.1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.hv video,.vvLeak,.vvSheen,.vvBokeh i,.mframe{animation:none!important}}
+.hv video{filter:saturate(1.06) contrast(1.05) brightness(1.04) sepia(.05)}
+.hv video.vvB{opacity:0;transition:opacity .8s ease}.hv video.vvB.vvOn{opacity:1}
+@media (prefers-reduced-motion:reduce){.hv video{animation:none!important}}
 </style>
 </head>
 <body>
@@ -599,8 +602,8 @@ footer{background:var(--dk);color:var(--ivory);padding:var(--pad) 0 0;overflow:h
   <div class="mir" id="mir">
    <div class="mframe"><div class="mglass" id="mglass">
     <div class="hv" id="hv">
-     <img src="assets/hero-poster.webp" srcset="assets/hero-poster-m.webp 480w, assets/hero-poster.webp 720w" sizes="(max-width: 1020px) 78vw, 34vw" width="720" height="900" alt="A makeup artist sweeps a powder brush across a woman’s cheek; she has long dark curls and her eyes are closed." fetchpriority="high">
-     <video id="heroV" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-hd="assets/hero-hd.mp4" data-sd="assets/hero-sd.mp4"></video>
+     <img src="https://images.pexels.com/videos/16268879/pexels-photo-16268879.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=900&amp;w=720" srcset="https://images.pexels.com/videos/16268879/pexels-photo-16268879.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=600&amp;w=480 480w, https://images.pexels.com/videos/16268879/pexels-photo-16268879.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;h=900&amp;w=720 720w" sizes="(max-width: 1020px) 78vw, 34vw" width="720" height="900" alt="A bride with dark hair and soft makeup closes her eyes as a makeup artist sweeps a brush across her eyelids, then smiles at the camera." fetchpriority="high">
+     <video id="heroV" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-hd="https://videos.pexels.com/video-files/16268879/16268879-hd_720_1280_25fps.mp4" data-sd="https://videos.pexels.com/video-files/16268879/16268879-sd_540_960_25fps.mp4"></video>
     </div>
    </div></div>
    <div class="htag a" aria-hidden="true"><span><b>08:40</b>Bridesmaid 3 · makeup</span></div>
@@ -1265,6 +1268,16 @@ const word=document.querySelector('footer .word');if(word){word.classList.add('v
 const mg=$('#mglass');if(mg&&!mg.querySelector('.vvLeak')){const lk=document.createElement('div');lk.className='vvLeak';const sh=document.createElement('div');sh.className='vvSheen';const bk=document.createElement('div');bk.className='vvBokeh';
  [lk,sh,bk].forEach(e=>{e.setAttribute('aria-hidden','true');mg.appendChild(e)});
  for(let i=0;i<14;i++){const b=document.createElement('i');const z=6+Math.random()*22;b.style.cssText='width:'+z+'px;height:'+z+'px;left:'+(Math.random()*95)+'%;top:'+(30+Math.random()*65)+'%;animation-duration:'+(6+Math.random()*7)+'s;animation-delay:-'+(Math.random()*8)+'s';bk.appendChild(b)}}
+
+/* ---- hero: makeup clip, then her smile, crossfaded on a loop ---- */
+const VA=$('#heroV'),HV=$('#hv');if(VA&&HV&&!HV.querySelector('.vvB')){const VB=document.createElement('video');VB.className='vvB';VB.muted=true;VB.playsInline=true;VB.setAttribute('playsinline','');VB.preload='none';VB.setAttribute('aria-hidden','true');VB.tabIndex=-1;
+ const small=innerWidth<=700||(navigator.connection&&navigator.connection.saveData);VB.dataset.src='https://videos.pexels.com/video-files/16268878/16268878-'+(small?'sd_540_960':'hd_720_1280')+'_25fps.mp4';HV.appendChild(VB);
+ let onB=false,armed=false;
+ const arm=()=>{if(armed)return;armed=true;VB.src=VB.dataset.src;VB.load();VB.playbackRate=.8};
+ VA.addEventListener('playing',arm);
+ VA.addEventListener('timeupdate',()=>{if(!armed||onB||!VA.duration)return;if(VA.currentTime>VA.duration-.75){onB=true;VB.currentTime=0;VB.playbackRate=.8;VB.play().catch(()=>{});VB.classList.add('vvOn')}});
+ VB.addEventListener('timeupdate',()=>{if(!onB||!VB.duration)return;if(VB.currentTime>VB.duration-.7){onB=false;VA.currentTime=0;VA.play().catch(()=>{});VB.classList.remove('vvOn')}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)VB.pause();else if(onB)VB.play().catch(()=>{})})}
 
 /* ---- away tab ---- */
 const t0=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'💄 Hold still, nearly done…':t0});
