@@ -535,12 +535,62 @@ footer{background:var(--storm);color:var(--chalk);overflow:hidden}
 .egrid>*,.ag>*,.ctrl>*{min-width:0}
 @media(max-width:1100px){.ehd,.prh{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:699px){.callouts{display:none}}
+/* upgrade: was your roof hit? hail size + deductible */
+.hl{padding:clamp(80px,10vw,150px) 0 clamp(40px,5vw,70px)}
+.hlg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:stretch}
+.hcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,2.4vw,32px);box-shadow:0 30px 60px -50px rgba(var(--ink-rgb),.7)}
+.hcard h3{font:800 clamp(1.35rem,1.8vw,1.7rem)/1.05 var(--d);font-stretch:112%;letter-spacing:-.02em;text-transform:uppercase}
+.hcard .k{font:500 11.5px/1.3 var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--cu-d);margin-bottom:10px}
+.hsz{grid-column:1/8}.hded{grid-column:8/13;background:var(--storm);color:var(--chalk);border-color:transparent}
+.hded h3{color:#fff}.hded .k{color:var(--cu-l)}
+.stones{display:flex;align-items:flex-end;gap:clamp(6px,1vw,14px);margin:22px 0 8px;padding:18px 14px 14px;border-radius:10px;background:linear-gradient(180deg,#dfe7ec,#cfd9e0);overflow-x:auto;scrollbar-width:none}
+.stones::-webkit-scrollbar{display:none}
+.stone{flex:1 0 64px;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;cursor:pointer;padding:6px 2px;border-radius:8px;color:var(--ink);font:500 11.5px/1.15 var(--m);text-align:center;transition:background .3s}
+.stone i{display:block;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 18%,#e9f1f6 34%,#b9cad6 72%,#8fa5b5);box-shadow:inset -3px -4px 8px rgba(40,70,90,.25),0 6px 10px -6px rgba(20,32,42,.5);transition:transform .45s var(--ease)}
+.stone b{font-weight:500;letter-spacing:.04em}
+.stone small{color:var(--mut);font-size:10.5px}
+.stone:hover i{transform:translateY(-3px) scale(1.06)}
+.stone[aria-pressed="true"]{background:rgba(255,255,255,.75)}
+.stone[aria-pressed="true"] b{color:var(--cu-d)}
+.stone:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
+.coin{display:flex;align-items:center;gap:8px;font:500 11px/1.2 var(--m);color:var(--mut);margin-bottom:16px}
+.coin i{width:42px;height:42px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#f2f2ee,#c9c9c2 60%,#9e9e96);box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
+.hverd{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:8px;font:700 16px/1.3 var(--d);margin-bottom:14px}
+.hverd::before{content:"";width:12px;height:12px;border-radius:50%;flex:none;background:currentColor}
+.hverd[data-l="0"]{background:#e3efe6;color:#256b3d}.hverd[data-l="1"]{background:#f6ecd4;color:#8a5a00}.hverd[data-l="2"]{background:#f8e1d3;color:var(--cu-d)}.hverd[data-l="3"]{background:#f3d2c9;color:#9b2316}
+.hhits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;list-style:none;padding:0;margin:0 0 18px}
+.hhits li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14.5px;line-height:1.4;color:var(--ink2);padding:10px 0;border-top:1px solid var(--line)}
+.hhits b{grid-column:1/-1;font:500 11px/1.2 var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.hhits .lv{display:inline-block;width:38px;height:6px;border-radius:6px;margin-top:6px;background:linear-gradient(90deg,var(--cu) var(--p,0%),rgba(20,32,42,.12) var(--p,0%))}
+.hnext{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hnote{margin-top:14px;font-size:12.5px;line-height:1.45;color:var(--mut)}
+.hded .row2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:22px 0 8px;font:500 12px/1.2 var(--m);letter-spacing:.08em;text-transform:uppercase;color:rgba(var(--chalk-rgb),.7)}
+.hded .row2 output{font:800 20px/1 var(--d);letter-spacing:-.01em;color:#fff;text-transform:none}
+.hded input[type=range]{width:100%;accent-color:var(--cu-l);height:28px}
+.dtypes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.dtypes button{min-height:44px;border-radius:6px;border:1.5px solid rgba(var(--chalk-rgb),.22);background:transparent;color:var(--chalk);font:700 14px/1 var(--d);cursor:pointer;transition:background .25s,border-color .25s}
+.dtypes button:hover{border-color:rgba(var(--chalk-rgb),.6)}
+.dtypes button[aria-pressed="true"]{background:var(--cu);border-color:var(--cu);color:#fff}
+.dtypes button:focus-visible{outline:2px solid var(--cu-l);outline-offset:2px}
+.dsplit{margin:24px 0 10px;height:16px;border-radius:16px;overflow:hidden;display:flex;background:rgba(var(--chalk-rgb),.12)}
+.dsplit span{display:block;height:100%;transition:width .6s var(--ease)}
+.dsplit .you{background:var(--cu-l)}.dsplit .ins{background:#7fb0d9}
+.dout{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.dout p{font:500 11px/1.3 var(--m);letter-spacing:.1em;text-transform:uppercase;color:rgba(var(--chalk-rgb),.72)}
+.dout b{display:block;margin-top:6px;font:800 clamp(1.6rem,2.4vw,2.2rem)/1 var(--d);letter-spacing:-.02em;text-transform:none}
+.dout .y b{color:var(--cu-l)}.dout .i b{color:#9cc6ea}
+.dsrc{margin-top:16px;padding:12px 14px;border-radius:8px;background:rgba(var(--chalk-rgb),.07);font-size:14px;line-height:1.45;color:rgba(var(--chalk-rgb),.86)}
+.dsrc a{color:#fff}
+.dsmall{margin-top:12px;font-size:12px;line-height:1.45;color:rgba(var(--chalk-rgb),.62)}
+.hded .btn.hot{width:100%;margin-top:16px}
+@media(max-width:1020px){.hsz,.hded{grid-column:1/-1}}
+@media(max-width:560px){.hhits{grid-template-columns:1fr}.dtypes{grid-template-columns:repeat(3,minmax(0,1fr))}.stones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 4px;padding:12px 8px 10px;align-items:end}.stone{min-width:0}.dout{grid-template-columns:1fr 1fr}.hnext .btn{width:100%}}
 </style>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav top" id="nav"><div class="wrap">
  <a class="logo" href="#top" aria-label="Ridgeline Roofing, back to top"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M2 19 17 4l15 15" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path class="cu" d="M9 24h16" stroke-width="3" stroke-linecap="round"/></svg><span>Ridgeline<small>Roofing &amp; Storm Restoration</small></span></a>
  <nav aria-label="Sections"><ul>
-  <li><a href="#estimate">Estimator</a></li><li><a href="#after">After a storm</a></li><li><a href="#services">Prices</a></li><li><a href="#area">Service area</a></li><li><a href="#faq">Questions</a></li>
+  <li><a href="#hail">Hail check</a></li><li><a href="#estimate">Estimator</a></li><li><a href="#after">After a storm</a></li><li><a href="#services">Prices</a></li><li><a href="#area">Service area</a></li><li><a href="#faq">Questions</a></li>
  </ul></nav>
  <div class="nr">
   <a class="tel" href="#tarp" aria-label="Emergency tarping, (405) 555-0147"><span class="dot" aria-hidden="true"></span><span class="num">(405) 555-0147</span></a>
@@ -593,6 +643,36 @@ footer{background:var(--storm);color:var(--chalk);overflow:hidden}
 </section>
 
 <!-- signature: estimator -->
+<!-- upgrade: was your roof hit? -->
+<section class="hl" id="hail" aria-labelledby="hlH"><div class="wrap">
+ <div class="ehd"><div><p class="eyebrow rv">After the hail · two quick checks</p><h2 id="hlH" class="rv">Was your roof <em>actually hit?</em></h2></div>
+  <p class="lead rv">Tap the size of the hail you saw to see what it usually does to a roof. Then see what a claim would really cost you once your deductible comes off. Both take about thirty seconds.</p></div>
+ <div class="hlg">
+  <div class="hcard hsz rv">
+   <p class="k">1 · How big was it?</p><h3>Pick the hail you saw</h3>
+   <div class="stones" id="stones" role="group" aria-label="Hail size"></div>
+   <p class="coin"><i aria-hidden="true"></i>Drawn to scale next to a US quarter (just under 1 inch).</p>
+   <p class="hverd" id="hVerd" data-l="2" aria-live="polite"></p>
+   <ul class="hhits" id="hHits"></ul>
+   <div class="hnext"><a class="btn hot" href="#book" id="hBook">Book a free inspection <i aria-hidden="true">→</i></a><a class="btn" href="#after">What to do first</a></div>
+   <p class="hnote">A rule of thumb, not an inspection. Age, shingle type and wind change everything, and most hail damage can’t be seen from the street.</p>
+  </div>
+  <div class="hcard hded rv" style="--dl:.08s">
+   <p class="k">2 · What would a claim cost you?</p><h3>Your deductible, in dollars</h3>
+   <div class="row2"><label for="dCov">Dwelling coverage</label><output id="dCovO">$320,000</output></div>
+   <input type="range" id="dCov" min="150000" max="800000" step="10000" value="320000" aria-describedby="dCovH">
+   <p class="dsmall" id="dCovH">Coverage A on your policy’s declarations page.</p>
+   <div class="row2"><span id="dTyL">Wind &amp; hail deductible</span></div>
+   <div class="dtypes" role="group" aria-labelledby="dTyL"><button type="button" data-d="p1">1%</button><button type="button" data-d="p2" aria-pressed="true">2%</button><button type="button" data-d="p5">5%</button><button type="button" data-d="f1000">$1,000</button><button type="button" data-d="f2500">$2,500</button></div>
+   <div class="dsplit" aria-hidden="true"><span class="you" id="dYouB"></span><span class="ins" id="dInsB"></span></div>
+   <div class="dout" aria-live="polite"><p class="y">You’d pay<b id="dYou">$6,400</b></p><p class="i">Insurer pays, if approved<b id="dIns">$9,600</b></p></div>
+   <p class="dsrc" id="dSrc"></p>
+   <a class="btn hot" href="#book">Start a storm inspection <i aria-hidden="true">→</i></a>
+   <p class="dsmall">Illustrative only. Your policy, the adjuster and any depreciation decide the real numbers. We never waive or “cover” deductibles.</p>
+  </div>
+ </div>
+</div></section>
+
 <section class="est" id="estimate" aria-labelledby="estH"><div class="wrap">
  <div class="ehd"><div><p class="eyebrow rv">The roof estimator</p><h2 id="estH" class="rv">Re-roof it <em>before we do.</em></h2></div>
   <p class="lead rv">Pick a material and colour and watch it go onto a real roof. Set the size, pitch and how many old layers come off. You get an illustrative price range, install days and how long it should last in Oklahoma weather, ready to bring to a free inspection.</p></div>
@@ -1155,6 +1235,42 @@ function tick(){const desk=innerWidth>1020;
  if(!desk){const d=sy-lastY;if(Math.abs(d)>8){navHid=d>0&&sy>innerHeight*.8;lastY=sy}}else navHid=false;if(nav.classList.contains('hid')!==navHid)nav.classList.toggle('hid',navHid);
  if(desk){const y=innerHeight*.4;let on=null;for(const [a,t] of navLinks){if(!t)continue;const r=t.getBoundingClientRect();if(r.top<=y&&r.bottom>y){on=a;break}}if(on!==curLink){if(curLink)curLink.removeAttribute('aria-current');if(on)on.setAttribute('aria-current','true');curLink=on}}
  heroFrame();nightFrame();auFrame();requestAnimationFrame(tick)}
+/* upgrade: hail size guide + deductible calculator */
+(function(){const st=document.getElementById('stones');if(!st)return;
+ const PX=innerWidth<560?30:46;/* px per inch */
+ const coinI=document.querySelector('.coin i');if(coinI){const q=Math.round(.955*PX);coinI.style.width=q+'px';coinI.style.height=q+'px'}
+ const HS=[
+  {n:'Pea',in:.25,l:0,v:'Probably fine. Pea hail rarely harms a sound roof.',h:[['Shingles',0,'No damage expected'],['Gutters & vents',0,'Nothing to see'],['AC fins',5,'Maybe a few bent fins'],['Windows & siding',0,'Fine']]},
+  {n:'Marble',in:.5,l:0,v:'Roof is probably fine. Check the soft metals.',h:[['Shingles',10,'Usually fine'],['Gutters & vents',30,'Small dents possible'],['AC fins',40,'Fins can bend'],['Windows & siding',5,'Fine']]},
+  {n:'Penny',in:.75,l:1,v:'Worth a free look, especially on a roof over 10 years old.',h:[['Shingles',35,'Granule loss on older roofs'],['Gutters & vents',55,'Dents likely'],['AC fins',60,'Bent fins likely'],['Windows & siding',15,'Light marks on soft siding']]},
+  {n:'Quarter',in:1,l:2,v:'Book an inspection. This is where shingle bruising usually starts.',h:[['Shingles',65,'Bruises and granule loss'],['Gutters & vents',75,'Dented, often visible'],['AC fins',75,'Bent fins'],['Windows & siding',35,'Vinyl can crack']]},
+  {n:'Golf ball',in:1.75,l:3,v:'Book this week, and photograph everything before you clean up.',h:[['Shingles',90,'Fractured mats, exposed felt'],['Gutters & vents',90,'Heavy dents'],['AC fins',90,'Crushed fins'],['Windows & siding',70,'Cracked glass, holed siding']]},
+  {n:'Baseball',in:2.75,l:3,v:'Expect real damage. If water is coming in, call the tarp line now.',h:[['Shingles',100,'Punctures likely'],['Gutters & vents',100,'Crushed or torn off'],['AC fins',100,'Coil damage'],['Windows & siding',95,'Broken windows, punched siding']]}];
+ const VL=['Probably fine','Worth a look','Inspect','Inspect now'];
+ let cur=3;
+ st.innerHTML=HS.map((h,i)=>{const d=Math.max(10,Math.round(h.in*PX));return '<button type="button" class="stone" data-i="'+i+'" aria-pressed="'+(i===cur)+'"><i style="width:'+d+'px;height:'+d+'px" aria-hidden="true"></i><b>'+h.n+'</b><small>'+(h.in<1?(h.in===.25?'¼':h.in===.5?'½':'¾'):h.in===1?'1':h.in===1.75?'1¾':'2¾')+' in</small></button>'}).join('');
+ const vEl=document.getElementById('hVerd'),hits=document.getElementById('hHits'),hb=document.getElementById('hBook');
+ function showH(i){cur=i;const h=HS[i];st.querySelectorAll('.stone').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+  vEl.dataset.l=h.l;vEl.textContent=h.n+' hail: '+h.v;
+  hits.innerHTML=h.h.map(x=>'<li><b>'+x[0]+'</b><span class="lv" style="--p:'+x[1]+'%" aria-hidden="true"></span><span>'+x[2]+'</span></li>').join('');
+  if(h.l===3&&h.in>2){hb.textContent='Call the tarp line · (405) 555-0147';hb.href='tel:+14055550147'}else{hb.innerHTML='Book a free inspection <i aria-hidden="true">→</i>';hb.href='#book'}}
+ st.addEventListener('click',e=>{const b=e.target.closest('.stone');if(b)showH(+b.dataset.i)});
+ showH(cur);
+ /* deductible */
+ const cov=document.getElementById('dCov'),covO=document.getElementById('dCovO');let dt='p2';
+ const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+ function cost(){try{const R=calc();return{v:(R.lo+R.hi)/2,ok:true}}catch(e){return{v:16000,ok:false}}}
+ function showD(){const c=+cov.value;covO.textContent=fmt(c);const C=cost(),total=Math.round(C.v/100)*100;
+  const ded=dt[0]==='p'?c*(+dt.slice(1))/100:+dt.slice(1);const you=Math.min(ded,total),ins=Math.max(0,total-ded);
+  document.getElementById('dYou').textContent=fmt(you);document.getElementById('dIns').textContent=fmt(ins);
+  document.getElementById('dYouB').style.width=(total?you/total*100:0)+'%';document.getElementById('dInsB').style.width=(total?ins/total*100:0)+'%';
+  document.getElementById('dSrc').innerHTML=(ins<=0?'<b>A claim probably isn’t worth it here.</b> The roof costs less than your '+fmt(ded)+' deductible, so you’d pay it all either way, and a claim may still show on your insurance history. We’ll tell you that straight at the inspection. ':'Based on a '+fmt(total)+' roof ')+(C.ok&&ins>0?'from <a href="#estimate">your estimate above</a>. Change the material or size there and this updates.':ins>0?'(a typical metro replacement).':'')}
+ cov.addEventListener('input',showD);
+ document.querySelector('.dtypes').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;dt=b.dataset.d;document.querySelectorAll('.dtypes button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ document.querySelector('.dtypes').addEventListener('click',showD);
+ const est=document.getElementById('estimate');if(est){est.addEventListener('input',()=>setTimeout(showD,30));est.addEventListener('click',()=>setTimeout(showD,30));est.addEventListener('change',()=>setTimeout(showD,30))}
+ showD();
+})();
 window.__rlDrawFav=drawFav;window.__rlSound=TR;window.__rlAU=AU;window.__rlBK=BK;window.__rlE=E;window.__rlCalc=calc;window.__rlSetCut=setCut;
 requestAnimationFrame(tick);
 })();
