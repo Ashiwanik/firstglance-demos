@@ -493,12 +493,66 @@ footer{position:relative;background:var(--ink);color:var(--paper);padding:var(--
  .rv,.btn,.btn i,.line-r>span,h1 em::after,h2 em::after{transition:none!important}*,*::before,*::after{animation:none!important}}
 
 @media(max-width:560px){h1 em,h2 em{white-space:normal}h2 em::after{display:none}}
+/* upgrade: "is it time?" self-check */
+.chk{padding:var(--pad) 0 0}
+.chk .cg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.chk .signs{grid-column:1/8;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none}
+.sg{position:relative;display:block;cursor:pointer;height:100%}
+.sg input{position:absolute;opacity:0;pointer-events:none}
+.sg span{display:grid;align-content:start;grid-template-columns:28px 1fr;gap:4px 14px;height:100%;padding:18px 18px 18px 16px;border-radius:18px;border:1.5px solid var(--line);background:var(--paper);transition:background .35s,border-color .35s,transform .35s var(--ease),box-shadow .35s}
+.sg span::before{content:"";grid-row:1/3;width:24px;height:24px;margin-top:2px;border-radius:8px;border:1.5px solid var(--line2);background:#fff;transition:background .3s,border-color .3s}
+.sg b{font:700 17px/1.25 var(--b);color:var(--ink)}
+.sg small{font-size:14.5px;line-height:1.45;color:var(--mut)}
+.sg:hover span{border-color:var(--ink);transform:translateY(-2px)}
+.sg input:checked+span{background:rgba(var(--mari-rgb),.14);border-color:var(--mari-d);box-shadow:0 16px 36px -26px rgba(var(--mari-rgb),1)}
+.sg input:checked+span::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.6' fill='none' stroke='%23f2a516' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--ink)}
+.sg input:focus-visible+span{outline:2.5px solid var(--leaf);outline-offset:2px}
+.res{grid-column:8/13;position:sticky;top:100px;background:var(--ink);color:var(--paper);border-radius:26px;padding:28px 26px 24px;box-shadow:0 40px 80px -50px rgba(var(--ink-rgb),.9)}
+.res .rk{display:flex;align-items:baseline;gap:10px;font:700 12px/1.2 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--dmut)}
+.res .meter{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:16px 0 22px}
+.res .meter i{height:8px;border-radius:9px;background:rgba(var(--moon-rgb),.14);transition:background .45s var(--ease)}
+.res .meter i.on{background:var(--mari)}
+.res h3{font:700 clamp(1.6rem,2.3vw,2.1rem)/1.08 var(--d);letter-spacing:-.025em;color:#fff}
+.res .rt{margin-top:10px;font-size:15.5px;line-height:1.5;color:var(--dmut)}
+.res dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:20px 0 22px;padding:16px 0;border-block:1px solid var(--dline);font-size:15px}
+.res dt{color:var(--dmut)}.res dd{color:#fff;font-weight:700}
+.res .chips{display:flex;flex-wrap:wrap;gap:6px}
+.res .chips em{font-style:normal;font-weight:700;font-size:13px;padding:5px 10px;border-radius:99px;background:rgba(var(--mari-rgb),.16);color:var(--mari-l)}
+.res .btn{width:100%}.res .btn+.btn{margin-top:10px;color:var(--paper);border-color:var(--dline)}
+.res .btn+.btn:hover{border-color:var(--paper)}
+.res .safe{margin-top:16px;font-size:13px;line-height:1.45;color:var(--dmut)}
+.res .safe b{color:var(--mari-l)}
+.res[data-n="0"] dl,.res[data-n="0"] .btn.hot{display:none}
+@media(max-width:1020px){.chk .signs,.res{grid-column:1/-1}.res{position:static}}
+@media(max-width:560px){.chk .signs{grid-template-columns:1fr}.sg span{padding:15px 14px}}
+/* upgrade: caregiver profiles */
+.crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:clamp(60px,7vw,110px)}
+.cw{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.cw:hover{transform:translateY(-4px);box-shadow:0 30px 60px -40px rgba(var(--ink-rgb),.6)}
+.cw .pic{position:relative;aspect-ratio:4/4.4;overflow:hidden;background:var(--fog)}
+.cw .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.cw:hover .pic img{transform:scale(1.04)}
+.cw .pic .sample{position:absolute;left:12px;bottom:12px;background:rgba(251,251,248,.92);border-color:transparent}
+.cw .yrs{position:absolute;right:12px;top:12px;font:700 13px/1 var(--b);padding:8px 11px;border-radius:99px;background:var(--ink);color:var(--mari-l)}
+.cw .bd{display:flex;flex-direction:column;flex:1;padding:18px 18px 20px}
+.cw h3{font:700 1.5rem/1.1 var(--d);letter-spacing:-.02em}
+.cw .rl{margin-top:4px;font-size:14.5px;color:var(--leaf);font-weight:700}
+.cw .lg{margin-top:2px;font-size:13.5px;color:var(--mut)}
+.cw q{display:block;margin:14px 0 16px;font-size:15.5px;line-height:1.45;color:var(--ink2);quotes:"\201C" "\201D"}
+.cw ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin-bottom:18px}
+.cw li{font-size:12.5px;font-weight:700;padding:5px 9px;border-radius:99px;background:var(--ground);border:1px solid var(--line)}
+.cw .btn{margin-top:auto;min-height:46px;font-size:14.5px;padding:0 16px}
+.crewcap{grid-column:1/-1;font-size:13px;color:var(--mut);margin-top:-4px}
+@media(max-width:1020px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.crew{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:0 16px 10px;scrollbar-width:none}.crew::-webkit-scrollbar{display:none}.cw{flex:0 0 78%;scroll-snap-align:center}.crewcap{flex:0 0 100%;display:none}}
+/* fix: night line number never wraps */
+.call247 b{white-space:nowrap;font-size:clamp(20px,6.2vw,26px)}
 </style>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav top" id="nav"><div class="wrap">
  <a class="logo" href="#top" aria-label="Kindred Hours Home Care, back to top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="sun" d="M9 26a11 11 0 0 1 22 0z"/><g class="rays"><path d="M20 8v4M8.5 13.5l2.8 2.8M31.5 13.5l-2.8 2.8M4 26h3M33 26h3"/></g><path class="hz" d="M4 30h32"/></svg></span><span class="lw">Kindred <em>Hours</em></span></a>
  <nav aria-label="Sections"><ul>
-  <li><a href="#plan">Care plan</a></li><li><a href="#help">How we help</a></li><li><a href="#team">Caregivers</a></li><li><a href="#prices">Pricing</a></li><li><a href="#faq">Questions</a></li>
+  <li><a href="#check">Is it time?</a></li><li><a href="#plan">Care plan</a></li><li><a href="#help">How we help</a></li><li><a href="#team">Caregivers</a></li><li><a href="#prices">Pricing</a></li><li><a href="#faq">Questions</a></li>
  </ul></nav>
  <div class="nr">
   <p class="nphone"><span class="live" aria-hidden="true"></span><span><small>Answered 24/7</small><b class="num">(602) 555-0147</b></span></p>
@@ -555,6 +609,35 @@ footer{position:relative;background:var(--ink);color:var(--paper);padding:var(--
 </section>
 
 <!-- signature: care plan builder -->
+<!-- upgrade: is it time? self-check -->
+<section class="chk" id="check" aria-labelledby="chkH"><div class="wrap">
+ <div class="sh"><div><p class="eyebrow rv">Two-minute check</p><h2 id="chkH" class="rv">Is it time for <em>a little help?</em></h2></div>
+  <p class="lead rv">Most families wonder for months before they call. Tick anything that sounds familiar and we will suggest a gentle place to start, then load it into the planner below.</p></div>
+ <div class="cg">
+  <ul class="signs" id="signs" aria-label="Signs that sound familiar">
+   <li class="rv"><label class="sg"><input type="checkbox" value="meals"><span><b>Meals get skipped</b><small>Old food in the fridge, or toast for dinner again.</small></span></label></li>
+   <li class="rv" style="--dl:.04s"><label class="sg"><input type="checkbox" value="meds"><span><b>Pills are missed or doubled</b><small>The weekly box is not quite right when you visit.</small></span></label></li>
+   <li class="rv"><label class="sg"><input type="checkbox" value="pc"><span><b>Bathing or dressing is harder</b><small>Showers put off, the same clothes for days.</small></span></label></li>
+   <li class="rv" style="--dl:.04s"><label class="sg"><input type="checkbox" value="fall"><span><b>A fall, or a near miss</b><small>In the last six months, even if “it was nothing”.</small></span></label></li>
+   <li class="rv"><label class="sg"><input type="checkbox" value="comp"><span><b>Alone most of the day</b><small>Fewer calls and visits; quieter than they used to be.</small></span></label></li>
+   <li class="rv" style="--dl:.04s"><label class="sg"><input type="checkbox" value="rides"><span><b>Driving has stopped</b><small>Or it really should. Appointments are getting missed.</small></span></label></li>
+   <li class="rv"><label class="sg"><input type="checkbox" value="mem"><span><b>More forgetful lately</b><small>Repeated questions, bills unpaid, getting turned around.</small></span></label></li>
+   <li class="rv" style="--dl:.04s"><label class="sg"><input type="checkbox" value="night"><span><b>Nights are restless</b><small>Up and about at 2 am, or you lie awake listening.</small></span></label></li>
+   <li class="rv"><label class="sg"><input type="checkbox" value="resp"><span><b>You are running on empty</b><small>Caring for them around work, kids and everything else.</small></span></label></li>
+  </ul>
+  <aside class="res rv" id="res" data-n="0" aria-live="polite">
+   <p class="rk"><span id="rN">0 of 9</span> signs ticked</p>
+   <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <h3 id="rH">Tick anything that sounds familiar.</h3>
+   <p class="rt" id="rT">There are no wrong answers, and nothing is sent anywhere. This just helps you think it through.</p>
+   <dl><dt>Start with</dt><dd id="rP">–</dd><dt>About</dt><dd id="rW">–</dd><dt>Help with</dt><dd><span class="chips" id="rS"></span></dd></dl>
+   <a class="btn hot" href="#plan" id="rGo">Load this into the planner <i aria-hidden="true">→</i></a>
+   <a class="btn" href="tel:+16025550147">Talk it through · (602) 555-0147</a>
+   <p class="safe"><b>Not a medical assessment.</b> If someone is hurt or in danger, call 911. For new confusion or falls, talk to their doctor too.</p>
+  </aside>
+ </div>
+</div></section>
+
 <section class="plan" id="plan" aria-labelledby="planH"><div class="wrap">
  <div class="sh"><div><p class="eyebrow rv">Care plan builder · about a minute</p><h2 id="planH" class="rv">Paint the week <em>you need.</em></h2></div>
   <p class="lead rv">Drag across the hours you would like covered, pick what help looks like, and see weekly hours and an illustrative cost as you go. We suggest a caregiver who fits, and your plan carries straight into a free assessment.</p></div>
@@ -629,6 +712,29 @@ footer{position:relative;background:var(--ink);color:var(--paper);padding:var(--
 <section class="team" id="team" aria-labelledby="teamH"><div class="wrap">
  <div class="sh"><div><p class="eyebrow rv">Our caregivers</p><h2 id="teamH" class="rv">People you would trust <em>with the house keys.</em></h2></div>
   <p class="lead rv">Fewer than one in ten applicants joins the team. Those who do are paid fairly, trained properly, and introduced to your family before the first shift. <span class="sample">Sample figure</span></p></div>
+ <div class="crew" id="crew" aria-label="Meet some of the team">
+  <article class="cw rv"><div class="pic"><img src="assets/c-marisol.webp" width="640" height="800" alt="Portrait used for the sample caregiver profile Marisol R." loading="lazy" decoding="async"><span class="yrs">9 yrs</span><span class="sample">Sample · stock photo</span></div>
+   <div class="bd"><h3>Marisol R.</h3><p class="rl">Companion &amp; kitchen</p><p class="lg">English, Spanish · weekday mornings</p>
+    <q>I keep a recipe card for every client. Food tastes better when it is the way your mother made it.</q>
+    <ul><li>Cooking from scratch</li><li>Medication reminders</li><li>Great talker</li></ul>
+    <a class="btn" href="#plan" data-pre="morn">Plan mornings like Marisol’s <i aria-hidden="true">→</i></a></div></article>
+  <article class="cw rv" style="--dl:.06s"><div class="pic"><img src="assets/c-dana.webp" width="640" height="800" alt="Portrait used for the sample caregiver profile Dana K." loading="lazy" decoding="async"><span class="yrs">7 yrs</span><span class="sample">Sample · stock photo</span></div>
+   <div class="bd"><h3>Dana K.</h3><p class="rl">Personal care</p><p class="lg">English · long weekday shifts</p>
+    <q>Bathing is private. I go slowly, explain everything, and let them do what they can.</q>
+    <ul><li>Bathing &amp; dressing</li><li>Safe transfers</li><li>Spotless family log</li></ul>
+    <a class="btn" href="#plan" data-pre="morn">Plan daily support <i aria-hidden="true">→</i></a></div></article>
+  <article class="cw rv" style="--dl:.12s"><div class="pic"><img src="assets/c-theo.webp" width="640" height="800" alt="Portrait used for the sample caregiver profile Theo M." loading="lazy" decoding="async"><span class="yrs">5 yrs</span><span class="sample">Sample · stock photo</span></div>
+   <div class="bd"><h3>Theo M.</h3><p class="rl">Memory support &amp; outings</p><p class="lg">English · afternoons &amp; weekends</p>
+    <q>With dementia, a good afternoon is the goal. Baseball on the radio helps more than you would think.</q>
+    <ul><li>Dementia-friendly</li><li>Drives to appointments</li><li>Calm with sundowning</li></ul>
+    <a class="btn" href="#plan" data-pre="aft">Plan afternoons like Theo’s <i aria-hidden="true">→</i></a></div></article>
+  <article class="cw rv" style="--dl:.18s"><div class="pic"><img src="assets/c-grace.webp" width="640" height="800" alt="Portrait used for the sample caregiver profile Grace L." loading="lazy" decoding="async"><span class="yrs">6 yrs</span><span class="sample">Sample · stock photo</span></div>
+   <div class="bd"><h3>Grace L.</h3><p class="rl">Overnights &amp; respite</p><p class="lg">English, Tagalog · nights &amp; weekends</p>
+    <q>Families tell me the first full night of sleep in months is the moment they start to cry. In a good way.</q>
+    <ul><li>Awake overnights</li><li>Weekend respite</li><li>Night-time help</li></ul>
+    <a class="btn" href="#plan" data-pre="night">Plan overnights <i aria-hidden="true">→</i></a></div></article>
+  <p class="crewcap">Sample profiles for this demo: names, quotes and details are illustrative and the portraits are stock photos (Pexels), not real caregivers.</p>
+ </div>
  <div class="tg">
   <ol class="vet">
    <li class="rv"><span class="vn">01</span><div><h3>Interview, in person</h3><p>Two conversations, one with a care manager who has done the work herself. We hire for warmth first.</p></div></li>
@@ -1112,6 +1218,45 @@ function favDraw(){const x=fcv.getContext('2d');if(!x||!fav)return;favP+=.006;dr
 function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!favT){favT=setInterval(favDraw,100)}else if(!on&&favT){clearInterval(favT);favT=0}}
 window.__khDrawSun=drawSun;window.__khSound=TR;window.__khBK=BK;window.__khPL=PL;window.__khCalc=()=>C;
 requestAnimationFrame(tick);
+/* upgrade: "is it time?" self-check suggests a week and loads it into the planner */
+(function(){const box=document.getElementById('signs'),res=document.getElementById('res');if(!box||!res)return;
+ const NM={comp:'Companionship',pc:'Personal care',meals:'Meals',meds:'Med reminders',house:'Housekeeping',rides:'Errands & rides',mem:'Memory support',resp:'Respite'};
+ const DY=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+ let plan=null;
+ function build(){const on=[...box.querySelectorAll('input:checked')].map(i=>i.value),n=on.length,has=k=>on.includes(k);
+  res.dataset.n=n;document.getElementById('rN').textContent=n+' of 9';
+  res.querySelectorAll('.meter i').forEach((m,i)=>m.classList.toggle('on',i<n));
+  const H=document.getElementById('rH'),T=document.getElementById('rT');
+  if(!n){H.textContent='Tick anything that sounds familiar.';T.textContent='There are no wrong answers, and nothing is sent anywhere. This just helps you think it through.';plan=null;return}
+  const care=has('pc')||has('fall')||has('mem'),heavy=n>=5||(care&&n>=3);
+  let d,from,to,label;
+  if(heavy){d=[0,1,2,3,4];from=8;to=14;label='Weekday support, 8 am to 2 pm'}
+  else if(n>=3||care){d=[0,1,2,3,4];from=9;to=13;label='Weekday mornings, 9 am to 1 pm'}
+  else{d=[1,3,5];from=13;to=17;label='Three afternoons, 1 to 5 pm'}
+  const s=new Set();
+  if(has('comp')||!heavy)s.add('comp');if(has('meals'))s.add('meals');if(has('meds'))s.add('meds');if(has('pc')||has('fall'))s.add('pc');
+  if(has('rides'))s.add('rides');if(has('mem'))s.add('mem');if(has('resp'))s.add('resp');if(heavy)s.add('house');
+  let days=[...d];if(has('resp')&&!days.includes(5)){days.push(5)}
+  const nights=has('night')?(heavy?[0,1,2,3,4,5,6]:[0,2,4]):[];
+  const hrs=d.length*(to-from)+(has('resp')?6:0);
+  plan={d:days,from,to,sat:has('resp'),s:[...s],n:nights};
+  if(heavy){H.textContent='It may be time for regular support.';T.textContent='Several of these together usually mean a few short visits will not be enough. A steady weekday routine with one familiar caregiver tends to settle things quickly.'}
+  else if(n>=3||care){H.textContent='Weekday help is worth a conversation.';T.textContent='Nothing urgent, but these signs tend to grow. A few mornings a week keeps meals, pills and personal care on track while they stay independent.'}
+  else{H.textContent='A little company could go a long way.';T.textContent='A familiar face a few afternoons a week, for a meal, a drive or just conversation, is often the easiest place to start.'}
+  if(has('fall')||has('mem'))T.textContent+=' We would also mention the falls or memory changes to their doctor.';
+  document.getElementById('rP').textContent=label+(has('resp')?', plus a Saturday for you':'')+(nights.length?(nights.length===7?', and awake overnights':', and some overnights'):'');
+  document.getElementById('rW').textContent=hrs+' hours a week'+(nights.length?' + '+nights.length+' night'+(nights.length>1?'s':''):'');
+  document.getElementById('rS').innerHTML=plan.s.map(k=>'<em>'+NM[k]+'</em>').join('');
+ }
+ box.addEventListener('change',()=>{build();try{SFX.tick()}catch(e){}});
+ document.getElementById('rGo').addEventListener('click',()=>{if(!plan)return;try{
+   PRE.chk={d:plan.d.filter(x=>x<5),from:plan.from,to:plan.to,s:plan.s,n:plan.n};
+   preset('chk',true);
+   if(plan.sat){for(let h=10;h<16;h++)PL.grid[5][h-H0]=true;render(true)}
+   PL.preset='';presetUI();
+ }catch(e){}},true);
+ build();
+})();
 })();
 </script>
 </body>
