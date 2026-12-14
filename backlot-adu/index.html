@@ -483,12 +483,61 @@ footer{background:var(--dusk);color:var(--chalk);padding:0;overflow:hidden;posit
  .film{height:auto}.film .fs{position:relative;height:auto;aspect-ratio:16/9;max-height:90vh}.film .knock,.film .fin,.film .hint{display:none}.film .shade{opacity:1}.film .fcap{opacity:1;transform:none}
  .gal{height:auto;padding:var(--pad) 0}.gal .ss{position:static;height:auto}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:44px;padding-bottom:12px}.gcard{scroll-snap-align:start}.gbar{display:none}
  .rv,.btn,.btn i,.line-r>span{transition:none!important}*,*::before,*::after{animation:none!important}}
+/* upgrade: before you build */
+.bx{padding:0 0 clamp(84px,11vw,160px)}
+.bxh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;margin-bottom:clamp(30px,4vw,56px)}
+.bxh>div{grid-column:1/8}.bxh .lead{grid-column:8/13}.bxh h2{margin-top:16px;font-size:clamp(2.3rem,4.6vw,4.4rem)}
+.bxg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.bc{background:var(--paper);border:1px solid var(--line-c);border-radius:22px;padding:clamp(20px,2.6vw,34px);box-shadow:0 34px 70px -56px rgba(var(--ink-rgb),.7)}
+.bc .k{font:500 12px/1.3 var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--clay-d)}
+.bc h3{font:700 clamp(1.5rem,2.2vw,2.05rem)/1.06 var(--d);letter-spacing:-.025em;margin:10px 0 8px}
+.bc .sub{font-size:15.5px;line-height:1.5;color:var(--ink2)}
+.bsite{grid-column:1/8}.bwho{grid-column:8/13}
+.bq{margin-top:18px}
+.bq>p{font:600 14px/1.3 var(--b);margin-bottom:8px;display:flex;justify-content:space-between;gap:10px}
+.bq>p output{font:500 13px/1.3 var(--m);color:var(--clay-d)}
+.bopts{display:flex;flex-wrap:wrap;gap:8px}
+.bopts button{min-height:46px;padding:8px 14px;border-radius:12px;border:1px solid var(--line2);background:#fff;font:500 14px/1.25 var(--b);cursor:pointer;text-align:left;transition:border-color .25s,background .25s,color .25s}
+.bopts button:hover{border-color:var(--ink)}
+.bopts button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.bq input[type=range]{width:100%;accent-color:var(--clay-b);height:30px}
+.bsum{margin-top:22px;padding:20px;border-radius:18px;background:var(--dusk);color:var(--chalk)}
+.bsum .k{color:var(--sun)}
+.bbig{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:8px 0 4px}
+.bbig b{font:700 clamp(2rem,3.4vw,2.8rem)/1 var(--d);letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.bbig span{font-size:14px;color:var(--chalk2)}
+.bbar{display:flex;height:10px;border-radius:10px;overflow:hidden;background:rgba(var(--chalk-rgb),.12);margin:14px 0}
+.bbar i{display:block;height:100%;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.blist{list-style:none;display:grid;gap:9px;margin:0 0 14px;font-size:14.5px;line-height:1.45}
+.blist li{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:baseline}
+.blist li::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c,var(--sun));transform:translateY(1px)}
+.blist li b{font-weight:600;color:#fff}.blist li em{font-style:normal;font:500 13px/1.3 var(--m);color:var(--chalk);white-space:nowrap}
+.blist li small{display:block;color:var(--chalk2);font-size:13px}
+.bok{color:var(--chalk2);font-size:14.5px;margin-bottom:14px}
+.bfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid rgba(var(--chalk-rgb),.16)}
+.bfoot p{font-size:12.5px;line-height:1.45;color:var(--chalk2);max-width:30em}
+.bsum .btn.hot{min-height:48px}
+.bwho .bopts{display:grid;grid-template-columns:1fr 1fr}
+.bfeat{list-style:none;display:grid;gap:8px;margin:16px 0 0}
+.bfeat label{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;padding:11px 13px;border-radius:13px;border:1px solid var(--line-c);background:#fff;cursor:pointer;transition:border-color .25s,background .25s}
+.bfeat input{position:absolute;opacity:0;pointer-events:none}
+.bfeat label::before{content:"";width:20px;height:20px;margin-top:1px;border-radius:6px;border:1px solid var(--line2);background:#fff}
+.bfeat label:has(input:checked){border-color:var(--clay-l);background:rgba(var(--clay-rgb),.07)}
+.bfeat label:has(input:checked)::before{background:var(--clay-b) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--clay-b)}
+.bfeat label:has(input:focus-visible){outline:2.5px solid var(--clay);outline-offset:2px}
+.bfeat span{font-size:14.5px;line-height:1.4}.bfeat small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.bpick{margin-top:16px;padding:16px 18px;border-radius:16px;background:var(--sage-l)}
+.bpick b{display:block;font:700 1.2rem/1.2 var(--d);letter-spacing:-.015em}
+.bpick p{font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:4px}
+.bpick .btn{margin-top:12px;min-height:48px}
+@media(max-width:1020px){.bxh>div,.bxh .lead,.bsite,.bwho{grid-column:1/-1}}
+@media(max-width:560px){.bwho .bopts{grid-template-columns:1fr}.bfoot .btn{width:100%}.blist li{grid-template-columns:12px 1fr}.blist li em{grid-column:2}}
 </style>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav top" id="nav"><div class="wrap">
  <a class="logo" href="#top" aria-label="Backlot ADU Co., back to top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x=".75" y=".75" width="30.5" height="30.5" rx="7" fill="none" stroke="currentColor" stroke-opacity=".3"/><circle class="lsun" cx="23" cy="9.5" r="3.6" fill="#f2b45a"/><path d="M5 25.5h22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M7.5 25.5V16l5.5-4 5.5 4v9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="20.5" y="18" width="6" height="7.5" fill="#b4532a"/></svg>Backlot<small>ADU Co.</small></a>
  <nav aria-label="Sections"><ul>
-  <li><a href="#fit">Fit check</a></li><li><a href="#plans">Plans &amp; prices</a></li><li><a href="#process">Permit to keys</a></li><li><a href="#area">Where we build</a></li><li><a href="#faq">Questions</a></li>
+  <li><a href="#fit">Fit check</a></li><li><a href="#plans">Plans &amp; prices</a></li><li><a href="#before">Site costs</a></li><li><a href="#process">Permit to keys</a></li><li><a href="#area">Where we build</a></li><li><a href="#faq">Questions</a></li>
  </ul></nav>
  <div class="nr">
   <button class="phone" type="button" data-copy="(323) 555-0147" aria-label="Phone (323) 555-0147, copy number"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5l2.6.4 1.3 4-2 1.6a12 12 0 0 0 6 6l1.6-2 4 1.3.4 2.6a2 2 0 0 1-2 2.1A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2.1-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>(323) 555-0147</span></button>
@@ -611,6 +660,42 @@ footer{background:var(--dusk);color:var(--chalk);padding:0;overflow:hidden;posit
 </div></section>
 
 <!-- gallery -->
+
+<!-- upgrade: before you build -->
+<section class="bx" id="before" aria-labelledby="bxH"><div class="wrap">
+ <div class="bxh"><div><p class="eyebrow">Step two · before you build</p><h2 id="bxH">The costs nobody mentions, <em>and who it’s really for.</em></h2></div>
+  <p class="lead">The plan price is the easy part. What moves a backyard budget is getting materials in, and getting power, water and sewer out to the back. Check yours in a minute, then tell us who’ll live there so we design for them from day one.</p></div>
+ <div class="bxg">
+  <div class="bc bsite" id="bsite">
+   <p class="k">Check 1 · Your site</p><h3>Will we get in, and will it hook up?</h3>
+   <p class="sub">Five quick answers. Not sure? Pick “Not sure” and we’ll measure on the site visit.</p>
+   <div class="bq" data-k="acc"><p>How do we get to the backyard?</p><div class="bopts">
+    <button type="button" data-v="drive">Driveway or alley</button><button type="button" data-v="side5">Side yard 5 ft+</button><button type="button" data-v="side3">Side yard 3–5 ft</button><button type="button" data-v="tight">Under 3 ft / through the house</button></div></div>
+   <div class="bq"><p><label for="bDist">From the house to where the ADU goes</label><output id="bDistO">60 ft</output></p><input type="range" id="bDist" min="15" max="160" step="5" value="60"></div>
+   <div class="bq" data-k="panel"><p>Your electrical panel</p><div class="bopts">
+    <button type="button" data-v="200">200 amp</button><button type="button" data-v="100">100 amp or older</button><button type="button" data-v="ns">Not sure</button></div></div>
+   <div class="bq" data-k="slope"><p>Does the backyard slope?</p><div class="bopts">
+    <button type="button" data-v="flat">Flat</button><button type="button" data-v="some">A little</button><button type="button" data-v="steep">Steep, or a hillside</button></div></div>
+   <div class="bq" data-k="sewer"><p>Is the back of the lot lower than the street?</p><div class="bopts">
+    <button type="button" data-v="no">No, it’s level or higher</button><button type="button" data-v="yes">Yes, it drops</button><button type="button" data-v="ns">Not sure</button></div></div>
+   <div class="bsum" aria-live="polite">
+    <p class="k">Site work on top of the plan price</p>
+    <div class="bbig"><b id="bTot">$0</b><span id="bTotS">illustrative range</span></div>
+    <div class="bbar" id="bBar"></div>
+    <ul class="blist" id="bList"></ul>
+    <div class="bfoot"><p>Sample LA figures to plan with, not a quote. Your fixed quote itemizes every one after the site visit.</p><button type="button" class="btn hot" id="bGo">Add this to my site visit <i aria-hidden="true">→</i></button></div>
+   </div>
+  </div>
+  <div class="bc bwho" id="bwho">
+   <p class="k">Check 2 · Who’ll live there?</p><h3>Design it for them now, not later.</h3>
+   <p class="sub">Small choices at drawing stage cost little. Changing them after the walls are up costs a lot.</p>
+   <div class="bq" data-k="who"><div class="bopts">
+    <button type="button" data-v="parent">A parent, 70+</button><button type="button" data-v="renter">A renter</button><button type="button" data-v="kid">A grown kid</button><button type="button" data-v="office">Office or studio</button></div></div>
+   <ul class="bfeat" id="bFeat"></ul>
+   <div class="bpick" id="bPick" aria-live="polite"><b>Pick who it’s for.</b><p>We’ll suggest a plan and the details worth drawing in.</p></div>
+  </div>
+ </div>
+</div></section>
 <section class="gal" id="lives" aria-labelledby="galH"><div class="ss">
  <div class="head"><div><p class="eyebrow">What an ADU becomes</p><h2 id="galH">Six ways to <em>live out back.</em></h2><p class="cap">Photos are stock (Pexels), chosen to show each kind of space. They are not our projects. Notes are samples.</p></div><p class="cnt" aria-hidden="true"><b id="gn">01</b>/ 06</p></div>
  <div class="track" id="track">
@@ -1163,6 +1248,53 @@ function drawFav(x,ph){const k=ph%1,dusk2=Math.max(0,Math.sin(k*Math.PI*2-Math.P
  x.fillStyle='#f2e6d8';x.fillRect(40,38,13,13);x.fillStyle=k>.55?'#f2b45a':'#a84b24';x.fillRect(43,41,4,4)}
 function favDraw(){const x=fcv.getContext('2d');if(!x||!fav)return;favP+=.008;drawFav(x,favP);try{fav.setAttribute('href',fcv.toDataURL('image/png'))}catch(e){}}
 function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!favT){favT=setInterval(favDraw,150)}else if(!on&&favT){clearInterval(favT);favT=0}}
+
+/* upgrade: before you build */
+(function(){const S=document.getElementById('bsite');if(!S)return;
+ const st={acc:'side5',panel:'200',slope:'flat',sewer:'no'},k$=n=>'$'+(n>=1000?Math.round(n/1000)+'k':n);
+ const dist=document.getElementById('bDist'),distO=document.getElementById('bDistO');
+ function sel(root,k,v){root.querySelectorAll('.bq[data-k="'+k+'"] button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+ function items(){const L=[],d=+dist.value;
+  if(st.acc==='side3')L.push(['Narrow access','Smaller loads and more hand-carrying',2000,5000,'#d9825a']);
+  if(st.acc==='tight')L.push(['Crane or hand-carry','Materials go over the house or through it',8000,15000,'#b23a26']);
+  const run=Math.max(0,d-30);if(run>0)L.push(['Utility trench ('+run+' ft extra)','Power, water and sewer lines past the first 30 ft',run*120,run*250,'#9cc3db']);
+  if(st.panel==='100')L.push(['Panel upgrade','Most ADUs need more than a 100 amp panel can share',4000,9000,'#f2b45a']);
+  if(st.panel==='ns')L.push(['Panel: to check','If it’s 100 amp, an upgrade is likely',0,9000,'#f2b45a']);
+  if(st.slope==='some')L.push(['Some grading','Leveling the pad and drainage',3000,8000,'#7f9a7e']);
+  if(st.slope==='steep')L.push(['Hillside foundation','Retaining or a stepped foundation; may need a soils report',15000,40000,'#4f6a50']);
+  if(st.sewer==='yes')L.push(['Sewer ejector pump','Pumps waste up to the street line',6000,12000,'#c9c2b6']);
+  if(st.sewer==='ns')L.push(['Sewer fall: to check','If the lot drops, a pump may be needed',0,12000,'#c9c2b6']);
+  return L}
+ function render(){distO.textContent=dist.value+' ft';const L=items(),lo=L.reduce((a,x)=>a+x[2],0),hi=L.reduce((a,x)=>a+x[3],0);
+  document.getElementById('bTot').textContent=hi?k$(lo)+' – '+k$(hi):'$0 extra';
+  document.getElementById('bTotS').textContent=hi?'illustrative range':'an easy site, from what you’ve told us';
+  document.getElementById('bBar').innerHTML=L.map(x=>'<i style="width:'+(hi?(x[3]/Math.max(hi,40000)*100):0)+'%;background:'+x[4]+'"></i>').join('');
+  document.getElementById('bList').innerHTML=L.length?L.map(x=>'<li style="--c:'+x[4]+'"><span><b>'+x[0]+'</b><small>'+x[1]+'</small></span><em>'+(x[2]?k$(x[2])+'–':'up to ')+k$(x[3])+'</em></li>').join(''):'';
+  if(!L.length)document.getElementById('bList').insertAdjacentHTML('beforeend','<li style="--c:#7f9a7e"><span><b>Nothing big stands out</b><small>Good access, a short utility run and a flat lot keep site work low.</small></span><em>$0</em></li>');
+  S._sum=L.length?'Site check: '+L.map(x=>x[0].toLowerCase()).join(', ')+' (about '+k$(lo)+'–'+k$(hi)+' site work). ':'Site check: easy access, short utility run, flat lot. '}
+ S.addEventListener('click',e=>{const b=e.target.closest('.bq[data-k] button');if(!b)return;const k=b.closest('.bq').dataset.k;st[k]=b.dataset.v;sel(S,k,st[k]);render()});
+ dist.addEventListener('input',render);
+ Object.keys(st).forEach(k=>sel(S,k,st[k]));render();
+ const last={s:'',w:''};
+ function toBk(kind,note,patch){Object.assign(BK,patch||{});let base=BK.notes||'';if(last.s)base=base.replace(last.s,'');if(last.w)base=base.replace(last.w,'');last[kind]=(note||'').trim();BK.notes=[last.s,last.w,base.trim()].filter(Boolean).join(' ');BK.step=0;BK.sent=false;renderStep();
+  $('#book').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});setTimeout(()=>$('#bookH').focus({preventScroll:true}),reduce?0:700);toast('Added to your booking notes.')}
+ document.getElementById('bGo').addEventListener('click',()=>toBk('s',S._sum));
+ const W=document.getElementById('bwho'),FE=document.getElementById('bFeat'),PK=document.getElementById('bPick');
+ const WHO={
+  parent:{p:'one',pn:'The One-Bed',why:'A real bedroom with a door, and a kitchen they can cook in, a few steps from you.',f:[['Zero-step entry','No step at the door; a gentle ramp if needed',1],['36-inch doorways','Room for a walker or wheelchair later',1],['Curbless shower','With blocking in the walls for grab bars',1],['Lever handles throughout','Easier on hands than knobs',1],['Path lighting to the main house','So night walks are safe',1],['A window facing your kitchen','Easy, unfussy check-ins',0]]},
+  renter:{p:'one',pn:'The One-Bed',why:'One-beds tend to rent fastest and hold tenants longest. Privacy is what tenants pay for.',f:[['Its own entry and path','Tenants never walk through your yard',1],['Separate electric meter','Tenant pays their own bill',1],['Sound insulation on the shared side','Quiet for both of you',1],['In-unit washer-dryer','The amenity renters ask for first',1],['Its own mailbox and address','Mail and deliveries go to them',1],['Small private patio','A big plus in listings',0]]},
+  kid:{p:'studio',pn:'The Studio',why:'Their own front door and kitchen, at a price that makes sense, and it can be rented later.',f:[['A real kitchen, not a kitchenette','So it can be rented if they move on',1],['Separate electric meter','Easier to rent later',1],['Desk wall with extra outlets','For work from home',1],['Sound insulation','Their music, your sleep',0],['Its own entry and path','Independence, both ways',1]]},
+  office:{p:'garage',pn:'A garage conversion, or The Studio',why:'For work, the fastest win is often the garage. Add a bath now and it can become a rental later.',f:[['Plenty of outlets and data','On every wall, plus a dedicated circuit',1],['North-facing windows or skylight','Even light, no screen glare',1],['Sound insulation','Calls without the leaf blower',1],['A full bath now','Keeps it rentable later',1],['Mini-split heat and cooling','Quiet, efficient, room by room',1]]}};
+ let who='';
+ function rw(){const w=WHO[who];sel(W,'who',who);if(!w)return;
+  FE.innerHTML=w.f.map((f,i)=>'<li><label><input type="checkbox" value="'+i+'"'+(f[2]?' checked':'')+'><span>'+f[0]+'<small>'+f[1]+'</small></span></label></li>').join('');pk()}
+ function pk(){const w=WHO[who],n=FE.querySelectorAll('input:checked').length;
+  PK.innerHTML='<b>Suggested: '+w.pn+'</b><p>'+w.why+' '+n+' detail'+(n===1?'':'s')+' to draw in.</p><button type="button" class="btn ink" id="bWho">Book with these details <i aria-hidden="true">→</i></button>'}
+ W.addEventListener('click',e=>{const b=e.target.closest('.bq[data-k="who"] button');if(b){who=b.dataset.v;rw();return}
+  if(e.target.closest('#bWho')){const w=WHO[who],fs=[...FE.querySelectorAll('input:checked')].map(i=>w.f[+i.value][0].toLowerCase());
+   toBk('w','Designed for: '+({parent:'a parent 70+',renter:'a renter',kid:'a grown kid',office:'an office or studio'})[who]+(fs.length?', with '+fs.join(', '):'')+'. ',{purpose:who==='renter'?'rent':who==='office'?'office':'family',type:BK.type||w.p})}});
+ FE.addEventListener('change',pk);
+})();
 window.__blDrawFav=drawFav;window.__blSound=TR;window.__blAU=AU;window.__blBK=BK;window.__blFS=FS;window.__blEV=()=>EV;window.__blRender=render;
 requestAnimationFrame(tick);
 })();
