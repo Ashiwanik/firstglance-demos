@@ -475,12 +475,63 @@ footer{background:var(--deep2);color:var(--mist);padding:var(--pad) 0 0;overflow
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film,.interlude,.year{height:auto}.film .fs,.interlude .bs{position:relative;height:auto;min-height:92vh}.film .knock{display:none}.film .shade{opacity:1!important}.film .fcap{opacity:1;transform:none}.film .hint{display:none}
  .year .ss{position:relative;height:auto;padding:var(--pad) 0}.track{overflow-x:auto;transform:none!important}.isteps{min-height:0}.isteps div{position:relative;opacity:1;transform:none;margin-bottom:22px}.interlude .txt{position:relative;top:0;padding:110px 0 160px}
  .rv,.btn,.btn i,.line-r>span{transition:none}*,*::before,*::after{animation:none!important}.map .sweep{display:none}}
+/* upgrade: two quick checks */
+.qk{padding:0 0 var(--pad)}
+.qkh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;margin-bottom:clamp(34px,4.5vw,60px)}
+.qkh>div{grid-column:1/8}.qkh .lead{grid-column:8/13}.qkh h2{margin-top:16px}
+.qkg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.qc{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2.6vw,34px);box-shadow:0 34px 70px -56px rgba(var(--ink-rgb),.75)}
+.qc .k{font:600 12px/1.3 var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d)}
+.qc h3{font:700 clamp(1.55rem,2.3vw,2.15rem)/1.06 var(--d);letter-spacing:-.025em;margin:10px 0 8px}
+.qc .sub{font-size:15.5px;line-height:1.5;color:var(--ink2)}
+.qwa{grid-column:1/7}.qho{grid-column:7/13}
+.wfig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
+.wfig figure{border-radius:16px;background:var(--mist);padding:12px 10px 10px;text-align:center}
+.wfig svg{width:100%;height:auto;max-height:120px}
+.wfig figcaption{font:600 12.5px/1.3 var(--b);margin-top:6px;color:var(--ink2)}
+.wq{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.wq p{font:600 14px/1.3 var(--b);margin-bottom:8px}
+.wq .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wq button{min-height:48px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line2);background:#fff;font:500 14px/1.3 var(--b);text-align:left;cursor:pointer;transition:border-color .25s,background .25s}
+.wq button:hover{border-color:var(--ink)}
+.wq button[aria-pressed="true"]{background:var(--bayou);border-color:var(--bayou);color:#fff}
+.wverd{margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--mist);transition:background .4s}
+.wverd b{display:block;font:700 1.25rem/1.15 var(--d);letter-spacing:-.015em}
+.wverd p{margin-top:6px;font-size:15px;line-height:1.5;color:var(--ink2)}
+.wverd[data-v="t"]{background:rgba(var(--err-rgb),.09)}.wverd[data-v="t"] b{color:var(--err)}
+.wverd[data-v="a"]{background:rgba(var(--bayou-rgb),.1)}.wverd[data-v="a"] b{color:var(--bayou)}
+.wverd .btn{margin-top:12px;min-height:48px}
+.hchk{list-style:none;display:grid;gap:8px;margin:18px 0 0}
+.hchk label{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;cursor:pointer;transition:border-color .25s,background .25s}
+.hchk input{position:absolute;opacity:0;pointer-events:none}
+.hchk label::before{content:"";width:22px;height:22px;margin-top:1px;border-radius:7px;border:1.5px solid var(--line2);background:#fff;transition:background .25s,border-color .25s}
+.hchk label:has(input:checked){border-color:var(--gold);background:rgba(var(--gold-rgb),.1)}
+.hchk label:has(input:checked)::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.6' fill='none' stroke='%23f6d98b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat;border-color:var(--ink)}
+.hchk label:has(input:focus-visible){outline:2.5px solid var(--bayou);outline-offset:2px}
+.hchk span{font-size:15px;line-height:1.4}
+.hchk small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.hres{margin-top:18px;padding:18px;border-radius:18px;background:var(--deep);color:var(--mist)}
+.hres .k{color:var(--gold-l)}
+.hbars{display:grid;gap:7px;margin:12px 0 14px}
+.hbars div{display:grid;grid-template-columns:96px 1fr 44px;gap:10px;align-items:center;font-size:13.5px}
+.hbars i{display:block;height:8px;border-radius:8px;background:rgba(var(--mist-rgb),.14);overflow:hidden}
+.hbars i b{display:block;height:100%;width:0;border-radius:8px;background:var(--gold);transition:width .6s var(--ease)}
+.hbars em{font-style:normal;font:600 11.5px/1 var(--b);letter-spacing:.06em;text-transform:uppercase;color:var(--dmut);text-align:right}
+.hfix{list-style:none;display:grid;gap:8px;margin:4px 0 14px;font-size:14.5px;line-height:1.45;color:rgba(var(--mist-rgb),.9)}
+.hfix li{display:grid;grid-template-columns:18px 1fr;gap:8px}.hfix li::before{content:"→";color:var(--gold-l)}
+.hplan{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--dline);font-size:14.5px}
+.hplan b{color:#fff;font:700 1.05rem/1.2 var(--d)}
+.hres .btn.hot{background:var(--gold);border-color:var(--gold);color:var(--ink);min-height:48px}
+.qfine{margin-top:12px;font-size:12.5px;line-height:1.45;color:var(--mut)}
+.hres .qfine{color:var(--dmut)}
+@media(max-width:1020px){.qkh>div,.qkh .lead,.qwa,.qho{grid-column:1/-1}}
+@media(max-width:560px){.wq .two{grid-template-columns:1fr}.hbars div{grid-template-columns:84px 1fr 40px}.hplan .btn{width:100%}}
 </style>
 
 <a class="skip" href="#main">Skip to content</a>
 <nav class="nav top" id="nav" aria-label="Main"><div class="wrap">
  <a class="logo" href="#top" aria-label="Bayou Shield Pest Control, back to top"><svg viewBox="0 0 32 36" aria-hidden="true"><defs><clipPath id="lc"><path d="M16 1.5 30 6.5v10.2c0 8.6-6 14.6-14 17.8C8 31.3 2 25.3 2 16.7V6.5z"/></clipPath></defs><path d="M16 1.5 30 6.5v10.2c0 8.6-6 14.6-14 17.8C8 31.3 2 25.3 2 16.7V6.5z" fill="var(--bayou)"/><g clip-path="url(#lc)"><path d="M6 20.5c3.3-2.6 6.7-2.6 10 0s6.7 2.6 10 0" fill="none" stroke="var(--gold-l)" stroke-width="2.6" stroke-linecap="round"/><path d="M8 15c2.7-2 5.3-2 8 0s5.3 2 8 0" fill="none" stroke="var(--gold-l)" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><rect class="gl" x="0" y="-4" width="8" height="44" fill="#fff" fill-opacity=".28" transform="skewX(-20)"/></g><path d="M16 1.5 30 6.5v10.2c0 8.6-6 14.6-14 17.8C8 31.3 2 25.3 2 16.7V6.5z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Bayou Shield<small>Pest control · Houston</small></span></a>
- <ul><li><a href="#identify">What’s bugging you?</a></li><li><a href="#calendar">Pest calendar</a></li><li><a href="#prices">Plans</a></li><li><a href="#care">Pets &amp; kids</a></li><li><a href="#faq">FAQ</a></li></ul>
+ <ul><li><a href="#identify">What’s bugging you?</a></li><li><a href="#checks">Checks</a></li><li><a href="#calendar">Pest calendar</a></li><li><a href="#prices">Plans</a></li><li><a href="#care">Pets &amp; kids</a></li><li><a href="#faq">FAQ</a></li></ul>
  <div class="nr"><button type="button" class="snd" id="snd" data-snd aria-pressed="true" aria-label="Sound"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sl" id="sndLbl">Sound on</span></button><p class="sndhint" id="sndHint" aria-hidden="true">Tap anywhere for a little porch music</p>
  <button type="button" class="phone" data-call aria-label="Phone (713) 555-0147, copy number"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 005 5L14 13l5 2v3a2 2 0 01-2 2A14 14 0 013 6a2 2 0 012-2z"/></svg><span class="pn">(713) 555-0147</span></button>
  <a class="btn hot" href="#book"><span>Get a<span class="nx"> free</span> quote</span></a></div>
@@ -576,6 +627,39 @@ footer{background:var(--deep2);color:var(--mist);padding:var(--pad) 0 0;overflow
  </div>
 </section>
 
+
+<!-- upgrade: two quick checks -->
+<section class="qk" id="checks" aria-labelledby="qkH"><div class="wrap">
+ <div class="qkh"><div><p class="eyebrow rv">Two quick checks · free</p><h2 id="qkH" class="rv">Termites or ants? <em>Is your home inviting them?</em></h2></div>
+  <p class="lead rv">Winged bugs on the windowsill are the call we get most in spring. Tell them apart in three taps, then run a one-minute check of your yard for the things that bring pests in. Every fix on the list is free.</p></div>
+ <div class="qkg">
+  <div class="qc qwa rv" id="wa">
+   <p class="k">Check 1 · Winged bugs inside?</p><h3>Flying ant or termite swarmer?</h3>
+   <p class="sub">Catch one in a clear bag or take a close photo, then answer three questions.</p>
+   <div class="wfig" aria-hidden="true">
+    <figure><svg viewBox="0 0 160 110"><g fill="none" stroke="#10201b" stroke-width="2.2" stroke-linecap="round"><path d="M44 30 30 14M50 29 48 10" /><path d="M30 14l-3-3M48 10l0-3" stroke-dasharray="1.6 3.2"/></g><g fill="#7a4a1f"><ellipse cx="50" cy="40" rx="11" ry="9"/><rect x="58" y="34" width="72" height="13" rx="6.5"/></g><g fill="rgba(140,180,200,.35)" stroke="#5d7f8f" stroke-width="1.3"><path d="M62 38c20-18 60-22 88-12-26 6-60 10-88 12z"/><path d="M62 43c20 18 60 22 88 12-26-6-60-10-88-12z"/></g></svg><figcaption>Termite: straight waist, equal wings</figcaption></figure>
+    <figure><svg viewBox="0 0 160 110"><g fill="none" stroke="#10201b" stroke-width="2.2" stroke-linecap="round"><path d="M40 32 34 18 22 14M46 30 46 16 34 8"/></g><g fill="#2a1a12"><ellipse cx="46" cy="42" rx="10" ry="8.5"/><ellipse cx="74" cy="42" rx="14" ry="8"/><circle cx="91" cy="42" r="3"/><ellipse cx="116" cy="44" rx="22" ry="13"/></g><g fill="rgba(140,180,200,.35)" stroke="#5d7f8f" stroke-width="1.3"><path d="M74 38c14-20 48-26 76-20-22 8-52 14-76 20z"/><path d="M76 40c10-10 30-12 46-8-14 4-30 6-46 8z" transform="translate(0 6)"/></g></svg><figcaption>Ant: pinched waist, front wings longer</figcaption></figure>
+   </div>
+   <div class="wq" data-q="0"><p>1. Where the body meets the abdomen</p><div class="two"><button type="button" data-v="t">Thick and straight, no waist</button><button type="button" data-v="a">Pinched in, like a wasp</button></div></div>
+   <div class="wq" data-q="1"><p>2. The wings</p><div class="two"><button type="button" data-v="t">All four about the same length</button><button type="button" data-v="a">Front pair clearly longer</button></div></div>
+   <div class="wq" data-q="2"><p>3. The antennae</p><div class="two"><button type="button" data-v="t">Straight, like a string of beads</button><button type="button" data-v="a">Bent, with an elbow</button></div></div>
+   <div class="wverd" id="wV" aria-live="polite"><b>Answer the three questions above.</b><p>Not sure on one? Skip it. Two answers usually tell us enough.</p></div>
+   <p class="qfine">A visual guide, not a diagnosis. Only an inspection can confirm termites.</p>
+  </div>
+  <div class="qc qho rv" style="--dl:.08s" id="ho">
+   <p class="k">Check 2 · One minute around the house</p><h3>Is your home inviting pests?</h3>
+   <p class="sub">Tick anything you’d find if you walked around your home right now.</p>
+   <ul class="hchk" id="hchk"></ul>
+   <div class="hres" aria-live="polite">
+    <p class="k">What that adds up to</p>
+    <div class="hbars" id="hBars"></div>
+    <ul class="hfix" id="hFix"></ul>
+    <div class="hplan"><span>Suggested: <b id="hPlan">Shield Quarterly</b></span><button type="button" class="btn hot" id="hGo">Book a free inspection <i aria-hidden="true">→</i></button></div>
+    <p class="qfine">General guidance for Houston homes. The fixes are yours to do for free; we’ll check them at the inspection.</p>
+   </div>
+  </div>
+ </div>
+</div></section>
 <section class="calsec" id="calendar" aria-label="Houston pest calendar"><div class="wrap">
  <div class="head12"><div><p class="eyebrow">Houston pest calendar</p><h2>What’s active <em>this month?</em></h2></div><p class="lead">A typical year on the upper Gulf Coast, month by month. Pick a month to see what to watch for. Weather shifts it a few weeks either way, so treat it as a guide, not a forecast.</p></div>
  <div class="mgrid">
@@ -1060,6 +1144,42 @@ document.addEventListener('change',e=>{if(e.target.closest('#step .chip'))tick(5
 addEventListener('resize',()=>{if(cfg.spot)showTip(cfg.spot)});
 window.__bsSound=TR;window.__bsCfg=cfg;window.__bsBk=bk;window.__bsFF=FF;
 requestAnimationFrame(frame);
+
+/* upgrade: winged bug checker + home pest check */
+(function(){const wa=document.getElementById('wa');if(!wa)return;
+ const ans=[null,null,null],V=document.getElementById('wV');
+ function wv(){const t=ans.filter(x=>x==='t').length,a=ans.filter(x=>x==='a').length,n=t+a;
+  if(n<2){V.dataset.v='';V.innerHTML='<b>'+(n?'One more answer, please.':'Answer the three questions above.')+'</b><p>Not sure on one? Skip it. Two answers usually tell us enough.</p>';return}
+  if(t>=2&&t>a){V.dataset.v='t';V.innerHTML='<b>That sounds like termite swarmers.</b><p>Don’t spray them; it hides where they came from. Put a few in a sealed bag, look for piles of dropped wings on sills, and book a termite inspection. Swarmers inside usually mean a colony nearby.</p><button type="button" class="btn hot" data-wp="termite">Book a termite inspection <i aria-hidden="true">→</i></button>'}
+  else if(a>=2&&a>t){V.dataset.v='a';V.innerHTML='<b>Most likely flying ants.</b><p>Good news: not termites. Flying ants often mean a nest in a wall void or under the slab nearby, and quarterly service usually takes care of them.</p><button type="button" class="btn" data-wp="ant">Plan for ants <i aria-hidden="true">→</i></button>'}
+  else{V.dataset.v='';V.innerHTML='<b>Hard to tell from that.</b><p>Bag one up and we’ll identify it at the free inspection, or add a photo when you book.</p><button type="button" class="btn" data-wp="termite">Book and we’ll check <i aria-hidden="true">→</i></button>'}}
+ wa.querySelectorAll('.wq').forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+q.dataset.q;ans[i]=ans[i]===b.dataset.v?null:b.dataset.v;q.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===ans[i]));try{tick(520,.6)}catch(_){}wv()}));
+ V.addEventListener('click',e=>{const b=e.target.closest('[data-wp]');if(!b)return;try{bk.pest=b.dataset.wp;bk.plan=b.dataset.wp==='termite'?'total':'quarterly';bk.fromCfg=false;bk.notes=(b.dataset.wp==='termite'?'Saw winged bugs inside; checker says likely termite swarmers. ':'Saw winged bugs inside; checker says likely flying ants. ')+(bk.notes||'');toBook(0)}catch(_){}});
+ wv();
+ const HS=[
+  ['mulch','Mulch or soil piled up against the slab','Termites love the moisture',['termite','ant','roach'],'Pull mulch back to leave a few inches of bare slab all the way round.'],
+  ['gut','Gutters that overflow or drain right by the house','Wet soil and walls',['roach','termite','mosquito'],'Clear the gutters and add downspout extensions that run water 3 to 4 feet out.'],
+  ['water','Anything holding water after rain','Saucers, toys, tarps, the birdbath',['mosquito'],'Tip and toss standing water every week, and after every storm.'],
+  ['tree','Branches or vines touching the roof or walls','A bridge for roof rats',['rodent','roach','ant'],'Trim branches and vines back so nothing touches the house.'],
+  ['door','Daylight under an outside door','Including the garage',['roach','spider','rodent'],'Fit a door sweep and seal the gap; it’s the cheapest fix there is.'],
+  ['food','Pet food or bird seed left out overnight','Inside or on the patio',['roach','rodent','ant'],'Store pet food and seed in sealed bins and pick up bowls at night.'],
+  ['wood','Firewood or lumber stacked against the house','',['termite','spider','rodent'],'Stack firewood off the ground and away from the walls.'],
+  ['mound','Fire ant mounds in the lawn','',['ant'],'Don’t kick or flood mounds; it just spreads them. Mark them for treatment.']];
+ const PN={roach:'Cockroaches',termite:'Termites',mosquito:'Mosquitoes',rodent:'Rodents',ant:'Fire ants',spider:'Spiders'};
+ const ul=document.getElementById('hchk');
+ ul.innerHTML=HS.map(h=>'<li><label><input type="checkbox" value="'+h[0]+'"><span>'+h[1]+(h[2]?'<small>'+h[2]+'</small>':'')+'</span></label></li>').join('');
+ let plan='quarterly',top='roach';
+ function hv(){const on=HS.filter(h=>ul.querySelector('input[value="'+h[0]+'"]').checked),sc={};Object.keys(PN).forEach(k=>sc[k]=0);on.forEach(h=>h[3].forEach(p=>sc[p]++));
+  const lv=n=>n>=3?'High':n===2?'Raised':n===1?'Some':'Low';
+  document.getElementById('hBars').innerHTML=Object.keys(PN).map(k=>'<div><span>'+PN[k]+'</span><i><b style="width:'+Math.min(100,sc[k]*34+(sc[k]?2:0))+'%"></b></i><em>'+lv(sc[k])+'</em></div>').join('');
+  document.getElementById('hFix').innerHTML=on.length?on.slice(0,4).map(h=>'<li>'+h[4]+'</li>').join('')+(on.length>4?'<li>…plus '+(on.length-4)+' more we’ll walk through at the inspection.</li>':''):'<li>Nothing ticked yet. Most Houston homes have two or three of these.</li>';
+  top=Object.keys(sc).sort((a,b)=>sc[b]-sc[a])[0];if(!sc[top])top='roach';
+  plan=sc.termite>=2?'total':(sc.mosquito+sc.ant>=2||(sc.mosquito&&sc.ant))?'plus':'quarterly';
+  document.getElementById('hPlan').textContent=({quarterly:'Shield Quarterly',plus:'Shield Plus',total:'Shield Total'})[plan]+(on.length?' · mostly for '+PN[top].toLowerCase():'')}
+ ul.addEventListener('change',()=>{try{tick(480,.5)}catch(_){}hv()});
+ document.getElementById('hGo').addEventListener('click',()=>{try{const on=HS.filter(h=>ul.querySelector('input[value="'+h[0]+'"]').checked);bk.pest=top;bk.plan=plan;bk.fromCfg=false;if(on.length)bk.notes='Home check: '+on.map(h=>h[1].toLowerCase()).join('; ')+'. '+(bk.notes||'');toBook(0)}catch(_){}});
+ hv();
+})();
 })();
 </script>
 </body>
