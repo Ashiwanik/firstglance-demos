@@ -82,6 +82,7 @@ h2.d{font-size:clamp(2.3rem,5.4vw,4.6rem);max-width:14ch}
 /* sample notice */
 .sample{background:var(--ink);color:var(--paper);font-size:.8rem;text-align:center;padding:8px var(--pad);line-height:1.35}
 .sample a{text-underline-offset:3px}
+@media(max-width:520px){.sample .more{display:none}}
 
 /* nav */
 .nav{position:sticky;top:0;z-index:50;transition:background-color .4s,box-shadow .4s}
@@ -99,16 +100,22 @@ h2.d{font-size:clamp(2.3rem,5.4vw,4.6rem);max-width:14ch}
 [data-lights=dusk] .lights .moon{display:block}
 [data-lights=dusk] .lights .sun{display:none}
 .nav .btn{min-height:44px;padding:0 20px;font-size:.92rem}
-.burger{display:none;min-height:44px;padding:0 6px;font-weight:600}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);place-items:center}
+.burger i{display:block;width:18px;height:8px;border-top:1.6px solid var(--ink);border-bottom:1.6px solid var(--ink);transition:height .3s var(--ease),transform .3s var(--ease),border-color .3s}
+.nav.open .burger i{height:0;border-bottom-color:transparent;transform:rotate(45deg);position:relative}
+.nav.open .burger i::after{content:"";position:absolute;left:0;top:-1.6px;width:18px;border-top:1.6px solid var(--ink);transform:rotate(90deg)}
 @media(max-width:860px){
   .nav ul{position:fixed;inset:0;z-index:-1;margin:0;flex-direction:column;justify-content:center;gap:6px;padding:0 var(--pad);background:var(--paper);
     opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
   .nav ul a{font-family:var(--display);font-size:2.6rem;font-weight:340;letter-spacing:-.02em;display:inline-block;padding:6px 0}
   .nav.open ul{opacity:1;visibility:visible}
   .nav.open{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--paper)}
-  .burger{display:block;margin-left:auto}
-  .nav .btn{display:none}
-  .nav .wrap{gap:10px;min-height:60px}
+  .burger{display:grid;order:3}
+  .lights{order:2}
+  .nav .btn{margin-left:auto;order:1;min-height:40px;padding:0 16px}
+  .nav .btn span{display:none}
+  .nav .wrap{gap:8px;min-height:60px}
+  .mark{font-size:1.28rem;gap:8px}
 }
 
 /* hero */
@@ -140,7 +147,8 @@ h1.d span{display:block;white-space:nowrap;will-change:font-variation-settings}
   h1.d{font-size:clamp(2.7rem,13.4vw,4.6rem);line-height:.92;margin-left:0}
   h1.d span{display:inline}
   h1.d span:first-child{display:block}
-  .orbbox{flex:none;width:min(58vw,250px);margin:22px auto 0}
+  .orbbox{flex:none;display:block;aspect-ratio:auto;width:min(58vw,250px);margin:22px auto 0}
+  .orb{height:auto;aspect-ratio:1}
   .orbnote{position:static;margin:14px auto 0;max-width:30ch;font-size:.88rem}
   .hero .lede{margin:22px auto 0;max-width:34ch}
   .cta{flex-direction:column;gap:16px;margin-top:24px}
@@ -307,15 +315,6 @@ h1.d span{display:block;white-space:nowrap;will-change:font-variation-settings}
 .reserve.sent .form{display:none}.reserve.sent .done{display:block;animation:swap .6s var(--ease)}
 @media(max-width:860px){.reserve .wrap{grid-template-columns:1fr}.ringbox{order:2;width:min(100%,360px)}.reserve .copy{display:contents}.reserve .top{order:1}.reserve .form,.reserve .done{order:3;margin-top:0;max-width:none}.feel{gap:6px}.feel span{padding:0 13px}}
 
-/* mobile dock: the booking button is always one thumb away */
-.dock{display:none}
-@media(max-width:860px){
-  .dock{display:flex;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;min-height:46px;padding:0 20px;font-size:.92rem;white-space:nowrap;
-    box-shadow:0 0 0 4px var(--paper),0 14px 30px -10px rgba(42,26,46,.6);transform:translateY(170%);transition:transform .5s var(--ease)}
-  .dock.up,.dock.up:hover{transform:none}
-  .dock:hover{transform:translateY(170%)}
-  footer{padding-bottom:96px}
-}
 /* close + footer */
 .close{text-align:left;padding:clamp(80px,12vw,180px) 0 clamp(50px,6vw,90px);position:relative;overflow:clip;isolation:isolate}
 .close::before{content:"";position:absolute;right:-12vw;bottom:-22vw;width:58vw;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle at 45% 40%,var(--heat1),var(--heat2) 40%,var(--heat3) 62%,rgba(194,37,92,0) 72%);filter:blur(24px);opacity:.8}
@@ -338,7 +337,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-betw
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<p class="sample">Sample website for a made-up practice, built by <a href="https://www.instagram.com/firstglance.studio/" target="_blank" rel="noopener">FirstGlance Studio</a>. We design one like this for your practice, free.</p>
+<p class="sample">Sample website for a made-up practice, built by <a href="https://www.instagram.com/firstglance.studio/" target="_blank" rel="noopener">FirstGlance Studio</a>.<span class="more"> We design one like this for your practice, free.</span></p>
 
 <header class="nav" id="nav">
   <div class="wrap">
@@ -350,12 +349,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-betw
       <li><a href="#about">About Aria</a></li>
       <li><a href="#reserve">Reserve</a></li>
     </ul>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i></button>
     <button class="lights" id="lights" aria-label="Dim the lights">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z"/></svg>
     </button>
-    <a class="btn" href="#reserve">Reserve a spot</a>
+    <a class="btn" href="#reserve">Reserve<span> a spot</span></a>
   </div>
 </header>
 
@@ -566,8 +565,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-betw
 </section>
 </main>
 
-<a class="btn dock" id="dock" href="#reserve">Reserve a spot</a>
-
 <footer>
   <div class="wrap">
     <span>Aria Soma is a made-up practice. This is a sample website.</span>
@@ -599,11 +596,9 @@ $('#now').textContent=day+', '+hh+':'+mm+' '+part+'. '+nudge})();
 
 /* ---------- nav ---------- */
 var nav=$('#nav'),burger=$('#burger');
-var dock=$('#dock'),heroEl=$('#top'),resEl=$('#reserve'),resIn=false;
-function onScroll(){nav.classList.toggle('on',scrollY>24);dock.classList.toggle('up',scrollY>heroEl.offsetHeight*.8&&!resIn&&!nav.classList.contains('open'))}
+function onScroll(){nav.classList.toggle('on',scrollY>24)}
 addEventListener('scroll',onScroll,{passive:true});
-function menu(o){nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.textContent=o?'Close':'Menu';document.body.style.overflow=o?'hidden':'';onScroll()}
-if('IntersectionObserver' in window)new IntersectionObserver(function(es){resIn=es[0].isIntersecting;onScroll()},{rootMargin:'0px 0px -20% 0px'}).observe(resEl);
+function menu(o){nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':'';onScroll()}
 onScroll();
 burger.addEventListener('click',function(){menu(!nav.classList.contains('open'))});
 $$('#menu a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
