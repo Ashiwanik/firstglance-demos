@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Golden Hour Presets · Sample website by FirstGlance Studio</title>
+<meta name="description" content="Photographer preset shop with a live before/after slider and preset switcher. Sample site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#14110F;--ink:#F4EDE4;--muted:#B5A898;--brand:#F2B661;--onbrand:#1B140C;--acc:#F2B661;--card:#1E1A17;--line:#2E2824;--line2:#463D36;--navbg:rgba(20,17,15,.82);--deep:#F2B661;--ondeep:#1B140C;--ondeep2:#5A4423;--d:'Playfair Display',serif;--b:'Inter',sans-serif;--dw:500}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--b);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+.concept{background:#1A33C9;color:#fff;font-size:13px;padding:9px 16px;text-align:center;line-height:1.35}.concept b{color:#FFB81C}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+nav.n{position:sticky;top:0;z-index:50;background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav.n .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+.logo{text-decoration:none;line-height:1.05;min-width:0}@media(max-width:440px){.logo small{display:none}.logo b{font-size:20px!important}}
+.logo b{display:block;font-family:var(--d);font-weight:var(--dw,500);font-size:24px;color:var(--brand);white-space:nowrap}.logo small{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+nav.n ul{display:none;list-style:none;gap:24px;font-size:14px}nav.n ul a{text-decoration:none;color:var(--muted)}nav.n ul a:hover{color:var(--brand)}@media(min-width:900px){nav.n ul{display:flex}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:var(--r-btn,999px);padding:14px 22px;font:600 15px var(--b);text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap}.btn:hover{transform:translateY(-2px)}
+.btn-p{background:var(--brand);color:var(--onbrand);box-shadow:0 16px 30px -18px var(--brand)}.btn-o{border:1.5px solid var(--line2);color:var(--ink);background:transparent}
+.btn-s{padding:10px 16px;font-size:14px}
+.ey{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+h1{font-family:var(--d);font-weight:var(--dw,400);font-size:clamp(44px,7vw,88px);line-height:1;margin:16px 0;letter-spacing:var(--dls,0)}h1 em,h2 em{font-style:italic;color:var(--acc)}
+h2{font-family:var(--d);font-weight:var(--dw,400);font-size:clamp(34px,5vw,56px);line-height:1.05;margin:12px 0;letter-spacing:var(--dls,0)}
+h3{font-family:var(--d);font-weight:var(--dw,500);font-size:24px;line-height:1.15}
+.sub{color:var(--muted);font-size:17px;max-width:58ch}
+section{padding:92px 0;scroll-margin-top:70px}
+.hero .wrap{display:grid;gap:40px;align-items:center;padding-top:52px;padding-bottom:64px}@media(min-width:940px){.hero .wrap{grid-template-columns:1.05fr .95fr}}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips span{border:1px solid var(--line2);border-radius:999px;padding:7px 13px;font-size:13px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r,24px);overflow:hidden}
+.grid3{display:grid;gap:16px;margin-top:32px}@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.grid2{display:grid;gap:16px;margin-top:32px}@media(min-width:760px){.grid2{grid-template-columns:repeat(2,1fr)}}
+.off img{aspect-ratio:4/3;object-fit:cover;width:100%}.off .in{padding:18px 20px 22px}.off b{font-family:var(--d);font-size:24px;font-weight:var(--dw,500);display:block;line-height:1.15}.off span{color:var(--muted);font-size:14.5px;display:block;margin-top:6px}.off .pr{font-weight:700;color:var(--brand);margin-top:12px;font-size:16px}
+.ph{border-radius:var(--r,28px);overflow:hidden;aspect-ratio:4/5;position:relative;background:var(--line)}.ph img{width:100%;height:100%;object-fit:cover}
+.split{display:grid;gap:34px;align-items:center}@media(min-width:900px){.split{grid-template-columns:1fr 1fr}}
+.rev{display:grid;gap:14px;margin-top:28px}@media(min-width:800px){.rev{grid-template-columns:repeat(3,1fr)}}
+.rev .card{padding:24px}.rev p{font-size:15.5px}.rev b{display:block;margin-top:14px;font-size:14px}.rev small{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin-top:14px}
+.f{display:grid;gap:12px}.f label{font-size:13px;font-weight:600;display:grid;gap:6px}.f input,.f select,.f textarea{width:100%;border:1.5px solid var(--line2);background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px}.f textarea{min-height:90px;resize:vertical}
+.f .row2{display:grid;gap:12px}@media(min-width:560px){.f .row2{grid-template-columns:1fr 1fr}}
+.book{background:var(--deep);color:var(--ondeep);border-radius:36px;padding:clamp(26px,5vw,58px);display:grid;gap:26px;position:relative;overflow:hidden}@media(min-width:900px){.book{grid-template-columns:1fr 1fr;align-items:start}}
+.book h2{color:var(--ondeep)}.book .sub{color:var(--ondeep2)}.book .f input,.book .f select,.book .f textarea{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:var(--ondeep)}.book .f select option{color:#222}
+.ok{display:none;border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.1);font-size:14.5px}.ok.on{display:block}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-size:14px;z-index:90;transition:transform .35s;max-width:calc(100vw - 32px);text-align:center}.toast.on{transform:translate(-50%,0)}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}.faq summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}.faq summary::after{content:'+';color:var(--acc);font-size:22px;line-height:1}.faq details[open] summary::after{content:'–'}.faq p{color:var(--muted);margin-top:10px}
+footer{padding:40px 0 48px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}footer .fg{display:flex;gap:12px;align-items:center;margin-top:14px}footer .fgd{width:40px;height:40px;border-radius:50%;background:#1A33C9;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.book .f input,.book .f select{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.2);color:#1B140C}
+.ba{position:relative;margin-top:28px;border-radius:26px;overflow:hidden;aspect-ratio:14/9;background:var(--line);user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.b1{position:absolute;inset:0;clip-path:inset(0 0 0 55%)}
+.hd{position:absolute;top:0;bottom:0;left:55%;width:2px;background:var(--acc);pointer-events:none}.hd span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--acc);color:#1B140C;border-radius:999px;padding:8px 10px;font-size:11px;white-space:nowrap}
+.lb{position:absolute;top:14px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}.lb.l{left:14px}.lb.r{right:14px;background:var(--acc);color:#1B140C}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ctl{display:grid;gap:14px;margin-top:16px}@media(min-width:900px){.ctl{grid-template-columns:auto 1fr;align-items:center}}
+.thumbs{display:flex;gap:8px}.thumbs button{border:2px solid transparent;border-radius:12px;overflow:hidden;padding:0;cursor:pointer;background:none;width:76px;height:52px}.thumbs img{width:100%;height:100%;object-fit:cover}.thumbs button[aria-pressed=true]{border-color:var(--acc)}
+.pchips{display:flex;flex-wrap:wrap;gap:8px}@media(min-width:900px){.pchips{justify-content:flex-end}}.pchips button{border:1.5px solid var(--line2);background:transparent;border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:500}.pchips button[aria-pressed=true]{background:var(--acc);color:#1B140C;border-color:var(--acc)}
+.off .add{margin-top:14px}.best{outline:2px solid var(--acc)}</style></head><body>
+<div class="concept" role="note"><b>Sample website</b> for a made-up photographer and preset creator · built by FirstGlance Studio</div>
+<nav class="n" aria-label="Main"><div class="wrap"><a class="logo" href="#top"><b>golden hour</b><small>Presets by Mila Hart</small></a><ul><li><a href="#try">Try the presets</a></li><li><a href="#packs">Packs</a></li><li><a href="#mila">About</a></li><li><a href="#session">Sessions</a></li></ul><a class="btn btn-p btn-s" href="#packs">Shop packs</a></div></nav>
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div class="rv"><span class="ey">Lightroom presets · desktop + mobile</span>
+  <h1>Every photo, <em>golden hour.</em></h1>
+  <p class="sub">The warm, filmic edits from my feed, in one click. Drag the slider below and see them on real photos before you buy.</p>
+  <div class="ctas"><a class="btn btn-p" href="#try">Try them live</a><a class="btn btn-o" href="#packs">Shop packs</a></div>
+  <div class="chips"><span>Lightroom desktop + mobile</span><span>Instant download</span><span>Video install guide</span></div></div>
+ <div class="ph rv"><img src="https://images.unsplash.com/photo-1782582309438-fc97879e2c25?auto=format&fit=crop&w=900&h=1125&q=72" alt="Woman in a sunlit field" style="filter:sepia(.25) saturate(1.25) contrast(1.05) brightness(1.03)"></div>
+</div></section>
+
+<section id="try" style="background:var(--card)"><div class="wrap">
+ <span class="ey">Before / after</span><h2>Drag to see the <em>edit</em></h2><p class="sub">Pick a photo and a preset. Left is straight out of camera, right is the preset.</p>
+ <div class="ba" id="ba"><img class="b0" id="b0" src="https://images.unsplash.com/photo-1526835746352-0b9da4054862?auto=format&fit=crop&w=1400&h=900&q=72" alt="Before edit"><div class="b1" id="b1"><img id="b1i" src="https://images.unsplash.com/photo-1526835746352-0b9da4054862?auto=format&fit=crop&w=1400&h=900&q=72" alt="After edit"></div>
+  <div class="hd" id="hd"><span>◀ ▶</span></div><span class="lb l">Before</span><span class="lb r" id="pl">Honey</span>
+  <input type="range" min="0" max="100" value="55" id="rng" aria-label="Before and after slider"></div>
+ <div class="ctl"><div class="thumbs" id="thumbs"><button aria-pressed="true" data-s="https://images.unsplash.com/photo-1526835746352-0b9da4054862?auto=format&fit=crop&w=1400&h=900&q=72"><img src="https://images.unsplash.com/photo-1526835746352-0b9da4054862?auto=format&fit=crop&w=200&h=140&q=72" alt="Sample photo 1"></button><button aria-pressed="false" data-s="https://images.unsplash.com/photo-1619896849560-f92c4330f1a6?auto=format&fit=crop&w=1400&h=900&q=72"><img src="https://images.unsplash.com/photo-1619896849560-f92c4330f1a6?auto=format&fit=crop&w=200&h=140&q=72" alt="Sample photo 2"></button><button aria-pressed="false" data-s="https://images.unsplash.com/photo-1782582309438-fc97879e2c25?auto=format&fit=crop&w=1400&h=900&q=72"><img src="https://images.unsplash.com/photo-1782582309438-fc97879e2c25?auto=format&fit=crop&w=200&h=140&q=72" alt="Sample photo 3"></button></div>
+  <div class="pchips" id="pchips"><button aria-pressed="true" data-p="honey">Honey</button><button aria-pressed="false" data-p="dune">Dune</button><button aria-pressed="false" data-p="film">Kodak Days</button><button aria-pressed="false" data-p="moody">Moody Amber</button><button aria-pressed="false" data-p="clean">Clean Cream</button></div></div>
+ <p class="note">Preview uses browser filters to give the feel. The real presets edit tone curves, HSL and grain in Lightroom.</p>
+</div></section>
+
+<section id="packs"><div class="wrap">
+ <span class="ey">Packs</span><h2>Choose your <em>light</em></h2>
+ <div class="grid3" id="pk">
+  <article class="card off rv"><img loading="lazy" src="https://images.unsplash.com/photo-1526835746352-0b9da4054862?auto=format&fit=crop&w=800&h=600&q=72" alt="Warm Collection" style="filter:sepia(.3) saturate(1.3) hue-rotate(-8deg)"><div class="in"><b>The Warm Collection</b><span>Honey, Dune and Kodak Days. 12 presets.</span><p class="pr">$29</p><button class="btn btn-p btn-s add">Add to bag</button></div></article>
+  <article class="card off rv"><img loading="lazy" src="https://images.unsplash.com/photo-1619896849560-f92c4330f1a6?auto=format&fit=crop&w=800&h=600&q=72" alt="Moody Collection" style="filter:contrast(1.15) saturate(.85) sepia(.2) brightness(.9)"><div class="in"><b>The Moody Collection</b><span>Moody Amber, Ember and Dusk. 10 presets.</span><p class="pr">$25</p><button class="btn btn-p btn-s add">Add to bag</button></div></article>
+  <article class="card off rv best"><img loading="lazy" src="https://images.unsplash.com/photo-1782582309438-fc97879e2c25?auto=format&fit=crop&w=800&h=600&q=72" alt="Everything bundle" style="filter:sepia(.2) saturate(1.2) brightness(1.05)"><div class="in"><b>Everything Bundle</b><span>All 34 presets + video editing course.</span><p class="pr">$59 <s style="color:var(--muted);font-weight:400">$89</s></p><button class="btn btn-p btn-s add">Add to bag</button></div></article>
+ </div><p class="note">Sample products and prices.</p>
+</div></section>
+
+<section id="mila" style="background:var(--card)"><div class="wrap split">
+ <div class="ph rv"><img loading="lazy" src="https://images.unsplash.com/photo-1541516160071-4bb0c5af65ba?auto=format&fit=crop&w=900&h=1125&q=72" alt="Photographer holding a camera"></div>
+ <div class="rv"><span class="ey">Hi, I’m Mila</span><h2>I chase the last <em>hour of light</em>.</h2><p class="sub">Portrait photographer in San Diego. I built these presets from 8 years of editing my own sessions, so your photos keep that warm, honest glow without hours in Lightroom.</p>
+ <div class="rev" style="grid-template-columns:1fr"><div class="card"><p>“Honey works on literally everything. My feed finally looks like one person took it.”</p><b>@sam.wanders</b><small>Sample review</small></div></div></div>
+</div></section>
+
+<section id="session"><div class="wrap"><div class="book">
+ <div><span class="ey" style="color:#5A4423">Photo sessions</span><h2>Book a <em>golden hour</em> session</h2><p class="sub">Couples, families and portraits around San Diego. Shot an hour before sunset, edited with my own presets.</p></div>
+ <form class="f" data-demo><div class="row2"><label>Name<input required placeholder="Your name"></label><label>Date<input type="date" required></label></div><label>Session<select><option>Portrait · 45 min</option><option>Couples · 1 hour</option><option>Family · 1 hour</option></select></label><button class="btn" style="background:#1B140C;color:#F2B661">Check sunset & availability</button><div class="ok" style="background:rgba(0,0,0,.08)">Sample only. On your site this checks the sunset time for that date and your calendar.</div></form>
+</div></div></section></main>
+<footer><div class="wrap"><p>Golden Hour Presets by Mila Hart is a made-up photographer and preset creator. Everything here (names, numbers, reviews and prices) is sample content to show what a site like this can do. Photos: Unsplash.</p><div class="fg"><span class="fgd">FG</span><span>Want one like this with your own photos? Message FirstGlance Studio on Instagram, or visit <a href="https://firstglancestudio.in" target="_blank" rel="noopener">firstglancestudio.in</a></span></div></div></footer>
+<script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(el=>io.observe(el));
+function toast(t){let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2800)}
+$$('form[data-demo]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const ok=f.querySelector('.ok');if(ok){ok.classList.add('on');ok.scrollIntoView({block:'nearest',behavior:'smooth'})}else toast('Sample only. On your site this goes straight to you.')}));
+const P={honey:'sepia(.32) saturate(1.35) hue-rotate(-6deg) contrast(1.04) brightness(1.04)',dune:'sepia(.45) saturate(1.05) contrast(.95) brightness(1.06) hue-rotate(-12deg)',film:'contrast(1.12) saturate(1.2) sepia(.18) brightness(1.02) hue-rotate(4deg)',moody:'contrast(1.2) saturate(.8) sepia(.28) brightness(.86)',clean:'brightness(1.1) contrast(.94) saturate(.9) sepia(.1)'};
+const N={honey:'Honey',dune:'Dune',film:'Kodak Days',moody:'Moody Amber',clean:'Clean Cream'};
+function setP(k){$('#b1i').style.filter=P[k];$('#pl').textContent=N[k]}setP('honey');
+$('#rng').oninput=e=>{const v=e.target.value;$('#b1').style.clipPath=`inset(0 0 0 ${v}%)`;$('#hd').style.left=v+'%'};
+$$('#pchips button').forEach(b=>b.onclick=()=>{$$('#pchips button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');setP(b.dataset.p)});
+$$('#thumbs button').forEach(b=>b.onclick=()=>{$$('#thumbs button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('#b0').src=b.dataset.s;$('#b1i').src=b.dataset.s});
+let n=0;$$('.add').forEach(b=>b.onclick=()=>{n++;b.textContent='Added ✓';toast(`Bag: ${n} item${n>1?'s':''} (sample checkout)`)});
+let t=0,auto=setInterval(()=>{t+=.04;const v=55+18*Math.sin(t);$('#rng').value=v;$('#rng').oninput({target:{value:v}})},40);setTimeout(()=>clearInterval(auto),7000);$('#ba').addEventListener('pointerdown',()=>clearInterval(auto),{once:true});$('#rng').addEventListener('focus',()=>clearInterval(auto),{once:true});</script></body></html>
