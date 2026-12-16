@@ -543,6 +543,86 @@ dialog::backdrop{background:rgba(6,20,32,.55);backdrop-filter:blur(3px)}
 .dlg .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:20px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
  .film{height:auto}.film .stage{position:relative;height:auto;min-height:80vh}.film .mask{display:none}.film .shade{opacity:1}.film .fcap{opacity:1;transform:none;position:relative;padding:40vh 0 10vh}.film .fhint{display:none}}
+
+/* sl-up: walk the boat */
+.deck{padding:calc(var(--pad)*.7) 0 var(--pad)}
+.deck .top{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.deck .top p.lede{color:var(--mut);max-width:34em;font-size:clamp(16px,1.3vw,18px)}
+.dk{margin-top:40px;display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+.dk .pl{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;min-width:0}
+.dk .bt{display:flex;flex-wrap:wrap;gap:8px}
+.dk .bt button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;font:600 13px/1 var(--d);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.dk .bt button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.dk .sea{margin-top:18px;border-radius:16px;background:linear-gradient(180deg,#d9e7ea,#cfe0e4);position:relative;overflow:hidden}
+.dk .sea::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.22) 46px 47px);opacity:.6}
+.dk svg{position:relative;width:100%;height:auto}
+.dk .hull{fill:#fff;stroke:var(--ink);stroke-width:2.2}
+.dk .zone{fill:var(--mist);stroke:rgba(11,34,51,.35);stroke-width:1.2;transition:fill .3s}
+.dk .zone.up{fill:rgba(196,154,82,.16);stroke:var(--brass-d);stroke-dasharray:6 5}
+.dk .zone.dn{fill:rgba(255,255,255,.6);stroke:var(--ink2);stroke-dasharray:3 4}
+.dk .pin{outline:none}
+.dk .zone.net{fill:url(#dkNet);stroke:rgba(11,34,51,.35)}
+.dk .zone.on{fill:var(--coral-l);stroke:var(--coral-d)}
+.dk .lbl{font:600 11px/1 var(--d);letter-spacing:.08em;fill:var(--ink2);text-transform:uppercase;pointer-events:none}
+.dk .pin{cursor:pointer}
+.dk .pin circle{fill:var(--ink);stroke:#fff;stroke-width:2.5;transition:fill .25s,r .25s}
+.dk .pin text{font:700 12px/1 var(--d);fill:#fff;pointer-events:none}
+.dk .pin.on circle,.dk .pin:hover circle{fill:var(--coral-d)}
+.dk .pin:focus-visible{outline:none}.dk .pin:focus-visible circle{stroke:var(--coral);stroke-width:4}
+.dk .rul{font:600 11px/1 var(--d);fill:var(--mut);letter-spacing:.06em}
+.dk .rul line{stroke:var(--mut);stroke-width:1}
+.dk .wake{fill:none;stroke:#fff;stroke-width:2;opacity:.7;stroke-dasharray:4 8;animation:dkW 2.4s linear infinite}
+@keyframes dkW{to{stroke-dashoffset:-48}}
+@media (prefers-reduced-motion:reduce){.dk .wake{animation:none}}
+.dk .note{margin-top:12px;font-size:13px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dk .card{background:var(--deep2);color:var(--white);border-radius:22px;padding:26px;position:sticky;top:96px}
+.dk .card .k{font:600 11px/1 var(--d);letter-spacing:.2em;text-transform:uppercase;color:var(--coral)}
+.dk .card h3{font:700 clamp(1.3rem,1.8vw,1.6rem)/1.15 var(--d);margin-top:12px}
+.dk .card p.d{color:var(--dmut);margin-top:10px;font-size:15px;min-height:4.8em}
+.dk .card dl{margin-top:18px;border-top:1px solid var(--dline);display:grid;grid-template-columns:auto 1fr;font-size:14px}
+.dk .card dt,.dk .card dd{padding:9px 0;border-bottom:1px solid var(--dline)}
+.dk .card dt{color:var(--dmut)}.dk .card dd{text-align:right;font-weight:600}
+.dk .card dd.no{color:#f7b5a6}
+.dk .card .btn{margin-top:20px;width:100%}
+.dk .card .nav2{display:flex;gap:8px;margin-top:14px}
+.dk .card .nav2 button{flex:1;min-height:40px;border-radius:999px;border:1px solid var(--dline);background:transparent;color:var(--white);font:600 13px/1 var(--d);cursor:pointer}
+.dk .card .nav2 button:hover{border-color:var(--dmut)}
+@media (max-width:1000px){.deck .top{grid-template-columns:1fr;gap:18px}.dk{grid-template-columns:1fr}.dk .card{position:static}}
+@media (max-width:560px){.dk .pl{padding:14px;border-radius:18px}.dk .card{padding:22px}.dk .bt button{padding:0 12px;font-size:12px}}
+
+/* sl-up: split the bill */
+.split{padding:var(--pad) 0;background:var(--white)}
+.spg{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,80px);align-items:start}
+.spg .l p.lede{color:var(--mut);margin-top:22px;max-width:30em;font-size:clamp(16px,1.3vw,18px)}
+.sp-opt{margin-top:28px;display:grid;gap:10px}
+.sp-opt label{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;font-size:15px}
+.sp-opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--coral-d);flex:none}
+.sp-opt small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.sp-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2.4vw,30px);box-shadow:0 30px 60px -40px rgba(var(--ink-rgb),.45);min-width:0}
+.sp-h{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sp-h .t{font:700 18px/1.25 var(--d)}.sp-h .t small{display:block;font:400 14px/1.4 var(--d);color:var(--mut);margin-top:4px}
+.sp-h .amt{text-align:right}.sp-h .amt b{font:800 clamp(1.8rem,3vw,2.4rem)/1 var(--d);font-variant-numeric:tabular-nums}.sp-h .amt span{display:block;font-size:13px;color:var(--mut);margin-top:6px}
+.sp-bar{margin-top:22px;height:14px;border-radius:999px;background:var(--mist);position:relative;overflow:visible}
+.sp-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,var(--coral),var(--coral-h));transition:width .6s var(--ease)}
+.sp-bar .mk{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink);border-radius:2px}
+.sp-bar .mk span{position:absolute;top:24px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 11px/1 var(--d);letter-spacing:.06em;color:var(--ink2)}
+.sp-st{margin-top:34px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.sp-st b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sp-st .ok{color:var(--ok);font-weight:700}
+.sp-list{list-style:none;margin-top:18px;border-top:1px solid var(--line);max-height:360px;overflow:auto;overscroll-behavior:contain}
+.sp-list li{display:grid;grid-template-columns:36px 1fr auto auto;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line)}
+.sp-list .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--d);color:#fff}
+.sp-list .nm{font-weight:600;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sp-list .nm small{font-weight:400;color:var(--mut);margin-left:6px}
+.sp-list .sh{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px}
+.sp-list button{min-width:86px;min-height:34px;border-radius:999px;border:1px solid var(--line2);background:transparent;font:600 12px/1 var(--d);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.sp-list button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.sp-list li.free .sh{color:var(--mut);text-decoration:line-through}
+.sp-msg{margin-top:22px;background:var(--mist);border-radius:18px 18px 18px 6px;padding:16px 18px;font-size:14px;line-height:1.55;color:var(--ink2);white-space:pre-line}
+.sp-act{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.sp-act .btn{flex:1 1 200px}
+.sp-fine{margin-top:14px;font-size:12.5px;color:var(--mut);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media (max-width:1000px){.spg{grid-template-columns:1fr}}
+@media (max-width:560px){.sp-list li{grid-template-columns:32px 1fr auto;row-gap:6px}.sp-list .av{width:32px;height:32px}.sp-list button{grid-column:2/4;justify-self:start}.sp-h .amt{text-align:left}}
 </style>
 <a class="skip" href="#quote">Skip to the quote builder</a>
 
@@ -694,6 +774,30 @@ dialog::backdrop{background:rgba(6,20,32,.55);backdrop-filter:blur(3px)}
  </div>
 </section>
 
+<section class="deck" id="deck" aria-label="Walk the boat">
+ <div class="wrap">
+  <div class="top">
+   <div><p class="eyebrow">Walk the boat</p><h2 class="h2">Know where everyone <em>sits</em> before you book.</h2></div>
+   <p class="lede">Is there a bathroom? Where does the cake go? Is there shade for grandma? Tap the numbers on each deck plan. Plans are drawn to scale against each other, so you can see how much room you are really getting.</p>
+  </div>
+  <div class="dk">
+   <div class="pl">
+    <div class="bt" id="dkBt" role="group" aria-label="Choose a boat"></div>
+    <div class="sea"><svg id="dkSvg" viewBox="0 0 1000 400" role="img" aria-labelledby="dkT"><title id="dkT">Deck plan</title><defs><pattern id="dkNet" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f3f6f6"/><path d="M0 0V10" stroke="rgba(11,34,51,.28)" stroke-width="1.2"/></pattern></defs><g id="dkG"></g></svg></div>
+    <p class="note"><span>Bow points right. Gold dashed areas are the upper deck, grey dashed areas are below deck.</span><span class="sample">Illustrative plans</span></p>
+   </div>
+   <aside class="card" aria-live="polite">
+    <p class="k" id="dkK">01 of 5</p>
+    <h3 id="dkH"></h3>
+    <p class="d" id="dkD"></p>
+    <div class="nav2"><button type="button" id="dkPrev" aria-label="Previous spot">← Prev</button><button type="button" id="dkNext" aria-label="Next spot">Next →</button></div>
+    <dl id="dkSpec"></dl>
+    <button type="button" class="btn hot" id="dkUse">Use this boat in my quote <span aria-hidden="true">→</span></button>
+   </aside>
+  </div>
+ </div>
+</section>
+
 <section class="film" id="film" aria-label="Sunset">
  <div class="stage">
   <picture><source media="(max-width:700px)" srcset="assets/film-poster-m.webp"><img class="fpost" src="assets/film-poster.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
@@ -799,6 +903,32 @@ dialog::backdrop{background:rgba(6,20,32,.55);backdrop-filter:blur(3px)}
   <div class="flow" id="flow">
    <ol class="prog" id="prog" aria-label="Booking progress"><li>Trip</li><li>You</li><li>Review</li></ol>
    <div id="bstep" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section class="split" id="split" aria-label="Split the bill">
+ <div class="wrap spg">
+  <div class="l">
+   <p class="eyebrow">Split it with your crew</p>
+   <h2 class="h2">One link. <em>Everyone pays their share.</em></h2>
+   <p class="lede">The organiser shouldn’t have to chase 12 people for money. After you book, share one link in the group chat. Each guest pays their own share and you watch it fill up. The date is held as soon as the deposit is covered.</p>
+   <div class="sp-opt">
+    <label><input type="checkbox" id="spFree" checked><span>The guest of honour rides free<small>Their share is spread across everyone else. Made for birthdays and bachelorettes.</small></span></label>
+    <label><input type="checkbox" id="spTip"><span>Add an 18% crew tip to the split<small>So nobody has to pass a hat on the dock.</small></span></label>
+   </div>
+  </div>
+  <div class="sp-card">
+   <div class="sp-h">
+    <p class="t" id="spT"></p>
+    <p class="amt"><b id="spAmt"></b><span id="spEach"></span></p>
+   </div>
+   <div class="sp-bar" aria-hidden="true"><i id="spFill" style="width:0"></i><span class="mk" id="spMk"><span>Deposit</span></span></div>
+   <p class="sp-st"><span><b id="spGot">$0</b> of <b id="spOf">$0</b> collected</span><span id="spState"></span></p>
+   <ul class="sp-list" id="spList" aria-label="Guests and their shares"></ul>
+   <p class="sp-msg" id="spMsg"></p>
+   <div class="sp-act"><button type="button" class="btn ink" id="spCopy">Copy the group-chat message</button><button type="button" class="btn" id="spAll">Mark everyone paid</button></div>
+   <p class="sp-fine"><span>Follows your quote above. Change the boat or the guest count and the split updates.</span><span class="sample">Demo: no payments are taken</span></p>
   </div>
  </div>
 </section>
@@ -1051,7 +1181,8 @@ function renderSum(user){const B=BOATS[Q.boat],c=calc(Q),dp=depart(Q);
  const w=$('#sWarn');w.hidden=!c.over;w.textContent=c.over?'Over capacity: '+Q.guests+' guests on a boat for '+B.cap+'. Change the boat or guest count to book.':'';
  $$('[data-book]').forEach(b=>b.toggleAttribute('disabled',c.over));
  $('#mbTot').textContent=usd(c.total);$('#mbMeta').textContent=B.short+' · '+usd(c.pp)+' each · est.'}
-function renderAll(user){normalize(Q);$$('#boats input').forEach(i=>i.checked=i.value===Q.boat);drawRoutes();renderRoutes();renderCal();renderSlots();renderGuests();renderAdds();renderSum(user);if(bk.step<3&&bk.step===0)renderBook()}
+function renderAll(user){normalize(Q);$$('#boats input').forEach(i=>i.checked=i.value===Q.boat);drawRoutes();renderRoutes();renderCal();renderSlots();renderGuests();renderAdds();renderSum(user);if(bk.step<3&&bk.step===0)renderBook();window.dispatchEvent(new Event('slq'))}
+window.SL={Q,calc,BOATS,usd,depart,fmtT,fromIso,renderAll,tick,toast:m=>toast(m)};
 
 /* ================= tabs ================= */
 const tabs=$$('.steps [role=tab]'),panels=$$('.builder .panel');let cur=0;
@@ -1189,6 +1320,108 @@ if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){let mag=null
 renderAll(false);renderBook();startDot();
 window.__sl={Q,bk,calc,TR,depart,sunsetMs};
 requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* sl-up: walk the boat + split the bill */
+(function(){
+const SL=window.SL;if(!SL)return;const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- deck plans: x = 0 stern .. 1 bow, y = -1 port .. 1 starboard (as share of beam) ---------- */
+const PL={
+ cc:{ft:26,beam:.36,head:false,shade:'T-top over the console',spots:[
+  {t:'Swim ladder',d:'Fold-down ladder off the stern for the swim stop. The captain anchors and checks the water first.',z:[.0,-.45,.12,.9]},
+  {t:'Cooler seat',d:'A 70-quart cooler that doubles as the rear bench. Bring ice or we fill it for you.',z:[.13,-.55,.17,1.1]},
+  {t:'Helm and T-top',d:'Center console with a canvas T-top, the only shade on this boat. Two leaning seats behind the wheel.',z:[.34,-.32,.2,.64]},
+  {t:'Bow seating',d:'Padded seats around the bow for four. The splashiest and the most fun spot on the boat.',z:[.62,-.5,.24,1]},
+  {t:'No bathroom',d:'There’s no head on a 26 footer. Trips are two hours, and the dock restrooms are a minute from the slip.',z:[.3,-.85,.14,.2],none:true}]},
+ ev:{ft:21,beam:.42,head:false,shade:'Full canopy',spots:[
+  {t:'Helm',d:'The captain steers from the stern. Electric motor, so you can talk at normal volume the whole time.',z:[.04,-.4,.14,.8]},
+  {t:'Wrap-around bench',d:'A U-shaped cushioned bench seats ten facing each other. Easiest boat for conversation.',z:[.2,-.8,.52,1.6]},
+  {t:'Table',d:'A fixed teak table in the middle for platters, the cake and drinks. Cupholders all round.',z:[.33,-.28,.26,.56]},
+  {t:'Canopy',d:'A fabric canopy covers every seat. Clear side curtains roll down if the evening turns breezy.',z:[.2,-1,.6,.1],up:true},
+  {t:'Cooler',d:'Built-in cooler under the bow seat. Beer and wine are welcome for guests 21 and over.',z:[.76,-.3,.12,.6]}]},
+ sport:{ft:42,beam:.32,head:true,shade:'Hardtop over the helm and cockpit',spots:[
+  {t:'Swim platform',d:'A wide step at water level for getting in and out. Paddleboards launch from here.',z:[.0,-.75,.08,1.5]},
+  {t:'Cockpit lounge',d:'L-shaped seating and a table under the hardtop. Where most of the party happens.',z:[.09,-.8,.28,1.6]},
+  {t:'Enclosed helm',d:'The captain and deckhand run the boat from here. Guests are welcome to visit when it’s calm.',z:[.38,-.55,.13,1.1]},
+  {t:'Cabin and head',d:'Down three steps: a small cabin with a sofa, a fridge and a proper marine toilet with a sink.',z:[.52,-.4,.12,.8],below:true},
+  {t:'Bow sun pad',d:'A cushioned sun pad for four up front, with grab rails. The best seat for the Coronado sunset.',z:[.66,-.55,.2,1.1]}]},
+ fly:{ft:55,beam:.3,head:true,shade:'Flybridge bimini and a covered aft deck',spots:[
+  {t:'Swim platform',d:'Hydraulic swim platform with a ladder. Big enough for six people standing.',z:[.0,-.78,.07,1.56]},
+  {t:'Aft deck',d:'A covered deck with a dining table for eight. Platters go here.',z:[.08,-.8,.2,1.6]},
+  {t:'Salon and galley',d:'Air-conditioned lounge with sofas, a TV and a galley with a fridge. Your warm-up spot after sunset.',z:[.29,-.7,.28,1.4]},
+  {t:'Two heads',d:'Two bathrooms below deck, each with a toilet and a sink. Nobody waits in line for long.',z:[.58,-.6,.12,1.2],below:true},
+  {t:'Flybridge',d:'The upper deck: a second helm, a wet bar and lounge seating for 14 with the best view in the bay.',z:[.12,-.75,.42,1.5],up:true},
+  {t:'Bow lounge',d:'Sun pads and a forward-facing seat. A photographer favourite for group shots.',z:[.72,-.5,.17,1]}]},
+ cat:{ft:60,beam:.48,cat:true,head:true,shade:'Covered cockpit and salon',spots:[
+  {t:'Swim steps',d:'Steps down to the water on both hulls. Calm and steady, even for kids and grandparents.',z:[.0,-1,.08,.45],z2:[.0,.55,.08,.45]},
+  {t:'Big cockpit',d:'A covered outdoor deck with long tables and benches for 30. Room to dance when the DJ starts.',z:[.09,-.55,.26,1.1]},
+  {t:'Salon and helm',d:'A glass-walled salon with the helm inside. A good warm spot on a winter whale trip.',z:[.36,-.5,.2,1]},
+  {t:'Heads in the hulls',d:'Two bathrooms, one in each hull, down a few steps on either side.',z:[.4,-1,.14,.4],z2:[.4,.6,.14,.4],below:true},
+  {t:'Trampoline nets',d:'Two tight nets between the bows. Lie back and watch the water go by under you.',z:[.6,-.55,.26,1.1],net:true}]}};
+const ORDER=['ev','cc','sport','fly','cat'];
+let cb=SL.Q.boat,cs=0;
+const X0=70,XL=880,MAXFT=60,CY=200,el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||g).append(e);return e};
+const g=$('#dkG');
+function hullPath(L,W,x0){const s=x0,b=x0+L,h=W/2;return'M'+s+' '+(CY-h*.92)+'Q'+s+' '+(CY-h)+' '+(s+L*.06)+' '+(CY-h)+'L'+(s+L*.62)+' '+(CY-h)+'Q'+(s+L*.9)+' '+(CY-h*.9)+' '+b+' '+CY+'Q'+(s+L*.9)+' '+(CY+h*.9)+' '+(s+L*.62)+' '+(CY+h)+'L'+(s+L*.06)+' '+(CY+h)+'Q'+s+' '+(CY+h)+' '+s+' '+(CY+h*.92)+'Z'}
+function draw(){const P=PL[cb],L=XL*P.ft/MAXFT,W=Math.min(300,L*P.beam*(P.cat?1:1.1)),x0=X0+(XL-L)/2,h=W/2;g.innerHTML='';
+ const zx=z=>[x0+z[0]*L,CY+z[1]*h,z[2]*L,z[3]*h];const svg=$('#dkSvg'),cw=svg.clientWidth||900,narrow=cw<640;const hasNone=P.spots.some(s=>s.none);
+ const vb=narrow?[x0-24,CY-h-40,L+48,2*h+(hasNone?110:90)]:[0,0,1000,400];svg.setAttribute('viewBox',vb.join(' '));const k=vb[2]/cw,pr=Math.max(15,13*k),fs=Math.max(11,11*k);
+ // wake
+ el('path',{class:'wake',d:'M'+(x0-10)+' '+(CY-h*.5)+'C'+(x0-60)+' '+(CY-h*.7)+' '+(x0-90)+' '+(CY-h*.9)+' 0 '+(CY-h-30)});
+ el('path',{class:'wake',d:'M'+(x0-10)+' '+(CY+h*.5)+'C'+(x0-60)+' '+(CY+h*.7)+' '+(x0-90)+' '+(CY+h*.9)+' 0 '+(CY+h+30)});
+ if(P.cat){const hw=h*.34;[-1,1].forEach(sd=>{const cy=CY+sd*(h-hw);el('path',{class:'hull',d:'M'+x0+' '+(cy-hw)+'L'+(x0+L*.8)+' '+(cy-hw)+'Q'+(x0+L)+' '+(cy-hw*.4)+' '+(x0+L)+' '+cy+'Q'+(x0+L)+' '+(cy+hw*.4)+' '+(x0+L*.8)+' '+(cy+hw)+'L'+x0+' '+(cy+hw)+'Z'})});
+  el('rect',{class:'hull',x:x0+L*.06,y:CY-h*.62,width:L*.56,height:h*1.24,rx:14})}
+ else el('path',{class:'hull',d:hullPath(L,W,x0)});
+ P.spots.forEach((sp,i)=>{if(sp.none)return;[sp.z,sp.z2].filter(Boolean).forEach(z=>{const[x,y,w,hh]=zx(z);el('rect',{class:'zone'+(sp.up?' up':'')+(sp.net?' net':'')+(sp.below?' dn':''),'data-i':i,x,y,width:w,height:hh,rx:Math.min(12,hh/3)})})});
+ P.spots.forEach((sp,i)=>{const z=sp.z,[x,y,w,hh]=zx(z);let cx=x+w/2,cy=y+hh/2;if(sp.none){cx=x0+L*.37;cy=CY+h+Math.max(26,pr+8)}if(sp.up){cy=y+18}
+  const pin=el('g',{class:'pin','data-i':i,tabindex:0,role:'button','aria-label':(i+1)+'. '+sp.t});el('circle',{cx,cy,r:pr},pin);const tx=el('text',{x:cx,y:cy+pr*.3,'text-anchor':'middle',style:'font-size:'+Math.max(12,12*k).toFixed(1)+'px'},pin);tx.textContent=i+1});
+ // ruler
+ const ry=CY+h+(hasNone?Math.max(62,2*pr+34):44);const rg=el('g',{class:'rul'});el('line',{x1:x0,x2:x0+L,y1:ry,y2:ry},rg);el('line',{x1:x0,x2:x0,y1:ry-6,y2:ry+6},rg);el('line',{x1:x0+L,x2:x0+L,y1:ry-6,y2:ry+6},rg);
+ const t=el('text',{x:x0+L/2,y:ry-8,'text-anchor':'middle',style:'font-size:'+fs.toFixed(1)+'px'},rg);t.textContent=P.ft+' FT';
+ const lt=el('text',{x:narrow?vb[0]+vb[2]-6:X0+XL,y:narrow?vb[1]+fs*1.6:30,'text-anchor':'end',style:'font-size:'+fs.toFixed(1)+'px'},rg);lt.textContent='BOW →';
+ $('#dkT').textContent='Deck plan of the '+SL.BOATS[cb].n;show(cs)}
+function show(i){const P=PL[cb];cs=(i+P.spots.length)%P.spots.length;const sp=P.spots[cs];
+ g.querySelectorAll('.zone').forEach(z=>z.classList.toggle('on',+z.dataset.i===cs));g.querySelectorAll('.pin').forEach(p=>{p.classList.toggle('on',+p.dataset.i===cs);p.setAttribute('aria-pressed',+p.dataset.i===cs)});
+ $('#dkK').textContent=String(cs+1).padStart(2,'0')+' of '+P.spots.length;$('#dkH').textContent=sp.t;$('#dkD').textContent=sp.d;
+ const B=SL.BOATS[cb];$('#dkSpec').innerHTML='<dt>Length</dt><dd>'+P.ft+' ft</dd><dt>Guests</dt><dd>up to '+B.cap+'</dd><dt>Crew</dt><dd>'+esc(B.crew)+'</dd><dt>Bathroom</dt><dd'+(P.head?'>Yes':' class="no">No')+'</dd><dt>Shade</dt><dd>'+esc(P.shade)+'</dd><dt>From</dt><dd>'+SL.usd(B.rate)+' / hour</dd>';
+ const u=$('#dkUse');const inQ=SL.Q.boat===cb;u.innerHTML=inQ?'In your quote. Go to it <span aria-hidden="true">→</span>':'Use this boat in my quote <span aria-hidden="true">→</span>'}
+function btns(){$('#dkBt').innerHTML=ORDER.map(k=>'<button type="button" data-b="'+k+'" aria-pressed="'+(k===cb)+'">'+esc(SL.BOATS[k].short)+'</button>').join('')}
+$('#dkBt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cb=b.dataset.b;cs=0;btns();draw();SL.tick(600,.7)});
+g.addEventListener('click',e=>{const p=e.target.closest('.pin,.zone');if(!p)return;show(+p.dataset.i);SL.tick(700,.6)});
+g.addEventListener('keydown',e=>{const p=e.target.closest('.pin');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+p.dataset.i)}});
+$('#dkPrev').onclick=()=>show(cs-1);$('#dkNext').onclick=()=>show(cs+1);
+$('#dkUse').onclick=()=>{if(SL.Q.boat!==cb){SL.Q.boat=cb;SL.renderAll(true);SL.toast('Switched your quote to the '+SL.BOATS[cb].n)}document.getElementById('quote').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+btns();draw();let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(draw,150)});
+
+/* ---------- split the bill ---------- */
+const NAMES=['You','Dana','Priya','Maya','Jess','Sam','Alex','Nora','Tess','Lena','Kai','Rosa','Mia','Jordan','Ava','Leo','Zoe','Theo','Ivy','Omar','Cleo','Ben','Hana','Luis','Ella','Noah','Ruby','Max','Sofia','Eli','Grace','Finn','Lily','Ray','June','Cal','Nina','Wes','Ada','Gus'];
+const COL=['#0b2233','#b5402a','#1c6b52','#8a6526','#22405a','#c4593f','#2f5d73','#6b4e8a'];
+const paid=new Set([1,3,4,6,9]);let lastG=0;
+function render(){const Q=SL.Q,c=SL.calc(Q),n=Math.max(1,Q.guests),free=$('#spFree').checked&&n>1,tip=$('#spTip').checked;
+ if(n!==lastG){[...paid].forEach(i=>{if(i>=n)paid.delete(i)});lastG=n}
+ const tipAmt=tip?Math.round(c.total*.18):0,tot=c.total+tipAmt,payers=free?n-1:n,each=Math.ceil(tot/payers);
+ const dp=SL.depart(Q),when=SL.fromIso(Q.date).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+', '+SL.fmtT(dp.ms);
+ $('#spT').innerHTML=esc(SL.BOATS[Q.boat].n)+'<small>'+esc(when)+' · '+n+' guests'+(tip?' · tip included':'')+'</small>';
+ $('#spAmt').textContent=SL.usd(tot);$('#spEach').textContent=SL.usd(each)+' each, '+payers+' paying';
+ const share=i=>free&&i===1?0:each;let got=0;
+ const rows=[];for(let i=0;i<n;i++){const nm=NAMES[i]||('Guest '+(i+1)),sh=share(i),isP=i===0||paid.has(i);if(isP)got+=sh;
+  rows.push('<li'+(sh===0?' class="free"':'')+'><span class="av" style="background:'+COL[i%COL.length]+'">'+esc(nm.slice(0,1))+'</span><span class="nm">'+esc(nm)+(i===0?'<small>organiser</small>':sh===0?'<small>guest of honour</small>':'')+'</span><span class="sh">'+SL.usd(sh===0?each:sh)+'</span>'+
+  (sh===0?'<span></span>':i===0?'<button type="button" aria-pressed="true" disabled>Paid</button>':'<button type="button" data-i="'+i+'" aria-pressed="'+isP+'">'+(isP?'Paid':'Pending')+'</button>')+'</li>')}
+ $('#spList').innerHTML=rows.join('');got=Math.min(got,tot);
+ const pct=got/tot*100;$('#spFill').style.width=pct+'%';$('#spMk').style.left=(c.dep/tot*100)+'%';
+ $('#spGot').textContent=SL.usd(got);$('#spOf').textContent=SL.usd(tot);
+ const dd=SL.fromIso(Q.date);dd.setDate(dd.getDate()-3);const dueD=dd.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ $('#spState').innerHTML=got>=tot?'<span class="ok">Fully paid. See you at the dock.</span>':got>=c.dep?'<span class="ok">Date held.</span> Balance due '+esc(dueD):'Deposit of '+SL.usd(c.dep)+' holds the date';
+ const host=free?NAMES[1]:'the group';
+ $('#spMsg').textContent='Boat day is ON 🛥️\n'+SL.BOATS[Q.boat].n+', '+when+', from '+(SL.BOATS[Q.boat].dock==='HI'?'Harbor Island':'Shelter Island')+'.\nYour share is '+SL.usd(each)+(free?' (we’re covering '+host+')':'')+'. Pay here: saltline.example/split/'+(Q.boat+n)+'\nPlease pay by '+dueD+' 🙏'}
+$('#spList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;paid.has(i)?paid.delete(i):paid.add(i);SL.tick(paid.has(i)?760:420,.7);render()});
+$('#spAll').onclick=()=>{for(let i=1;i<SL.Q.guests;i++)paid.add(i);SL.tick(880,.8);render()};
+$('#spFree').onchange=render;$('#spTip').onchange=render;
+$('#spCopy').onclick=()=>{const t=$('#spMsg').textContent;const done=()=>SL.toast('Message copied. Paste it in your group chat.');try{navigator.clipboard.writeText(t).then(done,()=>SL.toast('Copy didn’t work here. Select the message instead.'))}catch(e){SL.toast('Copy didn’t work here. Select the message instead.')}};
+addEventListener('slq',()=>{render();if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#deck'))return;if(SL.Q.boat!==cb){/* keep the deck plan on the boat the visitor chose here */}show(cs)});
+render();
 })();
 </script>
 </body>
