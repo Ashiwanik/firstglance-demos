@@ -426,6 +426,51 @@ footer::before{content:"";position:absolute;left:50%;top:-30%;width:90%;height:8
 .toast::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral);flex:none}.toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film{height:auto}.film .fs{position:relative;height:auto;min-height:92vh}.film .knock,.film .fin{display:none}.film .shade{opacity:1!important}.film .fcap{opacity:1;transform:none}.film .hint{display:none}
  .rv,.btn,.btn i,.line-r>span,.stg .ph img{transition:none}*,*::before,*::after{animation:none!important}.steps li::after{width:100%}}
+
+/* up9 shared */
+.u9{padding:clamp(84px,10vw,150px) 0;background:var(--u-bg);color:var(--u-ink);font-family:var(--u-b);position:relative}
+.u9 *{box-sizing:border-box}
+.u9 p:not(.u9-eye):not(.u9-lab),.u9 li,.u9 figcaption span{text-transform:none;letter-spacing:normal}
+.u9-head{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,60px);align-items:end}
+.u9-eye{font:600 12px/1.3 var(--u-b);letter-spacing:.2em;text-transform:uppercase;color:var(--u-mut);display:flex;align-items:center;gap:12px;margin:0}
+.u9-eye::before{content:"";width:28px;height:1px;background:var(--u-acc)}
+.u9-h2{font-family:var(--u-d);font-weight:var(--u-dw);font-size:clamp(2.2rem,4.8vw,4.3rem);line-height:1.02;letter-spacing:var(--u-ls,-.02em);margin:18px 0 0;text-transform:var(--u-tt,none);text-wrap:balance;color:var(--u-ink)}
+.u9-h2 em{color:var(--u-em);font-style:var(--u-emst,italic)}
+.u9-lede{color:var(--u-mut);font-size:clamp(16px,1.3vw,18px);line-height:1.6;max-width:34em;margin:0}
+.u9-card{background:var(--u-card);border:1px solid var(--u-line);border-radius:var(--u-r);padding:clamp(18px,2.2vw,28px);min-width:0}
+.u9-chips{display:flex;flex-wrap:wrap;gap:8px}
+.u9-chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--u-line2);background:transparent;color:var(--u-ink);font:600 13.5px/1 var(--u-b);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.u9-chips button[aria-pressed=true]{background:var(--u-acc);border-color:var(--u-acc);color:var(--u-accink)}
+.u9-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--u-acc);background:var(--u-acc);color:var(--u-accink);font:650 15px/1 var(--u-b);cursor:pointer;text-decoration:none;transition:transform .3s,filter .25s}
+.u9-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.u9-btn.ghost{background:transparent;color:var(--u-ink);border-color:var(--u-line2)}
+.u9-smp{display:inline-block;font:700 10px/1 var(--u-b);letter-spacing:.12em;text-transform:uppercase;color:var(--u-mut);border:1px solid var(--u-line2);border-radius:99px;padding:5px 8px 4px}
+.u9-note{font-size:13px;color:var(--u-mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.u9-lab{font:600 11.5px/1.2 var(--u-b);letter-spacing:.16em;text-transform:uppercase;color:var(--u-mut);margin:0 0 10px}
+.u9-grid{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(16px,2vw,24px);align-items:start}
+.u9 svg{display:block;width:100%;height:auto}
+.u9 :focus-visible{outline:2px solid var(--u-acc);outline-offset:3px}
+.u9-step{display:inline-flex;align-items:center;border:1px solid var(--u-line2);border-radius:999px}
+.u9-step button{width:40px;height:40px;border:0;background:transparent;color:var(--u-ink);font:600 20px/1 var(--u-b);cursor:pointer;border-radius:50%}
+.u9-step output{min-width:28px;text-align:center;font:700 16px/1 var(--u-b);font-variant-numeric:tabular-nums}
+.u9 input[type=range]{width:100%;accent-color:var(--u-acc)}
+@media (max-width:960px){.u9-head{grid-template-columns:1fr}.u9-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.u9-chips button{padding:0 12px;font-size:12.5px}}
+
+.ft-bags{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:18px}
+.ft-bag{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--u-line);border-radius:12px;padding:8px 8px 8px 14px;font-size:14px}
+.ft-bag .u9-step button{width:34px;height:34px;font-size:18px}
+.ft-stage{margin-top:18px;border-radius:12px;background:#05060a;border:1px solid var(--u-line)}
+.ft-box{fill:rgba(255,255,255,.03);stroke:rgba(238,241,245,.35);stroke-width:2;stroke-dasharray:6 6}
+.ft-lab{font:700 11px/1 var(--u-b);letter-spacing:.16em;fill:rgba(238,241,245,.6);text-transform:uppercase}
+.ft-b{stroke:rgba(0,0,0,.35);stroke-width:1.5}.ft-bt{font:700 10.5px/1 var(--u-b);fill:#0a0c11;letter-spacing:.04em}
+.ft-big{margin:0;font:800 clamp(1.6rem,2.6vw,2.2rem)/1.1 var(--u-d);letter-spacing:-.02em}
+.ft-big.ok{color:var(--ok,#5fe0b5)}.ft-big.no{color:var(--coral-l,#ff8fa3)}
+.ft-sub{margin:10px 0 0;color:var(--u-mut);font-size:15px;line-height:1.5}
+.ft-list{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--u-line)}
+.ft-list li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--u-line);font-size:14px}
+.ft-list .y{color:var(--ok,#5fe0b5)}.ft-list .n{color:var(--u-mut)}
+.ft-side .u9-btn{margin-top:18px}
 </style>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -569,6 +614,27 @@ footer::before{content:"";position:absolute;left:50%;top:-30%;width:90%;height:8
   <div><p>“The red convertible was at the church with a blush ribbon, exactly on time. Our photographer still talks about it.”</p><cite>Valeria &amp; Tom, Coral Gables</cite></div>
   <div><p>“Booked three hours for a music video in Wynwood. The handler moved the car between setups so we never lost the light.”</p><cite>Nia O., director</cite></div></div>
 </div></section>
+
+<section class="u9 u9-fit" id="fit" aria-label="Will it fit" style="--u-bg:var(--bg2);--u-card:var(--bg3);--u-ink:var(--tx);--u-mut:var(--mut);--u-acc:var(--coral);--u-accink:#fff;--u-em:var(--coral-l);--u-line:var(--line);--u-line2:var(--line2);--u-d:var(--d);--u-dw:800;--u-b:var(--b);--u-r:16px;--u-ls:-.025em">
+ <div class="wrap">
+<div class="u9-head"><div><p class="u9-eye">Before you pick a car</p><h2 class="u9-h2">Will your bags <em>actually fit?</em></h2></div><p class="u9-lede">Supercars have tiny trunks. Tell us who’s coming and what you’re bringing, and we’ll show you what fits in each car before you book, not at the curb.</p></div>
+<div class="u9-grid">
+ <div class="u9-card">
+  <div class="u9-chips" id="ftCar" role="group" aria-label="Car"></div>
+  <div class="ft-bags" id="ftBags"></div>
+  <div class="ft-stage"><svg id="ftSvg" viewBox="0 0 640 300" role="img" aria-label="Luggage packed into the car's luggage space"><g id="ftG"></g></svg></div>
+ </div>
+ <div class="u9-card ft-side">
+  <p class="u9-lab">Verdict</p>
+  <p class="ft-big" id="ftBig"></p>
+  <p class="ft-sub" id="ftSub"></p>
+  <ul class="ft-list" id="ftList"></ul>
+  <button type="button" class="u9-btn" id="ftUse" hidden>Show me that car</button>
+  <p class="u9-note"><span>Luggage space is approximate and varies by trim.</span><span class="u9-smp">Sample guide</span></p>
+ </div>
+</div>
+ </div>
+</section>
 
 <section class="sec book" id="book" aria-label="Book a car"><div class="wrap bk">
  <div class="l"><p class="eyebrow">Book</p><h2>Five short steps. <em>Then we bring it.</em></h2><p class="lead">Tell us the occasion, the car and where to meet you. A real person confirms by text within the hour, and nothing is charged until you approve the final price.</p>
@@ -979,6 +1045,39 @@ function auFrame(){const A=window.__ceAudio,c=AU.ctx;A.playing=!!TR.live;favSync
   A.cutoff=TR.lp.frequency.value;A.trGain=TR.mix.gain.value*TR.fade.gain.value}}
 window.__ceSound=TR;window.__ceAU=AU;window.__ceCs=cs;window.__ceBk=bk;window.__ceFL=FL;window.__ceHF=HF;
 requestAnimationFrame(loop);
+})();
+</script>
+<script>
+/* up9: Will it fit */
+(function(){const sec=document.getElementById("fit");if(!sec)return;
+
+const $=s=>sec.querySelector(s);
+const CARS=[['ev','Electric SUV',7,10,1],['v8','V8 coupe',2,2.2,0],['classic','Classic convertible',5,5,1],['gt','Grand tourer',4,4.6,1],['spider','V8 spider',2,1.6,0],['v10','V10 coupe',2,1.2,0],['v12','V12 super-GT',2,3.2,0]];
+const BAGS=[['ppl','Riders',0,'#eef1f5',2],['carry','Carry-on',1,'#2ad4c5',1],['big','Large suitcase',2.2,'#ff4d6d',0],['soft','Soft weekend bag',1,'#7fe8de',1],['golf','Golf bag',3,'#e8c46a',0],['garm','Garment bag',.7,'#c9b6ff',0]];
+const cnt={};BAGS.forEach(b=>cnt[b[0]]=b[4]);let car='v10';
+$('#ftCar').innerHTML=CARS.map(c=>'<button type="button" data-c="'+c[0]+'" aria-pressed="'+(c[0]===car)+'">'+c[1]+'</button>').join('');
+$('#ftBags').innerHTML=BAGS.map(b=>'<div class="ft-bag"><span>'+b[1]+'</span><span class="u9-step"><button type="button" data-b="'+b[0]+'" data-d="-1" aria-label="Fewer '+b[1]+'">−</button><output id="ft_'+b[0]+'">'+b[4]+'</output><button type="button" data-b="'+b[0]+'" data-d="1" aria-label="More '+b[1]+'">+</button></span></div>').join('');
+function bag(b,x,y,w,h,out){return'<g><rect x="'+(x+w*.3)+'" y="'+(y-8)+'" width="'+(w*.4)+'" height="10" rx="4" fill="none" stroke="'+(out?'#ff8fa3':b[3])+'" stroke-width="3"/><rect class="ft-b" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="'+(out?'none':b[3])+'"'+(out?' style="stroke:#ff8fa3;stroke-dasharray:5 4;stroke-width:2"':'')+'/>'+(w>=48&&h>=30?'<text class="ft-bt" x="'+(x+w/2)+'" y="'+(y+h/2+4)+'" text-anchor="middle"'+(out?' style="fill:#ff8fa3"':'')+'>'+b[1].split(' ')[0]+'</text>':'')+'</g>'}
+function pack(c){const C=CARS.find(x=>x[0]===c),items=[];BAGS.slice(1).forEach(b=>{for(let i=0;i<cnt[b[0]];i++)items.push(b)});items.sort((a,b)=>b[2]-a[2]);
+ let used=0,fit=[],out=[];items.forEach(b=>{const golfNo=b[0]==='golf'&&!C[4];if(!golfNo&&used+b[2]<=C[3]+1e-6){used+=b[2];fit.push(b)}else out.push(b)});return{C,fit,out,used,seatsOk:cnt.ppl<=C[2]}}
+function draw(){const r=pack(car);const U=46,W=Math.max(150,Math.min(580,r.C[3]*U+24)),x0=30,y0=56;
+ const sz=b=>b[0]==='golf'?[Math.round(3*U),30]:b[0]==='garm'?[30,64]:b[0]==='big'?[Math.round(2.2*U*.55),78]:[Math.round(b[2]*U*.8),54];
+ let rows=[[]],rw=0;r.fit.forEach(b=>{const[w]=sz(b);if(rw+w+10>W-16&&rows[rows.length-1].length){rows.push([]);rw=0}rows[rows.length-1].push(b);rw+=w+10});
+ const H=Math.max(110,rows.reduce((a,row)=>a+Math.max(...row.map(b=>sz(b)[1]),0)+12,0)+20);
+ let h='<text class="ft-lab" x="'+x0+'" y="34">Luggage space · '+r.C[1]+'</text><rect class="ft-box" x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" rx="14"/>';
+ let y=y0+H-12;rows.forEach(row=>{let x=x0+12;const rh=Math.max(...row.map(b=>sz(b)[1]),0);row.forEach(b=>{const[w,hh]=sz(b);h+=bag(b,x,y-hh,w,hh,false);x+=w+10});y-=rh+12});
+ let oy=y0+H+46;if(r.out.length){h+='<text class="ft-lab" x="'+x0+'" y="'+(oy-14)+'" style="fill:#ff8fa3">Left at the curb</text>';let ox=x0;r.out.forEach(b=>{const[w,hh]=sz(b);if(ox+w>620){ox=x0;oy+=90}h+=bag(b,ox,oy,w,hh,true);ox+=w+12});oy+=90}
+ $('#ftSvg').setAttribute('viewBox','0 0 640 '+Math.max(260,oy)); $('#ftG').innerHTML=h;
+ const ok=!r.out.length&&r.seatsOk,big=$('#ftBig');big.className='ft-big '+(ok?'ok':'no');
+ big.textContent=ok?'It all fits.':!r.seatsOk?'Too many riders for '+r.C[2]+' seats.':r.out.length+' bag'+(r.out.length>1?'s':'')+' won’t fit.';
+ $('#ftSub').textContent=ok?'Everything rides in the '+r.C[1].toLowerCase()+'. Pack soft bags where you can; they squeeze into the corners.':'Here’s what does carry the whole trip:';
+ const all=CARS.map(c=>[c,pack(c[0])]);$('#ftList').innerHTML=all.map(([c,p])=>'<li><span>'+c[1]+'</span>'+(!p.out.length&&p.seatsOk?'<span class="y">Fits everyone and everything</span>':'<span class="n">'+(!p.seatsOk?c[2]+' seats':p.out.length+' left behind')+'</span>')+'</li>').join('');
+ const alt=all.filter(([c,p])=>!p.out.length&&p.seatsOk&&c[0]!==car).sort((a,b)=>a[0][3]-b[0][3])[0];const u=$('#ftUse');u.hidden=ok||!alt;if(alt){u.textContent='Switch to the '+alt[0][1];u.dataset.c=alt[0][0]}}
+$('#ftCar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;car=b.dataset.c;$('#ftCar').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('#ftBags').addEventListener('click',e=>{const b=e.target.closest('button[data-b]');if(!b)return;const k=b.dataset.b;cnt[k]=Math.max(k==='ppl'?1:0,Math.min(k==='ppl'?7:6,cnt[k]+ +b.dataset.d));$('#ft_'+k).textContent=cnt[k];draw()});
+$('#ftUse').onclick=()=>{const c=$('#ftUse').dataset.c;$('#ftCar').querySelector('[data-c="'+c+'"]').click()};
+draw();
+
 })();
 </script>
 </body>

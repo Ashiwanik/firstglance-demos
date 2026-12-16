@@ -486,6 +486,48 @@ img.lz{background:var(--bg3)}
  .gal{height:auto;padding:var(--pad) 0}.gal .ss{position:static;height:auto}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:44px;padding-bottom:12px;transform:none!important}.gcard{scroll-snap-align:start}.gbar{display:none}
  .rv,.btn,.btn i,.line-r>span,.step{transition:none!important}*,*::before,*::after{animation:none!important}}
 .flow{color-scheme:light}.flow .lead{color:var(--ink2)}
+
+/* up9 shared */
+.u9{padding:clamp(84px,10vw,150px) 0;background:var(--u-bg);color:var(--u-ink);font-family:var(--u-b);position:relative}
+.u9 *{box-sizing:border-box}
+.u9 p:not(.u9-eye):not(.u9-lab),.u9 li,.u9 figcaption span{text-transform:none;letter-spacing:normal}
+.u9-head{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,60px);align-items:end}
+.u9-eye{font:600 12px/1.3 var(--u-b);letter-spacing:.2em;text-transform:uppercase;color:var(--u-mut);display:flex;align-items:center;gap:12px;margin:0}
+.u9-eye::before{content:"";width:28px;height:1px;background:var(--u-acc)}
+.u9-h2{font-family:var(--u-d);font-weight:var(--u-dw);font-size:clamp(2.2rem,4.8vw,4.3rem);line-height:1.02;letter-spacing:var(--u-ls,-.02em);margin:18px 0 0;text-transform:var(--u-tt,none);text-wrap:balance;color:var(--u-ink)}
+.u9-h2 em{color:var(--u-em);font-style:var(--u-emst,italic)}
+.u9-lede{color:var(--u-mut);font-size:clamp(16px,1.3vw,18px);line-height:1.6;max-width:34em;margin:0}
+.u9-card{background:var(--u-card);border:1px solid var(--u-line);border-radius:var(--u-r);padding:clamp(18px,2.2vw,28px);min-width:0}
+.u9-chips{display:flex;flex-wrap:wrap;gap:8px}
+.u9-chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--u-line2);background:transparent;color:var(--u-ink);font:600 13.5px/1 var(--u-b);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.u9-chips button[aria-pressed=true]{background:var(--u-acc);border-color:var(--u-acc);color:var(--u-accink)}
+.u9-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--u-acc);background:var(--u-acc);color:var(--u-accink);font:650 15px/1 var(--u-b);cursor:pointer;text-decoration:none;transition:transform .3s,filter .25s}
+.u9-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.u9-btn.ghost{background:transparent;color:var(--u-ink);border-color:var(--u-line2)}
+.u9-smp{display:inline-block;font:700 10px/1 var(--u-b);letter-spacing:.12em;text-transform:uppercase;color:var(--u-mut);border:1px solid var(--u-line2);border-radius:99px;padding:5px 8px 4px}
+.u9-note{font-size:13px;color:var(--u-mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.u9-lab{font:600 11.5px/1.2 var(--u-b);letter-spacing:.16em;text-transform:uppercase;color:var(--u-mut);margin:0 0 10px}
+.u9-grid{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(16px,2vw,24px);align-items:start}
+.u9 svg{display:block;width:100%;height:auto}
+.u9 :focus-visible{outline:2px solid var(--u-acc);outline-offset:3px}
+.u9-step{display:inline-flex;align-items:center;border:1px solid var(--u-line2);border-radius:999px}
+.u9-step button{width:40px;height:40px;border:0;background:transparent;color:var(--u-ink);font:600 20px/1 var(--u-b);cursor:pointer;border-radius:50%}
+.u9-step output{min-width:28px;text-align:center;font:700 16px/1 var(--u-b);font-variant-numeric:tabular-nums}
+.u9 input[type=range]{width:100%;accent-color:var(--u-acc)}
+@media (max-width:960px){.u9-head{grid-template-columns:1fr}.u9-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.u9-chips button{padding:0 12px;font-size:12.5px}}
+
+.br-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+@media (max-width:960px){.br-grid{grid-template-columns:1fr}}
+.br-orb{position:relative;max-width:420px;margin:18px auto 0}
+.br-txt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.br-txt b{font:400 clamp(1.8rem,4vw,2.6rem)/1 var(--u-d)}.br-txt span{display:block;margin-top:10px;font:700 15px/1 var(--u-b);letter-spacing:.2em;color:var(--u-mut);font-variant-numeric:tabular-nums}
+#brC{transform-origin:200px 200px;transition:transform .2s linear}
+.br-ctl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:18px;flex-wrap:wrap}
+.br-clock{font:400 28px/1 var(--u-d);font-variant-numeric:tabular-nums;min-width:3.2em}
+.br-name{margin:0;font:400 clamp(1.5rem,2.4vw,2rem)/1.15 var(--u-d)}.br-why{margin:10px 0 0;color:var(--u-mut);font-size:15px;line-height:1.55}
+.br-rules{margin:18px 0 0;padding:16px 0 0 18px;border-top:1px solid var(--u-line);font-size:14.5px;line-height:1.6}
+.br-rules li::marker{color:var(--u-acc)}
 </style>
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -670,6 +712,27 @@ img.lz{background:var(--bg3)}
 </div></section>
 
 <!-- booking -->
+<section class="u9 u9-breathe" id="breathe" aria-label="Breathing pacer" style="--u-bg:var(--bg2);--u-card:var(--card);--u-ink:var(--sand);--u-mut:var(--mut);--u-acc:var(--red);--u-accink:#fff;--u-em:var(--red-l);--u-line:var(--line);--u-line2:var(--line2);--u-d:var(--d);--u-dw:400;--u-b:var(--b);--u-r:18px;--u-ls:-.01em">
+ <div class="wrap">
+<div class="u9-head"><div><p class="u9-eye">Before you get in</p><h2 class="u9-h2">Breathe first. <em>Then the cold.</em></h2></div><p class="u9-lede">The first 30 seconds of a plunge are mostly about your breath. Try the same pacer our hosts use at the tub: pick a pattern and follow the circle for two minutes.</p></div>
+<div class="u9-grid br-grid">
+ <div class="u9-card br-stage">
+  <div class="u9-chips" id="brPat" role="group" aria-label="Breathing pattern"><button type="button" data-p="plunge" aria-pressed="true">Before the plunge</button><button type="button" data-p="box" aria-pressed="false">Box breathing</button><button type="button" data-p="down" aria-pressed="false">After the sauna</button></div>
+  <div class="br-orb"><svg viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="brG"><stop offset="0" stop-color="#9ed6e8" stop-opacity=".9"/><stop offset=".7" stop-color="#5fb3cf" stop-opacity=".35"/><stop offset="1" stop-color="#5fb3cf" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="182" fill="none" stroke="rgba(236,220,192,.12)" stroke-width="2"/><circle id="brRing" cx="200" cy="200" r="182" fill="none" style="stroke:var(--ice)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 200 200)"/><circle id="brC" cx="200" cy="200" r="90" fill="url(#brG)"/></svg>
+   <div class="br-txt"><b id="brPh">Ready</b><span id="brN"></span></div></div>
+  <div class="br-ctl"><button type="button" class="u9-btn" id="brGo">Start · 2 minutes</button><span class="br-clock" id="brClk">2:00</span></div>
+ </div>
+ <div class="u9-card br-side">
+  <p class="u9-lab">This pattern</p>
+  <p class="br-name" id="brName"></p>
+  <p class="br-why" id="brWhy"></p>
+  <ul class="br-rules"><li>Never hold your breath under the water.</li><li>Feel dizzy or tingly? Stop and breathe normally.</li><li>Pregnant, or a heart condition? Talk to your doctor first.</li></ul>
+  <p class="u9-note"><span>A breathing guide, not medical advice.</span></p>
+ </div>
+</div>
+ </div>
+</section>
+
 <section class="book" id="book" aria-labelledby="bookH"><div class="wrap bk">
  <div class="l"><p class="eyebrow rv">Book your first visit</p><h2 id="bookH" class="rv" tabindex="-1">Your first visit, <em>booked.</em></h2>
   <p class="lead rv">Choose an intro, a time and answer a few health questions. We’ll have your room ready.</p>
@@ -1110,6 +1173,27 @@ function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!fav
 renderStack();renderCalc();renderStep();
 window.__swST=ST;window.__swBK=BK;window.__swSound=TR;window.__swAU=AU;window.__swCosts=costs;window.__swPricing=()=>pricing(active());window.__swDrawFav=drawFav;window.__swLG=LG;
 requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* up9: Breathing pacer */
+(function(){const sec=document.getElementById("breathe");if(!sec)return;
+
+const $=s=>sec.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P={plunge:{n:'In for 4, out for 6',w:'A long, slow out-breath before you step in. It keeps the gasp small when the cold hits, so you stay in control.',s:[['Breathe in',4,1],['Breathe out',6,0]]},
+ box:{n:'Box: 4, 4, 4, 4',w:'Even sides, steady rhythm. Good for the wait between rounds, or any time your head is busy.',s:[['Breathe in',4,1],['Hold',4,1],['Breathe out',4,0],['Hold',4,0]]},
+ down:{n:'In 4, hold 7, out 8',w:'A slow wind-down after the sauna. The long exhale brings your heart rate back down before the next round.',s:[['Breathe in',4,1],['Hold',7,1],['Breathe out',8,0]]}};
+let pat='plunge',run=false,t0=0,raf=0,TOT=120;const C=2*Math.PI*182;$('#brRing').style.strokeDasharray=C;
+function info(){$('#brName').textContent=P[pat].n;$('#brWhy').textContent=P[pat].w}
+function frame(now){const el=(now-t0)/1000;if(el>=TOT){stop(true);return}const S=P[pat].s,cyc=S.reduce((a,x)=>a+x[1],0);let t=el%cyc,i=0;while(t>=S[i][1]){t-=S[i][1];i++}
+ const ph=S[i],prev=S[(i-1+S.length)%S.length][2],k=t/ph[1];const sc=ph[0]==='Hold'?(ph[2]?1:.55):(ph[2]?.55+.45*k:1-.45*k);
+ if(!reduce)$('#brC').style.transform='scale('+(sc*1.9).toFixed(3)+')';$('#brPh').textContent=ph[0];$('#brN').textContent=Math.ceil(ph[1]-t);
+ $('#brRing').style.strokeDashoffset=C*(1-el/TOT);const left=Math.ceil(TOT-el);$('#brClk').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');raf=requestAnimationFrame(frame)}
+function stop(done){run=false;cancelAnimationFrame(raf);$('#brGo').textContent='Start · 2 minutes';$('#brPh').textContent=done?'Nice. You’re ready.':'Ready';$('#brN').textContent='';$('#brC').style.transform='scale(1)';$('#brRing').style.strokeDashoffset=done?0:C;$('#brClk').textContent='2:00'}
+$('#brGo').onclick=()=>{if(run){stop(false);return}run=true;t0=performance.now();$('#brGo').textContent='Stop';raf=requestAnimationFrame(frame)};
+$('#brPat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pat=b.dataset.p;$('#brPat').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));info();if(run){t0=performance.now()}});
+$('#brRing').style.strokeDashoffset=C;info();
+
 })();
 </script>
 </body>

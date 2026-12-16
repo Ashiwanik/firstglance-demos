@@ -534,6 +534,48 @@ footer{background:var(--char);color:var(--bone);padding:0;overflow:hidden;positi
 @media(min-width:1021px) and (max-width:1180px){.logo small{display:none}.nav ul{gap:16px}.nav ul li:nth-child(n+5){display:none}}
 @media(max-width:1020px){.nav .wrap>nav{display:none}}
 @media(max-width:380px){.logo{font-size:16px;gap:7px}.logo svg{width:28px;height:28px}.nr{gap:6px}.nav .btn{padding:0 10px;font-size:12.5px}.nav .wrap{gap:8px}}
+
+/* up9 shared */
+.u9{padding:clamp(84px,10vw,150px) 0;background:var(--u-bg);color:var(--u-ink);font-family:var(--u-b);position:relative}
+.u9 *{box-sizing:border-box}
+.u9 p:not(.u9-eye):not(.u9-lab),.u9 li,.u9 figcaption span{text-transform:none;letter-spacing:normal}
+.u9-head{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,60px);align-items:end}
+.u9-eye{font:600 12px/1.3 var(--u-b);letter-spacing:.2em;text-transform:uppercase;color:var(--u-mut);display:flex;align-items:center;gap:12px;margin:0}
+.u9-eye::before{content:"";width:28px;height:1px;background:var(--u-acc)}
+.u9-h2{font-family:var(--u-d);font-weight:var(--u-dw);font-size:clamp(2.2rem,4.8vw,4.3rem);line-height:1.02;letter-spacing:var(--u-ls,-.02em);margin:18px 0 0;text-transform:var(--u-tt,none);text-wrap:balance;color:var(--u-ink)}
+.u9-h2 em{color:var(--u-em);font-style:var(--u-emst,italic)}
+.u9-lede{color:var(--u-mut);font-size:clamp(16px,1.3vw,18px);line-height:1.6;max-width:34em;margin:0}
+.u9-card{background:var(--u-card);border:1px solid var(--u-line);border-radius:var(--u-r);padding:clamp(18px,2.2vw,28px);min-width:0}
+.u9-chips{display:flex;flex-wrap:wrap;gap:8px}
+.u9-chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--u-line2);background:transparent;color:var(--u-ink);font:600 13.5px/1 var(--u-b);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.u9-chips button[aria-pressed=true]{background:var(--u-acc);border-color:var(--u-acc);color:var(--u-accink)}
+.u9-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--u-acc);background:var(--u-acc);color:var(--u-accink);font:650 15px/1 var(--u-b);cursor:pointer;text-decoration:none;transition:transform .3s,filter .25s}
+.u9-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.u9-btn.ghost{background:transparent;color:var(--u-ink);border-color:var(--u-line2)}
+.u9-smp{display:inline-block;font:700 10px/1 var(--u-b);letter-spacing:.12em;text-transform:uppercase;color:var(--u-mut);border:1px solid var(--u-line2);border-radius:99px;padding:5px 8px 4px}
+.u9-note{font-size:13px;color:var(--u-mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.u9-lab{font:600 11.5px/1.2 var(--u-b);letter-spacing:.16em;text-transform:uppercase;color:var(--u-mut);margin:0 0 10px}
+.u9-grid{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(16px,2vw,24px);align-items:start}
+.u9 svg{display:block;width:100%;height:auto}
+.u9 :focus-visible{outline:2px solid var(--u-acc);outline-offset:3px}
+.u9-step{display:inline-flex;align-items:center;border:1px solid var(--u-line2);border-radius:999px}
+.u9-step button{width:40px;height:40px;border:0;background:transparent;color:var(--u-ink);font:600 20px/1 var(--u-b);cursor:pointer;border-radius:50%}
+.u9-step output{min-width:28px;text-align:center;font:700 16px/1 var(--u-b);font-variant-numeric:tabular-nums}
+.u9 input[type=range]{width:100%;accent-color:var(--u-acc)}
+@media (max-width:960px){.u9-head{grid-template-columns:1fr}.u9-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.u9-chips button{padding:0 12px;font-size:12.5px}}
+
+.sn-row{display:flex;flex-wrap:wrap;gap:18px 28px}
+.sn-plot{margin-top:18px;border-radius:14px;overflow:hidden;background:#2f3a25}
+.sn-time{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-top:16px}
+.sn-time .u9-lab{margin:0}.sn-time b{font:700 18px/1 var(--u-b);font-variant-numeric:tabular-nums;min-width:5.2em;text-align:right}
+.sn-big{font:700 clamp(1.4rem,2.2vw,1.9rem)/1.2 var(--u-d);margin:0}
+.sn-list{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--u-line)}
+.sn-list li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--u-line);font-size:15px}
+.sn-list b{font-weight:600}.sn-list .sh{color:var(--pine,#86b596)}.sn-list .su{color:var(--warn,#e3a640)}.sn-list .dk{color:var(--cedar-l,#e2b98f)}
+.sn-tip{margin:16px 0 0;color:var(--u-mut);font-size:14.5px;line-height:1.55}
+.u9-sun .lbl{font:500 11px/1 var(--m,monospace);letter-spacing:.1em;fill:rgba(242,234,223,.85);text-transform:uppercase;pointer-events:none}
+@media (max-width:560px){.sn-time{grid-template-columns:1fr auto}.sn-time .u9-lab{grid-column:1/3}}
 </style>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav top" id="nav"><div class="wrap">
@@ -737,6 +779,27 @@ footer{background:var(--char);color:var(--bone);padding:0;overflow:hidden;positi
 </div></section>
 
 <!-- booking -->
+<section class="u9 u9-sun" id="sun" aria-label="Sun and shade planner" style="--u-bg:var(--char2);--u-card:var(--char3);--u-ink:var(--bone);--u-mut:var(--mut);--u-acc:var(--ember);--u-accink:var(--char);--u-em:var(--ember-h);--u-line:var(--line);--u-line2:var(--line2);--u-d:var(--d);--u-dw:700;--u-b:var(--b);--u-r:18px">
+ <div class="wrap">
+<div class="u9-head"><div><p class="u9-eye">Sun & shade</p><h2 class="u9-h2">Where will the sun be <em>at dinner?</em></h2></div><p class="u9-lede">Tell us which way your yard faces, pick a month, then drag the clock. Shadows from the house and the pergola move with the real Charlotte sun, so you can see why we put the table where we do.</p></div>
+<div class="u9-grid">
+ <div class="u9-card">
+  <div class="sn-row"><div><p class="u9-lab">Your yard faces</p><div class="u9-chips" id="snFace" role="group" aria-label="Direction your yard faces"><button type="button" data-f="0" aria-pressed="false">North</button><button type="button" data-f="90" aria-pressed="false">East</button><button type="button" data-f="180" aria-pressed="false">South</button><button type="button" data-f="270" aria-pressed="true">West</button></div></div>
+  <div><p class="u9-lab">Month</p><div class="u9-chips" id="snMon" role="group" aria-label="Month"><button type="button" data-n="172" aria-pressed="true">June</button><button type="button" data-n="265" aria-pressed="false">September</button><button type="button" data-n="355" aria-pressed="false">December</button></div></div></div>
+  <div class="sn-plot" id="snPlot"><svg id="snSvg" viewBox="0 0 640 430" role="img" aria-label="Top-down view of a backyard with moving shadows"><defs><pattern id="snSlat" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="rgba(10,8,6,.18)"/><rect width="6" height="12" fill="rgba(10,8,6,.38)"/></pattern><radialGradient id="snGlow"><stop offset="0" stop-color="#ffd59a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient></defs><g id="snG"></g></svg></div>
+  <label class="sn-time"><span class="u9-lab">Time</span><input type="range" id="snT" min="900" max="1350" step="5" value="1110" aria-label="Time of day"><b id="snClock">6:30 pm</b></label>
+ </div>
+ <div class="u9-card sn-side">
+  <p class="u9-lab">Right now</p>
+  <p class="sn-big" id="snSunTxt"></p>
+  <ul class="sn-list" id="snList"></ul>
+  <p class="sn-tip" id="snTip"></p>
+  <p class="u9-note"><span>Sun angles calculated for Charlotte. Shadows are simplified.</span><span class="u9-smp">Planning aid</span></p>
+ </div>
+</div>
+ </div>
+</section>
+
 <section class="book" id="book" aria-labelledby="bookH"><div class="wrap bk">
  <div class="l"><p class="eyebrow">Book</p><h2 id="bookH" tabindex="-1">A design <em>consult.</em></h2><p class="lead">Five short steps. If you used the builder, your layout and estimate are already in. On this demo site nothing is sent.</p>
   <ul class="assure"><li><b>An hour in your yard, no charge</b>We measure, check drainage, gas and power, and talk through how you’ll use it.</li><li><b>A plan and fixed price in about ten days</b>Design fee of 10% only if you go ahead, credited to the build. <span class="sample">Sample</span></li><li><b>Reschedule any time</b>Up to the morning of, by text. No deposit to book.</li></ul>
@@ -1332,6 +1395,54 @@ function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!fav
 window.__htDrawFav=drawFav;window.__htSound=TR;window.__htAU=AU;window.__htBK=BK;window.__htB=B;window.__htCK=()=>CK;window.__htEST=()=>EST;window.__htRender=render;window.__htEstimate=estimate;window.__htPreset=preset;window.__htChecks=checks;
 requestAnimationFrame(tick);
 if('IntersectionObserver' in window)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$$('#projects img').forEach(i=>i.loading='eager');o.disconnect()}},{rootMargin:'150% 0px'}).observe($('#projects'));
+})();
+</script>
+<script>
+/* up9: Sun and shade planner */
+(function(){const sec=document.getElementById("sun");if(!sec)return;
+
+const $=s=>sec.querySelector(s),R=Math.PI/180,LAT=35.23,LON=-80.84,PX=10;
+let face=270,doy=172;
+const g=$('#snG');
+// scene in feet: yard 64 x 43; house along the top
+const HOUSE={x:0,y:0,w:64,d:9,h:22,n:'House'},PERG={x:30,y:13,w:16,d:12,h:10},ISL={x:6,y:12,w:14,d:4,h:3},
+ TABLE=[38,19],GRILL=[13,14],FIRE=[16,33],POOL=null;
+function sunPos(mins){const dec=23.44*Math.sin(R*360/365*(284+doy)),dst=doy<310&&doy>70?1:0;const solar=mins/60-dst+(LON+75)/15+eqt();const H=15*(solar-12);
+ const el=Math.asin(Math.sin(LAT*R)*Math.sin(dec*R)+Math.cos(LAT*R)*Math.cos(dec*R)*Math.cos(H*R))/R;
+ let az=Math.atan2(Math.sin(H*R),Math.cos(H*R)*Math.sin(LAT*R)-Math.tan(dec*R)*Math.cos(LAT*R))/R+180;return{el,az}}
+function eqt(){const B=R*360/365*(doy-81);return(9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B))/60}
+function sunset(){for(let m=900;m<1440;m++){if(sunPos(m).el<-.833)return m}return 1439}
+const fmt=m=>{m=Math.round(m);let h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+':'+String(mm).padStart(2,'0')+' '+ap};
+function hull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];for(const p of P){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(const p of P.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}return lo.slice(0,-1).concat(up.slice(0,-1))}
+function inPoly(p,V){let c=false;for(let i=0,j=V.length-1;i<V.length;j=i++){if(((V[i][1]>p[1])!==(V[j][1]>p[1]))&&(p[0]<(V[j][0]-V[i][0])*(p[1]-V[i][1])/(V[j][1]-V[i][1])+V[i][0]))c=!c}return c}
+function shadow(b,v,roofOnly){const c=[[b.x,b.y],[b.x+b.w,b.y],[b.x+b.w,b.y+b.d],[b.x,b.y+b.d]];const o=c.map(p=>[p[0]+v[0]*b.h,p[1]+v[1]*b.h]);return roofOnly?o:hull(c.concat(o))}
+const poly=(P,cls,extra)=>'<polygon class="'+cls+'" points="'+P.map(p=>(p[0]*PX).toFixed(1)+','+(p[1]*PX).toFixed(1)).join(' ')+'" '+(extra||'')+'/>';
+function draw(){const mins=+$('#snT').value,s=sunPos(mins),ss=sunset(),dark=mins>=ss,dusk=!dark&&s.el<6;$('#snClock').textContent=fmt(mins);
+ const d=(s.az-face)*R,sv=[-Math.sin(d),Math.cos(d)],k=s.el>0.5?1/Math.tan(s.el*R):60,v=[-sv[0]*k,-sv[1]*k];
+ const lim=60;const vv=[Math.max(-lim,Math.min(lim,v[0])),Math.max(-lim,Math.min(lim,v[1]))];
+ let h='<rect width="640" height="430" fill="'+(dark?'#1c2418':'#4f6b3a')+'"/>';
+ h+='<rect x="'+(4*PX)+'" y="'+(25*PX)+'" width="'+(26*PX)+'" height="'+(15*PX)+'" rx="6" fill="'+(dark?'#2b2a24':'#b9ad97')+'"/>';
+ const sh=[];if(!dark&&s.el>0){sh.push(shadow(HOUSE,vv));sh.push(shadow(ISL,vv))}
+ sh.forEach(P=>h+=poly(P,'',"fill='rgba(8,10,6,.42)'"));
+ let pergSh=null;if(!dark&&s.el>0){pergSh=shadow(PERG,vv,true);h+=poly(pergSh,'',"fill='url(#snSlat)'")}
+ h+='<rect x="0" y="0" width="640" height="'+(HOUSE.d*PX)+'" fill="'+(dark?'#3a332b':'#8c7a66')+'"/><text class="lbl" x="12" y="56">House</text>';
+ h+='<rect x="'+ISL.x*PX+'" y="'+ISL.y*PX+'" width="'+ISL.w*PX+'" height="'+ISL.d*PX+'" rx="4" fill="#cdbfa8" stroke="#6b5a44"/><text class="lbl" x="'+(ISL.x*PX+6)+'" y="'+(ISL.y*PX+ISL.d*PX+16)+'">Kitchen</text>';
+ h+='<rect x="'+(PERG.x*PX)+'" y="'+(PERG.y*PX)+'" width="'+(PERG.w*PX)+'" height="'+(PERG.d*PX)+'" fill="none" stroke="#c48c5c" stroke-width="3" stroke-dasharray="2 8"/>';
+ h+='<rect x="'+(TABLE[0]*PX-34)+'" y="'+(TABLE[1]*PX-16)+'" width="68" height="32" rx="6" fill="#7a5a3a"/><text class="lbl" x="'+(PERG.x*PX+6)+'" y="'+(PERG.y*PX+PERG.d*PX+16)+'">Pergola + table</text>';
+ h+='<circle cx="'+FIRE[0]*PX+'" cy="'+FIRE[1]*PX+'" r="26" fill="#57504a" stroke="#8a7d70"/><circle cx="'+FIRE[0]*PX+'" cy="'+FIRE[1]*PX+'" r="12" fill="'+(dark||dusk?'#ee7637':'#2c2621')+'"/><text class="lbl" x="'+(FIRE[0]*PX+34)+'" y="'+(FIRE[1]*PX+4)+'">Fire pit</text>';
+ if(dark||dusk){for(let i=0;i<6;i++){const x=PERG.x*PX+10+i*28,y=PERG.y*PX+PERG.d*PX/2+(i%2?8:-8);h+='<circle cx="'+x+'" cy="'+y+'" r="'+(dark?34:18)+'" fill="url(#snGlow)"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="#ffe2b0"/>'}
+  h+='<circle cx="'+FIRE[0]*PX+'" cy="'+FIRE[1]*PX+'" r="70" fill="url(#snGlow)" opacity=".8"/>'}
+ if(!dark&&s.el>0){const cx=320+sv[0]*190,cy=215+sv[1]*190;h+='<circle cx="'+Math.max(18,Math.min(622,cx))+'" cy="'+Math.max(18,Math.min(412,cy))+'" r="14" fill="#ffd36b" stroke="#fff3c9" stroke-width="3"/>'}
+ g.innerHTML=h;
+ const shaded=p=>dark||s.el<=0||sh.some(P=>inPoly(p,P))||(pergSh&&inPoly(p,pergSh));
+ const st=p=>dark?'<span class="dk">Lit, after dark</span>':shaded(p)?'<span class="sh">In shade</span>':'<span class="su">In sun</span>';
+ $('#snList').innerHTML='<li><b>Dinner table</b>'+st(TABLE)+'</li><li><b>Grill and island</b>'+st(GRILL)+'</li><li><b>Fire pit</b>'+st(FIRE)+'</li><li><b>Sunset</b><span>'+fmt(ss)+'</span></li>';
+ $('#snSunTxt').textContent=dark?'Sun’s down. The lights take over.':s.el<6?'Golden hour. Low sun, long shadows.':s.el<25?'Low sun, '+Math.round(s.el)+'° up.':'High sun, '+Math.round(s.el)+'° up.';
+ const tips={0:'North-facing yards get the house’s shade early. We push the table out into the late light and keep the grill near the door.',90:'East-facing yards fall into shade first in the evening, so dinner is cool by default. Lights and the fire do the rest.',180:'South-facing yards get sun most of the day. The pergola earns its keep here, so we size it over the table.',270:'West-facing yards take the hottest late sun right at dinner. We angle the pergola and put the table where the house shade lands by 7.'};
+ $('#snTip').textContent=tips[face]}
+const pick=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b);draw()});
+pick('#snFace',b=>face=+b.dataset.f);pick('#snMon',b=>doy=+b.dataset.n);$('#snT').addEventListener('input',draw);draw();
+
 })();
 </script>
 </body>

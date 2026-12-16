@@ -513,6 +513,69 @@ img.lz{opacity:0}img{transition:opacity .6s}
  .gal{height:auto;padding:var(--pad) 0}.gal .ss{position:static;height:auto}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.gcard{scroll-snap-align:start}.gbar,.cnt{display:none}.gimg img{transform:none}
  .rv,.rv.pre{opacity:1;transform:none;transition:none}.pulse,.sh-r .dot{animation:none}
 }
+
+/* up9 shared */
+.u9{padding:clamp(84px,10vw,150px) 0;background:var(--u-bg);color:var(--u-ink);font-family:var(--u-b);position:relative}
+.u9 *{box-sizing:border-box}
+.u9 p:not(.u9-eye):not(.u9-lab),.u9 li,.u9 figcaption span{text-transform:none;letter-spacing:normal}
+.u9-head{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,60px);align-items:end}
+.u9-eye{font:600 12px/1.3 var(--u-b);letter-spacing:.2em;text-transform:uppercase;color:var(--u-mut);display:flex;align-items:center;gap:12px;margin:0}
+.u9-eye::before{content:"";width:28px;height:1px;background:var(--u-acc)}
+.u9-h2{font-family:var(--u-d);font-weight:var(--u-dw);font-size:clamp(2.2rem,4.8vw,4.3rem);line-height:1.02;letter-spacing:var(--u-ls,-.02em);margin:18px 0 0;text-transform:var(--u-tt,none);text-wrap:balance;color:var(--u-ink)}
+.u9-h2 em{color:var(--u-em);font-style:var(--u-emst,italic)}
+.u9-lede{color:var(--u-mut);font-size:clamp(16px,1.3vw,18px);line-height:1.6;max-width:34em;margin:0}
+.u9-card{background:var(--u-card);border:1px solid var(--u-line);border-radius:var(--u-r);padding:clamp(18px,2.2vw,28px);min-width:0}
+.u9-chips{display:flex;flex-wrap:wrap;gap:8px}
+.u9-chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--u-line2);background:transparent;color:var(--u-ink);font:600 13.5px/1 var(--u-b);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.u9-chips button[aria-pressed=true]{background:var(--u-acc);border-color:var(--u-acc);color:var(--u-accink)}
+.u9-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--u-acc);background:var(--u-acc);color:var(--u-accink);font:650 15px/1 var(--u-b);cursor:pointer;text-decoration:none;transition:transform .3s,filter .25s}
+.u9-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.u9-btn.ghost{background:transparent;color:var(--u-ink);border-color:var(--u-line2)}
+.u9-smp{display:inline-block;font:700 10px/1 var(--u-b);letter-spacing:.12em;text-transform:uppercase;color:var(--u-mut);border:1px solid var(--u-line2);border-radius:99px;padding:5px 8px 4px}
+.u9-note{font-size:13px;color:var(--u-mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.u9-lab{font:600 11.5px/1.2 var(--u-b);letter-spacing:.16em;text-transform:uppercase;color:var(--u-mut);margin:0 0 10px}
+.u9-grid{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(16px,2vw,24px);align-items:start}
+.u9 svg{display:block;width:100%;height:auto}
+.u9 :focus-visible{outline:2px solid var(--u-acc);outline-offset:3px}
+.u9-step{display:inline-flex;align-items:center;border:1px solid var(--u-line2);border-radius:999px}
+.u9-step button{width:40px;height:40px;border:0;background:transparent;color:var(--u-ink);font:600 20px/1 var(--u-b);cursor:pointer;border-radius:50%}
+.u9-step output{min-width:28px;text-align:center;font:700 16px/1 var(--u-b);font-variant-numeric:tabular-nums}
+.u9 input[type=range]{width:100%;accent-color:var(--u-acc)}
+@media (max-width:960px){.u9-head{grid-template-columns:1fr}.u9-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.u9-chips button{padding:0 12px;font-size:12.5px}}
+
+.ar-map{position:relative;margin-top:16px;border-radius:16px;overflow:hidden;background:#e9e4da}
+.ar-map svg .st{stroke:#fff;stroke-width:7;fill:none;stroke-linecap:round}
+.ar-map svg .st2{stroke:#fff;stroke-width:3.5;fill:none}
+.ar-map svg .blk{fill:#ded7ca}
+.ar-map svg .park{fill:#cfe1cf}
+.ar-map svg .strip{stroke:#f2d7b4;stroke-width:12;fill:none;stroke-linecap:round}
+.ar-map svg .mlab{font:600 11px/1 var(--u-b);letter-spacing:.12em;fill:rgba(15,37,41,.5);text-transform:uppercase}
+.ar-path{fill:none;stroke:rgba(13,107,102,.35);stroke-width:5;stroke-dasharray:2 9;stroke-linecap:round}
+.ar-done{fill:none;stroke:var(--u-acc);stroke-width:5;stroke-linecap:round}
+.ar-dot{fill:var(--u-acc);stroke:#fff;stroke-width:3}
+.ar-halo{fill:rgba(13,107,102,.18);animation:arP 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes arP{from{transform:scale(.6);opacity:1}to{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ar-halo{animation:none}}
+.ar-pin{fill:var(--dusk,#e3895c);stroke:#fff;stroke-width:3}
+.ar-plab{font:700 12px/1 var(--u-b);fill:var(--u-ink)}
+.ar-eta{position:absolute;right:14px;top:14px;background:rgba(255,255,255,.94);border-radius:14px;padding:10px 14px;display:flex;align-items:baseline;gap:8px;box-shadow:0 10px 30px -18px rgba(0,0,0,.4)}
+.ar-eta b{font:400 30px/1 var(--u-d);font-variant-numeric:tabular-nums}.ar-eta span{font-size:13px;color:var(--u-mut)}
+.ar-ctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.ar-nurse{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--u-line)}
+.ar-nurse b{display:block;font-size:16px}.ar-nurse small{display:block;color:var(--u-mut);font-size:13px;margin-top:2px}
+.ar-nurse span:nth-child(2){flex:1;min-width:150px}
+.ar-av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--u-acc);color:#fff;font:700 15px/1 var(--u-b);flex:none}
+.ar-tl{list-style:none;margin:16px 0 0;padding:0}
+.ar-tl li{position:relative;padding:0 0 14px 30px;color:var(--u-mut);font-size:14.5px;transition:color .3s}
+.ar-tl li::before{content:"";position:absolute;left:5px;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid var(--u-line2);background:var(--u-card);transition:background .3s,border-color .3s}
+.ar-tl li::after{content:"";position:absolute;left:11px;top:20px;bottom:0;width:1px;background:var(--u-line2)}
+.ar-tl li:last-child::after{display:none}
+.ar-tl li.on{color:var(--u-ink);font-weight:600}.ar-tl li.on::before{background:var(--u-acc);border-color:var(--u-acc)}
+.ar-tl li small{display:block;font-weight:400;color:var(--u-mut);font-size:12.5px}
+.ar-sms{margin-top:6px;display:grid;gap:8px;min-height:120px}
+.ar-sms p{margin:0;background:var(--sand2,#e6ded2);border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:14px;line-height:1.45;max-width:92%;animation:arIn .4s ease both}
+@keyframes arIn{from{opacity:0;transform:translateY(6px)}}
 </style>
 <a class="skip" href="#build">Skip to Build your drip</a>
 <header class="nav top" id="nav">
@@ -828,6 +891,25 @@ img.lz{opacity:0}img{transition:opacity .6s}
 </section>
 
 <!-- BOOKING -->
+<section class="u9 u9-arrive" id="arrive" aria-label="Watch your nurse arrive" style="--u-bg:var(--sand);--u-card:var(--card);--u-ink:var(--ink);--u-mut:var(--mut);--u-acc:var(--teal);--u-accink:#fff;--u-em:var(--teal);--u-line:var(--line);--u-line2:var(--line2);--u-d:var(--d);--u-dw:400;--u-b:var(--b);--u-r:22px;--u-ls:-.01em">
+ <div class="wrap">
+<div class="u9-head"><div><p class="u9-eye">After you book</p><h2 class="u9-h2">Watch your nurse <em>come to you.</em></h2></div><p class="u9-lede">No “sometime between 2 and 6”. Once you book, you get a live map, the name and photo of your registered nurse and a text at every step. Pick where you’re staying and press play to see how it works.</p></div>
+<div class="u9-grid">
+ <div class="u9-card">
+  <div class="u9-chips" id="arLoc" role="group" aria-label="Where you are staying"><button type="button" data-l="strip" aria-pressed="true">Strip resort</button><button type="button" data-l="dt" aria-pressed="false">Downtown hotel</button><button type="button" data-l="hen" aria-pressed="false">Henderson home</button></div>
+  <div class="ar-map"><svg id="arSvg" viewBox="0 0 640 420" role="img" aria-label="Map showing the nurse driving to you"><g id="arBase"></g><path id="arPath" class="ar-path" d=""/><path id="arDone" class="ar-done" d=""/><g id="arDest"></g><g id="arCar"><circle r="15" class="ar-halo"/><circle r="9" class="ar-dot"/></g></svg>
+   <div class="ar-eta"><b id="arEta">--</b><span id="arEtaL">min away</span></div></div>
+  <div class="ar-ctl"><button type="button" class="u9-btn" id="arPlay">Play the arrival</button><span class="u9-smp">Demo · simulated</span></div>
+ </div>
+ <div class="u9-card ar-side">
+  <div class="ar-nurse"><span class="ar-av">RM</span><span><b>Rosa M., RN</b><small>Licensed in Nevada · 9 years in ER nursing</small></span><span class="u9-smp">Sample</span></div>
+  <ol class="ar-tl" id="arTl"></ol>
+  <div class="ar-sms" id="arSms" aria-live="polite"></div>
+ </div>
+</div>
+ </div>
+</section>
+
 <section class="book" id="book" aria-labelledby="bookH">
  <div class="wrap bkgrid">
   <div class="bkside">
@@ -1366,6 +1448,39 @@ function tick(){const desk=innerWidth>1020;
 setGuests(8,'init');applyGoal('travel',true);S.touched=false;renderStep();BAG.size();BAG.draw();requestAnimationFrame(tick);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>BAG.draw());
 window.__tw={S,BK,quote,findZone};
+})();
+</script>
+<script>
+/* up9: Watch your nurse arrive */
+(function(){const sec=document.getElementById("arrive");if(!sec)return;
+
+const $=s=>sec.querySelector(s),NS='http://www.w3.org/2000/svg',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const base=$('#arBase');
+let g='';for(let x=40;x<640;x+=80)g+='<path class="st2" d="M'+x+' 0V420"/>';for(let y=50;y<420;y+=70)g+='<path class="st2" d="M0 '+y+'H640"/>';
+base.innerHTML='<rect width="640" height="420" fill="#e9e4da"/><rect class="park" x="470" y="300" width="130" height="90" rx="10"/>'+g+'<path class="strip" d="M300 0 L330 420"/><path class="st" d="M0 210H640"/><path class="st" d="M120 0V420"/><text class="mlab" x="338" y="30">The Strip</text><text class="mlab" x="14" y="200">Flamingo Rd</text><text class="mlab" x="480" y="350">Park</text>';
+const LOC={strip:{n:'Your resort, room 2714',eta:24,pts:[[60,400],[120,330],[120,210],[260,210],[316,210],[322,120]]},
+ dt:{n:'Your downtown hotel',eta:31,pts:[[60,400],[120,330],[120,210],[120,70],[230,40],[300,40],[305,20]]},
+ hen:{n:'Your home in Henderson',eta:38,pts:[[60,400],[120,330],[120,210],[400,210],[520,210],[560,260],[600,300]]}};
+const STEPS=[['Booked','Drip and time confirmed'],['Nurse assigned','Rosa reviews your health form'],['Supplies packed','Bag mixed for you, sealed'],['On the way','Live map and ETA'],['At your door','About 5 minutes to set up'],['Drip running','About 45 minutes, sitting still'],['All done','A check-in text tomorrow']];
+const SMS=['Booked for today. Rosa M., RN will text you before she leaves.','Hi, it’s Rosa. I’ve read your form. Any allergies I should know about? Reply here.','Your bag is packed and sealed. Leaving in 5 minutes.','On my way. You can watch me on the map. Front desk will call up.','I’m at your door. No rush.','Drip started. Lie back, I’ll keep an eye on everything.','All done. Drink a glass of water before bed. I’ll check in tomorrow.'];
+$('#arTl').innerHTML=STEPS.map(s=>'<li><span>'+s[0]+'</span><small>'+s[1]+'</small></li>').join('');
+let loc='strip',raf=0,stage=-1;
+const pathD=p=>'M'+p.map(q=>q.join(' ')).join('L');
+function setLoc(){const L=LOC[loc];$('#arPath').setAttribute('d',pathD(L.pts));$('#arDone').setAttribute('d','');const e=L.pts[L.pts.length-1];
+ $('#arDest').innerHTML='<circle class="ar-pin" cx="'+e[0]+'" cy="'+e[1]+'" r="11"/><text class="ar-plab" x="'+(e[0]>450?e[0]-16:e[0]+16)+'" y="'+(e[1]+4)+'" text-anchor="'+(e[0]>450?'end':'start')+'">'+L.n+'</text>';
+ car(0);$('#arEta').textContent=L.eta;$('#arEtaL').textContent='min away';setStage(-1)}
+function car(t){const p=$('#arPath'),len=p.getTotalLength(),pt=p.getPointAtLength(len*t);$('#arCar').setAttribute('transform','translate('+pt.x+' '+pt.y+')');$('#arDone').setAttribute('d',p.getAttribute('d'));$('#arDone').style.strokeDasharray=len;$('#arDone').style.strokeDashoffset=len*(1-t)}
+function setStage(n){if(n===stage)return;stage=n;sec.querySelectorAll('.ar-tl li').forEach((li,i)=>li.classList.toggle('on',i<=n));const box=$('#arSms');if(n<0){box.innerHTML='';return}
+ box.insertAdjacentHTML('beforeend','<p>'+SMS[n]+'</p>');while(box.children.length>3)box.firstElementChild.remove()}
+function play(){cancelAnimationFrame(raf);setLoc();const L=LOC[loc],T=reduce?1:14000,t0=performance.now();
+ const step=now=>{const k=Math.min(1,(now-t0)/T);
+  if(k<.12)setStage(0);else if(k<.22)setStage(1);else if(k<.3)setStage(2);else setStage(3);
+  const m=Math.max(0,Math.min(1,(k-.3)/.62));car(m);$('#arEta').textContent=Math.max(1,Math.ceil(L.eta*(1-m)));
+  if(k<1)raf=requestAnimationFrame(step);else{setStage(4);$('#arEta').textContent='Here';$('#arEtaL').textContent='at your door';setTimeout(()=>setStage(5),1400);setTimeout(()=>setStage(6),2800)}};
+ raf=requestAnimationFrame(step);$('#arPlay').textContent='Replay'}
+$('#arLoc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;loc=b.dataset.l;sec.querySelectorAll('#arLoc button').forEach(x=>x.setAttribute('aria-pressed',x===b));cancelAnimationFrame(raf);setLoc();$('#arPlay').textContent='Play the arrival'});
+$('#arPlay').onclick=play;setLoc();
+
 })();
 </script>
 </body>

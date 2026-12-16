@@ -513,6 +513,50 @@ footer{background:var(--night);color:var(--chalk);overflow:hidden}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
  .film{height:auto}.film .fs{position:relative;height:auto;min-height:80vh}.film .knock,.film .fin,.film .hint{display:none}.film .shade{opacity:1}.film .fcap{opacity:1;transform:none;position:relative;padding:40vh 0 10vh}
 }
+
+/* up9 shared */
+.u9{padding:clamp(84px,10vw,150px) 0;background:var(--u-bg);color:var(--u-ink);font-family:var(--u-b);position:relative}
+.u9 *{box-sizing:border-box}
+.u9 p:not(.u9-eye):not(.u9-lab),.u9 li,.u9 figcaption span{text-transform:none;letter-spacing:normal}
+.u9-head{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,60px);align-items:end}
+.u9-eye{font:600 12px/1.3 var(--u-b);letter-spacing:.2em;text-transform:uppercase;color:var(--u-mut);display:flex;align-items:center;gap:12px;margin:0}
+.u9-eye::before{content:"";width:28px;height:1px;background:var(--u-acc)}
+.u9-h2{font-family:var(--u-d);font-weight:var(--u-dw);font-size:clamp(2.2rem,4.8vw,4.3rem);line-height:1.02;letter-spacing:var(--u-ls,-.02em);margin:18px 0 0;text-transform:var(--u-tt,none);text-wrap:balance;color:var(--u-ink)}
+.u9-h2 em{color:var(--u-em);font-style:var(--u-emst,italic)}
+.u9-lede{color:var(--u-mut);font-size:clamp(16px,1.3vw,18px);line-height:1.6;max-width:34em;margin:0}
+.u9-card{background:var(--u-card);border:1px solid var(--u-line);border-radius:var(--u-r);padding:clamp(18px,2.2vw,28px);min-width:0}
+.u9-chips{display:flex;flex-wrap:wrap;gap:8px}
+.u9-chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--u-line2);background:transparent;color:var(--u-ink);font:600 13.5px/1 var(--u-b);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.u9-chips button[aria-pressed=true]{background:var(--u-acc);border-color:var(--u-acc);color:var(--u-accink)}
+.u9-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--u-acc);background:var(--u-acc);color:var(--u-accink);font:650 15px/1 var(--u-b);cursor:pointer;text-decoration:none;transition:transform .3s,filter .25s}
+.u9-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.u9-btn.ghost{background:transparent;color:var(--u-ink);border-color:var(--u-line2)}
+.u9-smp{display:inline-block;font:700 10px/1 var(--u-b);letter-spacing:.12em;text-transform:uppercase;color:var(--u-mut);border:1px solid var(--u-line2);border-radius:99px;padding:5px 8px 4px}
+.u9-note{font-size:13px;color:var(--u-mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.u9-lab{font:600 11.5px/1.2 var(--u-b);letter-spacing:.16em;text-transform:uppercase;color:var(--u-mut);margin:0 0 10px}
+.u9-grid{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(16px,2vw,24px);align-items:start}
+.u9 svg{display:block;width:100%;height:auto}
+.u9 :focus-visible{outline:2px solid var(--u-acc);outline-offset:3px}
+.u9-step{display:inline-flex;align-items:center;border:1px solid var(--u-line2);border-radius:999px}
+.u9-step button{width:40px;height:40px;border:0;background:transparent;color:var(--u-ink);font:600 20px/1 var(--u-b);cursor:pointer;border-radius:50%}
+.u9-step output{min-width:28px;text-align:center;font:700 16px/1 var(--u-b);font-variant-numeric:tabular-nums}
+.u9 input[type=range]{width:100%;accent-color:var(--u-acc)}
+@media (max-width:960px){.u9-head{grid-template-columns:1fr}.u9-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.u9-chips button{padding:0 12px;font-size:12.5px}}
+
+.lb-wrap{margin-top:clamp(28px,4vw,48px)}
+.lb-duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.lb-duo figure{margin:0;min-width:0}
+.lb-duo figcaption{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.lb-duo figcaption b{font:800 22px/1 var(--u-d);text-transform:uppercase}.lb-duo figcaption span{font-size:13px;color:var(--u-mut)}
+.lb-duo svg{border-radius:4px;overflow:hidden}
+.lb-res{margin:12px 0 0;font-size:15px;line-height:1.5;min-height:3em}
+.lb-res b{display:inline-block;margin-right:6px;padding:3px 7px 2px;border-radius:3px;font:700 11px/1.2 var(--u-b);letter-spacing:.08em;text-transform:uppercase}
+.lb-res .bad{background:#3a2a22;color:#ffcf9a}.lb-res .ok{background:var(--u-acc);color:var(--u-ink)}
+.lb-ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.lb-score{font:800 20px/1 var(--u-d);text-transform:uppercase;margin-left:auto}
+.u9 .u9-btn{border-radius:3px}
+@media (max-width:760px){.lb-duo{grid-template-columns:1fr}.lb-score{margin-left:0}}
 </style>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -716,6 +760,21 @@ footer{background:var(--night);color:var(--chalk);overflow:hidden}
 
 <div class="paper">
 <!-- booking -->
+<section class="u9 u9-lab" id="lab" aria-label="Garage floor abuse test" style="--u-bg:var(--paper);--u-card:var(--card);--u-ink:var(--ink);--u-mut:var(--mut);--u-acc:var(--y);--u-accink:var(--ink);--u-em:var(--y-d);--u-line:var(--line);--u-line2:var(--line2);--u-d:var(--d);--u-dw:800;--u-b:var(--t);--u-r:4px;--u-tt:uppercase;--u-ls:0;--u-emst:normal">
+ <div class="wrap">
+<div class="u9-head"><div><p class="u9-eye">The abuse test</p><h2 class="u9-h2">Same garage. <em>Same bad day.</em></h2></div><p class="u9-lede">Pick something your floor will live through, then run it on a $150 kit epoxy and on a Slatecoat floor side by side. Run all six to see why we tell people to skip the kit.</p></div>
+<div class="lb-wrap u9-card">
+ <div class="u9-chips" id="lbHz" role="group" aria-label="Choose a test"></div>
+ <div class="lb-duo">
+  <figure><figcaption><b>$150 kit epoxy</b><span>One thin coat, rolled on</span></figcaption><svg viewBox="0 0 400 260" id="lbA" aria-hidden="true"></svg><p class="lb-res" id="lbRA">Pick a test, then run it.</p></figure>
+  <figure><figcaption><b>Slatecoat floor</b><span>Polyurea base, flakes, polyaspartic top coat</span></figcaption><svg viewBox="0 0 400 260" id="lbB" aria-hidden="true"></svg><p class="lb-res" id="lbRB">&nbsp;</p></figure>
+ </div>
+ <div class="lb-ctl"><button type="button" class="u9-btn" id="lbRun">Run this test</button><button type="button" class="u9-btn ghost" id="lbAll">Run all six</button><span class="lb-score" id="lbScore" aria-live="polite">Kit 0 marks · Slatecoat 0</span></div>
+ <p class="u9-note"><span>Typical results we see on callbacks, shown as an illustration, not a lab test.</span><span class="u9-smp">Illustrative</span></p>
+</div>
+ </div>
+</section>
+
 <section class="book" id="book" aria-labelledby="bookH"><div class="wrap bk">
  <div class="l"><p class="eyebrow">Book</p><h2 id="bookH" tabindex="-1">A free measure. <em>Thirty minutes.</em></h2><p class="lead">Five short steps. If you used the recolourer, your floor is already filled in. On this demo site nothing is sent.</p>
   <ul class="assure"><li><b>A call back within one working day</b>Mon–Fri 7 to 6, Sat 8 to 1 <small>(sample)</small>.</li><li><b>No pressure, written price</b>We measure, test moisture and leave the number on paper.</li><li><b>Free reschedule</b>Move your measure any time up to the morning of.</li></ul>
@@ -1076,6 +1135,52 @@ function tick(now){const desk=innerWidth>1020;
  heroFrame(now||performance.now());renderFloor();if(!reduce)nightDraw();auFrame();requestAnimationFrame(tick)}
 window.__sc={E,BK,RD,calc,setCut,TR,AU,drawFav};
 requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* up9: Garage floor abuse test */
+(function(){const sec=document.getElementById("lab");if(!sec)return;
+
+const $=s=>sec.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,NS='http://www.w3.org/2000/svg';
+const HZ=[{k:'tire',n:'Hot tires',a:['Hot-tire pickup','The coating softens under hot tires and lifts with the tread. You see tire-shaped bald patches by August.'],b:['No change','Rated well past tire heat. Park straight off the interstate.']},
+ {k:'wrench',n:'Dropped wrench',a:['Chipped','A thin coat chips to bare concrete where the wrench lands.'],b:['Faint scuff','The flake layer hides it and it buffs out.']},
+ {k:'oil',n:'Oil & brake fluid',a:['Stained ring','Brake fluid eats into thin epoxy and leaves a dull ring.'],b:['Wipes off','Chemical-resistant top coat. A paper towel does it.']},
+ {k:'salt',n:'Road salt',a:['White haze, peeling','Salty slush sits on the edges and lifts the coating where water gets under it.'],b:['Rinses clean','Bonded into the concrete, so water has nowhere to get under.']},
+ {k:'claws',n:'Dog claws',a:['Scratched','A soft, thin film shows every scrabble.'],b:['Barely visible','The texture and flakes hide day-to-day scratches.']},
+ {k:'sun',n:'Door open, afternoon sun',a:['Yellowed','Most kit epoxies amber in UV, so the strip by the door turns yellow.'],b:['Stays its colour','Polyaspartic top coats are UV stable.']}];
+let cur=0,score={a:0,b:0},done=new Set(),busy=false;
+$('#lbHz').innerHTML=HZ.map((h,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===0)+'">'+h.n+'</button>').join('');
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function floor(svg,good){seed=good?11:7;let s='<rect width="400" height="260" fill="'+(good?'#7d8088':'#a7a49c')+'"/>';
+ if(good){for(let i=0;i<520;i++){const x=rnd()*400,y=rnd()*260,c=['#e9e7e1','#2a2b2f','#b9b6ad','#5c5f66','#f3c316'][Math.floor(rnd()*5)];s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(3+rnd()*5).toFixed(1)+'" height="'+(2+rnd()*4).toFixed(1)+'" fill="'+c+'" opacity="'+(c=='#f3c316'?.5:.85)+'" transform="rotate('+(rnd()*90).toFixed(0)+' '+x.toFixed(0)+' '+y.toFixed(0)+')"/>'}s+='<rect width="400" height="260" fill="url(#lbGl)"/>'}
+ else{for(let i=0;i<200;i++)s+='<circle cx="'+(rnd()*400).toFixed(1)+'" cy="'+(rnd()*260).toFixed(1)+'" r="'+(rnd()*1.6+.3).toFixed(1)+'" fill="#8a877f" opacity=".5"/>';s+='<rect width="400" height="260" fill="rgba(140,150,160,.12)"/>'}
+ svg.innerHTML='<defs><linearGradient id="lbGl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient></defs>'+s+'<g class="dmg"></g><g class="act"></g>'}
+function actor(k){switch(k){
+ case'tire':return'<g><rect x="130" y="-200" width="140" height="190" rx="22" fill="#1b1c1f"/>'+Array.from({length:9},(_,i)=>'<rect x="140" y="'+(-190+i*20)+'" width="120" height="8" rx="3" fill="#33353a"/>').join('')+'</g>';
+ case'wrench':return'<g><rect x="150" y="-120" width="22" height="110" rx="8" fill="#c9ccd2"/><circle cx="161" cy="-120" r="20" fill="#c9ccd2"/><circle cx="161" cy="-126" r="9" fill="#888"/></g>';
+ case'oil':return'<g>'+[0,1,2,3].map(i=>'<ellipse cx="'+(150+i*30)+'" cy="'+(-40-i*30)+'" rx="7" ry="10" fill="#2e2410"/>').join('')+'</g>';
+ case'salt':return'<g>'+Array.from({length:40},(_,i)=>'<rect x="'+(20+(i*37)%360)+'" y="'+(-30-(i*53)%200)+'" width="5" height="5" fill="#f4f6f8" transform="rotate(45)"/>').join('')+'</g>';
+ case'claws':return'<g>'+[0,1].map(i=>'<ellipse cx="'+(150+i*80)+'" cy="-60" rx="26" ry="20" fill="#6b4a2f"/>').join('')+'</g>';
+ case'sun':return'<g><rect x="0" y="-260" width="400" height="260" fill="rgba(255,214,120,.45)"/></g>'}}
+function damage(k,good){if(good){if(k==='wrench')return'<path d="M150 170 l30 -4" stroke="rgba(255,255,255,.35)" stroke-width="2"/>';if(k==='claws')return'<path d="M140 120 l14 30 M150 118 l14 30 M220 120 l14 30" stroke="rgba(255,255,255,.18)" stroke-width="1.2"/>';return''}
+ switch(k){case'tire':return Array.from({length:9},(_,i)=>'<rect x="140" y="'+(40+i*20)+'" width="120" height="8" rx="3" fill="#d7d3c9" opacity=".95"/>').join('')+'<rect x="130" y="35" width="140" height="190" rx="22" fill="none" stroke="#c9c4b8" stroke-width="3" stroke-dasharray="6 5"/>';
+ case'wrench':return'<path d="M146 150 l10 -8 l14 4 l8 12 l-6 14 l-16 2 l-10 -10z" fill="#8f8a80" stroke="#6b675f"/><path d="M152 156 l6 -3 l8 6 l-4 8z" fill="#6d695f"/>';
+ case'oil':return'<ellipse cx="200" cy="130" rx="90" ry="58" fill="none" stroke="#6b5a32" stroke-width="10" opacity=".55"/><ellipse cx="200" cy="130" rx="80" ry="50" fill="rgba(90,74,40,.25)"/>';
+ case'salt':return'<path d="M0 200 Q100 170 200 205 T400 190 V260 H0Z" fill="rgba(255,255,255,.55)"/><path d="M40 222 l30 -8 l10 14 l-28 10z M250 228 l40 -6 l6 16 l-36 8z" fill="#9a958b"/>';
+ case'claws':return Array.from({length:8},(_,i)=>'<path d="M'+(110+i*24)+' '+(90+(i%3)*20)+' l18 60" stroke="#e9e6df" stroke-width="1.6" opacity=".9"/>').join('');
+ case'sun':return'<rect x="0" y="0" width="400" height="130" fill="rgba(214,168,60,.38)"/><path d="M0 130 H400" stroke="rgba(214,168,60,.5)" stroke-width="2"/>'}}
+function reset(){floor($('#lbA'),false);floor($('#lbB'),true);$('#lbRA').textContent='Pick a test, then run it.';$('#lbRB').innerHTML='&nbsp;'}
+function run(i){return new Promise(res=>{const h=HZ[i];[['#lbA',false],['#lbB',true]].forEach(([id,good])=>{const svg=$(id);svg.querySelector('.dmg').innerHTML='';const a=svg.querySelector('.act');a.innerHTML=actor(h.k);
+  const dy=h.k==='sun'?260:h.k==='tire'?235:h.k==='wrench'?270:h.k==='oil'?200:h.k==='salt'?240:200;
+  if(reduce){svg.querySelector('.dmg').innerHTML=damage(h.k,good);a.innerHTML='';return}
+  const an=a.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY('+dy+'px)',opacity:1,offset:.45},{transform:'translateY('+dy+'px)',opacity:1,offset:.75},{transform:'translateY('+(dy+300)+'px)',opacity:0}],{duration:1900,easing:'cubic-bezier(.45,0,.2,1)'});
+  setTimeout(()=>{svg.querySelector('.dmg').innerHTML=damage(h.k,good)},1100);an.onfinish=()=>{a.innerHTML=''}});
+ setTimeout(()=>{$('#lbRA').innerHTML='<b class="bad">'+h.a[0]+'</b>'+h.a[1];$('#lbRB').innerHTML='<b class="ok">'+h.b[0]+'</b>'+h.b[1];if(!done.has(i)){done.add(i);score.a++}$('#lbScore').textContent='Kit '+score.a+' mark'+(score.a===1?'':'s')+' · Slatecoat 0';res()},reduce?0:1950)})}
+$('#lbHz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;cur=+b.dataset.i;$('#lbHz').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#lbRun').onclick=async()=>{if(busy)return;busy=true;await run(cur);busy=false};
+$('#lbAll').onclick=async()=>{if(busy)return;busy=true;for(let i=0;i<HZ.length;i++){cur=i;$('#lbHz').querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));await run(i);await new Promise(r=>setTimeout(r,reduce?0:500))}busy=false};
+reset();
+
 })();
 </script>
 </body>

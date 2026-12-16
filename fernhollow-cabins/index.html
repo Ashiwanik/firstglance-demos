@@ -559,6 +559,51 @@ footer{background:var(--night);color:var(--moon);padding-top:clamp(80px,10vw,140
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (min-width:1020px){.toast{bottom:32px}}
 img.lz{background:var(--ground2)}
+
+/* up9 shared */
+.u9{padding:clamp(84px,10vw,150px) 0;background:var(--u-bg);color:var(--u-ink);font-family:var(--u-b);position:relative}
+.u9 *{box-sizing:border-box}
+.u9 p:not(.u9-eye):not(.u9-lab),.u9 li,.u9 figcaption span{text-transform:none;letter-spacing:normal}
+.u9-head{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,60px);align-items:end}
+.u9-eye{font:600 12px/1.3 var(--u-b);letter-spacing:.2em;text-transform:uppercase;color:var(--u-mut);display:flex;align-items:center;gap:12px;margin:0}
+.u9-eye::before{content:"";width:28px;height:1px;background:var(--u-acc)}
+.u9-h2{font-family:var(--u-d);font-weight:var(--u-dw);font-size:clamp(2.2rem,4.8vw,4.3rem);line-height:1.02;letter-spacing:var(--u-ls,-.02em);margin:18px 0 0;text-transform:var(--u-tt,none);text-wrap:balance;color:var(--u-ink)}
+.u9-h2 em{color:var(--u-em);font-style:var(--u-emst,italic)}
+.u9-lede{color:var(--u-mut);font-size:clamp(16px,1.3vw,18px);line-height:1.6;max-width:34em;margin:0}
+.u9-card{background:var(--u-card);border:1px solid var(--u-line);border-radius:var(--u-r);padding:clamp(18px,2.2vw,28px);min-width:0}
+.u9-chips{display:flex;flex-wrap:wrap;gap:8px}
+.u9-chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--u-line2);background:transparent;color:var(--u-ink);font:600 13.5px/1 var(--u-b);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.u9-chips button[aria-pressed=true]{background:var(--u-acc);border-color:var(--u-acc);color:var(--u-accink)}
+.u9-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--u-acc);background:var(--u-acc);color:var(--u-accink);font:650 15px/1 var(--u-b);cursor:pointer;text-decoration:none;transition:transform .3s,filter .25s}
+.u9-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.u9-btn.ghost{background:transparent;color:var(--u-ink);border-color:var(--u-line2)}
+.u9-smp{display:inline-block;font:700 10px/1 var(--u-b);letter-spacing:.12em;text-transform:uppercase;color:var(--u-mut);border:1px solid var(--u-line2);border-radius:99px;padding:5px 8px 4px}
+.u9-note{font-size:13px;color:var(--u-mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.u9-lab{font:600 11.5px/1.2 var(--u-b);letter-spacing:.16em;text-transform:uppercase;color:var(--u-mut);margin:0 0 10px}
+.u9-grid{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(16px,2vw,24px);align-items:start}
+.u9 svg{display:block;width:100%;height:auto}
+.u9 :focus-visible{outline:2px solid var(--u-acc);outline-offset:3px}
+.u9-step{display:inline-flex;align-items:center;border:1px solid var(--u-line2);border-radius:999px}
+.u9-step button{width:40px;height:40px;border:0;background:transparent;color:var(--u-ink);font:600 20px/1 var(--u-b);cursor:pointer;border-radius:50%}
+.u9-step output{min-width:28px;text-align:center;font:700 16px/1 var(--u-b);font-variant-numeric:tabular-nums}
+.u9 input[type=range]{width:100%;accent-color:var(--u-acc)}
+@media (max-width:960px){.u9-head{grid-template-columns:1fr}.u9-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.u9-chips button{padding:0 12px;font-size:12.5px}}
+
+.gf-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.gf-blk{margin-top:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.gf-f{display:grid;gap:6px;margin-top:14px;font-size:13px;color:var(--u-mut);flex:1;min-width:150px}
+.gf-f input,.gf-f select,.gf-f textarea{font:inherit;font-size:15px;color:var(--u-ink);background:var(--paper,#fff);border:1px solid var(--u-line2);border-radius:12px;padding:11px 13px;width:100%;resize:vertical}
+.gf-two{display:flex;gap:12px;flex-wrap:wrap}
+.gf-card{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:560/330;box-shadow:0 40px 70px -40px rgba(12,20,17,.7);transition:transform .5s}
+.gf-card svg{position:absolute;inset:0;width:100%;height:100%}
+.gf-txt{position:absolute;inset:0;padding:clamp(16px,3vw,30px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.gf-txt p{margin:0}.gf-k{font:600 11px/1 var(--u-b);letter-spacing:.2em;text-transform:uppercase;opacity:.85;position:absolute;top:clamp(16px,3vw,28px);left:clamp(16px,3vw,30px)}
+.gf-val{font:400 clamp(1.8rem,4vw,2.8rem)/1 var(--u-d)}.gf-what{font-size:clamp(13px,1.4vw,15px);margin-top:6px;opacity:.92}
+.gf-msg{font:italic 400 clamp(13px,1.4vw,15.5px)/1.4 var(--u-d);margin-top:10px;max-width:30em;opacity:.95}
+.gf-code{font:600 11.5px/1 var(--u-b);letter-spacing:.16em;margin-top:12px;opacity:.75}
+.gf-prev .u9-btn{margin-top:16px}.gf-st{margin:10px 0 0;font-size:14px;color:var(--u-mut);min-height:1.3em}
+@media (max-width:960px){.gf-grid{grid-template-columns:1fr}.gf-prev{order:-1}}
 </style>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav top" id="nav"><div class="wrap">
@@ -796,6 +841,31 @@ img.lz{background:var(--ground2)}
 </div></section>
 
 <!-- booking -->
+<section class="u9 u9-gift" id="gift" aria-label="Gift a stay" style="--u-bg:var(--ground);--u-card:var(--card);--u-ink:var(--ink);--u-mut:var(--mut);--u-acc:var(--fern);--u-accink:#fff;--u-em:var(--fern);--u-line:var(--line);--u-line2:var(--line2);--u-d:var(--d);--u-dw:400;--u-b:var(--b);--u-r:20px;--u-ls:-.01em">
+ <div class="wrap">
+<div class="u9-head"><div><p class="u9-eye">Gift a stay</p><h2 class="u9-h2">Give them <em>two quiet nights.</em></h2></div><p class="u9-lede">A cabin night makes a better present than another candle. Pick a cabin or an amount, choose a card and write your note. We email it on the day you choose, or you can print it and put it in a stocking.</p></div>
+<div class="u9-grid gf-grid">
+ <div class="u9-card gf-form">
+  <p class="u9-lab">What to give</p>
+  <div class="u9-chips" id="gfKind" role="group" aria-label="Gift type"><button type="button" data-k="stay" aria-pressed="true">Nights at a cabin</button><button type="button" data-k="amt" aria-pressed="false">An amount</button></div>
+  <div id="gfStay" class="gf-blk"><label class="gf-f"><span>Cabin</span><select id="gfCab"></select></label><div class="gf-f"><span>Nights</span><div class="u9-step"><button type="button" id="gfM" aria-label="Fewer nights">−</button><output id="gfN">2</output><button type="button" id="gfP" aria-label="More nights">+</button></div></div></div>
+  <div id="gfAmt" class="gf-blk" hidden><div class="u9-chips" role="group" aria-label="Amount"><button type="button" data-a="150" aria-pressed="false">$150</button><button type="button" data-a="300" aria-pressed="true">$300</button><button type="button" data-a="500" aria-pressed="false">$500</button></div></div>
+  <p class="u9-lab" style="margin-top:22px">Card</p>
+  <div class="u9-chips" id="gfDes" role="group" aria-label="Card design"><button type="button" data-d="snow" aria-pressed="true">First snow</button><button type="button" data-d="fire" aria-pressed="false">Fireflies</button><button type="button" data-d="creek" aria-pressed="false">The creek</button></div>
+  <div class="gf-two"><label class="gf-f"><span>To</span><input id="gfTo" value="Mom & Dad" maxlength="28"></label><label class="gf-f"><span>From</span><input id="gfFr" value="Jess" maxlength="28"></label></div>
+  <label class="gf-f"><span>Your note</span><textarea id="gfMsg" rows="2" maxlength="140">For the quiet weekend you keep saying you’ll take.</textarea></label>
+  <label class="gf-f"><span>Email it on</span><input type="date" id="gfDate"></label>
+ </div>
+ <div class="gf-prev">
+  <div class="gf-card" id="gfCard"><svg viewBox="0 0 560 330" id="gfArt" aria-hidden="true"></svg>
+   <div class="gf-txt"><p class="gf-k">Fernhollow Cabins · Gift</p><p class="gf-val" id="gfVal"></p><p class="gf-what" id="gfWhat"></p><p class="gf-msg" id="gfNote"></p><p class="gf-code" id="gfCode"></p></div></div>
+  <p class="u9-note"><span id="gfWhen"></span><span class="u9-smp">Sample card</span></p>
+  <button type="button" class="u9-btn" id="gfBuy">Buy this gift</button><p class="gf-st" id="gfSt" aria-live="polite"></p>
+ </div>
+</div>
+ </div>
+</section>
+
 <section class="sec book dk" id="book" aria-labelledby="bookH"><div class="wrap bgrid">
  <div>
   <p class="eye rv">Book direct</p>
@@ -1399,6 +1469,37 @@ function tick(){const desk=innerWidth>=1020;
 selectCab('laurel',{from:'init'});setCalCab('laurel',false);formOpts();fillForm();goStepInit();
 function goStepInit(){F.step=1}
 requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* up9: Gift a stay */
+(function(){const sec=document.getElementById("gift");if(!sec)return;
+
+const $=s=>sec.querySelector(s);
+const CAB=[['aframe','Ridge A-frame',229],['laurel','Laurel Creek',209],['hemlock','Hemlock Creek',249],['roost','Owl’s Roost',219],['canvas','The Canvas',159],['dome','Star Dome',199]];
+$('#gfCab').innerHTML=CAB.map(c=>'<option value="'+c[0]+'">'+c[1]+' · from $'+c[2]+' a night</option>').join('');
+const d=new Date();d.setMonth(11,24);if(d<new Date())d.setFullYear(d.getFullYear()+1);$('#gfDate').value=d.toISOString().slice(0,10);
+let kind='stay',amt=300,des='snow',n=2;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let sd=3;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+function art(){sd=des.length*97;let s='';
+ if(des==='snow'){s='<rect width="560" height="330" fill="#2d4152"/><path d="M0 250 Q140 200 280 240 T560 220 V330 H0Z" fill="#e9eef0"/><path d="M330 240 L400 130 L470 240Z" fill="#1d2a24"/><path d="M322 242 L400 118 L478 242" fill="none" stroke="#f3f5f6" stroke-width="8"/><rect x="384" y="196" width="32" height="44" fill="#f2b45a"/><circle cx="470" cy="70" r="26" fill="#eef1f2" opacity=".85"/>';for(let i=0;i<70;i++)s+='<circle cx="'+(rnd()*560).toFixed(0)+'" cy="'+(rnd()*300).toFixed(0)+'" r="'+(1+rnd()*2.4).toFixed(1)+'" fill="#fff" opacity="'+(.5+rnd()*.5).toFixed(2)+'"/>'}
+ if(des==='fire'){s='<rect width="560" height="330" fill="#0f1a14"/><path d="M0 240 Q120 210 260 236 T560 224 V330 H0Z" fill="#17261d"/>';for(let i=0;i<9;i++){const x=40+i*60+rnd()*20;s+='<path d="M'+x+' 240 l-22 -'+(70+rnd()*60).toFixed(0)+' l44 0z" fill="#1b2d22"/>'}for(let i=0;i<46;i++){const x=rnd()*560,y=60+rnd()*200;s+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="9" fill="#efd56b" opacity=".12"/><circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="2.2" fill="#f7e48d"/>'}}
+ if(des==='creek'){s='<rect width="560" height="330" fill="#376432"/><path d="M-10 190 C120 150 200 260 320 220 S480 150 570 200 V280 C460 230 380 300 280 280 S100 220 -10 270Z" fill="#5f8794"/>';for(let i=0;i<14;i++)s+='<ellipse cx="'+(rnd()*560).toFixed(0)+'" cy="'+(200+rnd()*80).toFixed(0)+'" rx="'+(10+rnd()*16).toFixed(0)+'" ry="'+(6+rnd()*8).toFixed(0)+'" fill="#8b8f86"/>';for(let i=0;i<20;i++)s+='<path d="M'+(rnd()*560).toFixed(0)+' '+(30+rnd()*140).toFixed(0)+' q8 -18 16 0" stroke="#a6cf93" stroke-width="3" fill="none"/>'}
+ $('#gfArt').innerHTML=s+'<rect width="560" height="330" fill="url(#gfV)"/><defs><linearGradient id="gfV" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>'}
+function render(){art();const c=CAB.find(x=>x[0]===$('#gfCab').value);$('#gfN').textContent=n;
+ const val=kind==='stay'?c[2]*n:amt;$('#gfVal').textContent='$'+val.toLocaleString('en-US');
+ $('#gfWhat').textContent=kind==='stay'?n+' night'+(n>1?'s':'')+' at '+c[1]+', any weeknight':'Toward any cabin, any night';
+ $('#gfNote').innerHTML='“'+esc($('#gfMsg').value)+'”<br>To '+esc($('#gfTo').value)+', love '+esc($('#gfFr').value);
+ let h=7;for(const ch of $('#gfTo').value+$('#gfFr').value+val)h=(h*31+ch.charCodeAt(0))%1e6;$('#gfCode').textContent='FERN-'+String(h).padStart(6,'0').replace(/(\d{3})(\d{3})/,'$1-$2');
+ const dd=$('#gfDate').value?new Date($('#gfDate').value+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}):'';$('#gfWhen').textContent='We email it on '+dd+'. Good for two years.';$('#gfSt').textContent=''}
+const chips=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b);render()});
+chips('#gfKind',b=>{kind=b.dataset.k;$('#gfStay').hidden=kind!=='stay';$('#gfAmt').hidden=kind==='stay'});chips('#gfAmt',b=>amt=+b.dataset.a);chips('#gfDes',b=>des=b.dataset.d);
+$('#gfM').onclick=()=>{n=Math.max(1,n-1);render()};$('#gfP').onclick=()=>{n=Math.min(4,n+1);render()};
+['#gfCab','#gfTo','#gfFr','#gfMsg','#gfDate'].forEach(id=>$(id).addEventListener('input',render));
+$('#gfBuy').onclick=()=>{$('#gfSt').textContent='This is a demo, so nothing is charged. On the real site this opens a secure checkout.'};
+render();
+
 })();
 </script>
 </body>

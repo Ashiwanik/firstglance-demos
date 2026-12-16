@@ -473,6 +473,53 @@ footer{background:var(--night);color:var(--chalk);overflow:hidden;position:relat
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
  .film{height:auto}.film .fs{position:relative;height:auto;aspect-ratio:16/9;max-height:90vh}.film .knock,.film .fin,.film .hint{display:none}.film .shade{opacity:1}.film .fcap{opacity:1;transform:none}
  .rv,.btn,.btn i,.line-r>span,.bar i{transition:none!important}*,*::before,*::after{animation:none!important}}
+
+/* up9 shared */
+.u9{padding:clamp(84px,10vw,150px) 0;background:var(--u-bg);color:var(--u-ink);font-family:var(--u-b);position:relative}
+.u9 *{box-sizing:border-box}
+.u9 p:not(.u9-eye):not(.u9-lab),.u9 li,.u9 figcaption span{text-transform:none;letter-spacing:normal}
+.u9-head{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,60px);align-items:end}
+.u9-eye{font:600 12px/1.3 var(--u-b);letter-spacing:.2em;text-transform:uppercase;color:var(--u-mut);display:flex;align-items:center;gap:12px;margin:0}
+.u9-eye::before{content:"";width:28px;height:1px;background:var(--u-acc)}
+.u9-h2{font-family:var(--u-d);font-weight:var(--u-dw);font-size:clamp(2.2rem,4.8vw,4.3rem);line-height:1.02;letter-spacing:var(--u-ls,-.02em);margin:18px 0 0;text-transform:var(--u-tt,none);text-wrap:balance;color:var(--u-ink)}
+.u9-h2 em{color:var(--u-em);font-style:var(--u-emst,italic)}
+.u9-lede{color:var(--u-mut);font-size:clamp(16px,1.3vw,18px);line-height:1.6;max-width:34em;margin:0}
+.u9-card{background:var(--u-card);border:1px solid var(--u-line);border-radius:var(--u-r);padding:clamp(18px,2.2vw,28px);min-width:0}
+.u9-chips{display:flex;flex-wrap:wrap;gap:8px}
+.u9-chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--u-line2);background:transparent;color:var(--u-ink);font:600 13.5px/1 var(--u-b);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.u9-chips button[aria-pressed=true]{background:var(--u-acc);border-color:var(--u-acc);color:var(--u-accink)}
+.u9-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--u-acc);background:var(--u-acc);color:var(--u-accink);font:650 15px/1 var(--u-b);cursor:pointer;text-decoration:none;transition:transform .3s,filter .25s}
+.u9-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.u9-btn.ghost{background:transparent;color:var(--u-ink);border-color:var(--u-line2)}
+.u9-smp{display:inline-block;font:700 10px/1 var(--u-b);letter-spacing:.12em;text-transform:uppercase;color:var(--u-mut);border:1px solid var(--u-line2);border-radius:99px;padding:5px 8px 4px}
+.u9-note{font-size:13px;color:var(--u-mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.u9-lab{font:600 11.5px/1.2 var(--u-b);letter-spacing:.16em;text-transform:uppercase;color:var(--u-mut);margin:0 0 10px}
+.u9-grid{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(16px,2vw,24px);align-items:start}
+.u9 svg{display:block;width:100%;height:auto}
+.u9 :focus-visible{outline:2px solid var(--u-acc);outline-offset:3px}
+.u9-step{display:inline-flex;align-items:center;border:1px solid var(--u-line2);border-radius:999px}
+.u9-step button{width:40px;height:40px;border:0;background:transparent;color:var(--u-ink);font:600 20px/1 var(--u-b);cursor:pointer;border-radius:50%}
+.u9-step output{min-width:28px;text-align:center;font:700 16px/1 var(--u-b);font-variant-numeric:tabular-nums}
+.u9 input[type=range]{width:100%;accent-color:var(--u-acc)}
+@media (max-width:960px){.u9-head{grid-template-columns:1fr}.u9-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.u9-chips button{padding:0 12px;font-size:12.5px}}
+
+.st-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.st-tog{display:inline-flex;border:1px solid var(--u-line2);border-radius:999px;padding:3px}
+.st-tog button{min-height:36px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--u-ink);font:600 13.5px/1 var(--u-b);cursor:pointer}
+.st-tog button[aria-pressed=true]{background:var(--brass,#c39a52);color:var(--u-ink)}
+.st-room{margin-top:18px;background:#f1ece1;border-radius:10px;padding:8px}
+.st-ctr{fill:#d9cfbd;stroke:#b8ab93}.st-isl{fill:#cdbf9f;stroke:#a8987a}
+.st-app rect{stroke:#16261e;stroke-width:1.5}.st-app text{font:700 9.5px/1 var(--u-b);fill:#16261e;letter-spacing:.06em}
+.st-path{fill:none;stroke:var(--u-acc);stroke-width:3;stroke-dasharray:6 7;opacity:.7}
+.st-walk{fill:var(--brass-d,#7a5b22);stroke:#fff;stroke-width:3}
+.st-tri-l{fill:rgba(195,154,82,.12);stroke:var(--brass,#c39a52);stroke-width:1.5}
+.st-num{margin:0;font:500 clamp(3rem,6vw,4.6rem)/1 var(--u-d)}.st-num b{font-weight:500;font-variant-numeric:tabular-nums}
+.st-cmp{margin:10px 0 0;font-size:15px;color:var(--ok,#2f6b46);font-weight:600;min-height:1.4em}
+.st-legs{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--u-line)}
+.st-legs li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--u-line);font-size:14.5px;font-variant-numeric:tabular-nums}
+.st-tri{margin:14px 0 0;font-size:14.5px;line-height:1.5}
+.st-tri b.ok{color:var(--ok,#2f6b46)}.st-tri b.no{color:var(--bad,#a63a26)}
 </style>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav top" id="nav"><div class="wrap">
@@ -649,6 +696,27 @@ footer{background:var(--night);color:var(--chalk);overflow:hidden;position:relat
 </div></section>
 
 <!-- booking -->
+<section class="u9 u9-dinner-steps" id="dinner-steps" aria-label="Steps per dinner" style="--u-bg:var(--plaster);--u-card:var(--paper);--u-ink:var(--ink);--u-mut:var(--mut);--u-acc:var(--forest);--u-accink:var(--chalk);--u-em:var(--brass-d);--u-line:var(--line);--u-line2:var(--line2);--u-d:var(--d);--u-dw:500;--u-b:var(--b);--u-r:14px">
+ <div class="wrap">
+<div class="u9-head"><div><p class="u9-eye">Count the steps</p><h2 class="u9-h2">The best kitchens are <em>a few steps shorter.</em></h2></div><p class="u9-lede">Pick your layout and watch one ordinary dinner get made: fridge, sink, stove, sink, fridge, stove, sink. Then flip to our plan for the same room and count the steps you get back.</p></div>
+<div class="u9-grid">
+ <div class="u9-card">
+  <div class="st-top"><div class="u9-chips" id="stLay" role="group" aria-label="Kitchen layout"><button type="button" data-k="galley" aria-pressed="false">Galley</button><button type="button" data-k="l" aria-pressed="true">L-shape</button><button type="button" data-k="u" aria-pressed="false">U-shape</button><button type="button" data-k="island" aria-pressed="false">Island</button></div>
+  <div class="st-tog" role="group" aria-label="Before or after"><button type="button" data-v="0" aria-pressed="true">Typical</button><button type="button" data-v="1" aria-pressed="false">Our plan</button></div></div>
+  <div class="st-room"><svg id="stSvg" viewBox="-20 -20 460 400" role="img" aria-label="Top-down kitchen plan with a walking path"><g id="stG"></g><path id="stPath" class="st-path"/><circle id="stWalker" r="9" class="st-walk"/></svg></div>
+ </div>
+ <div class="u9-card st-side">
+  <p class="u9-lab">One dinner, this layout</p>
+  <p class="st-num"><b id="stSteps">0</b> steps</p>
+  <p class="st-cmp" id="stCmp"></p>
+  <ul class="st-legs" id="stLegs"></ul>
+  <p class="st-tri" id="stTri"></p>
+  <p class="u9-note"><span>About 2.2 ft a step. Rule of thumb for the work triangle: 13 to 26 ft in total.</span></p>
+ </div>
+</div>
+ </div>
+</section>
+
 <section class="book" id="book" aria-labelledby="bookH"><div class="wrap bk">
  <div class="l"><p class="eyebrow">Book</p><h2 id="bookH" tabindex="-1">A free <em>design consult.</em></h2><p class="lead">Five short steps. If you used the estimator or the finish picker, your answers are already in. On this demo site nothing is sent.</p>
   <ul class="assure"><li><b>60 minutes, no charge, no pressure</b>At the showroom, in your home, or on a video call.</li><li><b>A budget range before we leave</b>Then a design agreement only if you want one. <span class="sample">Sample</span></li><li><b>Reply within one business day</b>Tuesday to Saturday. <span class="sample">Sample</span></li></ul>
@@ -1086,6 +1154,41 @@ window.__ppDrawFav=drawFav;window.__ppSound=TR;window.__ppAU=AU;window.__ppBK=BK
 requestAnimationFrame(tick);
 })();
 
+</script>
+<script>
+/* up9: Steps per dinner */
+(function(){const sec=document.getElementById("dinner-steps");if(!sec)return;
+
+const $=s=>sec.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,S=30;
+const L={galley:{ctr:[[0,0,14,2.2],[0,6.2,14,2.2]],isl:null,v:[{F:[1.2,1.1],S:[12.6,1.1],R:[12.6,7.3]},{F:[3,1.1],S:[7.4,1.1],R:[7.4,7.3]}]},
+ l:{ctr:[[0,0,14,2.2],[0,0,2.2,12]],isl:null,v:[{F:[1.1,10.6],S:[12.6,1.1],R:[6.4,1.1]},{F:[1.1,7.8],S:[6.2,1.1],R:[1.1,3.6]}]},
+ u:{ctr:[[1,0,10.5,2.2],[1,0,2.2,12],[9.3,0,2.2,12]],isl:null,v:[{F:[2.1,10.4],S:[6.2,1.1],R:[10.4,10.4]},{F:[2.1,5],S:[6.2,1.1],R:[10.4,5]}]},
+ island:{ctr:[[0,0,14,2.2],[11.8,0,2.2,12]],isl:[4,5,6,2.4],v:[{F:[12.9,10.6],S:[1.4,1.1],R:[7,5]},{F:[10.4,1.1],S:[7,5],R:[3.8,1.1]}]}};
+const SEQ=['F','S','R','S','F','R','S'],NM={F:'Fridge',S:'Sink',R:'Range'};
+let lay='l',ver=0,anim=null;
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function steps(v){let ft=0;for(let i=1;i<SEQ.length;i++)ft+=dist(v[SEQ[i-1]],v[SEQ[i]]);return{ft,st:Math.round(ft/2.2)}}
+function draw(){const D=L[lay],v=D.v[ver];let h='<rect x="-10" y="-10" width="440" height="380" fill="none" stroke="#b8ab93" stroke-width="8"/>';
+ D.ctr.forEach(c=>h+='<rect class="st-ctr" x="'+c[0]*S+'" y="'+c[1]*S+'" width="'+c[2]*S+'" height="'+c[3]*S+'"/>');
+ if(D.isl)h+='<rect class="st-isl" x="'+D.isl[0]*S+'" y="'+D.isl[1]*S+'" width="'+D.isl[2]*S+'" height="'+D.isl[3]*S+'" rx="4"/>';
+ h+='<polygon class="st-tri-l" points="'+['F','S','R'].map(k=>v[k][0]*S+','+v[k][1]*S).join(' ')+'"/>';
+ const col={F:'#e4dccb',S:'#a9c6c0',R:'#c39a52'};['F','S','R'].forEach(k=>{const p=v[k];h+='<g class="st-app"><rect x="'+(p[0]*S-26)+'" y="'+(p[1]*S-22)+'" width="52" height="44" rx="6" fill="'+col[k]+'"/><text x="'+p[0]*S+'" y="'+(p[1]*S+4)+'" text-anchor="middle">'+NM[k].toUpperCase()+'</text></g>'});
+ $('#stG').innerHTML=h;const pts=SEQ.map(k=>v[k]);
+ $('#stPath').setAttribute('d','M'+pts.map(p=>(p[0]*S).toFixed(1)+' '+(p[1]*S).toFixed(1)).join('L'));
+ const a=steps(D.v[0]),b=steps(D.v[1]),c=ver?b:a;count(c.st);
+ $('#stCmp').textContent=ver?'You get back '+(a.st-b.st)+' steps a dinner, about '+((a.ft-b.ft)*365/5280).toFixed(1)+' miles a year.':'Flip to “Our plan” for the same room.';
+ const legs=[['Fridge to sink',dist(v.F,v.S)],['Sink to range',dist(v.S,v.R)],['Range to fridge',dist(v.R,v.F)]],tri=legs.reduce((s,x)=>s+x[1],0);
+ $('#stLegs').innerHTML=legs.map(l=>'<li><span>'+l[0]+'</span><span>'+l[1].toFixed(1)+' ft</span></li>').join('');
+ const ok=tri>=13&&tri<=26;$('#stTri').innerHTML='Work triangle: <b class="'+(ok?'ok':'no')+'">'+tri.toFixed(1)+' ft, '+(ok?'inside the rule of thumb':'outside the rule of thumb')+'</b>.';
+ walk()}
+let shown=0;function count(n){if(reduce){$('#stSteps').textContent=n;shown=n;return}const s=shown,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/600);shown=Math.round(s+(n-s)*k);$('#stSteps').textContent=shown;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function walk(){const p=$('#stPath'),w=$('#stWalker'),len=p.getTotalLength();if(anim)cancelAnimationFrame(anim);if(reduce){const e=p.getPointAtLength(len);w.setAttribute('cx',e.x);w.setAttribute('cy',e.y);return}
+ const T=Math.max(2500,len*7),t0=performance.now();const f=t=>{const k=((t-t0)%(T+900))/T;const pt=p.getPointAtLength(len*Math.min(1,k));w.setAttribute('cx',pt.x);w.setAttribute('cy',pt.y);anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
+$('#stLay').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lay=b.dataset.k;$('#stLay').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+sec.querySelector('.st-tog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ver=+b.dataset.v;sec.querySelectorAll('.st-tog button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+draw();
+
+})();
 </script>
 </body>
 </html>

@@ -447,6 +447,48 @@ img.lz{background:var(--sky3)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film{height:auto}.film .fs{position:relative;height:auto;min-height:0}.film .knock,.film .fin,.film .hint{display:none}.film .poster{position:relative;height:70vh}.film .shade{opacity:1}.film .fcap{opacity:1;transform:none}.film video{display:none}
  .day{height:auto}.day .ss{position:relative;height:auto;padding:var(--pad) 0}.track{overflow-x:auto;transform:none!important;scroll-snap-type:x mandatory}.frame .fp img{left:0;width:100%;transform:none!important}.sbar{display:none}
  .rv,.btn,.btn i,.line-r>span{transition:none}*,*::before,*::after{animation:none!important}}
+
+/* up9 shared */
+.u9{padding:clamp(84px,10vw,150px) 0;background:var(--u-bg);color:var(--u-ink);font-family:var(--u-b);position:relative}
+.u9 *{box-sizing:border-box}
+.u9 p:not(.u9-eye):not(.u9-lab),.u9 li,.u9 figcaption span{text-transform:none;letter-spacing:normal}
+.u9-head{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,60px);align-items:end}
+.u9-eye{font:600 12px/1.3 var(--u-b);letter-spacing:.2em;text-transform:uppercase;color:var(--u-mut);display:flex;align-items:center;gap:12px;margin:0}
+.u9-eye::before{content:"";width:28px;height:1px;background:var(--u-acc)}
+.u9-h2{font-family:var(--u-d);font-weight:var(--u-dw);font-size:clamp(2.2rem,4.8vw,4.3rem);line-height:1.02;letter-spacing:var(--u-ls,-.02em);margin:18px 0 0;text-transform:var(--u-tt,none);text-wrap:balance;color:var(--u-ink)}
+.u9-h2 em{color:var(--u-em);font-style:var(--u-emst,italic)}
+.u9-lede{color:var(--u-mut);font-size:clamp(16px,1.3vw,18px);line-height:1.6;max-width:34em;margin:0}
+.u9-card{background:var(--u-card);border:1px solid var(--u-line);border-radius:var(--u-r);padding:clamp(18px,2.2vw,28px);min-width:0}
+.u9-chips{display:flex;flex-wrap:wrap;gap:8px}
+.u9-chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--u-line2);background:transparent;color:var(--u-ink);font:600 13.5px/1 var(--u-b);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.u9-chips button[aria-pressed=true]{background:var(--u-acc);border-color:var(--u-acc);color:var(--u-accink)}
+.u9-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--u-acc);background:var(--u-acc);color:var(--u-accink);font:650 15px/1 var(--u-b);cursor:pointer;text-decoration:none;transition:transform .3s,filter .25s}
+.u9-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.u9-btn.ghost{background:transparent;color:var(--u-ink);border-color:var(--u-line2)}
+.u9-smp{display:inline-block;font:700 10px/1 var(--u-b);letter-spacing:.12em;text-transform:uppercase;color:var(--u-mut);border:1px solid var(--u-line2);border-radius:99px;padding:5px 8px 4px}
+.u9-note{font-size:13px;color:var(--u-mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.u9-lab{font:600 11.5px/1.2 var(--u-b);letter-spacing:.16em;text-transform:uppercase;color:var(--u-mut);margin:0 0 10px}
+.u9-grid{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(16px,2vw,24px);align-items:start}
+.u9 svg{display:block;width:100%;height:auto}
+.u9 :focus-visible{outline:2px solid var(--u-acc);outline-offset:3px}
+.u9-step{display:inline-flex;align-items:center;border:1px solid var(--u-line2);border-radius:999px}
+.u9-step button{width:40px;height:40px;border:0;background:transparent;color:var(--u-ink);font:600 20px/1 var(--u-b);cursor:pointer;border-radius:50%}
+.u9-step output{min-width:28px;text-align:center;font:700 16px/1 var(--u-b);font-variant-numeric:tabular-nums}
+.u9 input[type=range]{width:100%;accent-color:var(--u-acc)}
+@media (max-width:960px){.u9-head{grid-template-columns:1fr}.u9-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.u9-chips button{padding:0 12px;font-size:12.5px}}
+
+.wk-scene{margin-top:16px;border-radius:12px;overflow:hidden;background:#cfe0d0}
+.wk-sl{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-top:14px}
+.wk-sl .u9-lab{margin:0}.wk-sl b{font:700 16px/1 var(--u-b);min-width:4.6em;text-align:right;font-variant-numeric:tabular-nums}
+.wk-meter{height:14px;border-radius:99px;background:linear-gradient(90deg,#8fae93 0 40%,#e2a56c 40% 72%,#a3261c 72%);position:relative;margin-top:6px}
+.wk-meter i{position:absolute;top:-5px;width:6px;height:24px;border-radius:3px;background:var(--u-ink);transition:left .35s;transform:translateX(-3px)}
+.wk-state{margin:18px 0 0;font:800 clamp(1.5rem,2.4vw,2rem)/1.1 var(--u-d);letter-spacing:-.02em}
+.wk-state.g{color:var(--sage-d,#3f5d47)}.wk-state.a{color:#9a5a1c}.wk-state.r{color:var(--err,#a3261c)}
+.wk-body{margin:10px 0 0;color:var(--u-mut);font-size:15px;line-height:1.55}
+.wk-tip{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:var(--sky,#e8f0f3);font-size:14.5px;line-height:1.5}
+.wkz{font:700 11px/1 var(--u-b);letter-spacing:.12em;text-transform:uppercase}
+@media (max-width:560px){.wk-sl{grid-template-columns:1fr auto}.wk-sl .u9-lab{grid-column:1/3}}
 </style>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -614,6 +656,28 @@ img.lz{background:var(--sky3)}
   <q>The handoff lesson on our own street made it click for my kids.<small>Leah &amp; Tom W., Lakeway · Steady Walker</small></q></div>
  <div class="badges"><span><b>Certified professional trainers</b><span class="sample">sample</span></span><span><b>Pet first aid &amp; CPR</b><span class="sample">sample</span></span><span><b>Insured, $2M general liability</b><span class="sample">sample</span></span><span><b>Texas business since 2016</b><span class="sample">sample</span></span></div>
 </div></section>
+
+<section class="u9 u9-walk" id="walk" aria-label="Threshold walk" style="--u-bg:var(--sky);--u-card:var(--paper);--u-ink:var(--ink);--u-mut:var(--mut);--u-acc:var(--rust);--u-accink:#fff;--u-em:var(--rust);--u-line:var(--line);--u-line2:var(--line2);--u-d:var(--d);--u-dw:800;--u-b:var(--b);--u-r:14px;--u-ls:-.025em">
+ <div class="wrap">
+<div class="u9-head"><div><p class="u9-eye">How reactivity training works</p><h2 class="u9-h2">Find the distance <em>where learning happens.</em></h2></div><p class="u9-lede">Every reactive dog has a distance where another dog is fine, one where they go stiff, and one where they lose it. We train just outside the stiff zone and shrink it week by week. Drag the other dog closer and see.</p></div>
+<div class="u9-grid">
+ <div class="u9-card">
+  <div class="u9-chips" id="wkDog" role="group" aria-label="Your dog"><button type="button" data-d="lab" aria-pressed="true">Leash-reactive Lab</button><button type="button" data-d="rescue" aria-pressed="false">Nervous rescue</button><button type="button" data-d="teen" aria-pressed="false">Excitable teenager</button></div>
+  <div class="wk-scene"><svg id="wkSvg" viewBox="0 0 720 260" role="img" aria-label="Your dog on a path with another dog at a distance"><g id="wkG"></g></svg></div>
+  <label class="wk-sl"><span class="u9-lab">Other dog’s distance</span><input type="range" id="wkD" min="5" max="100" value="70" aria-label="Distance to the other dog in feet"><b id="wkDv">70 ft</b></label>
+  <label class="wk-sl"><span class="u9-lab">Week of training</span><input type="range" id="wkW" min="1" max="6" value="1" aria-label="Week of training"><b id="wkWv">Week 1</b></label>
+ </div>
+ <div class="u9-card wk-side">
+  <p class="u9-lab">What your dog is feeling</p>
+  <div class="wk-meter"><i id="wkBar"></i></div>
+  <p class="wk-state" id="wkState"></p>
+  <p class="wk-body" id="wkBody"></p>
+  <p class="wk-tip" id="wkTip"></p>
+  <p class="u9-note"><span>Distances are an illustration. We measure your dog’s at the free evaluation.</span><span class="u9-smp">Illustrative</span></p>
+ </div>
+</div>
+ </div>
+</section>
 
 <section class="sec book" id="book" aria-label="Book a free evaluation"><div class="wrap bk">
  <div class="l"><p class="eyebrow">Book a free evaluation</p><h2>Meet us first. <em>Decide after.</em></h2><p class="lead">A 45-minute evaluation at the ranch, at your home or on video. We meet your dog, hear your goals and recommend a program, or tell you honestly if we’re not the right fit.</p>
@@ -1049,6 +1113,34 @@ if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){let mag=null
 setQStep(0);renderResult(false);setPair('lead');
 window.__slSound=TR;window.__slAU=AU;window.__slQ=qz;window.__slBk=bk;window.__slBA=BA;window.__slFL=FL;window.__slPlan=plan;
 requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* up9: Threshold walk */
+(function(){const sec=document.getElementById("walk");if(!sec)return;
+
+const $=s=>sec.querySelector(s);
+const DOG={lab:{n:'Lab',t:[42,20]},rescue:{n:'rescue',t:[60,32]},teen:{n:'teenager',t:[30,12]}};
+let dog='lab';const X0=90,PXF=5.6;
+function dogSvg(x,y,s,flip,state){const f=flip?-1:1;const lean=state==='r'?-8:state==='a'?-3:0,tail=state==='g'?'M-30 -14 q-18 -14 -22 -2':state==='a'?'M-30 -14 q-10 -26 -4 -30':'M-30 -14 q-6 -30 2 -34';
+ return'<g transform="translate('+x+' '+y+') scale('+(f*s)+' '+s+') rotate('+lean+')"><path d="'+tail+'" stroke="#6b4a2f" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="-16" rx="32" ry="15" fill="#c48a4f"/><rect x="-24" y="-6" width="7" height="22" rx="3" fill="#a9733f"/><rect x="16" y="-6" width="7" height="22" rx="3" fill="#a9733f"/><circle cx="32" cy="-30" r="13" fill="#c48a4f"/><path d="M40 -30 l12 4 l-12 5z" fill="#a9733f"/><path d="M26 -40 l'+(state==='g'?'-6 14':'-2 -10')+' l8 2z" fill="#8a5a33"/><circle cx="36" cy="-33" r="2" fill="#111"/>'+(state==='r'?'<path d="M58 -40 l12 -6 M60 -30 l14 0 M58 -20 l12 6" stroke="#a3261c" stroke-width="3" stroke-linecap="round"/>':'')+'</g>'}
+function draw(){const D=+$('#wkD').value,W=+$('#wkW').value,k=Math.pow(.84,W-1),th=DOG[dog].t[0]*k,ov=DOG[dog].t[1]*k;
+ $('#wkDv').textContent=D+' ft';$('#wkWv').textContent='Week '+W;
+ const st=D>=th?'g':D>=ov?'a':'r';const xr=x=>X0+x*PXF;
+ let h='<rect width="720" height="260" fill="#dfe9de"/><rect y="170" width="720" height="90" fill="#cfd9c4"/>';
+ h+='<rect x="'+xr(ov)+'" y="168" width="'+(xr(th)-xr(ov))+'" height="10" fill="#e2a56c" opacity=".8"/><rect x="'+X0+'" y="168" width="'+(xr(ov)-X0)+'" height="10" fill="#a3261c" opacity=".7"/><rect x="'+xr(th)+'" y="168" width="'+(720-xr(th))+'" height="10" fill="#8fae93"/>';
+ h+='<text class="wkz" x="'+(xr(th)+8)+'" y="200" fill="#3f5d47">Learning zone</text><text class="wkz" x="'+(xr(ov)+6)+'" y="216" fill="#8c4a14">Stiff</text>'+(xr(ov)-X0>40?'<text class="wkz" x="'+(X0+4)+'" y="232" fill="#a3261c">Over</text>':'');
+ h+='<line x1="'+xr(th)+'" y1="40" x2="'+xr(th)+'" y2="168" stroke="#3f5d47" stroke-dasharray="4 5"/><text class="wkz" x="'+(xr(th)+6)+'" y="52" fill="#3f5d47">'+Math.round(th)+' ft</text>';
+ h+='<line x1="'+(X0-30)+'" y1="128" x2="'+(X0-6)+'" y2="140" stroke="#16232e" stroke-width="2"/><circle cx="'+(X0-36)+'" cy="96" r="12" fill="#34444f"/><rect x="'+(X0-46)+'" y="108" width="20" height="58" rx="8" fill="#34444f"/>';
+ h+=dogSvg(X0+20,164,1,false,st)+dogSvg(Math.min(690,xr(D)+30),164,.85,true,'g');
+ $('#wkG').innerHTML=h;
+ const pct=Math.max(0,Math.min(100,(1-(D-ov*.6)/(th*1.6-ov*.6))*100));$('#wkBar').style.left=pct+'%';
+ const S={g:['Calm. Can learn.','Sniffing, loose body, takes treats. This is where we work: one look at the other dog, then a reward.'],a:['Alert. Stopped eating.','Stiff, ears forward, staring. Treats get ignored. Back up a few steps and try again.'],r:['Over threshold.','Lunging and barking. Nothing gets learned here, it only gets practised. We never train this close.']};
+ const el=$('#wkState');el.className='wk-state '+st;el.textContent=S[st][0];$('#wkBody').textContent=S[st][1];
+ $('#wkTip').innerHTML='<b>Trainer’s note:</b> '+(W===1?'For this '+DOG[dog].n+', start rewarding at '+Math.round(th+5)+' ft. ':'By week '+W+' the calm zone usually starts around '+Math.round(th)+' ft, down from '+DOG[dog].t[0]+' ft. ')+'Most families see progress by week 3.'}
+$('#wkDog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dog=b.dataset.d;$('#wkDog').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+['#wkD','#wkW'].forEach(id=>$(id).addEventListener('input',draw));draw();
+
 })();
 </script>
 </body>
