@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Second Wind Recovery</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/svg+xml" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23130c0a'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23e2483d' opacity='.25'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23e2483d'/%3E%3Cpath d='M32 20a12 12 0 0 1 0 24z' fill='%239ed6e8'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="description" content="Second Wind is a recovery studio in Old Town Scottsdale: a mild soft-shell hyperbaric chamber, a red-light room, private infrared saunas, a cold plunge and compression boots. Build a session by goal, compare memberships, and book a $59 first-visit sampler. Wellness services, not medical treatment.">
+<meta name="theme-color" content="#130c0a">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Second Wind Recovery Studio · Old Town Scottsdale">
+<meta property="og:description" content="Heat, cold, red light, a mild hyperbaric chamber and compression boots. Pick a goal, see the session stack and what it feels like, then book the $59 first-visit sampler.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A silhouette stretching against a glowing crimson curtain, beside the words Second Wind, Recovery Studio, Scottsdale.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Second Wind Recovery Studio · Scottsdale">
+<meta name="twitter:description" content="Build a session by goal, compare memberships and book a $59 first visit at a calm recovery studio in Old Town Scottsdale.">
+<meta name="twitter:image" content="assets/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" imagesrcset="assets/hero-poster-m.webp 480w, assets/hero-poster.webp 720w" imagesizes="(max-width: 1020px) 100vw, 36vw" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Albert+Sans:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","HealthAndBeautyBusiness"],"name":"Second Wind Recovery Studio","description":"Wellness and recovery studio in Old Town Scottsdale with a mild soft-shell hyperbaric chamber, red-light room, infrared saunas, cold plunge and compression boots. Wellness services, not medical treatment. Demo concept site for a fictional business.","address":{"@type":"PostalAddress","streetAddress":"7121 E Main St, Suite 140","addressLocality":"Scottsdale","addressRegion":"AZ","postalCode":"85251","addressCountry":"US"},"telephone":"+1-480-555-0137","areaServed":["Old Town Scottsdale","Paradise Valley","Arcadia","McCormick Ranch","Biltmore","Tempe","Phoenix"],"priceRange":"$30–$95 per session","currenciesAccepted":"USD","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"06:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"07:00","closes":"19:00"}]}</script>
+<style>
+/* metric-matched fallbacks so the web fonts swap in without moving the layout */
+@font-face{font-family:"GL fb";src:local("Georgia"),local("Times New Roman"),local("Liberation Serif"),local("Tinos");size-adjust:104%;ascent-override:92%;descent-override:24%;line-gap-override:0%}
+@font-face{font-family:"AS fb";src:local("Arial"),local("Helvetica"),local("Liberation Sans"),local("Arimo");size-adjust:101%;ascent-override:96%;descent-override:26%;line-gap-override:0%}
+/* Concept: the studio at night. A warm black ground, desert-sand ink, red-light crimson as the one accent,
+   and ice blue reserved for anything cold. Gloock, a high-contrast display serif, set very large; Albert Sans for every number.
+   The recurring shape is the light panel: a tall rounded slab with a dot matrix of LEDs. */
+:root{color-scheme:dark;
+--bg:#130c0a;--bg2:#1a110e;--bg3:#241814;--card:#1f1512;
+--sand:#ecdcc0;--sand2:#cdb998;--mut:#a69279;
+--red:#e2483d;--red-d:#b92c24;--red-l:#ff8b79;--ember:#f08a4b;--ice:#9ed6e8;--ice-d:#5fb3cf;
+--paper:#ebdec7;--paper2:#e1d2b8;--ink:#1d1310;--ink2:#4a3a30;--pmut:#6b5747;--red-t:#a3261c;--ice-t:#1f5a70;
+--ok:#8fd1a2;--warn:#f2c36f;--bad:#ff8b79;--ok-t:#2c6a40;--bad-t:#a3261c;
+--sand-rgb:236,220,192;--red-rgb:226,72,61;--ice-rgb:158,214,232;--bg-rgb:19,12,10;--ink-rgb:29,19,16;
+--line:rgba(var(--sand-rgb),.13);--line2:rgba(var(--sand-rgb),.26);--pline:rgba(var(--ink-rgb),.14);--pline2:rgba(var(--ink-rgb),.28);
+--d:"Gloock","GL fb",Georgia,serif;--b:"Albert Sans","AS fb",system-ui,-apple-system,"Segoe UI",sans-serif;
+--pad:clamp(88px,11vw,170px);--ease:cubic-bezier(.22,1,.36,1);--soft:cubic-bezier(.45,0,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+p,li,dd,figcaption,.lead,summary,blockquote{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+.num,.price,.cal,.review dd,.mbar b,.cnt b,.trust b,.rmeta,.tot,.calc output,.bars,.tier .pr,.stk .mins,.sumx,.read b{font-variant-numeric:tabular-nums lining-nums}
+html{scroll-behavior:smooth;background:var(--bg)}
+@media(pointer:fine){html{scrollbar-width:thin;scrollbar-color:rgba(var(--red-rgb),.5) var(--bg)}}
+body{background:var(--bg);color:var(--sand);font:400 17px/1.62 var(--b);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .36 0 0 0 1.2 -.3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:var(--red);color:#fff}
+a{color:inherit}img,canvas,video,svg{display:block}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red-l);outline-offset:3px;border-radius:4px}
+.lt :focus-visible{outline-color:var(--red-t)}
+h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:none}
+.skip{position:fixed;left:max(16px,env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:100;background:var(--sand);color:var(--ink);padding:14px 20px;border-radius:999px;font:700 12px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transform:translateY(-180%);transition:transform .5s var(--ease)}
+.skip:focus{transform:none}
+.wrap{max-width:1440px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media(min-width:700px){.wrap{padding-left:max(44px,env(safe-area-inset-left,0px));padding-right:max(44px,env(safe-area-inset-right,0px))}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ---------- type ---------- */
+.eyebrow{font:700 11.5px/1.35 var(--b);letter-spacing:.24em;text-transform:uppercase;color:var(--red-l);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:26px;height:1px;flex:none;background:currentColor}
+.lt .eyebrow{color:var(--red-t)}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:.98;letter-spacing:-.02em}
+h1 em,h2 em,h3 em{font-style:normal;color:var(--red);text-shadow:0 0 .55em rgba(var(--red-rgb),.38)}
+.lt h1 em,.lt h2 em,.lt h3 em{color:var(--red-t);text-shadow:none}
+em.ice{color:var(--ice)!important;text-shadow:0 0 .5em rgba(var(--ice-rgb),.3)!important}
+h2{font-size:clamp(2.7rem,5.8vw,5.6rem)}
+.lead{font-size:clamp(1.04rem,1.2vw,1.16rem);color:var(--sand2);max-width:34em}
+.lt .lead{color:var(--ink2)}
+.sample{display:inline-block;font:700 9.5px/1 var(--b);letter-spacing:.13em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line2);border-radius:99px;padding:4px 8px 3px;vertical-align:middle;white-space:nowrap}
+.lt .sample{color:var(--pmut);border-color:var(--pline2)}
+.cap{font-size:12.5px;color:var(--mut);letter-spacing:.01em}
+.lt .cap{color:var(--pmut)}
+/* ---------- buttons ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 26px;border:1px solid var(--line2);border-radius:999px;background:transparent;font:700 15px/1 var(--b);text-decoration:none;cursor:pointer;white-space:nowrap;translate:var(--mx,0px) var(--my,0px);transition:background .45s var(--soft),color .45s,border-color .45s,transform .6s var(--ease),box-shadow .6s var(--ease),translate .6s var(--ease)}
+.btn i{font-style:normal;transition:transform .6s var(--ease)}.btn:hover i{transform:translateX(4px)}
+.btn:hover{border-color:var(--sand);transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.97);transition-duration:.12s}
+.btn.hot{background:linear-gradient(180deg,#ec5a4d,#c8342a);border-color:#c8342a;color:#fff;box-shadow:inset 0 1px 0 rgba(255,220,210,.35),0 14px 40px -14px rgba(var(--red-rgb),.9),0 0 0 0 rgba(var(--red-rgb),0)}
+.btn.hot:hover{background:linear-gradient(180deg,#f2665a,#d23b30);box-shadow:inset 0 1px 0 rgba(255,220,210,.4),0 20px 50px -14px rgba(var(--red-rgb),1),0 0 30px -6px rgba(var(--red-rgb),.6)}
+.lt .btn{border-color:var(--pline2)}.lt .btn:hover{border-color:var(--ink)}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--paper)}.btn.ink:hover{background:#33231d}
+.btn.sm{min-height:44px;padding:0 18px;font-size:14px}
+.btn:disabled{opacity:.42;cursor:default;transform:none}
+.tbtn{background:none;border:0;padding:10px 2px;min-height:44px;font:700 14px/1 var(--b);color:inherit;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:5px;cursor:pointer;transition:text-decoration-color .3s}.tbtn:hover{text-decoration-color:var(--red)}
+/* reveals start visible: only elements below the fold get hidden, by script */
+.rv{transition:opacity 1.1s var(--ease),transform 1.3s var(--ease);transition-delay:var(--dl,0s)}.rv.pre{opacity:0;transform:translateY(24px)}
+.line-r{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}.line-r>span{display:block;transition:transform 1.3s var(--ease);transition-delay:var(--dl,0s)}
+.pre .line-r>span,.line-r.pre>span{transform:translateY(110%)}
+/* ---------- nav ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(var(--bg-rgb),.84);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid var(--line);transition:background .5s,color .5s,border-color .5s,transform .6s var(--ease)}
+.nav.top{background:rgba(var(--bg-rgb),0);border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav.lit{background:rgba(235,222,199,.9);color:var(--ink);border-color:var(--pline)}
+@media(max-width:1020px){.nav.hid:not(:focus-within){transform:translateY(calc(-100% - 2px))}}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:18px}
+.nav .rp{position:absolute;left:0;bottom:-1px;width:100%;height:1px;background:linear-gradient(90deg,var(--ice),var(--red));transform-origin:0 50%;transform:scaleX(var(--sp,0));pointer-events:none}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font:400 23px/1 var(--d);letter-spacing:-.01em;white-space:nowrap}
+.logo em{font-style:normal;color:var(--red)}.nav.lit .logo em{color:var(--red-t)}
+.logo svg{width:28px;height:28px;flex:none;overflow:visible}
+.logo .half{transform-origin:14px 14px;transition:transform 1.2s var(--ease)}.logo:hover .half{transform:rotate(180deg)}
+.nav ul{display:flex;gap:26px;list-style:none;font:600 14px/1 var(--b)}
+.nav ul a{position:relative;display:inline-block;padding:9px 0;text-decoration:none;opacity:.8;transition:opacity .3s;white-space:nowrap}.nav ul a:hover,.nav ul a[aria-current]{opacity:1}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
+.nav ul a:hover::after,.nav ul a[aria-current]::after{transform:scaleX(1)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:14px}
+.nr{display:flex;align-items:center;gap:10px;position:relative}
+.ph{font:600 14px/1 var(--b);text-decoration:none;white-space:nowrap;opacity:.85;padding:10px 4px}.ph:hover{opacity:1}
+.snd{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;background:transparent;color:inherit;font:700 11.5px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:border-color .4s}
+.snd:hover{border-color:currentColor}.snd:active{transform:scale(.95)}.nav.lit .snd{border-color:var(--pline2)}
+.snd-wait .snd{animation:sw 2.6s var(--soft) infinite}@keyframes sw{0%{box-shadow:0 0 0 0 rgba(var(--red-rgb),.55)}70%,100%{box-shadow:0 0 0 11px rgba(var(--red-rgb),0)}}
+.snd .eq{display:flex;align-items:flex-end;gap:2px;width:15px;height:13px;transform:scaleY(calc(.8 + var(--lv,0)*.4));transform-origin:50% 100%}
+.snd .eq i{flex:1;height:100%;background:currentColor;border-radius:1px;transform-origin:50% 100%;transform:scaleY(.18);transition:transform .6s}
+.snd[aria-pressed=true]{border-color:rgba(var(--red-rgb),.6)}.snd[aria-pressed=true] .eq i{background:var(--red);animation:eq 1.6s ease-in-out infinite alternate}
+.snd .eq i:nth-child(2){animation-duration:1.1s!important;animation-delay:-.4s!important}.snd .eq i:nth-child(3){animation-duration:1.9s!important;animation-delay:-.9s!important}.snd .eq i:nth-child(4){animation-duration:1.35s!important;animation-delay:-.6s!important}
+@keyframes eq{0%{transform:scaleY(.22)}100%{transform:scaleY(.95)}}
+.sndhint{position:absolute;right:0;top:calc(100% + 14px);margin:0;padding:9px 14px 9px 12px;border-radius:8px;background:var(--sand);color:var(--ink);font:600 12.5px/1 var(--b);white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(-6px);transition:opacity .6s var(--soft),transform .8s var(--ease);display:flex;align-items:center;gap:8px;box-shadow:0 12px 30px -14px rgba(0,0,0,.6)}
+.sndhint::before{content:"";position:absolute;right:170px;top:-5px;width:10px;height:10px;background:inherit;transform:rotate(45deg);border-radius:2px 0 0 0}
+.sndhint::after{content:"";order:-1;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.snd-wait.hint-on .sndhint{opacity:1;transform:none}
+.hsnd{display:none}
+@media(max-width:1240px){.nav ul{gap:18px;font-size:13.5px}.snd{width:44px;padding:0;justify-content:center}.snd .sl{display:none}.ph{display:none}.sndhint::before{right:140px}}
+@media(max-width:1020px){.nav ul{display:none}.nav .wrap{height:62px}.logo{font-size:21px}.nav .btn{padding:0 14px;font-size:13.5px}.sndhint{display:none}
+ .hsnd{display:flex;align-items:center;gap:10px;margin:0;font:700 11px/1.3 var(--b);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+ .hsnd::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);flex:none;transition:background .5s}
+ .snd-wait .hsnd::before{animation:bdot 2.6s var(--soft) infinite}.hsnd.off::before{background:var(--line2)}}
+@keyframes bdot{0%,100%{transform:scale(.7)}40%{transform:scale(1.3)}}
+@media(max-width:400px){.nav .nx{display:none}.logo{font-size:19px}.logo svg{width:24px}.nav .wrap{gap:8px}}
+/* ---------- hero ---------- */
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -30% auto 30%;height:140%;background:radial-gradient(40% 42% at 66% 42%,rgba(var(--red-rgb),.28),transparent 70%);z-index:-1;pointer-events:none;opacity:calc(.7 + var(--lv,0)*.3)}
+.hero .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;min-height:min(calc(100vh - 75px),900px);padding-block:18px 60px}
+.hero .txt{grid-column:1/8;grid-row:1;position:relative;z-index:3}
+.hero h1{font-size:clamp(3.2rem,7vw,7rem);margin:24px 0 28px;line-height:.92;letter-spacing:-.03em}
+.hero .lead{max-width:31em}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;align-items:center}
+.trust{display:flex;gap:clamp(20px,2.6vw,42px);margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut);flex-wrap:wrap}
+.trust b{display:block;font:400 32px/1 var(--d);letter-spacing:-.01em;color:var(--sand);margin-bottom:6px}
+.trust .sample{margin-left:6px}
+.hstage{grid-column:8/13;grid-row:1;position:relative;z-index:1;margin:22px 0 0 clamp(0px,1vw,20px)}
+/* the panel: a red-light slab with a dot matrix of LEDs over real footage */
+.panel{position:relative;border-radius:22px;padding:9px;background:linear-gradient(160deg,#3a2621,#1b120f 55%,#100a08);box-shadow:inset 0 1px 0 rgba(255,220,200,.12),0 0 0 1px rgba(var(--sand-rgb),.08),0 60px 120px -40px rgba(var(--red-rgb),calc(.45 + var(--lv,0)*.25)),0 0 140px -30px rgba(var(--red-rgb),.5)}
+.panel .screen{position:relative;border-radius:15px;overflow:hidden;aspect-ratio:3/4;background:#4a0f0c;transform:translateZ(0)}
+.panel .screen img,.panel .screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--hz,1.04));transform-origin:50% 60%}
+.panel .screen video{opacity:0;transition:opacity 1.2s var(--soft)}.panel .screen video.on{opacity:1}
+.panel .leds{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,170,150,.34) 0 1.1px,transparent 1.7px) 0 0/14px 14px;mix-blend-mode:screen;opacity:.6;-webkit-mask:linear-gradient(180deg,#000,rgba(0,0,0,.35) 70%,rgba(0,0,0,.6));mask:linear-gradient(180deg,#000,rgba(0,0,0,.35) 70%,rgba(0,0,0,.6))}
+.panel .screen::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,12,10,0) 52%,rgba(19,12,10,.78)),radial-gradient(90% 60% at 50% 0%,rgba(255,120,100,.14),transparent 70%);pointer-events:none}
+.panel .lbl{position:absolute;left:22px;top:20px;z-index:2;font:700 10.5px/1 var(--b);letter-spacing:.2em;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:8px}
+.panel .lbl::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff5a4a;box-shadow:0 0 10px 2px rgba(255,90,74,.8);animation:led 3.2s ease-in-out infinite}
+@keyframes led{50%{opacity:.45}}
+.read{position:absolute;left:22px;right:22px;bottom:18px;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;color:#fff;font-size:11.5px;letter-spacing:.04em}
+.read span{display:block;color:rgba(255,235,225,.78)}.read b{display:block;font:400 26px/1.05 var(--d);letter-spacing:-.01em;margin-top:4px}.read .c b{color:var(--ice)}
+.panel .plq{position:absolute;right:-8px;top:42%;transform:translateX(100%);font-size:11.5px;color:var(--mut);max-width:11em;line-height:1.4;padding-left:16px;border-left:1px solid var(--line2)}
+.hcap{margin-top:14px;font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.anno{position:absolute;z-index:3;font:700 10.5px/1.3 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--sand2);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.anno::before{content:"";width:56px;height:1px;background:linear-gradient(90deg,rgba(var(--sand-rgb),.5),rgba(var(--sand-rgb),0))}
+.anno.a1{left:-58px;top:18%;flex-direction:row-reverse}.anno.a1::before{background:linear-gradient(270deg,rgba(var(--sand-rgb),.5),rgba(var(--sand-rgb),0))}
+.anno.a1{transform:translateX(-100%);left:auto;right:calc(100% - 2px)}
+.anno.a2{right:-2px;top:58%;transform:translateX(100%)}
+@media(max-width:1300px){.anno{display:none}}
+@media(max-width:1020px){
+ .hero .wrap{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-block:8px 56px}
+ .hero .txt{display:contents}.hero .eyebrow{order:1;margin-top:10px}.hero h1{order:2;margin:16px 0 18px;font-size:clamp(2.7rem,11.5vw,4.4rem)}
+ .hsnd{order:3;margin-bottom:16px}
+ .hstage{order:4;margin:0}.hero .lead{order:5;margin-top:26px}.hero .row{order:6}.trust{order:7}
+ .panel .screen{aspect-ratio:4/3.3}.panel{border-radius:18px;padding:7px}.panel .screen{border-radius:12px}
+ .read b{font-size:22px}}
+@media(max-width:420px){.read{grid-template-columns:repeat(3,auto);justify-content:space-between}.read b{font-size:20px}.hero .row .btn{flex:1 1 auto}}
+/* ---------- rooms ---------- */
+.rooms{padding:var(--pad) 0 calc(var(--pad)*.8);position:relative;overflow-x:clip}
+.rhead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;margin-bottom:clamp(40px,5vw,70px)}
+.rhead>div{grid-column:1/7}.rhead .lead{grid-column:8/13}
+.rhead h2{margin-top:20px}
+.rlist{list-style:none;border-top:1px solid var(--line2)}
+.room{display:grid;grid-template-columns:70px minmax(0,3.2fr) minmax(0,5fr) minmax(0,2fr);gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line2);position:relative;transition:background .6s var(--soft)}
+.room::before{content:"";position:absolute;inset:0 -44px;background:linear-gradient(90deg,rgba(var(--c),0),rgba(var(--c),.09) 30%,rgba(var(--c),0));opacity:0;transition:opacity .6s var(--soft);pointer-events:none}
+.room:hover::before{opacity:1}
+.room svg{width:62px;height:62px;color:rgb(var(--c))}
+.room h3{font-size:clamp(1.7rem,2.4vw,2.3rem)}.room h3 small{display:block;font:700 10.5px/1.3 var(--b);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.room p{font-size:15.5px;color:var(--sand2)}
+.rmeta{text-align:right;font-size:13px;color:var(--mut)}.rmeta b{display:block;font:400 34px/1 var(--d);color:var(--sand);letter-spacing:-.01em}
+.rmeta .alt{display:block;margin-top:6px;color:var(--sand2)}
+.rnote{margin-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+@media(max-width:1020px){.rhead>div,.rhead .lead{grid-column:1/-1}.room{grid-template-columns:54px 1fr;gap:6px 18px;align-items:start}.room svg{width:48px;height:48px;grid-row:1/3}.room p{grid-column:2}.rmeta{grid-column:2;text-align:left;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:6px}.rmeta b{font-size:28px;display:inline}.rmeta .alt{margin:0}}
+/* ---------- signature: build a session ---------- */
+.stk{padding:var(--pad) 0;background:linear-gradient(180deg,var(--bg),var(--bg2) 20%,var(--bg2) 80%,var(--bg));position:relative}
+.shead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+.shead>div{grid-column:1/8}.shead .lead{grid-column:8/13}
+.shead h2{margin-top:20px}
+.sgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:clamp(40px,5vw,64px);align-items:start}
+.smain{grid-column:1/9;min-width:0}.sside{grid-column:9/13;position:sticky;top:96px}
+.ctl{display:grid;gap:22px}
+.ctl .lab,.ctl legend{display:block;font:700 11px/1.3 var(--b);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+fieldset{border:0;min-width:0}
+.goals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.goal{position:relative;cursor:pointer}.goal input{position:absolute;opacity:0;pointer-events:none}
+.goal span{display:flex;flex-direction:column;justify-content:space-between;gap:16px;height:100%;min-height:116px;padding:16px 16px 14px;border:1px solid var(--line2);border-radius:14px;background:rgba(var(--sand-rgb),.02);transition:border-color .35s,background .35s,box-shadow .5s,transform .5s var(--ease)}
+.goal b{font:400 21px/1.08 var(--d);letter-spacing:-.005em;color:var(--sand)}.goal small{font-size:12.5px;color:var(--mut);line-height:1.35}
+.goal i{position:absolute;right:14px;top:14px;width:8px;height:8px;border-radius:50%;border:1px solid var(--line2);transition:background .3s,border-color .3s,box-shadow .3s}
+.goal:hover span{border-color:var(--sand2);transform:translateY(-2px)}
+.goal input:checked+span{border-color:rgba(var(--red-rgb),.8);background:radial-gradient(120% 90% at 100% 0%,rgba(var(--red-rgb),.2),rgba(var(--red-rgb),.03) 60%);box-shadow:0 18px 40px -26px rgba(var(--red-rgb),.9)}
+.goal input:checked+span i{background:var(--red);border-color:var(--red);box-shadow:0 0 10px 2px rgba(var(--red-rgb),.7)}
+.goal input:focus-visible+span{outline:2px solid var(--red-l);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--sand2);transition:background .3s,color .3s}
+.seg label:hover span{color:var(--sand)}.seg input:checked+span{background:var(--sand);color:var(--ink)}
+.seg input:focus-visible+span{outline:2px solid var(--red-l);outline-offset:2px}
+.lt .seg{border-color:var(--pline2)}.lt .seg span{color:var(--ink2)}.lt .seg input:checked+span{background:var(--ink);color:var(--paper)}
+.row2{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end}
+/* the thermal band */
+.band{margin-top:34px;padding:26px 24px 22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(var(--sand-rgb),.03),rgba(var(--sand-rgb),0));position:relative}
+.band .bt{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.band .bt h3{font-size:clamp(1.8rem,2.6vw,2.4rem)}.band .bt p{font-size:13px;color:var(--mut)}
+#therm{width:100%;height:auto;overflow:visible}
+#therm text{font-family:var(--b)}
+.stack{list-style:none;margin-top:22px;display:grid;gap:10px;counter-reset:st}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:6px 18px;padding:18px 18px 18px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);position:relative;transition:opacity .5s,border-color .4s,transform .6s var(--ease)}
+.step::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--sc)}
+.step .no{font:400 34px/1 var(--d);color:var(--sc);text-align:center;padding-top:4px}
+.step h4{font:400 24px/1.1 var(--d);letter-spacing:-.005em}.step h4 .mins{font:700 12px/1 var(--b);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-left:10px;vertical-align:3px}
+.step .feel{font-size:15px;color:var(--sand2);margin-top:6px;max-width:44em}
+.step .skip{grid-column:2/4;font-size:13.5px;color:var(--mut);margin-top:6px;padding-top:10px;border-top:1px dashed var(--line2)}
+.step .skip b{color:var(--sand);font-weight:700}
+.step .x{align-self:start;display:flex;gap:6px}
+.step .x button{min-width:44px;min-height:44px;border:1px solid var(--line2);border-radius:999px;background:transparent;cursor:pointer;font-size:13px;font-weight:700;padding:0 12px;transition:border-color .3s,background .3s}.step .x button:hover{border-color:var(--sand)}
+.step.flag{border-color:rgba(242,195,111,.55)}.step.flag .skip{color:var(--warn)}.step.flag .skip b{color:var(--warn)}
+.step.off{opacity:.5}.step.off h4{text-decoration:line-through;text-decoration-color:rgba(var(--sand-rgb),.45)}
+.step .flg{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font:700 10px/1 var(--b);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--warn);padding:5px 8px 4px;border-radius:99px;vertical-align:4px}
+.scr{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:0 18px}
+.scr summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;font-weight:700;font-size:15px}
+.scr summary::-webkit-details-marker{display:none}
+.scr summary::after{content:"+";font:400 22px/1 var(--b);color:var(--mut);transition:transform .4s var(--ease)}.scr[open] summary::after{transform:rotate(45deg)}
+.scr .ck{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;padding:4px 0 18px}
+.ck label{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--sand2);cursor:pointer;min-height:44px;padding:8px 0}
+.ck input{width:20px;height:20px;accent-color:var(--red);flex:none;margin-top:2px}
+.scr .cap{padding-bottom:16px}
+/* summary */
+.sum{border-radius:20px;padding:28px 26px 24px;background:radial-gradient(120% 60% at 100% 0%,rgba(var(--red-rgb),.22),transparent 60%),var(--bg3);border:1px solid rgba(var(--red-rgb),.25);box-shadow:0 40px 80px -50px rgba(var(--red-rgb),.6)}
+.sum .sh{display:flex;justify-content:space-between;gap:10px;align-items:center;font:700 11px/1.3 var(--b);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.sum .sg{font:400 30px/1.05 var(--d);margin-top:16px;letter-spacing:-.01em}
+.sum .tot{font:400 64px/1 var(--d);letter-spacing:-.02em;margin-top:18px;display:flex;align-items:baseline;gap:10px}.sum .tot small{font:600 13px/1.3 var(--b);color:var(--mut);letter-spacing:0}
+.sum dl{display:grid;grid-template-columns:1fr auto;gap:0;margin-top:18px;border-top:1px solid var(--line);font-size:14px}
+.sum dt,.sum dd{padding:9px 0;border-bottom:1px solid var(--line)}.sum dt{color:var(--sand2)}.sum dd{text-align:right;font-weight:600}
+.sum .intro{margin-top:16px;padding:14px 16px;border-radius:12px;background:rgba(var(--red-rgb),.13);font-size:14px;color:var(--sand)}
+.sum .intro b{color:#fff}
+.sum .btn{width:100%;margin-top:18px}
+.sum .fine{font-size:12px;color:var(--mut);margin-top:14px}
+@media(max-width:1180px){.goals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1020px){.shead>div,.shead .lead{grid-column:1/-1}.smain,.sside{grid-column:1/-1}.sside{position:static}.scr .ck{grid-template-columns:1fr}}
+@media(max-width:620px){.goals{grid-template-columns:1fr 1fr}.goal span{min-height:96px;padding:14px}.goal b{font-size:19px}.band{padding:20px 14px 16px;margin-left:-4px;margin-right:-4px}.step{grid-template-columns:40px minmax(0,1fr);padding:16px 14px 16px 10px}.step .no{font-size:28px}.step .x{grid-column:2;grid-row:auto}.step .skip{grid-column:1/-1}}
+/* ---------- film ---------- */
+.film{position:relative;height:300vh;background:var(--bg)}
+.film .fs{position:sticky;top:0;height:100vh;overflow:hidden;background:#04121a}
+.film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .knock{position:absolute;inset:0;background:var(--bg);mix-blend-mode:multiply;display:grid;place-items:center}
+.film .knock span{font:400 min(30vw,62vh)/.8 var(--d);letter-spacing:-.04em;color:#fff;white-space:nowrap;transform-origin:50% 52%;will-change:transform;padding:.12em .06em .04em}
+.film .fin{position:absolute;left:0;right:0;top:calc(84px + 5vh);display:flex;justify-content:center;z-index:2;pointer-events:none;font:700 11px var(--b);letter-spacing:.3em;text-transform:uppercase;color:var(--ice);text-align:center;padding:0 16px}
+.film .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,14,20,0) 30%,rgba(4,14,20,.9)),linear-gradient(90deg,rgba(4,14,20,.65),rgba(4,14,20,0) 62%);opacity:0}
+.film .fcap{position:absolute;left:0;right:0;bottom:9vh;opacity:0;transform:translateY(30px);transition:opacity 1.1s,transform 1.4s var(--ease)}
+.film .fcap.on{opacity:1;transform:none}
+.film .fcap h2{font-size:clamp(2.7rem,5.8vw,5.6rem);max-width:10em;color:#f4f9fb}
+.film .fcap h2 em{color:var(--ice);text-shadow:0 0 .5em rgba(var(--ice-rgb),.35)}
+.film .fcap p{max-width:34em;margin-top:18px;font-size:18px;color:rgba(240,248,250,.92)}
+.film .fcap small{display:block;margin-top:14px;font-size:12px;color:rgba(240,248,250,.72)}
+.film .fcap h2,.film .fcap p{text-shadow:0 2px 24px rgba(2,10,16,.6)}
+.film .hint{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font:700 11px var(--b);letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:700px){.film .knock span{font-size:34vw}.film .fcap p{font-size:16px}}
+/* ---------- first visit: pinned horizontal gallery ---------- */
+.gal{position:relative;height:440vh;background:var(--bg)}
+.gal .ss{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:64px}
+.gal .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:0 max(44px,env(safe-area-inset-right,0px)) 0 max(44px,env(safe-area-inset-left,0px));max-width:1528px;width:100%;margin:0 auto 26px}
+.gal h2{font-size:clamp(2.6rem,4.8vw,4.8rem);margin-top:16px}
+.gal .head .cap{max-width:34em;margin-top:12px}
+.cnt{font:700 13px/1 var(--b);letter-spacing:.14em;color:var(--mut);white-space:nowrap}.cnt b{font:400 54px/1 var(--d);color:var(--sand);margin-right:6px}
+.track{display:flex;gap:clamp(20px,2.2vw,36px);padding:clamp(34px,5vh,56px) 44px 0;padding-left:max(44px,env(safe-area-inset-left,0px));width:max-content;will-change:transform;align-items:flex-start}
+.gcard{position:relative;flex:none;width:clamp(300px,27vw,420px)}
+.gcard.w{width:clamp(420px,40vw,620px)}
+.gcard .no{position:absolute;left:-.04em;top:-.62em;z-index:2;font:400 clamp(5rem,7.5vw,7.4rem)/1 var(--d);color:transparent;-webkit-text-stroke:1px rgba(var(--red-rgb),.85);pointer-events:none}
+.gcard .phf{position:relative;height:min(50vh,500px);border-radius:16px;overflow:hidden;background:var(--bg3)}
+.gcard .phf img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:opacity 1s var(--soft)}
+.gcard .phf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(19,12,10,.7));pointer-events:none}
+.gcard .phf .tg{position:absolute;left:16px;bottom:14px;z-index:2;font:700 10.5px/1 var(--b);letter-spacing:.18em;text-transform:uppercase;color:#fff}
+.gcard .phf .sample{position:absolute;right:12px;bottom:11px;z-index:2;background:rgba(19,12,10,.6);border-color:transparent;color:#eadbc8}
+.gcard h3{font-size:30px;margin:18px 0 6px}.gcard p{font-size:15px;color:var(--sand2);max-width:32em}
+.gcard .spec{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--red-l)}
+.gcard .spec.c{color:var(--ice)}
+.gcard.draw .phf{background:radial-gradient(80% 60% at 50% 30%,#2a1c18,#150e0c);display:grid;place-items:center}
+.gcard.draw .phf svg{width:82%;height:auto;max-height:86%}
+.gcard.cta .phf{background:radial-gradient(90% 70% at 30% 20%,rgba(var(--red-rgb),.55),rgba(var(--red-rgb),.08) 60%),#1a0f0d;display:flex;align-items:flex-end;padding:30px}
+.gcard.cta .phf::after{display:none}
+.gcard.cta h3{font-size:clamp(2.3rem,3vw,3.1rem);margin:0 0 20px;line-height:1}
+.gbar{height:1px;background:var(--line);margin:30px max(44px,env(safe-area-inset-right,0px)) 0 max(44px,env(safe-area-inset-left,0px));position:relative}.gbar i{position:absolute;left:0;top:-1px;bottom:-1px;width:0;background:linear-gradient(90deg,var(--ice),var(--red))}
+@media(max-width:1020px){.gal{height:auto;padding:var(--pad) 0}.gal .ss{position:static;height:auto;padding:0}.gal .head{padding:0 max(16px,env(safe-area-inset-left,0px));margin-bottom:22px;flex-direction:column;align-items:flex-start}.cnt{display:none}
+ .track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(16px,env(safe-area-inset-left,0px));padding:46px max(16px,env(safe-area-inset-left,0px)) 10px;scrollbar-width:none;transform:none!important}.track::-webkit-scrollbar{display:none}
+ .gcard,.gcard.w{width:min(82vw,400px);scroll-snap-align:start}.gcard .phf{height:min(100vw,440px)}.gcard .no{font-size:4.4rem}.gbar{display:none}.gcard .phf img{transform:none!important}}
+/* ---------- the red room: shader over a real photo ---------- */
+.light{position:relative;background:#0c0605;overflow:hidden;isolation:isolate}
+.light .bg{position:absolute;inset:0;z-index:-1}
+.light .bg img,.light .bg canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 40%}
+.light .bg canvas{opacity:0;transition:opacity 1.4s var(--soft)}.light .bg.live canvas{opacity:1}
+.light .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,6,5,.97) 0%,rgba(12,6,5,.6) 32%,rgba(12,6,5,0) 60%),linear-gradient(90deg,rgba(12,6,5,.7),rgba(12,6,5,0) 48%);pointer-events:none}
+.light .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;min-height:100vh;align-items:end;padding-block:var(--pad) clamp(60px,8vw,110px)}
+.light .lt-t{grid-column:1/7;max-width:600px}
+.light h2{font-size:clamp(3rem,6vw,6rem)}
+.light .lead{margin-top:22px;color:#e9d6c4}
+.light .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px;font-size:13px;color:var(--sand2)}.light .facts b{display:block;font:400 30px/1 var(--d);color:#fff;margin-bottom:4px}
+.light .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.light .lcap{margin-top:22px;font-size:12px;color:rgba(var(--sand-rgb),.66)}
+@media(max-width:1020px){.light .wrap{grid-template-columns:1fr;min-height:0;padding-block:clamp(300px,82vw,560px) 70px}.light .lt-t{grid-column:1/-1}.light .bg{bottom:auto;height:clamp(400px,112vw,680px)}
+ .light .bg::after{background:linear-gradient(180deg,rgba(12,6,5,.05) 30%,rgba(12,6,5,1) 98%)}}
+/* ---------- memberships (the light, sand interlude) ---------- */
+.lt{background:var(--paper);color:var(--ink);color-scheme:light}
+.mem{padding:var(--pad) 0;position:relative}
+.mhead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+.mhead>div{grid-column:1/8}.mhead .lead{grid-column:8/13}.mhead h2{margin-top:20px}
+.calc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:clamp(40px,5vw,64px);align-items:start}
+.cin{grid-column:1/6}.cout{grid-column:7/13}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.presets button{min-height:44px;padding:0 16px;border:1px solid var(--pline2);border-radius:999px;background:transparent;font-size:14px;font-weight:600;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.presets button:hover{border-color:var(--ink)}.presets button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--pline2)}
+.cr:last-of-type{border-bottom:1px solid var(--pline2)}
+.cr label{font:400 22px/1.1 var(--d);letter-spacing:-.005em}.cr label small{display:block;font:500 13px/1.3 var(--b);color:var(--pmut);margin-top:4px;letter-spacing:0}
+.stp{display:flex;align-items:center;gap:6px}
+.stp button{width:44px;height:44px;border-radius:50%;border:1px solid var(--pline2);background:transparent;font-size:20px;line-height:1;cursor:pointer;transition:background .3s,border-color .3s}.stp button:hover{border-color:var(--ink);background:rgba(var(--ink-rgb),.05)}
+.stp output{min-width:2.2ch;text-align:center;font:400 30px/1 var(--d)}
+.cr input[type=range]{grid-column:1/-1;width:100%;height:28px;accent-color:var(--red-t);cursor:pointer;background:transparent}
+.ctot{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:14px;color:var(--pmut)}.ctot b{color:var(--ink)}
+.bars{list-style:none;display:grid;gap:12px}
+.bar{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.42);border:1px solid var(--pline);transition:border-color .4s,box-shadow .5s,background .4s}
+.bar h4{font:400 24px/1.1 var(--d)}.bar h4 small{font:600 12.5px/1 var(--b);color:var(--pmut);margin-left:8px}
+.bar .pr{text-align:right;font:400 34px/1 var(--d);letter-spacing:-.01em}.bar .pr small{display:block;font:600 12.5px/1.3 var(--b);color:var(--pmut);margin-top:6px}
+.bar .meter{grid-column:1/-1;height:8px;border-radius:8px;background:rgba(var(--ink-rgb),.08);overflow:hidden;margin-top:8px}
+.bar .meter i{display:block;height:100%;width:var(--w,0%);border-radius:8px;background:rgba(var(--ink-rgb),.55);transition:width .9s var(--ease)}
+.bar .why{grid-column:1/-1;font-size:13.5px;color:var(--ink2)}
+.bar.best{background:#fff;border-color:var(--red-t);box-shadow:0 26px 50px -34px rgba(163,38,28,.65)}
+.bar.best .meter i{background:linear-gradient(90deg,#d6493c,var(--red-t))}
+.bar .bdg{display:none;position:absolute;right:18px;top:-11px;background:var(--red-t);color:#fff;font:700 10px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px 5px;border-radius:99px}
+.bar.best .bdg{display:block}
+.cout .cap{margin-top:14px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(56px,7vw,96px);align-items:stretch}
+.tier{padding:34px 30px 30px;border:1px solid var(--pline2);background:rgba(255,255,255,.3);display:flex;flex-direction:column}
+.tier:first-child{border-radius:18px 0 0 18px;border-right:0}.tier:last-child{border-radius:0 18px 18px 0;border-left:0}
+.tier.mid{background:var(--ink);color:var(--paper);border-color:var(--ink);border-radius:20px;transform:scaleY(1.04);box-shadow:0 40px 80px -40px rgba(29,19,16,.6);position:relative;z-index:1}
+.tier .tn{font:700 11px/1.3 var(--b);letter-spacing:.18em;text-transform:uppercase;color:var(--pmut);display:flex;justify-content:space-between;gap:10px}
+.tier.mid .tn{color:#e9b7a9}
+.tier h3{font-size:36px;margin-top:14px}
+.tier .pr{font:400 52px/1 var(--d);margin-top:18px;letter-spacing:-.02em}.tier .pr small{font:600 14px/1 var(--b);color:var(--pmut);letter-spacing:0;margin-left:4px}.tier.mid .pr small{color:#cbb7a5}
+.tier ul{list-style:none;margin:20px 0 24px;font-size:14.5px;color:var(--ink2);flex:1}.tier.mid ul{color:#dccbb4}
+.tier li{padding:9px 0;border-top:1px solid var(--pline)}.tier.mid li{border-color:rgba(235,222,199,.16)}
+.tier .btn{width:100%}.tier.mid .btn.hot{box-shadow:none}
+.mterms{margin-top:28px;font-size:13px;color:var(--pmut);max-width:70em}
+@media(max-width:1020px){.mhead>div,.mhead .lead,.cin,.cout{grid-column:1/-1}.tiers{grid-template-columns:1fr;gap:16px}.tier,.tier:first-child,.tier:last-child{border-radius:18px;border:1px solid var(--pline2)}.tier.mid{transform:none;order:-1}}
+/* ---------- plain talk ---------- */
+.plain{padding:var(--pad) 0;position:relative;border-top:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.pgrid .pl{grid-column:1/5;position:sticky;top:110px}.pgrid ol{grid-column:6/13}
+.pl figure{margin-top:34px;border-radius:18px;overflow:hidden;position:relative;max-width:360px}
+.pl figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.pl figcaption{position:absolute;left:12px;bottom:10px;font-size:11px;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.pgrid ol{list-style:none;counter-reset:pt}
+.pgrid ol li{counter-increment:pt;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;padding:26px 0;border-top:1px solid var(--line2)}
+.pgrid ol li:last-child{border-bottom:1px solid var(--line2)}
+.pgrid ol li::before{content:counter(pt,decimal-leading-zero);font:400 26px/1 var(--d);color:var(--red);grid-row:1/3;padding-top:4px}
+.pgrid h3{font-size:clamp(1.6rem,2.3vw,2.1rem)}
+.pgrid ol p{font-size:16px;color:var(--sand2);max-width:40em;margin-top:8px}
+.pgrid ol p b{color:var(--sand)}
+@media(max-width:1020px){.pgrid .pl,.pgrid ol{grid-column:1/-1;position:static}.pl figure{display:none}.pgrid ol li{grid-template-columns:44px minmax(0,1fr)}}
+/* ---------- reviews ---------- */
+.rvw{padding:calc(var(--pad)*.8) 0;background:var(--bg2);border-top:1px solid var(--line)}
+.rg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.rg .q{grid-column:1/8}.rg .side{grid-column:9/13}
+.rg blockquote{font:400 clamp(2rem,3.2vw,3.2rem)/1.06 var(--d);letter-spacing:-.015em;margin:24px 0 22px}
+.rg blockquote em{color:var(--red)}
+.rg cite{font-style:normal;font-size:14px;color:var(--mut)}
+.score{font-size:14px;color:var(--mut);padding-bottom:18px;border-bottom:1px solid var(--line2)}.score b{display:block;font:400 72px/1 var(--d);color:var(--sand);letter-spacing:-.02em}
+.side>div{padding:18px 0;border-bottom:1px solid var(--line2)}.side p{font-size:15.5px;color:var(--sand2)}.side cite{display:block;margin-top:8px}
+@media(max-width:1020px){.rg .q,.rg .side{grid-column:1/-1}}
+/* ---------- booking ---------- */
+.book{padding:var(--pad) 0;position:relative;border-top:1px solid var(--line)}
+.book::before{content:"";position:absolute;inset:0 0 auto 50%;height:70%;background:radial-gradient(50% 50% at 60% 30%,rgba(var(--red-rgb),.12),transparent 70%);pointer-events:none}
+.bk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start;position:relative}
+.bk .l{grid-column:1/5}.flow{grid-column:6/13}
+.book h2{margin:20px 0 22px;font-size:clamp(2.7rem,5vw,4.8rem)}
+.assure{list-style:none;margin-top:30px;border-top:1px solid var(--line2)}.assure li{padding:14px 0;border-bottom:1px solid var(--line2);font-size:14.5px;color:var(--sand2)}.assure b{display:block;font-weight:700;color:var(--sand);font-size:15.5px}
+.bk .l figure{margin-top:30px;border-radius:200px 200px 18px 18px;overflow:hidden;position:relative;max-width:360px}
+.bk .l figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.bk .l figcaption{position:absolute;left:12px;bottom:10px;font-size:11px;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.flow{background:var(--paper);color:var(--ink);border-radius:22px;padding:clamp(22px,3vw,44px);box-shadow:0 40px 90px -50px rgba(var(--red-rgb),.6),0 0 0 1px rgba(var(--sand-rgb),.2);position:relative}
+.prog{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:28px}
+.prog li{font:700 10.5px/1.2 var(--b);letter-spacing:.1em;text-transform:uppercase;color:var(--pmut);padding-top:12px;border-top:3px solid rgba(var(--ink-rgb),.12);transition:border-color .5s,color .5s}
+.prog li.on{border-color:var(--ink);color:var(--ink)}.prog li[aria-current]{border-color:var(--red-t);color:var(--red-t)}
+@media(max-width:560px){.prog li{font-size:0;padding-top:0}.prog li[aria-current]{font-size:10.5px;padding-top:10px;white-space:nowrap}}
+#step h3{font-size:clamp(2rem,2.8vw,2.6rem);margin-bottom:20px}
+.field{margin-top:18px}.field>label,.field .sub{display:block;font:700 13px/1.3 var(--b);margin-bottom:8px;color:var(--ink)}
+.field input,.field select,.field textarea{width:100%;min-height:52px;padding:12px 16px;border:1px solid var(--pline2);border-radius:10px;background:#f7efe1;color:var(--ink);font-size:16px;transition:border-color .3s,box-shadow .3s}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red-t);box-shadow:0 0 0 3px rgba(163,38,28,.16)}
+.field [aria-invalid=true]{border-color:var(--bad-t);box-shadow:0 0 0 3px rgba(163,38,28,.12)}
+.err{display:block;min-height:1.2em;margin-top:6px;font-size:13.5px;color:var(--bad-t)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:560px){.cols2{grid-template-columns:1fr}}
+.hintp{font-size:13.5px;color:var(--pmut);margin-top:10px}
+.ocards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:700px){.ocards{grid-template-columns:1fr}}
+.ocard{position:relative;cursor:pointer}.ocard input{position:absolute;opacity:0;pointer-events:none}
+.ocard>span{display:block;height:100%;padding:14px 16px;border:1px solid var(--pline2);border-radius:12px;background:#f7efe1;transition:border-color .3s,background .3s,box-shadow .3s}
+.ocard b{display:block;font:400 22px/1.1 var(--d)}.ocard em{font-style:normal;font-weight:700;font-size:14px;color:var(--red-t)}.ocard small{display:block;font-size:13px;color:var(--pmut);margin-top:4px;line-height:1.4}
+.ocard:hover>span{border-color:var(--ink)}.ocard input:checked+span{border-color:var(--red-t);background:#fff;box-shadow:inset 0 0 0 1.5px var(--red-t)}
+.ocard input:focus-visible+span{outline:2px solid var(--red-t);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{position:relative;cursor:pointer}.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--pline2);border-radius:999px;background:#f7efe1;font-size:14.5px;font-weight:600;transition:background .3s,color .3s,border-color .3s}
+.chip:hover span{border-color:var(--ink)}.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper)}.chip input:focus-visible+span{outline:2px solid var(--red-t);outline-offset:2px}
+.chip input:disabled+span{opacity:.4;cursor:default;text-decoration:line-through}
+.estbox{padding:14px 16px;border-radius:10px;background:rgba(163,38,28,.08);font-size:14.5px;margin-top:14px;color:var(--ink2)}.estbox b{font-weight:700;color:var(--ink)}
+.estbox a{color:var(--red-t);font-weight:700}
+.estbox.warn{background:rgba(242,195,111,.32)}
+.cal{border:1px solid var(--pline2);border-radius:14px;padding:12px;background:#f7efe1}
+.cal .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cal .ch b{font:400 20px/1 var(--d)}
+.cal .ch button{width:44px;height:44px;border-radius:50%;border:1px solid var(--pline2);background:transparent;cursor:pointer;font-size:18px}.cal .ch button:disabled{opacity:.3;cursor:default}
+.cal .gr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .wd{font:700 10px/1 var(--b);letter-spacing:.1em;text-transform:uppercase;color:var(--pmut);text-align:center;padding:6px 0}
+.cal .gr button{min-height:42px;border:0;border-radius:10px;background:rgba(163,38,28,.1);cursor:pointer;font-weight:600;font-size:14.5px;transition:background .25s,color .25s}
+.cal .gr button:hover:not(:disabled){background:rgba(163,38,28,.22)}
+.cal .gr button.sel{background:var(--red-t);color:#fff}
+.cal .gr button:disabled{background:transparent;color:rgba(var(--ink-rgb),.32);cursor:default}
+.cal .lg{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--pmut)}
+.qs{display:grid;gap:2px;margin-top:6px}
+.qs label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;font-size:15px;cursor:pointer;min-height:44px;transition:background .25s}
+.qs label:hover{background:rgba(var(--ink-rgb),.05)}
+.qs input{width:20px;height:20px;accent-color:var(--red-t);flex:none;margin-top:2px}
+.qs .none{border-top:1px solid var(--pline);margin-top:6px;padding-top:14px;font-weight:700}
+.waiver{max-height:180px;overflow:auto;padding:14px 16px;border:1px solid var(--pline2);border-radius:10px;background:#f7efe1;font-size:13.5px;color:var(--ink2);margin-top:8px}
+.waiver p+p{margin-top:8px}
+.fnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px;padding-top:22px;border-top:1px solid var(--pline)}
+.fnav .back{background:none;border:0;min-height:44px;padding:0 4px;font-weight:700;cursor:pointer;color:var(--pmut);white-space:nowrap}.fnav .back:hover{color:var(--ink)}
+.review{display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--pline)}.review dt,.review dd{padding:11px 0;border-bottom:1px solid var(--pline);font-size:15px}.review dt{color:var(--pmut);padding-right:20px;font-size:14px}
+.demo{margin-top:16px;padding:16px 18px;border-radius:10px;background:rgba(163,38,28,.1);font-size:15px;color:var(--ink)}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:15px;cursor:pointer;min-height:44px}.check input{width:20px;height:20px;accent-color:var(--red-t);flex:none;margin-top:2px}
+@media(max-width:1020px){.bk .l,.flow{grid-column:1/-1}.bk .l figure{display:none}}
+/* ---------- FAQ ---------- */
+.faq{padding:var(--pad) 0;border-top:1px solid var(--line)}
+.fq{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.fq>div:first-child{grid-column:1/5;position:sticky;top:110px}.fq>div:last-child{grid-column:6/13}
+.faq h2{margin-top:20px;font-size:clamp(2.7rem,5vw,4.8rem)}
+.faq .cap{margin-top:16px;max-width:26em}
+.faq details{border-bottom:1px solid var(--line2)}.faq details:first-child{border-top:1px solid var(--line2)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font:400 clamp(1.3rem,1.8vw,1.6rem)/1.2 var(--d);min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--sand),var(--sand)) center/14px 1.5px no-repeat,linear-gradient(var(--sand),var(--sand)) center/1.5px 14px no-repeat;transition:transform .5s var(--ease)}
+.faq details[open]:not(.closing) summary::after{transform:rotate(45deg)}
+.faq summary:hover{color:var(--red-l)}
+.faq .ans{overflow:hidden}.faq details p{padding:0 0 22px;max-width:42em;color:var(--sand2);font-size:16px}
+@media(max-width:1020px){.fq>div:first-child,.fq>div:last-child{grid-column:1/-1;position:static}}
+/* ---------- footer ---------- */
+footer{background:#0d0807;color:var(--sand);padding:0;overflow:hidden;position:relative;border-top:1px solid var(--line)}
+.fcta{position:relative;isolation:isolate;padding:var(--pad) 0 clamp(60px,7vw,100px)}
+.fcta::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 80% 0%,rgba(var(--red-rgb),.3),transparent 70%),radial-gradient(40% 60% at 0% 100%,rgba(var(--ice-rgb),.08),transparent 70%)}
+.fcta .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.fcta h2{max-width:9em}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:44px 0;font-size:14.5px;color:var(--sand2);border-top:1px solid var(--line)}
+.fcols h3{font:700 11px/1 var(--b);letter-spacing:.2em;text-transform:uppercase;color:var(--red-l);margin-bottom:14px}
+.fcols b{color:var(--sand);font-weight:700}
+.copy{margin-top:10px;background:none;border:1px solid var(--line2);color:var(--sand);border-radius:99px;min-height:44px;padding:0 16px;font-size:13px;font-weight:600;cursor:pointer}.copy:hover{border-color:var(--red)}
+.word{font:400 clamp(3rem,15vw,17.5rem)/.9 var(--d);letter-spacing:-.04em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(var(--red-rgb),.55);text-align:center;margin:6px 0 0;padding-bottom:.08em;user-select:none}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);font-size:12.5px;color:rgba(var(--sand-rgb),.7)}
+.legal span:first-child{max-width:66em}
+@media(max-width:1020px){.fcols{grid-template-columns:1fr 1fr}.legal{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}@media(max-width:520px){.fcols{grid-template-columns:1fr}}
+/* ---------- mobile bar, toast ---------- */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(26,17,14,.95);color:var(--sand);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(var(--red-rgb),.35);transform:translateY(110%);transition:transform .6s var(--ease)}
+.mbar.up{transform:none}.mbar p{font-size:12px;color:var(--mut);line-height:1.25;min-width:0}.mbar b{display:block;font:400 21px/1.05 var(--d);color:var(--sand);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbar .btn{min-height:48px;padding:0 18px;flex:none}
+@media(max-width:1020px){.mbar{display:flex}}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:80;transform:translate(-50%,20px);opacity:0;background:var(--sand);color:var(--ink);padding:12px 18px;border-radius:99px;font-size:14px;font-weight:600;pointer-events:none;transition:opacity .4s,transform .6s var(--ease);max-width:calc(100vw - 32px);text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
+img.lz{background:var(--bg3)}
+/* ---------- reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+ .film{height:auto}.film .fs{position:relative;height:auto;aspect-ratio:16/9;max-height:90vh;min-height:520px}.film .knock,.film .fin,.film .hint{display:none}.film .shade{opacity:1}.film .fcap{opacity:1;transform:none}
+ .gal{height:auto;padding:var(--pad) 0}.gal .ss{position:static;height:auto}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:44px;padding-bottom:12px;transform:none!important}.gcard{scroll-snap-align:start}.gbar{display:none}
+ .rv,.btn,.btn i,.line-r>span,.step{transition:none!important}*,*::before,*::after{animation:none!important}}
+.flow{color-scheme:light}.flow .lead{color:var(--ink2)}
+</style>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+ <symbol id="i-ch" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="20" width="54" height="24" rx="12"/><path d="M17 20v24M47 20v24" opacity=".45"/><circle cx="25" cy="32" r="3.2"/><circle cx="39" cy="32" r="3.2"/><path d="M12 50h40M20 44l-3 6M44 44l3 6"/><path d="M8 14c3-2 5-2 8 0M48 14c3-2 5-2 8 0" opacity=".55"/></g></symbol>
+ <symbol id="i-rl" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="14" y="6" width="22" height="52" rx="4"/><path d="M42 18l10-3M42 32h12M42 46l10 3" opacity=".6"/></g><g fill="currentColor"><circle cx="20" cy="13" r="1.6"/><circle cx="25" cy="13" r="1.6"/><circle cx="30" cy="13" r="1.6"/><circle cx="20" cy="20" r="1.6"/><circle cx="25" cy="20" r="1.6"/><circle cx="30" cy="20" r="1.6"/><circle cx="20" cy="27" r="1.6"/><circle cx="25" cy="27" r="1.6"/><circle cx="30" cy="27" r="1.6"/><circle cx="20" cy="34" r="1.6"/><circle cx="25" cy="34" r="1.6"/><circle cx="30" cy="34" r="1.6"/><circle cx="20" cy="41" r="1.6"/><circle cx="25" cy="41" r="1.6"/><circle cx="30" cy="41" r="1.6"/><circle cx="20" cy="48" r="1.6"/><circle cx="25" cy="48" r="1.6"/><circle cx="30" cy="48" r="1.6"/></g></symbol>
+ <symbol id="i-sa" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 58V30l24-18 24 18v28z"/><path d="M14 46h36M14 52h36" opacity=".6"/><path d="M24 38c-2-3 2-5 0-8M32 38c-2-3 2-5 0-8M40 38c-2-3 2-5 0-8"/></g></symbol>
+ <symbol id="i-cp" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26h48v22a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z"/><path d="M12 34c4-3 7 3 11 0s7 3 11 0 7 3 11 0 6 2 7 1" opacity=".7"/><path d="M44 26V12a5 5 0 0 1 10 0"/><path d="M22 6v12M16.8 9l10.4 6M16.8 15l10.4-6"/></g></symbol>
+ <symbol id="i-bt" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h12v40c0 4 2 6 6 8v4H14z"/><path d="M36 6h12v40c0 4 2 6 6 8v4H36z"/><path d="M14 16h12M14 26h12M14 36h12M36 16h12M36 26h12M36 36h12" opacity=".55"/></g></symbol>
+</defs></svg>
+<header class="nav top" id="nav"><div class="wrap">
+ <a class="logo" href="#top" aria-label="Second Wind Recovery Studio, back to top"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-opacity=".35"/><g class="half"><path d="M14 4a10 10 0 0 1 0 20z" fill="#e2483d"/><path d="M14 4a10 10 0 0 0 0 20z" fill="#9ed6e8"/></g></svg>Second <em>Wind</em></a>
+ <nav aria-label="Sections"><ul>
+  <li><a href="#rooms">Rooms</a></li><li><a href="#stack">Build a session</a></li><li><a href="#visit">First visit</a></li><li><a href="#members">Memberships</a></li><li><a href="#faq">Questions</a></li>
+ </ul></nav>
+ <div class="nr">
+  <a class="ph num" href="tel:+14805550137">(480) 555-0137</a>
+  <button class="snd" id="snd" type="button" aria-pressed="true" data-snd aria-describedby="sndSt"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sl" id="sndLbl">Sound on</span></button>
+  <p class="sndhint" aria-hidden="true">Click anywhere to start the music</p>
+  <a class="btn hot" href="#book"><span>Book<span class="nx"> the $59 intro</span></span></a>
+ </div>
+ <span class="rp" aria-hidden="true"></span>
+</div></header>
+<p class="vh" id="sndSt" role="status" aria-live="polite"></p>
+<main id="main">
+<!-- hero -->
+<section class="hero" id="top" aria-labelledby="h1"><div class="wrap">
+ <div class="txt">
+  <p class="eyebrow rv">Recovery studio · Old Town Scottsdale</p>
+  <h1 id="h1" class="rv"><span class="line-r"><span>Heat, cold, light.</span></span><span class="line-r"><span style="--dl:.12s"><em>Then stillness.</em></span></span></h1>
+  <p class="hsnd" id="hsnd"><span id="hsndT">Sound on · ambient synth</span></p>
+  <p class="lead rv" style="--dl:.25s">A calm, unhurried studio on Main Street with a mild hyperbaric chamber, a red-light room, private infrared saunas, a cold plunge and compression boots. Come after a long run, a long week or a long flight. Sessions from $30, and your first visit sampler is $59.</p>
+  <div class="row rv" style="--dl:.35s"><a class="btn hot" href="#stack">Build a session <i aria-hidden="true">→</i></a><a class="btn" href="#book">Book the $59 sampler</a></div>
+  <div class="trust rv" style="--dl:.45s"><span><b class="num">7 days</b>6 am to 9 pm weekdays</span><span><b class="num">$30</b>Sessions start at</span><span><b class="num">4.9<span aria-hidden="true"> ★</span></b>318 reviews<span class="sample">Sample</span></span></div>
+ </div>
+ <div class="hstage rv" style="--dl:.1s">
+  <div class="panel" id="panel">
+   <div class="screen" id="hscreen">
+    <img src="assets/hero-poster.webp" srcset="assets/hero-poster-m.webp 480w, assets/hero-poster.webp 720w" sizes="(max-width: 1020px) 100vw, 36vw" width="720" height="960" alt="The shadow of a person stretching, arms raised, falls on a crimson curtain lit from behind." fetchpriority="high">
+    <video id="heroV" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-hd="assets/hero-hd.mp4" data-sd="assets/hero-sd.mp4"></video>
+    <span class="leds" aria-hidden="true"></span>
+   </div>
+   <p class="lbl" aria-hidden="true">The red-light room</p>
+   <div class="read" aria-label="Studio readings, sample"><span>Sauna<b id="rdS">148°F</b></span><span class="c">Plunge<b id="rdP">41°F</b></span><span>Chamber<b>1.3 ATA</b></span></div>
+  </div>
+  <p class="hcap"><span>Stock footage (Pexels), not our studio.</span><span>Readings are a sample.</span></p>
+ </div>
+</div></section>
+
+<!-- rooms -->
+<section class="rooms" id="rooms" aria-labelledby="roomsH"><div class="wrap">
+ <div class="rhead"><div><p class="eyebrow rv">The five rooms</p><h2 id="roomsH" class="rv">What’s here, <em>plainly.</em></h2></div>
+  <p class="lead rv">What each one is, how long it runs and what it costs on its own. What it feels like, and who should skip it, is in the session builder below. Every session starts with a short health check.</p></div>
+ <ol class="rlist">
+  <li class="room rv" style="--c:240,200,160"><svg aria-hidden="true"><use href="#i-ch"/></svg><h3><small>01 · Pressure</small>Mild hyperbaric chamber</h3><p>A soft-shell chamber, gently pressurised with room air to about 1.3 ATA, roughly 4.4 psi above sea level. You lie on a padded mat and read, listen or nap, with an attendant just outside.</p><p class="rmeta"><b>$95</b>60 min<span class="alt">First visit, 45 min: $69</span></p></li>
+  <li class="room rv" style="--c:226,72,61"><svg aria-hidden="true"><use href="#i-rl"/></svg><h3><small>02 · Light</small>Red-light room</h3><p>A floor-to-ceiling panel of red and near-infrared LEDs. Goggles on, six to twelve inches away, sitting or standing.</p><p class="rmeta"><b>$35</b>15 min</p></li>
+  <li class="room rv" style="--c:240,138,75"><svg aria-hidden="true"><use href="#i-sa"/></svg><h3><small>03 · Heat</small>Infrared sauna</h3><p>A private cedar suite for one or two, around 130 to 150°F, with its own shower. Towels, water and a playlist you choose.</p><p class="rmeta"><b>$45</b>40 min</p></li>
+  <li class="room rv" style="--c:158,214,232"><svg aria-hidden="true"><use href="#i-cp"/></svg><h3><small>04 · Cold</small>Cold plunge</h3><p>Filtered, chilled water held between 39 and 45°F, with steps, a rail and someone within reach. Usually paired with the sauna.</p><p class="rmeta"><b>$30</b>Plunge slot<span class="alt">Sauna + plunge suite, 60 min: $65</span></p></li>
+  <li class="room rv" style="--c:205,185,152"><svg aria-hidden="true"><use href="#i-bt"/></svg><h3><small>05 · Rest</small>Compression boots</h3><p>Air sleeves from feet to hips that fill in slow waves, then release. Recline in a quiet lounge, read or scroll.</p><p class="rmeta"><b>$35</b>30 min</p></li>
+ </ol>
+ <p class="rnote"><span>Sample prices, pay as you go. Members pay less; the calculator is further down.</span><span>Wellness services, not medical treatment.</span></p>
+</div></section>
+
+<!-- signature: build a session -->
+<section class="stk" id="stack" aria-labelledby="stackH"><div class="wrap">
+ <div class="shead"><div><p class="eyebrow rv">Session menu · by goal</p><h2 id="stackH" class="rv">Pick a goal. <em>We’ll stack it.</em></h2></div>
+  <p class="lead rv">Choose what you want from the visit and how long you have. You’ll see the order, the minutes, what each part feels like and who should skip it or ask a doctor first. Then book it as it stands.</p></div>
+ <div class="sgrid">
+  <div class="smain">
+   <form class="ctl" id="stkF" onsubmit="return false">
+    <fieldset><legend>Your goal</legend><div class="goals" id="goals"></div></fieldset>
+    <div class="row2">
+     <fieldset><legend>Time you have</legend><div class="seg" role="radiogroup" aria-label="Time you have"><label><input type="radio" name="time" value="45"><span>45 min</span></label><label><input type="radio" name="time" value="60" checked><span>60 min</span></label><label><input type="radio" name="time" value="90"><span>90 min</span></label></div></fieldset>
+     <fieldset><legend>Visiting</legend><div class="seg" role="radiogroup" aria-label="First visit or returning"><label><input type="radio" name="first" value="1" checked><span>First time</span></label><label><input type="radio" name="first" value="0"><span>Been before</span></label></div></fieldset>
+    </div>
+   </form>
+   <div class="band" id="band">
+    <div class="bt"><h3 id="bandH">Your stack</h3><p id="bandP">In order, to scale by minutes</p></div>
+    <svg id="therm" viewBox="0 0 800 210" role="img" aria-labelledby="thermT"><title id="thermT">Session stack</title></svg>
+    <ol class="stack" id="stackL" aria-live="polite"></ol>
+    <details class="scr" id="scr"><summary>Anything we should know first? <span class="sample">Sample screening</span></summary>
+     <div class="ck" id="ck"></div>
+     <p class="cap">Tick anything that applies and the stack marks what to skip or clear with your doctor first. This is a short sample, not medical advice; the real questionnaire is part of booking.</p>
+    </details>
+   </div>
+  </div>
+  <aside class="sside" aria-labelledby="sumH">
+   <div class="sum" id="sum">
+    <p class="sh"><span id="sumH">Your session</span><span class="sample">Sample prices</span></p>
+    <p class="sg" id="sG">Unwind after training</p>
+    <p class="tot" id="sT" aria-live="polite">$0</p>
+    <dl id="sL"></dl>
+    <p class="intro" id="sI"></p>
+    <button class="btn hot" type="button" id="stackBook">Book this session <i aria-hidden="true">→</i></button>
+    <p class="fine">Prices are sample, pay-as-you-go rates. Times include about ten minutes to change and shower. Our staff can adjust anything on the day.</p>
+   </div>
+  </aside>
+ </div>
+</div></section>
+
+<!-- film -->
+<section class="film" id="film" aria-label="The cold plunge">
+ <div class="fs">
+  <img class="poster" src="assets/film-poster.webp" srcset="assets/film-poster-m.webp 540w, assets/film-poster.webp 1440w" sizes="100vw" width="1440" height="810" alt="" loading="lazy" decoding="async">
+  <video id="filmv" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-hd="assets/film-hd.mp4" data-sd="assets/film-sd.mp4"></video>
+  <div class="knock" id="knock" aria-hidden="true"><span id="kw">cold</span></div>
+  <p class="fin" id="fin" aria-hidden="true">The plunge · 39 to 45°F · one to three minutes</p>
+  <div class="shade" id="fshade"></div>
+  <div class="fcap" id="fcap"><div class="wrap"><h2>Forty-one degrees. <em>Then the quiet.</em></h2><p>The first thirty seconds take your breath away; then it settles. Breathe out slowly, keep your hands on the rail if you like, and get out whenever you choose. One minute counts. Someone is always within reach.</p><small>Stock footage (Pexels) of moving water, not our plunge.</small></div></div>
+  <p class="hint" id="fhint" aria-hidden="true">Keep scrolling</p>
+ </div>
+</section>
+
+<!-- first visit gallery -->
+<section class="gal" id="visit" aria-labelledby="galH"><div class="ss">
+ <div class="head"><div><p class="eyebrow">Your first visit</p><h2 id="galH">Ninety minutes, <em>start to finish.</em></h2><p class="cap">What the $59 sampler looks like, step by step. Photos are stock (Pexels), not our studio or clients.</p></div><p class="cnt" aria-hidden="true"><b id="gn">01</b>/ 06</p></div>
+ <div class="track" id="track">
+  <article class="gcard w"><span class="no" aria-hidden="true">01</span><div class="phf"><img src="assets/desert.webp" width="1280" height="800" alt="Tall saguaro cacti and desert scrub in front of a rugged rock ridge under a pale sky." loading="lazy" decoding="async"><span class="tg">Arrive</span><span class="sample">Stock photo</span></div><h3>Arrive and settle</h3><p>Free parking behind the building on Main Street. Come ten minutes early for a robe, sandals and a short health check on a tablet. We read it with you before anything starts.</p><p class="spec"><span>10 min</span><span>Lockers, towels, showers</span></p></article>
+  <article class="gcard"><span class="no" aria-hidden="true">02</span><div class="phf"><img src="assets/g-infrared.webp" width="960" height="1280" alt="An empty wooden sauna with slatted benches and a tall glowing amber panel on the back wall." loading="lazy" decoding="async"><span class="tg">Heat</span><span class="sample">Stock photo</span></div><h3>Heat first</h3><p>A private infrared suite, warm rather than scorching at first. Twenty minutes is plenty the first time. Water is at the door.</p><p class="spec"><span>20 min</span><span>130–150°F</span></p></article>
+  <article class="gcard"><span class="no" aria-hidden="true">03</span><div class="phf"><img src="assets/g-lake.webp" width="960" height="1280" alt="A man with long hair and a beard wades waist-deep into icy grey water, snow and pines behind him." loading="lazy" decoding="async"><span class="tg">Cold</span><span class="sample">Stock photo</span></div><h3>Then the cold</h3><p>Down the steps to your waist, then your shoulders if you want. Breathe out slowly. The attendant counts the time so you don’t have to.</p><p class="spec c"><span>1–3 min</span><span>39–45°F</span></p></article>
+  <article class="gcard"><span class="no" aria-hidden="true">04</span><div class="phf"><img src="assets/g-red.webp" width="960" height="1280" alt="A woman with long wavy hair and closed eyes, her face lit by warm red light against a dark violet backdrop." loading="lazy" decoding="async"><span class="tg">Light</span><span class="sample">Stock photo</span></div><h3>Red light</h3><p>Goggles on, twelve minutes in front of the panel. Warm light on bare skin and nothing else. Most people close their eyes.</p><p class="spec"><span>12 min</span><span>Goggles provided</span></p></article>
+  <article class="gcard draw"><span class="no" aria-hidden="true">05</span><div class="phf"><svg viewBox="0 0 400 320" aria-hidden="true"><g fill="none" stroke="#cdb998" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="40" width="340" height="110" rx="55"/><path d="M100 40v110M300 40v110" opacity=".4"/><circle cx="160" cy="95" r="14"/><circle cx="240" cy="95" r="14"/><path d="M58 150l-12 30M342 150l12 30M30 180h340" opacity=".7"/><path d="M85 60c60 16 170 16 230 0" stroke-dasharray="3 6" opacity=".55"/></g><g fill="none" stroke="#e2483d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M118 214h40v72c0 8 6 12 16 16v10h-56z"/><path d="M190 214h40v72c0 8 6 12 16 16v10h-56z"/><path d="M118 234h40M118 254h40M118 274h40M190 234h40M190 254h40M190 274h40" opacity=".5"/></g><g font-family="Albert Sans,system-ui,sans-serif" font-size="11" font-weight="700" letter-spacing="1.6" fill="#a69279"><text x="200" y="28" text-anchor="middle">SOFT-SHELL CHAMBER · ~1.3 ATA</text><text x="262" y="262">BOOTS</text></g></svg><span class="tg">Rest</span><span class="sample">Drawing</span></div><h3>Boots, or the chamber</h3><p>Twenty minutes in the boots in a recliner. Or book the chamber intro: zipped in, ears pop gently like a landing plane, then a quiet forty-five minutes.</p><p class="spec"><span>20–45 min</span><span>Chamber intro +$60</span></p></article>
+  <article class="gcard cta"><div class="phf"><div><h3>First visit sampler, <em>$59.</em></h3><a class="btn hot" href="#book">Book it <i aria-hidden="true">→</i></a></div></div><h3>Free to reschedule</h3><p>Up to twelve hours before. Bring a swimsuit; we have everything else.</p></article>
+ </div>
+ <div class="gbar" aria-hidden="true"><i id="gbar"></i></div>
+</div></section>
+
+<!-- the red room -->
+<section class="light" id="light" aria-labelledby="lightH">
+ <div class="bg" id="lbg"><img src="assets/room.webp" srcset="assets/room-m.webp 800w, assets/room.webp 1920w" sizes="100vw" width="1920" height="1280" alt="" loading="lazy" decoding="async"><canvas id="lcv" aria-hidden="true"></canvas></div>
+ <div class="wrap"><div class="lt-t">
+  <p class="eyebrow rv">The red-light room</p>
+  <h2 id="lightH" class="rv">Warm light. <em>Nothing else.</em></h2>
+  <p class="lead rv">A floor-to-ceiling panel of red (around 660 nm) and near-infrared (around 850 nm) LEDs. You sit or stand six to twelve inches away, goggles on, for ten to twenty minutes. It feels like gentle warmth on your skin. People mostly close their eyes and breathe.</p>
+  <div class="facts rv"><span><b class="num">10–20</b>minutes</span><span><b class="num">6–12″</b>from the panel</span><span><b>Goggles</b>always</span></div>
+  <div class="row rv"><button class="btn hot" type="button" id="addRed">Add red light to my session</button></div>
+  <p class="lcap">The panel glow is drawn live over a stock photo (Pexels), not our studio.</p>
+ </div></div>
+</section>
+
+<!-- memberships -->
+<section class="mem lt" id="members" aria-labelledby="memH"><div class="wrap">
+ <div class="mhead"><div><p class="eyebrow rv">Memberships</p><h2 id="memH" class="rv">Coming often? <em>Do the math.</em></h2></div>
+  <p class="lead rv">Set how many of each session you’d use in a month. We compare paying as you go with our three memberships and show the cost per session. Use credits on anything; the chamber takes two.</p></div>
+ <div class="calc">
+  <form class="cin" id="calcF" onsubmit="return false">
+   <div class="presets" role="group" aria-label="Typical months"><button type="button" data-pre="light" aria-pressed="false">Once a week</button><button type="button" data-pre="train" aria-pressed="true">Training block</button><button type="button" data-pre="chamber" aria-pressed="false">Chamber regular</button><button type="button" data-pre="daily" aria-pressed="false">Most days</button></div>
+   <div id="crs"></div>
+   <p class="ctot"><span>Sessions a month</span><b id="cN" class="num">0</b></p>
+  </form>
+  <div class="cout">
+   <ul class="bars" id="bars" aria-live="polite"></ul>
+   <p class="cap">Sample prices and terms. Extra sessions beyond your credits are 20% off for members.</p>
+  </div>
+ </div>
+ <div class="tiers" id="tiers"></div>
+ <p class="mterms">Sample terms: month to month, cancel with 30 days’ notice, unused credits roll over one month, one guest pass a month on Recover and Unlimited. Unlimited covers one each of sauna, plunge, red light and boots per day, plus four chamber sessions. Memberships start after your first visit.</p>
+</div></section>
+
+<!-- plain talk -->
+<section class="plain" id="plain" aria-labelledby="plainH"><div class="wrap pgrid">
+ <div class="pl"><p class="eyebrow rv">Plain talk</p><h2 id="plainH" class="rv">Before you <em>book.</em></h2>
+  <figure class="rv"><img src="assets/g-plunge.webp" width="960" height="1280" alt="Black-and-white photo of a dark indoor pool with two curved steel spouts pouring water into it." loading="lazy" decoding="async"><figcaption>Stock photo (Pexels)</figcaption></figure></div>
+ <ol>
+  <li class="rv"><h3>Wellness, not medicine.</h3><p>Our sessions are wellness services. We don’t diagnose, treat, cure or prevent any disease or condition, and nothing here replaces care from your own doctor. We describe what a session is and how it feels, not what it fixes.</p></li>
+  <li class="rv"><h3>The FDA hasn’t evaluated wellness claims.</h3><p>That includes any you read here, and any you read about recovery tools elsewhere. If a claim sounds like a cure, ask your doctor about it.</p></li>
+  <li class="rv"><h3>About the word “hyperbaric.”</h3><p>Hyperbaric oxygen therapy is cleared by the FDA only for specific medical conditions, and is given in hospitals and clinics under a physician’s order. <b>Our soft-shell chamber is not that.</b> It is a mild, low-pressure wellness session at about 1.3 ATA using room air, and we don’t offer it for any medical condition.</p></li>
+  <li class="rv"><h3>Screening first, every time.</h3><p>Everyone completes a short health questionnaire and signs a waiver. Some answers mean we’ll ask for your doctor’s OK before a session; a few mean a session isn’t right for you. Screening is reviewed with our consulting physician <span class="sample">Sample</span></p></li>
+  <li class="rv"><h3>Someone is always there.</h3><p>Every chamber and plunge session is attended. Staff are trained on each piece of equipment and hold current CPR and first-aid certification <span class="sample">Sample</span> We’re fully insured <span class="sample">Sample</span></p></li>
+ </ol>
+</div></section>
+
+<!-- reviews -->
+<section class="rvw" aria-labelledby="rvH"><div class="wrap rg">
+ <div class="q"><p class="eyebrow rv" id="rvH">What people say <span class="sample" style="margin-left:6px">Sample reviews</span></p>
+  <blockquote class="rv">“No one tried to sell me a miracle. They explained the chamber, stayed outside the door, and I slept for forty minutes. <em>That was the point.</em>”</blockquote><cite>Dana R., Arcadia · came after a long-haul flight</cite></div>
+ <div class="side">
+  <p class="score rv"><b class="num">4.9</b>Average of 318 reviews <span class="sample">Sample</span></p>
+  <div class="rv"><p>“I was nervous about the plunge. The attendant counted me through ninety seconds and I walked out grinning.”</p><cite>Marcus T., Old Town · marathon training</cite></div>
+  <div class="rv"><p>“The red-light room is the quietest twelve minutes of my week. Clean, dim, no hype.”</p><cite>Priya S., Paradise Valley</cite></div>
+  <div class="rv"><p>“They flagged my blood pressure question and asked me to check with my doctor first. Appreciated that.”</p><cite>Gene W., McCormick Ranch</cite></div>
+ </div>
+</div></section>
+
+<!-- booking -->
+<section class="book" id="book" aria-labelledby="bookH"><div class="wrap bk">
+ <div class="l"><p class="eyebrow rv">Book your first visit</p><h2 id="bookH" class="rv" tabindex="-1">Your first visit, <em>booked.</em></h2>
+  <p class="lead rv">Choose an intro, a time and answer a few health questions. We’ll have your room ready.</p>
+  <ul class="assure rv">
+   <li><b>Free to reschedule</b>Up to 12 hours before your visit.</li>
+   <li><b>Pay at the studio</b>Nothing is charged online.</li>
+   <li><b>No pressure</b>We’ll mention memberships once, if you ask.</li>
+  </ul>
+  <figure class="rv"><img src="assets/g-barrel.webp" width="960" height="1280" alt="Inside a barrel-shaped wooden sauna: two slatted benches lead to a round window looking out on a lake." loading="lazy" decoding="async"><figcaption>Stock photo (Pexels)</figcaption></figure></div>
+ <div class="flow" id="flow">
+  <ol class="prog" id="prog"><li>Visit</li><li>Health</li><li>You</li><li>Review</li></ol>
+  <div id="step"></div>
+ </div>
+</div></section>
+
+<!-- faq -->
+<section class="faq" id="faq" aria-labelledby="faqH"><div class="wrap fq">
+ <div><p class="eyebrow rv">Questions</p><h2 id="faqH" class="rv">Asked <em>often.</em></h2><p class="cap rv">Anything else: call (480) 555-0137, or ask at the desk.</p></div>
+ <div>
+  <details open><summary>What does 1.3 ATA actually feel like?</summary><div class="ans"><p>Like the last ten minutes of a flight. As the chamber fills, your ears feel full and you swallow or yawn to clear them, the same way you would landing. Once it’s at pressure it’s quiet and still. If your ears won’t clear, the attendant slows down or stops; you can talk to them through the window the whole time.</p></div></details>
+  <details><summary>I don’t like small spaces. Can I still try the chamber?</summary><div class="ans"><p>Many people can. The chamber has clear windows, the zip opens from inside and outside, and the attendant stays right there. Start with the 45-minute intro. If it’s not for you, stop and switch to the boots, no charge for the difference.</p></div></details>
+  <details><summary>Who should skip a session or ask a doctor first?</summary><div class="ans"><p>Ask your doctor before booking if you’re pregnant, have a heart condition or blood-pressure concerns, a pacemaker or implanted device, ear, sinus or lung problems, seizures or light sensitivity, a history of blood clots, or Raynaud’s. Skip heat and cold if you have a fever or have been drinking. The questionnaire at booking walks through all of it.</p></div></details>
+  <details><summary>How cold is the plunge, and how long do people stay in?</summary><div class="ans"><p>We hold it between 39 and 45°F. First-timers usually stay in for one to two minutes; there’s no prize for longer. You get out whenever you choose, and someone is always within reach.</p></div></details>
+  <details><summary>What should I bring?</summary><div class="ans"><p>A swimsuit, and water if you have a favorite bottle. We provide robes, towels, sandals, goggles, shampoo and hair dryers. For the chamber, wear soft cotton clothes and leave phones, metal and anything warming (like hand warmers) in your locker.</p></div></details>
+  <details><summary>Can I come while pregnant?</summary><div class="ans"><p>We don’t offer the chamber, sauna or plunge during pregnancy. Compression boots and red light may be possible with your doctor’s written OK. Tell us when you book and we’ll plan around it.</p></div></details>
+  <details><summary>Do you take insurance, HSA or FSA?</summary><div class="ans"><p>We don’t bill insurance, and we can’t tell you whether a plan will reimburse a wellness service. We give you an itemized receipt; your plan administrator can tell you the rest.</p></div></details>
+  <details><summary>How old do you have to be?</summary><div class="ans"><p>Eighteen, or sixteen and seventeen with a parent or guardian present who signs the waiver. The chamber is 18 and over only.</p></div></details>
+  <details><summary>What’s the cancellation policy?</summary><div class="ans"><p>Reschedule or cancel free up to 12 hours before. Inside 12 hours, members lose the credit and intro bookings can move once. Sample policy.</p></div></details>
+ </div>
+</div></section>
+</main>
+
+<footer>
+ <div class="fcta"><div class="wrap"><div><h2>Your second wind is <em>ten minutes</em> from Old Town.</h2><p class="cap" style="margin-top:14px">Or right in it. 7121 E Main St, Suite 140.</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#stack">Build a session</a><a class="btn hot" href="#book">Book the $59 sampler <i aria-hidden="true">→</i></a></div></div></div>
+ <div class="wrap">
+  <div class="fcols">
+   <div><h3>Studio</h3>7121 E Main St, Suite 140, Scottsdale, AZ 85251. Free parking behind the building, two blocks from the Old Town trolley stop.</div>
+   <div><h3>Hours</h3>Monday to Friday, 6 am to 9 pm.<br>Saturday and Sunday, 7 am to 7 pm.<br>Closed Thanksgiving, December 25 and January 1.</div>
+   <div><h3>Guests come from</h3>Old Town, Paradise Valley, Arcadia, McCormick Ranch, the Biltmore, Tempe and across Phoenix.</div>
+   <div><h3>Talk to us</h3><b class="num">(480) 555-0137</b><br>Instagram <b id="handle">@secondwind.scottsdale</b><br><button class="copy" type="button" id="copyBtn">Copy handle</button></div>
+  </div>
+ </div>
+ <div class="word" aria-hidden="true">Second Wind</div>
+ <div class="wrap"><p class="legal"><span>Demo concept site. Fictional business: Second Wind Recovery Studio, its address, phone number, staff, credentials, insurance, reviews, availability, readings, policies and prices are invented or samples, illustrative only and not a quote. Wellness services, not medical treatment; the FDA has not evaluated these statements. Photos and video: Pexels (stock, not our studio or clients). Music: “Red Lights Adhafera” by Eugenio Mininni, Mixkit Stock Music Free License.</span><span>Prices in USD.</span></p></div>
+</footer>
+<div class="mbar" id="mbar"><p id="mbP">First visit sampler<b>$59</b></p><a class="btn hot" href="#book">Book</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const usd2=n=>'$'+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'');
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const NS='http://www.w3.org/2000/svg';
+function hsh(s){let x=2166136261;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}x^=x>>>15;x=Math.imul(x,2246822507);x^=x>>>13;return(x>>>0)/4294967296}
+/* in-page links: smooth, and the skip link moves focus */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1),t=document.getElementById(id);if(!t)return;e.preventDefault();
+ t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});if(a.classList.contains('skip')){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}});
+/* reveals: only what starts below the fold is hidden, so content is readable even if observers never fire */
+if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ $$('.rv').forEach(el=>{if(el.closest('.hero'))return;if(el.getBoundingClientRect().top>innerHeight*.92){el.classList.add('pre');io.observe(el)}});
+ requestAnimationFrame(()=>$$('.hero .rv').forEach(el=>{el.classList.add('pre');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('pre')))}))}
+$$('img[loading=lazy]').forEach(im=>{if(im.complete&&im.naturalWidth)return;im.classList.add('lz');const d=()=>im.classList.remove('lz');im.addEventListener('load',d,{once:true});im.addEventListener('error',d,{once:true})});
+const toastEl=$('#toast');let toastT=0;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),3000)}
+const go2=(sel,blk)=>{const t=$(sel);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth',block:blk||'start'})};
+
+/* ---------- audio: one context, one bus. Music and every UI sound pass through it; nothing generated is noise ---------- */
+const AU={ctx:null};window.__swAudio={level:0,playing:false};
+function auInit(){if(AU.ctx)return true;const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;const c=AU.ctx=new C();
+ AU.out=c.createGain();AU.out.gain.value=.36;const lim=c.createDynamicsCompressor();lim.threshold.value=-10;lim.knee.value=6;lim.ratio.value=6;lim.attack.value=.004;lim.release.value=.25;AU.out.connect(lim);lim.connect(c.destination);
+ AU.an=c.createAnalyser();AU.an.fftSize=1024;AU.an.smoothingTimeConstant=.6;
+ AU.cue=c.createGain();AU.cue.gain.value=.55;AU.cue.connect(AU.out);return true}
+function meter(){if(!AU.an)return;const A=window.__swAudio;if(!AU.td)AU.td=new Float32Array(AU.an.fftSize);AU.an.getFloatTimeDomainData(AU.td);let e=0;for(let i=0;i<AU.td.length;i++)e+=AU.td[i]*AU.td[i];const rms=Math.sqrt(e/AU.td.length);
+ AU.avg=AU.avg?AU.avg+(rms-AU.avg)*.015:rms;A.rms=rms;A.level=clamp(.35+(rms/Math.max(1e-4,AU.avg)-1)*1.4)}
+/* UI sounds: short sine and triangle tones with soft decays, tuned to the pad (A minor), oscillators only so nothing can hiss */
+function tone(f,f2,dur,peak,type,when,glide){const c=AU.ctx,t=c.currentTime+(when||0),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur*(glide||.35));
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AU.cue);o.start(t);o.stop(t+dur+.03)}
+const hold2=p=>{const n=AU.ctx.currentTime;p.cancelAndHoldAtTime?p.cancelAndHoldAtTime(n):(p.cancelScheduledValues(n),p.setValueAtTime(p.value,n))};
+function duck(db,hold){if(!TR.mix)return;const c=AU.ctx,n=c.currentTime,p=TR.duck.gain;hold2(p);p.setTargetAtTime(Math.pow(10,-db/20),n,.012);p.setTargetAtTime(1,n+(hold||.25),.35)}
+const SFX={last:0,ok(gap){if(!TR.live||!AU.ctx)return false;const n=performance.now();if(n-this.last<(gap||45))return false;this.last=n;return true},
+ tick(){if(!this.ok())return;tone(1318.5,1244,.12,.018,'sine')},
+ pick(){if(!this.ok())return;tone(880,0,.26,.022,'sine');tone(1318.5,0,.14,.006,'sine',.014)},
+ warm(){if(!this.ok())return;duck(2,.2);tone(440,0,.6,.026,'triangle');tone(659.3,0,.5,.014,'sine',.06)},
+ cold(){if(!this.ok())return;tone(1760,1975,.32,.012,'sine',0,.8);tone(2637,0,.22,.004,'sine',.05)},
+ pluck(){if(!this.ok(90))return;tone(1046.5,990,.09,.01,'triangle')},
+ done(){if(!TR.live||!AU.ctx)return;duck(3,.8);[440,523.25,659.3,880].forEach((f,i)=>tone(f,0,1.2,.026,'sine',i*.12))}};
+
+/* ---------- the music: Mixkit “Red Lights Adhafera”, a seamless 48 s loop of the opening pad, on by default and kept low ---------- */
+const TR={on:true,live:false,starting:false,buf:null,ab:null,dec:null,src:null,zone:'',LOOP:48.0};
+const sndBtn=$('#snd'),sndLbl=$('#sndLbl'),sndSt=$('#sndSt'),hsnd=$('#hsnd'),hsndT=$('#hsndT');
+if(store.get('sw-sound')==='0')TR.on=false;
+const pref=v=>store.set('sw-sound',v?'1':'0');
+function sndUI(){sndBtn.setAttribute('aria-pressed',TR.on);sndLbl.textContent=TR.on?'Sound on':'Sound off';sndBtn.setAttribute('aria-label',TR.on?'Sound on, turn off':'Sound off, turn on');const w=TR.on&&!TR.live&&!TR.starting;document.body.classList.toggle('snd-wait',w);
+ hsndT.textContent=w?'Tap anywhere to start the music':TR.on?'Sound on · ambient synth':'Sound off';hsnd.classList.toggle('off',!TR.on)}
+function trFetch(){if(TR.ab)return TR.ab;const a=document.createElement('audio'),op=a.canPlayType('audio/webm; codecs="opus"'),list=op?['assets/track.webm','assets/track.mp3']:['assets/track.mp3','assets/track.webm'];
+ TR.ab=fetch(list[0]).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>null).then(first=>({first,list}));return TR.ab}
+function dec(ab){return new Promise((res,rej)=>{try{const p=AU.ctx.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej)}catch(e){rej(e)}})}
+function trLoad(){if(TR.dec)return TR.dec;
+ TR.dec=trFetch().then(async({first,list})=>{let b=null;if(first)try{b=await dec(first)}catch(e){}
+  if(!b){const r=await fetch(list[1]);if(!r.ok)throw 0;b=await dec(await r.arrayBuffer())}
+  const d=b.getChannelData(0);let lead=0;while(lead<4096&&Math.abs(d[lead])<1e-5)lead++;TR.ls=lead/b.sampleRate;TR.le=Math.min(b.duration,TR.ls+TR.LOOP);TR.buf=b;return b});
+ TR.dec.catch(()=>{TR.dec=null;TR.ab=null});return TR.dec}
+function trChain(){if(TR.lp)return;const c=AU.ctx;TR.lp=c.createBiquadFilter();TR.lp.type='lowpass';TR.lp.frequency.value=20000;TR.lp.Q.value=.5;
+ TR.mix=c.createGain();TR.duck=c.createGain();TR.fade=c.createGain();TR.fade.gain.value=0;
+ TR.lp.connect(TR.mix);TR.mix.connect(TR.duck);TR.duck.connect(TR.fade);TR.fade.connect(AU.out);TR.fade.connect(AU.an)}
+function say(m){sndSt.textContent=m}
+function begin(){if(!auInit()){say('This browser cannot play audio.');return}const c=AU.ctx;
+ try{const u=c.createBufferSource();u.buffer=c.createBuffer(1,1,22050);u.connect(c.destination);u.start(0)}catch(e){}
+ const p=c.resume();if(c.state==='running')go();else if(p&&p.then)p.then(()=>{if(c.state==='running')go()}).catch(()=>{})}
+function go(){if(!TR.on||TR.live||TR.starting)return;const c=AU.ctx;TR.starting=true;trChain();sndUI();
+ trLoad().then(()=>{if(!TR.on||!TR.starting)return;const st=c.currentTime+.05,s=c.createBufferSource();s.buffer=TR.buf;s.loop=true;s.loopStart=TR.ls;s.loopEnd=TR.le;s.connect(TR.lp);s.start(st,TR.ls);
+  if(TR.src){try{TR.src.stop(st+3)}catch(e){}}TR.src=s;hold2(TR.fade.gain);TR.fade.gain.setValueAtTime(TR.fade.gain.value,st);TR.fade.gain.setTargetAtTime(1,st,reduce?.2:2);
+  TR.starting=false;TR.live=true;TR.zone='';sndUI();say('Sound on. Red Lights Adhafera, by Eugenio Mininni, from Mixkit.')})
+ .catch(()=>{TR.starting=false;say('The music could not load. Everything else works without it.');sndUI()})}
+function soundOff(){TR.on=false;pref(0);const was=TR.live||TR.starting;TR.live=false;TR.starting=false;sndUI();say('Sound off.');if(!AU.ctx||!was)return;
+ const c=AU.ctx,n=c.currentTime;hold2(TR.fade.gain);TR.fade.gain.setTargetAtTime(0,n,.4);const s=TR.src;setTimeout(()=>{if(TR.src===s&&!TR.live&&!TR.starting){try{s.stop()}catch(e){}TR.src=null}},3000)}
+function toggle(){if(TR.live||TR.starting){soundOff();return}TR.on=true;pref(1);sndUI();begin()}
+sndBtn.addEventListener('click',toggle);
+/* on by default: try at once, else start on the first gesture anywhere. The gesture is never swallowed. */
+const GEV=['pointerdown','pointerup','touchend','keydown','click'];
+function firstGesture(e){if(!TR.on||TR.live||TR.starting){if(TR.live||!TR.on)disarm();return}
+ if(e.type==='pointerdown'&&e.pointerType!=='mouse')return;if(e.type==='pointerup'&&e.pointerType==='mouse')return;if(e.type==='keydown'&&(e.key==='Escape'||e.key==='Tab'||e.repeat))return;
+ if(e.target&&e.target.closest&&e.target.closest('[data-snd]'))return;begin()}
+const disarm=()=>GEV.forEach(t=>removeEventListener(t,firstGesture,true));GEV.forEach(t=>addEventListener(t,firstGesture,true));
+function tryAutoplay(){if(!TR.on)return;
+ const pol=navigator.getAutoplayPolicy?(()=>{try{return navigator.getAutoplayPolicy('audiocontext')}catch(e){return''}})():'';
+ if(pol==='allowed'){begin();return}if(pol==='disallowed'||pol==='allowed-muted')return;
+ const sr=8000,n=800,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>[...s].forEach((ch,i)=>v.setUint8(o+i,ch.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ const url=URL.createObjectURL(new Blob([b],{type:'audio/wav'})),a=new Audio(url);a.volume=.01;
+ const done=()=>setTimeout(()=>URL.revokeObjectURL(url),4000);const p=a.play();if(p&&p.then)p.then(()=>{a.pause();done();if(TR.on&&!TR.live&&!TR.starting)begin()}).catch(done)}
+sndUI();tryAutoplay();
+document.body.classList.add('hint-on');setTimeout(()=>document.body.classList.remove('hint-on'),7000);
+document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend();else AU.ctx.resume()});
+
+/* ---------- hero: real footage behind an LED dot matrix, like looking at the panel ---------- */
+const heroV=$('#heroV'),hscreen=$('#hscreen'),heroSec=$('#top');
+function heroVideo(){if(reduce||heroV.src)return;heroV.src=innerWidth<=1020?heroV.dataset.sd:heroV.dataset.hd;heroV.addEventListener('playing',()=>heroV.classList.add('on'),{once:true});const p=heroV.play();if(p&&p.catch)p.catch(()=>{})}
+if(document.readyState==='complete')setTimeout(heroVideo,300);else addEventListener('load',()=>setTimeout(heroVideo,300));
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{if(!heroV.src)return;es[0].isIntersecting?heroV.play().catch(()=>{}):heroV.pause()}).observe(hscreen);
+function heroFrame(){const r=heroSec.getBoundingClientRect();if(r.bottom<0||reduce)return;const p=clamp(-r.top/Math.max(1,r.height));hscreen.style.setProperty('--hz',(1.04+p*.12).toFixed(4))}
+/* sample readings drift by a degree, the way a real thermostat does */
+if(!reduce)setInterval(()=>{if(document.hidden)return;const t=Date.now()/1000;$('#rdS').textContent=Math.round(147+1.4*Math.sin(t/23))+'°F';$('#rdP').textContent=Math.round(41+.9*Math.sin(t/31+1))+'°F'},4000);
+
+/* ---------- film: the word with the water through it ---------- */
+const filmv=$('#filmv');
+let filmOn=false;const filmLoad=()=>{if(filmv.src||reduce||!filmOn||scrollY<innerHeight*.2)return;filmv.src=innerWidth<=1020?filmv.dataset.sd:filmv.dataset.hd;filmv.play().catch(()=>{})};
+addEventListener('scroll',filmLoad,{passive:true});
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{filmOn=es[0].isIntersecting;filmLoad();if(!filmv.src)return;filmOn?filmv.play().catch(()=>{}):filmv.pause()},{rootMargin:'200px 0px'}).observe($('#film'));
+
+/* =====================================================================
+   SIGNATURE: the session menu. Goal + time + screening drive the stack,
+   the thermal band, the price and the booking.
+   ===================================================================== */
+const MOD={
+ ch:{n:'Mild hyperbaric chamber',s:'Chamber',c:'#e8c49a',temp:72,lab:'1.3 ATA',p:95,
+  feel:'Pressure builds over about ten minutes, like a plane coming in to land; you swallow or yawn to clear your ears. Then it’s quiet. You lie on a padded mat and read, listen or doze, with the attendant at the window.',
+  skip:'pregnancy; a cold, congestion or ear trouble today; recent ear, sinus or chest surgery; lung conditions; a pacemaker or implanted device. Uneasy in small spaces? Start with the 45-minute intro.'},
+ rl:{n:'Red-light room',s:'Red light',c:'#e2483d',temp:80,lab:'Warm',p:35,
+  feel:'Warm light on bare skin, goggles on, nothing else to do. Most people close their eyes and slow their breathing. You won’t feel heat the way you do in the sauna.',
+  skip:'light sensitivity or photosensitizing medication; a history of light-triggered seizures; eye conditions. Ask first if you’re pregnant.'},
+ sa:{n:'Infrared sauna',s:'Sauna',c:'#f08a4b',temp:145,lab:'',p:45,
+  feel:'A dry, gentle heat that builds over the first ten minutes. You’ll sweat; there’s water at the door and you can step out any time.',
+  skip:'pregnancy; a heart condition or blood-pressure concerns; a fever or feeling unwell; alcohol in the last 12 hours; strong heat sensitivity.'},
+ cp:{n:'Cold plunge',s:'Plunge',c:'#9ed6e8',temp:41,lab:'',p:30,
+  feel:'The first thirty seconds take your breath away, then it settles. Breathe out slowly. One to three minutes is plenty, and you get out when you choose.',
+  skip:'a heart condition or blood-pressure concerns; Raynaud’s or strong cold sensitivity; pregnancy; open cuts or wounds.'},
+ bt:{n:'Compression boots',s:'Boots',c:'#cdb998',temp:72,lab:'',p:35,
+  feel:'Air sleeves squeeze from your feet to your hips in slow waves, then let go. Firm, patient and oddly sleepy. You recline in the lounge.',
+  skip:'a history of blood clots; recent leg surgery or injury; open wounds on your legs; circulation conditions. Ask first if you’re pregnant.'}};
+const GOALS={
+ unwind:{n:'Unwind after training',d:'Heavy legs, busy head',s:{45:[['sa',20],['cp',2],['bt',20]],60:[['sa',25],['cp',2],['rl',12],['bt',20]],90:[['sa',25],['cp',2],['sa',10],['cp',1],['bt',30],['rl',15]]}},
+ reset:{n:'A quiet reset',d:'A slow hour to yourself',s:{45:[['rl',15],['bt',25]],60:[['sa',30],['rl',15],['bt',15]],90:[['ch',60],['rl',15]]}},
+ pre:{n:'Pre-event routine',d:'Loose, warm, unhurried',s:{45:[['bt',25],['rl',12]],60:[['sa',15],['cp',1],['bt',25],['rl',12]],90:[['sa',20],['cp',2],['bt',30],['rl',15],['cp',1]]}},
+ evening:{n:'An evening slowdown',d:'Low light, late hours',s:{45:[['sa',25],['rl',12]],60:[['sa',30],['rl',15]],90:[['sa',30],['cp',1],['ch',45]]}},
+ first:{n:'First-timer sampler',d:'A little of everything',s:{45:[['sa',15],['cp',1],['rl',10],['bt',15]],60:[['sa',20],['cp',1],['rl',12],['bt',20]],90:[['sa',20],['cp',1],['rl',12],['ch',45]]}}};
+const NOTE={pre:'Keep heat short the day before a race or a big day. Save the long sauna for after.',evening:'Late slots run until 9 pm on weekdays.',first:'This is exactly the $59 sampler at 60 minutes.'};
+const SCR=[
+ ['preg','Pregnant, or might be',{ch:'skip',sa:'skip',cp:'skip',bt:'ask',rl:'ask'}],
+ ['heart','Heart condition, blood-pressure concerns, or a pacemaker or implanted device',{sa:'ask',cp:'ask',ch:'ask'}],
+ ['ears','Ear, sinus or lung trouble, or surgery there in the last three months',{ch:'ask'}],
+ ['small','Uneasy in small, enclosed spaces',{ch:'try'}],
+ ['light','Light sensitivity, seizures, or photosensitizing medication',{rl:'ask'}],
+ ['clot','History of blood clots, or recent leg surgery or injury',{bt:'ask'}],
+ ['cold','Raynaud’s or strong sensitivity to cold',{cp:'ask'}],
+ ['ill','A fever today, or alcohol in the last 12 hours',{sa:'skip',cp:'skip',ch:'skip'}]];
+const FLAGTXT={skip:'Leave out for now',ask:'Ask your doctor first',try:'Try the intro first'};
+const ST={goal:'unwind',time:60,first:true,flags:new Set(),off:new Set(),extra:[],touched:false};
+$('#goals').innerHTML=Object.entries(GOALS).map(([k,g])=>'<label class="goal"><input type="radio" name="goal" value="'+k+'"'+(ST.goal===k?' checked':'')+'><span><i aria-hidden="true"></i><b>'+g.n+'</b><small>'+g.d+'</small></span></label>').join('');
+$('#ck').innerHTML=SCR.map(([k,t])=>'<label><input type="checkbox" value="'+k+'">'+t+'</label>').join('');
+function steps(){const base=GOALS[ST.goal].s[ST.time].map(s=>s.slice());ST.extra.forEach(x=>{if(!base.some(s=>s[0]===x[0]))base.push(x.slice())});return base}
+function flagFor(m){let lv='';ST.flags.forEach(k=>{const r=SCR.find(s=>s[0]===k);const f=r&&r[2][m];if(f==='skip')lv='skip';else if(f==='ask'&&lv!=='skip')lv='ask';else if(f==='try'&&!lv)lv='try'});return lv}
+function active(){return steps().map((s,i)=>({m:s[0],min:s[1],i,flag:flagFor(s[0]),off:ST.off.has(i)})).map(s=>(s.out=s.off||s.flag==='skip'||s.flag==='ask',s))}
+function pricing(list){const on=new Set(list.filter(s=>!s.out).map(s=>s.m)),L=[];let tot=0;
+ if(on.has('sa')&&on.has('cp')){L.push(['Sauna + plunge suite',65]);tot+=65}else{if(on.has('sa')){L.push(['Infrared sauna',45]);tot+=45}if(on.has('cp')){L.push(['Cold plunge',30]);tot+=30}}
+ if(on.has('rl')){L.push(['Red-light room',35]);tot+=35}if(on.has('bt')){L.push(['Compression boots',35]);tot+=35}
+ const chm=list.filter(s=>!s.out&&s.m==='ch').reduce((a,s)=>a+s.min,0);if(on.has('ch')){L.push(['Chamber, '+chm+' min',95]);tot+=95}
+ const others=['sa','cp','rl','bt'].some(m=>on.has(m));let intro=null;
+ if(ST.first&&on.size){if(on.has('ch')&&others)intro=['both',119];else if(on.has('ch'))intro=['chamber',69];else intro=['sampler',59]}
+ return{L,tot,on,intro}}
+const therm=$('#therm');
+function el(tag,at,parent){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e}
+const tY=t=>150-(t-30)/(160-30)*124;
+function drawTherm(list){therm.textContent='';const small=therm.clientWidth&&therm.clientWidth<560,W=small?420:800;therm.setAttribute('viewBox','0 0 '+W+' 210');const gap=small?4:6,tot=list.reduce((a,s)=>a+s.min,0),usable=W-gap*(list.length-1);
+ const fs=small?11:12,fl=small?10:11;
+ const ttl=el('title',{id:'thermT'},therm);const d=el('defs',{},therm);
+ const lg=el('linearGradient',{id:'tg',x1:0,y1:tY(160),x2:0,y2:tY(30),gradientUnits:'userSpaceOnUse'},d);[[0,'#ff5b4b'],[.3,'#f08a4b'],[.62,'#cdb998'],[1,'#7fd0ea']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},lg));
+ const ag=el('linearGradient',{id:'ta',x1:0,y1:0,x2:0,y2:1},d);el('stop',{offset:0,'stop-color':'#e2483d','stop-opacity':.22},ag);el('stop',{offset:1,'stop-color':'#e2483d','stop-opacity':0},ag);
+ // guides: 150°F and 40°F
+ [[150,'150°F'],[100,'100°F'],[40,'40°F']].forEach(([t,l])=>{el('line',{x1:0,x2:W,y1:tY(t),y2:tY(t),stroke:'rgba(236,220,192,.12)','stroke-dasharray':'2 6'},therm);const tx=el('text',{x:W,y:tY(t)-5,'text-anchor':'end','font-size':fl,fill:'#8a7864','font-weight':600},therm);tx.textContent=l});
+ let x=0;const pts=[];const segs=[];
+ list.forEach((s,i)=>{const w=Math.max(28,usable*s.min/Math.max(1,tot));segs.push([x,w,s]);x+=w+gap});
+ const sc=W/Math.max(W,x-gap);segs.forEach(g=>{g[0]*=sc;g[1]*=sc});
+ segs.forEach(([x0,w,s])=>{const M=MOD[s.m],y=tY(M.temp);pts.push([x0,y],[x0+w,y])});
+ let p='M'+pts[0][0]+' '+pts[0][1];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];if(a[1]===b[1])p+=' L'+b[0]+' '+b[1];else{const mx=(a[0]+b[0])/2;p+=' C'+mx+' '+a[1]+' '+mx+' '+b[1]+' '+b[0]+' '+b[1]}}
+ el('path',{d:p+' L'+pts[pts.length-1][0]+' 158 L'+pts[0][0]+' 158 Z',fill:'url(#ta)',opacity:.9},therm);
+ const line=el('path',{d:p,fill:'none',stroke:'url(#tg)','stroke-width':3,'stroke-linecap':'round',class:'tl'},therm);
+ segs.forEach(([x0,w,s],i)=>{const M=MOD[s.m],y=tY(M.temp),g=el('g',{opacity:s.out?.35:1},therm);
+  el('rect',{x:x0,y:166,width:w,height:30,rx:6,fill:M.c,opacity:s.out?.35:.92},g);
+  if(s.out)el('path',{d:'M'+(x0+4)+' 192 L'+(x0+w-4)+' 170',stroke:'#130c0a','stroke-width':2},g);
+  const t=el('text',{x:x0+8,y:186,'font-size':fs,'font-weight':700,fill:'#1a110e'},g);t.textContent=w>110?M.s+' · '+s.min+'′':w>40?s.min+'′':'';
+  if(w>44){const tt=el('text',{x:x0+w/2,y:y-10,'text-anchor':'middle','font-size':fl,'font-weight':700,fill:s.m==='cp'?'#9ed6e8':s.m==='sa'?'#f6a777':'#cdb998'},g);tt.textContent=M.lab||(M.temp+'°F')}
+  el('circle',{cx:x0+w/2,cy:y,r:4,fill:'#130c0a',stroke:M.c,'stroke-width':2},g)});
+ ttl.textContent='Session stack: '+list.map(s=>MOD[s.m].n+' '+s.min+' minutes'+(s.out?' (left out)':'')).join(', then ')+'.';
+ if(!reduce&&line.getTotalLength){const L=line.getTotalLength();line.style.strokeDasharray=L;line.style.strokeDashoffset=L;line.getBoundingClientRect();line.style.transition='stroke-dashoffset 1.3s cubic-bezier(.22,1,.36,1)';line.style.strokeDashoffset=0}}
+function renderStack(){const list=active(),P=pricing(list);
+ drawTherm(list);
+ const mins=list.filter(s=>!s.out).reduce((a,s)=>a+s.min,0);
+ $('#bandH').textContent=GOALS[ST.goal].n;$('#bandP').textContent=mins+' minutes in sessions · about '+(mins+10+Math.max(0,list.filter(s=>!s.out).length-1)*3)+' door to door';
+ $('#stackL').innerHTML=list.map((s,k)=>{const M=MOD[s.m],fl=s.flag;return'<li class="step'+(fl==='skip'||fl==='ask'?' flag':'')+(s.out?' off':'')+'" style="--sc:'+M.c+'"><span class="no" aria-hidden="true">'+String(k+1).padStart(2,'0')+'</span><div><h4>'+M.n+'<span class="mins">'+s.min+' min</span>'+(fl?'<span class="flg">'+FLAGTXT[fl]+'</span>':'')+'</h4><p class="feel">'+M.feel+'</p></div>'+
+  '<div class="x"><button type="button" data-tog="'+s.i+'" aria-label="'+(ST.off.has(s.i)?'Put '+M.n+' back in':'Leave out '+M.n)+'">'+(ST.off.has(s.i)?'Add back':'Remove')+'</button></div>'+
+  '<p class="skip"><b>Skip it or ask a doctor first if:</b> '+M.skip+(fl==='ask'?' <b>You ticked something that applies: please check with your doctor before this one.</b>':fl==='skip'?' <b>Based on what you ticked, leave this one for another day.</b>':fl==='try'?' <b>Start with the 45-minute intro; you can stop any time.</b>':'')+'</p></li>'}).join('');
+ $('#sG').textContent=GOALS[ST.goal].n+' · '+ST.time+' min';
+ let L=P.L.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+usd(r[1])+'</dd>').join('');if(!P.L.length)L='<dt>Nothing selected</dt><dd>—</dd>';
+ const out=list.filter(s=>s.out&&!s.off);if(out.length)L+='<dt>Held back for your doctor’s OK</dt><dd>'+out.length+'</dd>';
+ $('#sL').innerHTML=L+'<dt>Pay as you go</dt><dd>'+usd(P.tot)+'</dd>';
+ const I=$('#sI');
+ if(P.intro&&P.intro[1]>=P.tot){$('#sT').innerHTML=usd(P.tot)+'<small>pay as you go</small>';I.hidden=false;I.innerHTML='<b>First visit?</b> This one is cheaper pay as you go. The $59 sampler adds more rooms if you want to try them.'+(NOTE[ST.goal]?' '+NOTE[ST.goal]:'')}
+ else if(P.intro){const nm={sampler:'the $59 first-visit sampler',chamber:'the $69 chamber intro',both:'the sampler plus chamber intro, $119'}[P.intro[0]];
+  $('#sT').innerHTML=usd(P.intro[1])+'<small>first visit<br>instead of '+usd(P.tot)+'</small>';I.hidden=false;I.innerHTML='<b>First visit?</b> This session is covered by '+nm+'.'+(NOTE[ST.goal]?' '+NOTE[ST.goal]:'')}
+ else{$('#sT').innerHTML=usd(P.tot)+'<small>pay as you go</small>';I.hidden=!NOTE[ST.goal];I.textContent=NOTE[ST.goal]||''}
+ $('#stackBook').disabled=!P.on.size;
+ if(ST.touched)$('#mbP').innerHTML='Your session<b>'+(P.intro&&P.intro[1]<P.tot?usd(P.intro[1])+' first visit':usd(P.tot))+'</b>'}
+$('#stkF').addEventListener('change',e=>{const t=e.target;if(t.name==='goal'){ST.goal=t.value;ST.off.clear();SFX.warm()}else if(t.name==='time'){ST.time=+t.value;ST.off.clear();SFX.pick()}else if(t.name==='first'){ST.first=t.value==='1';SFX.tick()}ST.touched=true;renderStack()});
+$('#ck').addEventListener('change',e=>{const t=e.target;t.checked?ST.flags.add(t.value):ST.flags.delete(t.value);ST.touched=true;SFX.tick();renderStack()});
+$('#stackL').addEventListener('click',e=>{const b=e.target.closest('[data-tog]');if(!b)return;const i=+b.dataset.tog;ST.off.has(i)?ST.off.delete(i):ST.off.add(i);ST.touched=true;SFX.pluck();renderStack();$('#stackL [data-tog="'+i+'"]')?.focus()});
+$('#addRed').addEventListener('click',()=>{if(!steps().some(s=>s[0]==='rl'))ST.extra.push(['rl',12]);ST.touched=true;renderStack();SFX.warm();go2('#band');toast(steps().some(s=>s[0]==='rl')?'Red light is in your session.':'Added.')});
+let lastTW=0;addEventListener('resize',()=>{clearTimeout(window.__swR);window.__swR=setTimeout(()=>{if(therm.clientWidth!==lastTW){lastTW=therm.clientWidth;drawTherm(active())}},150)});
+
+/* ---------- memberships: the calculator ---------- */
+const CAT=[['ch','Chamber','60 min · counts as two credits',95,2,12],['sa','Infrared sauna','40 min',45,1,30],['cp','Cold plunge','Plunge slot',30,1,30],['rl','Red light','15 min',35,1,30],['bt','Compression boots','30 min',35,1,30]];
+const TIERS={reset:{n:'Reset',fee:149,cr:4,inc:['4 credits a month','Members’ rate on extras, 20% off','Book 14 days ahead']},recover:{n:'Recover',fee:259,cr:8,inc:['8 credits a month','Members’ rate on extras, 20% off','A guest pass every month','Book 21 days ahead']},unlimited:{n:'Unlimited',fee:399,cr:0,unl:true,ch:4,inc:['Sauna, plunge, red light and boots, once each a day','4 chamber sessions a month','A guest pass every month','Book 28 days ahead']}};
+const PRE={light:{ch:0,sa:4,cp:4,rl:0,bt:0},train:{ch:0,sa:6,cp:6,rl:4,bt:6},chamber:{ch:4,sa:0,cp:0,rl:4,bt:2},daily:{ch:2,sa:12,cp:12,rl:8,bt:8}};
+const CQ=Object.assign({},PRE.train);
+$('#crs').innerHTML=CAT.map(([k,n,d,p,c,mx])=>'<div class="cr"><label for="cq-'+k+'">'+n+'<small>'+d+' · '+usd(p)+' each</small></label><div class="stp"><button type="button" data-q="'+k+'" data-d="-1" aria-label="One fewer '+n+'">−</button><output id="co-'+k+'" for="cq-'+k+'" class="num">0</output><button type="button" data-q="'+k+'" data-d="1" aria-label="One more '+n+'">+</button></div><input type="range" id="cq-'+k+'" min="0" max="'+mx+'" step="1" value="0" aria-label="'+n+' sessions a month"></div>').join('');
+function costs(q){const N=CAT.reduce((a,c)=>a+q[c[0]],0),payg=CAT.reduce((a,c)=>a+q[c[0]]*c[3],0),R=[['payg','Pay as you go',payg,'Every session at the listed price.']];
+ const order=['ch','sa','rl','bt','cp'],P=Object.fromEntries(CAT.map(c=>[c[0],c[3]]));
+ for(const k of ['reset','recover']){const T=TIERS[k];let rem=T.cr,ext=0,used=0,extN=0;for(const m of order){const n=q[m];if(!n)continue;const per=m==='ch'?2:1,k2=Math.min(n,Math.floor(rem/per));rem-=k2*per;used+=k2*per;ext+=(n-k2)*P[m]*.8;extN+=n-k2}
+  R.push([k,T.n,T.fee+ext,used+' of '+T.cr+' credits used'+(extN?', '+extN+' more at the members’ rate':'')+(rem>0?'. '+rem+' credit'+(rem>1?'s':'')+' roll over.':'.')])}
+ const T=TIERS.unlimited,exCh=Math.max(0,q.ch-T.ch);R.push(['unlimited',T.n,T.fee+exCh*95*.8,(q.ch?Math.min(q.ch,4)+' of 4 chamber sessions included':'4 chamber sessions included')+(exCh?', '+exCh+' more at the members’ rate.':'. Everything else is covered.')]);
+ return{N,R}}
+function renderCalc(){CAT.forEach(([k])=>{$('#cq-'+k).value=CQ[k];$('#co-'+k).textContent=CQ[k]});const{N,R}=costs(CQ);$('#cN').textContent=N;
+ const max=Math.max(...R.map(r=>r[2]),1),best=N?R.reduce((a,r)=>r[2]<a[2]-.01?r:a,R[0]):null;
+ $('#bars').innerHTML=R.map(r=>'<li class="bar'+(best&&r[0]===best[0]?' best':'')+'"><span class="bdg">Best value</span><h4>'+r[1]+(r[0]!=='payg'?'<small>'+usd(TIERS[r[0]].fee)+'/mo</small>':'')+'</h4><p class="pr">'+usd(r[2])+'<small>'+(N?usd2(r[2]/N)+' a session':'a month')+'</small></p><span class="meter"><i style="--w:'+(r[2]/max*100).toFixed(1)+'%"></i></span><p class="why">'+esc(r[3])+(best&&r[0]===best[0]&&r[0]!=='payg'?' Saves '+usd(R[0][2]-r[2])+' a month against paying as you go.':'')+'</p></li>').join('');
+ $$('#tiers [data-tier]').forEach(b=>b.closest('.tier').setAttribute('aria-label',TIERS[b.dataset.tier].n+(best&&best[0]===b.dataset.tier?', best value for your month':'')))}
+$('#tiers').innerHTML=Object.entries(TIERS).map(([k,T])=>'<article class="tier'+(k==='recover'?' mid':'')+'"><p class="tn"><span>'+(k==='recover'?'Most chosen':k==='reset'?'Once a week':'Most days')+'</span><span class="sample">Sample</span></p><h3>'+T.n+'</h3><p class="pr">'+usd(T.fee)+'<small>/month</small></p><ul>'+T.inc.map(i=>'<li>'+i+'</li>').join('')+'</ul><button class="btn '+(k==='recover'?'hot':'ink')+'" type="button" data-tier="'+k+'">Start with a first visit</button></article>').join('');
+$('#calcF').addEventListener('input',e=>{const t=e.target;if(t.type!=='range')return;const k=t.id.slice(3);if(+t.value!==CQ[k]){CQ[k]=+t.value;SFX.pluck()}$$('[data-pre]').forEach(b=>b.setAttribute('aria-pressed','false'));renderCalc()});
+$('#calcF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pre){Object.assign(CQ,PRE[b.dataset.pre]);$$('[data-pre]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));SFX.pick();renderCalc();return}
+ if(b.dataset.q){const k=b.dataset.q,mx=+$('#cq-'+k).max;CQ[k]=clamp(CQ[k]+ +b.dataset.d,0,mx);$$('[data-pre]').forEach(x=>x.setAttribute('aria-pressed','false'));SFX.tick();renderCalc()}});
+$('#tiers').addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(!b)return;BK.member=TIERS[b.dataset.tier].n;SFX.pick();renderStep();go2('#book');setTimeout(()=>$('#bookH').focus({preventScroll:true}),reduce?0:700);toast('Noted: '+BK.member+'. Memberships start after your first visit.')});
+
+/* ---------- one rAF loop for every scroll-linked value ---------- */
+const film=$('#film'),kw=$('#kw'),fin=$('#fin'),knock=$('#knock'),fcap=$('#fcap'),fshade=$('#fshade'),fhint=$('#fhint');
+const gal=$('#visit'),track=$('#track'),gbar=$('#gbar'),gn=$('#gn'),cards=$$('.gcard'),nav=$('#nav'),mbar=$('#mbar'),bookSec=$('#book'),lightSec=$('#light'),memSec=$('#members'),foot=$$('footer').pop();
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
+let fp=0,gp=0,lastY=scrollY,navHid=false,curLink=null;
+const navLinks=$$('.nav ul a').map(a=>[a,document.getElementById(a.getAttribute('href').slice(1))]);
+/* scroll mix: open over the footage, muffled under the water, softer where people read prices and fill in forms */
+const ZN=[['hero',heroSec,20000,1],['rooms',$('#rooms'),6000,.8],['stack',$('#stack'),3200,.62],['film',film,700,1.05],['visit',gal,12000,.9],['light',lightSec,20000,1.1],['members',memSec,3000,.6],['plain',$('#plain'),3600,.62],['rvw',$('.rvw'),6000,.75],['book',bookSec,1700,.5],['faq',$('#faq'),1900,.52],['footer',foot,7000,.8]];
+let wasCold=false;
+function auFrame(){const A=window.__swAudio,c=AU.ctx;A.playing=!!TR.live;favSync();
+ if(c&&A.playing)meter();else A.level=0;
+ const lv=reduce||!TR.live?0:(A.level||0);sndBtn.style.setProperty('--lv',lv.toFixed(3));heroSec.style.setProperty('--lv',lv.toFixed(3));
+ if(TR.lp){const y=innerHeight*.5;let z=ZN[0];for(const q of ZN){if(!q[1])continue;const r=q[1].getBoundingClientRect();if(r.top<=y&&r.bottom>y){z=q;break}}
+  if(z[0]!==TR.zone){TR.zone=z[0];A.zone=z[0];const n=c.currentTime;hold2(TR.lp.frequency);TR.lp.frequency.setTargetAtTime(z[2],n,z[0]==='film'?.5:.8);hold2(TR.mix.gain);TR.mix.gain.setTargetAtTime(z[3],n,.9)}
+  A.cutoff=TR.lp.frequency.value;A.trGain=TR.mix.gain.value*TR.fade.gain.value}}
+function tick(){const desk=innerWidth>1020;
+ if(!reduce){fp+=(prog(film)-fp)*.12;
+  const z=Math.pow(clamp((fp-.06)/.54),2.6);kw.style.transform='scale('+(1+z*28).toFixed(3)+')';fin.style.opacity=Math.max(0,1-fp*9);
+  knock.style.opacity=fp<.5?1:Math.max(0,1-(fp-.5)/.12);fshade.style.opacity=clamp((fp-.56)/.16);fcap.classList.toggle('on',fp>.64);fhint.style.opacity=Math.max(0,1-fp*7);
+  const cold=fp>.3&&fp<.98;if(cold&&!wasCold)SFX.cold();wasCold=cold}
+ if(desk&&!reduce){gp+=(prog(gal)-gp)*.1;const max=track.scrollWidth-innerWidth;track.style.transform='translate3d('+(-gp*max).toFixed(1)+'px,0,0)';gbar.style.width=(gp*100).toFixed(2)+'%';gn.textContent='0'+Math.min(6,1+Math.floor(gp*6.4));
+  cards.forEach(f=>{const im=f.querySelector('img');if(!im)return;const b=f.getBoundingClientRect(),c=(b.left+b.width/2)/innerWidth-.5;im.style.transform='translate3d('+(c*-6).toFixed(2)+'%,0,0) scale(1.08)'})}
+ const nh=nav.offsetHeight/2,mr=memSec.getBoundingClientRect(),lit=mr.top<nh&&mr.bottom>nh;if(nav.classList.contains('lit')!==lit)nav.classList.toggle('lit',lit);
+ const br=bookSec.getBoundingClientRect(),fr=foot.getBoundingClientRect();mbar.classList.toggle('up',scrollY>innerHeight*.7&&!(br.top<innerHeight*.9&&br.bottom>0)&&!(fr.top<innerHeight*.95)&&!['stack','members'].some(i=>{const q=document.getElementById(i).getBoundingClientRect();return q.top<innerHeight*.9&&q.bottom>innerHeight*.15}));
+ const sy=scrollY;nav.classList.toggle('top',sy<8);nav.style.setProperty('--sp',(sy/Math.max(1,document.documentElement.scrollHeight-innerHeight)).toFixed(4));
+ if(sy>innerHeight)document.body.classList.remove('hint-on');
+ if(!desk){const d=sy-lastY;if(Math.abs(d)>8){navHid=d>0&&sy>innerHeight*.8;lastY=sy}}else navHid=false;
+ if(nav.classList.contains('hid')!==navHid)nav.classList.toggle('hid',navHid);
+ if(desk){const y=innerHeight*.4;let on=null;for(const [a,t] of navLinks){if(!t)continue;const r=t.getBoundingClientRect();if(r.top<=y&&r.bottom>y){on=a;break}}
+  if(on!==curLink){if(curLink)curLink.removeAttribute('aria-current');if(on)on.setAttribute('aria-current','true');curLink=on}}
+ heroFrame();lightFrame();auFrame();
+ requestAnimationFrame(tick)}
+
+/* ---------- the red-light room: an LED panel drawn live over a real photo, breathing at six breaths a minute ---------- */
+const lbg=$('#lbg'),lcv=$('#lcv');const LG={gl:null,vis:false,img:null,pw:0};
+const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}';
+const FS='precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 res,isz;uniform float time,lv,pw,mob;uniform vec4 pr;'+
+ 'vec2 cover(vec2 uv){float ra=res.x/res.y,ia=isz.x/isz.y;vec2 s=ra>ia?vec2(1.,ia/ra):vec2(ra/ia,1.);vec2 o=(1.-s)*vec2(.4,.4);return uv*s+o;}'+
+ 'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+
+ 'float box(vec2 p,vec2 b){vec2 d=abs(p)-b;return length(max(d,0.))+min(max(d.x,d.y),0.);}'+
+ 'void main(){vec2 uv=cover(v);vec3 c=texture2D(t,uv).rgb;'+
+ 'vec2 px=v*res;vec2 p0=pr.xy*res,p1=pr.zw*res,c0=(p0+p1)*.5,hb=(p1-p0)*.5;float d=box(px-c0,hb);'+
+ /* breathing: a ten-second cycle, nudged by the music */
+ 'float br=(.8+.2*sin(time*.6283))*(1.+.12*lv)*pw;'+
+ 'float g=exp(-max(d,0.)/(res.y*.2));float g2=exp(-max(d,0.)/(res.y*.06));'+
+ 'c*=mix(1.,.62,pw*.6);c+=c*vec3(1.4,.32,.24)*g*br*1.3;c+=vec3(.85,.1,.06)*(g*.12+g2*.22)*br;'+
+ 'if(d<2.){float cs=max(9.,min(17.,res.y/46.));vec2 q=px-p0;vec2 id=floor(q/cs);vec2 f=mod(q,cs)-cs*.5;float r=length(f);float n=h(id);'+
+ /* rows light from the bottom up as the panel powers on */
+ 'float row=1.-q.y/(hb.y*2.);float on=smoothstep(0.,.06,pw*1.12-row);'+
+ 'float nir=mod(id.x+id.y,2.);vec3 led=mix(vec3(1.,.2,.12),vec3(.42,.06,.05),nir);float fl=.92+.08*sin(time*(1.7+n*2.3)+n*40.);'+
+ 'float dt=smoothstep(cs*.22,cs*.08,r);float halo=exp(-r*r/(cs*cs*.11));'+
+ 'vec3 pc=c*.3+vec3(.04,.016,.014)+vec3(.2,.06,.05)*(dt*.8+halo*.25)*(1.-on)+led*(dt*1.5+halo*.55)*on*fl*(br/max(pw,.001)*.85+.15)*pw+vec3(.55,.07,.05)*on*br*.22;'+
+ 'float edge=smoothstep(2.,-3.,d);c=mix(c,pc,edge);c+=vec3(.25,.05,.04)*smoothstep(3.,0.,abs(d))*.6;}'+
+ 'float vg=smoothstep(1.35,.3,length((v-.5)*vec2(1.1,1.)));c*=mix(.72,1.,vg);gl_FragColor=vec4(c,1.);}';
+function lightInit(){if(LG.gl||LG.busy||reduce)return;LG.busy=true;const gl=lcv.getContext('webgl',{alpha:false,antialias:false,premultipliedAlpha:false});if(!gl){LG.busy=false;return}
+ const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){LG.busy=false;return}gl.useProgram(pr);
+ const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ const im=new Image();im.decoding='async';im.src=innerWidth<=1020?'assets/room-m.webp':'assets/room.webp';
+ im.decode().then(()=>{const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
+  LG.u={};['res','isz','time','lv','pw','pr','mob'].forEach(n=>LG.u[n]=gl.getUniformLocation(pr,n));LG.gl=gl;LG.img=im;LG.busy=false;lbg.classList.add('live')}).catch(()=>{LG.busy=false});
+ lcv.addEventListener('webglcontextlost',e=>{e.preventDefault();LG.gl=null;lbg.classList.remove('live')})}
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{LG.vis=es[0].isIntersecting;if(LG.vis)lightInit()},{rootMargin:'400px 0px'}).observe(lightSec);
+function lightFrame(){const gl=LG.gl;if(!gl||!LG.vis||document.hidden)return;const dpr=Math.min(1.5,devicePixelRatio||1)*.9,w=Math.round(lcv.clientWidth*dpr),h=Math.round(lcv.clientHeight*dpr);if(!w||!h)return;
+ if(lcv.width!==w||lcv.height!==h){lcv.width=w;lcv.height=h;gl.viewport(0,0,w,h)}
+ const r=lightSec.getBoundingClientRect(),target=clamp((innerHeight-r.top)/(innerHeight*.85));LG.pw+=(target-LG.pw)*.05;
+ const mob=innerWidth<=1020,P=mob?[.6,.07,.92,.66]:[.64,.1,.9,.86];
+ const U=LG.u;gl.uniform2f(U.res,w,h);gl.uniform2f(U.isz,LG.img.naturalWidth,LG.img.naturalHeight);gl.uniform1f(U.time,performance.now()/1000);gl.uniform1f(U.lv,window.__swAudio.playing?(window.__swAudio.level||0):0);gl.uniform1f(U.pw,LG.pw);gl.uniform1f(U.mob,mob?1:0);gl.uniform4f(U.pr,P[0],P[1],P[2],P[3]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+
+/* ---------- booking: four steps, validated, and nothing leaves the page ---------- */
+const OFFERS={sampler:['First visit sampler',59,'Sauna, plunge, red light and boots. About 75 minutes.',['sa','cp','rl','bt']],chamber:['Chamber intro',69,'Forty-five minutes in the mild hyperbaric chamber.',['ch']],both:['Sampler + chamber',119,'Everything, about two hours. Bring a book.',['sa','cp','rl','bt','ch']]};
+const BK={step:0,offer:'sampler',date:'',slot:'',stack:null,member:'',q:new Set(),none:false,ack:false,name:'',email:'',phone:'',remind:'email',notes:'',waiver:false,adult:false,sent:false};
+const stepEl=$('#step'),progLis=$$('#prog li');
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const D=s=>new Date(s+'T12:00:00');
+const niceD=s=>D(s).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const shortD=s=>D(s).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const today=new Date();today.setHours(12,0,0,0);let calM=new Date(today.getFullYear(),today.getMonth(),1,12);
+const CLOSED={'12-25':1,'01-01':1};
+function dayOk(dt){const dd=Math.round((dt-today)/864e5),k=String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');return dd>=1&&dd<=28&&!CLOSED[k]}
+function slots(k){const w=D(k).getDay(),wk=w===0||w===6;let s=wk?['8:00 am','10:30 am','1:00 pm','3:30 pm']:['7:00 am','9:30 am','12:00 pm','4:30 pm','6:30 pm'];if(BK.offer==='both')s=s.slice(0,-1);return s.map(t=>[t,hsh('sw'+k+t+BK.offer)<.34])}
+function field(id,lab,type,val,extra){return'<div class="field"><label for="'+id+'">'+lab+'</label><input id="'+id+'" type="'+type+'" value="'+esc(val||'')+'" '+(extra||'')+' aria-describedby="'+id+'-e"><span class="err" id="'+id+'-e" aria-live="polite"></span></div>'}
+function stackLine(s){return s.goal+' · '+s.list.map(x=>MOD[x.m].s+' '+x.min+'′').join(', ')}
+function healthFlags(){const mods=OFFERS[BK.offer][3],out={};BK.q.forEach(k=>{const r=SCR.find(s=>s[0]===k);if(!r)return;for(const m of mods){const f=r[2][m];if(!f)continue;const cur=out[m];if(f==='skip'||(f==='ask'&&cur!=='skip')||(!cur))out[m]=f}});return out}
+const docFlags=()=>Object.entries(healthFlags()).filter(([m,f])=>f!=='try');
+function renderStep(focus){const s=BK.step;progLis.forEach((li,i)=>{li.classList.toggle('on',i<=s);i===s?li.setAttribute('aria-current','step'):li.removeAttribute('aria-current')});
+ let h='';
+ if(BK.sent){const o=OFFERS[BK.offer];h='<h3 tabindex="-1">See you soon, '+esc(BK.name.split(' ')[0])+'. That’s a demo booking.</h3><p class="lead" style="font-size:16px">On a real site you’d get a confirmation by '+(BK.remind==='text'?'text':'email')+' within a few minutes, with directions, parking and what to bring. <b>This is a demo. Nothing was sent.</b></p>'+
+  '<div class="demo">'+esc(o[0])+' ('+usd(o[1])+', pay at the studio) on '+esc(niceD(BK.date))+' at '+esc(BK.slot)+'. Availability shown is a sample.'+(docFlags().length?' We’d look for your doctor’s OK before the flagged sessions.':'')+'</div><div class="fnav"><span></span><button class="btn ink" type="button" data-again>Start again</button></div>';
+  stepEl.innerHTML=h;progLis.forEach(li=>li.classList.add('on'));if(focus)stepEl.querySelector('h3').focus();return}
+ if(s===0){const y=calM.getFullYear(),m=calM.getMonth(),first=new Date(y,m,1,12),dn=new Date(y,m+1,0).getDate(),lead=first.getDay(),canBack=calM>new Date(today.getFullYear(),today.getMonth(),1,12),canFwd=new Date(y,m+1,1,12)<new Date(today.getTime()+28*864e5);
+  let g='';['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(d=>g+='<span class="wd" aria-hidden="true">'+d+'</span>');for(let i=0;i<lead;i++)g+='<span></span>';
+  for(let d=1;d<=dn;d++){const dt=new Date(y,m,d,12),k=iso(dt),ok=dayOk(dt)&&slots(k).some(x=>!x[1]);g+='<button type="button" data-td="'+k+'"'+(ok?'':' disabled')+' class="'+(BK.date===k?'sel':'')+'" aria-label="'+niceD(k)+(ok?', times available':', not available')+'"'+(BK.date===k?' aria-pressed="true"':'')+'>'+d+'</button>'}
+  const sl=BK.date?slots(BK.date):[];
+  h='<h3 tabindex="-1">Choose your intro</h3>'+(BK.stack?'<div class="estbox">From the session menu: <b>'+esc(stackLine(BK.stack))+'</b>. We’ve picked the intro that covers it.</div>':'')+
+   '<div class="ocards" role="radiogroup" aria-label="Intro offer" style="margin-top:14px">'+Object.entries(OFFERS).map(([k,o])=>'<label class="ocard"><input type="radio" name="offer" value="'+k+'"'+(BK.offer===k?' checked':'')+'><span><b>'+o[0]+'</b><em>'+usd(o[1])+'</em> <span class="sample">Sample price</span><small>'+o[2]+'</small></span></label>').join('')+'</div>'+
+   '<div class="field"><span class="sub" id="tdL">Pick a day</span><div class="cal"><div class="ch"><button type="button" data-m="-1" aria-label="Previous month"'+(canBack?'':' disabled')+'>‹</button><b aria-live="polite">'+MON[m]+' '+y+'</b><button type="button" data-m="1" aria-label="Next month"'+(canFwd?'':' disabled')+'>›</button></div><div class="gr" role="group" aria-labelledby="tdL">'+g+'</div><div class="lg"><span>Next four weeks</span><span class="sample">Sample availability</span></div></div><span class="err" id="td-e" aria-live="polite"></span></div>'+
+   (BK.date?'<div class="field"><span class="sub" id="tsL">Pick a time on '+esc(shortD(BK.date))+'</span><div class="chips" role="radiogroup" aria-labelledby="tsL">'+sl.map(([t,tk])=>'<label class="chip"><input type="radio" name="slot" value="'+esc(t)+'"'+(BK.slot===t?' checked':'')+(tk?' disabled':'')+'><span>'+esc(t)+(tk?' · taken':'')+'</span></label>').join('')+'</div><span class="err" id="ts-e" aria-live="polite"></span></div>':'')}
+ if(s===1){const fl=healthFlags(),keys=Object.keys(fl);
+  h='<h3 tabindex="-1">A few health questions</h3><p class="hintp" style="margin-top:-8px">Tick any that apply to you. This is a sample questionnaire; at the studio we go through it with you. It isn’t medical advice.</p>'+
+  '<div class="qs" role="group" aria-label="Health questions">'+SCR.map(([k,t])=>'<label><input type="checkbox" name="hq" value="'+k+'"'+(BK.q.has(k)?' checked':'')+'>'+t+'</label>').join('')+
+  '<label class="none"><input type="checkbox" name="hnone" id="hnone"'+(BK.none?' checked':'')+'>None of these apply to me</label></div><span class="err" id="hq-e" aria-live="polite"></span>'+
+  (docFlags().length?'<div class="estbox warn" aria-live="polite"><b>We’ll hold your time.</b> Before these parts of your '+OFFERS[BK.offer][0].toLowerCase()+', we’ll ask for your doctor’s OK, or swap them for something else:<br>'+docFlags().map(([m,f])=>'· '+MOD[m].n+': '+FLAGTXT[f].toLowerCase()).join('<br>')+'</div><label class="check"><input type="checkbox" id="hack"'+(BK.ack?' checked':'')+'>I’ll check with my doctor before the sessions marked above.</label><span class="err" id="hack-e" aria-live="polite"></span>':'')+
+  (fl.ch==='try'?'<p class="estbox">Uneasy in small spaces? We’ll show you the chamber with the zip open first, and the attendant stays at the window. Stop any time and we’ll swap in the boots.</p>':'')}
+ if(s===2){h='<h3 tabindex="-1">About you</h3>'+field('bkName','Your name','text',BK.name,'autocomplete="name"')+'<div class="cols2">'+field('bkEmail','Email','email',BK.email,'autocomplete="email" inputmode="email"')+field('bkPhone','Mobile <span style="color:var(--pmut);font-weight:500">optional</span>','tel',BK.phone,'autocomplete="tel" inputmode="tel" placeholder="(480) 555-0123"')+'</div>'+
+  '<div class="field"><span class="sub" id="rmL">Reminders by</span><div class="chips" role="radiogroup" aria-labelledby="rmL">'+[['email','Email'],['text','Text message']].map(([k,t])=>'<label class="chip"><input type="radio" name="remind" value="'+k+'"'+(BK.remind===k?' checked':'')+'><span>'+t+'</span></label>').join('')+'</div></div>'+
+  '<div class="field"><span class="sub">Waiver <span class="sample">Sample text</span></span><div class="waiver" tabindex="0" role="region" aria-label="Sample waiver text"><p>I understand that Second Wind offers wellness services, not medical treatment, and that its staff do not diagnose or treat any condition. The FDA has not evaluated the wellness statements made about these services.</p><p>I have answered the health questions truthfully and will tell staff about any change. I will stop any session if I feel unwell, dizzy or uncomfortable, and I may stop at any time.</p><p>I understand heat, cold, pressure, light and compression carry some risk, including discomfort, ear pressure, light-headedness and skin irritation, and I accept those risks for myself.</p><p>This is sample text for a demo site and is not a legal document.</p></div></div>'+
+  '<label class="check"><input type="checkbox" id="bkW"'+(BK.waiver?' checked':'')+'>I’ve read the waiver and agree to it.</label><span class="err" id="bkW-e" aria-live="polite"></span>'+
+  '<label class="check" style="margin-top:4px"><input type="checkbox" id="bkA"'+(BK.adult?' checked':'')+'>I’m 18 or older.</label><span class="err" id="bkA-e" aria-live="polite"></span>'}
+ if(s===3){const o=OFFERS[BK.offer],fl=healthFlags(),rows=[['Visit',o[0]+' · '+usd(o[1])+' at the studio'],['When',niceD(BK.date)+' · '+BK.slot],BK.stack?['From the menu',stackLine(BK.stack)]:null,['Health',docFlags().length?'Doctor’s OK first for: '+docFlags().map(([m])=>MOD[m].s.toLowerCase()).join(', '):'Nothing flagged'],BK.member?['Interested in',BK.member+' membership, after this visit']:null,['You',BK.name+' · '+BK.email+(BK.phone?' · '+BK.phone:'')+' · reminders by '+(BK.remind==='text'?'text':'email')],['Waiver','Signed (sample)']].filter(Boolean);
+  h='<h3 tabindex="-1">Check and book</h3><dl class="review">'+rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl><p class="hintp">Free to reschedule up to 12 hours before. Nothing is charged online.</p>'}
+ h+='<div class="fnav">'+(s>0?'<button class="back" type="button" data-back>← Back</button>':'<span></span>')+'<button class="btn '+(s===3?'hot':'ink')+'" type="button" data-next>'+(s===3?'Book my visit (demo)':'Continue')+' <i aria-hidden="true">→</i></button></div>';
+ stepEl.innerHTML=h;if(focus){const t=stepEl.querySelector('h3');t&&t.focus({preventScroll:true})}}
+function err(id,m){const e=$('#'+id+'-e');if(e)e.textContent=m;const i=$('#'+id);if(i)i.setAttribute('aria-invalid',m?'true':'false');return!m}
+function collect(){const s=BK.step;
+ if(s===0){const c=stepEl.querySelector('[name=slot]:checked');BK.slot=c?c.value:'';const a=err('td',BK.date?'':'Pick a day for your visit.');const b=BK.date?err('ts',BK.slot?'':'Pick a time.'):true;return a&&b}
+ if(s===1){const any=BK.q.size>0;let ok=err('hq',any||BK.none?'':'Tick any that apply, or “None of these apply to me”.');
+  if(ok&&docFlags().length){BK.ack=!!($('#hack')&&$('#hack').checked);ok=err('hack',BK.ack?'':'Please confirm you’ll check with your doctor first.')}return ok}
+ if(s===2){BK.name=$('#bkName').value.trim();BK.email=$('#bkEmail').value.trim();BK.phone=$('#bkPhone').value.trim();const r=stepEl.querySelector('[name=remind]:checked');BK.remind=r?r.value:'email';BK.waiver=$('#bkW').checked;BK.adult=$('#bkA').checked;
+  const a=err('bkName',BK.name.length<2?'Please tell us your name.':''),b=err('bkEmail',!BK.email?'We need an email for your confirmation.':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(BK.email)?'':'That email looks incomplete. Check the part after the @.');
+  const ph=BK.phone.replace(/[\s().+-]/g,'').replace(/^1(?=\d{10}$)/,''),c=err('bkPhone',(BK.remind==='text'&&!ph)?'Add a mobile number for text reminders.':ph&&!/^\d{10}$/.test(ph)?'Use a 10-digit US number, like (480) 555-0123.':'');
+  const w=err('bkW',BK.waiver?'':'Please read and agree to the waiver.'),ad=err('bkA',BK.adult?'':'Intro visits are for adults; under 18s book by phone with a guardian.');
+  const bad=stepEl.querySelector('[aria-invalid=true]');if(bad)bad.focus();return a&&b&&c&&w&&ad}
+ return true}
+stepEl.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.hasAttribute('data-next')){if(!collect())return;if(BK.step===3){BK.sent=true;SFX.done();renderStep(true);return}BK.step++;SFX.tick();renderStep(true);return}
+ if(t.hasAttribute('data-back')){BK.step--;renderStep(true);return}
+ if(t.hasAttribute('data-again')){Object.assign(BK,{step:0,sent:false,ack:false,date:'',slot:'',waiver:false,adult:false});renderStep(true);return}
+ if(t.dataset.m){calM=new Date(calM.getFullYear(),calM.getMonth()+ +t.dataset.m,1,12);renderStep();stepEl.querySelector('[data-m="'+t.dataset.m+'"]:not(:disabled)')?.focus();return}
+ if(t.dataset.td){BK.date=t.dataset.td;BK.slot='';SFX.tick();renderStep();stepEl.querySelector('[data-td="'+BK.date+'"]')?.focus()}});
+stepEl.addEventListener('change',e=>{const t=e.target;
+ if(t.name==='offer'){BK.offer=t.value;if(BK.date&&!slots(BK.date).some(x=>!x[1]))BK.date='';BK.slot='';SFX.pick();renderStep();stepEl.querySelector('[name=offer][value='+BK.offer+']')?.focus();return}
+ if(t.name==='slot'){BK.slot=t.value;err('ts','');SFX.tick()}
+ if(t.name==='hq'){t.checked?BK.q.add(t.value):BK.q.delete(t.value);if(t.checked)BK.none=false;SFX.tick();renderStep();stepEl.querySelector('[name=hq][value='+t.value+']')?.focus();return}
+ if(t.name==='hnone'){BK.none=t.checked;if(t.checked)BK.q.clear();SFX.tick();renderStep();$('#hnone')?.focus();return}
+ if(t.id==='hack'){BK.ack=t.checked;err('hack','')}
+ if(t.matches('.chip input'))SFX.tick()});
+stepEl.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true'){e.target.setAttribute('aria-invalid','false');const m=$('#'+e.target.id+'-e');if(m)m.textContent=''}});
+stepEl.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=checkbox]):not([type=radio])')){e.preventDefault();stepEl.querySelector('[data-next]')?.click()}});
+$('#stackBook').addEventListener('click',()=>{const list=active().filter(s=>!s.out),P=pricing(active());if(!list.length)return;
+ BK.stack={goal:GOALS[ST.goal].n,list};BK.offer=P.on.has('ch')?(['sa','cp','rl','bt'].some(m=>P.on.has(m))?'both':'chamber'):'sampler';
+ BK.q=new Set(ST.flags);BK.none=false;BK.step=0;BK.sent=false;BK.slot='';if(BK.date&&!slots(BK.date).some(x=>!x[1]))BK.date='';SFX.pick();renderStep();
+ go2('#book');setTimeout(()=>$('#bookH').focus({preventScroll:true}),reduce?0:700);toast('Your session is in the booking'+(ST.flags.size?', with your screening answers.':'.'))});
+
+/* ---------- FAQ: animate open and close ---------- */
+$$('.faq details').forEach(d=>{const s=d.querySelector('summary'),a=d.querySelector('.ans');s.addEventListener('click',e=>{if(reduce)return;e.preventDefault();if(d.classList.contains('closing'))return;
+ if(d.open){const h=a.offsetHeight;d.classList.add('closing');a.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:420,easing:'cubic-bezier(.45,0,.2,1)'}).onfinish=()=>{d.open=false;d.classList.remove('closing')}}
+ else{d.open=true;const h=a.offsetHeight;a.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:520,easing:'cubic-bezier(.22,1,.36,1)'});SFX.tick()}})});
+
+/* ---------- small things ---------- */
+$('#copyBtn').addEventListener('click',()=>{const t=$('#handle').textContent;const ok=()=>toast('Copied '+t);if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,()=>toast('Instagram: '+t));else toast('Instagram: '+t)});
+if(!reduce&&matchMedia('(pointer:fine)').matches)$$('.btn.hot').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left-r.width/2)*.12).toFixed(1)+'px');b.style.setProperty('--my',((e.clientY-r.top-r.height/2)*.2).toFixed(1)+'px')});b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','0px');b.style.setProperty('--my','0px')})});
+
+/* ---------- tab icon: the red light breathes, the ice half turns ---------- */
+const fav=document.getElementById('fav'),fcv=document.createElement('canvas');fcv.width=fcv.height=64;let favT=0,favP=0;
+function drawFav(x,ph){x.clearRect(0,0,64,64);const k=(Math.sin(ph*.63)+1)/2;
+ x.fillStyle='#130c0a';x.beginPath();x.roundRect?x.roundRect(0,0,64,64,14):x.rect(0,0,64,64);x.fill();
+ const g=x.createRadialGradient(32,32,4,32,32,30);g.addColorStop(0,'rgba(226,72,61,'+(.35+k*.35)+')');g.addColorStop(1,'rgba(226,72,61,0)');x.fillStyle=g;x.fillRect(0,0,64,64);
+ x.save();x.translate(32,32);x.rotate(ph*.25);x.fillStyle='#e2483d';x.beginPath();x.arc(0,0,12,-Math.PI/2,Math.PI/2);x.fill();x.fillStyle='#9ed6e8';x.beginPath();x.arc(0,0,12,Math.PI/2,Math.PI*1.5);x.fill();x.restore()}
+function favDraw(){const x=fcv.getContext('2d');if(!x||!fav)return;favP+=.14;drawFav(x,favP);try{fav.setAttribute('href',fcv.toDataURL('image/png'))}catch(e){}}
+function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!favT){favT=setInterval(favDraw,160)}else if(!on&&favT){clearInterval(favT);favT=0}}
+
+/* ---------- start ---------- */
+renderStack();renderCalc();renderStep();
+window.__swST=ST;window.__swBK=BK;window.__swSound=TR;window.__swAU=AU;window.__swCosts=costs;window.__swPricing=()=>pricing(active());window.__swDrawFav=drawFav;window.__swLG=LG;
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
