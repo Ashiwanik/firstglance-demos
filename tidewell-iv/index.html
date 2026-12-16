@@ -1,0 +1,1372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Tidewell Mobile IV</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/svg+xml" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230b1b20'/%3E%3Cpath d='M32 9C25 20 17 29 17 39a15 15 0 0 0 30 0c0-10-8-19-15-30z' fill='none' stroke='%23eef1ec' stroke-width='3'/%3E%3Cpath d='M18.2 42h27.6a15 15 0 0 1-27.6 0z' fill='%237fd6c8'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="description" content="Tidewell Mobile IV sends registered nurses to your Las Vegas hotel room, home or event to set up IV hydration drips. Strip hotels, Henderson and Summerlin, 7am to 11pm. Build your drip, see a sample price and session time, check nurse ETA for your ZIP or hotel, and book with a short health screening.">
+<meta name="theme-color" content="#0b1b20">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tidewell Mobile IV · Las Vegas">
+<meta property="og:description" content="Registered nurses bring IV hydration to your hotel room, home or event on the Strip, in Henderson and Summerlin. Build your drip and see a sample price in a minute.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A quiet hotel room with sheer curtains and the words Tidewell Mobile IV, Las Vegas.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tidewell Mobile IV · Las Vegas">
+<meta name="twitter:description" content="IV hydration set up by registered nurses in your Las Vegas hotel room, home or event. Sample pricing, nurse ETA by ZIP, group bookings.">
+<meta name="twitter:image" content="assets/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" imagesrcset="assets/hero-poster-m.webp 720w, assets/hero-poster.webp 1280w" imagesizes="(max-width: 1020px) 100vw, 50vw" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","MedicalBusiness"],"name":"Tidewell Mobile IV","description":"Mobile IV hydration in Las Vegas: registered nurses set up IV drips in hotel rooms, homes and events on the Strip, in Henderson and Summerlin. Demo concept site for a fictional business.","address":{"@type":"PostalAddress","addressLocality":"Paradise","addressRegion":"NV","postalCode":"89119","addressCountry":"US"},"telephone":"+1-702-555-0147","areaServed":["Las Vegas Strip","Paradise","Henderson","Green Valley","Anthem","Summerlin","Spring Valley","Enterprise","Downtown Las Vegas","Southern Highlands"],"priceRange":"USD 159–334 per drip (sample)","currenciesAccepted":"USD","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"23:00"}],"sameAs":[]}</script>
+<style>
+/* metric-matched fallbacks so the web fonts swap in without moving the layout */
+@font-face{font-family:"IS fb";src:local("Georgia"),local("Times New Roman"),local("Liberation Serif"),local("Tinos");size-adjust:88%;ascent-override:100%;descent-override:26%;line-gap-override:0%}
+@font-face{font-family:"FT fb";src:local("Arial"),local("Helvetica"),local("Liberation Sans"),local("Arimo");size-adjust:100%;ascent-override:95%;descent-override:25%;line-gap-override:0%}
+/* Concept: a Las Vegas hotel room at dusk. Stucco-and-linen ground, desert-night ink, saline teal for every action,
+   and one warm note (the last light over Red Rock) kept for the bag and the night. Instrument Serif set very large and
+   soft for calm; Figtree for every number someone compares. The drop is the recurring shape. */
+:root{color-scheme:light;
+--sand:#efe9e0;--sand2:#e6ded2;--paper:#f8f5f0;--card:#fbf9f5;
+--ink:#0f2529;--ink2:#28403f;--mut:#51625f;
+--teal:#0d6b66;--teal-d:#09524e;--teal-l:#7fd6c8;--teal-t:#d4ebe5;--dusk:#e3895c;--dusk-l:#f2b48c;
+--night:#0a1a1f;--night2:#11272d;--moon:#eef1ec;--nmut:#a3b6b3;
+--bad:#a3322c;--bad-bg:#f7e2dc;--warn:#8a5a10;--warn-bg:#f6ead2;--ok:#1d6a4a;
+--ink-rgb:15,37,41;--sand-rgb:239,233,224;--teal-rgb:13,107,102;--night-rgb:10,26,31;--moon-rgb:238,241,236;
+--line:rgba(var(--ink-rgb),.13);--line2:rgba(var(--ink-rgb),.26);--nline:rgba(var(--moon-rgb),.15);
+--d:"Instrument Serif","IS fb",Georgia,serif;--b:"Figtree","FT fb",system-ui,-apple-system,"Segoe UI",sans-serif;
+--pad:clamp(88px,11vw,168px);--g:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px));
+--ease:cubic-bezier(.22,1,.36,1);--r:18px}
+@media(min-width:700px){:root{--g:max(clamp(24px,4.4vw,64px),env(safe-area-inset-left,0px));--gr:max(clamp(24px,4.4vw,64px),env(safe-area-inset-right,0px))}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+p,li,dd,figcaption,blockquote,summary,small{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+.num{font-variant-numeric:tabular-nums lining-nums}
+html{scroll-behavior:smooth;background:var(--sand);-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--sand);color:var(--ink);font:400 17px/1.6 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--teal);color:#fff}
+img,video,canvas,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+.dk :focus-visible,.film :focus-visible{outline-color:var(--teal-l)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:var(--g);top:10px;z-index:100;background:var(--ink);color:var(--moon);padding:10px 16px;border-radius:10px;transform:translateY(-200%);transition:transform .2s}
+.skip:focus{transform:none}
+.wrap{max-width:1440px;margin:0 auto;padding-left:var(--g);padding-right:var(--gr)}
+h1,h2,h3{font-family:var(--d);font-weight:400;letter-spacing:-.012em;line-height:1}
+h2{font-size:clamp(2.6rem,5.6vw,5.4rem)}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--teal)}
+.dk h2 em,.film h2 em{color:var(--teal-l)}
+.eye{font:600 12px/1.4 var(--b);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.eye::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+.dk .eye{color:var(--teal-l)}
+.fine{font-size:13.5px;line-height:1.55;color:var(--mut)}
+.dk .fine{color:var(--nmut)}
+.tag{display:inline-block;font:600 10px/1 var(--b);letter-spacing:.12em;text-transform:uppercase;padding:5px 7px 4px;border-radius:99px;border:1px solid var(--line2);color:var(--mut);vertical-align:middle;white-space:nowrap}
+.dk .tag{border-color:var(--nline);color:var(--nmut)}
+.shead{max-width:820px;margin-bottom:clamp(40px,6vw,80px)}
+.shead h2{margin:20px 0 22px}
+.shead>p:last-child{font-size:18px;color:var(--ink2);max-width:40em}
+
+/* buttons */
+.btn{--bg:var(--teal);--fg:#fff;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:99px;background:var(--bg);color:var(--fg);border:1px solid var(--bg);font:600 15.5px/1 var(--b);text-decoration:none;cursor:pointer;transition:transform .35s var(--ease),background .25s,box-shadow .35s var(--ease);white-space:nowrap;position:relative}
+.btn:hover{background:var(--teal-d);border-color:var(--teal-d);transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(var(--teal-rgb),.6)}
+.btn:active{transform:translateY(0) scale(.98);transition-duration:.08s}
+.btn span{transition:transform .35s var(--ease)}.btn:hover span{transform:translateX(3px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{background:rgba(var(--ink-rgb),.05);border-color:var(--ink);box-shadow:none}
+.btn.light{--bg:var(--moon);--fg:var(--night)}.btn.light:hover{background:#fff;border-color:#fff}
+.btn.ghost.light{color:var(--moon);border-color:rgba(var(--moon-rgb),.35)}.btn.ghost.light:hover{background:rgba(var(--moon-rgb),.08);border-color:var(--moon)}
+.btn.sm{min-height:40px;padding:0 18px;font-size:14px}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:transform .45s var(--ease),background .3s,color .3s;color:var(--ink)}
+.nav::before{content:"";position:absolute;inset:0;background:rgba(var(--sand-rgb),.82);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line);transition:opacity .3s,background .3s}
+.nav.top::before{opacity:0}
+.nav.drk{color:var(--moon)}.nav.drk::before{background:rgba(var(--night-rgb),.72);border-color:var(--nline)}
+.nav.hid{transform:translateY(-110%)}
+.nin{position:relative;display:flex;align-items:center;gap:24px;height:68px;max-width:1440px;margin:0 auto;padding-left:var(--g);padding-right:var(--gr)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{color:currentColor}.brand .lvl{transform-box:fill-box;transform-origin:50% 100%;transition:transform .6s var(--ease)}
+.brand span{display:flex;flex-direction:column;line-height:1}
+.brand b{font:400 26px/1 var(--d);letter-spacing:-.01em}
+.brand small{font:600 9.5px/1 var(--b);letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-top:4px}
+.nav ul{display:flex;gap:4px;list-style:none;margin-left:12px}
+.nav ul a{display:block;padding:8px 12px;border-radius:99px;font-size:14.5px;font-weight:500;text-decoration:none;opacity:.78;transition:opacity .2s,background .2s}
+.nav ul a:hover{opacity:1;background:rgba(127,127,127,.1)}
+.nav ul a[aria-current]{opacity:1;box-shadow:inset 0 -1.5px 0 currentColor;border-radius:0}
+.nact{margin-left:auto;display:flex;align-items:center;gap:10px}
+.tel{font-weight:600;font-size:14.5px;text-decoration:none;padding:8px 6px}
+.snd{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:99px;border:1px solid currentColor;border-color:rgba(127,127,127,.38);background:transparent;cursor:pointer;font:600 11px/1 var(--b);letter-spacing:.12em;text-transform:uppercase;--lv:0}
+.snd:hover{border-color:currentColor}
+.eq{display:flex;align-items:flex-end;gap:2px;height:12px}
+.eq i{width:2px;height:100%;background:currentColor;border-radius:1px;transform-origin:50% 100%;transform:scaleY(calc(.25 + var(--lv)*.75));transition:transform .12s}
+.eq i:nth-child(2){transform:scaleY(calc(.25 + var(--lv)*.5))}.eq i:nth-child(3){transform:scaleY(calc(.25 + var(--lv)*.95))}.eq i:nth-child(4){transform:scaleY(calc(.2 + var(--lv)*.4))}
+.snd[aria-pressed=false] .eq i{transform:scaleY(.18)}
+.prog{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--teal);transform-origin:0 50%;transform:scaleX(var(--sp,0))}
+.nav.drk .prog{background:var(--teal-l)}
+.hsnd{position:absolute;right:var(--gr);top:calc(100% + 8px);background:var(--ink);color:var(--moon);font:600 11.5px/1 var(--b);letter-spacing:.04em;padding:9px 13px;border-radius:99px;opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .4s var(--ease);pointer-events:none}
+body.snd-wait.hint-on .hsnd{opacity:1;transform:none}
+.hsnd.off{display:none}
+@media(max-width:1180px){.nav ul{display:none}}
+@media(max-width:700px){.tel{display:none}.nin{height:60px;gap:10px}.snd{padding:0 11px}.snd #sndLbl{display:none}.brand small{display:none}.brand b{font-size:24px}.hsnd{right:var(--gr)}}
+
+/* hero */
+.hero{padding-top:calc(68px + clamp(28px,5vw,72px));padding-bottom:clamp(48px,6vw,88px);position:relative}
+.hgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.htext{grid-column:1/7;padding-bottom:8px}
+h1{font-size:clamp(2.9rem,6.6vw,6.6rem);line-height:.95;margin:22px 0 26px;letter-spacing:-.02em}
+h1 .ln{display:block}
+.lead{font-size:clamp(17px,1.35vw,19px);color:var(--ink2);max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hfacts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(20px,3vw,44px);margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.hfacts dt{font:600 11px/1 var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.hfacts dd b{display:block;font:400 clamp(30px,2.8vw,40px)/1.1 var(--d);margin-top:8px}
+.hfacts dd b span{font-size:.55em}
+.hfacts dd small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.hvis{grid-column:7/13;position:relative}
+.hscreen{position:relative;border-radius:220px 220px var(--r) var(--r);overflow:hidden;aspect-ratio:4/4.6;background:#cfd3cf;transform:translateZ(0)}
+.hscreen img,.hscreen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%;transform:scale(var(--hz,1.04));transform-origin:50% 60%}
+.hscreen video{opacity:0;transition:opacity 1.2s}
+.hscreen video.on{opacity:1}
+.hcard{position:absolute;left:18px;bottom:18px;background:rgba(var(--sand-rgb),.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;box-shadow:0 18px 40px -22px rgba(0,0,0,.5)}
+.hc-t{font:600 10.5px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.hc-b{font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(var(--teal-rgb),.5);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--teal-rgb),.55)}70%{box-shadow:0 0 0 10px rgba(var(--teal-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--teal-rgb),0)}}
+.hvis figcaption{font-size:12px;color:var(--mut);margin-top:10px;text-align:right}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:clamp(48px,6vw,84px);padding-top:22px;border-top:1px solid var(--line)}
+.trust p{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.trust b{font-weight:600}
+.trust span{color:var(--mut);font-size:13px}
+@media(max-width:1020px){.hgrid{grid-template-columns:1fr}.htext,.hvis{grid-column:1/-1}.hvis{order:-1}.hscreen{aspect-ratio:16/11;border-radius:var(--r)}.trust{grid-template-columns:1fr 1fr}
+ .hero{padding-top:calc(60px + 16px)}h1{margin-top:16px}}
+@media(max-width:560px){.hscreen{aspect-ratio:16/10.5}.hfacts{grid-template-columns:1fr 1fr;row-gap:18px}.hfacts div:last-child{grid-column:1/-1}.trust{grid-template-columns:1fr;gap:14px}.cta .btn{flex:1 1 auto}.hcard{left:12px;bottom:12px;padding:10px 12px}}
+
+/* reveal (only below-the-fold items get hidden, by script) */
+.rv{transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.pre{opacity:0;transform:translateY(26px)}
+
+/* film */
+.film{position:relative;height:290vh;background:var(--night);color:var(--moon)}
+.film .fs{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--night)}
+.film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 55%}
+.film .knock{position:absolute;inset:0;background:var(--night);mix-blend-mode:multiply;display:grid;place-items:center}
+.film .knock span{font:italic 400 min(26vw,56vh)/.8 var(--d);letter-spacing:-.045em;color:#fff;white-space:nowrap;transform-origin:50% 52%;will-change:transform;padding:.1em .06em .06em}
+.film .fin{position:absolute;left:0;right:0;top:calc(84px + 5vh);text-align:center;font:600 11px var(--b);letter-spacing:.3em;text-transform:uppercase;color:var(--teal-l);padding:0 16px}
+.film .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--night-rgb),0) 25%,rgba(var(--night-rgb),.92)),linear-gradient(90deg,rgba(var(--night-rgb),.65),rgba(var(--night-rgb),0) 65%);opacity:0}
+.film .fcap{position:absolute;left:0;right:0;bottom:9vh;opacity:0;transform:translateY(30px);transition:opacity 1.1s,transform 1.4s var(--ease)}
+.film .fcap.on{opacity:1;transform:none}
+.film .fcap h2{font-size:clamp(2.7rem,6vw,5.8rem);max-width:11em;text-shadow:0 2px 30px rgba(5,15,18,.5)}
+.film .fcap p{max-width:35em;margin-top:20px;font-size:18px;color:rgba(var(--moon-rgb),.92)}
+.film .fcap small{display:block;margin-top:14px;font-size:12px;color:rgba(var(--moon-rgb),.66)}
+.film .fhint{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font:600 11px var(--b);letter-spacing:.28em;text-transform:uppercase;color:var(--nmut)}
+@media(max-width:700px){.film{height:240vh}.film .knock span{font-size:27vw}.film .fcap p{font-size:16.5px}}
+
+/* build */
+.build{padding:var(--pad) 0;position:relative}
+.bgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4.5vw,80px);align-items:start}
+.stagecol{position:sticky;top:88px}
+.stage{position:relative;border-radius:var(--r);overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#fdfbf7 0%,#ece5da 62%,#e2d9cb 100%);aspect-ratio:5/6;box-shadow:inset 0 0 0 1px var(--line)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.stage canvas:active{cursor:grabbing}
+.stage canvas:focus-visible{outline-offset:-4px}
+.stillbag{display:none}
+.stagehud{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;gap:12px;font:600 11px/1 var(--b);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);pointer-events:none}
+.sh-r{display:flex;align-items:center;gap:7px}
+.sh-r .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2.4s infinite}
+.contents{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.contents li{font-size:13px;font-weight:500;padding:7px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:7px;animation:pop .5s var(--ease)}
+.contents li i{width:9px;height:9px;border-radius:50%;background:var(--c,#cfe9f0);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.96)}}
+.ctrl{display:flex;flex-direction:column;gap:40px}
+.blk{border:0;min-width:0}
+.blk legend{display:flex;align-items:baseline;gap:14px;font:400 clamp(26px,2.4vw,34px)/1.1 var(--d);margin-bottom:18px;padding:0}
+.blk legend .n{font:italic 400 1em/1 var(--d);color:transparent;-webkit-text-stroke:1px var(--teal)}
+.blk legend small{font:500 13px var(--b);color:var(--mut)}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gopt,.seg label,.aopt{position:relative;display:block;cursor:pointer}
+.gopt input,.seg input,.aopt input,.chip input,.yn input{position:absolute;opacity:0;width:1px;height:1px}
+.gopt>span,.seg label>span,.aopt>span{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:border-color .2s,background .2s,box-shadow .3s,transform .3s var(--ease)}
+.gopt:hover>span,.seg label:hover>span,.aopt:hover>span{border-color:var(--line2);transform:translateY(-1px)}
+.gopt b,.seg b,.aopt b{font-weight:600;font-size:16px}
+.gopt small,.seg small,.aopt small{font-size:13.5px;color:var(--mut);line-height:1.45}
+.gopt input:checked+span,.seg input:checked+span,.aopt input:checked+span{border-color:var(--teal);background:#fff;box-shadow:0 0 0 1px var(--teal),0 14px 30px -20px rgba(var(--teal-rgb),.55)}
+.gopt input:focus-visible+span,.seg input:focus-visible+span,.aopt input:focus-visible+span,.chip input:focus-visible+span,.yn input:focus-visible+span{outline:2px solid var(--teal);outline-offset:3px}
+.seg{display:grid;gap:10px}.seg.two{grid-template-columns:1fr 1fr}
+.seg em{font:400 26px/1 var(--d);font-style:normal;margin-top:6px}
+.adds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aopt>span{flex-direction:row;gap:12px;align-items:flex-start}
+.aopt .sw{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);margin-top:2px;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.aopt .sw::after{content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.aopt input:checked+span .sw{background:var(--teal);border-color:var(--teal)}.aopt input:checked+span .sw::after{opacity:1}
+.aopt .ad{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.aopt .ap{font-weight:600;font-size:14px;margin-left:auto;padding-left:6px}
+.aopt .cdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.aopt.rx>span{border-style:dashed}
+.aopt.rx small b{font-weight:600;color:var(--warn)}
+.blk>.fine{margin-top:14px}
+.group{margin-top:16px;padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.gtop label{font-weight:600}
+.stepper{display:flex;align-items:center;gap:4px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:transparent;font-size:20px;cursor:pointer;transition:background .2s}
+.stepper button:hover{background:rgba(var(--ink-rgb),.06)}
+.stepper output{min-width:56px;text-align:center;font:400 40px/1 var(--d)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin-top:6px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--teal) var(--p,20%),var(--line2) var(--p,20%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line2)}
+input[type=range]::-moz-range-progress{height:4px;background:var(--teal);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--teal);margin-top:-11px;box-shadow:0 4px 12px -4px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--teal)}
+.gstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 14px}
+.gstats p{display:flex;flex-direction:column}
+.gstats b{font:400 30px/1.1 var(--d)}
+.gstats span{font-size:12.5px;color:var(--mut)}
+.gtiers{display:flex;gap:3px;margin-bottom:14px}
+.gtiers i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.gtiers i.on{background:var(--teal)}
+@media(max-width:1020px){.bgrid{grid-template-columns:1fr}.stagecol{position:relative;top:0}.stage{aspect-ratio:4/3.4}}
+@media(max-width:560px){.goals,.adds,.seg.two{grid-template-columns:1fr}.stage{aspect-ratio:1/1.02}.gstats{grid-template-columns:1fr 1fr}.ctrl{gap:32px}.seg.two#mode,.seg.two#sizes{grid-template-columns:1fr 1fr}.seg label>span{padding:14px}}
+
+/* summary + area */
+.sgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4.5vw,80px);margin-top:clamp(48px,6vw,88px);align-items:stretch}
+.sum{background:var(--night);color:var(--moon);border-radius:var(--r);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.sum::after{content:"";position:absolute;right:-30%;top:-40%;width:80%;height:90%;background:radial-gradient(closest-side,rgba(127,214,200,.18),transparent);pointer-events:none}
+.sum .eye{color:var(--teal-l)}.sum .tag{border-color:var(--nline);color:var(--nmut)}
+.sum h3{font-size:clamp(30px,3vw,42px)}
+.stot{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.stot b{font:400 clamp(56px,6vw,84px)/1 var(--d);letter-spacing:-.02em}
+.stot span{color:var(--nmut);font-size:15px}
+.srows{display:flex;flex-direction:column;border-top:1px solid var(--nline)}
+.srows div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--nline);font-size:14.5px}
+.srows dt{color:rgba(var(--moon-rgb),.85)}.srows dd{font-variant-numeric:tabular-nums;white-space:nowrap}
+.srows .disc dd{color:var(--teal-l)}
+.stime{display:flex;justify-content:space-between;font-size:15px;color:var(--nmut)}.stime b{color:var(--moon);font-weight:600}
+.sum .btn{--bg:var(--teal-l);--fg:var(--night);margin-top:6px}.sum .btn:hover{background:#a5e6da;border-color:#a5e6da}
+.sum .fine{color:var(--nmut)}
+.area{padding:clamp(24px,3vw,40px);border-radius:var(--r);background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
+.area h3{font-size:clamp(32px,3.2vw,46px);margin:14px 0 20px}
+.areaF{display:flex;gap:8px}
+.areaF input{flex:1;min-width:0;height:52px;border-radius:99px;border:1px solid var(--line2);background:#fff;padding:0 20px;font-size:16px}
+.areaF input:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(var(--teal-rgb),.18)}
+.areaF .btn{min-height:52px}
+#areaHint{margin-top:10px}
+.aout{margin-top:16px;min-height:0}
+.aout .res{padding:16px 18px;border-radius:14px;background:var(--teal-t);border:1px solid rgba(var(--teal-rgb),.25);animation:pop .5s var(--ease)}
+.aout .res.ext{background:var(--warn-bg);border-color:rgba(138,90,16,.25)}
+.aout .res.no{background:var(--bad-bg);border-color:rgba(163,50,44,.25)}
+.aout .res b{display:block;font:400 28px/1.1 var(--d)}
+.aout .res p{font-size:14px;margin-top:4px;color:var(--ink2)}
+.aout .res .tag{margin-left:6px}
+.amap{flex:1;display:flex;align-items:center;justify-content:center;margin-top:8px;min-height:220px}
+.amap svg{width:100%;max-width:560px;height:auto;overflow:visible}
+@media(max-width:560px){.amap text{font-size:12.5px}}
+.amap .zone{fill:rgba(var(--teal-rgb),.08);stroke:rgba(var(--teal-rgb),.4);stroke-width:1;transition:fill .4s,stroke .4s}
+.amap .zone.ext{fill:rgba(227,137,92,.06);stroke:rgba(227,137,92,.5);stroke-dasharray:3 3}
+.amap .zone.on{fill:rgba(var(--teal-rgb),.28);stroke:var(--teal);stroke-width:1.6}
+.amap .zone.ext.on{fill:rgba(227,137,92,.25);stroke:var(--dusk)}
+.amap text{font:600 11px var(--b);letter-spacing:.1em;text-transform:uppercase;fill:var(--mut)}
+.amap .strip{stroke:var(--ink);stroke-width:2;stroke-linecap:round;opacity:.55}
+.amap .pin{fill:var(--teal);transition:transform .7s var(--ease)}
+.amap .ring{fill:none;stroke:var(--teal);stroke-width:1.2;opacity:.6}
+@media(max-width:1020px){.sgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.areaF{flex-direction:column}.areaF input{flex:none}.areaF .btn{width:100%}}
+
+/* pinned gallery */
+.gal{position:relative;height:420vh;background:var(--sand2)}
+.gal .ss{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+.ghead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;width:100%;margin-bottom:clamp(20px,3vh,40px)}
+.ghead h2{margin-top:16px}
+.cnt{font:400 24px/1 var(--d);color:var(--mut)}.cnt b{font-weight:400;font-size:44px;color:var(--ink)}
+.track{display:flex;gap:clamp(20px,2.4vw,36px);padding:0 var(--gr) 0 var(--g);width:max-content;will-change:transform}
+.gcard{position:relative;width:clamp(300px,34vw,520px);flex:none;padding-top:34px}
+.gnum{position:absolute;top:-6px;left:-4px;font:italic 400 clamp(64px,7vw,110px)/1 var(--d);color:transparent;-webkit-text-stroke:1px rgba(var(--teal-rgb),.6);z-index:2;pointer-events:none}
+.gimg{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.1;background:var(--sand)}
+.gimg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.gcard h3{font-size:clamp(26px,2.3vw,34px);margin-top:18px}
+.gcard p{font-size:15px;color:var(--ink2);margin-top:8px;max-width:30em}
+.gcard small{display:block;font-size:11.5px;color:var(--mut);margin-top:8px}
+.gcta .gend{aspect-ratio:4/3.1;border-radius:var(--r);background:var(--night);color:var(--moon);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.gcta .gend h3{margin:0;font-size:clamp(32px,3vw,46px)}.gcta .gend p{color:var(--nmut)}
+.gcta .btn{align-self:flex-start;--bg:var(--teal-l);--fg:var(--night)}
+.gcta .gnum{-webkit-text-stroke-color:rgba(127,214,200,.8)}
+.gbar{height:1px;background:var(--line2);margin-top:clamp(22px,4vh,44px);position:relative;max-width:none;width:calc(100% - var(--g) - var(--gr))}
+.gbar i{position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--teal)}
+@media(max-width:1020px){.gal{height:auto;padding:var(--pad) 0}.gal .ss{position:static;height:auto;padding:0}.ghead{flex-direction:column;align-items:flex-start}.cnt,.gbar{display:none}
+ .track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);padding-bottom:10px;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
+ .gcard{scroll-snap-align:start;width:min(82vw,420px)}.gimg img{transform:none}}
+
+/* session */
+.session{padding:var(--pad) 0}
+.sesgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
+.sesimg{grid-column:1/7;position:sticky;top:100px}
+.sesimg img{border-radius:var(--r);width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:40% 50%}
+figcaption{font-size:12px;color:var(--mut);margin-top:10px}
+.steps{grid-column:8/13;list-style:none;display:flex;flex-direction:column}
+.steps li{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:26px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps .t{font:400 22px/1.2 var(--d);color:var(--teal)}
+.steps h3{font-size:clamp(24px,2vw,30px);margin-bottom:8px}
+.steps p{color:var(--ink2);font-size:16px}
+.nurse{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:var(--pad);align-items:center}
+.nimg{grid-column:1/5}
+.nimg img{border-radius:200px 200px var(--r) var(--r);width:100%;aspect-ratio:4/5;object-fit:cover}
+.ntext{grid-column:6/12}
+.ntext h2{margin:18px 0 22px}
+.ntext>p:not(.eye):not(.fine){font-size:18px;color:var(--ink2);max-width:36em}
+.ticks{list-style:none;margin:24px 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.ticks li{padding-left:28px;position:relative;font-size:15px}
+.ticks li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--teal)}
+@media(max-width:1020px){.sesimg,.steps,.nimg,.ntext{grid-column:1/-1}.sesimg{position:relative;top:0}.sesimg img{aspect-ratio:16/10}.nimg{max-width:360px}.ticks{grid-template-columns:1fr}}
+@media(max-width:560px){.steps li{grid-template-columns:56px 1fr;gap:12px;padding:22px 0}}
+
+/* late (dark interlude) */
+.late{position:relative;background:var(--night);color:var(--moon);min-height:min(100vh,940px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.lvis{position:absolute;inset:0;z-index:-1}
+.lvis img,.lvis canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.lvis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--night-rgb),.0) 30%,rgba(var(--night-rgb),.85) 82%),linear-gradient(90deg,rgba(var(--night-rgb),.55),rgba(var(--night-rgb),0) 60%)}
+.lvis canvas{opacity:0;transition:opacity 1.4s}.lvis canvas.on{opacity:1}
+.lin{padding-top:var(--pad);padding-bottom:clamp(56px,8vw,110px);width:100%}
+.lin h2{margin:18px 0 20px;font-size:clamp(2.8rem,6.4vw,6.2rem);max-width:10em}
+.lin>p{max-width:32em;font-size:18px;color:rgba(var(--moon-rgb),.9)}
+.lstats{display:flex;gap:clamp(24px,5vw,72px);margin:36px 0 22px;flex-wrap:wrap}
+.lstats dt{font:600 11px/1 var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--nmut)}
+.lstats dd{font:400 clamp(30px,3vw,44px)/1.2 var(--d);margin-top:6px}
+.lin small{font-size:12px;color:rgba(var(--moon-rgb),.6)}
+
+/* pricing */
+.pr{padding:var(--pad) 0}
+.pkgs{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:20px;align-items:center}
+.pkg{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:12px;transition:transform .4s var(--ease),box-shadow .4s}
+.pkg:hover{transform:translateY(-4px);box-shadow:0 24px 50px -36px rgba(var(--ink-rgb),.5)}
+.pk-k{font:600 11.5px/1.3 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);display:flex;gap:8px;align-items:center}
+.pkg h3{font-size:clamp(30px,2.6vw,40px)}
+.pk-p{display:flex;align-items:baseline;gap:8px}.pk-p b{font:400 54px/1 var(--d)}.pk-p span{font-size:13px;color:var(--mut)}
+.pkg ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin:6px 0 12px;font-size:15px;color:var(--ink2)}
+.pkg li{padding-left:18px;position:relative}.pkg li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.pkg .btn{margin-top:auto}
+.pkg.flag{background:var(--night);color:var(--moon);border-color:var(--night);padding:clamp(30px,3.2vw,46px);box-shadow:0 40px 70px -40px rgba(var(--night-rgb),.7)}
+.pkg.flag .pk-k{color:var(--teal-l)}.pkg.flag .tag{border-color:var(--nline);color:var(--nmut)}
+.pkg.flag ul{color:rgba(var(--moon-rgb),.88)}.pkg.flag li::before{background:var(--teal-l)}.pkg.flag .pk-p span{color:var(--nmut)}
+.pkg.flag .btn{--bg:var(--teal-l);--fg:var(--night)}.pkg.flag .btn:hover{background:#a5e6da;border-color:#a5e6da}
+.ptable{margin-top:56px;overflow-x:auto}
+.ptable table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.ptable caption{text-align:left;font:400 28px/1.2 var(--d);margin-bottom:14px}
+.ptable th{font:600 11px/1.2 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line2)}
+.ptable td{padding:13px 12px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ptable td[rowspan]{color:var(--ink2);max-width:22em}
+.ptnote{display:none;color:var(--ink2);font-size:15px;margin-top:14px}@media(max-width:640px){.ptable table{min-width:0}.ptable th:nth-child(4),.ptable td[rowspan]{display:none}.ptnote{display:block}}
+@media(max-width:1020px){.pkgs{grid-template-columns:1fr;max-width:560px}.pkg.flag{order:-1}}
+
+/* safety */
+.safe{padding:calc(var(--pad)*.8) 0;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sfgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,90px)}
+.sfgrid h2{margin:18px 0 28px}
+.e911{padding:18px 20px;border-radius:14px;background:var(--bad-bg);border-left:3px solid var(--bad);font-size:15.5px;color:#4a1a16}
+.e911 b{color:var(--bad)}
+.iscol{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-content:start}
+.iscol h3{font-size:30px;margin-bottom:12px}
+.iscol ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.iscol li{font-size:15.5px;color:var(--ink2);padding-top:12px;border-top:1px solid var(--line)}
+.iscol .fine{grid-column:1/-1}
+@media(max-width:1020px){.sfgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.iscol{grid-template-columns:1fr}}
+
+/* reviews */
+.rvw{padding:var(--pad) 0}
+.rvgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,90px);align-items:end}
+.rvbig blockquote p{font:400 clamp(2rem,3.6vw,3.4rem)/1.12 var(--d);margin-top:22px;letter-spacing:-.01em}
+blockquote footer{font-size:14px;color:var(--mut);margin-top:16px}
+.rvsmall{display:flex;flex-direction:column;gap:26px}
+.score{display:flex;align-items:baseline;gap:14px}.score b{font:400 76px/1 var(--d)}.score span{font-size:14px;color:var(--mut);max-width:12em}
+.rvsmall blockquote{padding-top:20px;border-top:1px solid var(--line)}
+.rvsmall blockquote p{font-size:16.5px;color:var(--ink2)}
+@media(max-width:1020px){.rvgrid{grid-template-columns:1fr}}
+
+/* booking */
+.book{padding:var(--pad) 0;background:var(--sand2)}
+.bkgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,90px);align-items:start}
+.bkside{position:sticky;top:100px}
+.bkside h2{margin:18px 0 20px;outline:none}
+.bkside>p:not(.eye):not(.fine){color:var(--ink2);font-size:17px}
+.assure{list-style:none;margin:28px 0 20px;display:flex;flex-direction:column;gap:12px}
+.assure li{font-size:15px;color:var(--ink2);padding-left:18px;border-left:2px solid var(--teal)}
+.assure b{color:var(--ink)}
+.bkcard{background:var(--paper);border-radius:var(--r);padding:clamp(22px,3.2vw,44px);box-shadow:0 40px 80px -50px rgba(var(--ink-rgb),.5),inset 0 0 0 1px var(--line)}
+.prog4{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:30px}
+.prog4 li{display:flex;flex-direction:column;gap:8px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.prog4 i{height:3px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
+.prog4 i::after{content:"";position:absolute;inset:0;background:var(--teal);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
+.prog4 li.done i::after,.prog4 li.cur i::after{transform:none}
+.prog4 li.cur{color:var(--ink)}
+.step h3{font-size:clamp(28px,2.6vw,38px);margin-bottom:6px}
+.step .sub{color:var(--mut);font-size:15px;margin-bottom:22px}
+.fld{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.fld>label,.fld>.lb{font-weight:600;font-size:14.5px}
+.fld input[type=text],.fld input[type=tel],.fld input[type=email],.fld textarea,.fld select{height:50px;border-radius:12px;border:1px solid var(--line2);background:#fff;padding:0 16px;font-size:16px;width:100%}
+.fld textarea{height:auto;min-height:84px;padding:12px 16px;resize:vertical}
+.fld input:focus,.fld textarea:focus,.fld select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(var(--teal-rgb),.16)}
+.fld [aria-invalid=true]{border-color:var(--bad)!important;box-shadow:0 0 0 3px rgba(163,50,44,.12)!important}
+.err{font-size:13.5px;color:var(--bad);font-weight:500;min-height:0}
+.err:empty{display:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip>span{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;min-width:46px;padding:8px 14px;border-radius:12px;border:1px solid var(--line2);background:#fff;font-size:14.5px;font-weight:500;transition:border-color .2s,background .2s,color .2s}
+.chip>span small{font-size:11px;color:var(--mut);font-weight:500}
+.chip:hover>span{border-color:var(--ink)}
+.chip input:checked+span{background:var(--ink);color:var(--moon);border-color:var(--ink)}.chip input:checked+span small{color:var(--nmut)}
+.chip input:disabled+span{opacity:.45;text-decoration:line-through;cursor:not-allowed;background:transparent}
+.chip input:disabled+span small{text-decoration:none}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:8px;flex-wrap:wrap;align-items:center}
+.qs-s{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}
+.q{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.q p{font-size:15px}
+.yn{display:flex;gap:6px}
+.yn label{position:relative;cursor:pointer}
+.yn span{display:inline-grid;place-items:center;min-width:60px;height:44px;border-radius:10px;border:1px solid var(--line2);background:#fff;font-weight:600;font-size:14px;transition:background .2s,border-color .2s,color .2s}
+.yn input:checked+span{background:var(--ink);color:var(--moon);border-color:var(--ink)}
+.yn label.y input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.q.bad .yn label.y input:checked+span{background:var(--bad);border-color:var(--bad)}
+.q[aria-invalid=true] p{color:var(--bad)}
+.flag911{margin:10px 0 14px;padding:16px 18px;border-radius:12px;background:var(--bad-bg);border-left:3px solid var(--bad);color:#4a1a16;font-size:15px;animation:pop .4s var(--ease)}
+.flag911 b{display:block;font:400 26px/1.15 var(--d);color:var(--bad);margin-bottom:4px}
+.flagNote{margin:10px 0 0;padding:14px 16px;border-radius:12px;background:var(--warn-bg);color:#4d3408;font-size:14.5px}
+.rvwbox{border-radius:14px;background:#fff;border:1px solid var(--line);padding:6px 18px;margin-bottom:18px}
+.rvwbox div{display:grid;grid-template-columns:130px 1fr auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:baseline}
+.rvwbox div:last-child{border:0}
+.rvwbox dt{color:var(--mut)}
+.rvwbox .ed{font-size:13px;font-weight:600;color:var(--teal);background:none;border:0;cursor:pointer;padding:6px;text-decoration:underline;text-underline-offset:3px}
+.rvwbox .tot dd{font:400 28px/1 var(--d)}
+.ck{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;cursor:pointer;margin:6px 0 4px}
+.ck input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--teal)}
+.bknav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.bknav .btn:only-child{margin-left:auto}
+.done{text-align:left}
+.done .seal{width:64px;height:64px;border-radius:50%;background:var(--teal-t);display:grid;place-items:center;margin-bottom:18px}
+.done .seal svg{width:30px;height:30px;color:var(--teal)}
+.done h3{font-size:clamp(34px,3.4vw,50px)}
+.done .demo{margin:16px 0;padding:14px 16px;border-radius:12px;background:var(--warn-bg);font-weight:600;color:#4d3408}
+.done ol{margin:16px 0 0 20px;display:flex;flex-direction:column;gap:6px;color:var(--ink2);font-size:15.5px}
+@media(max-width:1020px){.bkgrid{grid-template-columns:1fr}.bkside{position:relative;top:0}}
+@media(max-width:560px){.row2{grid-template-columns:1fr}.rvwbox div{grid-template-columns:1fr auto}.rvwbox dt{grid-column:1/-1;margin-bottom:-8px;font-size:12.5px}.prog4 span{font-size:11px}.q{grid-template-columns:1fr;gap:10px}}
+
+/* faq */
+.faq{padding:var(--pad) 0}
+.fqgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,90px)}
+.fqgrid h2{margin:18px 0 18px}
+.qs details{border-top:1px solid var(--line)}
+.qs details:last-child{border-bottom:1px solid var(--line)}
+.qs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:400 clamp(22px,2vw,28px)/1.2 var(--d);min-height:44px}
+.qs summary::-webkit-details-marker{display:none}
+.qs summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;transition:transform .4s var(--ease)}
+.qs details[open] summary::after{transform:rotate(45deg)}
+.qs details>div{overflow:hidden}
+.qs details p{padding:0 0 24px;color:var(--ink2);max-width:40em}
+@media(max-width:1020px){.fqgrid{grid-template-columns:1fr}}
+
+/* footer */
+.foot{background:var(--night);color:var(--moon);padding:var(--pad) 0 calc(40px + env(safe-area-inset-bottom,0px));overflow:hidden}
+.fcta{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:clamp(48px,6vw,90px);border-bottom:1px solid var(--nline)}
+.fcta h2{max-width:9em}
+.fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding:44px 0}
+.fcols h3{font:600 11.5px/1 var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--teal-l);margin-bottom:14px}
+.fcols p{font-size:14.5px;color:rgba(var(--moon-rgb),.82)}
+.copy{margin-top:10px;background:transparent;border:1px solid var(--nline);color:var(--moon);border-radius:99px;padding:0 14px;height:36px;font-size:13px;font-weight:600;cursor:pointer}
+.copy:hover{border-color:var(--moon)}
+.word{font:italic 400 clamp(5rem,23vw,22rem)/.85 var(--d);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(127,214,200,.38);white-space:nowrap;margin:10px 0 20px;user-select:none}
+.legal{font-size:12.5px;color:var(--nmut);max-width:70em}
+@media(max-width:1020px){.fcols{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.fcols{grid-template-columns:1fr}.fcta .cta{width:100%}}
+
+/* mobile bar + toast */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--gr) calc(10px + env(safe-area-inset-bottom,0px)) var(--g);background:rgba(var(--night-rgb),.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--moon);transform:translateY(110%);transition:transform .45s var(--ease)}
+.mbar p{display:flex;flex-direction:column;font-size:12px;color:var(--nmut);line-height:1.2}
+.mbar p b{font:400 26px/1 var(--d);color:var(--moon)}
+.mbar .btn{--bg:var(--teal-l);--fg:var(--night);min-height:48px}
+.mbar.up{transform:none}
+@media(max-width:1020px){.mbar{display:flex}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--moon);padding:12px 18px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .3s,transform .4s var(--ease);z-index:60;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1020px){.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+img.lz{opacity:0}img{transition:opacity .6s}
+
+/* reduced motion: pins become stacked sections */
+@media(prefers-reduced-motion:reduce){
+ .film{height:auto}.film .fs{position:relative;height:auto;aspect-ratio:16/9;min-height:520px;max-height:92vh}.film .knock,.film .fin,.film .fhint{display:none}.film .shade{opacity:1}.film .fcap{opacity:1;transform:none}
+ .gal{height:auto;padding:var(--pad) 0}.gal .ss{position:static;height:auto}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.gcard{scroll-snap-align:start}.gbar,.cnt{display:none}.gimg img{transform:none}
+ .rv,.rv.pre{opacity:1;transform:none;transition:none}.pulse,.sh-r .dot{animation:none}
+}
+</style>
+<a class="skip" href="#build">Skip to Build your drip</a>
+<header class="nav top" id="nav">
+ <div class="nin">
+  <a class="brand" href="#top" aria-label="Tidewell Mobile IV, back to top">
+   <svg viewBox="0 0 32 40" width="22" height="28" aria-hidden="true"><path d="M16 2C12 9 5 16 5 24.5a11 11 0 0 0 22 0C27 16 20 9 16 2z" fill="none" stroke="currentColor" stroke-width="2"/><path class="lvl" d="M6.3 28h19.4a11 11 0 0 1-19.4 0z" fill="var(--teal)"/></svg>
+   <span><b>Tidewell</b><small>Mobile IV · Las Vegas</small></span>
+  </a>
+  <nav aria-label="Main"><ul>
+   <li><a href="#build">Build your drip</a></li>
+   <li><a href="#where">Where we go</a></li>
+   <li><a href="#session">A session</a></li>
+   <li><a href="#pricing">Pricing</a></li>
+   <li><a href="#faq">Questions</a></li>
+  </ul></nav>
+  <div class="nact">
+   <a class="tel num" href="#book" data-call>(702) 555-0147</a>
+   <button class="snd" id="snd" type="button" data-snd aria-pressed="true" aria-label="Sound on, turn off"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sndLbl">Sound on</span></button>
+   <a class="btn sm" href="#book">Book a nurse</a>
+  </div>
+ </div>
+ <i class="prog" aria-hidden="true"></i>
+ <p class="hsnd" id="hsnd" aria-hidden="true"><span id="hsndT">Tap anywhere to start the music</span></p>
+ <p class="vh" id="sndSt" aria-live="polite"></p>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top" aria-labelledby="h1">
+ <div class="wrap hgrid">
+  <div class="htext">
+   <p class="eye rv">Mobile IV hydration · Las Vegas, Henderson, Summerlin</p>
+   <h1 id="h1" class="rv"><span class="ln">A nurse, a drip,</span> <span class="ln">and <em>your own room.</em></span></h1>
+   <p class="lead rv">Registered nurses come to your hotel room, home or event and set up an IV hydration drip, then stay with you while it runs. Fluids, electrolytes and vitamins, chosen with you and screened first. Most sessions take 45 to 60 minutes.</p>
+   <div class="cta rv">
+    <a class="btn" href="#build">Build your drip <span aria-hidden="true">→</span></a>
+    <a class="btn ghost" href="#area">Check my hotel or ZIP</a>
+   </div>
+   <dl class="hfacts rv">
+    <div><dt>From</dt><dd><b class="num">$159</b><small>500 mL drip, sample price</small></dd></div>
+    <div><dt>Nurse ETA</dt><dd><b class="num">60–90<span> min</span></b><small>Strip &amp; core areas, sample</small></dd></div>
+    <div><dt>Today</dt><dd><b id="hOpen">7am–11pm</b><small id="hOpenS">Open every day</small></dd></div>
+   </dl>
+  </div>
+  <figure class="hvis rv">
+   <div class="hscreen" id="hscreen">
+    <img class="hposter" src="assets/hero-poster.webp" srcset="assets/hero-poster-m.webp 720w, assets/hero-poster.webp 1280w" sizes="(max-width: 1020px) 100vw, 50vw" width="1280" height="676" alt="Sheer white curtains moving in front of a hotel window, a small round table in the foreground." fetchpriority="high" decoding="async">
+    <video id="heroV" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-hd="assets/hero-hd.mp4" data-sd="assets/hero-sd.mp4"></video>
+    <div class="hcard" aria-hidden="true">
+     <span class="hc-t">In room 2114 · sample</span>
+     <span class="hc-b"><i class="pulse"></i>Drip running · <b class="num" id="hcMin">38</b> min left</span>
+    </div>
+   </div>
+   <figcaption>Stock footage (Pexels) of a hotel room, not a Tidewell client.</figcaption>
+  </figure>
+ </div>
+ <div class="wrap trust rv" aria-label="Credentials, all sample">
+  <p><b>Registered nurses</b><span>Nevada RN licences on file · e.g. RN-0000000 (sample)</span></p>
+  <p><b>Medical director review</b><span>Every screening seen before your drip (sample)</span></p>
+  <p><b>Insured</b><span>$2M professional liability (sample)</span></p>
+  <p><b><span class="num">4.9</span> from <span class="num">640</span> reviews</b><span>Sample rating, not real reviews</span></p>
+ </div>
+</section>
+
+<!-- FILM -->
+<section class="film" id="film" aria-label="The Strip at dusk">
+ <div class="fs">
+  <img class="poster" src="assets/film-poster.webp" srcset="assets/film-poster-m.webp 800w, assets/film-poster.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
+  <video id="filmv" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-hd="assets/film-hd.mp4" data-sd="assets/film-sd.mp4"></video>
+  <div class="knock" id="knock" aria-hidden="true"><span id="kw">stay in</span></div>
+  <p class="fin" id="fin" aria-hidden="true">Seven o’clock on the Strip</p>
+  <div class="shade" id="fshade" aria-hidden="true"></div>
+  <div class="fcap" id="fcap"><div class="wrap">
+   <h2>The city stays loud. <em>Your room can be quiet.</em></h2>
+   <p>Guests call us the morning after a red-eye, after a pool day at 110°F, or before a long conference day. A nurse comes up with everything, sets the drip up beside the bed and stays the whole time. You rest, answer email or sleep.</p>
+   <small>Stock footage (Pexels) of Las Vegas at dusk, hotel signs softened.</small>
+  </div></div>
+  <p class="fhint" id="fhint" aria-hidden="true">Scroll</p>
+ </div>
+</section>
+
+<!-- SIGNATURE: BUILD YOUR DRIP -->
+<section class="build" id="build" aria-labelledby="buildH">
+ <div class="wrap">
+  <header class="shead">
+   <p class="eye rv">Build your drip</p>
+   <h2 id="buildH" class="rv">Choose what goes <em>in the bag.</em></h2>
+   <p class="rv">Pick a reason, a bag size and any add-ins. The bag fills as you go, with a sample price and how long you’ll be sitting. Your nurse reviews every choice with your screening and may change or decline an ingredient.</p>
+  </header>
+  <div class="bgrid">
+   <div class="stagecol">
+    <div class="stage" id="stage">
+     <canvas id="bag" tabindex="0" role="img" aria-label="IV bag preview"></canvas>
+     <img class="stillbag" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="" aria-hidden="true">
+     <div class="stagehud" aria-hidden="true">
+      <span class="sh-l">Drag the bag · arrow keys too</span>
+      <span class="sh-r"><i class="dot"></i><b class="num" id="rate">0</b> drops/min</span>
+     </div>
+    </div>
+    <ul class="contents" id="contents" aria-label="What is in this drip"></ul>
+   </div>
+   <form class="ctrl" id="drip" novalidate onsubmit="return false">
+    <fieldset class="blk">
+     <legend><span class="n">01</span> What’s it for?</legend>
+     <div class="goals" id="goals">
+      <label class="gopt"><input type="radio" name="goal" value="travel" checked><span><b>Travel &amp; heat</b><small>After a long flight or a day outside in the desert sun.</small></span></label>
+      <label class="gopt"><input type="radio" name="goal" value="wellness"><span><b>Vitamins &amp; a quiet hour</b><small>A slower drip with B vitamins, vitamin C and zinc.</small></span></label>
+      <label class="gopt"><input type="radio" name="goal" value="recovery"><span><b>After the big night</b><small>The morning after a show, a wedding or a long weekend.</small></span></label>
+      <label class="gopt"><input type="radio" name="goal" value="race"><span><b>Before race day</b><small>The day before a half marathon or a long ride.</small></span></label>
+     </div>
+    </fieldset>
+    <fieldset class="blk">
+     <legend><span class="n">02</span> Base bag</legend>
+     <div class="seg two" id="sizes">
+      <label><input type="radio" name="size" value="500"><span><b>500 mL</b><small>Saline or lactated Ringer’s · about 30 min drip</small><em class="num">$159</em></span></label>
+      <label><input type="radio" name="size" value="1000" checked><span><b>1 liter</b><small>Saline or lactated Ringer’s · about 45 min drip</small><em class="num">$199</em></span></label>
+     </div>
+    </fieldset>
+    <fieldset class="blk">
+     <legend><span class="n">03</span> Add-ins <small>optional</small></legend>
+     <div class="adds" id="adds"></div>
+     <p class="fine">Add-ins are described by what they are, not what they do. None of this has been evaluated by the FDA as a treatment for anything, and a drip is not a substitute for medical care.</p>
+    </fieldset>
+    <fieldset class="blk">
+     <legend><span class="n">04</span> Who’s it for?</legend>
+     <div class="seg two" id="mode">
+      <label><input type="radio" name="mode" value="solo" checked><span><b>Just me</b><small>Or two of us in one room</small></span></label>
+      <label><input type="radio" name="mode" value="group"><span><b>A group</b><small>Bachelor &amp; bachelorette, conferences, events</small></span></label>
+     </div>
+     <div class="group" id="group" hidden>
+      <div class="gtop">
+       <label for="gN">Guests</label>
+       <div class="stepper"><button type="button" id="gMinus" aria-label="One fewer guest">−</button><output id="gOut" class="num" for="gN">8</output><button type="button" id="gPlus" aria-label="One more guest">+</button></div>
+      </div>
+      <input type="range" id="gN" min="2" max="40" value="8" aria-describedby="gNote">
+      <div class="gstats">
+       <p><b class="num" id="gPP">$0</b><span>per person</span></p>
+       <p><b class="num" id="gDisc">15%</b><span>group discount</span></p>
+       <p><b class="num" id="gNurses">2</b><span id="gNursesL">nurses</span></p>
+       <p><b class="num" id="gTime">75 min</b><span>on site, all at once</span></p>
+      </div>
+      <div class="gtiers" id="gTiers" aria-hidden="true"></div>
+      <p class="fine" id="gNote">Sample group pricing: 4–7 guests 10% off, 8–14 guests 15% off, 15 or more 20% off. One nurse looks after up to six chairs at a time. Everyone completes their own screening first, and anyone can say no on the day.</p>
+     </div>
+    </fieldset>
+   </form>
+  </div>
+
+  <!-- summary + area check -->
+  <div class="sgrid">
+   <aside class="sum" id="sum" aria-labelledby="sumH">
+    <p class="eye">Your drip <span class="tag">Sample, not a quote</span></p>
+    <h3 id="sumH"><span id="sName">The Layover</span></h3>
+    <p class="stot"><b class="num" id="sT">$224</b><span id="sTL">for one drip</span></p>
+    <dl class="srows" id="sRows"></dl>
+    <p class="stime"><span>Session</span><b class="num" id="sTime">about 50–60 min</b></p>
+    <button class="btn wide" type="button" id="toBook">Book this drip <span aria-hidden="true">→</span></button>
+    <p class="fine">Pay when your nurse arrives. No charge if your nurse decides a drip isn’t right for you. Free cancellation up to 2 hours before (sample policy).</p>
+   </aside>
+   <div class="area" id="area" aria-labelledby="areaH">
+    <p class="eye">Service area check</p>
+    <h3 id="areaH">Where are you <em>staying?</em></h3>
+    <form id="areaF" class="areaF" novalidate>
+     <label for="areaQ" class="vh">ZIP code, hotel or neighborhood</label>
+     <input id="areaQ" type="text" autocomplete="postal-code" placeholder="ZIP, hotel or neighborhood" list="areaList" aria-describedby="areaHint areaOut">
+     <datalist id="areaList"><option value="A hotel on the Strip"><option value="Henderson"><option value="Green Valley"><option value="Summerlin"><option value="Downtown"><option value="Spring Valley"><option value="Southern Highlands"><option value="North Las Vegas"><option value="Boulder City"></datalist>
+     <button class="btn" type="submit">Check</button>
+    </form>
+    <p class="fine" id="areaHint">Try 89109, 89052, 89135 or the name of your hotel.</p>
+    <div class="aout" id="areaOut" aria-live="polite"></div>
+    <div class="amap" aria-hidden="true"><svg id="amap" viewBox="0 0 400 300"></svg></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PINNED GALLERY -->
+<section class="gal" id="where" aria-labelledby="galH">
+ <div class="ss">
+  <div class="ghead wrap">
+   <div>
+    <p class="eye">Where we go</p>
+    <h2 id="galH">Wherever you’re <em>staying.</em></h2>
+   </div>
+   <p class="cnt" aria-hidden="true"><b id="gn" class="num">01</b> / 06</p>
+  </div>
+  <div class="track" id="track">
+   <article class="gcard"><span class="gnum" aria-hidden="true">01</span><div class="gimg"><img src="assets/g-suite.webp" width="1200" height="800" loading="lazy" decoding="async" alt="A hotel room with a made king bed, a sofa and a bench at the foot of the bed."></div><h3>Strip hotel rooms</h3><p>We meet you at your room. Most resorts on and around the Strip let a nurse up with a quick call from the front desk.</p><small>Stock photo (Pexels)</small></article>
+   <article class="gcard"><span class="gnum" aria-hidden="true">02</span><div class="gimg"><img src="assets/g-home.webp" width="1200" height="800" loading="lazy" decoding="async" alt="A white bed beside a small wooden stool holding a glass of water and a green sprig."></div><h3>Homes in Henderson &amp; Summerlin</h3><p>Couch, bed or patio in the shade. The nurse brings a stand, a chair pad and a blanket.</p><small>Stock photo (Pexels)</small></article>
+   <article class="gcard"><span class="gnum" aria-hidden="true">03</span><div class="gimg"><img src="assets/g-party.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Four women in matching robes kneel on a hotel bed with their arms raised."></div><h3>Bachelor &amp; bachelorette suites</h3><p>Group bookings for 4 to 40, with a nurse for every six chairs and drips running side by side.</p><small>Stock photo (Pexels)</small></article>
+   <article class="gcard"><span class="gnum" aria-hidden="true">04</span><div class="gimg"><img src="assets/g-conf.webp" width="1200" height="675" loading="lazy" decoding="async" alt="A microphone on a stand in front of rows of banquet chairs."></div><h3>Conferences &amp; events</h3><p>A quiet side room at your venue, booked in 20-minute slots for attendees. We bring the chairs.</p><small>Stock photo (Pexels)</small></article>
+   <article class="gcard"><span class="gnum" aria-hidden="true">05</span><div class="gimg"><img src="assets/g-race.webp" width="1200" height="497" loading="lazy" decoding="async" alt="Runners in a road race in low evening sun."></div><h3>Race weekends</h3><p>The day before, at your hotel or home. We don’t set up at a start or finish line.</p><small>Stock photo (Pexels)</small></article>
+   <article class="gcard gcta"><span class="gnum" aria-hidden="true">06</span><div class="gend"><h3>Not sure we reach you?</h3><p>Type your ZIP or hotel and we’ll show a sample nurse ETA.</p><a class="btn" href="#area">Check my area <span aria-hidden="true">→</span></a></div></article>
+  </div>
+  <div class="gbar wrap" aria-hidden="true"><i id="gbar"></i></div>
+ </div>
+</section>
+
+<!-- SESSION -->
+<section class="session" id="session" aria-labelledby="sesH">
+ <div class="wrap">
+  <header class="shead">
+   <p class="eye rv">A session, start to finish</p>
+   <h2 id="sesH" class="rv">About an hour, <em>mostly sitting still.</em></h2>
+  </header>
+  <div class="sesgrid">
+   <figure class="sesimg rv"><img src="assets/arm.webp" width="1400" height="934" loading="lazy" decoding="async" alt="A forearm resting on a blanket, a thin IV line taped in place with a blue dressing, the sleeve of a knitted sweater pushed back."><figcaption>Stock photo (Pexels), not a Tidewell client.</figcaption></figure>
+   <ol class="steps">
+    <li class="rv"><span class="t num">Before</span><div><h3>A two-minute screening</h3><p>A few health questions when you book. Our medical director reviews them, and a nurse calls if anything needs a conversation first.</p></div></li>
+    <li class="rv"><span class="t num">0:00</span><div><h3>Your nurse arrives</h3><p>Scrubs, a rolling case and a folding stand. They check your blood pressure, pulse and temperature and ask how you’re feeling today.</p></div></li>
+    <li class="rv"><span class="t num">0:10</span><div><h3>A small needle, then a soft line</h3><p>One quick pinch in the arm or hand. The needle comes out and a thin, flexible tube stays in, taped down so you can move.</p></div></li>
+    <li class="rv"><span class="t num">0:12</span><div><h3>The drip runs</h3><p>30 to 45 minutes depending on the bag. The fluid can feel cool in your arm. Your nurse stays in the room the whole time.</p></div></li>
+    <li class="rv"><span class="t num">0:55</span><div><h3>Done, and nothing left behind</h3><p>Line out, a small bandage, vitals once more. Every needle and bag leaves with the nurse in a sealed sharps case.</p></div></li>
+   </ol>
+  </div>
+  <div class="nurse">
+   <figure class="nimg rv"><img src="assets/nurse.webp" width="880" height="1100" loading="lazy" decoding="async" alt="A smiling nurse in teal scrubs and glasses putting on a stethoscope."><figcaption>Stock photo (Pexels), not a Tidewell nurse.</figcaption></figure>
+   <div class="ntext">
+    <p class="eye rv">Who comes to your door</p>
+    <h2 class="rv">Registered nurses, <em>not a delivery driver.</em></h2>
+    <p class="rv">Every Tidewell drip is started and watched by a Nevada-licensed registered nurse with at least three years in an emergency room, ICU or infusion clinic (sample standard). They follow standing orders from our medical director, a physician who reviews each screening.</p>
+    <ul class="ticks rv">
+     <li>Background-checked and CPR/ACLS certified (sample)</li>
+     <li>Single-use, sealed supplies opened in front of you</li>
+     <li>Can decline or stop a drip if something isn’t right</li>
+     <li>Will tell you to call 911 instead, if that’s what you need</li>
+    </ul>
+    <p class="fine rv">Credentials, standards and the medical director shown are samples for a fictional business.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- DARK INTERLUDE -->
+<section class="late dk" id="late" aria-labelledby="lateH">
+ <div class="lvis" aria-hidden="true">
+  <img src="assets/night.webp" srcset="assets/night-m.webp 900w, assets/night.webp 2000w" sizes="100vw" width="2000" height="1338" alt="" loading="lazy" decoding="async">
+  <canvas id="sky"></canvas>
+ </div>
+ <div class="wrap lin">
+  <p class="eye">After dark</p>
+  <h2 id="lateH">Late flight? <em>We’re still up.</em></h2>
+  <p>Nurses on call from 7am to 11pm, every day of the year. Last booking at 10pm, so your drip is done before midnight.</p>
+  <dl class="lstats">
+   <div><dt>Hours</dt><dd class="num">7am–11pm</dd></div>
+   <div><dt>Right now in Las Vegas</dt><dd class="num" id="lvNow">–</dd></div>
+   <div><dt>Typical ETA</dt><dd class="num">60–90 min</dd></div>
+  </dl>
+  <small>Stock photo (Pexels) of a desert ridge at dusk, not taken in Las Vegas. Hours and ETA are samples.</small>
+ </div>
+</section>
+
+<!-- PRICING -->
+<section class="pr" id="pricing" aria-labelledby="prH">
+ <div class="wrap">
+  <header class="shead">
+   <p class="eye rv">Pricing</p>
+   <h2 id="prH" class="rv">Three drips most people <em>start with.</em></h2>
+   <p class="rv">Every price includes the nurse visit, supplies and vitals. No travel fee on the Strip, in Henderson or Summerlin. All prices are samples for a fictional business.</p>
+  </header>
+  <div class="pkgs">
+   <article class="pkg rv"><p class="pk-k">After a flight</p><h3>The Layover</h3><p class="pk-p"><b class="num">$224</b><span>sample</span></p><ul><li>1 liter saline</li><li>Magnesium &amp; potassium</li><li>About 50–60 min</li></ul><button class="btn ghost wide" type="button" data-pkg="travel">Start with this</button></article>
+   <article class="pkg flag rv"><p class="pk-k">Most booked <span class="tag">sample</span></p><h3>The Long Weekend</h3><p class="pk-p"><b class="num">$279</b><span>sample</span></p><ul><li>1 liter lactated Ringer’s</li><li>B-complex, vitamin C</li><li>Magnesium &amp; potassium</li><li>Anti-nausea medicine, +$35 only if approved</li><li>About 55–65 min</li></ul><button class="btn wide" type="button" data-pkg="recovery">Start with this</button></article>
+   <article class="pkg rv"><p class="pk-k">The quiet one</p><h3>The Slow Hour</h3><p class="pk-p"><b class="num">$234</b><span>sample</span></p><ul><li>500 mL saline</li><li>B-complex, vitamin C, zinc</li><li>About 40–50 min</li></ul><button class="btn ghost wide" type="button" data-pkg="wellness">Start with this</button></article>
+  </div>
+  <div class="ptable rv">
+   <table>
+    <caption>Groups and travel <span class="tag">sample</span></caption>
+    <thead><tr><th scope="col">Group size</th><th scope="col">Discount</th><th scope="col">Nurses</th><th scope="col">Travel fee</th></tr></thead>
+    <tbody>
+     <tr><td>1–3 guests</td><td>—</td><td>1</td><td rowspan="4">None in core areas. North Las Vegas, Centennial Hills and Boulder City add $40.</td></tr>
+     <tr><td>4–7 guests</td><td>10% off each drip</td><td>1–2</td></tr>
+     <tr><td>8–14 guests</td><td>15% off each drip</td><td>2–3</td></tr>
+     <tr><td>15–40 guests</td><td>20% off each drip</td><td>3–7</td></tr>
+    </tbody>
+   </table>
+   <p class="ptnote"><b>Travel fee:</b> none in core areas. North Las Vegas, Centennial Hills and Boulder City add $40.</p>
+  </div>
+ </div>
+</section>
+
+<!-- SAFETY -->
+<section class="safe" id="safety" aria-labelledby="safeH">
+ <div class="wrap">
+  <div class="sfgrid">
+   <div>
+    <p class="eye rv">Plainly</p>
+    <h2 id="safeH" class="rv">What a drip is, <em>and what it isn’t.</em></h2>
+    <div class="e911 rv" role="note"><b>Not for emergencies.</b> If you or someone with you has chest pain, trouble breathing, fainting, confusion, a seizure or signs of a stroke or overdose, call <span class="num">911</span> now. We are not an urgent care or emergency service.</div>
+   </div>
+   <div class="iscol">
+    <div class="rv"><h3>It is</h3><ul><li>Sterile fluids with electrolytes, given into a vein over 30 to 45 minutes.</li><li>Optional vitamins and minerals listed by name, with the amounts on the bag label.</li><li>Started and watched by a registered nurse after a health screening.</li></ul></div>
+    <div class="rv"><h3>It isn’t</h3><ul><li>A treatment or cure for any illness, hangover or condition. We make no claims about results.</li><li>A replacement for your doctor, urgent care or the emergency room.</li><li>Right for everyone. Pregnancy, heart or kidney disease, some medicines and some allergies mean we may say no.</li></ul></div>
+    <p class="fine rv">Statements on this site have not been evaluated by the Food and Drug Administration. Add-ins are wellness ingredients, not treatments. Talk with your own doctor about your health.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="rvw" aria-labelledby="rvH">
+ <div class="wrap rvgrid">
+  <div class="rvbig rv">
+   <p class="eye" id="rvH">From guests <span class="tag">sample reviews</span></p>
+   <blockquote><p>“I booked from the airport taxi line. The nurse was at my door forty minutes after I checked in, and she was gone an hour later with every scrap of packaging.”</p><footer>Priya N., in from Chicago for a trade show</footer></blockquote>
+  </div>
+  <div class="rvsmall">
+   <div class="score rv"><b class="num">4.9</b><span>average across 640 sample reviews</span></div>
+   <blockquote class="rv"><p>“Eight of us, two nurses, one suite. They had chairs lined up by the window before the first person was out of the shower.”</p><footer>Dana R. · bachelorette, Strip hotel</footer></blockquote>
+   <blockquote class="rv"><p>“She asked more questions than my GP does. Turned me down for the anti-nausea add-in because of a medicine I take, and explained why.”</p><footer>Marcus T. · Summerlin</footer></blockquote>
+  </div>
+ </div>
+</section>
+
+<!-- BOOKING -->
+<section class="book" id="book" aria-labelledby="bookH">
+ <div class="wrap bkgrid">
+  <div class="bkside">
+   <p class="eye">Book a nurse</p>
+   <h2 id="bookH" tabindex="-1">Four short steps, <em>then we call you.</em></h2>
+   <p>Your drip comes across from the builder. We confirm by phone within 15 minutes during opening hours (sample), and the nurse texts when they’re on the way.</p>
+   <ul class="assure">
+    <li><b>Pay on arrival.</b> Card or HSA/FSA card where your plan allows. We don’t bill insurance.</li>
+    <li><b>No charge if we say no.</b> If the nurse decides a drip isn’t right for you, you pay nothing.</li>
+    <li><b>Free cancellation</b> up to 2 hours before. Sample policy.</li>
+   </ul>
+   <p class="fine">Prefer to talk? <span class="num">(702) 555-0147</span>, 7am–11pm. Fictional number.</p>
+  </div>
+  <div class="bkcard">
+   <ol class="prog4" id="bkProg" aria-label="Booking progress">
+    <li data-s="0"><i></i><span>Drip</span></li><li data-s="1"><i></i><span>Where &amp; when</span></li><li data-s="2"><i></i><span>Screening</span></li><li data-s="3"><i></i><span>Contact</span></li>
+   </ol>
+   <div id="step" class="step" aria-live="polite"></div>
+   <div class="bknav" id="bknav">
+    <button type="button" class="btn ghost" id="bkBack">Back</button>
+    <button type="button" class="btn" id="bkNext">Continue <span aria-hidden="true">→</span></button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" aria-labelledby="faqH">
+ <div class="wrap fqgrid">
+  <div>
+   <p class="eye">Questions</p>
+   <h2 id="faqH">Before you <em>book.</em></h2>
+   <p class="fine">Answers describe a fictional business. Policies are samples.</p>
+  </div>
+  <div class="qs">
+   <details><summary>Does it hurt?</summary><div><p>There’s one quick pinch when the needle goes in, like a blood draw. The needle comes straight out and only a soft plastic tube stays in your vein. Some people feel a cool sensation as the fluid runs.</p></div></details>
+   <details><summary>Who shouldn’t get a drip?</summary><div><p>We may decline or ask you to check with your doctor first if you’re pregnant or breastfeeding, have heart failure or kidney disease, have been told to limit fluids, take blood thinners or have certain allergies. You must be 18 or older. The screening covers this, and the nurse makes the final call in person.</p></div></details>
+   <details><summary>Is the anti-nausea add-in always available?</summary><div><p>No. It’s a prescription medicine, so it’s only given if your nurse and our medical director approve it after your screening. It isn’t offered with some heart conditions or medicines.</p></div></details>
+   <details><summary>Will my hotel let a nurse up?</summary><div><p>Almost always. The nurse checks in with the front desk or security, the same as any visitor. Give us your name as it appears on the reservation and your room number, and keep your phone on in case the desk calls up.</p></div></details>
+   <details><summary>How long does it take?</summary><div><p>About 45 to 60 minutes from the knock on the door. A 500 mL bag runs in about 30 minutes, a liter in about 45, plus a few minutes for each add-in and for vitals at the start and end.</p></div></details>
+   <details><summary>Can you take insurance?</summary><div><p>No, we don’t bill insurance. Some HSA or FSA cards may work, depending on your plan. We give you an itemized receipt.</p></div></details>
+   <details><summary>Can I have a drink after?</summary><div><p>Ask your nurse. We won’t start a drip on someone who is intoxicated, and we suggest water and food for the rest of the day.</p></div></details>
+   <details><summary>What about groups and kids?</summary><div><p>Groups of 4 to 40 get a sample discount and one nurse per six chairs. Every guest is screened individually and can opt out on the day. We don’t give drips to anyone under 18.</p></div></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="foot dk" id="foot">
+ <div class="wrap">
+  <div class="fcta">
+   <h2>Rest now, <em>we’ll bring the rest.</em></h2>
+   <div class="cta"><a class="btn light" href="#build">Build your drip <span aria-hidden="true">→</span></a><a class="btn ghost light" href="#book">Book a nurse</a></div>
+  </div>
+  <div class="fcols">
+   <div><h3>Service area</h3><p>Las Vegas Strip and Paradise, Henderson, Green Valley, Anthem, Summerlin, Spring Valley, Enterprise, Southern Highlands and Downtown. North Las Vegas, Centennial Hills and Boulder City for a $40 travel fee.</p></div>
+   <div><h3>Hours</h3><p>Every day, 7am to 11pm. Last booking 10pm. Dispatch only, no walk-in clinic.</p></div>
+   <div><h3>Talk to us</h3><p><span class="num">(702) 555-0147</span><br>Instagram <b>@tidewell.iv</b></p><button type="button" class="copy" id="copyBtn">Copy handle</button></div>
+   <div><h3>Not for emergencies</h3><p>Call <span class="num">911</span> for chest pain, trouble breathing, fainting, confusion or signs of a stroke. Our services need a health screening and are not a substitute for medical care.</p></div>
+  </div>
+  <p class="word" aria-hidden="true">Tidewell</p>
+  <p class="legal">Demo concept site. Fictional business: Tidewell Mobile IV, its phone number, licences, medical director, reviews, prices, ETAs and policies are invented or samples. Not medical advice. Statements have not been evaluated by the FDA. Photos and video: Pexels (stock, not Tidewell clients or staff). Music: “Opalescent” by Eugenio Mininni, Mixkit Stock Music Free License.</p>
+ </div>
+</footer>
+
+<div class="mbar" id="mbar" aria-label="Quick booking">
+ <p><span id="mbN">The Layover</span><b class="num" id="mbP">$224</b></p>
+ <a class="btn" href="#book" id="mbBtn">Book a nurse</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function hsh(s){let x=2166136261;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}x^=x>>>15;x=Math.imul(x,2246822507);x^=x>>>13;return(x>>>0)/4294967296}
+
+/* in-page links: smooth, and the skip link moves focus */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1),t=document.getElementById(id);if(!t)return;e.preventDefault();
+ t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});if(a.classList.contains('skip')){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}
+ if(a.hasAttribute('data-call'))toast('Demo site: this would call (702) 555-0147, a fictional number. Booking form below.')});
+/* reveals: only what starts below the fold is hidden, so content stays readable if observers never fire */
+if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ $$('.rv').forEach(el=>{if(el.closest('.hero'))return;if(el.getBoundingClientRect().top>innerHeight*.95){el.classList.add('pre');io.observe(el)}});
+ $$('.hero .rv').forEach((el,i)=>{el.classList.add('pre');el.style.transitionDelay=(i*.07)+'s';requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('pre')))})}
+$$('img[loading=lazy]').forEach(im=>{if(im.complete&&im.naturalWidth)return;im.classList.add('lz');const d=()=>im.classList.remove('lz');im.addEventListener('load',d,{once:true});im.addEventListener('error',d,{once:true})});
+const toastEl=$('#toast');let toastT=0;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),3200)}
+
+/* ---------- Las Vegas clock (Pacific time), used for "open now", ASAP slots and the night section ---------- */
+function lvNow(){try{const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>+f.find(p=>p.type===t).value;
+ return{y:g('year'),m:g('month'),d:g('day'),h:g('hour'),mi:g('minute')}}catch(e){const n=new Date();return{y:n.getFullYear(),m:n.getMonth()+1,d:n.getDate(),h:n.getHours(),mi:n.getMinutes()}}}
+const hm12=(h,m)=>((h%12)||12)+':'+String(m).padStart(2,'0')+(h<12?'am':'pm');
+function openState(){const t=lvNow(),mins=t.h*60+t.mi;return{t,open:mins>=420&&mins<1380,late:mins>=1320,mins}}
+(function(){const s=openState();$('#hOpen').textContent=s.open?'Open now':'Opens 7am';$('#hOpenS').textContent=s.open?'Until 11pm in Las Vegas':'7am–11pm, every day';$('#lvNow').textContent=hm12(s.t.h,s.t.mi)+(s.open?' · open':' · closed')})();
+
+/* ---------- audio: one context, one bus. Music and every UI sound pass through it; nothing generated is noise ---------- */
+const AU={ctx:null};window.__twAudio={level:0,playing:false};
+function auInit(){if(AU.ctx)return true;const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;const c=AU.ctx=new C();
+ AU.out=c.createGain();AU.out.gain.value=.34;const lim=c.createDynamicsCompressor();lim.threshold.value=-10;lim.knee.value=6;lim.ratio.value=5;lim.attack.value=.004;lim.release.value=.25;AU.out.connect(lim);lim.connect(c.destination);
+ AU.an=c.createAnalyser();AU.an.fftSize=1024;AU.an.smoothingTimeConstant=.6;AU.cue=c.createGain();AU.cue.gain.value=.55;AU.cue.connect(AU.out);return true}
+function meter(){const A=window.__twAudio;if(!AU.td)AU.td=new Float32Array(AU.an.fftSize);AU.an.getFloatTimeDomainData(AU.td);let e=0;for(let i=0;i<AU.td.length;i++)e+=AU.td[i]*AU.td[i];const rms=Math.sqrt(e/AU.td.length);
+ AU.avg=AU.avg?AU.avg+(rms-AU.avg)*.015:rms;A.level=clamp(.35+(rms/Math.max(1e-4,AU.avg)-1)*1.4)}
+/* UI sounds: short sine/triangle tones with soft decays, tuned to the track (D minor-ish pentatonic) */
+function tone(f,f2,dur,peak,type,when){const c=AU.ctx,t=c.currentTime+(when||0),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur*.4);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AU.cue);o.start(t);o.stop(t+dur+.03)}
+const hold2=p=>{const n=AU.ctx.currentTime;p.cancelAndHoldAtTime?p.cancelAndHoldAtTime(n):(p.cancelScheduledValues(n),p.setValueAtTime(p.value,n))};
+function duck(db,hold){if(!TR.mix)return;const n=AU.ctx.currentTime,p=TR.duck.gain;hold2(p);p.setTargetAtTime(Math.pow(10,-db/20),n,.015);p.setTargetAtTime(1,n+(hold||.25),.4)}
+const SFX={last:0,ok(gap){if(!TR.live||!AU.ctx)return false;const n=performance.now();if(n-this.last<(gap||45))return false;this.last=n;return true},
+ tick(){if(!this.ok())return;tone(1174.7,1100,.1,.018)},
+ pick(){if(!this.ok())return;tone(880,0,.24,.022);tone(1318.5,0,.14,.006,'sine',.015)},
+ drop(){if(!this.ok(70))return;tone(1568,880,.16,.02,'sine')},
+ add(){if(!this.ok())return;duck(1.5,.2);tone(587.3,0,.4,.022,'triangle');tone(880,0,.38,.012,'sine',.07)},
+ done(){if(!TR.live||!AU.ctx)return;duck(3,.9);[587.3,698.5,880,1174.7].forEach((f,i)=>tone(f,0,1.1,.024,'sine',i*.12))}};
+
+/* ---------- music: Mixkit “Opalescent”, a seamless 41.1 s loop, on by default and kept low ---------- */
+const TR={on:true,live:false,starting:false,buf:null,ab:null,dec:null,src:null,zone:'',LOOP:41.143};
+const sndBtn=$('#snd'),sndLbl=$('#sndLbl'),sndSt=$('#sndSt'),hsnd=$('#hsnd'),hsndT=$('#hsndT');
+if(store.get('tw-sound')==='0')TR.on=false;
+const pref=v=>store.set('tw-sound',v?'1':'0');
+function sndUI(){sndBtn.setAttribute('aria-pressed',TR.on);sndLbl.textContent=TR.on?'Sound on':'Sound off';sndBtn.setAttribute('aria-label',TR.on?'Sound on, turn off':'Sound off, turn on');const w=TR.on&&!TR.live&&!TR.starting;document.body.classList.toggle('snd-wait',w);
+ hsndT.textContent=w?'Tap anywhere to start the music':TR.on?'Sound on · Opalescent':'Sound off';hsnd.classList.toggle('off',!TR.on)}
+function trFetch(){if(TR.ab)return TR.ab;const a=document.createElement('audio'),op=a.canPlayType('audio/webm; codecs="opus"'),list=op?['assets/track.webm','assets/track.mp3']:['assets/track.mp3','assets/track.webm'];
+ TR.ab=fetch(list[0]).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>null).then(first=>({first,list}));return TR.ab}
+function dec(ab){return new Promise((res,rej)=>{try{const p=AU.ctx.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej)}catch(e){rej(e)}})}
+function trLoad(){if(TR.dec)return TR.dec;
+ TR.dec=trFetch().then(async({first,list})=>{let b=null;if(first)try{b=await dec(first)}catch(e){}
+  if(!b){const r=await fetch(list[1]);if(!r.ok)throw 0;b=await dec(await r.arrayBuffer())}
+  const d=b.getChannelData(0);let lead=0;while(lead<4096&&Math.abs(d[lead])<1e-5)lead++;TR.ls=lead/b.sampleRate;TR.le=Math.min(b.duration,TR.ls+TR.LOOP);TR.buf=b;return b});
+ TR.dec.catch(()=>{TR.dec=null;TR.ab=null});return TR.dec}
+function trChain(){if(TR.lp)return;const c=AU.ctx;TR.lp=c.createBiquadFilter();TR.lp.type='lowpass';TR.lp.frequency.value=20000;TR.lp.Q.value=.5;
+ TR.mix=c.createGain();TR.duck=c.createGain();TR.fade=c.createGain();TR.fade.gain.value=0;
+ TR.lp.connect(TR.mix);TR.mix.connect(TR.duck);TR.duck.connect(TR.fade);TR.fade.connect(AU.out);TR.fade.connect(AU.an)}
+const say=m=>{sndSt.textContent=m};
+function begin(){if(!auInit()){say('This browser cannot play audio.');return}const c=AU.ctx;
+ try{const u=c.createBufferSource();u.buffer=c.createBuffer(1,1,22050);u.connect(c.destination);u.start(0)}catch(e){}
+ const p=c.resume();if(c.state==='running')go();else if(p&&p.then)p.then(()=>{if(c.state==='running')go()}).catch(()=>{})}
+function go(){if(!TR.on||TR.live||TR.starting)return;const c=AU.ctx;TR.starting=true;trChain();sndUI();
+ trLoad().then(()=>{if(!TR.on||!TR.starting)return;const st=c.currentTime+.05,s=c.createBufferSource();s.buffer=TR.buf;s.loop=true;s.loopStart=TR.ls;s.loopEnd=TR.le;s.connect(TR.lp);s.start(st,TR.ls);
+  if(TR.src){try{TR.src.stop(st+3)}catch(e){}}TR.src=s;hold2(TR.fade.gain);TR.fade.gain.setValueAtTime(TR.fade.gain.value,st);TR.fade.gain.setTargetAtTime(1,st,reduce?.2:1.8);
+  TR.starting=false;TR.live=true;sndUI();say('Sound on. Opalescent, from Mixkit.')})
+ .catch(()=>{TR.starting=false;say('The music could not load. Everything else works without it.');sndUI()})}
+function soundOff(){TR.on=false;pref(0);const was=TR.live||TR.starting;TR.live=false;TR.starting=false;sndUI();say('Sound off.');if(!AU.ctx||!was)return;
+ const n=AU.ctx.currentTime;hold2(TR.fade.gain);TR.fade.gain.setTargetAtTime(0,n,.4);const s=TR.src;setTimeout(()=>{if(TR.src===s&&!TR.live&&!TR.starting){try{s.stop()}catch(e){}TR.src=null}},3000)}
+function toggle(){if(TR.live||TR.starting){soundOff();return}TR.on=true;pref(1);sndUI();begin()}
+sndBtn.addEventListener('click',toggle);
+/* on by default: try at once, else start on the first gesture anywhere. The gesture is never swallowed. */
+const GEV=['pointerdown','pointerup','touchend','keydown','click'];
+function firstGesture(e){if(!TR.on||TR.live||TR.starting){if(TR.live||!TR.on)disarm();return}
+ if(e.type==='pointerdown'&&e.pointerType!=='mouse')return;if(e.type==='pointerup'&&e.pointerType==='mouse')return;if(e.type==='keydown'&&(e.key==='Escape'||e.key==='Tab'||e.repeat))return;
+ if(e.target&&e.target.closest&&e.target.closest('[data-snd]'))return;begin()}
+const disarm=()=>GEV.forEach(t=>removeEventListener(t,firstGesture,true));GEV.forEach(t=>addEventListener(t,firstGesture,true));
+function tryAutoplay(){if(!TR.on)return;
+ const pol=navigator.getAutoplayPolicy?(()=>{try{return navigator.getAutoplayPolicy('audiocontext')}catch(e){return''}})():'';
+ if(pol==='allowed'){begin();return}if(pol==='disallowed'||pol==='allowed-muted')return;
+ const sr=8000,n=800,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>[...s].forEach((ch,i)=>v.setUint8(o+i,ch.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ const url=URL.createObjectURL(new Blob([b],{type:'audio/wav'})),a=new Audio(url);a.volume=.01;
+ const done=()=>setTimeout(()=>URL.revokeObjectURL(url),4000);const p=a.play();if(p&&p.then)p.then(()=>{a.pause();done();if(TR.on&&!TR.live&&!TR.starting)begin()}).catch(done)}
+sndUI();tryAutoplay();
+document.body.classList.add('hint-on');setTimeout(()=>document.body.classList.remove('hint-on'),7000);
+document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend();else AU.ctx.resume()});
+window.__twSound=TR;window.__twAU=AU;
+
+/* ---------- hero: the room, framed, with a sample session ticking down ---------- */
+const heroV=$('#heroV'),hscreen=$('#hscreen'),heroSec=$('#top');
+function heroVideo(){if(reduce||heroV.src)return;heroV.src=innerWidth<=1020?heroV.dataset.sd:heroV.dataset.hd;heroV.addEventListener('playing',()=>heroV.classList.add('on'),{once:true});const p=heroV.play();if(p&&p.catch)p.catch(()=>{})}
+if(document.readyState==='complete')setTimeout(heroVideo,250);else addEventListener('load',()=>setTimeout(heroVideo,250));
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{if(!heroV.src)return;es[0].isIntersecting?heroV.play().catch(()=>{}):heroV.pause()}).observe(hscreen);
+let hzs=1.04;function heroFrame(){const r=heroSec.getBoundingClientRect();if(r.bottom<0||reduce)return;const p=clamp(-r.top/Math.max(1,r.height));hzs+=((1.04+p*.16)-hzs)*.12;hscreen.style.setProperty('--hz',hzs.toFixed(4))}
+(function(){let m=38;const el=$('#hcMin');if(reduce)return;setInterval(()=>{m=m<=12?44:m-1;el.textContent=m},6000)})();
+
+/* ---------- film: the words with the Strip at dusk through them ---------- */
+const filmv=$('#filmv');let filmOn=false;
+const filmLoad=()=>{if(filmv.src||reduce||!filmOn)return;filmv.src=innerWidth<=1020?filmv.dataset.sd:filmv.dataset.hd;filmv.play().catch(()=>{})};
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{filmOn=es[0].isIntersecting;filmLoad();if(!filmv.src)return;filmOn?filmv.play().catch(()=>{}):filmv.pause()},{rootMargin:'300px 0px'}).observe($('#film'));
+
+/* =====================================================================
+   SIGNATURE: build your drip. One state object drives the bag, the price,
+   the group maths, the area check and the booking.
+   ===================================================================== */
+const SIZE={500:{p:159,drip:30,n:'500 mL'},1000:{p:199,drip:45,n:'1 liter'}};
+const ADD={
+ b:{n:'B-complex',d:'B1, B2, B3, B5 and B6. It really does turn the bag yellow.',p:25,c:'#f0c43a',tint:[236,190,40],ta:.62},
+ c:{n:'Vitamin C',d:'Ascorbic acid, a sample 1 g dose.',p:30,c:'#f4e6b6',tint:[246,226,160],ta:.14},
+ mg:{n:'Magnesium & potassium',d:'Electrolytes mixed into the base fluid.',p:25,c:'#d8eef0'},
+ zn:{n:'Zinc',d:'Zinc sulfate, a trace mineral.',p:20,c:'#e3ebee'},
+ ond:{n:'Anti-nausea medicine',d:'Ondansetron. <b>Only if your nurse and our medical director approve.</b>',p:35,c:'#eef2f4',rx:true}};
+const GOALS={travel:{size:1000,add:['mg'],name:'The Layover',why:'after a flight or the heat'},
+ wellness:{size:500,add:['b','c','zn'],name:'The Slow Hour',why:'vitamins and a quiet hour'},
+ recovery:{size:1000,add:['b','c','mg'],name:'The Long Weekend',why:'the morning after a big night'},
+ race:{size:1000,add:['mg','b'],name:'The Start Line',why:'the day before a race'}};
+const BK={step:0,sent:false,loc:'hotel',place:'',room:'',zip:'',day:'',win:'',ans:{},note:'',name:'',phone:'',email:'',ok:false};
+const S={goal:'travel',size:1000,add:{b:false,c:false,mg:true,zn:false,ond:false},mode:'solo',guests:8,area:null,touched:false};
+$('#adds').innerHTML=Object.entries(ADD).map(([k,a])=>'<label class="aopt'+(a.rx?' rx':'')+'"><input type="checkbox" name="add" value="'+k+'" id="add-'+k+'"><span><i class="sw" aria-hidden="true"></i><span class="ad"><b><i class="cdot" style="background:'+a.c+'"></i>'+esc(a.n)+'</b><small>'+a.d+'</small></span><em class="ap num" style="font-style:normal">+'+usd(a.p)+'</em></span></label>').join('');
+const addList=()=>Object.keys(ADD).filter(k=>S.add[k]);
+function dripPrice(){return SIZE[S.size].p+addList().reduce((s,k)=>s+ADD[k].p,0)}
+function sessMins(){const t=SIZE[S.size].drip+addList().length*2+10,lo=Math.floor((t-3)/5)*5;return[lo,lo+10]}
+function dripName(){for(const [k,g] of Object.entries(GOALS)){if(g.size!==S.size)continue;const a=addList();if(a.length===g.add.length&&g.add.every(x=>S.add[x]))return g.name}return'Your own mix'}
+const DISC=n=>n>=15?.2:n>=8?.15:n>=4?.1:0;
+const nurses=n=>Math.max(1,Math.ceil(n/6));
+function quote(){const p=dripPrice(),fee=S.area&&S.area.fee||0;if(S.mode==='group'){const n=S.guests,d=DISC(n),pp=Math.round(p*(1-d));return{p,pp,n,d,fee,total:pp*n+fee}}return{p,pp:p,n:1,d:0,fee,total:p+fee}}
+function syncForm(){$$('#goals input').forEach(i=>i.checked=i.value===S.goal);$$('#sizes input').forEach(i=>i.checked=+i.value===S.size);$$('#adds input').forEach(i=>i.checked=!!S.add[i.value]);$$('#mode input').forEach(i=>i.checked=i.value===S.mode);$('#group').hidden=S.mode!=='group'}
+function applyGoal(g,quiet){S.goal=g;const G=GOALS[g];S.size=G.size;Object.keys(S.add).forEach(k=>S.add[k]=G.add.includes(k));syncForm();BAG.changed(true);render();if(!quiet)SFX.pick()}
+$('#drip').addEventListener('change',e=>{const t=e.target;S.touched=true;
+ if(t.name==='goal'){applyGoal(t.value);return}
+ if(t.name==='size'){S.size=+t.value;BAG.changed();SFX.pick()}
+ if(t.name==='add'){S.add[t.value]=t.checked;if(t.checked){BAG.inject(t.value);SFX.add();if(t.value==='ond')toast('Anti-nausea medicine is only given if your nurse and our medical director approve it after screening.')}else{BAG.changed();SFX.tick()}}
+ if(t.name==='mode'){S.mode=t.value;$('#group').hidden=S.mode!=='group';SFX.pick()}
+ render()});
+/* group size */
+const gN=$('#gN');
+function setGuests(n,src){n=clamp(Math.round(n),2,40);if(n===S.guests&&src!=='init')return;S.guests=n;gN.value=n;$('#gOut').textContent=n;gN.style.setProperty('--p',((n-2)/38*100)+'%');if(src!=='init'){S.touched=true;SFX.tick()}render()}
+gN.addEventListener('input',()=>setGuests(+gN.value));
+$('#gMinus').addEventListener('click',()=>setGuests(S.guests-1));$('#gPlus').addEventListener('click',()=>setGuests(S.guests+1));
+$('#gTiers').innerHTML=Array.from({length:39},(_,i)=>'<i data-n="'+(i+2)+'"></i>').join('');
+
+function render(){const q=quote(),[lo,hi]=sessMins(),name=dripName(),adds=addList();
+ $('#sName').textContent=name;$('#sT').textContent=usd(q.total);
+ $('#sTL').textContent=S.mode==='group'?'for '+q.n+' guests, '+usd(q.pp)+' each':'for one drip';
+ let rows='<div><dt>'+SIZE[S.size].n+' base bag</dt><dd>'+usd(SIZE[S.size].p)+'</dd></div>';
+ adds.forEach(k=>rows+='<div><dt>'+esc(ADD[k].n)+(ADD[k].rx?' <span class="tag">if approved</span>':'')+'</dt><dd>+'+usd(ADD[k].p)+'</dd></div>');
+ if(S.mode==='group'){rows+='<div><dt>× '+q.n+' guests</dt><dd>'+usd(q.p*q.n)+'</dd></div>';if(q.d)rows+='<div class="disc"><dt>Group discount, '+Math.round(q.d*100)+'% (sample)</dt><dd>−'+usd(q.p*q.n-q.pp*q.n)+'</dd></div>'}
+ rows+='<div><dt>Nurse visit, supplies, vitals</dt><dd>Included</dd></div>';
+ rows+='<div><dt>Travel'+(S.area?' · '+esc(S.area.short):'')+'</dt><dd>'+(S.area?(S.area.fee?'+'+usd(S.area.fee):'None'):'None in core areas')+'</dd></div>';
+ $('#sRows').innerHTML=rows;
+ const n=nurses(S.guests),stag=Math.ceil(S.guests/n)*3,onsite=Math.ceil((hi+stag)/5)*5;
+ $('#sTime').textContent=S.mode==='group'?'about '+onsite+' min on site':'about '+lo+'–'+hi+' min';
+ $('#gPP').textContent=usd(q.pp);$('#gDisc').textContent=q.d?Math.round(q.d*100)+'%':'None';$('#gNurses').textContent=n;$('#gNursesL').textContent=n===1?'nurse':'nurses';$('#gTime').textContent=onsite+' min';
+ $$('#gTiers i').forEach(i=>{const k=+i.dataset.n;i.classList.toggle('on',k<=S.guests)});
+ $('#mbN').textContent=name+(S.mode==='group'?' × '+q.n:'');$('#mbP').textContent=usd(q.total);
+ /* contents chips + canvas label */
+ const items=[[SIZE[S.size].n+' saline or lactated Ringer’s','#dcecef']].concat(adds.map(k=>[ADD[k].n+(ADD[k].rx?' (if approved)':''),ADD[k].c]));
+ $('#contents').innerHTML=items.map(([t,c])=>'<li><i style="--c:'+c+'"></i>'+esc(t)+'</li>').join('');
+ $('#bag').setAttribute('aria-label','IV bag preview: '+items.map(i=>i[0]).join(', ')+'. '+(S.add.b?'The fluid is tinted yellow by the B vitamins.':'The fluid is clear.')+' About '+lo+' to '+hi+' minutes.');
+ $('#rate').textContent=Math.round(S.size*10/SIZE[S.size].drip);
+ {const se=document.getElementById('step');if(BK.step===0&&!BK.sent&&se&&!se.contains(document.activeElement))renderStep()}}
+
+/* ---------- the bag: canvas, real proportions, physically swinging on its hook ---------- */
+const BAG=(function(){const cv=$('#bag'),ctx=cv.getContext('2d');let W=0,H=0,dpr=1,vis=false,raf=0,last=0;
+ const st={th:0,om:0,drag:false,px:0,lastPx:0,tgt:0,slosh:0,sw:1,bw:0,bh:0,fill:.9,tint:[210,234,238],ta:.35,drops:[],plume:[],bubbles:[],dt:0,t:0,gt:0};
+ function size(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ function target(){const s=S.size===500?.8:1,B=Math.min(W*.46,H*.48/1.45)*1.0;return{bw:B*(S.size===500?.86:1),bh:B*1.42*s}}
+ function tintTarget(){let r=214,g=236,b=240,a=.34;for(const k of addList()){const A=ADD[k];if(!A.tint)continue;r=lerp(r,A.tint[0],A.ta);g=lerp(g,A.tint[1],A.ta);b=lerp(b,A.tint[2],A.ta);a=lerp(a,.7,A.ta*.8)}return[r,g,b,a]}
+ function changed(kick){if(kick){st.om+=(Math.random()<.5?-1:1)*.9}st.slosh=Math.min(1.4,st.slosh+.5);draw()}
+ function inject(k){const A=ADD[k];const col=A.tint||[230,240,242];for(let i=0;i<46;i++)st.plume.push({x:(Math.random()-.5)*.08,y:0,vx:(Math.random()-.5)*.05,vy:-(.18+Math.random()*.35),r:2+Math.random()*7,a:.55,c:col,d:Math.random()*.4});st.slosh=Math.min(1.6,st.slosh+.8);st.om+=(Math.random()-.5)*.6;wake()}
+ function bagPath(x,y,w,h){const r=w*.12;ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.bezierCurveTo(x+w+w*.03,y+h*.35,x+w+w*.03,y+h*.7,x+w,y+h-r*1.6);ctx.quadraticCurveTo(x+w,y+h,x+w-r*2,y+h);
+  ctx.lineTo(x+r*2,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r*1.6);ctx.bezierCurveTo(x-w*.03,y+h*.7,x-w*.03,y+h*.35,x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath()}
+ function draw(){if(!W)size();if(!W||!H)return;const now=performance.now()/1000;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const T=target();if(!st.bw){st.bw=T.bw;st.bh=T.bh}
+  const tt=tintTarget();st.tint=[lerp(st.tint[0],tt[0],.06),lerp(st.tint[1],tt[1],.06),lerp(st.tint[2],tt[2],.06)];st.ta=lerp(st.ta,tt[3],.06);
+  const cx=W/2,hookY=H*.07,bw=st.bw,bh=st.bh,top=hookY+bw*.2;
+  // pole rod + hook
+  ctx.strokeStyle='rgba(15,37,41,.55)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,hookY);ctx.stroke();
+  ctx.save();ctx.translate(cx,hookY);ctx.rotate(st.th);
+  ctx.strokeStyle='rgba(15,37,41,.6)';ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(0,bw*.06,bw*.05,-Math.PI/2,Math.PI*1.2);ctx.stroke();
+  const x=-bw/2,y=top-hookY;
+  // soft shadow
+  ctx.save();ctx.shadowColor='rgba(15,37,41,.22)';ctx.shadowBlur=40;ctx.shadowOffsetY=18;bagPath(x,y,bw,bh);ctx.fillStyle='rgba(255,255,255,.25)';ctx.fill();ctx.restore();
+  // hanger tab
+  ctx.fillStyle='rgba(255,255,255,.75)';ctx.strokeStyle='rgba(15,37,41,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect?ctx.roundRect(-bw*.14,y-bw*.12,bw*.28,bw*.16,6):ctx.rect(-bw*.14,y-bw*.12,bw*.28,bw*.16);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#e9e3d9';ctx.beginPath();ctx.ellipse(0,y-bw*.06,bw*.05,bw*.03,0,0,7);ctx.fill();ctx.stroke();
+  // bag body
+  bagPath(x,y,bw,bh);ctx.fillStyle='rgba(250,252,252,.55)';ctx.fill();
+  ctx.save();bagPath(x,y,bw,bh);ctx.clip();
+  // liquid: keep the surface level in world space while the bag swings
+  const fillTop=y+bh*(1-st.fill)+bw*.06;ctx.save();ctx.translate(0,fillTop);ctx.rotate(-st.th);
+  const [r,g,b]=st.tint.map(Math.round),A=st.ta;const lg=ctx.createLinearGradient(0,0,0,bh*1.1);lg.addColorStop(0,'rgba('+r+','+g+','+b+','+(A*.75).toFixed(3)+')');lg.addColorStop(1,'rgba('+Math.round(r*.86)+','+Math.round(g*.9)+','+Math.round(b*.92)+','+Math.min(.92,A*1.25).toFixed(3)+')');
+  ctx.fillStyle=lg;ctx.beginPath();const amp=st.slosh*bw*.035,ww=bw*1.8;ctx.moveTo(-ww,bh*2);for(let i=0;i<=40;i++){const u=i/40,xx=-ww+u*ww*2;ctx.lineTo(xx,Math.sin(u*9+now*3.1)*amp+Math.sin(u*4-now*2.2)*amp*.6+st.om*xx*.03)}ctx.lineTo(ww,bh*2);ctx.closePath();ctx.fill();
+  // meniscus highlight
+  ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=1.4;ctx.beginPath();for(let i=0;i<=40;i++){const u=i/40,xx=-ww+u*ww*2,yy=Math.sin(u*9+now*3.1)*amp+Math.sin(u*4-now*2.2)*amp*.6+st.om*xx*.03;i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}ctx.stroke();
+  ctx.restore();
+  // injected colour rising from the port and diffusing
+  const portY=y+bh;for(const p of st.plume){const a=p.a*(1-p.d);if(a<=0)continue;const pg=ctx.createRadialGradient(p.x*bw,portY+p.y*bh,0,p.x*bw,portY+p.y*bh,p.r*(1+p.d*5));pg.addColorStop(0,'rgba('+p.c.join(',')+','+(a*.5).toFixed(3)+')');pg.addColorStop(1,'rgba('+p.c.join(',')+',0)');ctx.fillStyle=pg;ctx.fillRect(p.x*bw-60,portY+p.y*bh-60,120,120)}
+  // bubbles
+  ctx.fillStyle='rgba(255,255,255,.7)';for(const bb of st.bubbles){ctx.beginPath();ctx.arc(bb.x*bw,y+bb.y*bh,bb.r,0,7);ctx.fill()}
+  // graduations (printed scale)
+  ctx.fillStyle='rgba(15,37,41,.55)';ctx.strokeStyle='rgba(15,37,41,.45)';ctx.lineWidth=1;ctx.font='600 '+Math.max(8,bw*.045).toFixed(1)+'px Figtree, system-ui, sans-serif';ctx.textBaseline='middle';
+  const steps=S.size===500?5:10;for(let i=1;i<steps;i++){const yy=y+bh*.14+(bh*.78)*(i/steps);const big=S.size===500?true:i%2===0;ctx.beginPath();ctx.moveTo(x+bw*.08,yy);ctx.lineTo(x+bw*(big?.17:.13),yy);ctx.stroke();if(big)ctx.fillText(String(i*100),x+bw*.19,yy)}
+  // printed label
+  const lx=x+bw*.38,ly=y+bh*.18,lw=bw*.5,lh=bh*.5;ctx.fillStyle='rgba(255,255,255,.82)';ctx.fillRect(lx,ly,lw,lh);ctx.strokeStyle='rgba(15,37,41,.18)';ctx.strokeRect(lx+.5,ly+.5,lw-1,lh-1);
+  ctx.fillStyle='#0d6b66';ctx.fillRect(lx,ly,lw,lh*.1);ctx.fillStyle='#fff';ctx.font='700 '+Math.max(7,lw*.075).toFixed(1)+'px Figtree, system-ui, sans-serif';ctx.fillText('TIDEWELL · SAMPLE',lx+lw*.07,ly+lh*.052);
+  ctx.fillStyle='#0f2529';ctx.font='400 '+Math.max(14,lw*.2).toFixed(1)+'px "Instrument Serif", Georgia, serif';ctx.fillText(S.size===500?'500 mL':'1000 mL',lx+lw*.07,ly+lh*.2);
+  ctx.font='600 '+Math.max(7,lw*.068).toFixed(1)+'px Figtree, system-ui, sans-serif';ctx.fillStyle='rgba(15,37,41,.72)';ctx.fillText('Saline / LR base',lx+lw*.07,ly+lh*.31);
+  let ly2=ly+lh*.43;const ad=addList();ctx.font='600 '+Math.max(8,lw*.078).toFixed(1)+'px Figtree, system-ui, sans-serif';
+  if(!ad.length){ctx.fillStyle='rgba(15,37,41,.45)';ctx.fillText('No add-ins',lx+lw*.07,ly2)}
+  for(const k of ad){ctx.fillStyle=ADD[k].c;ctx.beginPath();ctx.arc(lx+lw*.1,ly2,lw*.028,0,7);ctx.fill();ctx.fillStyle='rgba(15,37,41,.82)';const nm=k==='mg'?'Mg + K':k==='ond'?'Ondansetron*':ADD[k].n;ctx.fillText(nm,lx+lw*.17,ly2);ly2+=lh*.11}
+  ctx.fillStyle='rgba(15,37,41,.5)';ctx.font='500 '+Math.max(6.5,lw*.055).toFixed(1)+'px Figtree, system-ui, sans-serif';ctx.fillText('Rx · nurse use only',lx+lw*.07,ly+lh*.93);
+  // gloss
+  const gl=ctx.createLinearGradient(x,0,x+bw,0);gl.addColorStop(0,'rgba(255,255,255,.0)');gl.addColorStop(.12,'rgba(255,255,255,.55)');gl.addColorStop(.2,'rgba(255,255,255,.0)');gl.addColorStop(.86,'rgba(255,255,255,.0)');gl.addColorStop(.93,'rgba(255,255,255,.28)');gl.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gl;ctx.fillRect(x,y,bw,bh);
+  ctx.restore();
+  // welded seams
+  bagPath(x,y,bw,bh);ctx.strokeStyle='rgba(15,37,41,.32)';ctx.lineWidth=1.2;ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(x+bw*.06,y+bw*.03,bw*.88,bw*.06);ctx.strokeStyle='rgba(15,37,41,.15)';ctx.strokeRect(x+bw*.06,y+bw*.03,bw*.88,bw*.06);
+  // ports
+  const pw=bw*.07;ctx.fillStyle='rgba(255,255,255,.9)';ctx.strokeStyle='rgba(15,37,41,.35)';
+  [[-bw*.12,bw*.16],[bw*.12,bw*.11]].forEach(([px,pl],i)=>{ctx.beginPath();ctx.rect(px-pw/2,y+bh-2,pw,pl);ctx.fill();ctx.stroke();ctx.fillStyle=i?'#e3895c':'#ffffff';ctx.fillRect(px-pw/2-1,y+bh+pl-pw*.5,pw+2,pw*.55);ctx.strokeRect(px-pw/2-1,y+bh+pl-pw*.5,pw+2,pw*.55);ctx.fillStyle='rgba(255,255,255,.9)'});
+  // spike, drip chamber, tube
+  const sx=-bw*.12,sy=y+bh+bw*.16,chW=bw*.13,chH=bw*.34;ctx.fillStyle='rgba(255,255,255,.62)';ctx.strokeStyle='rgba(15,37,41,.38)';ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.roundRect?ctx.roundRect(sx-chW/2,sy,chW,chH,chW*.3):ctx.rect(sx-chW/2,sy,chW,chH);ctx.fill();ctx.stroke();
+  const lvl=sy+chH*.64;ctx.fillStyle='rgba('+st.tint.map(Math.round).join(',')+','+Math.min(.9,st.ta*1.2).toFixed(2)+')';ctx.fillRect(sx-chW/2+2,lvl,chW-4,sy+chH-lvl-2);
+  for(const d of st.drops){const dy=sy+chH*.12+d.y*(chH*.5);ctx.fillStyle='rgba('+st.tint.map(v=>Math.round(v*.9)).join(',')+',.95)';ctx.beginPath();ctx.ellipse(sx,dy,chW*.09,chW*.12*(1+d.y*.3),0,0,7);ctx.fill()}
+  ctx.strokeStyle='rgba(15,37,41,.3)';ctx.lineWidth=Math.max(2,bw*.022);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(sx,sy+chH);ctx.bezierCurveTo(sx,sy+chH+bh*.3,sx+bw*.5,sy+chH+bh*.15,sx+bw*.6,H*1.4);ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=Math.max(.8,bw*.007);ctx.stroke();
+  // roller clamp
+  ctx.fillStyle='rgba(13,107,102,.85)';ctx.save();const cy=sy+chH+bh*.17;ctx.translate(sx+bw*.07,cy);ctx.rotate(-.5);ctx.fillRect(-bw*.035,-bw*.07,bw*.07,bw*.14);ctx.restore();
+  ctx.restore();}
+ function step(t){raf=0;if(!vis||document.hidden)return;const dt=Math.min(.05,last?t/1000-last:.016);last=t/1000;
+  const T=target();st.bw=lerp(st.bw||T.bw,T.bw,.08);st.bh=lerp(st.bh||T.bh,T.bh,.08);
+  st.fill=lerp(st.fill,.84,.05);
+  // pendulum
+  if(st.drag){const tgt=clamp(st.tgt,-.5,.5);st.om+=(tgt-st.th)*28*dt;st.om*=.86}else{st.om+=(-st.th*9.5)*dt;st.om*=Math.pow(.42,dt)}
+  st.th+=st.om*dt;st.th=clamp(st.th,-.6,.6);
+  st.slosh=Math.max(.12,st.slosh*Math.pow(.55,dt)+Math.abs(st.om)*dt*1.6);
+  // drops at the real rate (10 gtt/mL set), slowed x4 so the eye can follow
+  const rate=S.size*10/SIZE[S.size].drip/60/4;st.gt+=dt*rate;if(st.gt>=1){st.gt-=1;st.drops.push({y:0,v:0})}
+  st.drops.forEach(d=>{d.v+=dt*3.2;d.y+=d.v*dt});st.drops=st.drops.filter(d=>d.y<1);
+  st.plume.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy*=Math.pow(.6,dt);p.d+=dt*.45});st.plume=st.plume.filter(p=>p.d<1);
+  if(Math.random()<dt*1.2)st.bubbles.push({x:(Math.random()-.5)*.6,y:.97,r:1+Math.random()*2.2,v:.05+Math.random()*.08});
+  st.bubbles.forEach(b=>{b.y-=b.v*dt;b.x+=Math.sin(t/400+b.r)*.0006});st.bubbles=st.bubbles.filter(b=>b.y>1-st.fill+.06);
+  draw();wake()}
+ function wake(){if(reduce){draw();return}if(!raf&&vis)raf=requestAnimationFrame(step)}
+ if('IntersectionObserver'in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){size();wake()}},{rootMargin:'120px 0px'}).observe(cv);else{vis=true}
+ addEventListener('resize',()=>{size();draw()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+ // drag to swing: pointer and touch (horizontal drags only; vertical still scrolls the page)
+ cv.addEventListener('pointerdown',e=>{st.drag=true;st.px=e.clientX;st.lastPx=e.clientX;st.tgt=st.th;try{cv.setPointerCapture(e.pointerId)}catch(_){};SFX.drop()});
+ cv.addEventListener('pointermove',e=>{if(!st.drag)return;const dx=e.clientX-st.px;st.tgt=dx/Math.max(120,W*.6);st.lastPx=e.clientX;wake()});
+ const up=()=>{if(!st.drag)return;st.drag=false;S.touched=true};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();st.om+=(e.key==='ArrowLeft'?-1:1)*1.1;st.slosh+=.4;SFX.drop();wake()}});
+ return{changed,inject,draw,wake,size,st}})();
+
+/* ---------- service area: ZIP, hotel or neighborhood → sample nurse ETA ---------- */
+const ZONES={
+ strip:{n:'Las Vegas Strip & Paradise',short:'Strip',eta:[60,90],fee:0,zips:'89109 89119 89120 89121 89158 89169 89102',c:[232,150]},
+ down:{n:'Downtown & east Las Vegas',short:'Downtown',eta:[50,80],fee:0,zips:'89101 89104 89106 89107 89110 89115 89142 89122',c:[266,88]},
+ sv:{n:'Spring Valley & Chinatown',short:'Spring Valley',eta:[45,75],fee:0,zips:'89103 89117 89146 89147 89118',c:[174,146]},
+ summ:{n:'Summerlin',short:'Summerlin',eta:[60,90],fee:0,zips:'89134 89135 89138 89144 89145 89128',c:[86,114]},
+ ent:{n:'Enterprise & Southern Highlands',short:'Enterprise',eta:[60,90],fee:0,zips:'89113 89139 89141 89148 89178 89179 89183 89123',c:[196,228]},
+ hend:{n:'Henderson, Green Valley & Anthem',short:'Henderson',eta:[60,90],fee:0,zips:'89002 89011 89012 89014 89015 89044 89052 89074',c:[318,206]},
+ nlv:{n:'North Las Vegas',short:'North LV',eta:[90,120],fee:40,zips:'89030 89031 89032 89081 89084 89085 89086',c:[264,30],ext:true},
+ cent:{n:'Centennial Hills & northwest',short:'Centennial',eta:[90,120],fee:40,zips:'89129 89130 89131 89143 89149 89166 89108',c:[128,36],ext:true},
+ bc:{n:'Boulder City',short:'Boulder City',eta:[90,120],fee:40,zips:'89005',c:[376,276],ext:true}};
+const WORDS=[[/strip|paradise|resort|casino|hotel|tower|boulevard|blvd|\bsuite|convention/,'strip'],[/henderson|green valley|anthem|lake las vegas|seven hills|inspirada/,'hend'],[/summerlin|red rock|the ridges|downtown summerlin/,'summ'],[/downtown|fremont|arts district|east las vegas/,'down'],[/spring valley|chinatown/,'sv'],[/enterprise|southern highlands|mountain[' ]?s edge|rhodes ranch/,'ent'],[/north las vegas|aliante|\bnlv\b/,'nlv'],[/centennial|skye canyon|northwest/,'cent'],[/boulder city/,'bc']];
+const ZK=Object.keys(ZONES);
+/* the little map: an abstract of the valley, not to scale */
+(function(){const svg=$('#amap');const shapes={summ:'M40 92 C40 70 70 66 108 72 C130 76 136 100 132 140 C128 166 92 172 64 164 C40 156 40 120 40 92Z',sv:'M140 118 C150 110 196 110 204 120 C210 140 210 176 200 184 C186 192 150 190 142 178 C136 160 136 130 140 118Z',
+ strip:'M210 104 C222 98 250 100 256 112 C262 140 262 180 254 196 C244 206 218 204 212 192 C206 170 206 126 210 104Z',down:'M234 70 C246 60 286 62 294 76 C300 92 296 116 284 122 C270 128 250 120 240 112 C230 100 228 80 234 70Z',
+ ent:'M150 206 C170 196 226 204 240 216 C250 232 244 262 226 268 C200 274 164 268 152 252 C144 238 142 214 150 206Z',hend:'M268 170 C292 158 352 164 366 184 C378 206 368 246 346 256 C320 266 284 260 272 240 C262 220 258 184 268 170Z',
+ nlv:'M222 20 C244 8 296 10 306 24 C314 40 300 56 280 58 C256 60 230 54 222 44 C216 36 216 26 222 20Z',cent:'M92 24 C110 12 160 16 168 30 C176 46 162 64 140 66 C116 68 94 60 88 48 C84 38 86 30 92 24Z',bc:'M356 262 C366 256 392 258 396 270 C400 284 390 294 376 294 C362 294 352 286 352 276 C352 268 352 266 356 262Z'};
+ let h='';for(const k of ZK){h+='<path class="zone'+(ZONES[k].ext?' ext':'')+'" data-z="'+k+'" d="'+shapes[k]+'"/>'}
+ h+='<path class="strip" d="M236 112 L232 190"/>';
+ const LB={summ:[86,150,'middle'],sv:[174,172,'middle'],strip:[268,200,'start'],down:[266,112,'middle'],ent:[196,258,'middle'],hend:[318,244,'middle'],nlv:[264,52,'middle'],cent:[128,58,'middle'],bc:[348,288,'end']};
+ for(const k of ZK){const c=LB[k];h+='<text x="'+c[0]+'" y="'+c[1]+'" text-anchor="'+c[2]+'">'+ZONES[k].short+'</text>'}
+ h+='<g id="apin" style="transform:translate(232px,150px)"><circle class="ring" r="14"/><circle class="pin" r="5"/></g>';svg.innerHTML=h})();
+function findZone(q){q=q.trim().toLowerCase();if(!q)return{err:'Type a ZIP code, a hotel or a neighborhood.'};
+ const z=q.match(/\b(\d{5})\b/);if(z){for(const k of ZK)if(ZONES[k].zips.split(' ').includes(z[1]))return{k,zip:z[1]};return{out:true,zip:z[1]}}
+ if(/^\d+$/.test(q))return{err:'A ZIP code has five digits.'};
+ for(const [re,k] of WORDS)if(re.test(q))return{k,txt:q};
+ return{k:'strip',guess:true,txt:q}}
+function areaResult(q,quiet){const r=findZone(q),out=$('#areaOut');
+ if(r.err){out.innerHTML='<div class="res no"><b>Hmm.</b><p>'+esc(r.err)+'</p></div>';return}
+ if(r.out){S.area=null;$$('#amap .zone').forEach(p=>p.classList.remove('on'));out.innerHTML='<div class="res no"><b>Outside our area, for now.</b><p>'+esc(r.zip)+' is beyond where our nurses drive. If you’ll be staying on the Strip or in Henderson or Summerlin, check that address instead.</p></div>';render();if(!quiet)SFX.tick();return}
+ const Z=ZONES[r.k],o=openState();S.area={k:r.k,short:Z.short,fee:Z.fee,zip:r.zip||'',txt:r.txt||''};
+ $$('#amap .zone').forEach(p=>p.classList.toggle('on',p.dataset.z===r.k));$('#apin').style.transform='translate('+Z.c[0]+'px,'+Z.c[1]+'px)';
+ const when=o.open?(o.late?'Too late for a same-night drip. Earliest tomorrow from 7am.':'Booked now, a nurse could be at your door in about '+Z.eta[0]+'–'+Z.eta[1]+' minutes.'):'We’re closed right now. First visits from 7am Las Vegas time.';
+ out.innerHTML='<div class="res'+(Z.ext?' ext':'')+'"><b>'+(r.guess?'Most likely ':'')+'Nurse ETA ~'+Z.eta[0]+'–'+Z.eta[1]+' min <span class="tag">sample</span></b><p>'+(r.guess?'If “'+esc(r.txt)+'” is a hotel on or near the Strip, we’re there often. ':'')+esc(Z.n)+'. '+(Z.fee?'Travel fee '+usd(Z.fee)+'. ':'No travel fee. ')+when+'</p></div>';
+ render();if(!quiet)SFX.pick();if(r.zip)BK.zip=r.zip;if(r.guess&&r.txt&&!BK.place)BK.place=q.trim()}
+$('#areaF').addEventListener('submit',e=>{e.preventDefault();areaResult($('#areaQ').value);S.touched=true});
+
+/* ---------- package buttons + book this drip ---------- */
+$$('[data-pkg]').forEach(b=>b.addEventListener('click',()=>{applyGoal(b.dataset.pkg,true);S.touched=true;$('#build').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});toast(GOALS[b.dataset.pkg].name+' is in the builder. Change anything you like.')}));
+function goBook(){BK.step=0;BK.sent=false;renderStep();$('#book').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});setTimeout(()=>$('#bookH').focus({preventScroll:true}),reduce?0:700)}
+$('#toBook').addEventListener('click',()=>{S.touched=true;goBook();toast('Your drip is in the booking form.')});
+
+/* =====================================================================
+   BOOKING: drip → where & when → health screening → contact & review
+   ===================================================================== */
+const QS=[['em','Right now, do you have chest pain, trouble breathing, fainting, confusion, a seizure, or signs of a stroke?'],['age','Are you 18 or older?'],['preg','Are you pregnant or breastfeeding?'],['heart','Do you have heart failure or kidney disease, or have you been told to limit fluids?'],['thin','Do you take blood thinners or have a bleeding disorder?'],['allg','Any allergies to medicines, vitamins, tape or latex?']];
+const WINS=[['asap','As soon as possible'],['08','8–10am'],['10','10am–12pm'],['12','12–2pm'],['14','2–4pm'],['16','4–6pm'],['18','6–8pm'],['20','8–10pm']];
+function days(){const t=lvNow(),out=[];for(let i=0;i<7;i++){const d=new Date(Date.UTC(t.y,t.m-1,t.d+i,12));out.push({k:d.toISOString().slice(0,10),wd:i===0?'Today':i===1?'Tomorrow':d.toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'}),dd:d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}),i})}return out}
+function winState(dk,w,i){const o=openState();if(w==='asap')return i===0&&o.open&&o.mins<1290?'ok':'off';if(i===0){const st=+w*60;if(st+120<=o.mins+60)return'off'}return hsh('tw'+dk+w)<(+w>=18?.42:.24)?'full':'ok'}
+const prog=$('#bkProg'),stepEl=$('#step'),back=$('#bkBack'),next=$('#bkNext');
+const errs={};const setErr=(id,m)=>{errs[id]=m;const e=document.getElementById(id+'-e'),f=document.getElementById(id);if(e)e.textContent=m||'';if(f)f.setAttribute('aria-invalid',m?'true':'false')};
+function f(id,label,type,val,attrs){return'<div class="fld"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+type+'" value="'+esc(val||'')+'" '+(attrs||'')+' aria-describedby="'+id+'-e"><p class="err" id="'+id+'-e" aria-live="polite"></p></div>'}
+function renderStep(){const s=BK.step;$$('#bkProg li').forEach((li,i)=>{li.classList.toggle('done',i<s||BK.sent);li.classList.toggle('cur',i===s&&!BK.sent);if(i===s&&!BK.sent)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
+ back.hidden=s===0||BK.sent;next.hidden=BK.sent;next.innerHTML=s===3?'Send request <span aria-hidden="true">→</span>':'Continue <span aria-hidden="true">→</span>';next.disabled=false;
+ if(BK.sent){stepEl.innerHTML=doneHTML();return}
+ const q=quote(),[lo,hi]=sessMins();let h='';
+ if(s===0){h='<h3>Your drip</h3><p class="sub">From the builder. Change anything there and it updates here.</p>'+
+  '<dl class="rvwbox"><div><dt>Drip</dt><dd>'+esc(dripName())+' · '+SIZE[S.size].n+'</dd><dd><button type="button" class="ed" data-edit="build">Change</button></dd></div>'+
+  '<div><dt>Add-ins</dt><dd>'+(addList().map(k=>esc(ADD[k].n)+(ADD[k].rx?' (if approved)':'')).join(', ')||'None')+'</dd><dd></dd></div>'+
+  '<div><dt>Session</dt><dd>About '+lo+'–'+hi+' min</dd><dd></dd></div>'+
+  '<div><dt>For</dt><dd>'+(S.mode==='group'?S.guests+' guests, '+nurses(S.guests)+' '+(nurses(S.guests)===1?'nurse':'nurses'):'Just me')+'</dd><dd></dd></div>'+
+  '<div class="tot"><dt>Sample total</dt><dd class="num">'+usd(q.total)+'</dd><dd></dd></div></dl>'+
+  '<div class="fld"><span class="lb" id="whoL">Who’s it for?</span><div class="chips" role="radiogroup" aria-labelledby="whoL">'+[['solo','Just me'],['group','A group']].map(([v,t])=>'<label class="chip"><input type="radio" name="bkmode" value="'+v+'"'+(S.mode===v?' checked':'')+'><span>'+t+'</span></label>').join('')+'</div></div>'+
+  (S.mode==='group'?'<div class="fld"><label for="bkG">Number of guests</label><input id="bkG" type="text" inputmode="numeric" value="'+S.guests+'" aria-describedby="bkG-e" style="max-width:140px"><p class="err" id="bkG-e"></p></div>':'');}
+ if(s===1){const D=days();if(!BK.day)BK.day=D[0].k;const di=(D.find(d=>d.k===BK.day)||D[0]).i;
+  h='<h3>Where &amp; when</h3><p class="sub">Hotel, home or venue. We confirm the exact time by phone.</p>'+
+  '<div class="fld"><span class="lb" id="locL">Location</span><div class="chips" role="radiogroup" aria-labelledby="locL">'+[['hotel','Hotel'],['home','Home'],['venue','Event venue']].map(([v,t])=>'<label class="chip"><input type="radio" name="bkloc" value="'+v+'"'+(BK.loc===v?' checked':'')+'><span>'+t+'</span></label>').join('')+'</div></div>'+
+  '<div class="row2">'+f('bkPlace',BK.loc==='hotel'?'Hotel name':BK.loc==='home'?'Street address':'Venue name','text',BK.place,'autocomplete="'+(BK.loc==='home'?'street-address':'off')+'"')+f('bkRoom',BK.loc==='hotel'?'Room number (optional)':BK.loc==='home'?'Unit or gate code (optional)':'Room or hall (optional)','text',BK.room,'')+'</div>'+
+  '<div class="row2">'+f('bkZip','ZIP code','text',BK.zip||(S.area&&S.area.zip)||'','inputmode="numeric" autocomplete="postal-code" maxlength="5"')+'<div></div></div>'+
+  '<div class="fld"><span class="lb" id="dayL">Day</span><div class="chips" role="radiogroup" aria-labelledby="dayL">'+D.map(d=>'<label class="chip"><input type="radio" name="bkday" value="'+d.k+'"'+(BK.day===d.k?' checked':'')+'><span>'+d.wd+'<small>'+d.dd+'</small></span></label>').join('')+'</div></div>'+
+  '<div class="fld"><span class="lb" id="winL">Arrival window</span><div class="chips" role="radiogroup" aria-labelledby="winL" aria-describedby="bkWin-e">'+WINS.map(([v,t])=>{const w=winState(BK.day,v,di);return'<label class="chip"><input type="radio" name="bkwin" value="'+v+'"'+(BK.win===v&&w==='ok'?' checked':'')+(w!=='ok'?' disabled':'')+'><span>'+t+(w==='full'?'<small>full</small>':'')+'</span></label>'}).join('')+'</div><p class="lg">Sample availability. Crossed-out windows are booked or have passed.</p><p class="err" id="bkWin-e" aria-live="polite"></p></div>'}
+ if(s===2){h='<h3>A quick health screening</h3><p class="sub">Sample questions. Our medical director reviews every answer, and your nurse checks again in person.</p><div class="qs-s">'+
+  QS.map(([k,t])=>'<div class="q'+(k==='em'?' bad':'')+'" id="q-'+k+'"><p id="ql-'+k+'">'+t+'</p><div class="yn" role="radiogroup" aria-labelledby="ql-'+k+'"><label class="y"><input type="radio" name="q'+k+'" value="y"'+(BK.ans[k]==='y'?' checked':'')+'><span>Yes</span></label><label><input type="radio" name="q'+k+'" value="n"'+(BK.ans[k]==='n'?' checked':'')+'><span>No</span></label></div></div>'+(k==='em'?'<div id="em911" aria-live="assertive"></div>':'')).join('')+
+  '</div><div id="flagN" aria-live="polite"></div><div class="fld" style="margin-top:16px"><label for="bkNote">Anything else your nurse should know? (optional)</label><textarea id="bkNote" rows="3">'+esc(BK.note)+'</textarea></div>'+
+  (S.mode==='group'?'<p class="fine">Group booking: these answers are for you. Every guest gets their own screening by text before the nurse arrives (sample).</p>':'')+'<p class="err" id="scr-e" aria-live="polite"></p>'}
+ if(s===3){h='<h3>Contact &amp; review</h3><p class="sub">We call this number to confirm. No payment now.</p>'+
+  '<div class="row2">'+f('bkName','Your name','text',BK.name,'autocomplete="name"')+f('bkPhone','Mobile phone','tel',BK.phone,'autocomplete="tel" inputmode="tel"')+'</div>'+f('bkEmail','Email (optional, for the receipt)','email',BK.email,'autocomplete="email"')+
+  '<dl class="rvwbox"><div><dt>Drip</dt><dd>'+esc(dripName())+(S.mode==='group'?' × '+S.guests:'')+'</dd><dd><button type="button" class="ed" data-go="0">Edit</button></dd></div>'+
+  '<div><dt>Where</dt><dd>'+esc(BK.place)+(BK.room?', '+esc(BK.room):'')+(BK.zip?' · '+esc(BK.zip):'')+'</dd><dd><button type="button" class="ed" data-go="1">Edit</button></dd></div>'+
+  '<div><dt>When</dt><dd>'+esc(dayLabel())+' · '+esc((WINS.find(w=>w[0]===BK.win)||['',''])[1])+'</dd><dd></dd></div>'+
+  '<div><dt>Screening</dt><dd>'+(flags().length?'A nurse will call first: '+esc(flags().join(', ')):'No flags')+'</dd><dd><button type="button" class="ed" data-go="2">Edit</button></dd></div>'+
+  '<div class="tot"><dt>Sample total</dt><dd class="num">'+usd(q.total)+'</dd><dd></dd></div></dl>'+
+  '<label class="ck"><input type="checkbox" id="bkOk"'+(BK.ok?' checked':'')+' aria-describedby="bkOk-e"><span>I understand this is wellness care, not emergency or primary care, and that the nurse may change or decline a drip after checking me.</span></label><p class="err" id="bkOk-e" aria-live="polite"></p>'}
+ stepEl.innerHTML=h;if(s===2){scrUpdate()}}
+const dayLabel=()=>{const d=days().find(x=>x.k===BK.day);return d?(d.i<2?d.wd+', '+d.dd:d.wd+' '+d.dd):''};
+function flags(){const o=[];if(BK.ans.preg==='y')o.push('pregnancy');if(BK.ans.heart==='y')o.push('heart or kidney');if(BK.ans.thin==='y')o.push('blood thinners');if(BK.ans.allg==='y')o.push('allergies');return o}
+function scrUpdate(){const em=$('#em911'),fl=$('#flagN');if(!em)return;
+ em.innerHTML=BK.ans.em==='y'?'<div class="flag911" role="alert"><b>Please call 911 now.</b>Those can be signs of a medical emergency. We’re not an emergency service and can’t send a nurse for this. If you’re unsure, call 911 or go to the nearest emergency room.</div>':'';
+ const F=flags();fl.innerHTML=BK.ans.age==='n'?'<p class="flagNote">We only give drips to adults 18 and over.</p>':F.length?'<p class="flagNote">Thanks for telling us. Because of '+esc(F.join(', '))+', a nurse will call you before we confirm, and our medical director may adjust or decline the drip. That’s a normal part of keeping this safe.</p>':'';
+ next.disabled=BK.ans.em==='y'||BK.ans.age==='n';QS.forEach(([k])=>{const r=$('#q-'+k);if(r&&BK.ans[k])r.removeAttribute('aria-invalid')})}
+stepEl.addEventListener('change',e=>{const t=e.target;
+ if(t.name==='bkmode'){S.mode=t.value;syncForm();render();renderStep();SFX.pick();return}
+ if(t.name==='bkloc'){BK.loc=t.value;BK.place=($('#bkPlace')||{}).value||BK.place;renderStep();SFX.pick();return}
+ if(t.name==='bkday'){BK.day=t.value;BK.win='';renderStep();SFX.tick();const c=stepEl.querySelector('input[name=bkday]:checked');if(c)c.focus();return}
+ if(t.name==='bkwin'){BK.win=t.value;setErr('bkWin','');SFX.tick();return}
+ if(t.name&&t.name[0]==='q'&&t.closest('.yn')){BK.ans[t.name.slice(1)]=t.value;scrUpdate();SFX.tick();return}
+ if(t.id==='bkOk'){BK.ok=t.checked;if(t.checked)setErr('bkOk','')}});
+stepEl.addEventListener('input',e=>{const t=e.target;if(t.id==='bkG'){const n=parseInt(t.value,10);if(n>=2&&n<=40){setGuests(n);setErr('bkG','')}}
+ if(t.getAttribute('aria-invalid')==='true')setErr(t.id,'')});
+stepEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.edit==='build'){$('#build').scrollIntoView({behavior:reduce?'auto':'smooth'});return}if(b.dataset.go){collect();BK.step=+b.dataset.go;renderStep();focusStep()}});
+function collect(){const v=id=>{const el=document.getElementById(id);return el?el.value.trim():null};const s=BK.step;
+ if(s===1){BK.place=v('bkPlace')??BK.place;BK.room=v('bkRoom')??BK.room;BK.zip=v('bkZip')??BK.zip}
+ if(s===2){BK.note=v('bkNote')??BK.note}
+ if(s===3){BK.name=v('bkName')??BK.name;BK.phone=v('bkPhone')??BK.phone;BK.email=v('bkEmail')??BK.email;const c=$('#bkOk');if(c)BK.ok=c.checked}}
+function validate(){const s=BK.step;let bad=null;const need=(id,ok,m)=>{if(!ok){setErr(id,m);bad=bad||id}else setErr(id,'')};
+ if(s===0&&S.mode==='group'){const n=parseInt(($('#bkG')||{}).value,10);need('bkG',n>=2&&n<=40,'Groups are 2 to 40 guests.')}
+ if(s===1){need('bkPlace',BK.place.length>=2,BK.loc==='hotel'?'Which hotel are you staying at?':BK.loc==='home'?'Add the street address.':'Add the venue name.');
+  let zm='';if(BK.zip){if(!/^\d{5}$/.test(BK.zip))zm='ZIP codes have five digits.';else{const r=findZone(BK.zip);if(r.out)zm='That ZIP is outside our service area (sample).';else{const Z=ZONES[r.k];S.area={k:r.k,short:Z.short,fee:Z.fee,zip:BK.zip,txt:''};render()}}}
+  need('bkZip',!zm,zm);need('bkWin',!!BK.win,'Pick an arrival window.')}
+ if(s===2){let miss=null;QS.forEach(([k])=>{const r=$('#q-'+k);if(!BK.ans[k]){r.setAttribute('aria-invalid','true');miss=miss||r}});
+  if(miss){setErr('scr','Please answer every question. Yes or no is enough.');bad='scr';const i=miss.querySelector('input');i&&i.focus();return false}
+  if(BK.ans.em==='y'||BK.ans.age==='n'){setErr('scr','We can’t book this visit online.');return false}setErr('scr','')}
+ if(s===3){need('bkName',BK.name.length>=2,'Add your name.');need('bkPhone',BK.phone.replace(/\D/g,'').length>=10,'Add a 10-digit phone number so we can confirm.');
+  need('bkEmail',!BK.email||/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(BK.email),'That email doesn’t look right.');need('bkOk',BK.ok,'Please tick this box to continue.')}
+ if(bad){const el=document.getElementById(bad);if(el&&el.focus&&bad!=='scr'&&bad!=='bkWin')el.focus();else if(bad==='bkWin'){const i=stepEl.querySelector('input[name=bkwin]:not(:disabled)');i&&i.focus()}return false}return true}
+function focusStep(){const h=stepEl.querySelector('h3');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}const r=$('.bkcard').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)$('.bkcard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+next.addEventListener('click',()=>{collect();if(!validate())return;if(BK.step<3){BK.step++;renderStep();focusStep();SFX.pick();return}BK.sent=true;renderStep();focusStep();SFX.done();toast('Demo only. Nothing was sent.')});
+back.addEventListener('click',()=>{collect();if(BK.step>0){BK.step--;renderStep();focusStep();SFX.tick()}});
+function doneHTML(){const q=quote(),first=(BK.name||'').split(' ')[0];return'<div class="done"><div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div><h3 tabindex="-1">Request received'+(first?', '+esc(first):'')+'.</h3>'+
+ '<p class="demo">This is a demo. Nothing was sent, and no nurse is on the way.</p>'+
+ '<p>In a real booking, here’s what would happen next:</p><ol><li>We call '+esc(BK.phone||'you')+' within about 15 minutes to confirm '+esc(dayLabel())+'.</li><li>Our medical director reviews your screening'+(flags().length?', and a nurse talks it through with you first':'')+'.</li><li>Your nurse texts when they’re on the way to '+esc(BK.place||'you')+'.</li><li>You pay '+usd(q.total)+' (sample) when they arrive, not before.</li></ol>'+
+ '<p class="fine" style="margin-top:16px">Not for emergencies. If anything changes before your visit, call 911 for chest pain, trouble breathing or fainting.</p>'+
+ '<button type="button" class="btn ghost" id="bkAgain" style="margin-top:20px">Start over</button></div>'}
+stepEl.addEventListener('click',e=>{if(e.target.id==='bkAgain'){Object.assign(BK,{step:0,sent:false,ans:{},ok:false,win:''});renderStep();focusStep()}});
+
+/* ---------- FAQ: animated height, one open at a time ---------- */
+$$('.qs details').forEach(d=>{const s=d.querySelector('summary'),b=d.querySelector('div');s.addEventListener('click',e=>{if(reduce)return;e.preventDefault();
+ if(d.open){const h=b.scrollHeight;b.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=()=>{d.open=false};SFX.tick()}
+ else{$$('.qs details[open]').forEach(o=>{if(o!==d)o.open=false});d.open=true;const h=b.scrollHeight;b.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});SFX.pick()}})});
+$('#copyBtn').addEventListener('click',()=>{const t='@tidewell.iv';const ok=()=>toast('Copied '+t+' (a fictional handle).');try{navigator.clipboard.writeText(t).then(ok,()=>toast('Instagram: '+t))}catch(e){toast('Instagram: '+t)}});
+
+/* ---------- the night: a real dusk photo, the sky deepening with scroll, stars and a drop of light where you tap ---------- */
+const NIGHT=(function(){const cv=$('#sky'),sec=$('#late');if(reduce||!cv)return null;let gl;try{gl=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false})}catch(e){}if(!gl)return null;
+ const img=new Image();img.decoding='async';img.src=innerWidth<=900?'assets/night-m.webp':'assets/night.webp';
+ const vs='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+ const fs='precision mediump float;varying vec2 v;uniform sampler2D T;uniform vec2 R,I,M;uniform float t,k,lv;uniform vec3 rp;'+
+ 'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+
+ 'void main(){vec2 uv=v;uv.y=1.-uv.y;float ra=R.x/R.y,ia=I.x/I.y;vec2 s=ra>ia?vec2(1.,ia/ra):vec2(ra/ia,1.);vec2 tu=(uv-.5)*s+.5;tu.y+=(1.-s.y)*.1;'+
+ 'float d=distance(uv*vec2(ra,1.),rp.xy*vec2(ra,1.));float age=t-rp.z;float w=age>0.&&age<3.?sin(d*60.-age*9.)*exp(-age*1.4)*exp(-d*5.)*.006:0.;tu+=normalize(uv-rp.xy+.0001)*w;'+
+ 'vec3 c=texture2D(T,tu).rgb;float l=dot(c,vec3(.3,.59,.11));float sky=smoothstep(.16,.32,l)*(1.-smoothstep(.32,.62,tu.y));'+
+ 'vec3 deep=vec3(.03,.08,.11);c=mix(c,mix(c*.35,deep,.6),sky*k*(1.-smoothstep(.05,.75,tu.y)));'+
+ 'vec2 g=uv*vec2(ra,1.)*140.;vec2 id=floor(g);float r=h(id);vec2 f=fract(g)-.5-vec2(h(id+3.),h(id+7.))*.6+.3;float st=step(.986,r)*(1.-smoothstep(.0,.12,length(f)))*(.55+.45*sin(t*(1.+r*3.)+r*40.));'+
+ 'c+=vec3(.92,.96,1.)*st*sky*k*(1.+lv*.8);'+
+ 'float m=exp(-distance(uv*vec2(ra,1.),M*vec2(ra,1.))*6.)*.08;c+=vec3(.5,.85,.8)*m*sky;'+
+ 'c+=vec3(.5,.84,.78)*abs(w)*30.;gl_FragColor=vec4(c,1.);}';
+ const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s};
+ let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 0}catch(e){return null}
+ gl.useProgram(pr);const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const pl=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);
+ const U={};['T','R','I','M','t','k','lv','rp'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+ const tex=gl.createTexture();let ready=false,vis=false,raf=0,k=0,mx=.5,my=.3,rp=[.5,.3,-9];
+ img.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img)}catch(e){return}ready=true;cv.classList.add('on');loop()};
+ function size(){const d=Math.min(1.5,devicePixelRatio||1),r=cv.getBoundingClientRect();cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);gl.viewport(0,0,cv.width,cv.height)}
+ function loop(){raf=0;if(!ready||!vis||document.hidden)return;if(cv.width<2)size();const r=sec.getBoundingClientRect();const p=clamp((innerHeight-r.top)/(innerHeight+r.height*.6));k+=(clamp((p-.15)/.6)-k)*.05;
+  gl.uniform1i(U.T,0);gl.uniform2f(U.R,cv.width,cv.height);gl.uniform2f(U.I,img.naturalWidth,img.naturalHeight);gl.uniform2f(U.M,mx,my);gl.uniform1f(U.t,performance.now()/1000);gl.uniform1f(U.k,k);gl.uniform1f(U.lv,window.__twAudio.playing?window.__twAudio.level:0);gl.uniform3f(U.rp,rp[0],rp[1],rp[2]);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);raf=requestAnimationFrame(loop)}
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){size();if(!raf)loop()}}).observe(sec);
+ addEventListener('resize',()=>{if(vis)size()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vis&&!raf)loop()});
+ sec.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height});
+ sec.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;const r=cv.getBoundingClientRect();rp=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,performance.now()/1000];SFX.drop()});
+ return{}})();
+
+/* ---------- animated favicon: the drop's level moves with the music ---------- */
+const fav=$('#fav'),favC=document.createElement('canvas');favC.width=favC.height=64;const fx=favC.getContext('2d');let favT=0,favLast='';
+function favSync(){const now=performance.now();if(now-favT<260)return;favT=now;const A=window.__twAudio;if(!A.playing&&favLast==='still')return;
+ const lv=A.playing?A.level:0,y=40-lv*10;fx.clearRect(0,0,64,64);fx.fillStyle='#0a1a1f';fx.beginPath();fx.roundRect?fx.roundRect(0,0,64,64,15):fx.rect(0,0,64,64);fx.fill();
+ fx.save();fx.beginPath();fx.moveTo(32,9);fx.bezierCurveTo(25,20,17,29,17,39);fx.arc(32,39,15,Math.PI,0,true);fx.bezierCurveTo(47,29,39,20,32,9);fx.closePath();fx.clip();fx.fillStyle='#7fd6c8';fx.beginPath();fx.moveTo(0,64);for(let i=0;i<=8;i++)fx.lineTo(i*8,y+Math.sin(i*1.3+now/300)*2*(A.playing?1:0));fx.lineTo(64,64);fx.fill();fx.restore();
+ fx.strokeStyle='#eef1ec';fx.lineWidth=3;fx.beginPath();fx.moveTo(32,9);fx.bezierCurveTo(25,20,17,29,17,39);fx.arc(32,39,15,Math.PI,0,true);fx.bezierCurveTo(47,29,39,20,32,9);fx.stroke();
+ try{fav.href=favC.toDataURL('image/png')}catch(e){}favLast=A.playing?'live':'still'}
+
+/* ---------- one rAF loop for every scroll-linked value ---------- */
+const film=$('#film'),kw=$('#kw'),fin=$('#fin'),knock=$('#knock'),fcap=$('#fcap'),fshade=$('#fshade'),fhint=$('#fhint');
+const gal=$('#where'),track=$('#track'),gbar=$('#gbar'),gn=$('#gn'),cards=$$('.gcard'),nav=$('#nav'),mbar=$('#mbar'),bookSec=$('#book'),late=$('#late'),foot=$('#foot'),buildSec=$('#build'),brandLvl=$('.brand .lvl');
+const progOf=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
+let fp=0,gp=0,lastY=scrollY,navHid=false,curLink=null;
+const navLinks=$$('.nav ul a').map(a=>[a,document.getElementById(a.getAttribute('href').slice(1))]);
+/* scroll mix: open over the footage and the night, softer where people read prices and fill in forms */
+const ZN=[['hero',heroSec,20000,1],['film',film,20000,1.05],['build',buildSec,3600,.66],['where',gal,12000,.92],['session',$('#session'),7000,.8],['late',late,20000,1.08],['pricing',$('#pricing'),3200,.62],['safety',$('#safety'),2600,.58],['book',bookSec,1800,.5],['faq',$('#faq'),2000,.52],['foot',foot,8000,.82]];
+function auFrame(){const A=window.__twAudio,c=AU.ctx;A.playing=!!TR.live;favSync();if(c&&A.playing)meter();else A.level=0;
+ sndBtn.style.setProperty('--lv',reduce||!TR.live?0:(A.level||0).toFixed(3));
+ if(TR.lp){const y=innerHeight*.5;let z=ZN[0];for(const q of ZN){if(!q[1])continue;const r=q[1].getBoundingClientRect();if(r.top<=y&&r.bottom>y){z=q;break}}
+  if(z[0]!==TR.zone){TR.zone=z[0];A.zone=z[0];const n=c.currentTime;hold2(TR.lp.frequency);TR.lp.frequency.setTargetAtTime(z[2],n,.8);hold2(TR.mix.gain);TR.mix.gain.setTargetAtTime(z[3],n,.9)}}}
+function tick(){const desk=innerWidth>1020;
+ if(!reduce){fp+=(progOf(film)-fp)*.12;
+  const z=Math.pow(clamp((fp-.05)/.55),2.6);kw.style.transform='scale('+(1+z*26).toFixed(3)+')';fin.style.opacity=Math.max(0,1-fp*9);
+  knock.style.opacity=fp<.52?1:Math.max(0,1-(fp-.52)/.12);fshade.style.opacity=clamp((fp-.56)/.16);fcap.classList.toggle('on',fp>.62);fhint.style.opacity=Math.max(0,1-fp*7)}
+ if(desk&&!reduce){gp+=(progOf(gal)-gp)*.1;const max=Math.max(0,track.scrollWidth-innerWidth);track.style.transform='translate3d('+(-gp*max).toFixed(1)+'px,0,0)';gbar.style.width=(gp*100).toFixed(2)+'%';gn.textContent='0'+Math.min(6,1+Math.floor(gp*6.2));
+  cards.forEach(f=>{const im=f.querySelector('img');if(!im)return;const b=f.getBoundingClientRect();if(b.right<0||b.left>innerWidth)return;const c=(b.left+b.width/2)/innerWidth-.5;im.style.transform='translate3d('+(c*-5).toFixed(2)+'%,0,0) scale(1.08)'})}
+ const nh=nav.offsetHeight/2;let drk=false;[film,late,foot].forEach(s=>{const r=s.getBoundingClientRect();if(r.top<nh&&r.bottom>nh)drk=true});if(nav.classList.contains('drk')!==drk)nav.classList.toggle('drk',drk);
+ const br=bookSec.getBoundingClientRect(),fr=foot.getBoundingClientRect(),qr=document.getElementById('build').getBoundingClientRect();mbar.classList.toggle('up',scrollY>innerHeight*.8&&!(br.top<innerHeight*.9&&br.bottom>0)&&!(qr.top<innerHeight*.9&&qr.bottom>innerHeight*.15)&&!(fr.top<innerHeight*.95));
+ const sy=scrollY,sp=sy/Math.max(1,document.documentElement.scrollHeight-innerHeight);nav.classList.toggle('top',sy<8);nav.style.setProperty('--sp',sp.toFixed(4));brandLvl.style.transform='scaleY('+(0.4+sp*1.6).toFixed(3)+')';
+ if(sy>innerHeight)document.body.classList.remove('hint-on');
+ if(!desk){const d=sy-lastY;if(Math.abs(d)>8){navHid=d>0&&sy>innerHeight*.8;lastY=sy}}else navHid=false;
+ if(nav.classList.contains('hid')!==navHid)nav.classList.toggle('hid',navHid);
+ if(desk){const y=innerHeight*.4;let on=null;for(const [a,t] of navLinks){if(!t)continue;const r=t.getBoundingClientRect();if(r.top<=y&&r.bottom>y){on=a;break}}
+  if(on!==curLink){if(curLink)curLink.removeAttribute('aria-current');if(on)on.setAttribute('aria-current','true');curLink=on}}
+ heroFrame();auFrame();requestAnimationFrame(tick)}
+
+/* init */
+setGuests(8,'init');applyGoal('travel',true);S.touched=false;renderStep();BAG.size();BAG.draw();requestAnimationFrame(tick);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>BAG.draw());
+window.__tw={S,BK,quote,findZone};
+})();
+</script>
+</body>
+</html>
