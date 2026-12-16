@@ -603,10 +603,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-betw
           <label for="nm">Your name</label>
           <input type="text" id="nm" name="name" autocomplete="given-name" aria-describedby="err">
         </div>
-        <div>
-          <label for="ct">Email or WhatsApp number</label>
-          <input type="text" id="ct" name="contact" autocomplete="email" inputmode="email" aria-describedby="err">
-        </div>
         <fieldset>
           <legend>I want to feel more</legend>
           <div class="feel" id="feel">
@@ -616,17 +612,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-betw
             <label><input type="radio" name="feel" value="rested"><span>rested</span></label>
           </div>
         </fieldset>
-        <div>
-          <label for="nt">Anything Aria should know? <span style="font-weight:400;color:var(--ink2)">Optional</span></label>
-          <input type="text" id="nt" name="notes" placeholder="Injuries, pregnancy, questions">
-        </div>
         <div class="preview"><small>Your message to Aria</small><span id="msg">Pick a cushion and your message writes itself.</span></div>
         <p class="err" id="err" role="alert"></p>
         <button class="btn" type="submit">Request this spot</button>
       </form>
       <div class="done" id="done" tabindex="-1">
         <h3 id="doneh">Your cushion is held.</h3>
-        <p>Your request has been sent to Aria. She will reply within a day on the email or WhatsApp number you gave.</p>
+        <p>This is a sample site, so nothing was sent. On your own site, this message opens in your WhatsApp or Instagram, ready to send, and lands straight in your inbox.</p>
         <button class="link" id="again" type="button">Pick a different cushion</button>
       </div>
     </div>
@@ -814,20 +806,10 @@ $$('[data-k]').forEach(function(el){el.addEventListener('click',function(){pickB
     var who=nm.value.trim();
     msg.textContent='Hi Aria'+(who?", it's "+who:'')+'. I would love cushion '+seat+' in '+(want==='New Moon Circle'||want==='Embodiment Circle'?"Sunday's New Moon Circle":'the circle, and to ask about '+want)+'. I want to feel more '+feel()+'.'}
   nm.addEventListener('input',function(){err.textContent='';write()});
-  $('#ct').addEventListener('input',function(){err.textContent=''});
   $$('input[name=feel]',form).forEach(function(r){r.addEventListener('change',write)});
   form.addEventListener('submit',function(e){e.preventDefault();
     if(!seat){err.textContent='Pick a cushion in the circle first.';var f=$('.seat:not(:disabled)',ring);if(f)f.focus();return}
     if(!nm.value.trim()){err.textContent='Add your name so Aria knows who is coming.';nm.focus();return}
-    var ct=$('#ct');if(!ct.value.trim()){err.textContent='Add an email or WhatsApp number so Aria can reply.';ct.focus();return}
-    /* send to the Google Form (responses land in the form's Responses tab) */
-    var GF='https://docs.google.com/forms/d/e/1FAIpQLSeGTUcUnwPNXxZqgkBFzg-wzbzdaP074dghfTxK7477fDZTdQ/formResponse';
-    var book=(want==='New Moon Circle'||want==='Embodiment Circle')?'New Moon Circle (Sunday)':want;
-    var fd=new URLSearchParams();
-    fd.append('entry.91382862',nm.value.trim());fd.append('entry.1656168520',ct.value.trim());
-    fd.append('entry.1535099903',book);fd.append('entry.425021361',feel());
-    fd.append('entry.1598674283',String(seat));fd.append('entry.1462423929',$('#nt').value.trim());
-    try{fetch(GF,{method:'POST',mode:'no-cors',body:fd})}catch(_){}
     $('#doneh').textContent='Cushion '+seat+' is held for you, '+nm.value.trim()+'.';sec.classList.add('sent');$('#done').focus({preventScroll:true})});
   $('#again').addEventListener('click',function(){sec.classList.remove('sent');var f=$('.seat[aria-pressed=true]',ring);if(f)f.focus()});
   $$('.ask').forEach(function(b){b.addEventListener('click',function(){want=b.dataset.want;write();sec.scrollIntoView({behavior:calm?'auto':'smooth'});
