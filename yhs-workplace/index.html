@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workplace Wellbeing · Your Healing Space</title>
+<meta name="description" content="Sound healing, mindfulness and yoga sessions that fit into the working day. Plan a session for your team with Pam Shergill of Your Healing Space, Hertfordshire.">
+<meta name="theme-color" content="#1F2B24">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Newsreader";src:url(assets/newsreader.woff2) format("woff2-variations");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(assets/newsreader-italic.woff2) format("woff2-variations");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Figtree";src:url(assets/figtree.woff2) format("woff2-variations");font-weight:300 900;font-display:swap}
+:root{
+  --pine:#1F2B24; --leaf:#46634F; --leaf-2:#5B7A64; --sage:#DCE3D6; --mist:#F2F4EF; --paper:#FAFBF8;
+  --stone:#B8AF9F; --brass:#A47E45; --ink:#1B201C; --mut:#56605A; --line:rgba(31,43,36,.14);
+  --serif:"Newsreader",Georgia,serif; --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1160px; --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0;color:var(--pine)}
+h1{font-size:clamp(40px,6.2vw,74px);line-height:1.02;font-variation-settings:"opsz" 72}
+h2{font-size:clamp(30px,4vw,48px);line-height:1.08;font-variation-settings:"opsz" 60}
+h3{font-size:24px;line-height:1.2}
+p{margin:0 0 1em}
+.lead{font-size:clamp(18px,2vw,20px);color:var(--mut);max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 var(--sans);text-decoration:none;border:1.5px solid var(--pine);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn.fill{background:var(--pine);color:var(--paper)}
+.btn.fill:hover{background:var(--leaf);border-color:var(--leaf)}
+.btn.line{background:transparent;color:var(--pine)}
+.btn.line:hover{background:var(--pine);color:var(--paper)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(242,244,239,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand b{font:500 19px/1 var(--serif)}
+.brand small{display:block;font:500 10.5px/1 var(--sans);letter-spacing:.08em;color:var(--mut);margin-top:4px}
+.nav nav{margin-left:auto;display:flex;gap:26px}
+.nav nav a{text-decoration:none;font-size:15px;color:var(--mut)}
+.nav nav a:hover{color:var(--pine)}
+.nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+@media (max-width:860px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1 em{font-style:italic;color:var(--leaf)}
+.hero .lead{margin:24px 0 32px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.trust{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.trust b{color:var(--pine);font-weight:600}
+.visual{position:relative;margin:0;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--sage)}
+.visual img{width:100%;height:100%;object-fit:cover;object-position:28% 50%}
+.visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(31,43,36,.55))}
+.ripples{position:absolute;left:24%;top:58%;width:0;height:0;pointer-events:none;z-index:2}
+.ripples i{position:absolute;left:0;top:0;width:60px;height:60px;margin:-30px 0 0 -30px;border:1.5px solid rgba(255,255,255,.75);border-radius:50%;animation:ripple 6s cubic-bezier(.2,.6,.3,1) infinite;opacity:0}
+.ripples i:nth-child(2){animation-delay:2s}.ripples i:nth-child(3){animation-delay:4s}
+@keyframes ripple{0%{transform:scale(.4);opacity:0}15%{opacity:.85}100%{transform:scale(7);opacity:0}}
+.visual figcaption{position:absolute;left:20px;right:20px;bottom:18px;z-index:3;color:#fff;font-size:14px;line-height:1.4}
+.visual figcaption b{display:block;font:500 20px/1.2 var(--serif)}
+@media (max-width:860px){
+  .hero{padding:36px 0 48px}
+  .hero .wrap{grid-template-columns:1fr;gap:32px}
+  .visual{aspect-ratio:4/3.4;order:2}
+  .ctas .btn{flex:1 1 auto;justify-content:center}
+}
+
+/* motto band */
+.motto{background:var(--pine);color:var(--sage);padding:22px 0;overflow:hidden}
+.motto .wrap{display:flex;justify-content:center;gap:clamp(18px,5vw,64px);font:italic 400 clamp(22px,3.4vw,34px)/1 var(--serif)}
+.motto span{opacity:.35;transition:opacity 1.2s}
+.motto span.on{opacity:1;color:#fff}
+
+/* sections */
+section{padding:96px 0}
+@media (max-width:860px){section{padding:64px 0}}
+.head{max-width:640px;margin-bottom:44px}
+.head p{margin-top:16px;color:var(--mut)}
+
+/* why */
+.why{background:var(--paper)}
+.why .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.why .pt{padding-top:20px;border-top:2px solid var(--pine)}
+.why .pt h3{font-size:22px;margin-bottom:8px}
+.why .pt p{color:var(--mut);margin:0}
+@media (max-width:860px){.why .grid{grid-template-columns:1fr;gap:22px}}
+
+/* sessions */
+.sessions .list{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:var(--paper);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.card .ph{aspect-ratio:16/10;overflow:hidden;background:var(--sage)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card:hover .ph img{transform:scale(1.03)}
+.card .bd{padding:24px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .tag{align-self:flex-start;font-size:13px;font-weight:600;color:var(--leaf);background:var(--sage);padding:5px 11px;border-radius:999px}
+.card p{color:var(--mut);margin:0}
+.card a{margin-top:auto;padding-top:8px;font-weight:600;color:var(--pine);text-decoration:none;font-size:15px}
+.card a:hover{text-decoration:underline}
+@media (max-width:860px){.sessions .list{grid-template-columns:1fr}}
+
+/* planner */
+.planner{background:var(--sage)}
+.pl{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.q{background:var(--paper);border-radius:var(--r);padding:26px;border:1px solid var(--line)}
+.q + .q{margin-top:16px}
+.q legend,.q .lab{font:500 21px/1.25 var(--serif);color:var(--pine);margin:0 0 6px;padding:0}
+.q legend{float:left;width:100%;margin-bottom:14px}
+.q legend:has(+ .hint){margin-bottom:4px}
+.q legend + *{clear:both}
+.q .hint{clear:both}
+.q .hint{font-size:14px;color:var(--mut);margin-bottom:14px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:15px;font-weight:500;cursor:pointer;transition:all .15s;user-select:none}
+.opt input:checked + span{background:var(--pine);border-color:var(--pine);color:#fff}
+.opt input:focus-visible + span{outline:2px solid var(--brass);outline-offset:2px}
+.q input[type=text],.q input[type=email],.q textarea{width:100%;font:16px/1.4 var(--sans);padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.q textarea{min-height:90px;resize:vertical}
+.q .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.q label.f{display:block;font-size:14px;font-weight:600;color:var(--pine);margin:12px 0 6px}
+.sum{position:sticky;top:92px;background:var(--pine);color:var(--sage);border-radius:var(--r);padding:28px}
+.sum h3{color:#fff;font-size:26px;margin-bottom:6px}
+.sum .sub{font-size:14px;opacity:.75;margin-bottom:18px}
+.sum dl{margin:0 0 20px;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:15px}
+.sum dt{opacity:.65}
+.sum dd{margin:0;color:#fff}
+.sum dd.empty{opacity:.45;font-style:italic}
+.sum .btn{width:100%;justify-content:center;background:var(--sage);color:var(--pine);border-color:var(--sage)}
+.sum .btn:hover{background:#fff;border-color:#fff}
+.sum .copy{margin-top:10px;background:transparent;color:var(--sage);border-color:rgba(220,227,214,.4)}
+.sum .copy:hover{background:rgba(255,255,255,.08);color:#fff}
+.sum .note{font-size:13px;opacity:.65;margin:14px 0 0}
+@media (max-width:860px){.pl{grid-template-columns:1fr}.sum{position:static}.q{padding:20px}.q .two{grid-template-columns:1fr}}
+
+/* proof */
+.proof{background:var(--paper)}
+.proof .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.proof figure{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--sage)}
+.proof figure img{width:100%;height:100%;object-fit:cover}
+blockquote{margin:0;font:400 clamp(26px,3.2vw,38px)/1.22 var(--serif);color:var(--pine);font-variation-settings:"opsz" 48}
+blockquote::before{content:"\201C";display:block;font-size:80px;line-height:.6;color:var(--brass);margin-bottom:10px}
+.cite{margin-top:22px;font-size:15px;color:var(--mut)}
+.cite b{color:var(--pine)}
+.orgs{margin-top:32px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.orgs ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.orgs li{padding:8px 14px;border-radius:10px;background:var(--mist);color:var(--pine);font-weight:600;font-size:14px}
+@media (max-width:860px){.proof .wrap{grid-template-columns:1fr;gap:32px}}
+
+/* pam */
+.pam .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.pam figure{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--sage)}
+.pam figure img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.quals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.quals div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.quals b{display:block;font:500 18px/1.2 var(--serif);color:var(--pine);margin-bottom:4px}
+.quals span{font-size:14px;color:var(--mut)}
+@media (max-width:860px){.pam .wrap{grid-template-columns:1fr;gap:28px}.pam figure{aspect-ratio:1/1}.quals{grid-template-columns:1fr}}
+
+/* steps */
+.steps{background:var(--pine);color:var(--sage)}
+.steps h2{color:#fff}
+.steps .head p{color:var(--sage);opacity:.8}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+.steps li{counter-increment:s;padding-top:18px;border-top:1px solid rgba(220,227,214,.3)}
+.steps li::before{content:counter(s);display:block;font:italic 400 40px/1 var(--serif);color:var(--brass);margin-bottom:14px}
+.steps li b{display:block;color:#fff;font-weight:600;margin-bottom:6px}
+.steps li p{margin:0;font-size:15px;opacity:.8}
+@media (max-width:860px){.steps ol{grid-template-columns:1fr 1fr;gap:28px 20px}}
+@media (max-width:480px){.steps ol{grid-template-columns:1fr}}
+
+/* faq */
+.faq .wrap{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;position:relative;font:500 21px/1.3 var(--serif);color:var(--pine)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;margin-top:-8px;border-right:2px solid var(--leaf);border-bottom:2px solid var(--leaf);transform:rotate(45deg);transition:transform .25s}
+details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+details p{color:var(--mut);margin:0 0 22px;max-width:60ch}
+
+/* contact */
+.contact{background:var(--paper)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contact .ways{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.contact .ways a{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--mist);text-decoration:none;font-weight:600;color:var(--pine)}
+.contact .ways a span{font-weight:400;color:var(--mut);font-size:14px;display:block}
+.contact .ways svg{flex:none}
+.contact form{background:var(--mist);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.contact form .btn{margin-top:16px;width:100%;justify-content:center}
+@media (max-width:860px){.contact .wrap{grid-template-columns:1fr;gap:32px}.contact form{padding:20px}}
+
+footer{background:var(--pine);color:var(--sage);padding:44px 0 34px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer .m{font:italic 400 22px/1 var(--serif);color:#fff}
+footer a{color:var(--sage)}
+footer .credit{width:100%;opacity:.55;font-size:12.5px;padding-top:18px;border-top:1px solid rgba(220,227,214,.18)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--pine);color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:all .3s;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Your Healing Space, workplace wellbeing">
+      <img src="favicon.svg" alt="" width="34" height="34">
+      <span><b>Your Healing Space</b><small>WORKPLACE WELLBEING</small></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#sessions">Sessions</a>
+      <a href="#plan">Plan a session</a>
+      <a href="#pam">About Pam</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn fill" href="#plan">Enquire</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <h1 id="h1">Wellbeing that fits into the <em>working day.</em></h1>
+      <p class="lead">Workplace wellbeing shouldn't feel like another thing your people have to fit into an already busy day. Pam brings sound healing, mindfulness and yoga to your workplace, so your team can pause, manage stress and return to their day calmer and more focused.</p>
+      <div class="ctas">
+        <a class="btn fill" href="#plan">Plan a session for your team</a>
+        <a class="btn line" href="#sessions">See the sessions</a>
+      </div>
+      <p class="trust">Trusted by teams at <b>Ocado Group</b> and <b>Letchworth Garden City Heritage Foundation</b></p>
+    </div>
+    <figure class="visual">
+      <img src="https://static.wixstatic.com/media/58d1eb_7902f03afda14c8e8109fdaf52d742bb~mv2.jpeg/v1/fit/w_1400,h_1400,q_85/sound.jpg" alt="A workplace sound healing session, with employees seated around singing bowls">
+      <div class="ripples" aria-hidden="true"><i></i><i></i><i></i></div>
+      <figcaption><b>Seated sound healing</b>No mats, no changing. People stay in their chairs and simply listen.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="motto" aria-label="Pause. Breathe. Reset.">
+  <div class="wrap" aria-hidden="true"><span>Pause.</span><span>Breathe.</span><span>Reset.</span></div>
+</div>
+
+<section class="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="why-h">Designed around your people, not the other way round</h2>
+    </div>
+    <div class="grid">
+      <div class="pt"><h3>It fits the day</h3><p>Sound healing can be delivered seated, so it slots in between meetings without anyone changing or rearranging a room.</p></div>
+      <div class="pt"><h3>Anyone can join</h3><p>Sessions are accessible and engaging, with no experience needed and nothing to get right.</p></div>
+      <div class="pt"><h3>Tailored to your goals</h3><p>From a one-off wellbeing event to a regular programme, sessions are combined and shaped around what you want to achieve.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sessions" id="sessions" aria-labelledby="ses-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="ses-h">Four ways to support your team</h2>
+      <p>Flexible wellbeing experiences designed around your organisation and the needs of your people.</p>
+    </div>
+    <div class="list">
+      <article class="card">
+        <div class="ph"><img loading="lazy" src="https://static.wixstatic.com/media/58d1eb_7902f03afda14c8e8109fdaf52d742bb~mv2.jpeg/v1/fit/w_1000,h_1000,q_80/s.jpg" alt="Employees seated around singing bowls"></div>
+        <div class="bd"><span class="tag">Can be seated</span><h3>Workplace sound healing</h3><p>A calming, accessible way for employees to step away from everyday pressures, pause and recharge.</p><a href="#plan" data-pick="Sound healing">Add to my enquiry</a></div>
+      </article>
+      <article class="card">
+        <div class="ph"><img loading="lazy" src="https://static.wixstatic.com/media/58d1eb_2b929124a4da416081765f63c9db7d71~mv2.jpeg/v1/fit/w_1000,h_1000,q_80/m.jpg" alt="A mindfulness workshop for employees"></div>
+        <div class="bd"><span class="tag">Tools to take away</span><h3>Mindfulness workshops</h3><p>Practical, engaging workshops giving employees simple tools to manage stress, build resilience and support their wellbeing, both at work and beyond.</p><a href="#plan" data-pick="Mindfulness">Add to my enquiry</a></div>
+      </article>
+      <article class="card">
+        <div class="ph"><img loading="lazy" src="https://static.wixstatic.com/media/58d1eb_5a4c0496a0874a918b1cd483138d699a~mv2.png/v1/fit/w_1000,h_1000,q_80/y.jpg" alt="Employees doing yoga in an office space"></div>
+        <div class="bd"><span class="tag">Gentle movement</span><h3>Workplace yoga</h3><p>Accessible yoga sessions designed around your people and workplace, helping release physical tension, encourage movement and create space to pause and reset.</p><a href="#plan" data-pick="Yoga">Add to my enquiry</a></div>
+      </article>
+      <article class="card">
+        <div class="ph"><img loading="lazy" src="https://static.wixstatic.com/media/58d1eb_2df9f6801e4e4c35b9a84fe7afc5fe18~mv2.png/v1/fit/w_1000,h_1000,q_80/b.jpg" alt="A tailored wellbeing session with a small team"></div>
+        <div class="bd"><span class="tag">One-off or ongoing</span><h3>Bespoke experiences</h3><p>From one-off wellbeing events to regular programmes, sessions can be combined and tailored around your organisation, your people and what you want to achieve.</p><a href="#plan" data-pick="Not sure yet">Add to my enquiry</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="planner" id="plan" aria-labelledby="plan-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="plan-h">Plan a session in under a minute</h2>
+      <p>Choose what fits your team and Pam will get back to you with ideas. Nothing is booked until you've talked it through.</p>
+    </div>
+    <div class="pl">
+      <form id="planner" novalidate>
+        <fieldset class="q">
+          <legend>What would help your team most?</legend>
+          <p class="hint">Pick as many as you like.</p>
+          <div class="opts" id="what">
+            <label class="opt"><input type="checkbox" name="what" value="Sound healing"><span>Sound healing</span></label>
+            <label class="opt"><input type="checkbox" name="what" value="Mindfulness"><span>Mindfulness</span></label>
+            <label class="opt"><input type="checkbox" name="what" value="Yoga"><span>Yoga</span></label>
+            <label class="opt"><input type="checkbox" name="what" value="Not sure yet"><span>Not sure yet</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="q">
+          <legend>One-off or ongoing?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="kind" value="A one-off session or event"><span>One-off event</span></label>
+            <label class="opt"><input type="radio" name="kind" value="A regular programme"><span>Regular programme</span></label>
+            <label class="opt"><input type="radio" name="kind" value="Open to ideas"><span>Open to ideas</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="q">
+          <legend>Roughly how many people?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="size" value="Up to 15"><span>Up to 15</span></label>
+            <label class="opt"><input type="radio" name="size" value="15 to 40"><span>15 to 40</span></label>
+            <label class="opt"><input type="radio" name="size" value="More than 40"><span>40+</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="q">
+          <legend>Where would it take place?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="where" value="At our workplace"><span>At our workplace</span></label>
+            <label class="opt"><input type="radio" name="where" value="At an away day or offsite"><span>Away day or offsite</span></label>
+            <label class="opt"><input type="radio" name="where" value="Not decided"><span>Not decided</span></label>
+          </div>
+        </fieldset>
+        <div class="q">
+          <p class="lab">Your details</p>
+          <div class="two">
+            <div><label class="f" for="pn">Your name</label><input type="text" id="pn" autocomplete="name"></div>
+            <div><label class="f" for="po">Organisation</label><input type="text" id="po" autocomplete="organization"></div>
+          </div>
+          <label class="f" for="pt">Anything else Pam should know? (optional)</label>
+          <textarea id="pt" placeholder="e.g. a wellbeing week in March, a team that works shifts"></textarea>
+        </div>
+      </form>
+      <aside class="sum" aria-live="polite">
+        <h3>Your enquiry</h3>
+        <p class="sub">This updates as you choose.</p>
+        <dl>
+          <dt>Sessions</dt><dd id="s-what" class="empty">Not chosen yet</dd>
+          <dt>Format</dt><dd id="s-kind" class="empty">Not chosen yet</dd>
+          <dt>Team size</dt><dd id="s-size" class="empty">Not chosen yet</dd>
+          <dt>Location</dt><dd id="s-where" class="empty">Not chosen yet</dd>
+          <dt>From</dt><dd id="s-from" class="empty">Your name and organisation</dd>
+        </dl>
+        <a class="btn" id="send" href="mailto:pam@yourhealingspace.org">Send to Pam</a>
+        <button class="btn copy" id="copy" type="button">Copy enquiry text</button>
+        <p class="note">Opens your email with everything filled in. Prefer to talk? Call Pam on <a href="tel:+447484188390" style="color:#fff">07484 188390</a>.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="proof" aria-labelledby="proof-h">
+  <div class="wrap">
+    <figure><img loading="lazy" src="https://static.wixstatic.com/media/58d1eb_b5142750ea5045cc8d526bf9a84cbe88~mv2.png/v1/fit/w_1200,h_1400,q_80/room.jpg" alt="A team seated for a sound bath in a bright meeting room"></figure>
+    <div>
+      <h2 id="proof-h" class="sr">What organisations say</h2>
+      <blockquote>We all really loved the session Pam, thank you so much. We look forward to working with you again in the future on more employee wellbeing events.</blockquote>
+      <p class="cite"><b>Letchworth Garden City Heritage Foundation</b></p>
+      <div class="orgs">Proud to have delivered workplace wellbeing sessions, yoga and sound baths for organisations including:
+        <ul><li>Ocado Group</li><li>Letchworth Garden City Heritage Foundation</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pam" id="pam" aria-labelledby="pam-h">
+  <div class="wrap">
+    <figure><img loading="lazy" src="https://static.wixstatic.com/media/58d1eb_8d2ed1cf31894155b8c09ea248fd6444~mv2.jpg/v1/fit/w_1000,h_1250,q_85/pam.jpg" alt="Pam Shergill sitting cross-legged in a meditation pose"></figure>
+    <div>
+      <h2 id="pam-h">Meet Pam</h2>
+      <p class="lead" style="margin-top:18px">Pam Shergill spent years in busy corporate environments before finding yoga and meditation. She knows first-hand what a workday feels like, and what it takes for people to actually switch off.</p>
+      <p style="color:var(--mut)">Today she brings more than 12 years of coaching and personal development together with yoga, sound healing, mindfulness and breathwork, through Your Healing Space in Hertfordshire.</p>
+      <div class="quals">
+        <div><b>Yoga</b><span>200-hour certified teacher, including chair yoga and menopause yoga</span></div>
+        <div><b>Sound healing</b><span>Singing bowls, gongs and sound massage</span></div>
+        <div><b>Mindfulness</b><span>Mindfulness, meditation, breathwork and pranayama</span></div>
+        <div><b>Coaching</b><span>12+ years in coaching and personal development</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps" aria-labelledby="steps-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="steps-h">From first message to a calmer team</h2>
+      <p>Simple for whoever organises it, and easy for everyone who joins.</p>
+    </div>
+    <ol>
+      <li><b>Tell Pam about your team</b><p>Use the planner, email or call. A rough idea is plenty.</p></li>
+      <li><b>Shape the session</b><p>Pam suggests a format that fits your people, space and goals.</p></li>
+      <li><b>Pam comes to you</b><p>Everything is set up for the session. Your team just turns up.</p></li>
+      <li><b>Keep it going</b><p>Repeat it for wellbeing weeks or build a regular programme.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="head"><h2 id="faq-h">Questions people ask</h2></div>
+    <details><summary>Do employees need any experience?</summary><p>No. Every session is designed to be accessible, so people can join whatever their background, fitness or familiarity with yoga and meditation.</p></details>
+    <details><summary>Can people stay seated?</summary><p>Yes. Workplace sound healing can be delivered seated, which makes it easy to fit into the working day.</p></details>
+    <details><summary>Can we book a one-off session?</summary><p>Yes. Pam runs one-off wellbeing events as well as regular programmes, and sessions can be combined, for example mindfulness followed by a sound bath.</p></details>
+    <details><summary>How much does it cost?</summary><p>Each session is tailored to your team, so Pam quotes once she knows what you have in mind. Use the planner above and she'll come back to you with options.</p></details>
+    <details><summary>Where are you based?</summary><p>Your Healing Space is based in Hertfordshire. Tell Pam where your team is and she'll let you know what's possible.</p></details>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="ct-h">
+  <div class="wrap">
+    <div>
+      <h2 id="ct-h">Let's talk about your team's wellbeing</h2>
+      <p class="lead" style="margin-top:16px">Whether you're planning a one-off wellbeing session or exploring ongoing support, tell Pam what you have in mind.</p>
+      <div class="ways">
+        <a href="mailto:pam@yourhealingspace.org"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#46634F" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div>pam@yourhealingspace.org<span>Email Pam directly</span></div></a>
+        <a href="tel:+447484188390"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#46634F" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div>07484 188390<span>Call or text</span></div></a>
+      </div>
+    </div>
+    <form id="cform" novalidate>
+      <div class="q" style="padding:0;border:0;background:none">
+        <div class="two">
+          <div><label class="f" for="cn">Name</label><input type="text" id="cn" autocomplete="name"></div>
+          <div><label class="f" for="co">Organisation</label><input type="text" id="co" autocomplete="organization"></div>
+        </div>
+        <label class="f" for="ce">Work email</label><input type="email" id="ce" autocomplete="email">
+        <label class="f" for="cm">Message</label><textarea id="cm"></textarea>
+      </div>
+      <button class="btn fill" type="submit">Send message</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="m">Pause. Breathe. Reset.</span>
+    <span>Your Healing Space · Hertfordshire · <a href="https://www.yourhealingspace.org">yourhealingspace.org</a></span>
+    <span class="credit">Concept page designed by FirstGlance Studio for Your Healing Space, using Pam's own words and photos.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  // motto breathing rhythm
+  var w=[].slice.call(document.querySelectorAll('.motto span')),k=0;
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(rm){w.forEach(function(s){s.classList.add('on')})}
+  else{setInterval(function(){w.forEach(function(s,i){s.classList.toggle('on',i===k)});k=(k+1)%w.length},2400);w[0].classList.add('on')}
+
+  var f=document.getElementById('planner');
+  function val(n){var e=f.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
+  function set(id,v,ph){var d=document.getElementById(id);d.textContent=v||ph;d.classList.toggle('empty',!v)}
+  function text(){
+    var what=[].slice.call(f.querySelectorAll('input[name=what]:checked')).map(function(i){return i.value}).join(', ');
+    var n=document.getElementById('pn').value.trim(),o=document.getElementById('po').value.trim(),x=document.getElementById('pt').value.trim();
+    var lines=['Hi Pam,','','We\'d like to talk about a workplace wellbeing session.','',
+      'Sessions: '+(what||'not sure yet'),
+      'Format: '+(val('kind')||'open to ideas'),
+      'Team size: '+(val('size')||'to confirm'),
+      'Location: '+(val('where')||'to confirm')];
+    if(x){lines.push('','Notes: '+x)}
+    lines.push('','Thanks,',n||'[your name]');if(o)lines.push(o);
+    return {what:what,n:n,o:o,body:lines.join('\n')};
+  }
+  function update(){
+    var t=text();
+    set('s-what',t.what,'Not chosen yet');set('s-kind',val('kind'),'Not chosen yet');
+    set('s-size',val('size'),'Not chosen yet');set('s-where',val('where'),'Not chosen yet');
+    set('s-from',[t.n,t.o].filter(Boolean).join(', '),'Your name and organisation');
+    var subj='Workplace wellbeing enquiry'+(t.o?' from '+t.o:'');
+    document.getElementById('send').href='mailto:pam@yourhealingspace.org?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(t.body);
+  }
+  f.addEventListener('input',update);f.addEventListener('change',update);update();
+
+  var toast=document.getElementById('toast');
+  function say(m){toast.textContent=m;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},2200)}
+  document.getElementById('copy').addEventListener('click',function(){
+    var b=text().body;
+    if(navigator.clipboard){navigator.clipboard.writeText(b).then(function(){say('Enquiry copied')},function(){say('Copy not available here')})}else{say('Copy not available here')}
+  });
+
+  // "Add to my enquiry" on session cards
+  [].forEach.call(document.querySelectorAll('[data-pick]'),function(a){
+    a.addEventListener('click',function(){
+      var v=a.getAttribute('data-pick');
+      var i=f.querySelector('input[name=what][value="'+v+'"]');
+      if(i){i.checked=true;update();say(v+' added to your enquiry')}
+    });
+  });
+
+  // contact form -> email
+  document.getElementById('cform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('cn').value.trim(),o=document.getElementById('co').value.trim(),em=document.getElementById('ce').value.trim(),m=document.getElementById('cm').value.trim();
+    var body=(m||'Hi Pam, I\'d like to talk about workplace wellbeing for our team.')+'\n\n'+[n,o,em].filter(Boolean).join('\n');
+    location.href='mailto:pam@yourhealingspace.org?subject='+encodeURIComponent('Workplace wellbeing'+(o?' – '+o:''))+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
