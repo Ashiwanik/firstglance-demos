@@ -77,7 +77,7 @@ p{margin:0 0 1em}
 }
 
 /* motto band */
-.motto{background:var(--pine);color:var(--sage);padding:22px 0;overflow:hidden}
+.motto{background:#18211B;color:var(--sage);padding:22px 0;overflow:hidden}
 .motto .wrap{display:flex;justify-content:center;gap:clamp(18px,5vw,64px);font:italic 400 clamp(22px,3.4vw,34px)/1 var(--serif)}
 .motto span{opacity:.35;transition:opacity 1.2s}
 .motto span.on{opacity:1;color:#fff}
@@ -201,6 +201,97 @@ details p{color:var(--mut);margin:0 0 22px;max-width:60ch}
 .contact form .btn{margin-top:16px;width:100%;justify-content:center}
 @media (max-width:860px){.contact .wrap{grid-template-columns:1fr;gap:32px}.contact form{padding:20px}}
 
+
+/* v2: full-bleed hero */
+.hero2{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--pine)}
+.hero2 .bg{position:absolute;inset:0}
+.hero2 .bg img{width:100%;height:100%;object-fit:cover;object-position:62% 45%;transform:scale(1.04);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.1) translateX(-1.5%)}}
+.hero2::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,29,24,.88) 0%,rgba(20,29,24,.62) 42%,rgba(20,29,24,.08) 75%),linear-gradient(0deg,rgba(20,29,24,.55),transparent 45%)}
+.hero2 .wrap{position:relative;z-index:3;width:100%;padding-top:120px;padding-bottom:64px}
+.hero2 h1{color:#fff;max-width:11.5em}
+.hero2 h1 em{font-style:italic;color:#CFE0C9}
+.hero2 .lead{color:rgba(255,255,255,.86);max-width:31em;margin:22px 0 32px}
+.hero2 .btn.fill{background:#F2F4EF;color:var(--pine);border-color:#F2F4EF}
+.hero2 .btn.fill:hover{background:#fff;border-color:#fff}
+.hero2 .btn.line{color:#fff;border-color:rgba(255,255,255,.55)}
+.hero2 .btn.line:hover{background:#fff;color:var(--pine);border-color:#fff}
+.hero2 .ripples{left:74%;top:64%;z-index:2}
+.trustbar{background:var(--paper);border-bottom:1px solid var(--line)}
+.trustbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding-top:18px;padding-bottom:18px;font-size:14px;color:var(--mut)}
+.trustbar b{color:var(--pine);font-weight:600}
+.trustbar .q1{font:italic 400 17px/1.3 var(--serif);color:var(--pine)}
+@media (max-width:860px){
+  .hero2{min-height:auto;display:block;background:var(--mist);color:var(--ink)}
+  .hero2::before{display:none}
+  .hero2 .bg{position:relative;height:62vw;max-height:420px;min-height:260px}
+  .hero2 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,29,24,.35),transparent 50%)}
+  .hero2 .wrap{padding-top:28px;padding-bottom:40px}
+  .hero2 h1{color:var(--pine)}
+  .hero2 h1 em{color:var(--leaf)}
+  .hero2 .lead{color:var(--mut)}
+  .hero2 .btn.fill{background:var(--pine);color:var(--paper);border-color:var(--pine)}
+  .hero2 .btn.line{color:var(--pine);border-color:var(--pine)}
+  .hero2 .ripples{left:70%;top:40%}
+}
+
+/* v2: pause / bowl */
+.pause{background:radial-gradient(120% 90% at 70% 20%,#2C3B32 0%,var(--pine) 60%,#18211B 100%);color:var(--sage);overflow:hidden}
+.pause .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.pause h2{color:#fff}
+.pause p{color:rgba(220,227,214,.82)}
+.bowlwrap{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:0 auto;display:grid;place-items:center}
+.bowlbtn{all:unset;cursor:pointer;position:relative;z-index:3;width:56%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;transition:transform .3s}
+.bowlbtn:focus-visible{outline:2px solid var(--brass);outline-offset:8px}
+.bowlbtn:active{transform:scale(.97)}
+.bowlbtn svg{width:100%;height:100%;overflow:visible}
+.bowlwrap .ring{position:absolute;left:50%;top:50%;width:56%;aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(207,224,201,.6);transform:translate(-50%,-50%) scale(1);opacity:0;pointer-events:none}
+.bowlwrap .ring.go{animation:ring 5.5s cubic-bezier(.15,.6,.3,1) forwards}
+@keyframes ring{0%{opacity:.9;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}}
+.breath{position:absolute;left:50%;top:50%;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(164,126,69,.22),rgba(164,126,69,0) 70%);transform:translate(-50%,-50%) scale(.7);transition:transform 4s ease-in-out;z-index:1;pointer-events:none}
+.breath.in{transform:translate(-50%,-50%) scale(1.15)}
+.breath.out{transition-duration:6s;transform:translate(-50%,-50%) scale(.7)}
+.cue{min-height:1.4em;font:italic 400 clamp(24px,3vw,32px)/1.3 var(--serif);color:#fff;margin:22px 0 6px}
+.cue small{display:block;font:400 14px/1.5 var(--sans);font-style:normal;color:rgba(220,227,214,.7);margin-top:6px}
+.snd{font-size:13px;color:rgba(220,227,214,.65)}
+@media (max-width:860px){.pause .wrap{grid-template-columns:1fr;gap:12px}.bowlwrap{max-width:320px;order:-1}}
+
+/* v2: evidence */
+.evidence{background:var(--paper)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:30px 26px 28px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font:400 clamp(44px,5.4vw,68px)/1 var(--serif);color:var(--pine);font-variation-settings:"opsz" 72;letter-spacing:-.02em}
+.stat span{display:block;margin-top:12px;color:var(--mut);font-size:15px;max-width:22em}
+.src{margin-top:16px;font-size:13px;color:var(--mut)}
+.src a{color:var(--leaf)}
+.evidence .so{margin-top:36px;font:400 clamp(22px,2.6vw,28px)/1.35 var(--serif);color:var(--pine);max-width:30em}
+@media (max-width:860px){.stats{grid-template-columns:1fr}.stat{border-left:0;border-top:1px solid var(--line);padding:22px 0}.stat:first-child{border-top:0}}
+
+/* v2: calendar */
+.cal{background:var(--mist)}
+.months{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.mo{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 18px 18px;display:flex;flex-direction:column;gap:8px;min-height:230px;transition:border-color .2s,transform .2s}
+.mo:hover{border-color:var(--leaf);transform:translateY(-2px)}
+.mo .when{font:italic 400 30px/1 var(--serif);color:var(--brass)}
+.mo h3{font-size:19px}
+.mo p{font-size:14.5px;color:var(--mut);margin:0}
+.mo button{all:unset;cursor:pointer;margin-top:auto;font-weight:600;font-size:14.5px;color:var(--pine);padding-top:8px}
+.mo button:hover{text-decoration:underline}
+.mo button:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
+@media (max-width:1000px){.months{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.months{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -24px;padding:0 24px 8px}.mo{flex:0 0 76%;scroll-snap-align:start;min-height:210px}}
+
+/* v2: inside a session strip */
+.inside{background:var(--paper);padding-bottom:40px}
+.strip{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:240px 240px;gap:14px}
+.strip figure{margin:0;border-radius:18px;overflow:hidden;position:relative;background:var(--sage)}
+.strip figure:first-child{grid-row:span 2}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.strip figure:hover img{transform:scale(1.04)}
+.strip figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-size:13.5px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+@media (max-width:860px){.strip{grid-template-columns:1fr 1fr;grid-template-rows:200px 150px 150px}.strip figure:first-child{grid-column:span 2;grid-row:auto}}
+
 footer{background:var(--pine);color:var(--sage);padding:44px 0 34px;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 footer .m{font:italic 400 22px/1 var(--serif);color:#fff}
@@ -221,6 +312,7 @@ footer .credit{width:100%;opacity:.55;font-size:12.5px;padding-top:18px;border-t
     </a>
     <nav aria-label="Sections">
       <a href="#sessions">Sessions</a>
+      <a href="#calendar">Calendar</a>
       <a href="#plan">Plan a session</a>
       <a href="#pam">About Pam</a>
       <a href="#faq">FAQ</a>
@@ -230,24 +322,19 @@ footer .credit{width:100%;opacity:.55;font-size:12.5px;padding-top:18px;border-t
 </header>
 
 <main id="top">
-<section class="hero" aria-labelledby="h1">
+<section class="hero2" aria-labelledby="h1">
+  <div class="bg"><img src="https://static.wixstatic.com/media/58d1eb_7902f03afda14c8e8109fdaf52d742bb~mv2.jpeg/v1/fit/w_2000,h_2000,q_85/sound.jpg" alt="A workplace sound healing session, with employees seated around singing bowls" fetchpriority="high"></div>
+  <div class="ripples" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
-    <div>
-      <h1 id="h1">Wellbeing that fits into the <em>working day.</em></h1>
-      <p class="lead">Workplace wellbeing shouldn't feel like another thing your people have to fit into an already busy day. Pam brings sound healing, mindfulness and yoga to your workplace, so your team can pause, manage stress and return to their day calmer and more focused.</p>
-      <div class="ctas">
-        <a class="btn fill" href="#plan">Plan a session for your team</a>
-        <a class="btn line" href="#sessions">See the sessions</a>
-      </div>
-      <p class="trust">Trusted by teams at <b>Ocado Group</b> and <b>Letchworth Garden City Heritage Foundation</b></p>
+    <h1 id="h1">Wellbeing that fits into the <em>working day.</em></h1>
+    <p class="lead">Workplace wellbeing shouldn't feel like another thing your people have to fit into an already busy day. Pam brings sound healing, mindfulness and yoga to your workplace, so your team can pause, manage stress and return to their day calmer and more focused.</p>
+    <div class="ctas">
+      <a class="btn fill" href="#plan">Plan a session for your team</a>
+      <a class="btn line" href="#pause">Try a 30-second pause</a>
     </div>
-    <figure class="visual">
-      <img src="https://static.wixstatic.com/media/58d1eb_7902f03afda14c8e8109fdaf52d742bb~mv2.jpeg/v1/fit/w_1400,h_1400,q_85/sound.jpg" alt="A workplace sound healing session, with employees seated around singing bowls">
-      <div class="ripples" aria-hidden="true"><i></i><i></i><i></i></div>
-      <figcaption><b>Seated sound healing</b>No mats, no changing. People stay in their chairs and simply listen.</figcaption>
-    </figure>
   </div>
 </section>
+<div class="trustbar"><div class="wrap"><span>Trusted by teams at <b>Ocado Group</b> and <b>Letchworth Garden City Heritage Foundation</b></span><span class="q1">"We all really loved the session Pam"</span></div></div>
 
 <div class="motto" aria-label="Pause. Breathe. Reset.">
   <div class="wrap" aria-hidden="true"><span>Pause.</span><span>Breathe.</span><span>Reset.</span></div>
@@ -263,6 +350,46 @@ footer .credit{width:100%;opacity:.55;font-size:12.5px;padding-top:18px;border-t
       <div class="pt"><h3>Anyone can join</h3><p>Sessions are accessible and engaging, with no experience needed and nothing to get right.</p></div>
       <div class="pt"><h3>Tailored to your goals</h3><p>From a one-off wellbeing event to a regular programme, sessions are combined and shaped around what you want to achieve.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="pause" id="pause" aria-labelledby="pause-h">
+  <div class="wrap">
+    <div class="bowlwrap" id="bowlwrap">
+      <div class="breath" id="breath"></div>
+      <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+      <button class="bowlbtn" id="bowl" type="button" aria-label="Strike the singing bowl and start a 30-second pause">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <radialGradient id="g1" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#E7C98F"/><stop offset=".55" stop-color="#B8904F"/><stop offset="1" stop-color="#6F5226"/></radialGradient>
+            <radialGradient id="g2" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#3B2A12"/><stop offset="1" stop-color="#7A5A2C"/></radialGradient>
+          </defs>
+          <circle cx="100" cy="100" r="92" fill="url(#g1)"/>
+          <circle cx="100" cy="100" r="72" fill="url(#g2)"/>
+          <circle cx="100" cy="100" r="72" fill="none" stroke="#E7C98F" stroke-opacity=".5" stroke-width="1.5"/>
+          <ellipse cx="78" cy="70" rx="26" ry="12" fill="#fff" opacity=".14" transform="rotate(-30 78 70)"/>
+        </svg>
+      </button>
+    </div>
+    <div>
+      <h2 id="pause-h">Take a 30-second pause</h2>
+      <p class="lead" style="color:rgba(220,227,214,.82);margin-top:16px">This is the feeling Pam brings into the office. Tap the singing bowl, then follow one slow breath.</p>
+      <p class="cue" id="cue" aria-live="polite">Tap the bowl to begin<small>Sound on, if you can</small></p>
+      <p class="snd">Uses a soft synthesised bowl tone. Nothing plays until you tap.</p>
+    </div>
+  </div>
+</section>
+
+<section class="evidence" aria-labelledby="ev-h">
+  <div class="wrap">
+    <div class="head"><h2 id="ev-h">Why it matters to your organisation</h2><p>Stress, depression and anxiety are now the biggest cause of work-related ill health in Great Britain.</p></div>
+    <div class="stats">
+      <div class="stat"><b>22.1m</b><span>working days lost to work-related stress, depression or anxiety in 2024/25</span></div>
+      <div class="stat"><b>964,000</b><span>workers reporting stress, depression or anxiety caused or made worse by work</span></div>
+      <div class="stat"><b>22.9</b><span>days off work, on average, for each person affected</span></div>
+    </div>
+    <p class="src">Source: Health and Safety Executive, <a href="https://www.hse.gov.uk/statistics/dayslost.htm" target="_blank" rel="noopener">Working days lost in Great Britain, 2024/25</a>.</p>
+    <p class="so">A regular pause won't fix everything. But giving people simple tools to manage stress, inside the working day, is one of the easiest places to start.</p>
   </div>
 </section>
 
@@ -289,6 +416,32 @@ footer .credit{width:100%;opacity:.55;font-size:12.5px;padding-top:18px;border-t
         <div class="ph"><img loading="lazy" src="https://static.wixstatic.com/media/58d1eb_2df9f6801e4e4c35b9a84fe7afc5fe18~mv2.png/v1/fit/w_1000,h_1000,q_80/b.jpg" alt="A tailored wellbeing session with a small team"></div>
         <div class="bd"><span class="tag">One-off or ongoing</span><h3>Bespoke experiences</h3><p>From one-off wellbeing events to regular programmes, sessions can be combined and tailored around your organisation, your people and what you want to achieve.</p><a href="#plan" data-pick="Not sure yet">Add to my enquiry</a></div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="inside" aria-labelledby="in-h">
+  <div class="wrap">
+    <div class="head"><h2 id="in-h">Inside a session</h2><p>Calm rooms, simple set-ups, and nothing your people need to prepare.</p></div>
+    <div class="strip">
+      <figure><img loading="lazy" src="https://static.wixstatic.com/media/58d1eb_b5142750ea5045cc8d526bf9a84cbe88~mv2.png/v1/fit/w_1100,h_1300,q_80/room.jpg" alt="A team seated in a bright room set up with singing bowls and a gong"><figcaption>Sound bath set-up</figcaption></figure>
+      <figure><img loading="lazy" src="https://static.wixstatic.com/media/58d1eb_2b929124a4da416081765f63c9db7d71~mv2.jpeg/v1/fit/w_800,h_800,q_80/m.jpg" alt="A mindfulness workshop with a presentation screen"><figcaption>Mindfulness workshop</figcaption></figure>
+      <figure><img loading="lazy" src="https://static.wixstatic.com/media/58d1eb_5a4c0496a0874a918b1cd483138d699a~mv2.png/v1/fit/w_800,h_800,q_80/y.jpg" alt="Office yoga in tree pose"><figcaption>Workplace yoga</figcaption></figure>
+      <figure><img loading="lazy" src="https://static.wixstatic.com/media/58d1eb_2df9f6801e4e4c35b9a84fe7afc5fe18~mv2.png/v1/fit/w_800,h_800,q_80/b.jpg" alt="A small team in a relaxed tailored session"><figcaption>Bespoke team session</figcaption></figure>
+      <figure><img loading="lazy" src="https://static.wixstatic.com/media/58d1eb_32aeac79fc9c42298b6462b63d6b6ee6~mv2.jpeg/v1/fit/w_800,h_800,q_80/j.jpg" alt="A wellbeing journal and coffee on a wooden table"><figcaption>Tools to take away</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="cal" id="calendar" aria-labelledby="cal-h">
+  <div class="wrap">
+    <div class="head"><h2 id="cal-h">Plan around the wellbeing calendar</h2><p>Awareness dates give your session a reason and your comms a hook. Pick one and it goes straight into your enquiry.</p></div>
+    <div class="months">
+      <div class="mo"><span class="when">April</span><h3>Stress Awareness Month</h3><p>Seated sound healing between meetings, the easiest win for a busy month.</p><button type="button" data-cal="Stress Awareness Month (April)" data-s="Sound healing">Plan this</button></div>
+      <div class="mo"><span class="when">May</span><h3>Mental Health Awareness Week</h3><p>A mindfulness workshop that leaves people with tools they keep using.</p><button type="button" data-cal="Mental Health Awareness Week (May)" data-s="Mindfulness">Plan this</button></div>
+      <div class="mo"><span class="when">10 Oct</span><h3>World Mental Health Day</h3><p>Combine a short mindfulness talk with a sound bath for the whole team.</p><button type="button" data-cal="World Mental Health Day (10 October)" data-s="Sound healing">Plan this</button></div>
+      <div class="mo"><span class="when">18 Oct</span><h3>World Menopause Day</h3><p>Gentle, practical yoga with a teacher trained in menopause yoga.</p><button type="button" data-cal="World Menopause Day (18 October)" data-s="Yoga">Plan this</button></div>
+      <div class="mo"><span class="when">Dec</span><h3>The year-end wind-down</h3><p>A festive calm-down to close the year before everyone heads off.</p><button type="button" data-cal="A year-end wind-down (December)" data-s="Sound healing">Plan this</button></div>
     </div>
   </div>
 </section>
@@ -365,7 +518,7 @@ footer .credit{width:100%;opacity:.55;font-size:12.5px;padding-top:18px;border-t
 
 <section class="proof" aria-labelledby="proof-h">
   <div class="wrap">
-    <figure><img loading="lazy" src="https://static.wixstatic.com/media/58d1eb_b5142750ea5045cc8d526bf9a84cbe88~mv2.png/v1/fit/w_1200,h_1400,q_80/room.jpg" alt="A team seated for a sound bath in a bright meeting room"></figure>
+    <figure><img loading="lazy" src="https://static.wixstatic.com/media/58d1eb_86cf4e7600a44843be050a7b2d5aff31~mv2.jpeg/v1/fit/w_1200,h_1400,q_80/calm.jpg" alt="A woman sitting quietly by a round window looking out at trees"></figure>
     <div>
       <h2 id="proof-h" class="sr">What organisations say</h2>
       <blockquote>We all really loved the session Pam, thank you so much. We look forward to working with you again in the future on more employee wellbeing events.</blockquote>
@@ -502,6 +655,45 @@ footer .credit{width:100%;opacity:.55;font-size:12.5px;padding-top:18px;border-t
       var i=f.querySelector('input[name=what][value="'+v+'"]');
       if(i){i.checked=true;update();say(v+' added to your enquiry')}
     });
+  });
+
+
+  // calendar -> planner
+  [].forEach.call(document.querySelectorAll('[data-cal]'),function(b){
+    b.addEventListener('click',function(){
+      var s=f.querySelector('input[name=what][value="'+b.getAttribute('data-s')+'"]');if(s)s.checked=true;
+      var n=document.getElementById('pt');var line='Thinking of: '+b.getAttribute('data-cal');
+      if(n.value.indexOf(line)<0)n.value=(n.value?n.value+'\n':'')+line;
+      update();say(b.getAttribute('data-cal').split(' (')[0]+' added');
+      document.getElementById('plan').scrollIntoView({behavior:rm?'auto':'smooth'});
+    });
+  });
+
+  // singing bowl + one breath
+  var bowl=document.getElementById('bowl'),rings=[].slice.call(document.querySelectorAll('#bowlwrap .ring')),br=document.getElementById('breath'),cue=document.getElementById('cue'),ac=null,busy=false,ri=0;
+  function tone(){
+    try{
+      ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+      var now=ac.currentTime,master=ac.createGain();master.gain.value=.0001;master.connect(ac.destination);
+      master.gain.exponentialRampToValueAtTime(.32,now+.02);master.gain.exponentialRampToValueAtTime(.0001,now+9);
+      [[220,1],[528.4,.55],[892,.32],[1334,.16],[1855,.08]].forEach(function(p,i){
+        var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=p[0];
+        o.frequency.setValueAtTime(p[0]*(1+.003*Math.sin(i)),now);
+        g.gain.value=p[1];
+        var lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=3+i*.7;lg.gain.value=p[1]*.25;lfo.connect(lg);lg.connect(g.gain);lfo.start(now);lfo.stop(now+9.5);
+        o.connect(g);g.connect(master);o.start(now);o.stop(now+9.5);
+      });
+    }catch(e){}
+  }
+  function ripple(){var r=rings[ri%rings.length];ri++;r.classList.remove('go');void r.offsetWidth;r.classList.add('go')}
+  function setCue(a,b){cue.innerHTML=a+(b?'<small>'+b+'</small>':'')}
+  bowl.addEventListener('click',function(){
+    tone();ripple();if(!rm){setTimeout(ripple,700);setTimeout(ripple,1500)}
+    if(busy)return;busy=true;
+    setCue('Let the sound settle\u2026','Notice your shoulders. Let them drop.');
+    setTimeout(function(){setCue('Breathe in\u2026','Slowly, through your nose, for four.');br.classList.remove('out');br.classList.add('in')},4000);
+    setTimeout(function(){setCue('And out\u2026','Long and slow, for six.');br.classList.remove('in');br.classList.add('out')},8200);
+    setTimeout(function(){setCue('That\u2019s a reset.','Imagine your whole team getting ten minutes of this.');busy=false},14500);
   });
 
   // contact form -> email
