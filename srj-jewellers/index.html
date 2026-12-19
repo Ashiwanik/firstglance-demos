@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>SRJ Jewellers</title>
-<meta name="claude:search" content="Website for SRJ Jewellers, a gold jewellery and silver articles store in General Bazaar, Secunderabad. Visitors look at photos of the real showroom through a magnifying jeweller's loupe, find pieces by occasion, build an enquiry list to send on WhatsApp, and estimate a gold price from weight, purity, rate and making charges. Arched mint panels, maroon velvet, gold line mandalas and a live open-now sign.">
+<meta name="claude:search" content="Website for SRJ Jewellers, a gold jewellery and silver articles store in General Bazaar, Secunderabad, readable in English or Telugu. Visitors look at photos of the real showroom through a magnifying jeweller's loupe, find pieces by occasion, build an enquiry list to send on WhatsApp, and estimate a gold price from weight, purity, rate and making charges. Arched mint panels, maroon velvet, gold line mandalas and a live open-now sign.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#6b2c28">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&family=Noto+Serif+Telugu:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fffdf9,#170d0c);--ink:light-dark(#2b1715,#f5ece3);--soft:light-dark(#6d5a56,#c6b4ab);
@@ -235,6 +235,18 @@ footer svg{width:54px;height:54px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);visibility:hidden;background:var(--vel);color:#fff6ec;padding:12px 20px;border-radius:999px;z-index:50;transition:transform .25s;border:1px solid var(--gold)}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 
+/* language */
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.lang button{min-height:38px;min-width:44px;padding:0 12px;border-radius:999px;border:0;background:none;color:var(--ink);font-size:15px}
+.lang button[aria-pressed=true]{background:var(--vel);color:#fff6ec}
+html[lang=te] body{font-family:"Noto Sans Telugu",Jost,system-ui,sans-serif;line-height:1.75}
+html[lang=te] .brand span,html[lang=te] h1,html[lang=te] h2,html[lang=te] h3,html[lang=te] .total strong,html[lang=te] .ribbon .track{font-family:"Noto Serif Telugu","Cormorant Garamond",serif;line-height:1.35}
+html[lang=te] h1 em,html[lang=te] h2 em{font-style:normal}
+html[lang=te] .hero h1{font-size:clamp(34px,4.8vw,62px)}
+html[lang=te] h2{font-size:clamp(28px,3.8vw,44px)}
+html[lang=te] .c h3{font-size:23px}
+html[lang=te] .ribbon .track{font-size:20px;font-style:normal}
+@media(max-width:440px){.brand span{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.logo .draw{stroke-dashoffset:0}.logo text{opacity:1}.c .in{transform:none}}
 </style>
 </head>
@@ -266,15 +278,16 @@ footer svg{width:54px;height:54px}
 
 <header>
   <div class="wrap band" style="padding-block:0">
-    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg><span>SRJ Jewellers</span></a>
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg><span data-t="brand">SRJ Jewellers</span></a>
     <nav aria-label="Main">
-      <a href="#collections">Collections</a>
-      <a href="#occasions">Occasions</a>
-      <a href="#estimate">Price estimate</a>
-      <a href="#store">Our store</a>
-      <a href="#visit">Visit</a>
+      <a href="#collections" data-t="nc">Collections</a>
+      <a href="#occasions" data-t="no">Occasions</a>
+      <a href="#estimate" data-t="ne">Price estimate</a>
+      <a href="#store" data-t="ns">Our store</a>
+      <a href="#visit" data-t="nv">Visit</a>
     </nav>
-    <button class="listbtn" id="listOpen" aria-label="Open enquiry list">Enquiry <b id="count">0</b></button>
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en" lang="en">EN</button><button data-lang="te" lang="te">తెలుగు</button></div>
+    <button class="listbtn" id="listOpen" aria-label="Open enquiry list"><span data-t="enq">Enquiry</span> <b id="count">0</b></button>
   </div>
 </header>
 
@@ -284,15 +297,15 @@ footer svg{width:54px;height:54px}
   <div class="wrap">
     <div class="txt">
       <svg class="logo" aria-label="SRJ logo" role="img"><use href="#logo"/></svg>
-      <h1>Gold that shines <em>brighter</em> in person</h1>
-      <p>Necklaces, chains, bangles, jhumkas and rings in gold, with silver deepams, kalash and pooja articles. Hand-picked for weddings, festivals and every day, in General Bazaar, Secunderabad.</p>
+      <h1 data-t="h1">Gold that shines <em>brighter</em> in person</h1>
+      <p data-t="hp">Necklaces, chains, bangles, jhumkas and rings in gold, with silver deepams, kalash and pooja articles. Hand-picked for weddings, festivals and every day, in General Bazaar, Secunderabad.</p>
       <div class="acts">
-        <a class="btn gold" href="#collections">Explore collections</a>
-        <a class="btn ghost" href="#visit">Visit the store</a>
+        <a class="btn gold" href="#collections" data-t="b1">Explore collections</a>
+        <a class="btn ghost" href="#visit" data-t="b2">Visit the store</a>
       </div>
       <div class="facts">
         <span class="pill"><i class="dot" id="dot"></i><span id="openTxt">10 am to 10 pm</span></span>
-        <span class="pill">Gold and silver</span>
+        <span class="pill" data-t="gs">Gold and silver</span>
       </div>
     </div>
     <div class="archwrap">
@@ -311,9 +324,9 @@ footer svg{width:54px;height:54px}
   <div class="wrap">
     <div class="head">
       <div>
-        <div class="kicker"><svg><use href="#i-ring"/></svg>From our display walls</div>
-        <h2>Our <em>collections</em></h2>
-        <p class="lead">Tap the loupe to look closer at the real pieces, and add the ones you like to your enquiry list.</p>
+        <div class="kicker"><svg><use href="#i-ring"/></svg><span data-t="k1">From our display walls</span></div>
+        <h2 data-t="h2c">Our <em>collections</em></h2>
+        <p class="lead" data-t="lc">Tap the loupe to look closer at the real pieces, and add the ones you like to your enquiry list.</p>
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
         <div class="tabs" id="tabs" role="group" aria-label="Filter collections"></div>
@@ -327,9 +340,9 @@ footer svg{width:54px;height:54px}
 <section class="occ band" id="occasions">
   <svg class="mandala" id="m2" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
   <div class="wrap" style="position:relative">
-    <div class="kicker" style="color:var(--gold2)"><svg><use href="#i-lamp"/></svg>Shop by occasion</div>
-    <h2>What are you <em>celebrating?</em></h2>
-    <p class="lead">Pick the occasion and we'll show what families usually choose for it from our store.</p>
+    <div class="kicker" style="color:var(--gold2)"><svg><use href="#i-lamp"/></svg><span data-t="k2">Shop by occasion</span></div>
+    <h2 data-t="h2o">What are you <em>celebrating?</em></h2>
+    <p class="lead" data-t="lo">Pick the occasion and we'll show what families usually choose for it from our store.</p>
     <div class="grid">
       <div class="ochips" id="ochips" role="group" aria-label="Occasions"></div>
       <div class="picks" id="picks" aria-live="polite"></div>
@@ -340,21 +353,21 @@ footer svg{width:54px;height:54px}
 <section class="band" id="estimate">
   <div class="wrap two">
     <div>
-      <div class="kicker"><svg><use href="#i-kalash"/></svg>Know before you visit</div>
-      <h2>Estimate a <em>gold</em> piece</h2>
-      <p class="lead">Gold jewellery is priced by weight: the metal at the day's rate for its purity, plus making charges, plus 3% GST. Move the sliders and watch how each part adds up.</p>
-      <p class="note">This is an estimate only. The final price is given at the counter, with the day's rate, the exact weight and the making charge for that design.</p>
+      <div class="kicker"><svg><use href="#i-kalash"/></svg><span data-t="k3">Know before you visit</span></div>
+      <h2 data-t="h2e">Estimate a <em>gold</em> piece</h2>
+      <p class="lead" data-t="le">Gold jewellery is priced by weight: the metal at the day's rate for its purity, plus making charges, plus 3% GST. Move the sliders and watch how each part adds up.</p>
+      <p class="note" data-t="ne1">This is an estimate only. The final price is given at the counter, with the day's rate, the exact weight and the making charge for that design.</p>
     </div>
     <form class="calc" id="calc" onsubmit="return false">
       <div class="full">
-        <label style="margin-bottom:8px">Purity</label>
+        <label style="margin-bottom:8px" data-t="pur">Purity</label>
         <div class="karat" id="karat" role="group" aria-label="Purity">
           <button type="button" data-k="24">24K</button><button type="button" data-k="22" aria-pressed="true">22K</button><button type="button" data-k="18">18K</button>
         </div>
       </div>
-      <label class="full">Weight: <strong id="wtv" style="color:var(--ink)">12 g</strong><input id="wt" type="range" min="1" max="100" step="0.5" value="12"></label>
-      <label>Rate per gram for this purity, ₹<input id="rate" type="number" inputmode="decimal" min="0" step="1" value="7200"></label>
-      <label>Making charges, %<input id="mk" type="number" inputmode="decimal" min="0" max="40" step="0.5" value="12"></label>
+      <label class="full"><span><span data-t="wt">Weight</span>: <strong id="wtv" style="color:var(--ink)">12 g</strong></span><input id="wt" type="range" min="1" max="100" step="0.5" value="12"></label>
+      <label><span data-t="rate">Rate per gram for this purity, ₹</span><input id="rate" type="number" inputmode="decimal" min="0" step="1" value="7200"></label>
+      <label><span data-t="mk">Making charges, %</span><input id="mk" type="number" inputmode="decimal" min="0" max="40" step="0.5" value="12"></label>
       <div class="full viz">
         <svg viewBox="0 0 120 120" aria-hidden="true">
           <circle cx="60" cy="60" r="48" fill="none" stroke="var(--line)" stroke-width="14"/>
@@ -367,17 +380,17 @@ footer svg{width:54px;height:54px}
           <div class="legend" id="legend"></div>
         </div>
       </div>
-      <div class="full total"><span>Estimated total</span><strong id="tot">₹0</strong></div>
-      <p class="full note" style="margin:0">The rate and making charge filled in are examples, not today's rate. Ask the store for the current rate.</p>
+      <div class="full total"><span data-t="et">Estimated total</span><strong id="tot">₹0</strong></div>
+      <p class="full note" style="margin:0" data-t="ne2">The rate and making charge filled in are examples, not today's rate. Ask the store for the current rate.</p>
     </form>
   </div>
 </section>
 
 <section class="band" id="store" style="padding-top:0">
   <div class="wrap">
-    <div class="kicker"><svg><use href="#i-home"/></svg>Step inside</div>
-    <h2>A store made to take your <em>time</em> in</h2>
-    <p class="lead">Lit display walls, maroon velvet stands and a long counter where you can sit and see every piece up close. Tap any photo to open it with the loupe.</p>
+    <div class="kicker"><svg><use href="#i-home"/></svg><span data-t="k4">Step inside</span></div>
+    <h2 data-t="h2s">A store made to take your <em>time</em> in</h2>
+    <p class="lead" data-t="ls">Lit display walls, maroon velvet stands and a long counter where you can sit and see every piece up close. Tap any photo to open it with the loupe.</p>
     <div class="gal" id="gal"></div>
   </div>
 </section>
@@ -386,18 +399,18 @@ footer svg{width:54px;height:54px}
   <svg class="mandala" id="m3" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
   <div class="wrap two" style="position:relative">
     <div>
-      <div class="kicker"><svg><use href="#i-pin"/></svg>Come and see</div>
-      <h2>Visit <em>SRJ Jewellers</em></h2>
-      <p class="lead">Bring your enquiry list and our team will show you each piece, weigh it and tell you the day's price.</p>
+      <div class="kicker"><svg><use href="#i-pin"/></svg><span data-t="k5">Come and see</span></div>
+      <h2 data-t="h2v">Visit <em>SRJ Jewellers</em></h2>
+      <p class="lead" data-t="lv">Bring your enquiry list and our team will show you each piece, weigh it and tell you the day's price.</p>
     </div>
     <div class="vcard">
-      <div class="vrow"><span class="ic"><svg><use href="#i-pin"/></svg></span><div><b>Address</b>3-3-559, Mahankali Street, General Bazaar, Secunderabad, Telangana 500003</div></div>
-      <div class="vrow"><span class="ic"><svg><use href="#i-phone"/></svg></span><div><b>Phone and WhatsApp</b><a href="tel:+919291522947">+91 92915 22947</a></div></div>
-      <div class="vrow"><span class="ic"><svg><use href="#i-clock"/></svg></span><div><b>Timings</b><span id="openLine">10 am to 10 pm</span>
-        <div class="hours" id="hours" aria-hidden="true"></div><div class="hscale"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div></div></div>
+      <div class="vrow"><span class="ic"><svg><use href="#i-pin"/></svg></span><div><b data-t="addr">Address</b>3-3-559, Mahankali Street, General Bazaar, Secunderabad, Telangana 500003</div></div>
+      <div class="vrow"><span class="ic"><svg><use href="#i-phone"/></svg></span><div><b data-t="ph">Phone and WhatsApp</b><a href="tel:+919291522947">+91 92915 22947</a></div></div>
+      <div class="vrow"><span class="ic"><svg><use href="#i-clock"/></svg></span><div><b data-t="tm">Timings</b><span id="openLine">10 am to 10 pm</span>
+        <div class="hours" id="hours" aria-hidden="true"></div><div class="hscale" data-t="hs"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div></div></div>
       <div class="vacts">
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=3-3-559%2C+Mahankali+Street%2C+General+Bazaar%2C+Secunderabad%2C+Telangana+500003">Get directions</a>
-        <a class="btn ghost" href="https://wa.me/919291522947?text=Hello%20SRJ%20Jewellers">WhatsApp us</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=3-3-559%2C+Mahankali+Street%2C+General+Bazaar%2C+Secunderabad%2C+Telangana+500003" data-t="dir">Get directions</a>
+        <a class="btn ghost wal" href="https://wa.me/919291522947?text=Hello%20SRJ%20Jewellers" data-t="wau">WhatsApp us</a>
       </div>
     </div>
   </div>
@@ -405,12 +418,12 @@ footer svg{width:54px;height:54px}
 
 <footer class="band" style="padding-block:28px">
   <div class="wrap">
-    <div style="display:flex;align-items:center;gap:12px"><svg aria-hidden="true" style="color:#f6e9dc"><use href="#logo"/></svg><span>SRJ Jewellers · Gold jewellery and silver articles · General Bazaar, Secunderabad</span></div>
+    <div style="display:flex;align-items:center;gap:12px"><svg aria-hidden="true" style="color:#f6e9dc"><use href="#logo"/></svg><span data-t="ft">SRJ Jewellers · Gold jewellery and silver articles · General Bazaar, Secunderabad</span></div>
     <span>© <span id="yr"></span> SRJ Jewellers</span>
   </div>
 </footer>
 
-<a class="wa" href="https://wa.me/919291522947?text=Hello%20SRJ%20Jewellers" aria-label="Chat with SRJ Jewellers on WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<a class="wa wal" href="https://wa.me/919291522947?text=Hello%20SRJ%20Jewellers" aria-label="Chat with SRJ Jewellers on WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
 <dialog id="lb" aria-label="Photo viewer">
   <div class="lb">
@@ -419,7 +432,7 @@ footer svg{width:54px;height:54px}
       <span class="metal" id="lbm"></span>
       <h3 id="lbt"></h3>
       <p id="lbd"></p>
-      <p style="font-size:14px">Move over the photo, or drag a finger on it, to look closer.</p>
+      <p style="font-size:14px" data-t="lbh">Move over the photo, or drag a finger on it, to look closer.</p>
       <div class="row">
         <button class="btn gold" id="lbadd">Add to enquiry</button>
         <div class="nav"><button id="lbp" aria-label="Previous photo">←</button><button id="lbn" aria-label="Next photo">→</button></div>
@@ -432,13 +445,13 @@ footer svg{width:54px;height:54px}
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Enquiry list" aria-hidden="true">
-  <div class="top"><h2>Enquiry list</h2><button class="x2" id="listClose" aria-label="Close enquiry list">✕</button></div>
+  <div class="top"><h2 data-t="el">Enquiry list</h2><button class="x2" id="listClose" aria-label="Close enquiry list">✕</button></div>
   <div class="items" id="items"></div>
   <div class="sum" id="sum">
-    <label for="msg" style="font-size:14px;color:var(--soft)">Anything to add? Weight, budget, occasion</label>
+    <label for="msg" style="font-size:14px;color:var(--soft)" data-t="ml">Anything to add? Weight, budget, occasion</label>
     <textarea id="msg" placeholder="For example: around 20 grams, for a wedding in February"></textarea>
-    <a class="btn" id="send" href="#">Send on WhatsApp</a>
-    <button class="btn ghost" id="copy" style="color:var(--ink)">Copy message</button>
+    <a class="btn" id="send" href="#" data-t="snd">Send on WhatsApp</a>
+    <button class="btn ghost" id="copy" style="color:var(--ink)" data-t="cpy">Copy message</button>
   </div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
@@ -450,33 +463,97 @@ const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const C=[
- {id:'necklaces',t:'gold',n:'Necklaces',d:'Traditional gold necklaces with lakshmi and temple pendants, from light daily wear to full sets.',img:'necklaces.jpg',m:'22K gold'},
- {id:'bridal',t:'gold',n:'Bridal sets',d:'Statement necklaces and haarams for weddings and functions, shown on our velvet busts.',img:'necklace-niche.jpg',m:'22K gold'},
- {id:'chains',t:'gold',n:'Chains and bangles',d:'Long and short chains, rope and fancy designs, plus bangles in many weights.',img:'chains.jpg',m:'22K gold'},
- {id:'rings',t:'gold',n:'Rings',d:'Ladies and gents rings, plain and stone-set, in trays of every style.',img:'rings.jpg',m:'Gold'},
- {id:'jhumkas',t:'gold',n:'Jhumkas and bracelets',d:'Jhumkas, drops and studs, with gold bracelets for daily and festive wear.',img:'jhumkas.jpg',m:'Gold'},
- {id:'silver',t:'silver',n:'Silver pooja articles',d:'Deepams, kalash and lota, glasses, bowls and plates for pooja, gifting and functions.',img:'silver.jpg',m:'Silver'}
+ {id:'necklaces',te:{n:'నెక్లెస్‌లు',d:'లక్ష్మీ, టెంపుల్ పెండెంట్లతో సంప్రదాయ బంగారు నెక్లెస్‌లు, రోజువారీ తేలికపాటి వాటి నుండి పూర్తి సెట్ల వరకు.',m:'22K బంగారం'},t:'gold',n:'Necklaces',d:'Traditional gold necklaces with lakshmi and temple pendants, from light daily wear to full sets.',img:'necklaces.jpg',m:'22K gold'},
+ {id:'bridal',te:{n:'పెళ్లి సెట్లు',d:'పెళ్లిళ్లు, శుభకార్యాల కోసం హారాలు, ప్రత్యేక నెక్లెస్‌లు, మా వెల్వెట్ బస్ట్‌లపై ప్రదర్శనలో.',m:'22K బంగారం'},t:'gold',n:'Bridal sets',d:'Statement necklaces and haarams for weddings and functions, shown on our velvet busts.',img:'necklace-niche.jpg',m:'22K gold'},
+ {id:'chains',te:{n:'చైన్లు, గాజులు',d:'పొడవైన, పొట్టి చైన్లు, రోప్, ఫ్యాన్సీ డిజైన్లు, రకరకాల బరువుల్లో గాజులు.',m:'22K బంగారం'},t:'gold',n:'Chains and bangles',d:'Long and short chains, rope and fancy designs, plus bangles in many weights.',img:'chains.jpg',m:'22K gold'},
+ {id:'rings',te:{n:'ఉంగరాలు',d:'ఆడవారికి, మగవారికి ఉంగరాలు, సాదావి మరియు రాళ్లు పొదిగినవి, అన్ని రకాల డిజైన్లు.',m:'బంగారం'},t:'gold',n:'Rings',d:'Ladies and gents rings, plain and stone-set, in trays of every style.',img:'rings.jpg',m:'Gold'},
+ {id:'jhumkas',te:{n:'జుంకాలు, బ్రేస్‌లెట్లు',d:'జుంకాలు, డ్రాప్స్, స్టడ్స్, రోజువారీ మరియు పండుగలకు బంగారు బ్రేస్‌లెట్లు.',m:'బంగారం'},t:'gold',n:'Jhumkas and bracelets',d:'Jhumkas, drops and studs, with gold bracelets for daily and festive wear.',img:'jhumkas.jpg',m:'Gold'},
+ {id:'silver',te:{n:'వెండి పూజా సామాగ్రి',d:'దీపాలు, కలశం, లోటా, గ్లాసులు, గిన్నెలు, పళ్లేలు. పూజకు, బహుమతులకు, శుభకార్యాలకు.',m:'వెండి'},t:'silver',n:'Silver pooja articles',d:'Deepams, kalash and lota, glasses, bowls and plates for pooja, gifting and functions.',img:'silver.jpg',m:'Silver'}
 ];
 const byId=Object.fromEntries(C.map(c=>[c.id,c]));
 const OCC=[
- {id:'wedding',n:'Wedding',ic:'i-ring',t:'For the wedding',d:'The bride\'s necklace set and haaram, chains and bangles for the family, and rings for both.',p:['bridal','necklaces','chains','rings']},
- {id:'engage',n:'Engagement',ic:'i-ring',t:'For the engagement',d:'Rings to exchange, with a light necklace or jhumkas for the day.',p:['rings','jhumkas','necklaces']},
- {id:'griha',n:'Gruhapravesam',ic:'i-home',t:'For the housewarming',d:'Silver deepams, kalash and pooja plates for the ceremony, and to gift the family.',p:['silver']},
- {id:'vratam',n:'Varalakshmi Vratam',ic:'i-lamp',t:'For Varalakshmi Vratam',d:'Silver pooja articles for the puja, and a lakshmi pendant necklace to wear.',p:['silver','necklaces']},
- {id:'dhan',n:'Dhanteras and Akshaya Tritiya',ic:'i-kalash',t:'For an auspicious buy',d:'Days when many families buy gold or silver: a chain, a ring or a silver article.',p:['chains','rings','silver']},
- {id:'baby',n:'Naming and annaprasana',ic:'i-baby',t:'For the little one',d:'A silver glass, bowl and plate set for the first meal, and small gold bangles or chains.',p:['silver','chains']},
- {id:'gift',n:'Gifts',ic:'i-gift',t:'For a gift',d:'Jhumkas and rings are easy to choose, and silver articles are loved by every family.',p:['jhumkas','rings','silver']},
- {id:'daily',n:'Everyday wear',ic:'i-ring',t:'For every day',d:'Light chains, studs and rings you can wear daily.',p:['chains','jhumkas','rings']}
+ {id:'wedding',te:{n:'పెళ్లి',t:'పెళ్లి కోసం',d:'పెళ్లి కూతురికి నెక్లెస్ సెట్, హారం, కుటుంబానికి చైన్లు, గాజులు, ఇద్దరికీ ఉంగరాలు.'},n:'Wedding',ic:'i-ring',t:'For the wedding',d:'The bride\'s necklace set and haaram, chains and bangles for the family, and rings for both.',p:['bridal','necklaces','chains','rings']},
+ {id:'engage',te:{n:'నిశ్చితార్థం',t:'నిశ్చితార్థం కోసం',d:'మార్చుకోవడానికి ఉంగరాలు, ఆ రోజుకు తేలికపాటి నెక్లెస్ లేదా జుంకాలు.'},n:'Engagement',ic:'i-ring',t:'For the engagement',d:'Rings to exchange, with a light necklace or jhumkas for the day.',p:['rings','jhumkas','necklaces']},
+ {id:'griha',te:{n:'గృహప్రవేశం',t:'గృహప్రవేశం కోసం',d:'పూజకు వెండి దీపాలు, కలశం, పూజా పళ్లేలు, కుటుంబానికి బహుమతిగా కూడా.'},n:'Gruhapravesam',ic:'i-home',t:'For the housewarming',d:'Silver deepams, kalash and pooja plates for the ceremony, and to gift the family.',p:['silver']},
+ {id:'vratam',te:{n:'వరలక్ష్మీ వ్రతం',t:'వరలక్ష్మీ వ్రతం కోసం',d:'పూజకు వెండి సామాగ్రి, ధరించడానికి లక్ష్మీ పెండెంట్ నెక్లెస్.'},n:'Varalakshmi Vratam',ic:'i-lamp',t:'For Varalakshmi Vratam',d:'Silver pooja articles for the puja, and a lakshmi pendant necklace to wear.',p:['silver','necklaces']},
+ {id:'dhan',te:{n:'ధన్‌తేరస్, అక్షయ తృతీయ',t:'శుభ దినాన కొనుగోలు కోసం',d:'చాలా కుటుంబాలు బంగారం లేదా వెండి కొనే రోజులు: చైన్, ఉంగరం లేదా వెండి వస్తువు.'},n:'Dhanteras and Akshaya Tritiya',ic:'i-kalash',t:'For an auspicious buy',d:'Days when many families buy gold or silver: a chain, a ring or a silver article.',p:['chains','rings','silver']},
+ {id:'baby',te:{n:'నామకరణం, అన్నప్రాసన',t:'చిన్నారి కోసం',d:'మొదటి అన్నానికి వెండి గ్లాసు, గిన్నె, పళ్లెం సెట్, చిన్న బంగారు గాజులు లేదా చైన్లు.'},n:'Naming and annaprasana',ic:'i-baby',t:'For the little one',d:'A silver glass, bowl and plate set for the first meal, and small gold bangles or chains.',p:['silver','chains']},
+ {id:'gift',te:{n:'బహుమతులు',t:'బహుమతి కోసం',d:'జుంకాలు, ఉంగరాలు ఎంచుకోవడం సులభం, వెండి వస్తువులు ప్రతి కుటుంబానికి నచ్చుతాయి.'},n:'Gifts',ic:'i-gift',t:'For a gift',d:'Jhumkas and rings are easy to choose, and silver articles are loved by every family.',p:['jhumkas','rings','silver']},
+ {id:'daily',te:{n:'రోజువారీ ధరించడానికి',t:'రోజువారీ కోసం',d:'ప్రతిరోజు ధరించగలిగే తేలికపాటి చైన్లు, స్టడ్స్, ఉంగరాలు.'},n:'Everyday wear',ic:'i-ring',t:'For every day',d:'Light chains, studs and rings you can wear daily.',p:['chains','jhumkas','rings']}
 ];
 const GAL=[
- {cls:'g1 a',img:'counter.jpg',n:'Our counter',d:'The SRJ logo, a crystal chandelier and the mint arched wall that greets you at the door.'},
- {cls:'g2 a',img:'necklace-niche.jpg',n:'Necklace display',d:'Gold necklaces on maroon velvet busts, lit from above.',id:'bridal'},
- {cls:'g3',img:'screen.jpg',n:'Entrance',d:'The gold screen in front of our backlit logo wall.'},
- {cls:'g4',img:'silver.jpg',n:'Silver section',d:'Shelves of silver lamps, kalash and pooja articles.',id:'silver'},
- {cls:'g5',img:'rings.jpg',n:'Ring trays',d:'Gold rings in velvet trays, ready to try on.',id:'rings'}
+ {cls:'g1 a',te:{n:'మా కౌంటర్',d:'SRJ లోగో, క్రిస్టల్ షాండ్లియర్, తలుపు దగ్గరే స్వాగతం పలికే పుదీనా రంగు ఆర్చ్ గోడ.'},img:'counter.jpg',n:'Our counter',d:'The SRJ logo, a crystal chandelier and the mint arched wall that greets you at the door.'},
+ {cls:'g2 a',te:{n:'నెక్లెస్ ప్రదర్శన',d:'మెరూన్ వెల్వెట్ బస్ట్‌లపై బంగారు నెక్లెస్‌లు, పైనుండి వెలుగుతో.'},img:'necklace-niche.jpg',n:'Necklace display',d:'Gold necklaces on maroon velvet busts, lit from above.',id:'bridal'},
+ {cls:'g3',te:{n:'ప్రవేశం',d:'వెలుగుతున్న మా లోగో గోడ ముందు బంగారు రంగు స్క్రీన్.'},img:'screen.jpg',n:'Entrance',d:'The gold screen in front of our backlit logo wall.'},
+ {cls:'g4',te:{n:'వెండి విభాగం',d:'వెండి దీపాలు, కలశాలు, పూజా సామాగ్రి షెల్ఫ్‌లు.'},img:'silver.jpg',n:'Silver section',d:'Shelves of silver lamps, kalash and pooja articles.',id:'silver'},
+ {cls:'g5',te:{n:'ఉంగరాల ట్రేలు',d:'వెల్వెట్ ట్రేలలో బంగారు ఉంగరాలు, పెట్టుకుని చూడటానికి సిద్ధంగా.'},img:'rings.jpg',n:'Ring trays',d:'Gold rings in velvet trays, ready to try on.',id:'rings'}
 ];
 
 let st={tab:'all',list:{},msg:'',occ:'wedding',k:22};
+
+/* language */
+let LANG='en';
+const S={
+ all:['All','అన్నీ'],gold:['Gold','బంగారం'],silver:['Silver','వెండి'],
+ add:['Add to enquiry','ఎంక్వైరీలో చేర్చండి'],inq:['In your enquiry ✓','ఎంక్వైరీలో ఉంది ✓'],
+ add2:['Add','చేర్చండి'],added2:['Added ✓','చేర్చాం ✓'],addall:['Add all to enquiry','అన్నీ ఎంక్వైరీలో చేర్చండి'],
+ msg:['Hello SRJ Jewellers, I would like to know more about:','నమస్కారం SRJ జెవెల్లర్స్, వీటి గురించి తెలుసుకోవాలనుకుంటున్నాను:'],
+ hi:['Hello SRJ Jewellers','నమస్కారం SRJ జెవెల్లర్స్'],
+ empty:['No pieces yet. Tap "Add to enquiry" on any collection.','ఇంకా ఏమీ చేర్చలేదు. ఏ కలెక్షన్‌లోనైనా "ఎంక్వైరీలో చేర్చండి" నొక్కండి.'],
+ addedT:[' added to your enquiry',' ఎంక్వైరీలో చేర్చాం'],removed:['Removed from your enquiry','ఎంక్వైరీ నుండి తీసేశాం'],
+ coll1:[' collection added to your enquiry',' కలెక్షన్ ఎంక్వైరీలో చేర్చాం'],colln:[' collections added to your enquiry',' కలెక్షన్లు ఎంక్వైరీలో చేర్చాం'],
+ copied:['Message copied','మెసేజ్ కాపీ అయింది'],nocopy:['Could not copy. Please copy it by hand.','కాపీ కాలేదు. దయచేసి చేతితో కాపీ చేయండి.'],
+ openL:['Open now · closes at 10 pm','ఇప్పుడు తెరిచి ఉంది · రాత్రి 10 కి మూసివేస్తాం'],closedL:['Closed now · opens at 10 am','ఇప్పుడు మూసి ఉంది · ఉదయం 10 కి తెరుస్తాం'],
+ hrs:['10 am to 10 pm','ఉదయం 10 నుండి రాత్రి 10 వరకు'],on:['open now','తెరిచి ఉంది'],off:['closed now','మూసి ఉంది'],
+ g:[' g',' గ్రా'],pg:['% gold','% బంగారం'],gv:['Gold value','బంగారం విలువ'],mc:['Making charges','తయారీ ఛార్జీలు'],
+ inside:['Inside SRJ Jewellers','SRJ జెవెల్లర్స్ లోపల'],
+ hintM:['Move over the photo to look closer','ఫోటోపై కర్సర్ ఉంచి దగ్గరగా చూడండి'],hintT:['Touch the photo to look closer','ఫోటోను తాకి దగ్గరగా చూడండి'],
+ ph:['For example: around 20 grams, for a wedding in February','ఉదాహరణకు: సుమారు 20 గ్రాములు, ఫిబ్రవరిలో పెళ్లి కోసం'],
+ title:['SRJ Jewellers','SRJ జెవెల్లర్స్']
+};
+const RIB={en:['Necklaces','Haarams','Chains','Bangles','Jhumkas','Rings','Silver deepams','Kalash','Pooja plates','Bridal sets'],
+ te:['నెక్లెస్‌లు','హారాలు','చైన్లు','గాజులు','జుంకాలు','ఉంగరాలు','వెండి దీపాలు','కలశాలు','పూజా పళ్లేలు','పెళ్లి సెట్లు']};
+const T={
+ brand:'SRJ జెవెల్లర్స్',nc:'కలెక్షన్లు',no:'సందర్భాలు',ne:'ధర అంచనా',ns:'మా షాపు',nv:'సందర్శించండి',enq:'ఎంక్వైరీ',
+ h1:'బంగారం మెరుపు <em>నేరుగా</em> చూస్తేనే తెలుస్తుంది',
+ hp:'బంగారు నెక్లెస్‌లు, చైన్లు, గాజులు, జుంకాలు, ఉంగరాలు, వెండి దీపాలు, కలశాలు, పూజా సామాగ్రి. పెళ్లిళ్లు, పండుగలు, రోజువారీ ధరించడానికి ప్రత్యేకంగా ఎంపిక చేసినవి, జనరల్ బజార్, సికింద్రాబాద్‌లో.',
+ b1:'కలెక్షన్లు చూడండి',b2:'షాపుకు రండి',gs:'బంగారం, వెండి',
+ k1:'మా షోకేస్‌ల నుండి',h2c:'మా <em>కలెక్షన్లు</em>',
+ lc:'నిజమైన ఆభరణాలను దగ్గరగా చూడటానికి భూతద్దం గుర్తు నొక్కండి. నచ్చిన వాటిని మీ ఎంక్వైరీ లిస్ట్‌లో చేర్చండి.',
+ k2:'సందర్భాన్ని బట్టి ఎంచుకోండి',h2o:'మీరు ఏ <em>వేడుక</em> జరుపుకుంటున్నారు?',
+ lo:'సందర్భాన్ని ఎంచుకోండి. ఆ సందర్భానికి కుటుంబాలు సాధారణంగా మా షాపులో ఏమి ఎంచుకుంటారో చూపిస్తాం.',
+ k3:'షాపుకు వచ్చే ముందే తెలుసుకోండి',h2e:'<em>బంగారు</em> ఆభరణం ధర అంచనా',
+ le:'బంగారు ఆభరణాల ధర బరువు మీద ఆధారపడి ఉంటుంది: ఆ స్వచ్ఛతకు ఆ రోజు రేటు ప్రకారం బంగారం విలువ, దానికి తయారీ ఛార్జీలు, ఆపై 3% GST. స్లైడర్‌ను కదిలించి ఒక్కో భాగం ఎలా కలుస్తుందో చూడండి.',
+ ne1:'ఇది అంచనా మాత్రమే. ఆ రోజు రేటు, ఖచ్చితమైన బరువు, ఆ డిజైన్ తయారీ ఛార్జీతో తుది ధర కౌంటర్ వద్ద చెబుతాం.',
+ pur:'స్వచ్ఛత',wt:'బరువు',rate:'ఈ స్వచ్ఛతకు గ్రాము రేటు, ₹',mk:'తయారీ ఛార్జీలు, %',et:'అంచనా మొత్తం',
+ ne2:'ఇక్కడ ఉన్న రేటు, తయారీ ఛార్జీ ఉదాహరణలు మాత్రమే, ఈ రోజు రేటు కాదు. ప్రస్తుత రేటు కోసం షాపును అడగండి.',
+ k4:'లోపలికి రండి',h2s:'<em>తీరికగా</em> చూసుకునేలా తయారైన షాపు',
+ ls:'వెలుగుతున్న షోకేస్‌లు, మెరూన్ వెల్వెట్ స్టాండ్లు, కూర్చుని ప్రతి ఆభరణాన్ని దగ్గరగా చూడగలిగే పొడవైన కౌంటర్. ఏ ఫోటోనైనా నొక్కి భూతద్దంతో చూడండి.',
+ k5:'వచ్చి చూడండి',h2v:'<em>SRJ జెవెల్లర్స్</em>కు రండి',
+ lv:'మీ ఎంక్వైరీ లిస్ట్ తీసుకురండి. మా సిబ్బంది ప్రతి ఆభరణం చూపించి, బరువు తూచి, ఆ రోజు ధర చెబుతారు.',
+ addr:'చిరునామా',ph:'ఫోన్, వాట్సాప్',tm:'సమయాలు',
+ hs:'<span>రాత్రి 12</span><span>ఉదయం 6</span><span>మధ్యాహ్నం 12</span><span>సాయంత్రం 6</span><span>రాత్రి 12</span>',
+ dir:'దారి చూపించు',wau:'వాట్సాప్ చేయండి',
+ ft:'SRJ జెవెల్లర్స్ · బంగారు ఆభరణాలు, వెండి వస్తువులు · జనరల్ బజార్, సికింద్రాబాద్',
+ lbh:'దగ్గరగా చూడటానికి ఫోటోపై కర్సర్ కదిలించండి లేదా వేలితో తాకండి.',
+ el:'ఎంక్వైరీ లిస్ట్',ml:'ఇంకేమైనా చెప్పాలా? బరువు, బడ్జెట్, సందర్భం',snd:'వాట్సాప్‌లో పంపండి',cpy:'మెసేజ్ కాపీ చేయండి'
+};
+const t=k=>S[k][LANG==='te'?1:0];
+const tx=(o,f)=>(LANG==='te'&&o.te&&o.te[f])||o[f];
+const EN=new Map();
+function setLang(l,quiet){
+ LANG=l==='te'?'te':'en';document.documentElement.lang=LANG;document.title=t('title');
+ document.querySelectorAll('[data-t]').forEach(el=>{if(!EN.has(el))EN.set(el,el.innerHTML);el.innerHTML=LANG==='te'?T[el.dataset.t]:EN.get(el)});
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
+ $('msg').placeholder=t('ph');
+ document.querySelectorAll('.hint').forEach(h=>h.textContent=t(matchMedia('(hover:none)').matches?'hintT':'hintM'));
+ document.querySelectorAll('.wal').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t('hi')));
+ const h=RIB[LANG].map(x=>`<span>${x}</span>`).join('');$('ribbon').innerHTML=h+h;
+ try{localStorage.setItem('srj-lang',LANG)}catch{}
+ if(quiet)return;
+ renderTabs();rerender();calc();openState();if($('lb').open)lbShow(li);
+}
+function startLang(){try{const v=localStorage.getItem('srj-lang');if(v)return v}catch{}return /^te\b/i.test(navigator.language||'')?'te':'en'}
 
 /* mandalas: gold line art */
 function mandala(svg){let s='';
@@ -487,7 +564,7 @@ function mandala(svg){let s='';
 ['m1','m2','m3'].forEach(i=>mandala($(i)));
 
 /* ribbon */
-{const w=['Necklaces','Haarams','Chains','Bangles','Jhumkas','Rings','Silver deepams','Kalash','Pooja plates','Bridal sets'];const h=w.map(x=>`<span>${x}</span>`).join('');$('ribbon').innerHTML=h+h}
+
 
 /* sparkles */
 {const cv=$('spark'),cx=cv.getContext('2d');let P=[],W=0,H=0;
@@ -499,15 +576,15 @@ function mandala(svg){let s='';
 /* open now (shop time, India) */
 function shopHour(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());const g=t=>+p.find(x=>x.type===t).value;return g('hour')+g('minute')/60}
 function openState(){const h=shopHour(),on=h>=10&&h<22;$('dot').classList.toggle('on',on);
- const t=on?`Open now · closes at 10 pm`:`Closed now · opens at 10 am`;$('openTxt').textContent=t;$('openLine').textContent='10 am to 10 pm · '+(on?'open now':'closed now');
+ $('openTxt').textContent=t(on?'openL':'closedL');$('openLine').textContent=t('hrs')+' · '+t(on?'on':'off');
  $('hours').innerHTML=`<i style="width:${10/24*100}%"></i><i style="width:${12/24*100}%;background:var(--gold)"></i><i style="width:${2/24*100}%"></i>`;
  $('hours').style.background='rgba(23,50,41,.15)';}
 openState();setInterval(openState,60000);
 
 /* collections */
-function renderTabs(){$('tabs').innerHTML=[['all','All'],['gold','Gold'],['silver','Silver']].map(([k,n])=>`<button class="tab" data-tab="${k}" aria-pressed="${st.tab===k}">${n}</button>`).join('')}
+function renderTabs(){$('tabs').innerHTML=['all','gold','silver'].map(k=>[k,t(k)]).map(([k,n])=>`<button class="tab" data-tab="${k}" aria-pressed="${st.tab===k}">${n}</button>`).join('')}
 function renderRail(){
- $('rail').innerHTML=C.filter(c=>st.tab==='all'||c.t===st.tab).map(c=>`<article class="c" data-id="${c.id}"><div class="in"><div class="ph"><img src="img/${c.img}" alt="${c.n} on display at SRJ Jewellers" loading="lazy"><button class="zoom" data-open="${c.id}" aria-label="Look closer at ${c.n}"><svg><use href="#i-zoom"/></svg></button></div><div class="body"><span class="metal">${c.m}</span><h3>${c.n}</h3><p>${c.d}</p><button class="add" data-add="${c.id}" aria-pressed="${!!st.list[c.id]}">${st.list[c.id]?'In your enquiry ✓':'Add to enquiry'}</button></div></div></article>`).join('');
+ $('rail').innerHTML=C.filter(c=>st.tab==='all'||c.t===st.tab).map(c=>`<article class="c" data-id="${c.id}"><div class="in"><div class="ph"><img src="img/${c.img}" alt="${tx(c,'n')}" loading="lazy"><button class="zoom" data-open="${c.id}" aria-label="${tx(c,'n')}"><svg><use href="#i-zoom"/></svg></button></div><div class="body"><span class="metal">${tx(c,'m')}</span><h3>${tx(c,'n')}</h3><p>${tx(c,'d')}</p><button class="add" data-add="${c.id}" aria-pressed="${!!st.list[c.id]}">${t(st.list[c.id]?'inq':'add')}</button></div></div></article>`).join('');
 }
 function scrollRail(d){const r=$('rail');r.scrollBy({left:d*(r.clientWidth*.8),behavior:RM?'auto':'smooth'})}
 $('prev').onclick=()=>scrollRail(-1);$('next').onclick=()=>scrollRail(1);
@@ -519,29 +596,29 @@ if(!RM&&matchMedia('(hover:hover)').matches){
 
 /* occasions */
 function renderOcc(){
- $('ochips').innerHTML=OCC.map(o=>`<button class="ochip" data-occ="${o.id}" aria-pressed="${st.occ===o.id}"><svg><use href="#${o.ic}"/></svg><span>${o.n}</span></button>`).join('');
+ $('ochips').innerHTML=OCC.map(o=>`<button class="ochip" data-occ="${o.id}" aria-pressed="${st.occ===o.id}"><svg><use href="#${o.ic}"/></svg><span>${tx(o,'n')}</span></button>`).join('');
  const o=OCC.find(x=>x.id===st.occ)||OCC[0];
- $('picks').innerHTML=`<h3>${o.t}</h3><p>${o.d}</p><div class="plist">${o.p.map(k=>{const c=byId[k];return `<div class="pk"><img src="img/${c.img}" alt=""><div><b>${c.n}</b><small>${c.m}</small></div><button data-add="${k}" aria-pressed="${!!st.list[k]}">${st.list[k]?'Added ✓':'Add'}</button></div>`}).join('')}</div><div style="margin-top:16px"><button class="btn gold" data-addall="${o.id}">Add all to enquiry</button></div>`;
+ $('picks').innerHTML=`<h3>${tx(o,'t')}</h3><p>${tx(o,'d')}</p><div class="plist">${o.p.map(k=>{const c=byId[k];return `<div class="pk"><img src="img/${c.img}" alt=""><div><b>${tx(c,'n')}</b><small>${tx(c,'m')}</small></div><button data-add="${k}" aria-pressed="${!!st.list[k]}">${t(st.list[k]?'added2':'add2')}</button></div>`}).join('')}</div><div style="margin-top:16px"><button class="btn gold" data-addall="${o.id}">${t('addall')}</button></div>`;
 }
 
 /* enquiry list */
-function message(){const ids=Object.keys(st.list).filter(k=>byId[k]);return 'Hello SRJ Jewellers, I would like to know more about:\n'+ids.map(k=>'• '+byId[k].n).join('\n')+(st.msg.trim()?'\n\n'+st.msg.trim():'')}
+function message(){const ids=Object.keys(st.list).filter(k=>byId[k]);return t('msg')+'\n'+ids.map(k=>'• '+tx(byId[k],'n')).join('\n')+(st.msg.trim()?'\n\n'+st.msg.trim():'')}
 function renderList(){
  const ids=Object.keys(st.list).filter(k=>byId[k]);
  const b=$('count');if(b.textContent!=String(ids.length)){b.textContent=ids.length;b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),300)}
- $('items').innerHTML=ids.length?ids.map(k=>`<div class="it"><img src="img/${byId[k].img}" alt=""><div><div style="font-weight:500">${byId[k].n}</div><div style="font-size:14px;color:var(--soft)">${byId[k].m}</div></div><button data-del="${k}" aria-label="Remove ${byId[k].n}">✕</button></div>`).join(''):'<p class="empty">No pieces yet. Tap "Add to enquiry" on any collection.</p>';
+ $('items').innerHTML=ids.length?ids.map(k=>`<div class="it"><img src="img/${byId[k].img}" alt=""><div><div style="font-weight:500">${tx(byId[k],'n')}</div><div style="font-size:14px;color:var(--soft)">${tx(byId[k],'m')}</div></div><button data-del="${k}" aria-label="✕ ${tx(byId[k],'n')}">✕</button></div>`).join(''):`<p class="empty">${t('empty')}</p>`;
  $('sum').style.display=ids.length?'':'none';
  $('send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(message());
 }
 let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2200)}
 function drawer(o){document.body.classList.toggle('open',o);$('drawer').setAttribute('aria-hidden',!o);if(o)$('listClose').focus()}
-function rerender(){renderRail();renderOcc();renderList();lbSync()}
+function rerender(){renderRail();renderOcc();renderList();renderGal();lbSync()}
 
 /* lightbox + loupe */
-const LB=[...C.map(c=>({img:c.img,n:c.n,d:c.d,m:c.m,id:c.id})),...GAL.filter(g=>!g.id).map(g=>({img:g.img,n:g.n,d:g.d,m:'Inside SRJ Jewellers'}))];
+const LB=[...C.map(c=>({img:c.img,id:c.id,src:c})),...GAL.filter(g=>!g.id).map(g=>({img:g.img,src:g,inside:1}))];
 let li=0;
-function lbShow(i){li=(i+LB.length)%LB.length;const x=LB[li];$('lbimg').src='img/'+x.img;$('lbimg').alt=x.n;$('lbph').dataset.src='img/'+x.img;$('lbt').textContent=x.n;$('lbd').textContent=x.d;$('lbm').textContent=x.m;lbSync()}
-function lbSync(){const x=LB[li];const b=$('lbadd');b.hidden=!x?.id;if(x?.id){b.textContent=st.list[x.id]?'In your enquiry ✓':'Add to enquiry'}}
+function lbShow(i){li=(i+LB.length)%LB.length;const x=LB[li];$('lbimg').src='img/'+x.img;$('lbimg').alt=tx(x.src,'n');$('lbph').dataset.src='img/'+x.img;$('lbt').textContent=tx(x.src,'n');$('lbd').textContent=tx(x.src,'d');$('lbm').textContent=x.inside?t('inside'):tx(x.src,'m');lbSync()}
+function lbSync(){const x=LB[li];const b=$('lbadd');b.hidden=!x?.id;if(x?.id){b.textContent=t(st.list[x.id]?'inq':'add')}}
 function lbOpen(i){lbShow(i);try{$('lb').showModal()}catch{$('lb').setAttribute('open','')}}
 $('lbx').onclick=()=>$('lb').close();$('lbp').onclick=()=>lbShow(li-1);$('lbn').onclick=()=>lbShow(li+1);
 $('lb').addEventListener('click',e=>{if(e.target===$('lb'))$('lb').close()});
@@ -549,10 +626,9 @@ $('lb').addEventListener('keydown',e=>{if(e.key==='ArrowRight')lbShow(li+1);if(e
 $('lb').addEventListener('close',()=>{$('loupe').style.display='none'});
 $('lbadd').onclick=()=>{const x=LB[li];if(!x.id)return;toggle(x.id)};
 
-$('gal').innerHTML=GAL.map((g,i)=>`<button class="${g.cls}" data-gal="${i}" aria-label="Open photo: ${g.n}"><img src="img/${g.img}" alt="" loading="lazy"><span>${g.n}</span></button>`).join('');
+function renderGal(){$('gal').innerHTML=GAL.map((g,i)=>`<button class="${g.cls}" data-gal="${i}" aria-label="${tx(g,'n')}"><img src="img/${g.img}" alt="" loading="lazy"><span>${tx(g,'n')}</span></button>`).join('')}
 
 const L=$('loupe'),Z=2.6;
-if(matchMedia('(hover:none)').matches)document.querySelectorAll('.hint').forEach(h=>h.textContent='Touch the photo to look closer');
 function lens(e){const src=e.target.closest('.loupe-src');if(!src||e.target.closest('button')){L.style.display='none';return}
  const img=src.querySelector('img');const r=img.getBoundingClientRect();
  const nw=img.naturalWidth,nh=img.naturalHeight;if(!nw)return;
@@ -573,7 +649,7 @@ document.querySelectorAll('.loupe-src').forEach(el=>el.addEventListener('pointer
 /* a modal dialog sits above everything, so the loupe moves inside it while it is open */
 new MutationObserver(()=>{($('lb').open?$('lb'):document.body).appendChild(L)}).observe($('lb'),{attributes:true,attributeFilter:['open']});
 
-function toggle(k){if(st.list[k])delete st.list[k];else st.list[k]=1;rerender();toast(st.list[k]?byId[k].n+' added to your enquiry':'Removed from your enquiry');save()}
+function toggle(k){if(st.list[k])delete st.list[k];else st.list[k]=1;rerender();toast(st.list[k]?tx(byId[k],'n')+t('addedT'):t('removed'));save()}
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.closest('dialog'))return;
@@ -582,15 +658,16 @@ document.addEventListener('click',e=>{
  else if(b.dataset.open){lbOpen(LB.findIndex(x=>x.id===b.dataset.open))}
  else if(b.dataset.gal){const g=GAL[+b.dataset.gal];lbOpen(LB.findIndex(x=>x.img===g.img))}
  else if(b.dataset.occ){st.occ=b.dataset.occ;renderOcc()}
- else if(b.dataset.addall){const o=OCC.find(x=>x.id===b.dataset.addall);o.p.forEach(k=>st.list[k]=1);rerender();toast(o.p.length+(o.p.length>1?' collections':' collection')+' added to your enquiry')}
+ else if(b.dataset.addall){const o=OCC.find(x=>x.id===b.dataset.addall);o.p.forEach(k=>st.list[k]=1);rerender();toast(o.p.length+t(o.p.length>1?'colln':'coll1'))}
  else if(b.dataset.del){delete st.list[b.dataset.del];rerender()}
+ else if(b.dataset.lang){setLang(b.dataset.lang)}
  else return;
  save();
 });
 $('listOpen').onclick=()=>drawer(true);$('listClose').onclick=()=>drawer(false);$('scrim').onclick=()=>drawer(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
 $('msg').oninput=e=>{st.msg=e.target.value;renderList();save()};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(message());toast('Message copied')}catch{toast('Could not copy. Please copy it by hand.')}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(message());toast(t('copied'))}catch{toast(t('nocopy'))}};
 
 /* estimator */
 const PUR={24:99.9,22:91.6,18:75};
@@ -598,11 +675,11 @@ const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 let shown=0,anim;
 function calc(){
  const w=+$('wt').value||0,r=+$('rate').value||0,mk=+$('mk').value||0,p=PUR[st.k];
- $('wtv').textContent=w+' g';
+ $('wtv').textContent=w+t('g');
  document.querySelectorAll('#karat button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===st.k));
- $('arc').setAttribute('stroke-dashoffset',(301.6*(1-p/100)).toFixed(1));$('kt').textContent=st.k+'K';$('kp').textContent=p+'% gold';
+ $('arc').setAttribute('stroke-dashoffset',(301.6*(1-p/100)).toFixed(1));$('kt').textContent=st.k+'K';$('kp').textContent=p+t('pg');
  const metal=w*r,making=metal*mk/100,gst=(metal+making)*.03,tot=metal+making+gst;
- const parts=[['Gold value',metal,'#b8913a'],['Making charges',making,'#6b2c28'],['GST 3%',gst,'#7fb8a4']];
+ const parts=[[t('gv'),metal,'#b8913a'],[t('mc'),making,'#6b2c28'],['GST 3%',gst,'#7fb8a4']];
  $('stack').innerHTML=parts.map(([n,v,c])=>`<i style="width:${tot?(v/tot*100).toFixed(1):0}%;background:${c}"></i>`).join('');
  $('legend').innerHTML=parts.map(([n,v,c])=>`<div><span style="--c:${c}">${n}</span><strong>${inr(v)}</strong></div>`).join('');
  cancelAnimationFrame(anim);const from=shown,t0=performance.now();
@@ -614,8 +691,8 @@ $('calc').addEventListener('input',()=>{calc();save()});
 $('yr').textContent=new Date().getFullYear();
 
 const F=['wt','rate','mk'];
-function save(){window.claude?.hot?.snapshot?.(()=>({...st,f:Object.fromEntries(F.map(f=>[f,$(f).value]))}))}
-function start(d){d=d||{};st={tab:d.tab||'all',list:d.list||{},msg:d.msg||'',occ:d.occ||'wedding',k:d.k||22};$('msg').value=st.msg;if(d.f)F.forEach(f=>{if(d.f[f]!=null)$(f).value=d.f[f]});renderTabs();rerender();calc();save()}
+function save(){window.claude?.hot?.snapshot?.(()=>({...st,lang:LANG,f:Object.fromEntries(F.map(f=>[f,$(f).value]))}))}
+function start(d){d=d||{};st={tab:d.tab||'all',list:d.list||{},msg:d.msg||'',occ:d.occ||'wedding',k:d.k||22};$('msg').value=st.msg;setLang(d.lang||startLang(),true);if(d.f)F.forEach(f=>{if(d.f[f]!=null)$(f).value=d.f[f]});renderTabs();rerender();calc();openState();save()}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 
 addEventListener('claude:export',e=>e.detail.setRows('#rail',C.map(c=>({Collection:c.n,Metal:c.m,Description:c.d,'In enquiry':st.list[c.id]?'Yes':'No'}))));
