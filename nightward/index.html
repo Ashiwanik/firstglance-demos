@@ -1312,6 +1312,7 @@ function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!fav
  $('#cPlay').addEventListener('click',()=>{play();try{SFX.pick()}catch(e){}});
  draw();
  if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();if(!reduce)setTimeout(()=>{if(!run&&n===0)play()},700)}},{threshold:.45}).observe(clk)}
+ addEventListener('load',()=>setTimeout(()=>{const r=clk.getBoundingClientRect();if(!reduce&&!run&&n===0&&r.top<innerHeight*.7&&r.bottom>innerHeight*.3)play()},1200),{once:true});
 })();
 window.__nwDrawFav=drawFav;window.__nwSound=TR;window.__nwAU=AU;window.__nwBK=BK;window.__nwP=P;window.__nwCompute=compute;window.__nwPrice=price;window.__nwPreset=preset;window.__nwRender=render;
 requestAnimationFrame(tick);
