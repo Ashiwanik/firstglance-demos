@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Noorvaan Fine Diamonds</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/svg+xml" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0d16'/%3E%3Cpath d='M18 24h28l-14 26z' fill='none' stroke='%23d8c3a0' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M22 16h20l4 8H18z' fill='none' stroke='%23d8c3a0' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="description" content="Noorvaan is a fine diamond jewellery house in Kala Ghoda, Mumbai (a fictional demo business). Engagement rings, solitaire earrings, tennis bracelets, pendants, eternity bands and bridal sets in natural and lab-grown diamonds. Design your ring and reserve a private viewing.">
+<meta name="theme-color" content="#0a0d16">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Noorvaan Fine Diamonds · Kala Ghoda, Mumbai">
+<meta property="og:description" content="Design your ring with a live render and an illustrative price, compare natural and lab-grown honestly, and reserve a private viewing in the salon or by video.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A diamond ring turning slowly on black, beside the words Noorvaan, diamonds that hold the light.">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Noorvaan Fine Diamonds · Mumbai">
+<meta name="twitter:description" content="A bespoke ring builder, natural and lab-grown explained, and private appointments.">
+<meta name="twitter:image" content="assets/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/hero-poster.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap">
+</head>
+<body>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JewelryStore","name":"Noorvaan Fine Diamonds","description":"Fine diamond jewellery house with a private salon in Kala Ghoda, Mumbai. Demo concept site for a fictional business.","telephone":"+91 00000 00000 (demo number)","address":{"@type":"PostalAddress","streetAddress":"Rampart Row (fictional address)","addressLocality":"Mumbai","addressRegion":"Maharashtra","postalCode":"400001","addressCountry":"IN"},"priceRange":"₹₹₹₹","currenciesAccepted":"INR","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"19:30"}]}</script>
+<style>
+:root{
+ --ink:#0a0d16;--ink-rgb:10,13,22;--ink2:#0f1320;--velvet:#151b30;--velvet2:#1b2340;
+ --plat:#ece8e1;--plat-rgb:236,232,225;--mute:#a7a7b2;--mute2:#8b8c99;
+ --champ:#d8c3a0;--champ-rgb:216,195,160;--champ2:#bfa57c;
+ --ivory:#f3efe7;--ivory2:#e8e2d6;--onivory:#151924;--onivory-mute:#4d505c;--bronze:#7a5c34;
+ --line:rgba(236,232,225,.13);--line2:rgba(236,232,225,.22);
+ --serif:'Noto Serif Display','Didot','Times New Roman',serif;--sans:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+ --ease:cubic-bezier(.22,.61,.36,1);--slow:1.2s;
+ --pad:max(16px,env(safe-area-inset-left,0px));--padr:max(16px,env(safe-area-inset-right,0px));
+ --gut:clamp(16px,4.2vw,72px);--sec:clamp(88px,12vw,176px);
+ color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--ink);color:var(--plat);font:300 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+::selection{background:rgba(var(--champ-rgb),.32);color:#fff}
+img,video,svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:300;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0 0 1em;text-wrap:pretty}
+em{font-style:italic}
+:focus-visible{outline:1px solid var(--champ);outline-offset:4px;border-radius:2px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:fixed;left:var(--pad);top:10px;z-index:200;background:var(--champ);color:var(--ink);padding:10px 16px;transform:translateY(-160%);transition:transform .4s var(--ease);text-decoration:none;font-size:14px;letter-spacing:.08em}
+.skip:focus{transform:none}
+.wrap{padding-left:calc(var(--pad) + var(--gut) - 16px);padding-right:calc(var(--padr) + var(--gut) - 16px);max-width:1680px;margin:0 auto}
+.eyebrow{font:400 12px/1.4 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--champ);margin:0 0 22px;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.tag{display:inline-block;font:400 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute2);border:1px solid var(--line);padding:4px 7px 3px;border-radius:20px;vertical-align:middle;white-space:nowrap}
+.cap{font-size:12px;letter-spacing:.06em;color:var(--mute2)}
+.h2{font-size:clamp(2.4rem,5.4vw,5rem);line-height:1.02}
+.h2 em{color:var(--champ)}
+.lede{font-size:clamp(17px,1.35vw,19px);color:var(--mute);max-width:36em}
+/* buttons */
+.btn{--bg:var(--champ);--fg:var(--ink);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 30px;border:1px solid var(--bg);background:var(--bg);color:var(--fg);font:400 13px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-radius:0;overflow:hidden;transition:background .9s var(--ease),color .9s var(--ease),border-color .9s var(--ease),transform .9s var(--ease)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-110%);transition:transform 1.4s var(--ease);pointer-events:none}
+.btn:hover::after{transform:translateX(110%)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{--bg:transparent;--fg:var(--plat);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--champ);color:var(--champ)}
+.btn.ghost::after{background:linear-gradient(105deg,transparent 30%,rgba(var(--champ-rgb),.18) 50%,transparent 70%)}
+.btn .ar{width:18px;height:1px;background:currentColor;position:relative;transition:width .9s var(--ease)}
+.btn .ar::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.btn:hover .ar{width:26px}
+.link{background:none;border:0;padding:6px 0;font:400 13px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--champ);text-decoration:none;border-bottom:1px solid rgba(var(--champ-rgb),.4);transition:border-color .8s var(--ease),color .8s}
+.link:hover{border-color:var(--champ);color:#f1e3c8}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:60;padding-top:env(safe-area-inset-top,0px);transition:background 1s var(--ease),transform .9s var(--ease),border-color 1s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(var(--ink-rgb),.82);backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);border-color:var(--line)}
+.nav.hid{transform:translateY(-102%)}
+.nav .in{display:flex;align-items:center;gap:22px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand svg{width:22px;height:22px}
+.brand b{font:400 19px/1 var(--serif);letter-spacing:.42em;padding-left:.1em}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--mute);padding:8px 0;position:relative;transition:color .8s}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--champ);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease)}
+.nav ul a:hover,.nav ul a.on{color:var(--plat)}
+.nav ul a.on::after,.nav ul a:hover::after{transform:scaleX(1)}
+.ctrl{display:flex;align-items:center;gap:10px}
+.cur{display:inline-flex;border:1px solid var(--line2);border-radius:30px;padding:3px}
+.cur button{background:none;border:0;min-width:44px;height:34px;padding:0 10px;border-radius:30px;font-size:13px;letter-spacing:.06em;color:var(--mute);transition:background .7s var(--ease),color .7s}
+.cur button[aria-pressed="true"]{background:rgba(var(--champ-rgb),.16);color:var(--champ)}
+.snd{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line2);height:42px;min-width:44px;padding:0 13px;border-radius:30px;color:var(--mute);font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:color .7s,border-color .7s}
+.snd:hover{color:var(--plat);border-color:var(--champ)}
+.eq{display:flex;align-items:flex-end;gap:2px;height:14px}
+.eq i{width:2px;height:4px;background:var(--champ);border-radius:1px;transition:height .3s}
+.snd[aria-pressed="false"] .eq i{height:2px!important;background:var(--mute2)}
+.nav .btn{min-height:44px;padding:0 20px;font-size:12px}
+.prog{position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--champ);transform-origin:left;transform:scaleX(0);opacity:.75}
+@media(max-width:1180px){.nav ul{display:none}}
+@media(max-width:640px){.nav .in{height:64px;gap:8px}.brand b{font-size:15px;letter-spacing:.34em}.brand svg{width:18px}.nav .btn,.snd .lbl{display:none}.snd{padding:0 12px}}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,980px);display:grid;align-items:end;padding-top:76px;overflow:hidden;background:#000}
+.hero .media{position:absolute;inset:0 0 0 46%;z-index:0}
+.hero video,.hero .media img{width:100%;height:100%;object-fit:cover;object-position:74% 50%}
+.hero .media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.88) 18%,rgba(0,0,0,.45) 34%,rgba(0,0,0,0) 54%),linear-gradient(0deg,var(--ink) 0%,rgba(var(--ink-rgb),0) 32%)}
+.hero canvas.glint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:screen}
+.hero .copy{position:relative;z-index:2;padding-bottom:clamp(56px,8vw,112px);padding-top:clamp(80px,14vh,180px)}
+.hero h1{text-shadow:0 2px 30px rgba(0,0,0,.6);font-size:clamp(3rem,6.2vw,6.2rem);line-height:.96;letter-spacing:-.02em;max-width:9.5em}
+.hero h1 em{color:var(--champ);font-weight:300}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l>span{display:inline-block;transition:transform 1.6s var(--ease),opacity 1.6s var(--ease)}
+.hero .sub{margin-top:34px;max-width:min(33em,44vw);color:var(--mute);font-size:clamp(16px,1.3vw,18px)}
+.hero .sub strong{color:var(--plat);font-weight:400}
+.hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.trust{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.04em;color:var(--mute);max-width:820px}
+.trust span{display:flex;align-items:center;gap:10px}
+.trust svg{width:14px;height:14px;flex:none;color:var(--champ)}
+.hero .hcap{position:absolute;right:var(--padr);bottom:18px;z-index:2;margin-right:calc(var(--gut) - 16px)}
+.hsnd{position:absolute;right:var(--padr);top:calc(96px + env(safe-area-inset-top,0px));z-index:3;margin-right:calc(var(--gut) - 16px);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px;opacity:0;transition:opacity 1.2s var(--ease)}
+.hsnd.show{opacity:1}
+.hsnd i{width:6px;height:6px;border-radius:50%;background:var(--champ);box-shadow:0 0 0 0 rgba(var(--champ-rgb),.6);animation:pulse 2.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--champ-rgb),.5)}100%{box-shadow:0 0 0 12px rgba(var(--champ-rgb),0)}}
+@media(max-width:820px){
+ .hero{display:block;min-height:0;padding-top:64px;background:var(--ink)}
+ .hero .media{position:relative;inset:auto;height:min(58svh,480px);margin:0}
+ .hero .media::after{background:linear-gradient(0deg,var(--ink) 0%,rgba(var(--ink-rgb),0) 38%)}
+ .hero video,.hero .media img{object-position:62% 50%}
+ .hero canvas.glint{height:min(58svh,480px)}
+ .hero .copy{padding-top:0;margin-top:-34px;padding-bottom:64px}
+ .hero .sub{max-width:none}
+ .hero h1{font-size:clamp(2.6rem,11.5vw,3.6rem)}
+ .hero .hcap{top:calc(72px + env(safe-area-inset-top,0px));bottom:auto;left:var(--pad);right:auto;margin:0}
+ .hsnd{top:calc(64px + min(58svh,480px) - 72px)!important}
+ .trust{gap:10px 22px;margin-top:40px}
+ .hero .acts .btn{flex:1 1 220px}
+}
+/* reveals */
+.rv{transition:opacity 1.4s var(--ease),transform 1.4s var(--ease)}
+.rv.pre{opacity:0;transform:translateY(28px)}
+.hero .rv.pre{transform:translateY(16px)}
+.hero h1 .l>span.pre{transform:translateY(105%);opacity:0}
+
+/* collections */
+.coll{padding:var(--sec) 0 calc(var(--sec) * .8)}
+.coll .head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;margin-bottom:56px}
+.coll .head>div:first-child{grid-column:1/8}
+.coll .head>div:last-child{grid-column:8/13}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}
+.chip{background:none;border:1px solid var(--line);color:var(--mute);min-height:44px;padding:0 18px;border-radius:40px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;transition:all .8s var(--ease)}
+.chip:hover{border-color:var(--line2);color:var(--plat)}
+.chip[aria-pressed="true"]{border-color:var(--champ);color:var(--champ);background:rgba(var(--champ-rgb),.06)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px) clamp(16px,2.6vw,44px)}
+.card{position:relative;text-align:left;background:none;border:0;padding:0;color:inherit;transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
+.grid .card:nth-child(3n+2){margin-top:clamp(0px,6vw,96px)}
+.grid .card:nth-child(3n){margin-top:clamp(0px,3vw,48px)}
+.card.out{display:none}
+.card .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--velvet)}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 2.4s var(--ease),opacity 1.4s var(--ease)}
+.card .ph img+img{opacity:0;transform:scale(1.06)}
+.card:hover .ph img:first-child,.card:focus-visible .ph img:first-child{transform:scale(1.045)}
+.card:hover .ph img+img,.card:focus-visible .ph img+img{opacity:1;transform:scale(1)}
+.card .ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(var(--plat-rgb),.06);pointer-events:none}
+.card .meta{display:grid;grid-template-columns:auto 1fr auto;gap:4px 16px;align-items:baseline;padding-top:20px}
+.card .no{font:300 13px var(--serif);color:var(--champ);font-style:italic}
+.card h3{font-size:clamp(1.5rem,2vw,1.9rem);line-height:1.1}
+.card .fr{font-size:14px;color:var(--plat);white-space:nowrap}
+.card .ln{grid-column:2/4;font-size:14.5px;color:var(--mute);line-height:1.55;margin:0}
+.card .qv{position:absolute;left:16px;bottom:16px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding:9px 12px;background:rgba(var(--ink-rgb),.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--plat);opacity:0;transform:translateY(8px);transition:all 1s var(--ease)}
+.card:hover .qv,.card:focus-visible .qv{opacity:1;transform:none}
+.coll .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:64px;padding-top:22px;border-top:1px solid var(--line)}
+@media(max-width:1020px){.coll .head>div{grid-column:1/-1!important}.grid{grid-template-columns:repeat(2,1fr)}.grid .card:nth-child(n){margin-top:0}.grid .card:nth-child(2n){margin-top:48px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:28px 14px}.grid .card:nth-child(2n){margin-top:36px}.card h3{font-size:1.25rem}.card .meta{grid-template-columns:1fr;gap:2px;padding-top:14px}.card .no{display:none}.card .ln{grid-column:1;font-size:13px}.card .fr{font-size:13px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--padr));padding-right:var(--padr)}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+
+/* drawer */
+.scrim{position:fixed;inset:0;z-index:90;background:rgba(3,4,8,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity 1s var(--ease)}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:91;width:min(720px,100%);background:var(--ink2);border-left:1px solid var(--line);transform:translateX(102%);transition:transform 1.1s var(--ease);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer.on{transform:none}
+.drawer .dh{display:flex;justify-content:space-between;align-items:center;padding:16px var(--padr) 16px 28px;border-bottom:1px solid var(--line)}
+.x{width:48px;height:48px;border:1px solid var(--line2);border-radius:50%;background:none;display:grid;place-items:center;transition:border-color .7s,transform 1s var(--ease)}
+.x:hover{border-color:var(--champ);transform:rotate(90deg)}
+.x svg{width:14px;height:14px}
+.drawer .db{overflow:auto;padding:24px 28px 40px;overscroll-behavior:contain}
+.gal{position:relative;aspect-ratio:4/5;max-height:62vh;background:var(--velvet);overflow:hidden;margin:0 auto}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s var(--ease),transform 3s var(--ease);transform:scale(1.03)}
+.gal img.on{opacity:1;transform:none}
+.thumbs{display:flex;gap:10px;margin:12px 0 28px}
+.thumbs button{width:64px;height:80px;padding:0;border:1px solid var(--line);background:var(--velvet);overflow:hidden;opacity:.6;transition:all .8s var(--ease)}
+.thumbs button[aria-pressed="true"]{opacity:1;border-color:var(--champ)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.drawer h3{font-size:clamp(2rem,4vw,2.8rem);line-height:1.05;margin-bottom:10px}
+.dl{display:grid;grid-template-columns:140px 1fr;gap:10px 18px;margin:24px 0;font-size:15px}
+.dl dt{color:var(--mute2);font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding-top:3px}
+.dl dd{margin:0}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 8px}
+.opt>div{border:1px solid var(--line);padding:16px}
+.opt b{display:block;font:400 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute2);margin-bottom:6px}
+.opt span{font:300 1.35rem var(--serif)}
+.drawer .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+@media(max-width:560px){.drawer .db{padding:18px 18px 32px}.drawer .dh{padding-left:18px}.dl{grid-template-columns:1fr;gap:2px 0}.dl dd{margin-bottom:10px}}
+
+/* film */
+.film{position:relative;height:300vh;background:var(--ink)}
+.film .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.film video,.film .st>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film svg.mask{position:absolute;inset:0;width:100%;height:100%}
+.film .scr{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 38%,rgba(0,0,0,.12) 70%),radial-gradient(ellipse at 25% 75%,rgba(0,0,0,.5),transparent 60%);opacity:0}
+.film .msg{position:absolute;left:0;right:0;bottom:clamp(48px,10vh,120px);opacity:0;transform:translateY(24px)}
+.film .msg h2{font-size:clamp(2.4rem,6vw,5.6rem);line-height:1;max-width:11em}
+.film .msg h2 em{color:var(--champ)}
+.film .msg p{color:var(--plat);opacity:.85;max-width:30em;margin-top:22px}
+.film .fcap{position:absolute;right:var(--padr);bottom:14px;margin-right:calc(var(--gut) - 16px);opacity:0}
+.film .hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute2)}
+
+/* builder */
+.design{position:relative;padding:var(--sec) 0;background:radial-gradient(120% 80% at 20% 0%,#141a2e 0%,var(--ink) 62%)}
+.design .head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:64px;align-items:end}
+.design .head>div:first-child{grid-column:1/8}.design .head>div:last-child{grid-column:8/13}
+.bld{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,72px);align-items:start}
+.stagecol{position:sticky;top:96px}
+.stage{position:relative;aspect-ratio:1/1;max-height:calc(100vh - 430px);min-height:340px;margin:0 auto;width:100%;background:radial-gradient(70% 65% at 50% 46%,#1f2848 0%,#121831 55%,#0b0f1d 100%);overflow:hidden;touch-action:pan-y;cursor:crosshair;border:1px solid var(--line)}
+.stage::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.9;pointer-events:none;mix-blend-mode:overlay}
+.stage svg#ring{position:absolute;inset:0;width:100%;height:100%}
+.stage .lab{position:absolute;left:18px;top:16px;right:18px;display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);pointer-events:none}
+.stage .lab b{font-weight:400;color:var(--plat)}
+.stage .hintd{position:absolute;left:18px;bottom:14px;font-size:11px;letter-spacing:.14em;color:var(--mute2);pointer-events:none}
+.band{margin-top:10px;border:1px solid var(--line);background:linear-gradient(180deg,#0e1222,#0b0f1b);padding:12px 16px;display:flex;align-items:center;gap:16px}
+.band small{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute2);white-space:nowrap}
+.band svg{flex:1;height:38px;min-width:0}
+.pricebox{margin-top:10px;border:1px solid var(--line);padding:16px 20px;display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:end;background:rgba(var(--ink-rgb),.6)}
+.pricebox .k{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute2)}
+.pricebox .v{font:300 clamp(1.7rem,2.6vw,2.4rem)/1.1 var(--serif);grid-column:1/2}
+.pricebox .bd{grid-column:1/-1;font-size:13px;color:var(--mute);line-height:1.55}
+.pricebox .bd .fine{display:block;margin-top:6px;color:var(--mute2);font-size:12.5px}
+.pricebox .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.pricebox .acts .btn{flex:1 1 auto}
+.pricebox .acts .btn.ghost{flex:0 1 auto;padding:0 18px}
+.ctrls{display:flex;flex-direction:column}
+.grp{border:0;margin:0;padding:26px 0;border-top:1px solid var(--line);min-width:0}
+.grp:first-child{border-top:0;padding-top:0}
+.grp legend,.grp .lg{display:flex;justify-content:space-between;align-items:baseline;width:100%;padding:0;margin-bottom:16px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.grp legend i,.grp .lg i{font:italic 300 15px var(--serif);letter-spacing:0;text-transform:none;color:var(--champ);margin-right:10px}
+.grp legend output,.grp .lg output{font:300 18px var(--serif);letter-spacing:0;text-transform:none;color:var(--plat)}
+.ex{font-size:14px;color:var(--mute);line-height:1.6;margin:14px 0 0;min-height:3.2em}
+.ex b{font-weight:400;color:var(--plat)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;flex:1 1 auto}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);font-size:14px;color:var(--mute);transition:all .8s var(--ease);text-align:center;line-height:1.2;white-space:nowrap}
+.seg label:hover span{border-color:var(--line2);color:var(--plat)}
+.seg input:checked+span{border-color:var(--champ);color:var(--plat);background:rgba(var(--champ-rgb),.07)}
+.seg input:focus-visible+span{outline:1px solid var(--champ);outline-offset:3px}
+.seg input:disabled+span{opacity:.35;cursor:not-allowed}
+.seg span span{border:0!important;min-height:0!important;padding:0!important;background:none!important}
+.shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.shapes span{flex-direction:column;min-height:92px;padding:12px 6px;gap:8px;font-size:12px;letter-spacing:.06em}
+.shapes svg{width:36px;height:36px}
+.shapes svg path{fill:none;stroke:currentColor;stroke-width:1}
+.shapes input:checked+span svg path{stroke:var(--champ)}
+.origin{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.origin span{flex-direction:column;align-items:flex-start;padding:16px;min-height:96px;white-space:normal;text-align:left;gap:4px}
+.origin span b{font:300 1.25rem var(--serif);color:var(--plat)}
+.origin span small{font-size:12.5px;color:var(--mute);line-height:1.45}
+.metals span{justify-content:flex-start;padding:0 14px}
+.metals .sw{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
+.range{position:relative;padding:6px 0 0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:linear-gradient(90deg,var(--champ) var(--p,20%),var(--line2) var(--p,20%))}
+input[type=range]::-moz-range-track{height:1px;background:var(--line2)}
+input[type=range]::-moz-range-progress{height:1px;background:var(--champ)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--ink);border:1px solid var(--champ);box-shadow:0 0 0 5px rgba(var(--champ-rgb),.12);transition:box-shadow .6s}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:1px solid var(--champ)}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 8px rgba(var(--champ-rgb),.28)}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mute2);letter-spacing:.06em;margin-top:-4px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label,.flab{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.inp,select.inp,textarea.inp{width:100%;min-height:50px;padding:12px 14px;background:rgba(var(--plat-rgb),.03);border:1px solid var(--line2);border-radius:0;color:var(--plat);font-size:16px;transition:border-color .7s,background .7s}
+.inp:focus{outline:none;border-color:var(--champ);background:rgba(var(--champ-rgb),.05)}
+select.inp{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23d8c3a0'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+select.inp option{background:var(--ink2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fours{margin-top:30px;border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}
+.fours>div{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fours>div:nth-child(2n){border-right:0}
+.fours>div:nth-last-child(-n+2){border-bottom:0}
+.fours b{display:block;font:400 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--champ);margin-bottom:4px}
+.fours span{font:300 1.3rem var(--serif);display:block}
+.fours small{display:block;font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:4px}
+@media(max-width:1020px){
+ .design .head>div{grid-column:1/-1!important}
+ .bld{grid-template-columns:1fr;gap:0}
+ .stagecol{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:5;background:var(--ink);margin:0 calc(-1*var(--padr)) 0 calc(-1*var(--pad));padding:8px var(--padr) 10px var(--pad);border-bottom:1px solid var(--line)}
+ .nav.hid~main .stagecol{top:env(safe-area-inset-top,0px)}
+ .stage{aspect-ratio:auto;height:min(34svh,320px);max-height:none;min-height:0}
+ .band,.pricebox .bd .fine,.pricebox .acts,.stage .hintd{display:none}
+ .pricebox{margin-top:8px;padding:10px 14px;grid-template-columns:1fr auto;align-items:center}
+ .pricebox .v{font-size:1.35rem}
+ .pricebox .bd{display:none}
+ .pricebox .mini{display:block!important}
+ .ctrls{padding-top:28px}
+ .band.m{display:flex}
+ .acts-m{display:flex!important}
+}
+.pricebox .mini{display:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute2);text-align:right}
+.acts-m{display:none;flex-direction:column;gap:10px;margin-top:24px}
+.acts-m .row{display:flex;gap:10px}.acts-m .row .btn{flex:1}
+.notes-m{display:none}
+@media(max-width:1020px){.notes-m{display:block;font-size:13px;color:var(--mute);margin-top:18px;line-height:1.6}.notes-m .fine{color:var(--mute2);display:block;margin-top:6px}}
+@media(max-width:420px){.shapes{grid-template-columns:repeat(4,1fr)}.shapes span{min-height:80px;font-size:11px;padding:10px 2px}.shapes svg{width:28px;height:28px}.seg span{padding:0 8px;font-size:13px}.origin{grid-template-columns:1fr}.fours{grid-template-columns:1fr}.fours>div{border-right:0!important;border-bottom:1px solid var(--line)!important}.fours>div:last-child{border-bottom:0!important}}
+
+/* atelier turning */
+.turn{position:relative;height:340vh;background:#000}
+.turn .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:repeat(12,1fr);align-items:center}
+.turn canvas{grid-column:6/13;grid-row:1;justify-self:center;width:min(58vw,92vh);height:min(58vw,92vh);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 46%,transparent 71%);mask-image:radial-gradient(circle at 50% 50%,#000 46%,transparent 71%)}
+.turn .beats{grid-column:1/6;grid-row:1;position:relative;height:60vh;padding-left:calc(var(--pad) + var(--gut) - 16px)}
+.turn .beat{position:absolute;left:calc(var(--pad) + var(--gut) - 16px);right:0;top:50%;transform:translateY(-40%);opacity:0;transition:opacity 1.2s var(--ease),transform 1.4s var(--ease)}
+.turn .beat.on{opacity:1;transform:translateY(-50%)}
+.turn .beat .n{font:italic 300 15px var(--serif);color:var(--champ);display:block;margin-bottom:18px}
+.turn .beat h3{font-size:clamp(2.2rem,4.4vw,4.2rem);line-height:1.02;margin-bottom:22px}
+.turn .beat p{color:var(--mute);max-width:26em}
+.turn .tl{position:absolute;left:calc(var(--pad) + var(--gut) - 16px);bottom:40px;display:flex;gap:8px;align-items:center;font-size:11px;letter-spacing:.24em;color:var(--mute2)}
+.turn .tl i{display:block;width:120px;height:1px;background:var(--line2);position:relative;overflow:hidden}
+.turn .tl i::after{content:"";position:absolute;inset:0;background:var(--champ);transform-origin:left;transform:scaleX(var(--tp,0))}
+.turn .tcap{position:absolute;right:var(--padr);bottom:16px;margin-right:calc(var(--gut) - 16px)}
+@media(max-width:820px){
+ .turn{height:300vh}
+ .turn .st{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;padding-top:calc(72px + env(safe-area-inset-top,0px))}
+ .turn canvas{grid-column:1;grid-row:1;width:min(84vw,46svh);height:min(84vw,46svh)}
+ .turn .beats{grid-column:1;grid-row:2;height:auto;padding:0}
+ .turn .beat{top:8px;transform:translateY(12px);padding-right:var(--padr)}
+ .turn .beat.on{transform:none}
+ .turn .beat h3{font-size:clamp(1.9rem,8.4vw,2.6rem);margin-bottom:12px}
+ .turn .beat p{font-size:15.5px}
+ .turn .tl{bottom:22px}
+}
+.craft{padding:var(--sec) 0;background:var(--ink)}
+.craft .g{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2.4vw,40px)}
+.craft .vid{grid-column:1/8;position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
+.craft .vid video,.craft .vid img{width:100%;height:100%;object-fit:cover}
+.craft .t1{grid-column:9/13;align-self:end}
+.craft .p2{grid-column:2/6;margin-top:clamp(24px,6vw,96px)}
+.craft .p3{grid-column:7/12;margin-top:clamp(0px,2vw,24px)}
+.craft figure{margin:0}
+.craft figure .im{position:relative;overflow:hidden;aspect-ratio:3/2;background:#111}
+.craft figure .im img{width:100%;height:100%;object-fit:cover;transition:transform 3s var(--ease)}
+.craft figure:hover .im img{transform:scale(1.04)}
+.craft figcaption{display:grid;gap:6px;padding-top:18px}
+.craft figcaption h3{font-size:clamp(1.5rem,2.2vw,2rem)}
+.craft figcaption p{color:var(--mute);font-size:15.5px;margin:0;max-width:30em}
+.craft .vcap{position:absolute;left:14px;bottom:12px;background:rgba(0,0,0,.45);padding:4px 8px}
+@media(max-width:820px){.craft .g>*{grid-column:1/-1!important;margin-top:0!important}.craft .t1{margin:20px 0 28px!important}.craft .p3{margin-top:36px!important}}
+
+/* ivory interlude */
+.versus{background:var(--ivory);color:var(--onivory);padding:var(--sec) 0;position:relative}
+.versus ::selection{background:rgba(122,92,52,.25);color:var(--onivory)}
+.versus .eyebrow{color:var(--bronze)}
+.versus .h2 em{color:var(--bronze)}
+.versus .lede{color:var(--onivory-mute)}
+.versus .head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:64px;align-items:end}
+.versus .head>div:first-child{grid-column:1/8}.versus .head>div:last-child{grid-column:8/13}
+.vt{width:100%;border-collapse:collapse;font-size:16px}
+.vt th,.vt td{text-align:left;vertical-align:top;padding:22px 20px 22px 0;border-top:1px solid rgba(21,25,36,.14)}
+.vt thead th{border-top:0;font:300 clamp(1.4rem,2.4vw,2.2rem)/1.1 var(--serif);padding-bottom:18px}
+.vt thead th small{display:block;font:400 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--bronze);margin-bottom:10px}
+.vt tbody th{font:400 12px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--onivory-mute);width:18%;padding-top:25px}
+.vt td{width:41%;color:#2a2e3a;line-height:1.6}
+.vt td.same{color:var(--onivory)}
+.vt .both{font-style:italic;font-family:var(--serif);font-size:1.15rem}
+.cmp{margin-top:72px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center;border-top:1px solid rgba(21,25,36,.14);padding-top:40px}
+.cmp>div:first-child{grid-column:1/5}
+.cmp>div:last-child{grid-column:6/13}
+.bar{margin:14px 0 22px}
+.bar .lb{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px;gap:12px}
+.bar .lb b{font-weight:400}
+.bar .tr{height:6px;background:rgba(21,25,36,.08);position:relative}
+.bar .tr i{position:absolute;top:0;bottom:0;background:var(--onivory);transition:left 1.2s var(--ease),width 1.2s var(--ease)}
+.bar.lab .tr i{background:var(--bronze)}
+.versus .cap{color:var(--onivory-mute)}
+.versus .tag{color:var(--onivory-mute);border-color:rgba(21,25,36,.2)}
+@media(max-width:820px){.versus .head>div,.cmp>div{grid-column:1/-1!important}
+ .vt thead{display:none}.vt,.vt tbody,.vt tr,.vt th,.vt td{display:block;width:auto!important}
+ .vt tr{border-top:1px solid rgba(21,25,36,.14);padding:18px 0}
+ .vt tbody th{border:0;padding:0 0 10px}
+ .vt td{border:0;padding:0 0 10px 0}
+ .vt td::before{content:attr(data-h);display:block;font:400 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);margin-bottom:2px}}
+
+/* services */
+.serv{padding:var(--sec) 0;background:var(--ink)}
+.serv .head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:56px}
+.serv .head>div:first-child{grid-column:1/7}.serv .head>div:last-child{grid-column:8/13;align-self:end}
+.svl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.svl li{display:grid;grid-template-columns:80px 1fr 1.25fr;gap:24px;padding:34px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:background 1s var(--ease)}
+.svl li:hover{background:linear-gradient(90deg,rgba(var(--champ-rgb),.04),transparent 70%)}
+.svl .n{font:italic 300 16px var(--serif);color:var(--champ)}
+.svl h3{font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.1}
+.svl p{color:var(--mute);margin:0;font-size:16px}
+.svl p small{display:block;margin-top:8px;color:var(--mute2);font-size:13px}
+.certs{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:40px;font-size:14px;color:var(--mute)}
+.certs span{display:flex;gap:10px;align-items:center}
+.certs svg{width:16px;height:16px;color:var(--champ);flex:none}
+@media(max-width:820px){.serv .head>div{grid-column:1/-1!important}.svl li{grid-template-columns:44px 1fr;gap:6px 14px}.svl li p{grid-column:2}}
+
+/* words */
+.words{position:relative;padding:var(--sec) 0;background:var(--ink);overflow:hidden}
+.words .g{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center}
+.words .ph{grid-column:1/6;position:relative;aspect-ratio:4/5;overflow:hidden}
+.words .ph img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.words .ph .cap{position:absolute;left:12px;bottom:10px;background:rgba(0,0,0,.5);padding:4px 8px;color:var(--plat)}
+.words .q{grid-column:7/13}
+.rating{display:flex;align-items:center;gap:16px;margin-bottom:40px}
+.rating .big{font:300 3.6rem/1 var(--serif)}
+.rating .st{color:var(--champ);letter-spacing:.18em}
+.rating small{display:block;color:var(--mute);font-size:13px}
+.qs{position:relative;min-height:290px}
+.qs blockquote{margin:0;position:absolute;inset:0 0 auto;opacity:0;transform:translateY(16px);transition:opacity 1.4s var(--ease),transform 1.4s var(--ease);pointer-events:none}
+.qs blockquote.on{opacity:1;transform:none;pointer-events:auto;position:relative}
+.qs p{font:300 clamp(1.5rem,2.6vw,2.3rem)/1.3 var(--serif);text-wrap:balance}
+.qs footer{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.qnav{display:flex;gap:10px;margin-top:28px;align-items:center}
+.qnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:none;display:grid;place-items:center;transition:border-color .7s}
+.qnav button:hover{border-color:var(--champ)}
+.qnav svg{width:16px;height:16px}
+.qnav .ct{margin-left:12px;font-size:13px;letter-spacing:.14em;color:var(--mute2)}
+@media(max-width:820px){.words .ph,.words .q{grid-column:1/-1}.words .ph{aspect-ratio:4/3;margin-bottom:32px}.qs{min-height:300px}}
+
+/* visit / appointment */
+.visit{padding:var(--sec) 0;background:linear-gradient(180deg,var(--ink) 0%,#0d1222 100%)}
+.visit .g{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(24px,3vw,56px)}
+.visit .l{grid-column:1/5}
+.visit .r{grid-column:6/13}
+.visit .info{margin-top:40px;display:grid;gap:22px;font-size:15px}
+.visit .info b{display:block;font:400 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--champ);margin-bottom:4px}
+.visit .info span{color:var(--mute)}
+.risk{margin-top:36px;padding:20px 22px;border:1px solid var(--line);font-size:14px;color:var(--mute);line-height:1.6}
+.risk b{color:var(--plat);font-weight:400}
+.form{border:1px solid var(--line);background:rgba(var(--ink-rgb),.55);padding:clamp(20px,3vw,44px)}
+.steps{display:flex;gap:6px;margin-bottom:10px}
+.steps i{flex:1;height:2px;background:var(--line2);position:relative;overflow:hidden}
+.steps i::after{content:"";position:absolute;inset:0;background:var(--champ);transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease)}
+.steps i.on::after{transform:scaleX(1)}
+.stl{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute2);margin-bottom:28px}
+.stp{display:none}
+.stp.on{display:block;animation:fadeIn 1s var(--ease)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stp h3{font-size:clamp(1.6rem,2.6vw,2.2rem);margin-bottom:22px}
+.chs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chs span{min-height:64px;white-space:normal}
+.chs.two{grid-template-columns:1fr 1fr}
+.chs.two span{flex-direction:column;align-items:flex-start;padding:16px;min-height:100px;text-align:left;gap:4px}
+.chs.two span b{font:300 1.2rem var(--serif);color:var(--plat)}
+.chs.two span small{font-size:12.5px;color:var(--mute)}
+.cal{margin-top:8px}
+.cal .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.days .dw{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute2);text-align:center;padding:4px 0}
+.days button{min-height:48px;border:1px solid var(--line);background:none;color:var(--plat);font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;transition:all .7s var(--ease)}
+.days button small{font-size:9px;letter-spacing:.1em;color:var(--mute2);margin-top:2px}
+.days button:hover:not(:disabled){border-color:var(--line2)}
+.days button[aria-pressed="true"]{border-color:var(--champ);background:rgba(var(--champ-rgb),.1);color:var(--champ)}
+.days button:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.times{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.times button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:none;font-size:14px;transition:all .7s var(--ease)}
+.times button[aria-pressed="true"]{border-color:var(--champ);color:var(--champ);background:rgba(var(--champ-rgb),.08)}
+.times button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fgrid .full{grid-column:1/-1}
+.err{min-height:20px;font-size:13px;color:#f0b9a6;margin-top:6px}
+.inp[aria-invalid="true"]{border-color:#e39a82}
+.fnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.rev{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;font-size:15px}
+.rev dt{color:var(--mute2);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding-top:4px}
+.rev dd{margin:0;word-break:break-word}
+.done{text-align:left;padding:10px 0}
+.done svg{width:52px;height:52px;color:var(--champ);margin-bottom:22px}
+.done h3{font-size:clamp(2rem,3.4vw,2.8rem);margin-bottom:14px}
+.done .demo{display:inline-block;margin-top:10px;padding:12px 16px;border:1px solid rgba(var(--champ-rgb),.5);color:var(--champ);font-size:14px;letter-spacing:.04em}
+@media(max-width:1020px){.visit .l,.visit .r{grid-column:1/-1}.visit .info{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.chs{grid-template-columns:1fr 1fr}.chs.two{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}.visit .info{grid-template-columns:1fr}.rev{grid-template-columns:1fr;gap:0}.rev dd{margin-bottom:10px}.days button{min-height:44px;font-size:13px}.days{gap:3px}}
+
+/* faq */
+.faq{padding:var(--sec) 0;background:#0d1222}
+.faq .g{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.faq .g>div:first-child{grid-column:1/5}
+.faq .g>div:last-child{grid-column:6/13}
+.qa{border-top:1px solid var(--line)}
+.qa:last-child{border-bottom:1px solid var(--line)}
+.qa button{width:100%;background:none;border:0;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;text-align:left;font:300 clamp(1.2rem,1.8vw,1.5rem)/1.3 var(--serif);color:var(--plat)}
+.qa button i{width:14px;height:14px;position:relative;flex:none}
+.qa button i::before,.qa button i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--champ);transition:transform 1s var(--ease)}
+.qa button i::after{transform:rotate(90deg)}
+.qa button[aria-expanded="true"] i::after{transform:rotate(0)}
+.qa .ans{overflow:hidden;height:0;transition:height .9s var(--ease)}
+.qa .ans>div{padding:0 0 26px;color:var(--mute);max-width:40em}
+@media(max-width:820px){.faq .g>div{grid-column:1/-1!important}}
+
+/* footer */
+footer.site{background:#06080e;padding:var(--sec) 0 calc(40px + env(safe-area-inset-bottom,0px));overflow:hidden}
+.fwm{font:300 clamp(4rem,17.5vw,19rem)/.85 var(--serif);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(var(--champ-rgb),.55);white-space:nowrap;margin:0 0 64px;user-select:none}
+.fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;font-size:14.5px;color:var(--mute)}
+.fcols b{display:block;font:400 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--champ);margin-bottom:12px}
+.fcols p{margin:0 0 6px}
+.fcols button.link{font-size:12px}
+.fnote{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;line-height:1.6}
+@media(max-width:820px){.fcols{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.fcols{grid-template-columns:1fr}}
+
+/* sticky mobile bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;gap:8px;padding:10px var(--padr) calc(10px + env(safe-area-inset-bottom,0px)) var(--pad);background:rgba(var(--ink-rgb),.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .9s var(--ease)}
+.mbar .btn{flex:1;min-height:48px;padding:0 10px;font-size:11.5px;letter-spacing:.16em}
+.mbar.on{transform:none}
+@media(max-width:820px){.mbar{display:flex}}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:120;transform:translate(-50%,20px);opacity:0;background:var(--plat);color:var(--ink);padding:14px 20px;font-size:14px;max-width:calc(100% - 32px);transition:all .9s var(--ease);pointer-events:none;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+ .film{height:auto}.film .st{position:relative;height:auto;min-height:80vh}.film svg.mask{display:none}.film .msg{opacity:1;transform:none;position:relative;padding:40vh 0 64px}.film .scr{opacity:1}.film .fcap{opacity:1}.film .hint{display:none}
+ .turn{height:auto}.turn .st{position:relative;height:auto;padding:var(--sec) 0}.turn .beats{height:auto}.turn .beat{position:relative;opacity:1;transform:none;top:auto;left:auto;margin-bottom:48px}.turn .tl{display:none}
+}
+</style>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+ <div class="wrap in">
+  <a class="brand" href="#top" aria-label="Noorvaan, back to top">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-7 12z M8 4h8l3 5H5z" fill="none" stroke="#d8c3a0" stroke-width="1" stroke-linejoin="round"/></svg>
+   <b>NOORVAAN</b>
+  </a>
+  <nav aria-label="Main"><ul>
+   <li><a href="#collections">Collections</a></li>
+   <li><a href="#design">Design your ring</a></li>
+   <li><a href="#atelier">Atelier</a></li>
+   <li><a href="#natural-lab">Natural &amp; lab</a></li>
+   <li><a href="#services">Care</a></li>
+   <li><a href="#visit">Visit</a></li>
+  </ul></nav>
+  <div class="ctrl">
+   <div class="cur" role="group" aria-label="Currency">
+    <button type="button" data-cur="inr" aria-pressed="true">₹</button>
+    <button type="button" data-cur="usd" aria-pressed="false">US$</button>
+   </div>
+   <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Sound on, turn off" data-snd><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl" id="sndLbl">Sound on</span></button>
+   <a class="btn" href="#visit">Private viewing</a>
+  </div>
+ </div>
+ <div class="prog" id="prog"></div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="h1">
+ <div class="media">
+  <video id="heroV" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.webp" data-hd="assets/hero.mp4" data-sd="assets/hero-sd.mp4" aria-label="A diamond engagement ring turning slowly on a black mirror (stock footage)"></video>
+ </div>
+ <canvas class="glint" id="glint" aria-hidden="true"></canvas>
+ <div class="hsnd" id="hsnd" aria-hidden="true"><i></i><span id="hsndT">Tap anywhere for sound</span></div>
+ <div class="wrap copy">
+  <p class="eyebrow rv">Fine diamond jewellery · Kala Ghoda, Mumbai</p>
+  <h1 id="h1"><span class="l"><span>Diamonds that</span></span><span class="l"><span>hold the <em>light.</em></span></span></h1>
+  <p class="sub rv">Engagement rings, solitaires and bridal sets in natural and lab-grown diamonds, chosen with you and set by hand in our Mumbai atelier. Engagement rings from <strong class="num" data-inr="96000">₹96,000</strong> lab-grown and <strong class="num" data-inr="295000">₹2,95,000</strong> natural <span class="tag">sample prices</span></p>
+  <div class="acts rv">
+   <a class="btn" href="#design">Design your ring <span class="ar"></span></a>
+   <a class="btn ghost" href="#visit">Reserve a private viewing</a>
+  </div>
+  <div class="trust rv">
+   <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l2 4.6 5 .5-3.8 3.3 1.1 4.9L8 11.8 3.7 14.3l1.1-4.9L1 6.1l5-.5z" fill="currentColor"/></svg>4.9 from 180 client reviews <span class="tag">sample</span></span>
+   <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>Independent grading certificate with every stone <span class="tag">sample</span></span>
+   <span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor"/></svg>Salon or video appointments, Tuesday to Sunday</span>
+  </div>
+ </div>
+ <p class="cap hcap">Stock footage (Pexels), not our work</p>
+</section>
+
+<section class="coll" id="collections" aria-labelledby="ch">
+ <div class="wrap">
+  <div class="head">
+   <div><p class="eyebrow rv">The collections</p><h2 class="h2 rv" id="ch">Eleven pieces, <em>one</em> standard of light.</h2></div>
+   <div><p class="lede rv">Every design is made to order in natural or lab-grown diamonds, in platinum or 18k gold. Open any piece to see it closer and compare both origins.</p></div>
+  </div>
+  <div class="chips rv" role="group" aria-label="Filter the collection">
+   <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+   <button class="chip" type="button" data-f="engagement" aria-pressed="false">Engagement</button>
+   <button class="chip" type="button" data-f="earrings" aria-pressed="false">Earrings</button>
+   <button class="chip" type="button" data-f="bracelets" aria-pressed="false">Bracelets</button>
+   <button class="chip" type="button" data-f="pendants" aria-pressed="false">Pendants</button>
+   <button class="chip" type="button" data-f="bands" aria-pressed="false">Eternity &amp; bands</button>
+   <button class="chip" type="button" data-f="bridal" aria-pressed="false">Bridal &amp; high jewellery</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="foot rv"><p class="cap">Photographs are stock images (Pexels) standing in for our pieces. Prices are samples for a demo.</p><a class="link" href="#design">Or design your own ring</a></div>
+ </div>
+</section>
+
+<section class="film" id="film" aria-labelledby="fh">
+ <div class="st">
+  <video id="filmV" muted loop playsinline preload="none" poster="assets/film-poster.webp" data-hd="assets/film.mp4" data-sd="assets/film-sd.mp4" aria-label="Loose diamonds catching light on black (stock footage)"></video>
+  <svg class="mask" id="fmask" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><mask id="fm"><rect id="fmr" width="100%" height="100%" fill="#fff"/><text id="fmt" text-anchor="middle" dominant-baseline="central" fill="#000" font-family="Noto Serif Display, Didot, serif" font-weight="400" letter-spacing="-4">NOOR</text></mask></defs><rect id="fbg" width="100%" height="100%" fill="#0a0d16" mask="url(#fm)"/></svg>
+  <div class="scr" id="fscr"></div>
+  <div class="wrap msg" id="fmsg">
+   <p class="eyebrow">Noor, in Urdu and Persian, means light</p>
+   <h2 id="fh">Everything we make is built to <em>return it.</em></h2>
+   <p>Cut, proportion and the height of a claw decide how a stone gives light back to the eye. We judge every one of them by hand, under the loupe, before it reaches you.</p>
+  </div>
+  <p class="cap fcap" id="fcap">Stock footage (Pexels)</p>
+  <p class="hint" id="fhint" aria-hidden="true">Scroll</p>
+ </div>
+</section>
+
+<section class="design" id="design" aria-labelledby="dh">
+ <div class="wrap">
+  <div class="head">
+   <div><p class="eyebrow rv">Bespoke · Design your ring</p><h2 class="h2 rv" id="dh">Choose the stone. <em>We</em> set the light.</h2></div>
+   <div><p class="lede rv">Shape, carat, colour, clarity, origin, metal and setting. Move your pointer or tilt your phone over the ring to see it play. The price updates as you go.</p></div>
+  </div>
+  <div class="bld">
+   <div class="stagecol" id="stagecol">
+    <div class="stage" id="stage">
+     <svg id="ring" viewBox="0 0 600 600" role="img" aria-labelledby="ringT ringD"><title id="ringT">Live render of your ring</title><desc id="ringD">Your design</desc></svg>
+     <div class="lab" aria-hidden="true"><span id="labL"><b>Oval</b> · 1.50 ct</span><span id="labR">Lab-grown</span></div>
+     <p class="hintd" aria-hidden="true">Move over the stone to turn the light</p>
+    </div>
+    <div class="band" aria-label="Engraving preview, inside the band">
+     <small>Inside the band</small>
+     <svg id="engr" viewBox="0 0 520 46" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+    </div>
+    <div class="pricebox" aria-live="polite">
+     <span class="k">Illustrative price</span><span class="mini" id="miniSpec"></span>
+     <span class="v num" id="price">₹0</span>
+     <p class="bd"><span id="priceBd"></span><span class="fine">Illustrative, final price on the certified stone you choose. Every stone comes with an independent grading certificate (sample) and a BIS hallmark on the gold (sample).</span></p>
+     <div class="acts">
+      <button class="btn" type="button" data-act="reserve">Reserve a private viewing</button>
+      <button class="btn ghost" type="button" data-act="save">Save design</button>
+      <button class="btn ghost" type="button" data-act="share">Share</button>
+     </div>
+    </div>
+   </div>
+   <form class="ctrls" id="bform" onsubmit="return false" aria-label="Ring options">
+    <fieldset class="grp"><legend><span><i>01</i>Shape</span><output id="oShape">Oval</output></legend>
+     <div class="seg shapes" id="shapes"></div>
+     <p class="ex" id="exShape"></p>
+    </fieldset>
+    <fieldset class="grp"><legend><span><i>02</i>Carat</span><output id="oCarat" class="num">1.50 ct</output></legend>
+     <div class="range"><label class="sr" for="carat">Carat weight</label><input type="range" id="carat" min="0.5" max="5" step="0.05" value="1.5" aria-describedby="exCarat"></div>
+     <div class="ticks num" aria-hidden="true"><span>0.5</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5 ct</span></div>
+     <p class="ex" id="exCarat"></p>
+    </fieldset>
+    <fieldset class="grp"><legend><span><i>03</i>Colour</span><output id="oColour">G</output></legend>
+     <div class="seg" id="colours"></div>
+     <p class="ex" id="exColour"></p>
+    </fieldset>
+    <fieldset class="grp"><legend><span><i>04</i>Clarity</span><output id="oClarity">VS1</output></legend>
+     <div class="seg" id="clarities"></div>
+     <p class="ex" id="exClarity"></p>
+    </fieldset>
+    <fieldset class="grp" id="cutGrp"><legend><span><i>05</i>Cut grade</span><output id="oCut">Excellent</output></legend>
+     <div class="seg" id="cuts"></div>
+     <p class="ex" id="exCut"></p>
+    </fieldset>
+    <fieldset class="grp"><legend><span><i>06</i>Origin</span><output id="oOrigin">Lab-grown</output></legend>
+     <div class="seg origin">
+      <label><input type="radio" name="origin" value="natural" id="orNat"><span><b>Natural</b><small>Formed in the earth over billions of years. Holds value better, costs more.</small></span></label>
+      <label><input type="radio" name="origin" value="lab" id="orLab" checked><span><b>Lab-grown</b><small>Grown in weeks, the same crystal. A larger stone for the budget.</small></span></label>
+     </div>
+     <p class="ex">They look identical. Only a gem lab can tell them apart, and your certificate always states which one you have.</p>
+    </fieldset>
+    <fieldset class="grp"><legend><span><i>07</i>Metal</span><output id="oMetal">Platinum</output></legend>
+     <div class="seg metals" id="metals"></div>
+    </fieldset>
+    <fieldset class="grp"><legend><span><i>08</i>Setting</span><output id="oSetting">Hidden halo</output></legend>
+     <div class="seg" id="settings"></div>
+     <p class="ex" id="exSetting"></p>
+    </fieldset>
+    <div class="grp"><div class="lg"><span><i>09</i>Ring size</span><output id="oSize" for="size">US 6</output></div>
+     <div class="row2">
+      <div class="field"><label for="size">Indian size</label><select class="inp" id="size"></select></div>
+      <div class="field"><span class="flab">Equivalent</span><p class="ex" id="sizeEq" style="margin:0;min-height:0;padding-top:12px"></p></div>
+     </div>
+     <p class="ex">Not sure? We size you at the viewing, and the first resize is on us.</p>
+    </div>
+    <div class="grp"><div class="lg"><span><i>10</i>Engraving</span><span class="cap">Optional · up to 20 characters</span></div>
+     <div class="field"><label for="engrave" class="sr">Engraving text</label><input class="inp" id="engrave" maxlength="20" autocomplete="off" placeholder="e.g. Always, 14.02.2027"></div>
+     <p class="ex">Hand-engraved inside the band in a fine italic. The preview shows it live.</p>
+    </div>
+    <div class="band m" style="display:none" aria-hidden="true"><small>Inside</small><svg id="engrM" viewBox="0 0 520 46" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="fours" aria-label="Your 4Cs at a glance">
+     <div><b>Carat</b><span id="f4c" class="num"></span><small id="f4cs"></small></div>
+     <div><b>Colour</b><span id="f4o"></span><small id="f4os"></small></div>
+     <div><b>Clarity</b><span id="f4l"></span><small id="f4ls"></small></div>
+     <div><b>Cut</b><span id="f4u"></span><small id="f4us"></small></div>
+    </div>
+    <p class="notes-m"><span id="priceBdM"></span><span class="fine">Illustrative, final price on the certified stone you choose. Every stone comes with an independent grading certificate (sample) and a BIS hallmark on the gold (sample).</span></p>
+    <div class="acts-m">
+     <button class="btn" type="button" data-act="reserve">Reserve a private viewing</button>
+     <div class="row"><button class="btn ghost" type="button" data-act="save">Save design</button><button class="btn ghost" type="button" data-act="share">Share</button></div>
+    </div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="turn" id="atelier" aria-labelledby="th">
+ <h2 class="sr" id="th">The atelier: selection, setting and certification</h2>
+ <div class="st">
+  <canvas id="turnC" width="760" height="760" role="img" aria-label="A loose round diamond turning in the light (stock footage frames)"></canvas>
+  <div class="beats">
+   <div class="beat on"><span class="n">i. Selection</span><h3>Three stones, <em>never</em> one.</h3><p>For every commission we call in several candidates that match your grades on paper, then compare them side by side in daylight. You choose from the three that look best, not the cheapest that qualify.</p></div>
+   <div class="beat"><span class="n">ii. Setting</span><h3>Claws raised <em>by hand.</em></h3><p>Our setters shape each claw under magnification so it holds the girdle firmly while covering as little of the stone as possible. A solitaire takes most of a day; a pavé band, several.</p></div>
+   <div class="beat"><span class="n">iii. Certification</span><h3>Graded by <em>someone else.</em></h3><p>Every centre stone comes with a report from an independent laboratory, stating its weight, grades and whether it is natural or lab-grown. Gold is hallmarked by BIS. <span class="tag">sample</span></p></div>
+  </div>
+  <div class="tl" aria-hidden="true"><span class="num" id="tn">01</span><i id="tp"></i><span>03</span></div>
+  <p class="cap tcap">Stock footage (Pexels)</p>
+ </div>
+</section>
+
+<section class="craft" aria-label="Inside the atelier">
+ <div class="wrap g">
+  <div class="vid rv"><video id="atV" muted loop playsinline preload="none" poster="assets/atelier-poster.webp" data-hd="assets/atelier.mp4" aria-label="A jeweller's hands polishing a ring at the bench (stock footage)"></video><span class="cap vcap">Stock footage (Pexels)</span></div>
+  <div class="t1 rv"><p class="eyebrow">The bench</p><h3 class="h2" style="font-size:clamp(2rem,3.6vw,3.2rem)">Made in Mumbai, <em>within</em> earshot of the salon.</h3><p class="lede" style="margin-top:20px">Our workshop sits one floor above the salon. You can meet the setter who will make your ring, and see your stone under the microscope before it is set.</p></div>
+  <figure class="p2 rv"><div class="im"><img src="assets/bench.webp" width="1400" height="933" loading="lazy" decoding="async" alt="A craftsperson working at a jewellery bench through a stereo microscope"></div><figcaption><h3>Under magnification</h3><p>Setting, polishing and the final inspection happen at ten to forty times magnification.</p><span class="cap">Stock photo (Pexels)</span></figcaption></figure>
+  <figure class="p3 rv"><div class="im"><img src="assets/loupe.webp" width="1400" height="933" loading="lazy" decoding="async" alt="A hand holding a jeweller's loupe over a pile of small diamonds"></div><figcaption><h3>The loupe test</h3><p>You will see your stone at ten times, the standard clarity is graded at, and we will show you its inclusions, so you know it by sight.</p><span class="cap">Stock photo (Pexels)</span></figcaption></figure>
+ </div>
+</section>
+
+<section class="versus" id="natural-lab" aria-labelledby="vh">
+ <div class="wrap">
+  <div class="head">
+   <div><p class="eyebrow rv">Natural and lab-grown, honestly</p><h2 class="h2 rv" id="vh">The same crystal. <em>A different</em> story.</h2></div>
+   <div><p class="lede rv">We sell both, side by side, and we will never steer you. Here is what is the same, what differs, and what to weigh.</p></div>
+  </div>
+  <table class="vt rv">
+   <thead><tr><th scope="col"><span class="sr">Topic</span></th><th scope="col"><small>Natural</small>Formed in the earth</th><th scope="col"><small>Lab-grown</small>Grown above it</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">What it is</th><td class="same" colspan="2" data-h="Both"><span class="both">Both are real diamond: pure carbon in the same crystal structure, with the same hardness, brilliance and fire. Neither is a simulant.</span></td></tr>
+    <tr><th scope="row">Origin</th><td data-h="Natural">Formed deep underground over one to three billion years, then mined.</td><td data-h="Lab-grown">Grown in a few weeks by one of two methods, high pressure and high temperature (HPHT) or chemical vapour deposition (CVD).</td></tr>
+    <tr><th scope="row">Telling them apart</th><td data-h="Natural">Not by eye. A gem lab uses spectroscopy and growth patterns to confirm natural origin.</td><td data-h="Lab-grown">Not by eye. The report states lab-grown, and the girdle is usually laser-inscribed to say so.</td></tr>
+    <tr><th scope="row">Price</th><td data-h="Natural">Higher, set by rarity. Size raises the price per carat steeply.</td><td data-h="Lab-grown">Much lower for the same grades, often a fraction of natural, and the gap has widened in recent years.</td></tr>
+    <tr><th scope="row">Resale and value</th><td data-h="Natural">There is an established resale and exchange market, though resale is usually below what you paid.</td><td data-h="Lab-grown">The resale market is limited and prices have been falling. Buy one because you love it, not as a store of value.</td></tr>
+    <tr><th scope="row">Our promise</th><td class="same" colspan="2" data-h="Both"><span class="both">Origin is written on your certificate and your invoice, and our staff are not paid more for selling either one.</span> <span class="tag">sample</span></td></tr>
+   </tbody>
+  </table>
+  <div class="cmp rv">
+   <div><p class="eyebrow" style="margin-bottom:12px">Same grades, two origins</p><p style="font:300 1.5rem/1.3 var(--serif);margin:0">1.00 ct round brilliant, G colour, VS1 clarity, excellent cut, loose stone.</p><p class="cap" style="margin-top:12px">Illustrative ranges from our sample price model, not a quote.</p></div>
+   <div>
+    <div class="bar nat"><div class="lb"><b>Natural</b><span class="num" id="cmpN"></span></div><div class="tr"><i id="cmpNb"></i></div></div>
+    <div class="bar lab"><div class="lb"><b>Lab-grown</b><span class="num" id="cmpL"></span></div><div class="tr"><i id="cmpLb"></i></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="serv" id="services" aria-labelledby="sh">
+ <div class="wrap">
+  <div class="head"><div><p class="eyebrow rv">Care, for as long as you wear it</p><h2 class="h2 rv" id="sh">After the box is <em>opened.</em></h2></div><div><p class="lede rv">A diamond lasts. A setting needs a little attention. These come with every Noorvaan piece. <span class="tag">sample terms</span></p></div></div>
+  <ul class="svl">
+   <li class="rv"><span class="n">i.</span><h3>Lifetime cleaning and inspection</h3><p>Bring it in any time. We clean it ultrasonically, check every claw under the loupe and re-tighten what needs it while you wait, free for life.<small>Sample terms. About 30 minutes in the salon.</small></p></li>
+   <li class="rv"><span class="n">ii.</span><h3>Resizing</h3><p>Your first resize within a year is free. After that, most rings can be resized from <span class="num" data-inr="2500">₹2,500</span>. Full eternity bands are remade to size instead.<small>Sample terms. Usually five working days.</small></p></li>
+   <li class="rv"><span class="n">iii.</span><h3>Insured shipping across India</h3><p>Fully insured, tamper-evident delivery in a plain box, with an OTP at handover. Or collect from the salon in Kala Ghoda.<small>Sample terms. Two to four working days after completion.</small></p></li>
+   <li class="rv"><span class="n">iv.</span><h3>Upgrade programme</h3><p>Trade a natural centre stone bought from us for its full original price, towards a natural stone worth at least one and a half times as much.<small>Sample terms. Applies to natural stones with their original certificate.</small></p></li>
+  </ul>
+  <div class="certs rv">
+   <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>Independent grading certificate with every centre stone <span class="tag">sample</span></span>
+   <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>BIS hallmark on all gold; platinum stamped Pt950 <span class="tag">sample</span></span>
+   <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>15-day return on ready pieces <span class="tag">sample</span></span>
+  </div>
+ </div>
+</section>
+
+<section class="words" aria-labelledby="wh">
+ <div class="wrap g">
+  <div class="ph rv"><img src="assets/henna.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Hands decorated with bridal mehndi holding up a solitaire diamond ring"><span class="cap">Stock photo (Pexels)</span></div>
+  <div class="q">
+   <p class="eyebrow rv">Client words <span class="tag">sample reviews</span></p>
+   <h2 class="sr" id="wh">Client words</h2>
+   <div class="rating rv"><span class="big num">4.9</span><div><span class="st" aria-hidden="true">★★★★★</span><small>from 180 client reviews <span class="tag">sample</span></small></div></div>
+   <div class="qs" id="qs" aria-live="polite">
+    <blockquote class="on"><p>“We came in with a budget and a photo from my mother’s wedding. They showed us three stones, explained each one, and never once pushed the bigger one.”</p><footer><span>Ananya &amp; Kabir · Bandra</span><span class="tag">sample</span></footer></blockquote>
+    <blockquote><p>“I chose lab-grown and was told plainly what that means for resale. That honesty is why I went back for my sister’s earrings.”</p><footer><span>Rohan M. · Powai</span><span class="tag">sample</span></footer></blockquote>
+    <blockquote><p>“The video consultation from Pune was calm and unhurried. The ring arrived insured, and the engraving was finer than I imagined.”</p><footer><span>Meera S. · Pune</span><span class="tag">sample</span></footer></blockquote>
+   </div>
+   <div class="qnav"><button type="button" id="qp" aria-label="Previous review"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor"/></svg></button><button type="button" id="qn" aria-label="Next review"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor"/></svg></button><span class="ct num" id="qc">01 / 03</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="vh2">
+ <div class="wrap g">
+  <div class="l">
+   <p class="eyebrow rv">Private appointment</p>
+   <h2 class="h2 rv" id="vh2">An hour, <em>just</em> for you.</h2>
+   <p class="lede rv" style="margin-top:22px">In our Kala Ghoda salon, or by video wherever you are. We will have stones ready that fit your brief.</p>
+   <div class="info rv">
+    <div><b>Salon</b><span>Rampart Row, Kala Ghoda, Fort, Mumbai 400001 (fictional address)</span></div>
+    <div><b>Hours</b><span>Tuesday to Sunday, 11:00 to 19:30. By appointment.</span></div>
+    <div><b>Telephone</b><span>+91 00000 00000 (demo number)</span></div>
+    <div><b>Instagram</b><span>@noorvaan.atelier <button class="link" type="button" data-copy="@noorvaan.atelier" style="margin-left:8px;font-size:11px">Copy</button></span></div>
+   </div>
+   <div class="risk rv"><b>No obligation.</b> Viewings are free and there is nothing to pay on the day. Reschedule or cancel up to 24 hours before. Bespoke orders take a 20% deposit, refundable until the stone is set. <span class="tag">sample terms</span></div>
+  </div>
+  <div class="r">
+   <form class="form rv" id="aform" novalidate aria-labelledby="ft">
+    <h3 class="sr" id="ft">Reserve a private viewing</h3>
+    <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="stl"><span id="stn">Step 1 of 6</span><span id="stt">Occasion</span></div>
+    <div class="stp on" data-s="1">
+     <h3>What is the occasion?</h3>
+     <div class="seg chs" role="radiogroup" aria-label="Occasion">
+      <label><input type="radio" name="occ" value="Engagement" checked><span>Engagement</span></label>
+      <label><input type="radio" name="occ" value="Wedding or bridal set"><span>Wedding or bridal</span></label>
+      <label><input type="radio" name="occ" value="Anniversary"><span>Anniversary</span></label>
+      <label><input type="radio" name="occ" value="A gift"><span>A gift</span></label>
+      <label><input type="radio" name="occ" value="For myself"><span>For myself</span></label>
+      <label><input type="radio" name="occ" value="Redesign an heirloom"><span>Redesign an heirloom</span></label>
+     </div>
+     <p class="ex" id="carry" style="display:none"></p>
+    </div>
+    <div class="stp" data-s="2">
+     <h3>A comfortable budget</h3>
+     <div class="seg chs" role="radiogroup" aria-label="Budget band">
+      <label><input type="radio" name="bud" value="Under ₹1,50,000" data-b="0"><span data-bl="0">Under ₹1.5 lakh</span></label>
+      <label><input type="radio" name="bud" value="₹1,50,000 to ₹4,00,000" data-b="1" checked><span data-bl="1">₹1.5 to 4 lakh</span></label>
+      <label><input type="radio" name="bud" value="₹4,00,000 to ₹8,00,000" data-b="2"><span data-bl="2">₹4 to 8 lakh</span></label>
+      <label><input type="radio" name="bud" value="₹8,00,000 to ₹15,00,000" data-b="3"><span data-bl="3">₹8 to 15 lakh</span></label>
+      <label><input type="radio" name="bud" value="Above ₹15,00,000" data-b="4"><span data-bl="4">Above ₹15 lakh</span></label>
+      <label><input type="radio" name="bud" value="Not sure yet" data-b="5"><span>Not sure yet</span></label>
+     </div>
+     <p class="ex">This only helps us prepare the right stones. Nothing is fixed.</p>
+    </div>
+    <div class="stp" data-s="3">
+     <h3>Where shall we meet?</h3>
+     <div class="seg chs two" role="radiogroup" aria-label="Appointment type">
+      <label><input type="radio" name="where" value="Salon, Kala Ghoda" checked><span><b>In the salon</b><small>Kala Ghoda, Mumbai. About an hour, with tea.</small></span></label>
+      <label><input type="radio" name="where" value="Video consultation"><span><b>By video</b><small>45 minutes. Stones shown under a daylight lamp and the loupe camera.</small></span></label>
+     </div>
+    </div>
+    <div class="stp" data-s="4">
+     <h3>Choose a date and time</h3>
+     <div class="cal">
+      <div class="mh"><span id="calM"></span><span class="tag">sample availability</span></div>
+      <div class="days" id="days" role="group" aria-label="Available dates"></div>
+      <div class="times" id="times" role="group" aria-label="Available times"></div>
+      <p class="err" id="eDate" aria-live="polite"></p>
+     </div>
+    </div>
+    <div class="stp" data-s="5">
+     <h3>How do we reach you?</h3>
+     <div class="fgrid">
+      <div class="field"><label for="fn">Your name</label><input class="inp" id="fn" autocomplete="name" required><p class="err" id="efn" aria-live="polite"></p></div>
+      <div class="field"><label for="fp">Mobile number</label><input class="inp" id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98xxx xxxxx" required><p class="err" id="efp" aria-live="polite"></p></div>
+      <div class="field full"><label for="fe">Email (optional)</label><input class="inp" id="fe" type="email" autocomplete="email"><p class="err" id="efe" aria-live="polite"></p></div>
+      <div class="field full"><label for="fnote">Anything we should prepare?</label><textarea class="inp" id="fnote" rows="4"></textarea></div>
+     </div>
+    </div>
+    <div class="stp" data-s="6">
+     <h3>Please check your request</h3>
+     <dl class="rev" id="rev"></dl>
+    </div>
+    <div class="stp" data-s="7">
+     <div class="done" role="status">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M15 27l7 7 15-16" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      <h3>Your viewing is noted.</h3>
+      <p class="lede" id="doneT"></p>
+      <p class="demo">This is a demo. Nothing was sent.</p>
+      <p style="margin-top:22px"><button class="link" type="button" id="again">Start again</button></p>
+     </div>
+    </div>
+    <div class="fnav" id="fnav">
+     <button class="link" type="button" id="back" style="visibility:hidden">Back</button>
+     <button class="btn" type="button" id="next">Continue <span class="ar"></span></button>
+    </div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="qh">
+ <div class="wrap g">
+  <div><p class="eyebrow rv">Questions</p><h2 class="h2 rv" id="qh">Asked <em>often.</em></h2><p class="lede rv" style="margin-top:22px">Anything else, ask us at your viewing or by video.</p></div>
+  <div id="faqs">
+   <div class="qa"><button type="button" aria-expanded="false" id="q1" aria-controls="a1">Which certificate comes with my diamond?<i></i></button><div class="ans" id="a1" role="region" aria-labelledby="q1"><div>Every centre stone comes with a report from an independent gem laboratory, which states its carat weight, colour, clarity, cut (for rounds), measurements and origin, natural or lab-grown. The report number is usually laser-inscribed on the girdle, and we show it to you under the loupe. In this demo, the certification details are samples.</div></div></div>
+   <div class="qa"><button type="button" aria-expanded="false" id="q2" aria-controls="a2">Can I return a piece?<i></i></button><div class="ans" id="a2" role="region" aria-labelledby="q2"><div>Ready pieces can be returned within 15 days in unworn condition with their certificate (sample terms). Bespoke and engraved pieces are made for you and cannot be returned, but the deposit is refundable until the stone is set.</div></div></div>
+   <div class="qa"><button type="button" aria-expanded="false" id="q3" aria-controls="a3">How does resizing work?<i></i></button><div class="ans" id="a3" role="region" aria-labelledby="q3"><div>Most rings can go up or down about two sizes. The first resize within a year is free (sample terms). Full eternity bands cannot be resized without disturbing the stones, so we remake them to size. We use Indian sizes and give the US equivalent.</div></div></div>
+   <div class="qa"><button type="button" aria-expanded="false" id="q4" aria-controls="a4">Natural or lab-grown: which should I choose?<i></i></button><div class="ans" id="a4" role="region" aria-labelledby="q4"><div>Both are real diamond and look the same. Choose natural if rarity and an established resale market matter to you. Choose lab-grown if you would rather have a larger or finer stone for your budget and are comfortable that resale value is limited. We are happy with either, and we will show you both side by side.</div></div></div>
+   <div class="qa"><button type="button" aria-expanded="false" id="q5" aria-controls="a5">How long does a bespoke ring take?<i></i></button><div class="ans" id="a5" role="region" aria-labelledby="q5"><div>Usually four to six weeks from the moment you choose your stone: about a week for the design and wax, two to three for casting and finishing, and several days for setting and inspection.</div></div></div>
+   <div class="qa"><button type="button" aria-expanded="false" id="q6" aria-controls="a6">Can you reset a stone I already own?<i></i></button><div class="ans" id="a6" role="region" aria-labelledby="q6"><div>Yes. Bring the stone to a viewing. We will look at it under the loupe, check for damage, and design a new setting around it. We recommend a fresh grading report if it has none.</div></div></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="site" aria-label="Footer">
+ <div class="wrap">
+  <p class="fwm" aria-hidden="true">Noorvaan</p>
+  <div class="fcols">
+   <div><b>Salon</b><p>Rampart Row, Kala Ghoda</p><p>Fort, Mumbai 400001</p><p>(fictional address)</p></div>
+   <div><b>Hours</b><p>Tuesday to Sunday</p><p>11:00 to 19:30</p><p>By appointment</p></div>
+   <div><b>Contact</b><p>+91 00000 00000 (demo number)</p><p>@noorvaan.atelier</p><p><button class="link" type="button" data-copy="@noorvaan.atelier">Copy handle</button></p></div>
+   <div><b>Explore</b><p><a href="#collections">Collections</a></p><p><a href="#design">Design your ring</a></p><p><a href="#natural-lab">Natural and lab-grown</a></p><p><a href="#visit">Private viewing</a></p></div>
+  </div>
+  <div class="fnote">
+   <p>Demo concept site. Fictional business; prices, reviews, ratings, terms, certificates and availability are samples. Indian prices include 3% GST (illustrative). US$ shown at a fixed sample rate of ₹88 = US$1.</p>
+   <p>Photos and video: Pexels (stock, not our work). Music: “Staring at the Night Sky” by Alejandro Magaña (A. M.), Mixkit Stock Music Free License.</p>
+  </div>
+ </div>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn ghost" href="#design">Design your ring</a><a class="btn" href="#visit">Private viewing</a></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true" inert>
+ <div class="dh"><span class="eyebrow" style="margin:0" id="dCat">Engagement</span><button class="x" type="button" id="dClose" aria-label="Close"><svg viewBox="0 0 14 14"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1"/></svg></button></div>
+ <div class="db" id="dBody"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr" id="sndSt" aria-live="polite"></p>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
