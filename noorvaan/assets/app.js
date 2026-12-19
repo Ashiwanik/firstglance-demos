@@ -1,5 +1,6 @@
 (function(){
 'use strict';
+const WAI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -398,8 +399,8 @@ const P=[
 const grid=$('#grid');
 grid.innerHTML=P.map((p,i)=>`<button class="card rv" type="button" data-id="${p.id}" data-cat="${p.cat}" aria-label="${esc(p.n)}, ${esc(p.cl)}. Open details">
  <div class="ph"><img src="assets/p/${p.id}.webp" width="880" height="1100" loading="lazy" decoding="async" alt=""><img src="assets/p/${p.id}-d.webp" width="880" height="1100" loading="lazy" decoding="async" alt=""><span class="qv">Quick view</span></div>
- <div class="meta"><span class="no">${String(i+1).padStart(2,'0')}</span><h3>${esc(p.n)}</h3><span class="fr num" data-from="${p.lab}"></span><p class="ln">${esc(p.line)}</p></div></button>`).join('');
-function cardPrices(){$$('.card .fr').forEach(e=>e.textContent='from '+fmt(+e.dataset.from))}cardPrices();curHooks.push(cardPrices);
+ <div class="meta"><span class="no">${String(i+1).padStart(2,'0')}</span><h3>${esc(p.n)}</h3><span class="fr num" data-from="${p.lab}"></span><p class="ln">${esc(p.line)}</p></div></button>`).join('')+`<a class="card own rv" href="#design" data-cat="engagement"><div class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="62" r="24" fill="none" stroke="#d8c3a0" stroke-width="1.2"/><path d="M36 30h28l-14 20z" fill="none" stroke="#ece8e1" stroke-width="1.2" stroke-linejoin="round"/><path d="M36 30l7-8h14l7 8M43 22l7 8 7-8M50 30v20" fill="none" stroke="#ece8e1" stroke-width=".8" opacity=".7"/></svg><span class="qv">Design it</span></div><div class="meta"><span class="no">12</span><h3>Yours</h3><span class="fr">your budget</span><p class="ln">Not here yet? Choose the stone, metal and setting and see it live.</p></div></a>`;
+function cardPrices(){$$('.card .fr[data-from]').forEach(e=>e.textContent='from '+fmt(+e.dataset.from))}cardPrices();curHooks.push(cardPrices);
 $$('.chip').forEach(c=>c.addEventListener('click',()=>{const f=c.dataset.f;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));$$('.card').forEach(k=>{const on=f==='all'||k.dataset.cat===f;k.classList.toggle('out',!on)});SFX.tick()}));
 const drawer=$('#drawer'),scrim=$('#scrim'),dBody=$('#dBody');let lastFocus=null,dCur=null;
 function openD(id){const p=P.find(x=>x.id===id);if(!p)return;dCur=p;lastFocus=document.activeElement;$('#dCat').textContent=p.cl;
@@ -409,16 +410,17 @@ function openD(id){const p=P.find(x=>x.id===id);if(!p)return;dCur=p;lastFocus=do
  <div class="opt"><div><b>Natural</b><span class="num" data-inr2="${p.nat}"></span></div><div><b>Lab-grown</b><span class="num" data-inr2="${p.lab}"></span></div></div>
  <p class="cap">From prices, sample. Illustrative, final price on the certified stones you choose.</p>
  <dl class="dl"><dt>Metal</dt><dd>${esc(p.metal)}</dd><dt>Diamonds</dt><dd>${esc(p.stones)}</dd><dt>Made</dt><dd>To order in our Mumbai atelier, about four to six weeks</dd><dt>Comes with</dt><dd>Grading certificate for the centre stone, BIS hallmark on gold (sample)</dd></dl>
- <div class="acts"><button class="btn" type="button" id="dRes">Reserve a viewing for ${esc(p.n)}</button>${p.ring?'<button class="btn ghost" type="button" id="dDes">Start from this ring</button>':''}</div>
+ <div class="acts"><button class="btn" type="button" id="dRes">Reserve a viewing for ${esc(p.n)}</button>${p.ring?'<button class="btn ghost" type="button" id="dDes">Start from this ring</button>':''}<button class="btn wa" type="button" id="dWa">${WAI}Ask about ${esc(p.n)}</button></div>
  <p class="cap" style="margin-top:22px">Photographs: stock images (Pexels) standing in for the piece.</p>`;
  dPrices();
  $$('.thumbs button',dBody).forEach(b=>b.addEventListener('click',()=>{const g=+b.dataset.g;$$('.thumbs button',dBody).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#gal img',dBody).forEach((im,i)=>im.classList.toggle('on',i===g));SFX.tick()}));
+ $('#dWa').addEventListener('click',()=>waAsk('Hello Noorvaan, I saw '+p.n+' ('+p.cl.toLowerCase()+') on your website. Could you share more photos and the price in natural and lab-grown?'));
  $('#dRes').addEventListener('click',()=>{closeD();prefill(/Bridal/.test(p.cl)?'Wedding or bridal set':p.cat==='engagement'?'Engagement':'A gift',bandOf(p.lab*1.6),'I would like to see '+p.n+' ('+p.cl.toLowerCase()+'), natural and lab-grown options.')});
  const dd=$('#dDes');if(dd)dd.addEventListener('click',()=>{closeD();Object.assign(S,p.ring);caratEl.value=S.carat;['shape','metal','setting'].forEach(n=>{const i=document.querySelector(`input[name="${n}"][value="${S[n]}"]`);if(i)i.checked=true});update(true);setTimeout(()=>$('#design').scrollIntoView({behavior:reduce?'auto':'smooth'}),reduce?0:500)});
  drawer.removeAttribute('inert');drawer.setAttribute('aria-hidden','false');drawer.classList.add('on');scrim.classList.add('on');drawerOpen=true;document.documentElement.style.overflow='hidden';setTimeout(()=>$('#dClose').focus(),reduce?0:300);SFX.ting()}
 function dPrices(){$$('[data-inr2]',dBody).forEach(e=>e.textContent='from '+fmt(+e.dataset.inr2))}curHooks.push(()=>{if(dCur)dPrices()});
 function closeD(){if(!drawer.classList.contains('on'))return;drawer.classList.remove('on');scrim.classList.remove('on');drawer.setAttribute('aria-hidden','true');drawer.setAttribute('inert','');drawerOpen=false;document.documentElement.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
-grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openD(c.dataset.id)});
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c&&!c.classList.contains('own'))openD(c.dataset.id)});
 $('#dClose').addEventListener('click',closeD);scrim.addEventListener('click',closeD);
 document.addEventListener('keydown',e=>{if(!drawerOpen)return;if(e.key==='Escape'){closeD();return}
  if(e.key==='Tab'){const f=$$('button,a[href],input,select,textarea',drawer).filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
@@ -498,5 +500,25 @@ const mb=$('#mbar'),hiders=new Set();
 if('IntersectionObserver'in window){const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)hiders.add(e.target);else hiders.delete(e.target)}),{rootMargin:'0px 0px -10% 0px'});['#design','#visit','footer.site'].forEach(s=>hio.observe($(s)))}
 function mbar(){const vis=['design','visit'].some(i=>{const q=document.getElementById(i).getBoundingClientRect();return q.top<innerHeight*.9&&q.bottom>innerHeight*.15})||document.querySelector('footer.site').getBoundingClientRect().top<innerHeight*.95;const on=scrollY>innerHeight*.7&&!vis&&!drawerOpen;mb.classList.toggle('on',on);mb.toggleAttribute('inert',!on);mb.setAttribute('aria-hidden',!on)}
 
+
+/* ============================================================ v2: WhatsApp (demo), 10+1 plan */
+function waAsk(msg){toast('Demo: this opens WhatsApp to the salon with your message ready. Nothing was sent.');try{SFX.tick()}catch(e){}}
+const mWa=$('#mWa');if(mWa)mWa.addEventListener('click',()=>waAsk('Hello Noorvaan, I would like to know more.'));
+(function(){const pm=$('#pm');if(!pm)return;const svg=$('#beadSvg');const N=11;
+ for(let k=0;k<N;k++){const a=-Math.PI/2+k*2*Math.PI/N;const c=document.createElementNS(SVGNS,'circle');c.setAttribute('cx',(Math.cos(a)*96).toFixed(2));c.setAttribute('cy',(Math.sin(a)*96).toFixed(2));c.setAttribute('r',k===N-1?13:10.5);c.setAttribute('class','b');svg.appendChild(c)}
+ const ring=document.createElementNS(SVGNS,'circle');ring.setAttribute('r',96);ring.setAttribute('fill','none');ring.setAttribute('stroke','rgba(21,25,36,.12)');ring.setAttribute('stroke-width','.8');svg.insertBefore(ring,svg.firstChild);
+ const beads=$$('.b',svg);let filled=false,anim=0;
+ function fill(n){beads.forEach((b,k)=>{b.classList.toggle('paid',k<Math.min(n,10));b.classList.toggle('gift',k===10&&n>=11)});$('#pMo').textContent=Math.max(1,Math.min(n,11));$('#pMs').textContent=n>=11?'Ten paid by you, one added by us.':n+(n===1?' payment':' payments')+' in.'}
+ function play(){if(reduce){fill(11);return}clearInterval(anim);let n=0;fill(0);anim=setInterval(()=>{n++;fill(n);if(n>=11)clearInterval(anim)},170)}
+ function upd(){const m=+pm.value,y=m*10,g=m,tt=y+g;pm.style.setProperty('--f',((m-2000)/48000*100)+'%');
+  $('#pmO').textContent=fmt(m);$('#pY').textContent=fmt(y);$('#pG').textContent=fmt(g);$('#pT').textContent=fmt(tt);
+  const ok=P.filter(p=>p.lab<=tt).sort((a,b)=>b.lab-a.lab);const best=ok[0];
+  $('#pF').innerHTML=best?'Enough for <b>'+esc(best.n)+'</b>, '+esc(best.cl.toLowerCase())+', in lab-grown (from '+fmt(best.lab)+')'+(ok.length>1?', or '+(ok.length-1)+' other piece'+(ok.length>2?'s':'')+'.':'.'):'A lovely start towards <b>Gul</b> studs, from '+fmt(48000)+'. Most clients top up at the salon.'}
+ pm.addEventListener('input',()=>{upd();try{SFX.tick()}catch(e){}});pm.addEventListener('change',play);
+ curHooks.push(upd);upd();fill(0);
+ if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!filled){filled=true;setTimeout(play,500);o.disconnect()}},{threshold:.35}).observe($('#beads'))}else fill(11);
+ $('#pGo').addEventListener('click',()=>{const m=+pm.value;prefill('For myself',bandOf(m*11),'I would like to start the 10 + 1 plan at '+fmt(m)+' a month.')});
+ $('#pWa').addEventListener('click',()=>waAsk('Hello Noorvaan, I would like to start the 10 + 1 plan at '+fmt(+pm.value)+' a month.'));
+})();
 applyCur();onScroll();
 })();
