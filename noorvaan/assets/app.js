@@ -1,5 +1,6 @@
 (function(){
 'use strict';
+const HOVER=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const WAI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,7 +37,7 @@ if(!reduce&&'IntersectionObserver'in window){
 }
 
 /* ---------- videos: HD/SD swap, play only on screen ---------- */
-function vidSrc(v){if(v.dataset.ld)return;v.dataset.ld=1;const src=(innerWidth<=820||(navigator.connection&&navigator.connection.saveData))&&v.dataset.sd?v.dataset.sd:v.dataset.hd;v.src=src}
+function vidSrc(v){if(v.dataset.ld)return;if(v.id==='heroV'&&innerWidth<=820&&document.readyState!=='complete'){addEventListener('load',()=>setTimeout(()=>{vidSrc(v);if(!reduce){const p=v.play();if(p&&p.catch)p.catch(()=>{})}},600),{once:true});return}v.dataset.ld=1;const src=(innerWidth<=820||(navigator.connection&&navigator.connection.saveData))&&v.dataset.sd?v.dataset.sd:v.dataset.hd;v.src=src}
 const vids=$$('video[data-hd]');
 if('IntersectionObserver'in window){const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){vidSrc(v);if(!reduce){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}else v.pause()}),{rootMargin:'200px 0px'});vids.forEach(v=>vio.observe(v))}
 else vids.forEach(v=>{vidSrc(v)});
@@ -45,7 +46,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)vids.forEac
 
 /* ---------- hero glints over the turning ring ---------- */
 (function(){const cv=$('#glint');if(!cv||reduce)return;const x=cv.getContext('2d');let W=0,H=0,dpr=1,gl=[],on=true,last=0;
- function size(){dpr=Math.min(2,devicePixelRatio||1);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr}
+ function size(){dpr=Math.min(innerWidth<=820?1.5:2,devicePixelRatio||1);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr}
  size();addEventListener('resize',size);
  new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)requestAnimationFrame(f)},{}).observe(cv);
  function spawn(){const m=isMobile();const cx=m?W*.58:W*(.46+.54*.6),cy=m?H*.5:H*.46,rx=m?W*.3:W*.16,ry=m?H*.2:H*.18;const a=Math.random()*6.283,r=Math.sqrt(Math.random());
@@ -398,7 +399,7 @@ const P=[
  {id:'bridalruby',n:'Gulnar',cat:'bridal',cl:'Bridal set',line:'A collar of diamond fans with a single ruby at its heart.',nat:2200000,lab:780000,metal:'18k rose gold',stones:'Round and baguette diamonds, about 11 ct total; ruby centre (sample)'}];
 const grid=$('#grid');
 grid.innerHTML=P.map((p,i)=>`<button class="card rv" type="button" data-id="${p.id}" data-cat="${p.cat}" aria-label="${esc(p.n)}, ${esc(p.cl)}. Open details">
- <div class="ph"><img src="assets/p/${p.id}.webp" width="880" height="1100" loading="lazy" decoding="async" alt=""><img src="assets/p/${p.id}-d.webp" width="880" height="1100" loading="lazy" decoding="async" alt=""><span class="qv">Quick view</span></div>
+ <div class="ph"><img src="assets/p/${p.id}-s.webp" srcset="assets/p/${p.id}-s.webp 480w, assets/p/${p.id}.webp 880w" sizes="(max-width:560px) 30vw, (max-width:1020px) 45vw, 30vw" width="880" height="1100" loading="lazy" decoding="async" alt="">${HOVER?`<img data-src="assets/p/${p.id}-d.webp" width="880" height="1100" decoding="async" alt="">`:''}<span class="qv">Quick view</span></div>
  <div class="meta"><span class="no">${String(i+1).padStart(2,'0')}</span><h3>${esc(p.n)}</h3><span class="fr num" data-from="${p.lab}"></span><p class="ln">${esc(p.line)}</p></div></button>`).join('')+`<a class="card own rv" href="#design" data-cat="engagement"><div class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="62" r="24" fill="none" stroke="#d8c3a0" stroke-width="1.2"/><path d="M36 30h28l-14 20z" fill="none" stroke="#ece8e1" stroke-width="1.2" stroke-linejoin="round"/><path d="M36 30l7-8h14l7 8M43 22l7 8 7-8M50 30v20" fill="none" stroke="#ece8e1" stroke-width=".8" opacity=".7"/></svg><span class="qv">Design it</span></div><div class="meta"><span class="no">12</span><h3>Yours</h3><span class="fr">your budget</span><p class="ln">Not here yet? Choose the stone, metal and setting and see it live.</p></div></a>`;
 function cardPrices(){$$('.card .fr[data-from]').forEach(e=>e.textContent='from '+fmt(+e.dataset.from))}cardPrices();curHooks.push(cardPrices);
 $$('.chip').forEach(c=>c.addEventListener('click',()=>{const f=c.dataset.f;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));$$('.card').forEach(k=>{const on=f==='all'||k.dataset.cat===f;k.classList.toggle('out',!on)});SFX.tick()}));
@@ -420,6 +421,7 @@ function openD(id){const p=P.find(x=>x.id===id);if(!p)return;dCur=p;lastFocus=do
  drawer.removeAttribute('inert');drawer.setAttribute('aria-hidden','false');drawer.classList.add('on');scrim.classList.add('on');drawerOpen=true;document.documentElement.style.overflow='hidden';setTimeout(()=>$('#dClose').focus(),reduce?0:300);SFX.ting()}
 function dPrices(){$$('[data-inr2]',dBody).forEach(e=>e.textContent='from '+fmt(+e.dataset.inr2))}curHooks.push(()=>{if(dCur)dPrices()});
 function closeD(){if(!drawer.classList.contains('on'))return;drawer.classList.remove('on');scrim.classList.remove('on');drawer.setAttribute('aria-hidden','true');drawer.setAttribute('inert','');drawerOpen=false;document.documentElement.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+grid.addEventListener('pointerover',e=>{const c=e.target.closest('.card');if(!c)return;const d=c.querySelector('img[data-src]');if(d){d.src=d.dataset.src;d.removeAttribute('data-src')}});
 grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c&&!c.classList.contains('own'))openD(c.dataset.id)});
 $('#dClose').addEventListener('click',closeD);scrim.addEventListener('click',closeD);
 document.addEventListener('keydown',e=>{if(!drawerOpen)return;if(e.key==='Escape'){closeD();return}
@@ -428,7 +430,7 @@ document.addEventListener('keydown',e=>{if(!drawerOpen)return;if(e.key==='Escape
 /* ============================================================ turning diamond (scroll-scrubbed frames) */
 const tsec=$('#atelier'),tc=$('#turnC'),tx=tc.getContext('2d'),NF=48,frames=[];let tLoaded=false,tShown=-1,beatOn=0;
 function tLoad(){if(tLoaded)return;tLoaded=true;for(let i=0;i<NF;i++){const im=new Image();im.decoding='async';im.src='assets/turn/t'+String(i).padStart(2,'0')+'.webp';im.onload=()=>{if(i===tShown||tShown<0){tShown=-1;turn()}};frames.push(im)}}
-new IntersectionObserver(es=>{if(es[0].isIntersecting)tLoad()},{rootMargin:'120% 0px'}).observe(tsec);
+new IntersectionObserver(es=>{if(es[0].isIntersecting)tLoad()},{rootMargin:'60% 0px'}).observe(tsec);
 function turn(){if(!tLoaded)return;const r=tsec.getBoundingClientRect(),tot=r.height-innerHeight,p=reduce?.5:clamp(-r.top/tot);
  let i=Math.round(p*(NF-1));let im=frames[i];if(!im||!im.complete||!im.naturalWidth){for(let d=1;d<NF;d++){const a=frames[i-d],b=frames[i+d];if(a&&a.complete&&a.naturalWidth){im=a;break}if(b&&b.complete&&b.naturalWidth){im=b;break}}}
  if(im&&im.complete&&im.naturalWidth&&tShown!==i){tx.drawImage(im,0,0,760,760);tShown=i}
