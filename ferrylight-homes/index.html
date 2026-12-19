@@ -680,6 +680,52 @@ footer .k{font:700 10.5px/1.2 var(--b);letter-spacing:.14em;text-transform:upper
 .toast.on{opacity:1;transform:translate(-50%,0)}
 img.lz{background:var(--fog2)}
 
+
+/* v2: neighborhood matcher */
+.match{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start;margin-top:48px}
+.mq{display:flex;flex-direction:column;gap:30px;position:sticky;top:calc(var(--navh) + 24px)}
+.mq .q{display:flex;flex-direction:column;gap:12px}
+.mq .qh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:700 13px/1.3 var(--b);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.mq .qh output{font:700 22px/1 var(--b);letter-spacing:0;text-transform:none;color:var(--ink)}
+.mq .pri{display:flex;flex-wrap:wrap;gap:8px}
+.mq .pri .chip{min-height:42px;padding:0 15px;font-size:14px}
+.mq .seg{align-self:flex-start}
+#mList{display:flex;flex-direction:column;gap:14px}
+.mq .note{font-size:13px;color:var(--mut)}
+.mres{display:flex;flex-direction:column;gap:14px}
+.mcard{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 24px 20px 20px;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .3s}
+.mcard:first-child{border-color:rgba(var(--cedar-rgb),.45);box-shadow:0 24px 50px -34px rgba(var(--ink-rgb),.55)}
+.mcard .mm{width:112px;height:120px;border-radius:12px;overflow:hidden;background:var(--water)}
+.mcard .mm .w{fill:var(--water)}.mcard .mm .l{fill:var(--land)}.mcard .mm .o{fill:var(--cedar)}.mcard .mm .o2{fill:none;stroke:var(--cedar);stroke-width:1.5;opacity:.5}
+.mcard .rk{font:700 11px/1 var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--cedar)}
+.mcard h3{font-size:clamp(30px,3vw,40px);margin:6px 0 8px}
+.mcard .why{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--ink2)}
+.mcard .why span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sound);margin-right:7px;vertical-align:2px}
+.mcard .why span.no::before{background:var(--line2)}
+.mcard .fit{font-size:13.5px;color:var(--mut);margin-top:8px}
+.mcard .side{display:flex;flex-direction:column;align-items:flex-end;gap:12px;text-align:right}
+.ring{--p:70;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sound) calc(var(--p)*1%),var(--line) 0);position:relative}
+.ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--card)}
+.ring b{position:relative;font:700 19px/1 var(--b)}
+.ring small{display:block;font:600 9.5px/1 var(--b);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:3px}
+.mcard .acts{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.mcard .go{font:700 14px/1 var(--b);display:inline-flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid currentColor;white-space:nowrap}
+.mcard .go:hover{color:var(--cedar)}
+.mcard .add{font:600 13px/1 var(--b);color:var(--mut);white-space:nowrap}
+.mcard .add:hover{color:var(--ink)}
+.mres .disc{font-size:12.5px;color:var(--mut);margin-top:6px}
+.mcard.swap{animation:mswap .6s var(--ease)}
+@keyframes mswap{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mcard.swap{animation:none}}
+@media (max-width:1000px){.mgrid{grid-template-columns:1fr}.mq{position:static}}
+@media (max-width:640px){.mcard{grid-template-columns:76px minmax(0,1fr);gap:14px;padding:16px}.mcard .mm{width:76px;height:96px}.mcard .side{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;text-align:left;border-top:1px solid var(--line);padding-top:12px}.mcard .acts{align-items:flex-end}.ring{width:68px;height:68px}.ring b{font-size:16px}.ring small{font-size:8px;letter-spacing:.06em}}
+/* v2: phone fixes - music hint at the bottom, list/map switch floats above the action bar */
+@media (max-width:899px){
+ .hint{top:auto;bottom:calc(18px + env(safe-area-inset-bottom));right:auto;left:50%;transform:translate(-50%,6px)}
+ body.hint-on .hint{transform:translate(-50%,0)}
+ .vtog.fx{position:fixed;top:auto;bottom:calc(82px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);margin:0;z-index:285}
+}
 </style>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav top" id="nav">
@@ -890,6 +936,28 @@ img.lz{background:var(--fog2)}
   <article class="scard"><img src="assets/sold2.webp" width="640" height="480" alt="A two-story modern house with wood and white panels on a lawn." loading="lazy" decoding="async"><b>$1,742,500</b><p>Laurelhurst · 4 bd · 3,180 sq ft · represented the buyer</p><span class="ol">98% of list · 19 days</span></article>
   <article class="scard"><img src="assets/sold3.webp" width="640" height="480" alt="A white single-story house with black windows behind a leafy tree." loading="lazy" decoding="async"><b>$968,000</b><p>Wedgwood · 3 bd · 1,720 sq ft · represented the buyer</p><span class="ol">100% of list · 11 days</span></article>
   <article class="scard tx"><span class="big">9 days</span><p>Median time on market for our sample listings this year, against a citywide sample median of 14.</p><a class="link" href="#value" style="margin-top:14px;align-self:flex-start">Check your home's range <span class="arw" aria-hidden="true">→</span></a></article>
+ </div>
+</div></section>
+
+<!-- v2: neighborhood matcher -->
+<section class="sec match" id="match" aria-labelledby="matchH"><div class="wrap">
+ <div class="nh"><div><p class="eye">Not sure where to look?</p><h2 id="matchH">Find your <em>neighborhood.</em></h2></div>
+ <p class="lead">Set a budget, pick what matters most, and we will point you to three places worth a Saturday walk. Prices are samples for this demo.</p></div>
+ <div class="mgrid">
+  <div class="mq">
+   <div class="q"><div class="qh"><label for="mBud">Top budget</label><output id="mBudO">$1.2M</output></div><input id="mBud" type="range" min="600000" max="3000000" step="25000" value="1200000"></div>
+   <div class="q"><div class="qh"><span id="mBedL">Bedrooms you need</span></div><div class="seg" id="mBed" role="group" aria-labelledby="mBedL"><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="true">3</button><button type="button" data-v="4" aria-pressed="false">4+</button></div></div>
+   <div class="q"><div class="qh"><span id="mPriL">What matters most</span><span style="text-transform:none;letter-spacing:0;font-weight:600">pick up to two</span></div>
+    <div class="pri" id="mPri" role="group" aria-labelledby="mPriL">
+     <button class="chip" type="button" data-p="walk" aria-pressed="true">Café streets on foot</button>
+     <button class="chip" type="button" data-p="water" aria-pressed="false">Water and views</button>
+     <button class="chip" type="button" data-p="green" aria-pressed="false">Parks and quiet streets</button>
+     <button class="chip" type="button" data-p="night" aria-pressed="false">Restaurants and nightlife</button>
+     <button class="chip" type="button" data-p="down" aria-pressed="false">Quick trip downtown</button>
+    </div></div>
+   <p class="note">We match on places, prices and what is nearby, never on who lives there.</p>
+  </div>
+  <div class="mres" aria-live="polite"><div id="mList"></div><p class="disc">Illustrative only. Typical prices come from the sample $/sq ft figures on this page, for a home with the bedrooms you chose.</p></div>
  </div>
 </div></section>
 
@@ -1456,6 +1524,36 @@ $('#ngrid').innerHTML=GUIDE.map(([n,feel,near])=>{const v=NB[n],x=PX(v.lon),y=PY
  <h3>${n}</h3><p class="feel">${feel}</p><dl><div><dt>Median price</dt><dd>${short(v.med)}</dd></div><div><dt>Sample $/sq ft</dt><dd>${usd(v.ppsf)}</dd></div></dl>
  <ul>${near.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="go" type="button" data-nbgo="${n}">${c?`See ${c} sample ${c===1?'home':'homes'}`:'Ask about homes here'} <span class="arw" aria-hidden="true">→</span></button></article>`}).join('');
 $('#ngrid').addEventListener('click',e=>{const b=e.target.closest('[data-nbgo]');if(!b)return;const n=b.dataset.nbgo;if(!HOMES.some(h=>h.nb===n)){prefill({role:'buy',hoods:n});goContact();return}clearF();F.nb=n;syncFilterUI();apply(true);SFX.pick();$('#homes').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+
+/* v2: neighborhood matcher (traits describe places, 0-3) */
+const TR8={'Queen Anne':{walk:2,water:3,green:2,night:1,down:3},'Magnolia':{walk:1,water:3,green:3,night:0,down:1},'Ballard':{walk:3,water:2,green:1,night:3,down:1},'Fremont':{walk:3,water:1,green:1,night:2,down:2},'Wallingford':{walk:2,water:1,green:2,night:1,down:2},'Phinney Ridge':{walk:2,water:1,green:3,night:1,down:1},'Green Lake':{walk:2,water:2,green:3,night:1,down:1},'Capitol Hill':{walk:3,water:0,green:2,night:3,down:3},'Madrona':{walk:1,water:3,green:3,night:1,down:2},'Beacon Hill':{walk:1,water:1,green:2,night:1,down:2},'Columbia City':{walk:2,water:0,green:1,night:2,down:1},'West Seattle':{walk:1,water:3,green:2,night:1,down:0}};
+const PLAB={walk:'Caf\u00e9 streets',water:'Water and views',green:'Parks and quiet',night:'Restaurants and nightlife',down:'Close to downtown'};
+const BSQ={1:850,2:1150,3:1800,4:2500};
+const M={bud:1200000,bed:3,pri:new Set(['walk'])};
+const mBud=$('#mBud'),mList=$('#mList');let mPrev='';
+function mScore(){return Object.entries(TR8).map(([n,tr])=>{const est=NB[n].ppsf*BSQ[M.bed];const fit=M.bud>=est?1:Math.max(0,1-(est-M.bud)/est*2.2);
+ const ps=[...M.pri];const pr=ps.length?ps.reduce((a,p)=>a+tr[p],0)/(ps.length*3):.6;
+ const s=Math.round(Math.min(98,(fit*.58+pr*.42)*100));return{n,s,est,fit,ps,tr}}).sort((a,b)=>b.s-a.s||a.est-b.est).slice(0,3)}
+function mDraw(){const top=mScore();const key=top.map(x=>x.n).join('|');
+ mList.innerHTML=top.map((r,i)=>{const v=NB[r.n],x=PX(v.lon),y=PY(v.lat),w=150,hg=170,c=HOMES.filter(h=>h.nb===r.n).length;
+  const why=r.ps.map(p=>`<span class="${r.tr[p]>=2?'':'no'}">${PLAB[p]}${r.tr[p]>=2?'':' (less so)'}</span>`).join('');
+  const fitT=r.fit>=1?`A typical ${M.bed===4?'4+':M.bed}-bed here is about ${short(r.est)}, inside your budget.`:`A typical ${M.bed===4?'4+':M.bed}-bed here is about ${short(r.est)}, a stretch on this budget.`;
+  return `<article class="mcard${key!==mPrev?' swap':''}" style="animation-delay:${i*70}ms"><svg class="mm" viewBox="${(x-w/2).toFixed(1)} ${(y-hg/2).toFixed(1)} ${w} ${hg}" aria-hidden="true"><rect class="l" x="${x-w/2}" y="${y-hg/2}" width="${w}" height="${hg}"/><use href="#seaG" class="w"/><circle class="o2" cx="${x}" cy="${y}" r="24"/><circle class="o" cx="${x}" cy="${y}" r="5"/></svg>
+  <div><p class="rk">${['Best match','Second','Third'][i]}</p><h3>${r.n}</h3><p class="why">${why}</p><p class="fit">${fitT}</p></div>
+  <div class="side"><div class="ring" style="--p:${r.s}"><div style="position:relative;text-align:center"><b>${r.s}%</b><small>match</small></div></div><div class="acts"><button class="go" type="button" data-mgo="${r.n}">${c?`See ${c} sample ${c===1?'home':'homes'}`:'Ask about homes here'} <span class="arw" aria-hidden="true">\u2192</span></button><button class="add" type="button" data-madd="${r.n}">Add to my consult</button></div></div></article>`}).join('');
+ mPrev=key}
+function mUI(){$('#mBudO').textContent=short(M.bud);mBud.style.setProperty('--f',((M.bud-600000)/2400000*100)+'%')}
+mBud.addEventListener('input',()=>{M.bud=+mBud.value;mUI();mDraw()});
+$('#mBed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;M.bed=+b.dataset.v;$$('#mBed button').forEach(x=>x.setAttribute('aria-pressed',x===b));SFX.tick&&SFX.tick();mDraw()});
+$('#mPri').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;
+ if(M.pri.has(p))M.pri.delete(p);else{if(M.pri.size>=2){const f=[...M.pri][0];M.pri.delete(f);$(`#mPri [data-p="${f}"]`).setAttribute('aria-pressed','false')}M.pri.add(p)}
+ b.setAttribute('aria-pressed',M.pri.has(p));SFX.tick&&SFX.tick();mDraw()});
+mList.addEventListener('click',e=>{const g=e.target.closest('[data-mgo]'),a=e.target.closest('[data-madd]');
+ if(g){const n=g.dataset.mgo;if(!HOMES.some(h=>h.nb===n)){prefill({role:'buy',hoods:n});goContact();return}clearF();F.nb=n;F.max=M.bud>=3000000?0:M.bud;syncFilterUI();apply(true);SFX.pick&&SFX.pick();$('#homes').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+ if(a){prefill({role:'buy',hoods:a.dataset.madd});goContact()}});
+mUI();mDraw();
+/* v2: list/map switch floats above the phone action bar while the list is on screen */
+(()=>{const vt=$('.vtog'),hs=$('#homes');if(!vt||!hs)return;const chk=()=>{if(innerWidth>=900||hs.dataset.view==='map'){vt.classList.remove('fx');return}const r=hs.getBoundingClientRect();vt.classList.toggle('fx',r.top<innerHeight*.35&&r.bottom>innerHeight*.75)};addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);vt.addEventListener('click',()=>setTimeout(chk,50));chk()})();
 
 /* ---------- consult form ---------- */
 const cform=$('#cform'),FS={step:1,role:'buy',pre:'Not yet',tour:'',val:''};
