@@ -726,6 +726,51 @@ img.lz{background:var(--fog2)}
  body.hint-on .hint{transform:translate(-50%,0)}
  .vtog.fx{position:fixed;top:auto;bottom:calc(82px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);margin:0;z-index:285}
 }
+
+/* v3: cinematic full-bleed hero on wide screens */
+@media (min-width:900px){
+ .hero{position:relative;isolation:isolate;min-height:max(700px,100vh);display:flex;align-items:flex-end;background:var(--night);color:var(--moon);padding-bottom:clamp(48px,6vw,84px)}
+ .hero>.wrap{width:100%;position:static}
+ .hframe{position:absolute;inset:0;z-index:-1;aspect-ratio:auto;max-height:none;min-height:0;border-radius:0;box-shadow:none}
+ .hframe img,.hframe video{object-position:62% 55%}
+ .hframe::after{background:linear-gradient(90deg,rgba(var(--night-rgb),.86) 0%,rgba(var(--night-rgb),.62) 34%,rgba(var(--night-rgb),.12) 62%,rgba(var(--night-rgb),0) 80%),linear-gradient(180deg,rgba(var(--night-rgb),.55) 0%,rgba(var(--night-rgb),0) 22%,rgba(var(--night-rgb),0) 70%,rgba(var(--night-rgb),.55) 100%)}
+ .hframe .hc{left:auto;right:max(56px,4vw);bottom:clamp(48px,6vw,84px);flex-direction:column;align-items:flex-end;text-align:right;gap:10px}
+ .hframe .clock{font-size:clamp(40px,4vw,60px)}
+ .hero h1{color:#fff;text-shadow:0 2px 30px rgba(var(--night-rgb),.35)}
+ .hero h1 em{color:var(--lamp)}
+ .hero .eye{color:var(--lamp-l)}
+ .hero .lead{color:rgba(var(--moon-rgb),.88)}
+ .hero .hsub .link{color:var(--moon)}.hero .hsub .link:hover{color:var(--lamp)}
+ .hero .qs{color:var(--ink);border-color:transparent;box-shadow:0 30px 60px -28px rgba(0,0,0,.7)}
+ .hero .trust{border-color:var(--nline2)}
+ .hero .trust div{color:var(--nmut)}
+ .hero .trust b{color:#fff}
+ .hero .trust .tag{border-color:var(--nline2);color:var(--nmut)}
+ .hgrid>.hsnd{position:absolute;right:max(56px,4vw);bottom:calc(clamp(48px,6vw,84px) + 150px);margin:0;color:var(--nmut)}
+ .nav.top{color:var(--moon)}
+ .nav.top .brand small{color:var(--nmut)}
+ .nav.top .snd,.nav.top .menu-b{border-color:var(--nline2)}
+ .nav.top ul a:hover,.nav.top ul a[aria-current]{background:rgba(var(--moon-rgb),.12)}
+ .hero ::selection{color:var(--ink)}
+}
+
+.hint{background:var(--lamp);color:var(--ink);box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}
+/* v3: phones get the same dusk mood, photo edge to edge */
+@media (max-width:899px){
+ .hero{background:linear-gradient(180deg,var(--night) 0%,var(--night2) 100%);color:var(--moon)}
+ .hero h1{color:#fff}.hero h1 em{color:var(--lamp)}
+ .hero .eye{color:var(--lamp-l)}
+ .hero .lead{color:rgba(var(--moon-rgb),.86)}
+ .hero .hsub .link{color:var(--moon)}
+ .hero .qs{color:var(--ink);border-color:transparent;box-shadow:0 24px 50px -26px rgba(0,0,0,.8)}
+ .hero .trust{border-color:var(--nline2)}.hero .trust div{color:var(--nmut)}.hero .trust b{color:#fff}.hero .trust .tag{border-color:var(--nline2);color:var(--nmut)}
+ .hero .hsnd{color:var(--nmut)}
+ .hframe{margin-left:calc(-1 * max(16px,env(safe-area-inset-left)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right)));border-radius:0;box-shadow:none;aspect-ratio:4/3}
+ .nav.top{color:var(--moon)}
+ .nav.top .snd,.nav.top .menu-b{border-color:var(--nline2)}
+ .hero ::selection{color:var(--ink)}
+}
+@media (min-width:700px) and (max-width:899px){.hframe{margin-left:-32px;margin-right:-32px}}
 </style>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav top" id="nav">
@@ -777,7 +822,7 @@ img.lz{background:var(--fog2)}
  </div>
  <figure class="hframe rv" id="hframe">
   <div class="z">
-   <img src="assets/hero-poster.webp" srcset="assets/hero-poster-m.webp 800w, assets/hero-poster.webp 1600w" sizes="(max-width: 899px) 100vw, 50vw" width="1600" height="900" alt="The Seattle skyline across Elliott Bay at dusk, with a freighter lit at anchor." fetchpriority="high">
+   <img src="assets/hero-poster.webp" srcset="assets/hero-poster-m.webp 800w, assets/hero-poster.webp 1600w" sizes="100vw" width="1600" height="900" alt="The Seattle skyline across Elliott Bay at dusk, with a freighter lit at anchor." fetchpriority="high">
    <video id="heroV" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" poster="assets/hero-poster.webp" data-hd="assets/hero-hd.mp4" data-sd="assets/hero-sd.mp4"></video>
   </div>
   <figcaption class="hc"><p>Stock footage (Pexels): downtown Seattle from Elliott Bay at dusk.</p><span class="clock"><span id="sunT">—</span><small id="sunL">Sunset in Seattle</small></span></figcaption>
