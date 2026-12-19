@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Nightward · Door &amp; Event Security, Chicago</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/svg+xml" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1222'/%3E%3Cpath d='M18 54V28a14 14 0 0 1 28 0v26' fill='none' stroke='%23ff9466' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M28 54V32h8v22z' fill='%23ffc79a'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="description" content="Nightward supplies licensed, unarmed door staff and event security across Chicago: ID checks and capacity counts for bars and clubs, calm guest-friendly teams for weddings, corporate events, concerts and campus nights. Plan your staffing and see an illustrative price in a minute.">
+<meta name="theme-color" content="#0d1222">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nightward · Door and event security in Chicago">
+<meta property="og:description" content="Plan your door team: headcount by role, where each guard stands, and an illustrative price. Unarmed, licensed and insured (sample), de-escalation first.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Chicago skyline at night beside the words: The door sets the tone for the whole night. Nightward, Chicago.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nightward · Door &amp; event security, Chicago">
+<meta name="twitter:description" content="Plan your door team and see an illustrative price. Unarmed, licensed, de-escalation first.">
+<meta name="twitter:image" content="assets/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" imagesrcset="assets/hero-poster-m.webp 800w, assets/hero-poster.webp 1280w" imagesizes="(max-width: 1020px) 100vw, 48vw" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+</head>
+<body>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","ProfessionalService"],"name":"Nightward Door & Event Security","description":"Licensed, unarmed door staff and event security for bars, nightclubs, weddings, corporate events, concerts, festivals and campus events in Chicago. Demo concept site for a fictional business.","telephone":"+1-312-555-0147","email":"dispatch@nightward.example","address":{"@type":"PostalAddress","streetAddress":"W Kinzie St (fictional)","addressLocality":"Chicago","addressRegion":"IL","postalCode":"60654","addressCountry":"US"},"areaServed":["Chicago","River North","West Loop","Fulton Market","Wicker Park","Logan Square","Lincoln Park","Wrigleyville","South Loop","Pilsen","Hyde Park","Evanston","Oak Park","Rosemont","Schaumburg","Naperville"],"priceRange":"USD 44–62 per guard-hour (sample)","currenciesAccepted":"USD","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}]}</script>
+<style>
+@font-face{font-family:"AR fb";src:local("Arial Narrow Bold"),local("Arial Bold"),local("Liberation Sans Narrow Bold"),local("Liberation Sans Bold"),local("Helvetica Bold");size-adjust:96%;ascent-override:94%;descent-override:22%;line-gap-override:0%}
+@font-face{font-family:"AB fb";src:local("Arial"),local("Liberation Sans"),local("Arimo"),local("Helvetica");size-adjust:100%;ascent-override:92%;descent-override:24%;line-gap-override:0%}
+/* Concept: a Chicago door at 11:40 p.m. Lake-night navy for the ground, a warm bone for type, and one colour of
+   door light (a soft sodium coral) for everything you act on. Sage says "covered" and "fine". Archivo, set wide and heavy,
+   for the voice; IBM Plex Mono for rosters, times and prices, like a shift sheet. Paperwork happens on a pale paper. */
+:root{color-scheme:dark;
+--n0:#0a0e1b;--n1:#0d1222;--n2:#131a2e;--n3:#1b2440;--n4:#26314f;
+--bone:#efe9de;--bone2:#cfd2db;--mut:#9ea6bc;
+--lamp:#ff9466;--lamp-h:#ffab85;--lamp-d:#c8532a;--lamp-t:#3a1d12;
+--sage:#8fd0b9;--sage-d:#2c6b57;--warn:#f2c46b;--bad:#ff8a7a;
+--paper:#efeae1;--paper2:#e5ded1;--card:#f8f5ef;--ink:#121828;--ink2:#3d4457;--mutl:#5a6175;--lampink:#a8401c;
+--n1-rgb:13,18,34;--bone-rgb:239,233,222;--lamp-rgb:255,148,102;--ink-rgb:18,24,40;
+--line:rgba(var(--bone-rgb),.12);--line2:rgba(var(--bone-rgb),.22);--linel:rgba(var(--ink-rgb),.13);--linel2:rgba(var(--ink-rgb),.26);
+--d:"Archivo","AR fb",system-ui,sans-serif;--b:"Archivo","AB fb",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+--pad:clamp(84px,11vw,170px);--ease:cubic-bezier(.22,1,.36,1);--soft:cubic-bezier(.45,0,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+p,li,dd,figcaption,.lead,summary,blockquote{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+.num,.tk-v,.cnt b,.trust b,.facts b,.cal,.review dd,.rl b,.mbar b,.est b,.stp input,.rate b,.irep{font-variant-numeric:tabular-nums lining-nums}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%;background:var(--n1)}
+body{background:var(--n1);color:var(--bone);font:400 17px/1.6 var(--b);font-variation-settings:"wdth" 100;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--lamp);color:#1a0d07}
+img,video,svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px;border-radius:4px}
+.lite :focus-visible{outline-color:var(--lampink)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-60px;z-index:100;background:var(--lamp);color:#1a0d07;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;transition:top .3s}.skip:focus{top:14px}
+.wrap{max-width:1500px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media(min-width:760px){.wrap{padding-left:max(44px,env(safe-area-inset-left,0px));padding-right:max(44px,env(safe-area-inset-right,0px))}}
+/* ---------- type ---------- */
+h1,h2,h3{font-family:var(--d);font-weight:800;font-variation-settings:"wdth" 112;letter-spacing:-.035em;line-height:.95}
+h1{font-size:clamp(2.8rem,5.7vw,6.1rem)}
+@media(min-width:600px){h1 .line-r>span{white-space:nowrap}}
+h2{font-size:clamp(2.4rem,5vw,5rem)}
+h1 em,h2 em,h3 em{font-style:italic;font-weight:300;font-variation-settings:"wdth" 100;color:var(--lamp);letter-spacing:-.03em}
+.lite h2 em,.lite h3 em{color:var(--lampink)}
+.eyebrow{font:500 12px/1.4 var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.lite .eyebrow{color:var(--mutl)}
+.lead{font-size:clamp(17px,1.35vw,19.5px);color:var(--bone2);max-width:36em;line-height:1.6}
+.lite .lead{color:var(--ink2)}
+.cap{font:400 12px/1.5 var(--m);color:var(--mut)}
+.sample{display:inline-block;vertical-align:middle;font:500 10px/1 var(--m);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line2);color:var(--mut);padding:4px 6px 3px;border-radius:99px;white-space:nowrap}
+.lite .sample{border-color:var(--linel2);color:var(--mutl)}
+.line-r{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}.line-r>span{display:block;transition:transform 1.2s var(--ease);transition-delay:var(--dl,0s)}
+.pre .line-r>span{transform:translateY(105%)}
+.rv{transition:opacity 1s var(--ease),transform 1.2s var(--ease);transition-delay:var(--dl,0s)}
+.rv.pre{opacity:0;transform:translateY(26px)}
+h1.rv.pre{opacity:1;transform:none}
+/* ---------- buttons ---------- */
+.btn{--mx:0px;--my:0px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;border:1px solid var(--line2);background:transparent;color:var(--bone);font:600 15.5px/1 var(--b);letter-spacing:-.005em;text-decoration:none;cursor:pointer;transform:translate(var(--mx),var(--my));transition:transform .5s var(--ease),background .3s,border-color .3s,color .3s;white-space:nowrap}
+.btn:hover{border-color:var(--bone)}
+.btn:active{transform:translate(var(--mx),var(--my)) scale(.97)}
+.btn i{font-style:normal;transition:transform .4s var(--ease)}.btn:hover i{transform:translateX(4px)}
+.btn.hot{background:var(--lamp);border-color:var(--lamp);color:#1a0d07}
+.btn.hot:hover{background:var(--lamp-h);border-color:var(--lamp-h)}
+.lite .btn{color:var(--ink);border-color:var(--linel2)}.lite .btn:hover{border-color:var(--ink)}
+.lite .btn.hot{background:var(--ink);border-color:var(--ink);color:var(--paper)}.lite .btn.hot:hover{background:#252e48}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tlink{font:500 13px var(--m);letter-spacing:.06em;color:var(--lamp);text-decoration:none;border-bottom:1px solid rgba(var(--lamp-rgb),.4);padding-bottom:2px;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer}
+.tlink:hover{border-bottom-color:var(--lamp)}
+/* ---------- nav ---------- */
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:transform .6s var(--ease),background .4s,color .4s}
+.nav::before{content:"";position:absolute;inset:0;background:rgba(var(--n1-rgb),.82);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid var(--line);transition:opacity .4s,background .4s}
+.nav.top::before{opacity:0}
+.nav.lt{color:var(--ink)}.nav.lt::before{background:rgba(239,234,225,.86);border-bottom-color:var(--linel)}
+.nav.hid{transform:translateY(-110%)}
+.nav .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px/1 var(--d);font-variation-settings:"wdth" 118;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{font:500 10.5px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-left:4px;font-variation-settings:normal}
+.nav.lt .logo small{color:var(--mutl)}
+.nav ul{display:flex;gap:26px;list-style:none}
+.nav ul a{white-space:nowrap;font-size:14.5px;text-decoration:none;opacity:.78;position:relative;padding:8px 0;transition:opacity .3s}
+.nav ul a:hover,.nav ul a[aria-current]{opacity:1}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.nav ul a[aria-current]::after{transform:scaleX(1)}
+.nr{display:flex;align-items:center;gap:10px;position:relative}
+.phone{white-space:nowrap;display:flex;align-items:center;gap:8px;background:none;border:0;cursor:pointer;font:500 13.5px var(--m);letter-spacing:.02em;padding:10px 4px;min-height:44px}
+.phone svg{width:16px;height:16px}
+.snd{--lv:0;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line2);background:none;cursor:pointer;font:500 12px var(--m);letter-spacing:.06em}
+.nav.lt .snd{border-color:var(--linel2)}
+.eq{display:flex;align-items:flex-end;gap:2px;height:14px}
+.eq i{width:2.5px;height:100%;background:currentColor;border-radius:2px;transform-origin:bottom;transform:scaleY(.25);transition:transform .2s}
+.snd[aria-pressed=true] .eq i{animation:eq 1.1s var(--soft) infinite alternate}
+.snd[aria-pressed=true] .eq i:nth-child(2){animation-delay:-.4s;animation-duration:.9s}.snd[aria-pressed=true] .eq i:nth-child(3){animation-delay:-.7s;animation-duration:1.3s}.snd[aria-pressed=true] .eq i:nth-child(4){animation-delay:-.2s;animation-duration:1s}
+body.snd-wait .snd .eq i{animation:none!important;transform:scaleY(.3)}
+@keyframes eq{0%{transform:scaleY(calc(.2 + var(--lv)*.3))}100%{transform:scaleY(calc(.55 + var(--lv)*.45))}}
+.sndhint{position:absolute;right:0;top:calc(100% + 10px);background:var(--bone);color:var(--n1);font:500 12px var(--m);padding:8px 12px;border-radius:8px;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(-6px);transition:opacity .5s,transform .6s var(--ease)}
+body.snd-wait.hint-on .sndhint{opacity:1;transform:none}
+.nav .btn{min-height:44px;padding:0 18px;font-size:14px}
+.rp{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--lamp);transform-origin:left;transform:scaleX(var(--sp,0));pointer-events:none}
+.nav.lt .rp{background:var(--lampink)}
+@media(max-width:1180px){.logo small{display:none}.nav ul{gap:18px}.phone span{display:none}}
+@media(max-width:1020px){.nav .wrap>nav{display:none}.phone{display:none}}
+@media(max-width:420px){.logo{font-size:17px;gap:8px}.logo svg{width:26px;height:26px}.nr{gap:6px}.nav .btn{padding:0 13px;font-size:13px}.snd{padding:0 11px}.snd .sl{display:none}.nav .wrap{gap:8px}}
+/* ---------- hero ---------- */
+.hero{position:relative;padding:calc(120px + env(safe-area-inset-top,0px)) 0 clamp(70px,8vw,120px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 78% 30%,rgba(var(--lamp-rgb),.12),transparent 70%),radial-gradient(50% 60% at 10% 90%,rgba(60,84,150,.22),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.hero h1{margin:22px 0 26px}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);max-width:640px}
+.trust div{font-size:13.5px;line-height:1.35;color:var(--bone2)}
+.trust b{display:block;font:800 clamp(26px,2.4vw,34px)/1 var(--d);font-variation-settings:"wdth" 110;letter-spacing:-.04em;color:var(--bone);margin-bottom:8px}
+.trust small{display:block;margin-top:5px;font:400 10.5px var(--m);letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.hfr{position:relative}
+.frame{--hz:1.04;position:relative;aspect-ratio:4/4.6;border-radius:6px;overflow:hidden;background:var(--n3)}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform:scale(var(--hz));will-change:transform}
+.frame video{opacity:0;transition:opacity 1.2s}.frame video.on{opacity:1}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,27,.0) 45%,rgba(10,14,27,.75));pointer-events:none}
+.tonight{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.tonight .tl{font:500 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--bone2)}
+.tonight b{display:block;font:800 22px/1.1 var(--d);font-variation-settings:"wdth" 108;letter-spacing:-.03em;color:var(--bone);text-transform:none;margin-top:6px}
+.tonight .live{display:inline-flex;align-items:center;gap:7px}
+.tonight .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 0 rgba(143,208,185,.6);animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(143,208,185,.55)}80%,100%{box-shadow:0 0 0 10px rgba(143,208,185,0)}}
+.hcap{display:flex;justify-content:space-between;gap:14px;margin-top:12px;font:400 11.5px var(--m);color:var(--mut)}
+.hsnd{display:inline-flex;align-items:center;gap:8px;font:500 11.5px var(--m);letter-spacing:.08em;color:var(--mut);margin-top:-6px}
+.hsnd::before{content:"";width:18px;height:1px;background:var(--lamp)}
+.hsnd.off::before{background:var(--mut)}
+@media(max-width:1020px){.hero{padding-top:calc(96px + env(safe-area-inset-top,0px))}.hero .wrap{grid-template-columns:1fr}.hfr{order:-1}.frame{aspect-ratio:16/10}.hero h1{margin-top:16px}}
+@media(max-width:560px){.trust{grid-template-columns:1fr 1fr;gap:16px 14px}.trust div:last-child{grid-column:1/-1}.frame{aspect-ratio:4/3}.hero .row .btn{flex:1 1 auto}.hcap{flex-direction:column;gap:2px}.tonight b{font-size:18px}}
+/* ---------- film ---------- */
+.film{position:relative;height:300vh;background:var(--n1)}
+.film .fs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .knock{position:absolute;inset:0;background:var(--n1);mix-blend-mode:multiply;display:grid;place-items:center}
+.film .knock span{font:900 min(19vw,44vh)/.8 var(--d);font-variation-settings:"wdth" 125;letter-spacing:-.05em;color:#fff;white-space:nowrap;transform-origin:50% 52%;will-change:transform;padding:.1em .02em 0}
+.film .fin{position:absolute;left:0;right:0;top:calc(90px + 4vh);text-align:center;z-index:2;pointer-events:none;font:500 11.5px var(--m);letter-spacing:.2em;text-transform:uppercase;color:var(--lamp)}
+.film .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--n1-rgb),.1) 30%,rgba(var(--n1-rgb),.92)),linear-gradient(90deg,rgba(var(--n1-rgb),.65),rgba(var(--n1-rgb),0) 65%);opacity:0}
+.film .fcap{position:absolute;left:0;right:0;bottom:9vh;opacity:0;transform:translateY(30px);transition:opacity 1.1s,transform 1.4s var(--ease)}
+.film .fcap.on{opacity:1;transform:none}
+.film .fcap h2{font-size:clamp(2.4rem,5.4vw,5.6rem);max-width:11em}
+.film .fcap p{max-width:33em;margin-top:18px;font-size:18px;color:var(--bone2)}
+.film .fcap small{display:block;margin-top:14px;font:400 11.5px var(--m);color:var(--mut)}
+.film .hint{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font:500 11px var(--m);letter-spacing:.2em;text-transform:uppercase;color:var(--bone2)}
+@media(max-width:700px){.film .fcap p{font-size:16px}.film .fcap{bottom:7vh}}
+/* ---------- planner ---------- */
+.plan{position:relative;padding:var(--pad) 0 calc(var(--pad)*.8);background:linear-gradient(180deg,var(--n1),var(--n2) 30%,var(--n2))}
+.phd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px 60px;align-items:end;margin-bottom:46px}
+.phd h2{margin-top:18px}
+.presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:22px}
+.presets>span{font:500 11.5px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-right:6px}
+.pill{min-height:40px;padding:0 15px;border-radius:99px;border:1px solid var(--line2);background:none;cursor:pointer;font-size:14px;transition:background .3s,border-color .3s,color .3s}
+.pill:hover{border-color:var(--bone)}
+.pill[aria-pressed=true]{background:var(--bone);color:var(--n1);border-color:var(--bone)}
+.pgrid{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr) minmax(300px,350px);gap:22px;align-items:start}
+.panel{background:var(--n3);border:1px solid var(--line);border-radius:10px;padding:22px}
+.ctl{display:grid;gap:22px}
+.ctl fieldset{border:0;min-width:0}
+.lab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:500 11.5px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.lab output,.lab .v{font:600 14px var(--b);letter-spacing:0;text-transform:none;color:var(--bone)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;flex:1 1 auto}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 12px;border:1px solid var(--line2);border-radius:8px;font-size:14px;line-height:1.2;text-align:center;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.seg span:hover{border-color:var(--bone2)}
+.seg input:checked+span{background:var(--bone);color:var(--n1);border-color:var(--bone);font-weight:600}
+.seg input:focus-visible+span{outline:2px solid var(--lamp);outline-offset:2px}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.types label:last-child{grid-column:1/-1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--lamp) var(--f,30%),var(--n4) var(--f,30%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--lamp) var(--f,30%),var(--n4) var(--f,30%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--bone);border:5px solid var(--n3);box-shadow:0 0 0 1px var(--lamp)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--bone);border:5px solid var(--n3);box-shadow:0 0 0 1px var(--lamp)}
+input[type=range]:focus-visible{outline:none}input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--lamp)}
+.scale{display:flex;justify-content:space-between;font:400 10.5px var(--m);color:var(--mut);margin-top:-6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stp{display:flex;align-items:center;border:1px solid var(--line2);border-radius:8px;overflow:hidden;height:46px}
+.stp button{width:46px;height:100%;border:0;background:none;cursor:pointer;font-size:20px;flex:none}
+.stp button:hover{background:var(--n4)}
+.stp button:disabled{opacity:.35;cursor:not-allowed}
+.stp output{flex:1;text-align:center;font:600 16px var(--b)}
+.selw{position:relative}
+.selw select,.fld input,.fld select,.fld textarea{width:100%;min-height:46px;border:1px solid var(--line2);border-radius:8px;background:var(--n2);padding:10px 12px;font-size:15.5px;-webkit-appearance:none;appearance:none}
+.selw select{padding-right:34px;cursor:pointer}
+.selw::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none;opacity:.7}
+input[type=date]{color-scheme:dark}
+.fld{display:grid;gap:6px}.fld>label,.fld>.sub{font-size:13px;color:var(--bone2)}
+.dnote{font:400 12px var(--m);color:var(--mut);margin-top:8px;min-height:1.5em}
+.dnote b{color:var(--warn);font-weight:500}
+.adds{display:grid;grid-template-columns:1fr 1fr;gap:6px;list-style:none}
+.adds label{position:relative;display:block}
+.adds input{position:absolute;opacity:0;width:1px;height:1px}
+.adds label>span{display:flex;align-items:flex-start;gap:9px;min-height:48px;padding:9px 10px;border:1px solid var(--line2);border-radius:8px;font-size:13.5px;line-height:1.25;cursor:pointer;transition:background .25s,border-color .25s}
+.adds label>span::before{content:"";flex:none;width:16px;height:16px;margin-top:1px;border:1.5px solid var(--mut);border-radius:4px;transition:background .2s,border-color .2s}
+.adds label>span small{display:block;font:400 10.5px var(--m);color:var(--mut);margin-top:3px}
+.adds input:checked+span{border-color:var(--lamp);background:rgba(var(--lamp-rgb),.08)}
+.adds input:checked+span::before{background:var(--lamp) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.3l3 3 6-6.4' fill='none' stroke='%231a0d07' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--lamp)}
+.adds input:focus-visible+span{outline:2px solid var(--lamp);outline-offset:2px}
+.adds li.full{grid-column:1/-1}
+.wk{display:none;margin-top:10px}.wk.on{display:block}
+/* the floor diagram */
+.draw{min-width:0}
+.sheet{position:relative;background:var(--n1);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sheet .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font:400 11.5px var(--m);letter-spacing:.06em;color:var(--mut)}
+.sheet .bar b{color:var(--bone);font-weight:500}
+#floor{width:100%;height:auto;aspect-ratio:480/340}
+#floor .mk{transition:opacity .4s}
+#floor .pp{transform-origin:0 0}#floor .mk.new .pp{animation:pop .7s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+#floor .rm{transform-box:fill-box;transform-origin:center}
+#floor .pt{animation:patrol 9s var(--soft) infinite alternate}
+@keyframes patrol{0%{transform:translate(0,0)}35%{transform:translate(9px,-5px)}70%{transform:translate(-6px,7px)}100%{transform:translate(4px,3px)}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:14px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--bone2)}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:600 10px/1 var(--m);font-style:normal;color:#0d1222;flex:none}
+.legend b{font-weight:600;color:var(--bone)}
+.legend .ln{width:20px;height:0;border-top:2px solid var(--bone2);border-radius:0}
+.why{margin-top:14px}
+.why h3{font-size:22px;letter-spacing:-.03em;margin-bottom:10px}
+.why ul{list-style:none;display:grid;gap:8px}
+.why li{position:relative;padding-left:22px;font-size:14.5px;color:var(--bone2);line-height:1.45}
+.why li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--lamp)}
+.why li b{color:var(--bone);font-weight:600}
+.why .ratio{font:400 12px var(--m);color:var(--mut);margin-top:12px}
+/* ticket */
+.ticket{position:sticky;top:90px;background:var(--bone);color:var(--ink);border-radius:10px;padding:22px;display:grid;gap:16px}
+.ticket .k{display:block;font:500 11px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--mutl);margin-bottom:6px}
+.tk-v{display:block;font:800 clamp(34px,3vw,44px)/1 var(--d);font-variation-settings:"wdth" 108;letter-spacing:-.04em}
+.tk-s{display:block;font-size:13px;color:var(--ink2);margin-top:6px}
+.ticket .illus{font:500 11px/1.45 var(--m);letter-spacing:.04em;color:var(--lampink);background:rgba(168,64,28,.07);border:1px dashed rgba(168,64,28,.4);border-radius:8px;padding:9px 11px}
+.roles{list-style:none;display:grid;gap:7px}
+.roles li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14px}
+.roles li b{font:600 15px var(--m)}
+.roles .bar2{grid-column:1/-1;height:5px;border-radius:5px;background:var(--paper2);overflow:hidden}
+.roles .bar2 i{display:block;height:100%;width:var(--w,0%);background:var(--c,var(--ink));border-radius:5px;transition:width .8s var(--ease)}
+.rate{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--linel);padding-top:14px}
+.rate b{display:block;font:700 20px/1.1 var(--d);letter-spacing:-.03em}
+.rate span{font-size:12px;color:var(--mutl)}
+.adj{display:flex;flex-wrap:wrap;gap:6px;min-height:0}
+.adj span{font:500 11px var(--m);padding:5px 8px;border-radius:6px;background:var(--paper2);color:var(--ink2)}
+.adj span.up{background:rgba(168,64,28,.1);color:var(--lampink)}.adj span.dn{background:rgba(44,107,87,.12);color:var(--sage-d)}
+.est{border-top:1px solid var(--linel);padding-top:14px}
+.est .tk-v{font-size:clamp(30px,2.6vw,38px)}
+.wkly{display:none;margin-top:10px;font-size:13.5px;color:var(--ink2)}.wkly.on{display:block}.wkly b{color:var(--ink)}
+.ticket .btn{width:100%;white-space:normal;text-align:center;line-height:1.2;padding:12px 18px}
+.tnote{font-size:12px;color:var(--mutl);line-height:1.45;margin-top:10px}
+.lines{list-style:none;font-size:12.5px;color:var(--ink2);display:grid;gap:3px;margin-top:8px}
+.lines li{display:flex;justify-content:space-between;gap:10px}
+.perr{color:#a3281a;font-size:13px;font-weight:600}
+.bnote{margin-top:26px;max-width:62em;font-size:13.5px;color:var(--mut)}
+@media(max-width:1280px){.pgrid{grid-template-columns:minmax(290px,360px) minmax(0,1fr)}.ticket{grid-column:2;position:static}.draw{grid-row:1;grid-column:2}.ctl{grid-row:1/span 2}}
+@media(max-width:860px){.phd{grid-template-columns:1fr}.pgrid{grid-template-columns:minmax(0,1fr)}.ctl,.draw,.ticket{grid-column:1;grid-row:auto}.ticket{position:static}}
+@media(max-width:420px){.ctl .two{grid-template-columns:1fr;gap:22px}.panel{padding:16px}.adds{grid-template-columns:1fr}.legend{gap:8px 14px;font-size:12.5px}.sheet .bar{flex-direction:column;align-items:flex-start;gap:4px}}
+/* ---------- services gallery ---------- */
+.gal{position:relative;height:440vh;background:var(--n1)}
+.gal .ss{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:70px}
+.gal .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;width:100%;max-width:1500px;margin:0 auto 10px;padding:0 max(44px,env(safe-area-inset-right,0px)) 0 max(44px,env(safe-area-inset-left,0px))}
+.gal h2{font-size:clamp(2.3rem,4.2vw,4.4rem);margin-top:14px}
+.gal .head .cap{max-width:40em;margin-top:12px}
+.cnt{font:500 12px/1 var(--m);letter-spacing:.1em;color:var(--mut);white-space:nowrap}.cnt b{font:800 50px/1 var(--d);font-variation-settings:"wdth" 110;letter-spacing:-.05em;color:var(--bone);margin-right:6px}
+.track{display:flex;gap:clamp(20px,2.2vw,36px);padding:clamp(40px,5.5vh,60px) 44px 0;padding-left:max(44px,env(safe-area-inset-left,0px));width:max-content;will-change:transform;padding-right:max(44px,env(safe-area-inset-right,0px))}
+.gcard{position:relative;flex:none;width:clamp(400px,38vw,600px)}
+.gcard.n{width:clamp(300px,27vw,420px)}
+.gcard .no{position:absolute;left:-.02em;top:-.62em;z-index:2;font:italic 800 clamp(4.4rem,6.6vw,6.8rem)/1 var(--d);font-variation-settings:"wdth" 100;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.2px var(--lamp);pointer-events:none}
+.gcard .ph{position:relative;height:min(46vh,470px);border-radius:6px;overflow:hidden;background:var(--n3)}
+.gcard .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:opacity 1s var(--soft),filter 1.2s var(--ease)}
+.gcard .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,10,20,.6));pointer-events:none}
+.gcard .ph .tg{position:absolute;left:14px;bottom:13px;z-index:2;font:500 11px/1 var(--m);letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.gcard .ph .sample{position:absolute;right:12px;top:12px;z-index:2;background:rgba(13,18,34,.72);border-color:transparent;color:var(--bone2)}
+.gcard h3{font-size:27px;margin:18px 0 8px}
+.gcard p{font-size:15px;color:var(--bone2);max-width:33em}
+.gcard .spec{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px;font:400 12px var(--m);color:var(--lamp)}
+.gcard .spec .tlink{font-size:12px}
+.gcard.cta .ph{background:var(--lamp);display:flex;align-items:flex-end;padding:30px}
+.gcard.cta .ph::after{display:none}
+.gcard.cta .ph>div{position:relative;z-index:2;color:#1a0d07}
+.gcard.cta .ph h3{font-size:clamp(2rem,2.8vw,2.8rem);margin:0 0 20px;color:#1a0d07}
+.gcard.cta .btn{background:var(--n1);color:var(--bone);border-color:var(--n1)}
+.gcard.cta .ph svg{position:absolute;inset:0;width:100%;height:100%;opacity:.22}
+.gbar{height:1px;background:var(--line2);margin:30px max(44px,env(safe-area-inset-right,0px)) 0 max(44px,env(safe-area-inset-left,0px));position:relative}.gbar i{position:absolute;left:0;top:-1px;bottom:-1px;width:0;background:var(--lamp)}
+img.lz{opacity:0;filter:blur(10px)}
+@media(max-width:1020px){.gal{height:auto;padding:var(--pad) 0}.gal .ss{position:static;height:auto;padding:0}.gal .head{padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));margin-bottom:16px;flex-direction:column;align-items:flex-start}.cnt{display:none}
+ .track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(16px,env(safe-area-inset-left,0px));padding:46px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));scrollbar-width:none;transform:none!important}.track::-webkit-scrollbar{display:none}
+ .gcard,.gcard.n{width:min(82vw,400px);scroll-snap-align:start}.gcard .ph{height:min(96vw,420px)}.gcard .no{font-size:4.2rem}.gbar{display:none}.gcard .ph img{transform:none!important}}
+/* ---------- light paperwork ---------- */
+.lite{background:var(--paper);color:var(--ink)}
+.lite .cap{color:var(--mutl)}
+.pkgs{padding:var(--pad) 0 calc(var(--pad)*.7)}
+.prh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 60px;align-items:end;margin-bottom:50px}
+.prh h2{margin-top:16px}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.pk article{position:relative;background:var(--card);border:1px solid var(--linel);border-radius:10px;padding:30px 26px 26px;display:flex;flex-direction:column}
+.pk article.mid{background:var(--ink);color:var(--paper);border-color:var(--ink);transform:translateY(-14px);box-shadow:0 30px 60px -30px rgba(18,24,40,.5)}
+.pk .flag{position:absolute;top:-12px;left:26px;background:var(--lamp);color:#1a0d07;font:600 11px var(--m);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:99px}
+.pk h3{font-size:30px}
+.pk .ph2{font-size:14.5px;color:var(--mutl);margin-top:6px}
+.pk .mid .ph2{color:#b9bfcf}
+.pk .price{font:800 46px/1 var(--d);font-variation-settings:"wdth" 108;letter-spacing:-.04em;margin:22px 0 4px}
+.pk .price small{font:500 12px var(--m);letter-spacing:.06em;color:var(--mutl);margin-right:6px;text-transform:uppercase}
+.pk .mid .price small{color:#b9bfcf}
+.pk .per{font:400 12px var(--m);color:var(--mutl)}.pk .mid .per{color:#b9bfcf}
+.pk ul{list-style:none;margin:22px 0 26px;display:grid;gap:9px;font-size:14.5px;flex:1}
+.pk li{position:relative;padding-left:20px}
+.pk li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:1.5px;background:var(--lampink)}
+.pk .mid li::before{background:var(--lamp)}
+.pk .btn{width:100%}
+.pk .mid .btn{background:var(--lamp);border-color:var(--lamp);color:#1a0d07}
+.pk .mid .sample{border-color:rgba(255,255,255,.3);color:#b9bfcf}
+@media(max-width:1020px){.prh{grid-template-columns:1fr}.pk{grid-template-columns:1fr;max-width:560px}.pk article.mid{transform:none;margin-top:10px}}
+/* proof */
+.proof{padding:calc(var(--pad)*.6) 0 var(--pad)}
+.pfg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px}
+.pfh{grid-column:1/7}
+.pfh h2{margin-top:16px}
+.pfh .lead{margin-top:22px}
+.lic{grid-column:8/13;align-self:end;position:relative;background:linear-gradient(135deg,#1b2440,#0d1222);color:var(--bone);border-radius:14px;padding:24px 24px 20px;box-shadow:0 30px 60px -30px rgba(13,18,34,.6);overflow:hidden}
+.lic::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,148,102,.35);box-shadow:0 0 0 18px rgba(255,148,102,.05),0 0 0 40px rgba(255,148,102,.03)}
+.lic .lt1{display:flex;justify-content:space-between;align-items:center;font:500 10.5px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.lic h3{font-size:26px;margin:18px 0 6px;letter-spacing:-.03em}
+.lic dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:16px;font-size:13.5px}
+.lic dt{font:500 11px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding-top:2px}
+.lic dd{color:var(--bone)}
+.lic .num{font-family:var(--m)}
+.pfcards{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.pfcards>div{border-top:2px solid var(--ink);padding-top:16px}
+.pfcards b{display:block;font:800 34px/1 var(--d);font-variation-settings:"wdth" 108;letter-spacing:-.04em;margin-bottom:8px}
+.pfcards p{font-size:14.5px;color:var(--ink2)}
+.pfcards .sample{margin-top:8px}
+.train{grid-column:1/8;margin-top:56px}
+.train h3{font-size:30px;margin-bottom:6px}
+.mods{list-style:none;margin-top:20px;border-top:1px solid var(--linel2)}
+.mods li{display:grid;grid-template-columns:2.4em 1fr auto;gap:14px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--linel)}
+.mods .ix{font:500 12px var(--m);color:var(--lampink)}
+.mods b{font-weight:650;font-size:17px}
+.mods p{font-size:14px;color:var(--mutl);margin-top:3px}
+.mods .h{font:500 13px var(--m);white-space:nowrap}
+.mods .hb{display:block;height:3px;border-radius:3px;background:var(--lampink);margin-top:6px;width:calc(var(--h)*7px);margin-left:auto;opacity:.75}
+.staff{grid-column:9/13;margin-top:56px}
+.staff figure{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/5;background:var(--paper2)}
+.staff img{width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+.staff figcaption{margin-top:10px}
+.staff ul{list-style:none;margin-top:20px;display:grid;gap:10px;font-size:14.5px;color:var(--ink2)}
+.staff li{display:flex;gap:10px}.staff li::before{content:"";flex:none;width:8px;height:8px;margin-top:.55em;border-radius:50%;background:var(--sage-d)}
+@media(max-width:1020px){.pfh,.lic,.train,.staff{grid-column:1/-1}.pfcards{grid-template-columns:1fr 1fr}.staff{margin-top:30px}.staff figure{aspect-ratio:16/11}}
+@media(max-width:520px){.pfcards{grid-template-columns:1fr}.mods li{grid-template-columns:2em 1fr}.mods .h{grid-column:2}.mods .hb{margin-left:0}}
+/* ---------- after midnight interlude ---------- */
+.night{position:relative;padding:var(--pad) 0;overflow:hidden;background:#070a14;min-height:100vh;display:flex;align-items:center}
+.night .bg{position:absolute;inset:0}
+.night .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:saturate(.9) brightness(.62)}
+.night .bg canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+.night .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,10,20,.94) 0%,rgba(7,10,20,.78) 42%,rgba(7,10,20,.15) 80%),linear-gradient(0deg,rgba(7,10,20,.7),transparent 40%)}
+.night .wrap{position:relative;width:100%}
+.nt{max-width:640px}
+.nt h2{margin:16px 0 24px}
+.ladder{list-style:none;counter-reset:l;margin-top:36px;display:grid;gap:0;border-left:1px solid var(--line2)}
+.ladder li{position:relative;counter-increment:l;padding:0 0 22px 30px}
+.ladder li::before{content:counter(l,decimal-leading-zero);position:absolute;left:-13px;top:0;width:26px;height:26px;border-radius:50%;background:#070a14;border:1px solid var(--lamp);display:grid;place-items:center;font:500 10px/1 var(--m);color:var(--lamp)}
+.ladder li:last-child{padding-bottom:0}
+.ladder b{display:block;font-weight:650;font-size:17.5px;line-height:1.3}
+.ladder span{display:block;font-size:14.5px;color:var(--bone2);margin-top:3px}
+.ncap{margin-top:30px}
+/* ---------- process ---------- */
+.proc{padding:var(--pad) 0;background:var(--n1)}
+.prg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px}
+.prg .l{grid-column:1/6}
+.prg .l h2{margin:16px 0 22px}
+.steps{grid-column:7/13;list-style:none;counter-reset:s}
+.steps li{position:relative;counter-increment:s;display:grid;grid-template-columns:72px 1fr;gap:4px 18px;padding:22px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s,decimal-leading-zero);grid-row:1/3;font:italic 800 44px/1 var(--d);font-variation-settings:"wdth" 100;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px var(--lamp)}
+.steps h3{font-size:24px;letter-spacing:-.03em;line-height:1.1}
+.steps p{font-size:15px;color:var(--bone2)}
+.steps .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font:400 12px var(--m);color:var(--mut)}
+.steps .meta span:first-child{color:var(--sage)}
+.irep{margin-top:40px;background:var(--card);color:var(--ink);border-radius:8px;padding:22px 22px 18px;font:400 12.5px/1.55 var(--m);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);transform:rotate(-1.2deg);max-width:470px}
+.irep header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--linel2);padding-bottom:10px;margin-bottom:10px}
+.irep header b{font:700 15px var(--b);letter-spacing:-.01em}
+.irep ol{list-style:none;display:grid;gap:7px}
+.irep li{display:grid;grid-template-columns:3.6em 1fr;gap:10px}
+.irep li span:first-child{color:var(--lampink);font-weight:500}
+.irep footer{margin-top:12px;padding-top:10px;border-top:1px dashed var(--linel2);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mutl)}
+.irep .sample{border-color:var(--linel2);color:var(--mutl)}
+@media(max-width:1020px){.prg .l,.steps{grid-column:1/-1}.irep{transform:none}}
+@media(max-width:480px){.steps li{grid-template-columns:52px 1fr}.steps li::before{font-size:34px}}
+/* ---------- reviews ---------- */
+.rvw{padding:var(--pad) 0 calc(var(--pad)*.6)}
+.rg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.rg blockquote{font:300 clamp(1.8rem,3.3vw,3.2rem)/1.12 var(--d);font-variation-settings:"wdth" 100;letter-spacing:-.03em;margin:20px 0 22px}
+.rg blockquote em{font-style:italic;color:var(--lampink);font-weight:400}
+cite{font:400 13px var(--m);font-style:normal;color:var(--mutl)}
+.side{display:grid;gap:22px}
+.score{display:flex;align-items:baseline;gap:12px;font-size:14px;color:var(--mutl);border-bottom:1px solid var(--linel2);padding-bottom:16px}
+.score b{font:800 60px/1 var(--d);font-variation-settings:"wdth" 108;letter-spacing:-.05em;color:var(--ink)}
+.side p{font-size:16.5px;line-height:1.5}
+.side>div{border-bottom:1px solid var(--linel);padding-bottom:18px}
+@media(max-width:1020px){.rg{grid-template-columns:1fr}}
+/* ---------- booking ---------- */
+.book{padding:calc(var(--pad)*.7) 0 var(--pad)}
+.bk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr);gap:clamp(30px,5vw,80px);align-items:start}
+.bk h2{margin:16px 0 22px}
+.assure{list-style:none;margin-top:30px;display:grid;gap:16px}
+.assure li{padding-left:22px;position:relative;font-size:14.5px;color:var(--ink2)}
+.assure li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;border:2px solid var(--sage-d)}
+.assure b{display:block;color:var(--ink);font-size:16px}
+.tonite{margin-top:32px;background:var(--ink);color:var(--paper);border-radius:12px;padding:22px;display:grid;gap:12px}
+.tonite .tt{display:flex;align-items:center;gap:10px;font:500 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--lamp)}
+.tonite .tt::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lamp);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.tonite h3{font-size:28px}
+.tonite p{font-size:14.5px;color:#c4c9d6}
+.tonite .tr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tonite .tel{font:700 26px/1 var(--d);font-variation-settings:"wdth" 108;letter-spacing:-.02em;background:none;border:0;color:var(--paper);cursor:pointer;padding:8px 0;min-height:44px;text-decoration:underline;text-decoration-color:rgba(255,148,102,.5);text-underline-offset:5px}
+.tonite .btn{min-height:46px;background:var(--lamp);border-color:var(--lamp);color:#1a0d07}
+.flow{background:var(--card);border:1px solid var(--linel);border-radius:12px;padding:clamp(20px,3vw,34px);scroll-margin-top:90px}
+.prog{display:flex;gap:6px;list-style:none;margin-bottom:26px;counter-reset:p}
+.prog li{flex:1;counter-increment:p;font:500 10.5px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mutl);border-top:3px solid var(--paper2);padding-top:8px;transition:border-color .4s,color .4s;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prog li.on{border-color:var(--ink);color:var(--ink)}
+.prog li[aria-current]{border-color:var(--lampink)}
+#step h3{font-size:clamp(26px,2.6vw,34px);margin-bottom:18px;outline:none}
+#step .fld{margin-bottom:16px}
+#step .fld>label,#step .fld>.sub{font-size:14px;color:var(--ink2);font-weight:500}
+#step input:not([type=checkbox]):not([type=radio]),#step select,#step textarea{width:100%;min-height:48px;border:1px solid var(--linel2);border-radius:8px;background:#fff;padding:11px 13px;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none}
+#step input[type=date]{color-scheme:light}
+#step textarea{min-height:92px;resize:vertical}
+#step .selw::after{color:var(--ink)}
+#step [aria-invalid=true]{border-color:#b3261e!important;box-shadow:0 0 0 3px rgba(179,38,30,.12)}
+.err{font-size:13px;color:#a3281a;min-height:0}.err:empty{display:none}.err.ok{color:var(--sage-d)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip2{position:relative}
+.chip2 input{position:absolute;opacity:0;width:1px;height:1px}
+.chip2 span{display:flex;align-items:center;min-height:44px;padding:8px 15px;border:1px solid var(--linel2);border-radius:99px;font-size:14.5px;cursor:pointer;background:#fff;transition:background .2s,color .2s,border-color .2s}
+.chip2 input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip2 input:focus-visible+span{outline:2px solid var(--lampink);outline-offset:2px}
+.estbox{background:var(--paper);border:1px solid var(--linel);border-radius:10px;padding:16px;font-size:14.5px;margin-bottom:18px;line-height:1.5}
+.estbox ul{list-style:none;margin:8px 0;font:400 12.5px var(--m);color:var(--ink2);display:grid;gap:2px}
+.estbox a,.estbox button{color:var(--lampink);font:500 13px var(--m)}
+.estbox .sample{margin-left:4px}
+.cal{border:1px solid var(--linel);border-radius:10px;padding:14px;background:#fff}
+.cal .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal .ch button{width:44px;height:44px;border-radius:50%;border:1px solid var(--linel2);background:none;cursor:pointer;font-size:18px}
+.cal .ch button:disabled{opacity:.3;cursor:not-allowed}
+.cal .gr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .wd{font:500 10.5px var(--m);text-align:center;color:var(--mutl);padding:4px 0}
+.cal .gr button{aspect-ratio:1;min-height:38px;border-radius:8px;border:1px solid transparent;background:var(--paper);cursor:pointer;font:500 14px var(--m)}
+.cal .gr button:hover:not(:disabled){border-color:var(--ink)}
+.cal .gr button:disabled{background:none;color:#a5a9b4;cursor:not-allowed}
+.cal .gr button.tk:disabled{text-decoration:line-through}
+.cal .gr button.sel{background:var(--ink);color:var(--paper)}
+.cal .lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12px;color:var(--mutl);align-items:center}
+.cal .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--paper);border:1px solid var(--linel2);vertical-align:-2px;margin-right:5px}
+.cal .lg i.t{background:none;border-style:dashed}
+.review{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:14.5px;margin-bottom:18px}
+.review dt{font:500 11px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mutl);padding-top:3px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer;min-height:44px}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--ink);flex:none}
+.fnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}
+.back{background:none;border:0;cursor:pointer;font:500 14px var(--m);color:var(--mutl);min-height:44px;padding:0 6px}
+.demo{background:var(--paper);border-left:3px solid var(--lampink);padding:14px 16px;font-size:14.5px;margin-top:14px;border-radius:0 8px 8px 0}
+.urg{display:flex;gap:10px;align-items:flex-start;background:rgba(168,64,28,.08);border:1px solid rgba(168,64,28,.25);border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:18px;color:var(--ink2)}
+.urg b{color:var(--ink)}
+@media(max-width:1020px){.bk{grid-template-columns:1fr}}
+@media(max-width:520px){.cols2{grid-template-columns:1fr}.prog li{font-size:0;padding-top:6px}.prog li[aria-current]{font-size:10px}.fnav .btn{padding:0 18px}.review{grid-template-columns:1fr;gap:2px}.review dd{margin-bottom:8px}}
+/* ---------- FAQ ---------- */
+.faq{padding:0 0 var(--pad)}
+.fq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px);border-top:1px solid var(--linel2);padding-top:var(--pad)}
+.fq h2{margin:16px 0 20px}
+details{border-bottom:1px solid var(--linel2)}
+details:first-child{border-top:1px solid var(--linel2)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;font:650 19px/1.3 var(--b);letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/14px 1.6px no-repeat,linear-gradient(currentColor,currentColor) center/1.6px 14px no-repeat;transition:transform .5s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details.closing summary::after{transform:none}
+.ans{overflow:hidden}
+.ans p{padding:0 0 22px;color:var(--ink2);max-width:44em;font-size:16px}
+@media(max-width:1020px){.fq{grid-template-columns:1fr}}
+/* ---------- footer ---------- */
+footer.site{background:var(--n0);position:relative;overflow:hidden}
+.fcta{position:relative;padding:clamp(100px,14vw,200px) 0 clamp(70px,8vw,110px);overflow:hidden}
+.fcta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.fcta::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--n0),rgba(10,14,27,.35) 40%,var(--n0))}
+.fcta .wrap{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.fcta h2{font-size:clamp(2.6rem,6vw,6rem);max-width:9em}
+.fcta .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;padding:60px 0 40px;border-top:1px solid var(--line);font-size:14.5px;color:var(--bone2);line-height:1.65}
+.fcols h3{font:500 11.5px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.fcols b{color:var(--bone);font-weight:600}
+.copy{margin-top:8px;background:none;border:1px solid var(--line2);border-radius:99px;padding:0 14px;min-height:40px;cursor:pointer;font:500 12px var(--m)}
+.copy:hover{border-color:var(--bone)}
+.word{font:900 clamp(2.6rem,13.2vw,13.6rem)/.8 var(--d);font-variation-settings:"wdth" 125;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(var(--bone-rgb),.22);white-space:nowrap;text-align:center;padding:20px 0 0;user-select:none;transform:translateY(12%)}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);font:400 11.5px/1.6 var(--m);color:var(--mut);position:relative;z-index:2;background:var(--n0)}
+.legal span:first-child{max-width:80em}
+@media(max-width:1020px){.fcols{grid-template-columns:1fr 1fr}footer.site{padding-bottom:84px}}
+@media(max-width:520px){.fcols{grid-template-columns:1fr}}
+/* ---------- mobile bar, toast ---------- */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(19,26,46,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .6s var(--ease);visibility:hidden}
+.mbar.up{transform:none;visibility:visible}
+.mbar p{font-size:12px;color:var(--mut);line-height:1.25;min-width:0}.mbar b{display:block;font:800 17px/1.1 var(--d);font-variation-settings:"wdth" 106;letter-spacing:-.03em;color:var(--bone)}
+.mbar .btn{min-height:48px;padding:0 18px}
+.mbar .mcall{width:48px;height:48px;flex:none;border-radius:50%;border:1px solid var(--line2);background:none;display:grid;place-items:center;cursor:pointer}.mbar .mcall svg{width:18px;height:18px}
+.mbar .mr{display:flex;gap:8px;flex:none}
+@media(max-width:1020px){.mbar{display:flex}}
+@media(max-width:370px){.mbar p span{display:none}.mbar .btn{padding:0 14px}}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:80;transform:translate(-50%,20px);opacity:0;background:var(--bone);color:var(--n1);padding:12px 18px;border-radius:99px;font-size:14px;pointer-events:none;transition:opacity .4s,transform .6s var(--ease);max-width:calc(100vw - 32px);text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
+/* ---------- reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+ .film{height:auto}.film .fs{position:relative;height:auto;aspect-ratio:16/9;max-height:90vh;min-height:520px}.film .knock,.film .fin,.film .hint{display:none}.film .shade{opacity:1}.film .fcap{opacity:1;transform:none}
+ .gal{height:auto;padding:var(--pad) 0}.gal .ss{position:static;height:auto}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:44px;padding-bottom:12px;transform:none!important}.gcard{scroll-snap-align:start}.gbar{display:none}
+ .rv,.btn,.btn i,.line-r>span{transition:none!important}*,*::before,*::after{animation:none!important}}
+</style>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav top" id="nav"><div class="wrap">
+ <a class="logo" href="#top" aria-label="Nightward Door and Event Security, back to top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 29V14a9 9 0 0 1 18 0v15" fill="none" stroke="#ff9466" stroke-width="2.4" stroke-linecap="round"/><path d="M13.5 29V16.5h5V29z" fill="#ffc79a"/><path d="M3 29h26" stroke="currentColor" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/></svg>Nightward<small>Door &amp; event security · Chicago</small></a>
+ <nav aria-label="Sections"><ul>
+  <li><a href="#planner">Planner</a></li><li><a href="#services">Services</a></li><li><a href="#proof">Licensing</a></li><li><a href="#process">How it works</a></li><li><a href="#faq">FAQ</a></li>
+ </ul></nav>
+ <div class="nr">
+  <button class="phone" type="button" data-copy="(312) 555-0147" aria-label="Dispatch (312) 555-0147, copy number"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5l2.6.4 1.3 4-2 1.6a12 12 0 0 0 6 6l1.6-2 4 1.3.4 2.6a2 2 0 0 1-2 2.1A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2.1-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>(312) 555-0147</span></button>
+  <button class="snd" id="snd" type="button" aria-pressed="true" data-snd aria-describedby="sndSt"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sl" id="sndLbl">Sound on</span></button>
+  <p class="sndhint" aria-hidden="true">Click anywhere to start the music</p>
+  <a class="btn hot" href="#planner">Plan my staffing</a>
+ </div>
+ <span class="rp" aria-hidden="true"></span>
+</div></header>
+<p class="vh" id="sndSt" role="status" aria-live="polite"></p>
+<main id="main">
+<!-- hero -->
+<section class="hero" id="top" aria-labelledby="h1"><div class="wrap">
+ <div class="txt">
+  <p class="eyebrow rv">Door staff &amp; event security · Chicago, IL · unarmed</p>
+  <h1 id="h1" class="rv"><span class="line-r"><span>The door sets</span></span><span class="line-r"><span style="--dl:.08s">the tone for</span></span><span class="line-r"><span style="--dl:.16s"><em>the whole night.</em></span></span></h1>
+  <p class="hsnd" id="hsnd"><span id="hsndT">Sound on · late-night house</span></p>
+  <p class="lead rv" style="--dl:.25s">Nightward supplies licensed, unarmed door staff and event security across Chicago. ID checks and capacity counts for bars and clubs. A calm, friendly first face for weddings and corporate nights. Trained crowd teams for concerts, festivals and campus events. Plan your team below and see an illustrative price in about a minute.</p>
+  <div class="row rv" style="--dl:.35s"><a class="btn hot" href="#planner">Plan my staffing <i aria-hidden="true">→</i></a><a class="btn" href="#book" data-tonight>Need cover tonight?</a></div>
+  <div class="trust rv" style="--dl:.45s"><div><b class="num">$44/hr</b>Per guard, from<small>sample rate · 4-hr minimum</small></div><div><b class="num">24 hrs</b>Staff names confirmed<small>sample · most requests</small></div><div><b class="num">$2M</b>Liability, certificate for your venue<small>sample</small></div></div>
+ </div>
+ <div class="hfr rv" style="--dl:.1s">
+  <div class="frame" id="frame">
+   <img src="assets/hero-poster.webp" srcset="assets/hero-poster-m.webp 800w, assets/hero-poster.webp 1280w" sizes="(max-width: 1020px) 100vw, 48vw" width="1280" height="720" alt="The Chicago skyline at night from the West Loop, streets glowing orange under sodium lights and the tallest tower lit against a purple sky." fetchpriority="high">
+   <video id="heroV" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-hd="assets/hero-hd.mp4" data-sd="assets/hero-sd.mp4"></video>
+   <div class="tonight" aria-hidden="true"><div class="tl"><span class="live">Tonight in Chicago</span><b>14 doors covered · 3 events</b></div><span class="sample">Sample</span></div>
+  </div>
+  <p class="hcap"><span>Stock footage (Pexels): the Chicago skyline after dark</span><span>41.88° N · 87.63° W</span></p>
+ </div>
+</div></section>
+
+<!-- film -->
+<section class="film" id="film" aria-label="Two thousand people home">
+ <div class="fs">
+  <img class="poster" src="assets/film-poster.webp" srcset="assets/film-poster-m.webp 900w, assets/film-poster.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
+  <video id="filmv" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-hd="assets/film-hd.mp4" data-sd="assets/film-sd.mp4"></video>
+  <div class="knock" id="knock" aria-hidden="true"><span id="kw">DOORS</span></div>
+  <p class="fin" id="fin" aria-hidden="true">Saturday · doors at 7 · curfew 11</p>
+  <div class="shade" id="fshade"></div>
+  <div class="fcap" id="fcap"><div class="wrap"><h2>Two thousand people in. <em>Two thousand people home.</em></h2><p>Most nights, good security looks like nothing happening: a line that moves, a capacity count that stays honest, a word at the right moment, and every exit clear when the lights come up.</p><small>Stock footage (Pexels) of a festival crowd from above. Not our event.</small></div></div>
+  <p class="hint" id="fhint" aria-hidden="true">Keep scrolling</p>
+ </div>
+</section>
+
+<!-- signature: staffing planner -->
+<section class="plan" id="planner" aria-labelledby="planH"><div class="wrap">
+ <div class="phd"><div><p class="eyebrow rv">The staffing planner · illustrative</p><h2 id="planH" class="rv">How many, where, <em>and what it costs.</em></h2></div>
+  <p class="lead rv">Tell us about the night. The planner suggests a headcount by role, shows where each person stands, explains why, and prices it with our sample Chicago rates. Everything carries into your request, so we start the call already knowing your door.</p></div>
+ <div class="presets" role="group" aria-label="Start from a sample night"><span>Start from</span><button class="pill" type="button" data-preset="bar">Saturday at a bar</button><button class="pill" type="button" data-preset="wedding">A wedding</button><button class="pill" type="button" data-preset="corporate">A corporate party</button><button class="pill" type="button" data-preset="concert">A festival day</button><button class="pill" type="button" data-preset="campus">A campus event</button></div>
+ <div class="pgrid">
+  <form class="panel ctl" id="planF" onsubmit="return false" aria-label="Planner inputs">
+   <fieldset><legend class="lab">Event or venue</legend>
+    <div class="seg types" role="radiogroup" aria-label="Event or venue type">
+     <label><input type="radio" name="type" value="bar" checked><span>Bar or nightclub</span></label><label><input type="radio" name="type" value="wedding"><span>Wedding or private party</span></label><label><input type="radio" name="type" value="corporate"><span>Corporate event</span></label><label><input type="radio" name="type" value="concert"><span>Concert or festival</span></label><label><input type="radio" name="type" value="campus"><span>College or campus event</span></label>
+    </div></fieldset>
+   <div><label class="lab" for="guests"><span>Guests or capacity</span><output class="v" id="guestsV" for="guests">180</output></label>
+    <input type="range" id="guests" min="0" max="23" step="1" value="6" aria-valuetext="180 guests"><div class="scale" aria-hidden="true"><span>25</span><span>250</span><span>1,000</span><span>5,000</span></div></div>
+   <fieldset><legend class="lab">Alcohol served</legend>
+    <div class="seg" role="radiogroup" aria-label="Alcohol served"><label><input type="radio" name="alc" value="no"><span>No</span></label><label><input type="radio" name="alc" value="yes" checked><span>Yes</span></label><label><input type="radio" name="alc" value="heavy"><span>Heavy, late-night</span></label></div></fieldset>
+   <div class="two">
+    <fieldset><legend class="lab">Setting</legend><div class="seg" role="radiogroup" aria-label="Indoor or outdoor"><label><input type="radio" name="io" value="in" checked><span>Indoor</span></label><label><input type="radio" name="io" value="out"><span>Outdoor</span></label></div></fieldset>
+    <div><span class="lab" id="entL">Entrances</span><div class="stp" role="group" aria-labelledby="entL"><button type="button" id="entM" aria-label="One fewer entrance">−</button><output id="entV" aria-live="polite">1</output><button type="button" id="entP" aria-label="One more entrance">+</button></div></div>
+   </div>
+   <div class="two">
+    <div class="fld"><label class="lab" for="tStart">Starts</label><div class="selw"><select id="tStart"></select></div></div>
+    <div class="fld"><label class="lab" for="tEnd">Ends</label><div class="selw"><select id="tEnd"></select></div></div>
+   </div>
+   <div><div class="fld"><label class="lab" for="pDate">Date</label><input type="date" id="pDate"></div><p class="dnote" id="dNote" aria-live="polite"></p></div>
+   <fieldset><legend class="lab">How often</legend>
+    <div class="seg" role="radiogroup" aria-label="One-off or weekly"><label><input type="radio" name="rec" value="once" checked><span>One-off</span></label><label><input type="radio" name="rec" value="weekly"><span>Weekly contract</span></label></div>
+    <div class="wk" id="wkBox"><div class="fld"><label class="lab" for="nights">Nights a week</label><div class="selw"><select id="nights"><option value="1">1 night</option><option value="2" selected>2 nights (Fri &amp; Sat)</option><option value="3">3 nights</option><option value="4">4 nights</option><option value="5">5 nights</option><option value="6">6 nights</option><option value="7">7 nights</option></select></div></div></div></fieldset>
+   <fieldset><legend class="lab">Add-ons</legend>
+    <ul class="adds" id="adds">
+     <li><label><input type="checkbox" name="add" value="scan"><span><span>ID scanning<small>$60 per ID post</small></span></span></label></li>
+     <li><label><input type="checkbox" name="add" value="wand"><span><span>Wand check<small>+1 guard per entrance</small></span></span></label></li>
+     <li><label><input type="checkbox" name="add" value="barrier"><span><span>Crowd barriers<small>$14 a section</small></span></span></label></li>
+     <li><label><input type="checkbox" name="add" value="radio" checked><span><span>Radio kit<small>$12 per guard</small></span></span></label></li>
+     <li><label><input type="checkbox" name="add" value="sup"><span><span>Supervisor on site<small>$62/hr</small></span></span></label></li>
+     <li><label><input type="checkbox" name="add" value="report" checked><span><span>Incident report pack<small>$40 a night</small></span></span></label></li>
+     <li class="full"><label><input type="checkbox" name="add" value="female"><span><span>Female staff requested<small>at least one woman on the team, no extra charge</small></span></span></label></li>
+    </ul></fieldset>
+  </form>
+  <div class="draw">
+   <figure class="sheet" id="sheet">
+    <div class="bar"><p aria-hidden="true"><b id="fTitle">Bar or nightclub</b> · <span id="fSub">indoor · 1 entrance</span></p><p aria-hidden="true">Where everyone stands · not to scale</p></div>
+    <svg id="floor" viewBox="0 0 480 340" role="img" aria-labelledby="floorT floorD"><title id="floorT">Floor plan of your event showing staff positions</title><desc id="floorD"></desc></svg>
+    <ul class="legend" id="legend" aria-hidden="true"></ul>
+   </figure>
+   <div class="why" id="whyBox"><h3>Why this many</h3><ul id="why"></ul><p class="ratio" id="ratio"></p></div>
+  </div>
+  <aside class="ticket" id="ticket" aria-label="Your staffing estimate">
+   <p class="illus">Illustrative estimate, not a quote. Final staffing is set after a site visit.</p>
+   <div><span class="k">Recommended team</span><span class="tk-v" id="tHead" aria-live="polite">—</span><span class="tk-s" id="tHeadS"></span></div>
+   <ul class="roles" id="roles"></ul>
+   <div class="rate"><div><b id="tRate">—</b><span>average per guard-hour</span></div><div><b id="tHours">—</b><span id="tHoursS">billed hours</span></div></div>
+   <div class="adj" id="adj"></div>
+   <div class="est"><span class="k" id="estK">Estimated total · sample</span><span class="tk-v" id="tTotal" aria-live="polite">—</span><span class="tk-s" id="tTotalS"></span>
+    <p class="wkly" id="wkly"></p><ul class="lines" id="lines"></ul></div>
+   <div><button class="btn hot" type="button" id="planBook">Request this team <i aria-hidden="true">→</i></button><p class="tnote">Sample 2026 Chicago rates in USD. Labor, equipment and add-ons only; no venue fees. We confirm every number after a call or site visit.</p></div>
+  </aside>
+ </div>
+ <p class="bnote">The ratios here are a simple illustration we use to start a conversation, not a legal requirement or an industry standard. Your venue’s licensed capacity, the City of Chicago’s rules for your event, your insurer and what we see on the site visit set the real number. Staff are unarmed.</p>
+</div></section>
+
+<!-- services gallery -->
+<section class="gal" id="services" aria-labelledby="galH"><div class="ss">
+ <div class="head"><div><p class="eyebrow">Services</p><h2 id="galH">Six kinds of night, <em>one calm team.</em></h2><p class="cap">Photos are stock (Pexels), chosen to show each kind of event. They are not our staff or our events; venue signage has been painted out. Rates are samples.</p></div><p class="cnt" aria-hidden="true"><b id="gn">01</b>/ 06</p></div>
+ <div class="track" id="track">
+  <article class="gcard"><span class="no" aria-hidden="true">01</span><div class="ph"><img src="assets/g-bar.webp" width="1200" height="1020" alt="Two people walk past the lit windows of a corner bar at night, the wet street glowing red and orange." loading="lazy" decoding="async" style="object-position:50% 40%"><span class="tg">Weekly door contracts</span><span class="sample">Stock photo</span></div><h3>Bars &amp; nightclubs</h3><p>ID checks, a capacity count you can show an inspector, a line that keeps moving and a door team your regulars know by name. Same faces every Friday and Saturday.</p><p class="spec"><span>From $40/hr on contract · sample</span><button class="tlink" type="button" data-plan="bar">Plan a bar night</button></p></article>
+  <article class="gcard n"><span class="no" aria-hidden="true">02</span><div class="ph"><img src="assets/g-wed.webp" width="1200" height="800" alt="A bride and groom make their entrance at a reception between two sparkler fountains while guests applaud." loading="lazy" decoding="async"><span class="tg">Suits, not uniforms</span><span class="sample">Stock photo</span></div><h3>Weddings &amp; private parties</h3><p>Discreet guards in suits who greet, guide and quietly handle the uninvited, the overserved and the parking lot.</p><p class="spec"><span>From $44/hr · sample</span><button class="tlink" type="button" data-plan="wedding">Plan a wedding</button></p></article>
+  <article class="gcard"><span class="no" aria-hidden="true">03</span><div class="ph"><img src="assets/g-corp.webp" width="1200" height="757" alt="A long banquet table under warm lights with gold chairs and tall flower arrangements, beside an illuminated dance floor." loading="lazy" decoding="async"><span class="tg">Badges &amp; guest lists</span><span class="sample">Stock photo</span></div><h3>Corporate events</h3><p>Guest-list and badge checks at registration, a presence near the executives and the bar, and a written report your events team can file.</p><p class="spec"><span>From $44/hr · sample</span><button class="tlink" type="button" data-plan="corporate">Plan a corporate night</button></p></article>
+  <article class="gcard n"><span class="no" aria-hidden="true">04</span><div class="ph"><img src="assets/g-fest.webp" width="1200" height="802" alt="A festival crowd at night facing a stage flooded with white and gold light through haze." loading="lazy" decoding="async"><span class="tg">Crowd teams</span><span class="sample">Stock photo</span></div><h3>Concerts &amp; festivals</h3><p>Entry lanes, wand checks, barriers, pit and exit teams, with a supervisor on every radio channel.</p><p class="spec"><span>Plans from $4,500 a day · sample</span><button class="tlink" type="button" data-plan="concert">Plan a festival day</button></p></article>
+  <article class="gcard"><span class="no" aria-hidden="true">05</span><div class="ph"><img src="assets/g-campus.webp" width="1200" height="800" alt="A student with a red backpack walks a lamplit path between autumn trees toward campus buildings at dusk." loading="lazy" decoding="async"><span class="tg">Student-friendly</span><span class="sample">Stock photo</span></div><h3>College &amp; campus events</h3><p>Formals, concerts and homecoming nights. We work alongside campus police and student staff, check student IDs and keep the tone friendly.</p><p class="spec"><span>From $44/hr · sample</span><button class="tlink" type="button" data-plan="campus">Plan a campus event</button></p></article>
+  <article class="gcard n"><span class="no" aria-hidden="true">06</span><div class="ph"><img src="assets/g-cover.webp" width="1200" height="800" alt="A young man in a black jacket speaks into a handheld radio beside a concrete stairwell." loading="lazy" decoding="async" style="object-position:40% 40%"><span class="tg">Dispatch answers 24/7</span><span class="sample">Stock photo</span></div><h3>Last-minute cover</h3><p>Someone called in sick, or the night got bigger than planned. Call dispatch and we’ll tell you honestly what we can fill tonight.</p><p class="spec"><span>(312) 555-0147 · sample</span><button class="tlink" type="button" data-tonight>Request tonight</button></p></article>
+  <article class="gcard cta"><div class="ph"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M30 100V45a20 20 0 0 1 40 0v55" fill="none" stroke="#1a0d07" stroke-width=".5"/><path d="M38 100V50a12 12 0 0 1 24 0v50" fill="none" stroke="#1a0d07" stroke-width=".3"/></svg><div><h3>Not sure which one you are?</h3><a class="btn" href="#planner">Open the planner <i aria-hidden="true">→</i></a></div></div><h3>Any venue, any size</h3><p>Forty-seat cocktail bars to lakefront festivals. If it has a door, we have probably stood at one like it.</p></article>
+ </div>
+ <div class="gbar" aria-hidden="true"><i id="gbar"></i></div>
+</div></section>
+
+<div class="lite">
+<!-- packages -->
+<section class="pkgs" id="plans" aria-labelledby="pkH"><div class="wrap">
+ <div class="prh"><div><p class="eyebrow rv">Ways to book · USD · sample rates</p><h2 id="pkH" class="rv">One night, every weekend, <em>or the whole season.</em></h2></div>
+  <p class="lead rv">Prices are per guard-hour with a four-hour minimum, and include a uniform, radio, briefing with your manager and a written report. Late hours, weekends and holidays cost a little more; weekly contracts cost less.</p></div>
+ <div class="pk">
+  <article class="rv"><h3>One event</h3><p class="ph2">A wedding, a launch, a private party</p><p class="price"><small>from</small>$44</p><p class="per">per guard-hour · 4-hr minimum · <span class="sample">Sample</span></p><ul><li>Suit or polo, your call</li><li>Pre-event call with your planner or manager</li><li>Supervisor included from 6 guards</li><li>Written report the next morning</li></ul><button class="btn" type="button" data-plan="wedding">Plan one event</button></article>
+  <article class="mid rv" style="--dl:.08s"><span class="flag">Most venues choose</span><h3>Weekly door</h3><p class="ph2">Bars, clubs and music rooms</p><p class="price"><small>from</small>$40</p><p class="per">per guard-hour on contract · <span class="sample">Sample</span></p><ul><li>The same named team every week</li><li>ID checks and a capacity log, every night</li><li>Monthly review with your GM</li><li>Cover for sickness within the hour, when we can</li><li>14 days’ notice to change or stop</li></ul><button class="btn" type="button" data-plan="bar">Plan a weekly door</button></article>
+  <article class="rv" style="--dl:.16s"><h3>Festival &amp; season</h3><p class="ph2">Concerts, street fests, campus seasons</p><p class="price"><small>from</small>$4.5k</p><p class="per">per event day, planned with you · <span class="sample">Sample</span></p><ul><li>Site plan, entry lanes and barrier layout</li><li>Wand and bag-check teams</li><li>Radio net with your production and medical</li><li>Coordination with police and EMS liaisons</li></ul><button class="btn" type="button" data-plan="concert">Plan a festival day</button></article>
+ </div>
+</div></section>
+
+<!-- proof -->
+<section class="proof" id="proof" aria-labelledby="pfH"><div class="wrap pfg">
+ <div class="pfh"><p class="eyebrow rv">License, insurance &amp; training</p><h2 id="pfH" class="rv">Licensed, insured and <em>trained to talk first.</em></h2><p class="lead rv">Venues hire us to make nights calmer, not tenser. So we hire for temperament, train for de-escalation, and send paperwork your landlord and insurer will actually accept.</p></div>
+ <div class="lic rv" aria-label="Sample license card">
+  <p class="lt1"><span>Illinois private security contractor agency</span><span class="sample">Sample</span></p>
+  <h3>Nightward Door &amp; Event Security LLC</h3>
+  <dl><dt>License</dt><dd class="num">No. 122.SAMPLE-1047</dd><dt>Regulator</dt><dd>Illinois Dept. of Financial &amp; Professional Regulation</dd><dt>Insurance</dt><dd>$2M general liability · workers’ comp</dd><dt>Venue COI</dt><dd>Naming your venue or landlord, within 1 business day</dd><dt>Staff</dt><dd>Every guard holds a state PERC card · unarmed</dd></dl>
+ </div>
+ <div class="pfcards">
+  <div class="rv"><b class="num">1,900+</b><p>shifts worked across Chicago in 2025.</p><span class="sample">Sample stat</span></div>
+  <div class="rv" style="--dl:.06s"><b class="num">96%</b><p>of incidents settled by talking, without police.</p><span class="sample">Sample stat</span></div>
+  <div class="rv" style="--dl:.12s"><b class="num">38%</b><p>of our staff are women, so you can ask for one.</p><span class="sample">Sample stat</span></div>
+  <div class="rv" style="--dl:.18s"><b class="num">47 hrs</b><p>of training before a solo shift: 20 state, 27 ours.</p><span class="sample">Sample</span></div>
+ </div>
+ <div class="train"><h3 class="rv">What every guard learns <em>first.</em></h3><p class="cap rv">Sample modules and hours, on top of the state’s 20-hour basic training.</p>
+  <ul class="mods">
+   <li class="rv"><span class="ix">01</span><div><b>De-escalation &amp; conflict resolution</b><p>Reading a room early, calm language, offering a way out, and when to step back.</p></div><span class="h">8 hrs<i class="hb" style="--h:8"></i></span></li>
+   <li class="rv"><span class="ix">02</span><div><b>ID checks &amp; fake-ID spotting</b><p>Illinois and out-of-state IDs, holograms and UV, under-21 vertical IDs, and a polite no.</p></div><span class="h">4 hrs<i class="hb" style="--h:4"></i></span></li>
+   <li class="rv"><span class="ix">03</span><div><b>First aid, CPR &amp; AED</b><p>Certified course, refreshed every two years, with a kit on every shift.</p></div><span class="h">6 hrs<i class="hb" style="--h:6"></i></span></li>
+   <li class="rv"><span class="ix">04</span><div><b>Crowd management &amp; capacity</b><p>Counting in and out, queue design, crowd pressure, clearing exits and evacuation.</p></div><span class="h">4 hrs<i class="hb" style="--h:4"></i></span></li>
+   <li class="rv"><span class="ix">05</span><div><b>Responsible alcohol service awareness</b><p>Spotting intoxication early and working with bar staff on refusals and a safe ride home.</p></div><span class="h">3 hrs<i class="hb" style="--h:3"></i></span></li>
+   <li class="rv"><span class="ix">06</span><div><b>Incident reports &amp; working with police and EMS</b><p>Writing what happened, plainly. Meeting responders at the door. Preserving video for the venue.</p></div><span class="h">2 hrs<i class="hb" style="--h:2"></i></span></li>
+  </ul></div>
+ <div class="staff"><figure class="rv"><img src="assets/staff.webp" width="1400" height="1050" alt="A guard in a black T-shirt marked SECURITY, seen from behind, watching a stage lit in blue." loading="lazy" decoding="async"></figure><p class="cap">Stock photo (Pexels), not a Nightward guard.</p>
+  <ul><li>Fingerprint background check and two references before hire</li><li>Two supervised shifts before working a door alone</li><li>Annual refresher and a debrief after every incident</li><li>Black suit for weddings and corporate; black polo or jacket for bars, concerts and campus</li></ul></div>
+</div></section>
+</div>
+
+<!-- after midnight interlude -->
+<section class="night" id="dark" aria-labelledby="darkH">
+ <div class="bg" id="nbg"><img src="assets/river-m.webp" srcset="assets/river-m.webp 900w, assets/river.webp 2000w" sizes="100vw" width="2000" height="1500" alt="" loading="lazy" decoding="async"><canvas id="ncv" aria-hidden="true"></canvas></div>
+ <div class="wrap">
+  <div class="nt"><p class="eyebrow rv">1:40 a.m., the river, last call</p><h2 id="darkH" class="rv">After midnight, <em>the job is mostly talking.</em></h2><p class="lead rv">Every guard works the same ladder. Most nights it stops at the second rung. The goal is the same each time: everyone leaves on their own feet and nobody ends up in a video.</p>
+   <ol class="ladder rv">
+    <li><b>Notice early</b><span>Watch the line, the bar and the corners before anything has a chance to start.</span></li>
+    <li><b>Approach calm</b><span>Open hands, a normal voice, eye level, and the person’s name if we know it.</span></li>
+    <li><b>Listen, then offer a way out</b><span>Water, a seat, a friend, a ride home. A choice that saves face.</span></li>
+    <li><b>Give space and time</b><span>Step back, bring in a second guard, keep everyone else moving.</span></li>
+    <li><b>Bring in the manager, then police or EMS</b><span>When safety needs it. We call, meet them at the door, and write it all down.</span></li>
+   </ol>
+   <p class="ncap cap">Stock photo of the Chicago River at night (Pexels). The shimmer on the water is drawn live over it.</p></div>
+ </div>
+</section>
+
+<!-- process -->
+<section class="proc" id="process" aria-labelledby="procH"><div class="wrap prg">
+ <div class="l"><p class="eyebrow rv">How it works</p><h2 id="procH" class="rv">From first call <em>to the morning after.</em></h2><p class="lead rv">One coordinator from start to finish, a named team before the night, and a written report in your inbox before lunch.</p>
+  <article class="irep rv" aria-label="Sample incident report">
+   <header><b>Incident report · Sat night</b><span class="sample">Sample</span></header>
+   <p style="margin-bottom:10px">The Copper Sparrow (fictional) · River North · doors 9 p.m.–2 a.m. · 3 guards + supervisor</p>
+   <ol>
+    <li><span>22:40</span><span>Guest declined entry: ID expired 2019. Explained, offered to call a ride. Left calmly.</span></li>
+    <li><span>00:30</span><span>Capacity peak 212 of 240. Line held at the door for 6 minutes.</span></li>
+    <li><span>01:12</span><span>Two guests arguing at the bar. Separated with the bar manager, one walked out to a rideshare.</span></li>
+    <li><span>01:58</span><span>Last call. Floor clear 02:21. No police or EMS contact.</span></li>
+   </ol>
+   <footer><span>Supervisor: K. Alvarez (fictional)</span><span>Sent 08:14</span></footer>
+  </article></div>
+ <ol class="steps">
+  <li class="rv"><h3>Request</h3><p>Use the planner or call dispatch. Tell us the venue, the date and what worries you about the night.</p><p class="meta"><span>Reply within 2 business hours</span><span>Sample</span></p></li>
+  <li class="rv"><h3>Call or site visit</h3><p>We walk the door, the floor and the exits with your manager or planner, and check capacity, lighting and where the line will form.</p><p class="meta"><span>Free, about 30 minutes</span><span>Video call works for small events</span></p></li>
+  <li class="rv"><h3>Staffing plan</h3><p>Headcount by role, positions, uniform, radio channel, check-in time and a fixed price for the night or the month.</p><p class="meta"><span>Usually within 1 day</span><span>Sample</span></p></li>
+  <li class="rv"><h3>Confirmed names</h3><p>You get the names and photos of who is coming, and who is in charge, so your team knows them before doors.</p><p class="meta"><span>Within 24 hours of booking</span><span>Sample</span></p></li>
+  <li class="rv"><h3>On the night</h3><p>A supervisor arrives early, briefs the team with your manager, runs the radio and is the one person you talk to.</p><p class="meta"><span>Check-in 30 minutes before doors</span></p></li>
+  <li class="rv"><h3>Report next morning</h3><p>A plain written report: capacity, refusals, anything that happened, what we did, and anything we’d change.</p><p class="meta"><span>In your inbox by 10 a.m.</span><span>Sample</span></p></li>
+ </ol>
+</div></section>
+
+<div class="lite">
+<!-- reviews -->
+<section class="rvw" aria-labelledby="rvH"><div class="wrap rg">
+ <div><p class="eyebrow" id="rvH">From the venues <span class="sample">Sample reviews</span></p>
+  <blockquote>“They turned our Saturday line from a problem into <em>part of the night.</em> Regulars know the door team by name now, and our capacity log has never been cleaner.”</blockquote><cite>Owner, The Copper Sparrow (fictional bar), River North · weekly door, 2 nights</cite></div>
+ <div class="side"><p class="score"><b class="num">4.9</b>average across 140 sample venue reviews</p>
+  <div><p>“Two guards in suits at a 220-guest wedding. Nobody noticed them until an uninvited ex turned up, and then nobody noticed that either.”</p><cite>Lead planner, Marigold &amp; Main Events (fictional)</cite></div>
+  <div><p>“The incident report was in my inbox by 8:15 the next morning, with times and the capacity log. Our insurer asked who wrote it.”</p><cite>General manager, Foundry Hall (fictional), West Loop</cite></div>
+  <div><p>“They worked with campus police and our student staff like one team. Friendly at the door, firm when it mattered.”</p><cite>Student activities director, a Chicago-area college (fictional event)</cite></div></div>
+</div></section>
+
+<!-- booking -->
+<section class="book" id="book" aria-labelledby="bookH"><div class="wrap bk">
+ <div class="l"><p class="eyebrow">Request staff</p><h2 id="bookH" tabindex="-1">Tell us about <em>the night.</em></h2><p class="lead">Five short steps. If you used the planner, your team and estimate are already in. On this demo site nothing is sent.</p>
+  <ul class="assure"><li><b>A reply within two business hours</b>From a coordinator, not a call center. <span class="sample">Sample</span></li><li><b>Free call or site visit</b>We look at your door before we name a final number.</li><li><b>Cancel free up to 72 hours before</b>After that, the four-hour minimum applies. <span class="sample">Sample terms</span></li></ul>
+  <div class="tonite" id="tonite"><p class="tt">Need cover tonight?</p><h3>Call dispatch, 24/7.</h3><p>For same-night cover, a phone call is fastest. We’ll tell you straight away what we can fill and when they’ll arrive. <span class="sample" style="border-color:rgba(255,255,255,.3);color:#c4c9d6">Sample</span></p>
+   <div class="tr"><button class="tel" type="button" data-copy="(312) 555-0147" aria-label="Dispatch (312) 555-0147, copy number">(312) 555-0147</button><button class="btn" type="button" data-tonight>Or send a tonight request</button></div></div></div>
+ <div class="flow" id="flow"><ol class="prog" id="prog"></ol><div id="step"></div></div>
+</div></section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" aria-labelledby="faqH"><div class="wrap fq">
+ <div><p class="eyebrow">Questions</p><h2 id="faqH">Before you <em>book a door.</em></h2><p class="lead">General information, not legal advice. Your venue license, the City of Chicago and your insurer have the final word.</p></div>
+ <div>
+  <details open><summary>Are your guards armed?</summary><div class="ans"><p>No. Every Nightward guard is unarmed. We don’t carry firearms, batons, pepper spray or handcuffs. Our tools are a calm voice, a radio, a flashlight, a first aid kit and a well-placed second guard. If a situation needs force, that is a job for the police, and we call them.</p></div></details>
+  <details><summary>What do your staff wear?</summary><div class="ans"><p>For weddings, galas and corporate events: a black suit, white or black shirt, and an earpiece. For bars, clubs, concerts and campus: a black polo or jacket with small SECURITY lettering, so guests can find us. We’ll match your dress code if you ask.</p></div></details>
+  <details><summary>Who decides to call the police?</summary><div class="ans"><p>Normally your manager and our supervisor decide together. In an emergency, when someone’s safety is at risk, any guard calls 911 straight away. We meet police and EMS at the door, guide them in, keep the area clear, and give them our notes. Everything goes in the next-morning report.</p></div></details>
+  <details><summary>Do you search bags or pat people down?</summary><div class="ans"><p>We do bag checks and wand checks with the guest’s consent, under your venue’s policy, posted at the door. Anyone who says no is politely declined entry; we don’t force a search. Ask for female staff and a woman will check female guests.</p></div></details>
+  <details><summary>What are the minimums?</summary><div class="ans"><p>Four hours per guard per shift, and two guards whenever alcohol is served. Prices on this site are samples, illustrative and not a quote.</p></div></details>
+  <details><summary>What’s your cancellation policy?</summary><div class="ans"><p>On our sample terms: free up to 72 hours before the event. Within 72 hours, 50% of the booking. Within 24 hours, the four-hour minimum for each guard. Weekly contracts take 14 days’ notice to change or end.</p></div></details>
+  <details><summary>Can you send an insurance certificate for our venue?</summary><div class="ans"><p>Yes. We send a certificate of insurance naming your venue, landlord or event organizer as an additional insured, usually within one business day. Our sample coverage is $2 million general liability, plus workers’ compensation for every guard.</p></div></details>
+  <details><summary>How fast can you fill a shift?</summary><div class="ans"><p>For most requests we confirm staff names within 24 hours (sample). Same-night cover depends on who is free; call dispatch and we’ll give you a straight answer within minutes.</p></div></details>
+  <details><summary>What happens with fake IDs?</summary><div class="ans"><p>We decline entry politely and log it in the report. Whether an ID is kept or handed back follows your venue’s policy and Illinois law, which we go through on the site visit.</p></div></details>
+ </div>
+</div></section>
+</div>
+</main>
+<footer class="site" id="foot">
+ <div class="fcta"><img src="assets/hero-poster.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
+  <div class="wrap"><div><h2>Calm doors, <em>all year.</em></h2><p class="cap" style="margin-top:14px">Stock footage still (Pexels): the Chicago skyline at night.</p></div><div class="ctas"><a class="btn hot" href="#planner">Plan my staffing <i aria-hidden="true">→</i></a><a class="btn" href="#book">Request staff</a></div></div></div>
+ <div class="wrap">
+  <div class="fcols">
+   <div><h3>Where</h3>All of Chicago: River North, West Loop, Fulton Market, Wicker Park, Logan Square, Lincoln Park, Wrigleyville, South Loop, Pilsen and Hyde Park. Suburbs on request: Evanston, Oak Park, Rosemont, Schaumburg and Naperville.</div>
+   <div><h3>Hours</h3>Office: Monday to Friday, 9 to 6.<br>Dispatch: 24 hours, every day.<br>Site visits: weekdays and early evenings.</div>
+   <div><h3>Contact</h3><b>(312) 555-0147</b><br>dispatch@nightward.example<br>W Kinzie St, River North, Chicago IL 60654 (fictional address)<br>License 122.SAMPLE-1047 · insured (sample)</div>
+   <div><h3>Follow</h3>Instagram <b id="handle">@nightward.chi</b><br><button class="copy" type="button" id="copyBtn">Copy handle</button></div>
+  </div>
+ </div>
+ <div class="word" aria-hidden="true">NIGHTWARD</div>
+ <div class="wrap"><p class="legal"><span>Demo concept site. Fictional business; the license number, insurance, stats, staff names, reviews, prices, response times and availability are samples. Photos and video: Pexels (stock, not our staff or events; signage painted out). Music: “Autofahren” by Mauro Urbina, Mixkit Stock Music Free License, cut into a loop.</span><span>Prices in USD. Illustrative, not a quote.</span></p></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="mbar" id="mbar"><p><b>A plan in a minute</b><span>Unarmed · licensed · sample</span></p><div class="mr"><button class="mcall" type="button" data-copy="(312) 555-0147" aria-label="Dispatch (312) 555-0147, copy number"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5l2.6.4 1.3 4-2 1.6a12 12 0 0 0 6 6l1.6-2 4 1.3.4 2.6a2 2 0 0 1-2 2.1A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2.1-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><a class="btn hot" href="#planner">Plan staffing</a></div></div>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US'),r10=n=>Math.round(n/10)*10;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* in-page links: smooth, the skip link moves focus, and "tonight" links switch the request form first */
+document.addEventListener('click',e=>{const tn=e.target.closest('[data-tonight]');if(tn){e.preventDefault();startTonight();return}
+ const pl=e.target.closest('[data-plan]');if(pl){preset(pl.dataset.plan);go2('planner');return}
+ const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1),t=document.getElementById(id);if(!t)return;e.preventDefault();
+ t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});if(a.classList.contains('skip')){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}});
+function go2(id,focusSel){const t=document.getElementById(id);if(!t)return;t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});if(focusSel){const f=$(focusSel);if(f)setTimeout(()=>f.focus({preventScroll:true}),reduce?0:650)}}
+/* reveals: only what starts below the fold is hidden, so content is readable even if observers never fire */
+if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ $$('.rv').forEach(el=>{if(el.closest('.hero'))return;if(el.getBoundingClientRect().top>innerHeight*.92){el.classList.add('pre');io.observe(el)}});
+ requestAnimationFrame(()=>$$('.hero .rv').forEach(el=>{el.classList.add('pre');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('pre')))}))}
+$$('img[loading=lazy]').forEach(im=>{if(im.complete&&im.naturalWidth)return;im.classList.add('lz');const d=()=>im.classList.remove('lz');im.addEventListener('load',d,{once:true});im.addEventListener('error',d,{once:true})});
+const toastEl=$('#toast');let toastT=0;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2800)}
+function copyText(t,label){const ok=()=>toast('Copied '+(label||t));if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,()=>toast(t));else toast(t)}
+$$('[data-copy]').forEach(b=>b.addEventListener('click',()=>{copyText(b.dataset.copy,b.dataset.copy+'. Dispatch, 24/7 (sample number).');SFX.tick()}));
+
+/* ---------- audio: one context, one bus. Music and every UI sound pass through it; nothing generated is noise ---------- */
+const AU={ctx:null};window.__nwAudio={level:0,playing:false};
+function auInit(){if(AU.ctx)return true;const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;const c=AU.ctx=new C();
+ /* late-night house, kept low under the page: a trust business first */
+ AU.out=c.createGain();AU.out.gain.value=.3;const lim=c.createDynamicsCompressor();lim.threshold.value=-12;lim.knee.value=6;lim.ratio.value=8;lim.attack.value=.004;lim.release.value=.25;AU.out.connect(lim);lim.connect(c.destination);
+ AU.an=c.createAnalyser();AU.an.fftSize=1024;AU.an.smoothingTimeConstant=.6;
+ AU.cue=c.createGain();AU.cue.gain.value=.6;AU.cue.connect(AU.out);return true}
+function meter(){if(!AU.an)return;const A=window.__nwAudio;if(!AU.td)AU.td=new Float32Array(AU.an.fftSize);AU.an.getFloatTimeDomainData(AU.td);let e=0;for(let i=0;i<AU.td.length;i++)e+=AU.td[i]*AU.td[i];const rms=Math.sqrt(e/AU.td.length);
+ AU.avg=AU.avg?AU.avg+(rms-AU.avg)*.015:rms;A.rms=rms;A.level=clamp(.35+(rms/Math.max(1e-4,AU.avg)-1)*1.4)}
+/* UI sounds: soft pitched tones with fast decays, oscillators only, so nothing can hiss */
+function tone(f,f2,dur,peak,type,when,glide){const c=AU.ctx,t=c.currentTime+(when||0),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur*(glide||.35));
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AU.cue);o.start(t);o.stop(t+dur+.03)}
+function duck(db,hold){if(!TR.mix)return;const c=AU.ctx,n=c.currentTime,p=TR.duck.gain;hold2(p);p.setTargetAtTime(Math.pow(10,-db/20),n,.015);p.setTargetAtTime(1,n+(hold||.25),.4)}
+const SFX={last:0,ok(){if(!TR.live||!AU.ctx)return false;const n=performance.now();if(n-this.last<45)return false;this.last=n;return true},
+ tick(){if(!this.ok())return;tone(1320,1180,.1,.018,'sine')},
+ pick(){if(!this.ok())return;tone(784,880,.12,.024,'sine');tone(1568,0,.07,.006,'sine',.012)},
+ /* a soft two-note radio chirp when the team changes size */
+ radio(up){if(!this.ok())return;duck(2,.15);const a=up?660:880,b=up?880:660;tone(a,0,.07,.022,'sine');tone(b,0,.09,.022,'sine',.08)},
+ warn(){if(!this.ok())return;tone(330,300,.22,.026,'sine');tone(311,280,.22,.018,'sine',.06)},
+ done(){if(!TR.live||!AU.ctx)return;[392,494,587,784].forEach((f,i)=>tone(f,0,1,.024,'sine',i*.11))}};
+
+/* ---------- the music: Mixkit "Autofahren" by Mauro Urbina, a seamless 16-bar loop at 117 bpm, sound on by default ---------- */
+const TR={on:true,live:false,starting:false,buf:null,ab:null,dec:null,src:null,zone:'',LOOP:32.820513};
+const sndBtn=$('#snd'),sndLbl=$('#sndLbl'),sndSt=$('#sndSt'),hsnd=$('#hsnd'),hsndT=$('#hsndT');
+if(store.get('nw-sound')==='0')TR.on=false;
+const pref=v=>store.set('nw-sound',v?'1':'0');
+function sndUI(){sndBtn.setAttribute('aria-pressed',TR.on);sndLbl.textContent=TR.on?'Sound on':'Sound off';sndBtn.setAttribute('aria-label',TR.on?'Sound on, turn off':'Sound off, turn on');const w=TR.on&&!TR.live&&!TR.starting;document.body.classList.toggle('snd-wait',w);
+ hsndT.textContent=w?'Tap anywhere to start the music':TR.on?'Sound on · late-night house':'Sound off';hsnd.classList.toggle('off',!TR.on)}
+function trFetch(){if(TR.ab)return TR.ab;const a=document.createElement('audio'),op=a.canPlayType('audio/webm; codecs="opus"'),list=op?['assets/track.webm','assets/track.mp3']:['assets/track.mp3','assets/track.webm'];
+ TR.ab=fetch(list[0]).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>null).then(first=>({first,list}));return TR.ab}
+function dec(ab){return new Promise((res,rej)=>{try{const p=AU.ctx.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej)}catch(e){rej(e)}})}
+function trLoad(){if(TR.dec)return TR.dec;
+ TR.dec=trFetch().then(async({first,list})=>{let b=null;if(first)try{b=await dec(first)}catch(e){}
+  if(!b){const r=await fetch(list[1]);if(!r.ok)throw 0;b=await dec(await r.arrayBuffer())}
+  const d=b.getChannelData(0);let lead=0;while(lead<4096&&Math.abs(d[lead])<1e-5)lead++;TR.ls=lead/b.sampleRate;TR.le=Math.min(b.duration,TR.ls+TR.LOOP);TR.buf=b;return b});
+ TR.dec.catch(()=>{TR.dec=null;TR.ab=null});return TR.dec}
+function trChain(){if(TR.lp)return;const c=AU.ctx;TR.lp=c.createBiquadFilter();TR.lp.type='lowpass';TR.lp.frequency.value=20000;TR.lp.Q.value=.5;
+ TR.mix=c.createGain();TR.duck=c.createGain();TR.fade=c.createGain();TR.fade.gain.value=0;
+ TR.lp.connect(TR.mix);TR.mix.connect(TR.duck);TR.duck.connect(TR.fade);TR.fade.connect(AU.out);TR.fade.connect(AU.an)}
+const hold2=p=>{const n=AU.ctx.currentTime;p.cancelAndHoldAtTime?p.cancelAndHoldAtTime(n):(p.cancelScheduledValues(n),p.setValueAtTime(p.value,n))};
+function say(m){sndSt.textContent=m}
+function begin(){if(!auInit()){say('This browser cannot play audio.');return}const c=AU.ctx;
+ try{const u=c.createBufferSource();u.buffer=c.createBuffer(1,1,22050);u.connect(c.destination);u.start(0)}catch(e){}
+ const p=c.resume();if(c.state==='running')go();else if(p&&p.then)p.then(()=>{if(c.state==='running')go()}).catch(()=>{})}
+function go(){if(!TR.on||TR.live||TR.starting)return;const c=AU.ctx;TR.starting=true;trChain();sndUI();
+ trLoad().then(()=>{if(!TR.on||!TR.starting)return;const st=c.currentTime+.05,s=c.createBufferSource();s.buffer=TR.buf;s.loop=true;s.loopStart=TR.ls;s.loopEnd=TR.le;s.connect(TR.lp);s.start(st,TR.ls);
+  if(TR.src){try{TR.src.stop(st+3)}catch(e){}}TR.src=s;hold2(TR.fade.gain);TR.fade.gain.setValueAtTime(TR.fade.gain.value,st);TR.fade.gain.setTargetAtTime(1,st,reduce?.2:1.8);
+  TR.starting=false;TR.live=true;sndUI();say('Sound on. Autofahren, from Mixkit.')})
+ .catch(()=>{TR.starting=false;say('The music could not load. Everything else works without it.');sndUI()})}
+function soundOff(){TR.on=false;pref(0);const was=TR.live||TR.starting;TR.live=false;TR.starting=false;sndUI();say('Sound off.');if(!AU.ctx||!was)return;
+ const c=AU.ctx,n=c.currentTime;hold2(TR.fade.gain);TR.fade.gain.setTargetAtTime(0,n,.4);const s=TR.src;setTimeout(()=>{if(TR.src===s&&!TR.live&&!TR.starting){try{s.stop()}catch(e){}TR.src=null}},3000)}
+function toggle(){if(TR.live||TR.starting){soundOff();return}TR.on=true;pref(1);sndUI();begin()}
+sndBtn.addEventListener('click',toggle);
+/* on by default: try at once, else start on the first gesture anywhere. The gesture is never swallowed. */
+const GEV=['pointerdown','pointerup','touchend','keydown','click'];
+function firstGesture(e){if(!TR.on||TR.live||TR.starting){if(TR.live||!TR.on)disarm();return}
+ if(e.type==='pointerdown'&&e.pointerType!=='mouse')return;if(e.type==='pointerup'&&e.pointerType==='mouse')return;if(e.type==='keydown'&&(e.key==='Escape'||e.key==='Tab'||e.repeat))return;
+ if(e.target&&e.target.closest&&e.target.closest('[data-snd]'))return;begin()}
+const disarm=()=>GEV.forEach(t=>removeEventListener(t,firstGesture,true));GEV.forEach(t=>addEventListener(t,firstGesture,true));
+function tryAutoplay(){if(!TR.on)return;
+ const pol=navigator.getAutoplayPolicy?(()=>{try{return navigator.getAutoplayPolicy('audiocontext')}catch(e){return''}})():'';
+ if(pol==='allowed'){begin();return}if(pol==='disallowed'||pol==='allowed-muted')return;
+ const sr=8000,n=800,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>[...s].forEach((ch,i)=>v.setUint8(o+i,ch.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ const url=URL.createObjectURL(new Blob([b],{type:'audio/wav'})),a=new Audio(url);a.volume=.01;
+ const done=()=>setTimeout(()=>URL.revokeObjectURL(url),4000);const p=a.play();if(p&&p.then)p.then(()=>{a.pause();done();if(TR.on&&!TR.live&&!TR.starting)begin()}).catch(done)}
+sndUI();tryAutoplay();
+document.body.classList.add('hint-on');setTimeout(()=>document.body.classList.remove('hint-on'),7000);
+document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend();else AU.ctx.resume()});
+
+/* ---------- hero: the skyline after dark ---------- */
+const heroV=$('#heroV'),frame=$('#frame'),heroSec=$('#top');
+function heroVideo(){if(reduce||heroV.src)return;heroV.src=innerWidth<=1020?heroV.dataset.sd:heroV.dataset.hd;heroV.addEventListener('playing',()=>heroV.classList.add('on'),{once:true});const p=heroV.play();if(p&&p.catch)p.catch(()=>{})}
+if(document.readyState==='complete')setTimeout(heroVideo,300);else addEventListener('load',()=>setTimeout(heroVideo,300));
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{if(!heroV.src)return;es[0].isIntersecting?heroV.play().catch(()=>{}):heroV.pause()}).observe(frame);
+function heroFrame(){const r=heroSec.getBoundingClientRect();if(r.bottom<0||reduce)return;const p=clamp(-r.top/Math.max(1,r.height));frame.style.setProperty('--hz',(1.04+p*.12).toFixed(4))}
+
+/* ---------- film: the word DOORS with a festival crowd moving through it ---------- */
+const filmv=$('#filmv');
+let filmOn=false;const filmLoad=()=>{if(filmv.src||reduce||!filmOn||scrollY<innerHeight*.2)return;filmv.src=innerWidth<=1020?filmv.dataset.sd:filmv.dataset.hd;filmv.play().catch(()=>{})};
+addEventListener('scroll',filmLoad,{passive:true});
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{filmOn=es[0].isIntersecting;filmLoad();if(!filmv.src)return;filmOn?filmv.play().catch(()=>{}):filmv.pause()},{rootMargin:'200px 0px'}).observe($('#film'));
+
+/* ---------- signature: the staffing planner ----------
+   Ratios and rates are illustrative samples for Chicago in 2026, used to start a conversation, not a standard. */
+const GSTEPS=[25,50,75,100,125,150,180,220,260,300,350,400,500,600,750,900,1000,1250,1500,2000,2500,3000,4000,5000];
+const TYPES={bar:{n:'Bar or nightclub',s:'bar or club',ratio:75},wedding:{n:'Wedding or private party',s:'wedding or private party',ratio:125},corporate:{n:'Corporate event',s:'corporate event',ratio:150},concert:{n:'Concert or festival',s:'concert or festival',ratio:100},campus:{n:'College or campus event',s:'campus event',ratio:75}};
+const RATE={door:44,floor:42,ent:44,sup:62};
+const ROLE={door:{n:'Door / ID',l:'D',c:'#ff9466'},floor:{n:'Roaming floor',l:'F',c:'#8fd0b9'},ent:{n:'Entrance, line & wand',l:'L',c:'#efe9de'},sup:{n:'Supervisor',l:'S',c:'#0d1222'}};
+const ADDN={scan:'ID scanning',wand:'Wand check',barrier:'Crowd barriers',radio:'Radio kit',sup:'Supervisor on site',report:'Incident report pack',female:'Female staff requested'};
+const P={type:'bar',gi:6,alc:'yes',io:'in',ent:1,start:1260,end:1560,date:'',rec:'once',nights:2,add:{radio:true,report:true}};
+const F=$('#planF'),gIn=$('#guests'),gOut=$('#guestsV'),entV=$('#entV'),entM=$('#entM'),entP=$('#entP'),tS=$('#tStart'),tE=$('#tEnd'),pDate=$('#pDate'),dNote=$('#dNote'),wkBox=$('#wkBox'),nightsSel=$('#nights');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=new Date();today.setHours(12,0,0,0);
+const dOf=s=>new Date(s+'T12:00:00');
+const niceD=s=>dOf(s).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const shortD=s=>dOf(s).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+function fmtT(m){const d=Math.floor(m/1440),mm=m%1440,h=Math.floor(mm/60),mi=mm%60,ap=h<12?'a.m.':'p.m.',h12=h%12||12;if(mm===0)return 'midnight';if(mm===720)return 'noon';return h12+(mi?':'+String(mi).padStart(2,'0'):'')+' '+ap}
+/* start: 6 a.m. to 11:30 p.m.; end: up to 8 a.m. the next morning */
+for(let m=360;m<=1410;m+=30)tS.add(new Option(fmtT(m),m));
+function fillEnd(){const cur=P.end;tE.innerHTML='';for(let m=P.start+60;m<=1920;m+=30){const o=new Option(fmtT(m)+(m>=1440?' (next day)':''),m);tE.add(o)}
+ tE.value=String(Math.min(1920,Math.max(P.start+60,cur)));if(tE.selectedIndex<0)tE.value=String(P.start+60);P.end=+tE.value}
+function holiday(d){const y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate(),wd=d.getDay(),nth=Math.ceil(dd/7),last=dd+7>new Date(y,m,0).getDate();
+ if(m===12&&dd===31)return'New Year’s Eve';if(m===1&&dd===1)return'New Year’s Day';if(m===3&&dd===17)return'St. Patrick’s Day';if(m===7&&dd===4)return'Fourth of July';if(m===10&&dd===31)return'Halloween';
+ if(m===12&&(dd===24||dd===25))return'Christmas';if(m===11&&wd===4&&nth===4)return'Thanksgiving';if(m===11&&wd===3&&nth===4&&dd+1<=30)return'Thanksgiving Eve';if(m===5&&wd===1&&last)return'Memorial Day';if(m===9&&wd===1&&nth===1)return'Labor Day';return''}
+(function defDate(){const d=new Date(today);d.setDate(d.getDate()+3);while(d.getDay()!==6)d.setDate(d.getDate()+1);P.date=iso(d);pDate.min=iso(today);const mx=new Date(today);mx.setFullYear(mx.getFullYear()+1);pDate.max=iso(mx)})();
+
+function compute(){const T=TYPES[P.type],g=GSTEPS[P.gi],ent=P.ent,A=P.add,why=[];
+ const fa=P.alc==='no'?1.4:P.alc==='heavy'?.7:1,fo=P.io==='out'?.85:1,fl=P.end>1500?.85:1;
+ const ratio=Math.max(25,Math.round(T.ratio*fa*fo*fl/5)*5);
+ let floor=(g<60&&P.alc!=='heavy')?0:Math.ceil(g/ratio);
+ const xid=(P.alc!=='no'&&g>300)?Math.floor((g-1)/500):0;
+ const door=ent+xid;
+ const queue=(['bar','concert','campus'].includes(P.type)&&g>=250)?Math.max(1,Math.floor(g/1000)):0;
+ const wand=A.wand?ent:0,entr=queue+wand;
+ let sub=door+floor+entr;
+ let minAdd=0;if(P.alc!=='no'&&sub<2){minAdd=2-sub;floor+=minAdd;sub=2}
+ const supNeed=A.sup||sub>=6||(P.type==='concert'&&g>=500);const sup=supNeed?1+Math.floor(sub/25):0;
+ const total=sub+sup;
+ why.push('<b>'+door+' on the door</b> checking IDs and counting in: one at each of your '+ent+' entrance'+(ent>1?'s':'')+(xid?', plus '+xid+' extra at the main door, because '+g.toLocaleString('en-US')+' guests means a steady line at peak':'')+'.');
+ if(floor)why.push('<b>'+floor+' roaming</b> on the floor: about one for every '+ratio+' guests at a '+T.s+(minAdd?' (raised to meet our two-guard minimum when alcohol is served)':'')+'.');
+ else why.push('<b>No separate floor guard</b>: under 60 guests, the door team can see the whole room.');
+ const fx=[];if(P.alc==='heavy')fx.push('heavy late-night drinking (30% tighter)');if(P.alc==='no')fx.push('no alcohol (40% looser)');if(P.io==='out')fx.push('an outdoor site with more ground to cover (15% tighter)');if(P.end>1500)fx.push('a finish after 1 a.m. (15% tighter)');
+ if(fx.length)why.push('The ratio moved for '+fx.join(', ')+'.');
+ if(queue)why.push('<b>'+queue+' line manager'+(queue>1?'s':'')+'</b> outside: '+g.toLocaleString('en-US')+' guests at a '+T.s+' usually means a line on the sidewalk to keep tidy and friendly.');
+ if(wand)why.push('<b>'+wand+' on wand checks</b>, one per entrance, so ID checks don’t slow down.');
+ if(sup)why.push('<b>'+(sup>1?sup+' supervisors':'A supervisor')+'</b> running the radio and talking to your manager'+(A.sup?' (you asked for one)':sub>=6?' (we add one from 6 guards'+(sup>1?', plus one per 25':'')+')':' (standard for large concerts)')+'.');
+ if(A.female)why.push('<b>At least one woman</b> on the team, who handles bag and wand checks for female guests.');
+ return{g,ratio,door,floor,entr,queue,wand,sup,total,xid,why,base:T.ratio}}
+
+function price(c){const A=P.add,d=dOf(P.date),hol=holiday(d),wkd=d.getDay()===5||d.getDay()===6,days=Math.round((d-today)/864e5),short=days<2;
+ const dur=(P.end-P.start)/60,bill=Math.max(4,dur),am=Math.max(0,P.end-Math.max(P.start,1440))/60;
+ const weekly=P.rec==='weekly',n=P.nights;let mult=1;const adj=[];
+ if(weekly){const wn=Math.min(2,n),mix=(wn*1.1+(n-wn))/n;mult=mix*.9;adj.push(['dn','Weekly contract −10%']);if(wn)adj.push(['up',wn===n?'Fri & Sat +10%':wn+' weekend nights +10%'])}
+ else{if(hol){mult+=.5;adj.push(['up',hol+' +50%'])}else if(wkd){mult+=.1;adj.push(['up','Weekend +10%'])}if(short){mult+=.15;adj.push(['up','Short notice +15%'])}}
+ if(am>0)adj.push(['up','After midnight +$5/hr × '+(+am.toFixed(1))+' hr']);
+ if(dur<4)adj.push(['','4-hour minimum']);
+ const base=(c.door*RATE.door+c.floor*RATE.floor+c.entr*RATE.ent+c.sup*RATE.sup)*bill;
+ const late=c.total*am*5,labour=base*mult+late;
+ const lines=[['Labor, '+c.total+' × '+(+bill.toFixed(1))+' hr',base*mult],late?['After-midnight hours',late]:null].filter(Boolean);
+ let adds=0;const sec=4*P.ent+(c.queue?6:0);
+ const al=[];if(A.scan)al.push(['ID scanning, '+c.door+' post'+(c.door>1?'s':''),60*c.door]);if(A.wand)al.push(['Wands, '+P.ent,20*P.ent]);if(A.barrier)al.push(['Barriers, '+sec+' sections'+(weekly?'':' + delivery'),14*sec+(weekly?0:120)]);if(A.radio)al.push(['Radios, '+c.total,12*c.total]);if(A.report)al.push(['Incident report pack',40]);
+ al.forEach(x=>{adds+=x[1];lines.push(x)});
+ const night=labour+adds;return{dur,bill,am,mult,adj,labour,adds,night,lo:r10(night),hi:r10(night*1.15),rate:labour/(c.total*bill),lines,weekly,n,hol,wkd,short,days}}
+
+/* ---------- the floor diagram: where everyone stands ---------- */
+const svgF=$('#floor'),legend=$('#legend');let prevKeys=new Set();
+const ENT=[{x:240,y:246,s:'b',n:'main'},{x:34,y:112,s:'l'},{x:446,y:112,s:'r'},{x:122,y:246,s:'b'},{x:358,y:246,s:'b'},{x:34,y:196,s:'l'}];
+function feats(){const t=P.type,alc=P.alc!=='no',f=[];
+ if(t==='bar'){f.push({x:52,y:36,w:170,h:16,l:alc?'BAR':'LOUNGE'});f.push({x:252,y:58,w:150,h:96,l:'DANCE FLOOR',d:1});f.push({x:404,y:32,w:34,h:22,l:'WC'})}
+ if(t==='wedding'){f.push({x:176,y:32,w:150,h:14,l:'HEAD TABLE'});f.push({x:196,y:74,w:110,h:74,l:'DANCE FLOOR',d:1});if(alc)f.push({x:366,y:32,w:70,h:14,l:'BAR'});
+  [[74,84],[118,84],[74,132],[118,132],[74,180],[118,180],[364,92],[408,92],[364,146],[408,146]].forEach(p=>f.push({c:1,x:p[0],y:p[1],r:12}))}
+ if(t==='corporate'){f.push({x:170,y:30,w:140,h:16,l:'STAGE'});if(alc)f.push({x:52,y:34,w:82,h:14,l:'BAR'});f.push({x:182,y:194,w:100,h:13,l:'REGISTRATION'});
+  [[200,92],[250,92],[300,92],[200,140],[250,140],[300,140]].forEach(p=>f.push({c:1,x:p[0],y:p[1],r:7}))}
+ if(t==='concert'){f.push({x:110,y:28,w:260,h:26,l:'STAGE'});f.push({line:1,x1:104,y1:68,x2:376,y2:68,l:'PIT BARRIER'});f.push({x:222,y:150,w:36,h:22,l:'FOH'});if(alc){f.push({x:44,y:96,w:16,h:70,l:'BAR',v:1});f.push({x:420,y:96,w:16,h:70,l:'BAR',v:1})}}
+ if(t==='campus'){f.push({x:170,y:30,w:140,h:18,l:'STAGE'});f.push({x:180,y:62,w:120,h:76,l:'DANCE FLOOR',d:1});f.push({x:52,y:34,w:84,h:14,l:'COAT CHECK'});if(alc)f.push({x:360,y:34,w:70,h:14,l:'BAR'})}
+ ENT.slice(0,P.ent).forEach((e,i)=>{if(e.s==='b')f.push({g:1,x:e.x-(i?52:76),y:e.y-26,w:i?30:54,h:18});else if(e.s==='l')f.push({g:1,x:e.x+10,y:e.y-28,w:34,h:18});else f.push({g:1,x:e.x-44,y:e.y-28,w:34,h:18})});
+ return f}
+function hit(x,y,f){for(const q of f){if(q.c){if(Math.hypot(x-q.x,y-q.y)<q.r+12)return true;continue}if(q.line){if(Math.abs(y-q.y1)<14&&x>q.x1-10&&x<q.x2+10)return true;continue}if(x>q.x-12&&x<q.x+q.w+12&&y>q.y-12&&y<q.y+q.h+12)return true}return false}
+function spread(pts,n){if(!n)return[];const out=[];let cand=pts.slice();const c={x:240,y:130};cand.sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y));out.push(cand.shift());
+ while(out.length<n&&cand.length){let bi=0,bd=-1;cand.forEach((p,i)=>{const d=Math.min(...out.map(o=>Math.hypot(o.x-p.x,o.y-p.y)));if(d>bd){bd=d;bi=i}});out.push(cand.splice(bi,1)[0])}return out}
+function mk(key,x,y,role,title,extra){const R=ROLE[role],isSup=role==='sup';const nw=!prevKeys.has(key);
+ const body=isSup?'<circle r="10.5" fill="#0d1222" stroke="#ff9466" stroke-width="2"/><circle r="5.5" fill="none" stroke="#efe9de" stroke-width="1"/><text y="3.4" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" fill="#ff9466">S</text>':'<circle r="10" fill="'+R.c+'" stroke="#0d1222" stroke-width="2"/><text y="3.4" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="600" fill="#0d1222">'+R.l+'</text>';
+ return'<g class="mk'+(nw&&!reduce?' new':'')+'" data-k="'+key+'" transform="translate('+x+' '+y+')"><g class="pp"><g class="rm'+(role==='floor'&&!reduce?' pt':'')+'" style="animation-delay:-'+((x*7+y*3)%9)+'s">'+body+(extra||'')+'</g></g><title>'+esc(title)+'</title></g>'}
+function draw(c){const f=feats(),out=P.io==='out',keys=new Set();let s='<defs><pattern id="gr" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#2a3a36"/><circle cx="7" cy="7" r=".7" fill="#263330"/></pattern></defs>';
+ s+='<rect x="0" y="252" width="480" height="88" fill="#10172a"/><text x="14" y="330" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="1.5" fill="#6f7a99">'+(out?'STREET · ENTRY PLAZA':'SIDEWALK · LINE')+'</text>';
+ s+=out?'<rect x="34" y="22" width="412" height="224" rx="18" fill="#132321"/><rect x="34" y="22" width="412" height="224" rx="18" fill="url(#gr)"/><rect x="34" y="22" width="412" height="224" rx="18" fill="none" stroke="#5d6f9a" stroke-width="2" stroke-dasharray="7 5"/><text x="440" y="16" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="8.5" letter-spacing="1.5" fill="#6f7a99">FENCE LINE</text>'
+  :'<rect x="34" y="22" width="412" height="224" fill="#18213a" stroke="#3d4a6e" stroke-width="3"/>';
+ f.forEach(q=>{if(q.g)return;if(q.c){s+='<circle cx="'+q.x+'" cy="'+q.y+'" r="'+q.r+'" fill="#222c48" stroke="#3d4a6e"/>';return}
+  if(q.line){s+='<line x1="'+q.x1+'" y1="'+q.y1+'" x2="'+q.x2+'" y2="'+q.y2+'" stroke="#9ea6bc" stroke-width="2.5" stroke-dasharray="3 3"/><text x="'+q.x2+'" y="'+(q.y1+12)+'" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing="1.2" fill="#7c86a3">'+q.l+'</text>';return}
+  s+='<rect x="'+q.x+'" y="'+q.y+'" width="'+q.w+'" height="'+q.h+'" rx="2" fill="'+(q.d?'none':'#26314f')+'" stroke="'+(q.d?'#4b5a84':'#3d4a6e')+'"'+(q.d?' stroke-dasharray="4 4"':'')+'/>';
+  if(q.v)s+='<text transform="translate('+(q.x+q.w/2+3)+' '+(q.y+q.h/2)+') rotate(-90)" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing="1.2" fill="#9ea6bc">'+q.l+'</text>';
+  else s+='<text x="'+(q.x+q.w/2)+'" y="'+(q.d?q.y+q.h/2+3:q.y+q.h/2+3)+'" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="'+(q.d?8.5:8)+'" letter-spacing="1.2" fill="#9ea6bc">'+q.l+'</text>'});
+ /* entrances: a gap in the wall and a small label */
+ const es=ENT.slice(0,P.ent);
+ es.forEach((e,i)=>{const gap=e.s==='b'?'<rect x="'+(e.x-20)+'" y="'+(e.y-4)+'" width="40" height="8" fill="'+(out?'#10172a':'#10172a')+'"/>':'<rect x="'+(e.x-4)+'" y="'+(e.y-20)+'" width="8" height="40" fill="#10172a"/>';
+  s+=gap;const lx=e.s==='b'?e.x-24:e.s==='l'?e.x+16:e.x-16,ly=e.s==='b'?e.y-14:e.y-16,an=e.s==='b'||e.s==='r'?'end':'start';
+  s+='<text x="'+lx+'" y="'+ly+'" text-anchor="'+an+'" font-family="IBM Plex Mono,monospace" font-size="8.5" letter-spacing="1" fill="#efe9de" opacity=".75">E'+(i+1)+(i===0?' MAIN':'')+'</text>'});
+ /* barriers: a switchback lane in front of the main door, short fences at the others */
+ if(P.add.barrier){const m=es[0];let b='<g stroke="#cfd2db" stroke-width="2" stroke-linecap="round" opacity=".85">';
+  b+='<path d="M'+(m.x+26)+' 262H'+(m.x+150)+'M'+(m.x+46)+' 284H'+(m.x+170)+'M'+(m.x+26)+' 306H'+(m.x+150)+'" fill="none"/>';
+  [26,150].forEach(o=>{b+='<circle cx="'+(m.x+o)+'" cy="262" r="2.2" fill="#cfd2db"/><circle cx="'+(m.x+o)+'" cy="306" r="2.2" fill="#cfd2db"/>'});[46,170].forEach(o=>b+='<circle cx="'+(m.x+o)+'" cy="284" r="2.2" fill="#cfd2db"/>');
+  es.slice(1).forEach(e=>{if(e.s==='b')b+='<path d="M'+(e.x-24)+' 262v22M'+(e.x+24)+' 262v22"/>';else if(e.s==='l')b+='<path d="M8 '+(e.y-24)+'h18M8 '+(e.y+24)+'h18"/>';else b+='<path d="M454 '+(e.y-24)+'h18M454 '+(e.y+24)+'h18"/>'});
+  s+=b+'</g>'}
+ /* staff */
+ let st='',fem=P.add.female;
+ es.forEach((e,i)=>{const k='d'+i;keys.add(k);st+=mk(k,e.x,e.y,'door','Door and ID check, entrance '+(i+1),fem&&i===0?'<circle cx="8" cy="-8" r="3.6" fill="#efe9de" stroke="#0d1222" stroke-width="1.5"/>':'')});
+ const xShown=Math.min(4,c.xid);for(let i=0;i<xShown;i++){const k='x'+i,m=es[0];keys.add(k);st+=mk(k,m.x+(i%2?-1:1)*(26+Math.floor(i/2)*22),m.y,'door','Extra ID checker at the main door')}
+ if(c.wand)es.forEach((e,i)=>{const k='w'+i;keys.add(k);const x=e.s==='b'?e.x:e.s==='l'?13:467,y=e.s==='b'?e.y+26:e.y;st+=mk(k,x,y,'ent','Wand check, entrance '+(i+1))});
+ for(let i=0;i<c.queue;i++){const k='q'+i,m=es[0];keys.add(k);st+=mk(k,m.x+(P.add.barrier?-1:1)*(46+i*26),300,'ent','Line manager outside the main entrance')}
+ const supPos=[[300,218],[180,186],[400,206]];const supShown=Math.min(3,c.sup);for(let i=0;i<supShown;i++){const k='s'+i;keys.add(k);const p=supPos[i%3];st+=mk(k,p[0],p[1],'sup','Supervisor'+(i?'':' near the main door'))}
+ const pts=[];for(let y=78;y<=206;y+=32)for(let x=66;x<=414;x+=29){if(!hit(x,y,f)&&!supPos.slice(0,supShown).some(p=>Math.hypot(p[0]-x,p[1]-y)<30))pts.push({x,y})}
+ const shown=Math.min(c.floor,pts.length,18),fl=spread(pts,shown);fl.forEach((p,i)=>{const k='f'+i;keys.add(k);st+=mk(k,p.x,p.y,'floor','Roaming floor guard')});
+ const more=[];if(c.xid>xShown)more.push('+'+(c.xid-xShown)+' ID AT MAIN');if(c.floor>shown)more.push('+'+(c.floor-shown)+' MORE ON THE FLOOR');if(c.sup>supShown)more.push('+'+(c.sup-supShown)+' SUPERVISOR'+(c.sup-supShown>1?'S':''));if(more.length)s+='<text x="470" y="330" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8fd0b9">'+more.join(' · ')+'</text>';
+ svgF.innerHTML='<title id="floorT">Floor plan of your event showing staff positions</title><desc id="floorD"></desc>'+s+st;
+ $('#floorD').textContent=TYPES[P.type].n+', '+(out?'outdoor':'indoor')+', '+P.ent+' entrance'+(P.ent>1?'s':'')+'. '+c.door+' door and ID, '+c.floor+' roaming, '+c.entr+' entrance and line, '+c.sup+' supervisor.';
+ prevKeys=keys;
+ const lg=[['door',c.door],['floor',c.floor],['ent',c.entr],['sup',c.sup]].filter(x=>x[1]).map(([r,n])=>'<li><i style="background:'+(r==='sup'?'#0d1222;border:2px solid #ff9466;color:#ff9466':ROLE[r].c)+'">'+ROLE[r].l+'</i>'+ROLE[r].n+' <b>×'+n+'</b></li>');
+ if(P.add.barrier)lg.push('<li><i class="ln"></i>Crowd barriers</li>');if(fem)lg.push('<li><i style="background:#efe9de;width:10px;height:10px"></i>Female guard on the team</li>');
+ legend.innerHTML=lg.join('')}
+
+/* ---------- read-outs ---------- */
+let lastTotal=0,lastC=null,lastPr=null;
+function render(){const c=compute();if(!P.date)return;const pr=price(c);lastC=c;lastPr=pr;
+ gOut.textContent=c.g.toLocaleString('en-US')+(c.g>=5000?'+':'');gIn.setAttribute('aria-valuetext',c.g.toLocaleString('en-US')+' guests');gIn.style.setProperty('--f',(P.gi/23*100).toFixed(1)+'%');
+ entV.textContent=P.ent;entM.disabled=P.ent<=1;entP.disabled=P.ent>=6;
+ $('#fTitle').textContent=TYPES[P.type].n;$('#fSub').textContent=(P.io==='out'?'outdoor':'indoor')+' · '+P.ent+' entrance'+(P.ent>1?'s':'')+' · '+c.g.toLocaleString('en-US')+' guests';
+ draw(c);
+ $('#why').innerHTML=c.why.map(w=>'<li>'+w+'</li>').join('');
+ $('#ratio').textContent='Illustrative ratio: 1 roaming guard per '+c.ratio+' guests (base '+c.base+' for a '+TYPES[P.type].s+', adjusted for alcohol, setting and finish time).';
+ $('#tHead').textContent=c.total+(c.total===1?' guard':' staff');$('#tHeadS').textContent='for '+c.g.toLocaleString('en-US')+' guests, '+fmtT(P.start)+' to '+fmtT(P.end)+(P.end>1440?' (overnight)':'');
+ const rl=[['door',c.door],['floor',c.floor],['ent',c.entr],['sup',c.sup]];
+ $('#roles').innerHTML=rl.map(([r,n])=>'<li><span>'+ROLE[r].n+'</span><b>'+n+'</b><span class="bar2"><i style="--w:'+(n/c.total*100).toFixed(1)+'%;--c:'+(r==='door'?'#c8532a':r==='floor'?'#2c6b57':r==='ent'?'#5a6175':'#121828')+'"></i></span></li>').join('');
+ $('#tRate').textContent='$'+pr.rate.toFixed(0);$('#tHours').textContent=(+pr.bill.toFixed(1))+' hrs';$('#tHoursS').textContent=pr.dur<4?'billed (4-hr minimum)':'billed per guard';
+ $('#adj').innerHTML=pr.adj.map(a=>'<span class="'+a[0]+'">'+esc(a[1])+'</span>').join('');
+ $('#estK').textContent=pr.weekly?'Per night on contract · sample':'Estimated total · sample';
+ $('#tTotal').textContent=usd(pr.lo)+'–'+usd(pr.hi).slice(1);$('#tTotalS').textContent=pr.weekly?'per night, labor and add-ons':'for the night, labor and add-ons';
+ const wk=$('#wkly');if(pr.weekly){wk.classList.add('on');wk.innerHTML='About <b>'+usd(pr.lo*pr.n)+'–'+usd(pr.hi*pr.n).slice(1)+' a week</b> for '+pr.n+' night'+(pr.n>1?'s':'')+', or roughly '+usd(r10(pr.lo*pr.n*4.33))+'–'+usd(r10(pr.hi*pr.n*4.33)).slice(1)+' a month.'+(P.add.barrier?' Barrier delivery ($120) once, at the start.':'')}else wk.classList.remove('on');
+ $('#lines').innerHTML=pr.lines.map(l=>'<li><span>'+esc(l[0])+'</span><span>'+usd(l[1])+'</span></li>').join('');
+ const d=dOf(P.date),hol=pr.hol;
+ dNote.innerHTML=pr.weekly?'Weekly from '+esc(shortD(P.date))+'. Holidays billed at time and a half.':esc(niceD(P.date))+(hol?' · <b>'+esc(hol)+' rate</b>':pr.wkd?' · weekend rate':' · weekday rate')+(pr.short?' · <b>short notice</b>':'');
+ if(lastTotal&&c.total!==lastTotal)SFX.radio(c.total>lastTotal);lastTotal=c.total}
+
+/* ---------- inputs ---------- */
+function syncForm(){F.querySelector('[name=type][value='+P.type+']').checked=true;F.querySelector('[name=alc][value='+P.alc+']').checked=true;F.querySelector('[name=io][value='+P.io+']').checked=true;F.querySelector('[name=rec][value='+P.rec+']').checked=true;
+ gIn.value=P.gi;tS.value=String(P.start);fillEnd();tE.value=String(P.end);pDate.value=P.date;nightsSel.value=String(P.nights);wkBox.classList.toggle('on',P.rec==='weekly');
+ $$('#adds input').forEach(i=>i.checked=!!P.add[i.value])}
+F.addEventListener('change',e=>{const t=e.target;
+ if(t.name==='type'){P.type=t.value;SFX.pick()}else if(t.name==='alc'){P.alc=t.value;SFX.pick()}else if(t.name==='io'){P.io=t.value;SFX.pick()}
+ else if(t.name==='rec'){P.rec=t.value;wkBox.classList.toggle('on',P.rec==='weekly');SFX.pick()}else if(t.name==='add'){P.add[t.value]=t.checked;SFX.tick()}
+ else if(t===tS){P.start=+tS.value;if(P.end<=P.start)P.end=P.start+240;fillEnd();tE.value=String(Math.min(1920,P.end));P.end=+tE.value}
+ else if(t===tE){P.end=+tE.value}else if(t===pDate){if(t.value&&t.value>=pDate.min)P.date=t.value;else t.value=P.date}else if(t===nightsSel){P.nights=+nightsSel.value}
+ $$('.pill').forEach(p=>p.setAttribute('aria-pressed','false'));render()});
+gIn.addEventListener('input',()=>{P.gi=+gIn.value;render()});
+entM.addEventListener('click',()=>{if(P.ent>1){P.ent--;render()}});entP.addEventListener('click',()=>{if(P.ent<6){P.ent++;render()}});
+const PRESETS={
+ bar:{type:'bar',gi:6,alc:'heavy',io:'in',ent:1,start:1260,end:1560,rec:'weekly',nights:2,add:{scan:true,radio:true,report:true}},
+ wedding:{type:'wedding',gi:6,alc:'yes',io:'in',ent:1,start:1020,end:1380,rec:'once',add:{radio:true,female:true}},
+ corporate:{type:'corporate',gi:9,alc:'yes',io:'in',ent:2,start:1080,end:1320,rec:'once',add:{radio:true,report:true}},
+ concert:{type:'concert',gi:20,alc:'yes',io:'out',ent:3,start:960,end:1380,rec:'once',add:{wand:true,barrier:true,radio:true,sup:true,report:true,female:true}},
+ campus:{type:'campus',gi:13,alc:'no',io:'in',ent:2,start:1200,end:1500,rec:'once',add:{scan:true,radio:true,sup:true,report:true}}};
+function preset(k){const p=PRESETS[k];if(!p)return;Object.assign(P,JSON.parse(JSON.stringify(p)));if(!p.nights)P.nights=2;syncForm();$$('.pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.preset===k?'true':'false'));render()}
+$$('.pill').forEach(b=>b.addEventListener('click',()=>{preset(b.dataset.preset);SFX.pick()}));
+syncForm();render();
+$('#planBook').addEventListener('click',()=>{const c=lastC,pr=lastPr;BK.mode='std';BK.step=0;BK.sent=false;
+ BK.plan={type:P.type,g:c.g,alc:P.alc,io:P.io,ent:P.ent,start:P.start,end:P.end,date:P.date,rec:P.rec,nights:P.nights,total:c.total,roles:{door:c.door,floor:c.floor,ent:c.entr,sup:c.sup},lo:pr.lo,hi:pr.hi,weekly:pr.weekly,adds:Object.keys(P.add).filter(k=>P.add[k]).map(k=>ADDN[k])};
+ SFX.pick();renderStep();go2('book','#step h3')});
+
+/* ---------- booking: short steps, validated, and nothing leaves the page ---------- */
+const BK={mode:'std',step:0,plan:null,qtype:'',qsize:'',qdate:'',notes:'',venue:'',area:'',role:'',coi:'',visit:'call',vdate:'',vslot:'',name:'',org:'',email:'',phone:'',pref:'text',ok:false,sent:false,tGuards:'',tStart:'',tWhat:''};
+const STEPS={std:['Event','Venue','Call or visit','Contact','Review'],tonight:['Tonight','Contact','Review']};
+const stepEl=$('#step'),progEl=$('#prog');
+const AREAS=[['rn','River North'],['wl','West Loop & Fulton Market'],['wp','Wicker Park & Bucktown'],['ls','Logan Square'],['lp','Lincoln Park'],['wv','Wrigleyville & Lakeview'],['sl','South Loop'],['pl','Pilsen'],['hp','Hyde Park'],['loop','The Loop'],['ev','Evanston'],['op','Oak Park'],['ro','Rosemont'],['sb','Schaumburg'],['nv','Naperville'],['other','Somewhere else']];
+const ROLES=[['owner','Owner or manager'],['planner','Event or wedding planner'],['corp','Corporate events'],['host','Private host'],['campus','Campus staff']];
+const SIZES=[['s','Under 100'],['m','100–300'],['l','300–1,000'],['xl','1,000+']];
+const TYPEL=Object.entries(TYPES).map(([k,v])=>[k,v.n]);
+let calM=new Date(today.getFullYear(),today.getMonth(),1,12);
+const taken=d=>{const n=d.getDate()*7+d.getMonth()*13;return n%6===0||n%11===4};
+function okDay(dt){const dd=(dt-today)/864e5;return dd>=1&&dt.getDay()!==0&&!taken(dt)&&!holiday(dt)}
+const SLOTS=[['10','10–10:30 a.m.'],['13','1–1:30 p.m.'],['16','4–4:30 p.m.'],['18','6–6:30 p.m.']];
+function field(id,lab,type,val,extra){return'<div class="fld"><label for="'+id+'">'+lab+'</label><input id="'+id+'" type="'+type+'" value="'+esc(val||'')+'" '+(extra||'')+' aria-describedby="'+id+'-e"><span class="err" id="'+id+'-e" aria-live="polite"></span></div>'}
+const chips=(name,list,cur,lab)=>'<div class="fld"><span class="sub" id="'+name+'L">'+lab+'</span><div class="chips" role="radiogroup" aria-labelledby="'+name+'L">'+list.map(([k,t])=>'<label class="chip2"><input type="radio" name="'+name+'" value="'+k+'"'+(cur===k?' checked':'')+'><span>'+t+'</span></label>').join('')+'</div><span class="err" id="'+name+'-e" aria-live="polite"></span></div>';
+const sel=(id,lab,list,cur)=>'<div class="fld"><label for="'+id+'">'+lab+'</label><div class="selw"><select id="'+id+'" aria-describedby="'+id+'-e"><option value="">Choose…</option>'+list.map(x=>'<option value="'+x[0]+'"'+(cur===x[0]?' selected':'')+'>'+x[1]+'</option>').join('')+'</select></div><span class="err" id="'+id+'-e" aria-live="polite"></span></div>';
+const lab=(list,k)=>(list.find(x=>x[0]===k)||['',''])[1];
+function planBox(){const L=BK.plan;if(!L)return'';const r=L.roles;
+ return'<div class="estbox">From your planner: <b>'+L.total+' staff</b> for a '+esc(TYPES[L.type].s)+', '+L.g.toLocaleString('en-US')+' guests, '+(L.rec==='weekly'?'weekly from '+esc(shortD(L.date))+', '+L.nights+' night'+(L.nights>1?'s':'')+' a week':esc(niceD(L.date)))+', '+fmtT(L.start)+' to '+fmtT(L.end)+'. <b>'+usd(L.lo)+'–'+usd(L.hi).slice(1)+'</b>'+(L.weekly?' a night':'')+' <span class="sample">Illustrative</span>'+
+  '<ul><li>· '+r.door+' door / ID</li>'+(r.floor?'<li>· '+r.floor+' roaming floor</li>':'')+(r.ent?'<li>· '+r.ent+' entrance, line &amp; wand</li>':'')+(r.sup?'<li>· '+r.sup+' supervisor</li>':'')+(L.adds.length?'<li>· '+esc(L.adds.join(', '))+'</li>':'')+'</ul><a href="#planner">Change it in the planner</a></div>'}
+function tonightTimes(){const n=new Date(),m=n.getHours()*60+n.getMinutes(),s=Math.ceil((m+45)/30)*30,o=[];for(let t=s;t<=Math.max(s,1440+180);t+=30)o.push([String(t),fmtT(t)+(t>=1440?' (after midnight)':'')]);return o.slice(0,16)}
+function renderStep(focus){const names=STEPS[BK.mode],s=BK.step,kind=BK.mode==='tonight'?['tonight','contact','review'][s]:['event','venue','visit','contact','review'][s];
+ progEl.innerHTML=names.map((n,i)=>'<li class="'+(i<=s||BK.sent?'on':'')+'"'+(i===s&&!BK.sent?' aria-current="step"':'')+'>'+(i+1)+' · '+n+'</li>').join('');
+ let h='';
+ if(BK.sent){const first=esc(BK.name.split(' ')[0]);
+  h='<h3 tabindex="-1">Thanks, '+first+'. That’s a demo request.</h3><p style="font-size:16px;color:var(--ink2)">'+(BK.mode==='tonight'?'On a real night, dispatch would call you back within about 15 minutes to say what we can fill and when they’d arrive.':'On the real site, a coordinator would '+(BK.pref==='call'?'call':BK.pref==='text'?'text':'email')+' you within two business hours to confirm your '+(BK.visit==='visit'?'site visit':'call')+'.')+' <b>This is a demo. Nothing was sent.</b></p>'+
+  '<div class="demo">'+(BK.mode==='tonight'?'Tonight: '+esc(BK.tGuards)+' guard'+(BK.tGuards==='1'?'':'s')+' at '+esc(BK.venue)+', '+esc(lab(AREAS,BK.area))+', from '+esc(fmtT(+BK.tStart))+'.':'Your request: '+esc(BK.venue)+', '+esc(lab(AREAS,BK.area))+'. '+(BK.visit==='visit'?'Site visit':'Call')+' on '+esc(niceD(BK.vdate))+', '+esc(lab(SLOTS,BK.vslot))+' (sample availability)'+(BK.plan?', with your '+BK.plan.total+'-person plan attached':'')+'.')+'</div><div class="fnav"><span></span><button class="btn ink" type="button" data-again>Start again</button></div>';
+  stepEl.innerHTML=h;if(focus)stepEl.querySelector('h3').focus({preventScroll:true});return}
+ if(kind==='event'){h='<h3 tabindex="-1">What’s the night?</h3>'+(BK.plan?planBox():'<div class="estbox">Tip: the <a href="#planner">staffing planner</a> fills this in with a team, a floor plan and an illustrative price.</div>'+chips('qtype',TYPEL,BK.qtype,'Event or venue')+chips('qsize',SIZES,BK.qsize,'Guests or capacity')+'<div class="fld"><label for="qDate">Date</label><input id="qDate" type="date" min="'+iso(today)+'" value="'+esc(BK.qdate)+'" aria-describedby="qDate-e"><span class="err" id="qDate-e" aria-live="polite"></span></div>')+
+  '<div class="fld"><label for="bkNotes">Anything we should know? <span style="color:var(--mutl);font-weight:400">Optional</span></label><textarea id="bkNotes" placeholder="For example: we had trouble with the line last month, or the couple wants staff in suits.">'+esc(BK.notes)+'</textarea></div>'}
+ if(kind==='venue'){h='<h3 tabindex="-1">Where is it?</h3>'+field('bkVenue','Venue name','text',BK.venue,'autocomplete="organization" placeholder="The bar, hall or campus building"')+sel('bkArea','Neighborhood or suburb',AREAS,BK.area)+chips('role',ROLES,BK.role,'You are')+chips('coi',[['yes','Yes, please'],['no','No'],['unsure','Not sure']],BK.coi,'Does the venue need an insurance certificate?')}
+ if(kind==='visit'){const y=calM.getFullYear(),m=calM.getMonth(),first=new Date(y,m,1,12),dn=new Date(y,m+1,0).getDate(),lead=(first.getDay()+6)%7,canBack=calM>new Date(today.getFullYear(),today.getMonth(),1,12),max=new Date(today.getFullYear(),today.getMonth()+2,1,12);
+  let g='';['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(d=>g+='<span class="wd" aria-hidden="true">'+d+'</span>');for(let i=0;i<lead;i++)g+='<span></span>';
+  for(let d=1;d<=dn;d++){const dt=new Date(y,m,d,12),k=iso(dt),past=(dt-today)/864e5<1,su=dt.getDay()===0,ho=!su&&!!holiday(dt),tk=!past&&!su&&!ho&&taken(dt),ok=okDay(dt);
+   g+='<button type="button" data-d="'+k+'"'+(ok?'':' disabled')+' class="'+(tk?'tk':'')+(BK.vdate===k?' sel':'')+'" aria-label="'+niceD(k)+(su?', closed Sundays':ho?', holiday':tk?', booked':past?', too soon':', available')+'"'+(BK.vdate===k?' aria-pressed="true"':'')+'>'+d+'</button>'}
+  h='<h3 tabindex="-1">A call or a site visit?</h3>'+chips('visit',[['call','Phone or video call · 20 min'],['visit','Site visit at the venue · 30 min']],BK.visit,'How would you like to start?')+'<div class="cal"><div class="ch"><button type="button" data-m="-1" aria-label="Previous month"'+(canBack?'':' disabled')+'>‹</button><b aria-live="polite">'+first.toLocaleDateString('en-US',{month:'long',year:'numeric'})+'</b><button type="button" data-m="1" aria-label="Next month"'+(calM<max?'':' disabled')+'>›</button></div><div class="gr">'+g+'</div><div class="lg"><span><i></i>Available</span><span><i class="t"></i>Booked</span><span>Mon–Sat</span><span class="sample">Sample availability</span></div></div><span class="err" id="date-e" aria-live="polite"></span>'+
+  (BK.vdate?'<div style="margin-top:14px">'+chips('slot',SLOTS,BK.vslot,'Time on '+niceD(BK.vdate))+'</div>':'')}
+ if(kind==='tonight'){h='<h3 tabindex="-1">Cover for tonight</h3><div class="urg"><span aria-hidden="true">●</span><span><b>Same-night request.</b> The fastest way is a call to dispatch at (312) 555-0147. This form would page dispatch, who’d call you back within about 15 minutes. <span class="sample">Sample</span></span></div>'+
+  field('bkVenue','Venue name','text',BK.venue,'autocomplete="organization"')+sel('bkArea','Neighborhood or suburb',AREAS,BK.area)+'<div class="cols2">'+chips('tg',[['1','1'],['2','2'],['3','3'],['4+','4+']],BK.tGuards,'Guards needed')+sel('tStartSel','From',tonightTimes(),BK.tStart)+'</div>'+
+  '<div class="fld"><label for="tWhat">What’s happening? <span style="color:var(--mutl);font-weight:400">Optional</span></label><textarea id="tWhat" placeholder="For example: a guard called in sick, doors at 9, about 200 expected.">'+esc(BK.tWhat)+'</textarea></div>'}
+ if(kind==='contact'){h='<h3 tabindex="-1">How do we reach you?</h3><div class="cols2">'+field('bkName','Your name','text',BK.name,'autocomplete="name"')+field('bkOrg','Company <span style="color:var(--mutl);font-weight:400">Optional</span>','text',BK.org,'autocomplete="organization"')+'</div><div class="cols2">'+field('bkEmail','Email','email',BK.email,'autocomplete="email" inputmode="email"')+field('bkPhone','Mobile','tel',BK.phone,'autocomplete="tel" inputmode="tel" placeholder="(312) 555-0123"')+'</div>'+
+  chips('pref',[['text','Text message'],['call','A call'],['email','Email']],BK.pref,'Best way to reach you')}
+ if(kind==='review'){const L=BK.plan;let rows;
+  if(BK.mode==='tonight')rows=[['Tonight',BK.tGuards+' guard'+(BK.tGuards==='1'?'':'s')+' from '+fmtT(+BK.tStart)],['Venue',BK.venue+' · '+lab(AREAS,BK.area)]].concat(BK.tWhat?[['Notes',BK.tWhat]]:[]);
+  else rows=[['Event',L?L.total+' staff · '+TYPES[L.type].s+' · '+L.g.toLocaleString('en-US')+' guests · '+(L.rec==='weekly'?'weekly, '+L.nights+' nights':niceD(L.date))+' · '+usd(L.lo)+'–'+usd(L.hi).slice(1)+(L.weekly?' a night':'')+' illustrative':lab(TYPEL,BK.qtype)+' · '+lab(SIZES,BK.qsize)+' guests · '+niceD(BK.qdate)],['Venue',BK.venue+' · '+lab(AREAS,BK.area)+' · you: '+lab(ROLES,BK.role).toLowerCase()+' · certificate: '+lab([['yes','yes'],['no','no'],['unsure','not sure']],BK.coi)],[BK.visit==='visit'?'Site visit':'Call',niceD(BK.vdate)+', '+lab(SLOTS,BK.vslot)+' (sample availability)']].concat(BK.notes?[['Notes',BK.notes]]:[]);
+  rows.push(['Contact',BK.name+(BK.org?' · '+BK.org:'')+' · '+BK.email+' · '+BK.phone+' · prefers '+({email:'email',text:'a text',call:'a call'}[BK.pref])]);
+  h='<h3 tabindex="-1">Check and send</h3><dl class="review">'+rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl><label class="check"><input type="checkbox" id="bkOk"'+(BK.ok?' checked':'')+'>I understand this is a demo and nothing will be sent.</label><span class="err" id="ok-e" aria-live="polite"></span>'}
+ const last=s===names.length-1;
+ h+='<div class="fnav">'+(s>0?'<button class="back" type="button" data-back>← Back</button>':'<span></span>')+'<button class="btn '+(last?'hot':'ink')+'" type="button" data-next>'+(last?(BK.mode==='tonight'?'Page dispatch (demo)':'Send request (demo)'):'Continue')+' <i aria-hidden="true">→</i></button></div>';
+ stepEl.innerHTML=h;if(focus){const t=stepEl.querySelector('h3');t&&t.focus({preventScroll:true})}}
+function err(id,m){const e=$('#'+id+'-e');if(e){e.textContent=m;e.classList.remove('ok')}const i=$('#'+id);if(i){i.setAttribute('aria-invalid',m?'true':'false')}return!m}
+const radio=n=>{const c=stepEl.querySelector('[name="'+n+'"]:checked');return c?c.value:''};
+const focusBad=()=>{const b=stepEl.querySelector('[aria-invalid=true]');if(b)b.focus()};
+function collect(){const kind=BK.mode==='tonight'?['tonight','contact','review'][BK.step]:['event','venue','visit','contact','review'][BK.step];
+ if(kind==='event'){BK.notes=$('#bkNotes').value.trim();if(BK.plan)return true;BK.qtype=radio('qtype');BK.qsize=radio('qsize');BK.qdate=$('#qDate').value;
+  const a=err('qtype',BK.qtype?'':'Choose the closest one.'),b=err('qsize',BK.qsize?'':'A rough size helps us plan.'),c=err('qDate',!BK.qdate?'Pick a date, even a rough one.':BK.qdate<iso(today)?'That date has passed.':'');focusBad();return a&&b&&c}
+ if(kind==='venue'){BK.venue=$('#bkVenue').value.trim();BK.area=$('#bkArea').value;BK.role=radio('role');BK.coi=radio('coi');
+  const a=err('bkVenue',BK.venue.length<2?'The venue’s name, or “private home”.':''),b=err('bkArea',BK.area?'':'Choose the closest, or “Somewhere else”.'),c=err('role',BK.role?'':'Pick one.'),d=err('coi',BK.coi?'':'Pick one; “Not sure” is fine.');focusBad();return a&&b&&c&&d}
+ if(kind==='visit'){BK.visit=radio('visit')||BK.visit;BK.vslot=radio('slot')||BK.vslot;const a=err('date',!BK.vdate?'Pick an available day.':'');const b=BK.vdate?err('slot',BK.vslot?'':'Pick a time.'):true;return a&&b}
+ if(kind==='tonight'){BK.venue=$('#bkVenue').value.trim();BK.area=$('#bkArea').value;BK.tGuards=radio('tg');BK.tStart=$('#tStartSel').value;BK.tWhat=$('#tWhat').value.trim();
+  const a=err('bkVenue',BK.venue.length<2?'The venue’s name, so dispatch knows where to send people.':''),b=err('bkArea',BK.area?'':'Choose the closest one.'),c=err('tg',BK.tGuards?'':'How many guards?'),d=err('tStartSel',BK.tStart?'':'When do you need them?');focusBad();return a&&b&&c&&d}
+ if(kind==='contact'){BK.name=$('#bkName').value.trim();BK.org=$('#bkOrg').value.trim();BK.email=$('#bkEmail').value.trim();BK.phone=$('#bkPhone').value.trim();BK.pref=radio('pref')||'text';
+  const a=err('bkName',BK.name.length<2?'Please tell us your name.':''),b=err('bkEmail',!BK.email?'We need an email for the staffing plan.':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(BK.email)?'':'That email looks incomplete. Check the part after the @.');
+  const ph=BK.phone.replace(/[\s().+-]/g,'').replace(/^1(?=\d{10}$)/,''),c=err('bkPhone',!ph?'A mobile number, so the supervisor can reach you on the night.':/^\d{10}$/.test(ph)?'':'Use a 10-digit US number, like (312) 555-0123.');focusBad();return a&&b&&c}
+ if(kind==='review'){BK.ok=$('#bkOk').checked;return err('ok',BK.ok?'':'Please tick the box to confirm.')}return true}
+stepEl.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.hasAttribute('data-next')){if(!collect()){SFX.warn();return}if(BK.step===STEPS[BK.mode].length-1){BK.sent=true;SFX.done();renderStep(true);return}BK.step++;SFX.tick();renderStep(true);return}
+ if(t.hasAttribute('data-back')){BK.step--;renderStep(true);return}
+ if(t.hasAttribute('data-again')){Object.assign(BK,{mode:'std',step:0,sent:false,ok:false,vdate:'',vslot:''});renderStep(true);return}
+ if(t.dataset.m){calM=new Date(calM.getFullYear(),calM.getMonth()+ +t.dataset.m,1,12);BK.visit=radio('visit')||BK.visit;renderStep();stepEl.querySelector('[data-m="'+t.dataset.m+'"]')?.focus();return}
+ if(t.dataset.d){BK.vdate=t.dataset.d;BK.visit=radio('visit')||BK.visit;BK.vslot='';SFX.tick();renderStep();stepEl.querySelector('[data-d="'+BK.vdate+'"]')?.focus();const e2=$('#date-e');if(e2){e2.textContent=niceD(BK.vdate)+'. Now pick a time.';e2.classList.add('ok')}}});
+stepEl.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true'){e.target.setAttribute('aria-invalid','false');const m=$('#'+e.target.id+'-e');if(m)m.textContent=''}});
+stepEl.addEventListener('change',e=>{if(e.target.matches('.chip2 input')){SFX.tick();const m=$('#'+e.target.name+'-e');if(m)m.textContent='';if(e.target.name==='slot')BK.vslot=e.target.value;if(e.target.name==='visit')BK.visit=e.target.value}
+ if(e.target.tagName==='SELECT'){e.target.setAttribute('aria-invalid','false');const m=$('#'+e.target.id+'-e');if(m)m.textContent=''}});
+stepEl.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=checkbox]):not([type=radio])')){e.preventDefault();stepEl.querySelector('[data-next]')?.click()}});
+function startTonight(){Object.assign(BK,{mode:'tonight',step:0,sent:false,ok:false});SFX.pick();renderStep();go2('book','#step h3')}
+renderStep();
+
+/* ---------- one rAF loop for every scroll-linked value ---------- */
+const film=$('#film'),kw=$('#kw'),fin=$('#fin'),knock=$('#knock'),fcap=$('#fcap'),fshade=$('#fshade'),fhint=$('#fhint');
+const gal=$('#services'),track=$('#track'),gbar=$('#gbar'),gn=$('#gn'),cards=$$('.gcard'),nav=$('#nav'),mbar=$('#mbar'),bookSec=$('#book'),night=$('#dark'),foot=$('#foot'),plan=$('#planner');
+const lites=$$('.lite');
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
+let fp=0,gp=0,lastY=scrollY,navHid=false,curLink=null;
+const navLinks=$$('.nav ul a').map(a=>[a,document.getElementById(a.getAttribute('href').slice(1))]);
+/* scroll mix: open over the footage, softer where you plan, read the paperwork and book */
+const ZN=[['hero',heroSec,20000,1],['film',film,20000,1.05],['planner',plan,5200,.72],['services',gal,14000,.92],['plans',$('#plans'),3600,.62],['proof',$('#proof'),3600,.62],['dark',night,20000,1.05],['process',$('#process'),8000,.82],['book',bookSec,1800,.5],['faq',$('#faq'),1900,.5],['footer',foot,6000,.8]];
+function auFrame(){const A=window.__nwAudio,c=AU.ctx;A.playing=!!TR.live;favSync();
+ if(c&&A.playing)meter();else A.level=0;
+ sndBtn.style.setProperty('--lv',reduce||!TR.live?0:(A.level||0).toFixed(3));
+ if(TR.lp){const y=innerHeight*.5;let z=ZN[0];for(const q of ZN){if(!q[1])continue;const r=q[1].getBoundingClientRect();if(r.top<=y&&r.bottom>y){z=q;break}}
+  if(z[0]!==TR.zone){TR.zone=z[0];A.zone=z[0];const n=c.currentTime;hold2(TR.lp.frequency);TR.lp.frequency.setTargetAtTime(z[2],n,.8);hold2(TR.mix.gain);TR.mix.gain.setTargetAtTime(z[3],n,.9)}
+  A.cutoff=TR.lp.frequency.value;A.trGain=TR.mix.gain.value*TR.fade.gain.value}}
+const onScreen=(el,a,b)=>{const r=el.getBoundingClientRect();return r.top<innerHeight*a&&r.bottom>innerHeight*b};
+function tick(){const desk=innerWidth>1020;
+ if(!reduce){fp+=(prog(film)-fp)*.12;
+  const z=Math.pow(clamp((fp-.06)/.54),2.6);kw.style.transform='scale('+(1+z*26).toFixed(3)+')';fin.style.opacity=Math.max(0,1-fp*9);
+  knock.style.opacity=fp<.5?1:Math.max(0,1-(fp-.5)/.12);fshade.style.opacity=clamp((fp-.56)/.16);fcap.classList.toggle('on',fp>.64);fhint.style.opacity=Math.max(0,1-fp*7)}
+ if(desk&&!reduce){gp+=(prog(gal)-gp)*.1;const max=track.scrollWidth-innerWidth;track.style.transform='translate3d('+(-gp*max).toFixed(1)+'px,0,0)';gbar.style.width=(gp*100).toFixed(2)+'%';gn.textContent='0'+Math.min(6,1+Math.floor(gp*6.4));
+  cards.forEach(f=>{const im=f.querySelector('img');if(!im)return;const b=f.getBoundingClientRect(),c=(b.left+b.width/2)/innerWidth-.5;im.style.transform='translate3d('+(c*-6).toFixed(2)+'%,0,0) scale(1.08)'})}
+ const nh=nav.offsetHeight/2;let lt=false;for(const d of lites){const r=d.getBoundingClientRect();if(r.top<nh&&r.bottom>nh){lt=true;break}}nav.classList.toggle('lt',lt);
+ /* the mobile bar stays out of the way of the planner, the request form and the footer */
+ mbar.classList.toggle('up',scrollY>innerHeight*.7&&!onScreen(bookSec,.98,0)&&!onScreen(plan,.98,0)&&!(foot.getBoundingClientRect().top<innerHeight*1.02));
+ const sy=scrollY;nav.classList.toggle('top',sy<8);nav.style.setProperty('--sp',(sy/Math.max(1,document.documentElement.scrollHeight-innerHeight)).toFixed(4));
+ if(sy>innerHeight)document.body.classList.remove('hint-on');
+ if(!desk){const d=sy-lastY;if(Math.abs(d)>8){navHid=d>0&&sy>innerHeight*.8;lastY=sy}}else navHid=false;
+ if(document.activeElement&&nav.contains(document.activeElement))navHid=false;
+ if(nav.classList.contains('hid')!==navHid)nav.classList.toggle('hid',navHid);
+ if(desk){const y=innerHeight*.4;let on=null;for(const [a,t] of navLinks){if(!t)continue;const r=t.getBoundingClientRect();if(r.top<=y&&r.bottom>y){on=a;break}}
+  if(on!==curLink){if(curLink)curLink.removeAttribute('aria-current');if(on)on.setAttribute('aria-current','true');curLink=on}}
+ heroFrame();nightFrame();auFrame();
+ requestAnimationFrame(tick)}
+
+/* ---------- 1:40 a.m.: light shimmers on the river and the towers breathe, over a real photo ---------- */
+const ncv=$('#ncv'),nx=ncv.getContext('2d');let nOn=false,nW=0,nH=0,streaks=[],winks=[];
+function nSize(){const r=ncv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);nW=r.width;nH=r.height;ncv.width=Math.round(nW*d);ncv.height=Math.round(nH*d);nx.setTransform(d,0,0,d,0,0);
+ let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;streaks=[];for(let i=0;i<90;i++){const warm=rnd()<.7;streaks.push({x:rnd()*nW,y:nH*(.68+rnd()*.3),w:6+rnd()*34,ph:rnd()*6.3,sp:.6+rnd()*1.8,a:.25+rnd()*.5,c:warm?[255,176,108]:[170,200,255],dr:(rnd()-.5)*6})}
+ winks=[];for(let i=0;i<40;i++)winks.push({x:nW*(.45+rnd()*.55),y:nH*(.08+rnd()*.55),ph:rnd()*6.3,sp:.15+rnd()*.5,r:.8+rnd()*1.2})}
+function nightFrame(){if(!nOn||reduce)return;const t=performance.now()/1000,lv=window.__nwAudio.level||0;nx.clearRect(0,0,nW,nH);
+ for(const s of streaks){const a=s.a*(.45+.55*Math.sin(t*s.sp+s.ph))*(.85+lv*.3);if(a<=0)continue;const x=s.x+Math.sin(t*.3+s.ph)*s.dr;
+  const g=nx.createLinearGradient(x-s.w/2,0,x+s.w/2,0);g.addColorStop(0,'rgba('+s.c+',0)');g.addColorStop(.5,'rgba('+s.c+','+a.toFixed(3)+')');g.addColorStop(1,'rgba('+s.c+',0)');nx.fillStyle=g;nx.fillRect(x-s.w/2,s.y,s.w,1.4)}
+ for(const w of winks){const a=Math.max(0,Math.sin(t*w.sp+w.ph))*.35;if(a<.02)continue;nx.fillStyle='rgba(255,214,160,'+a.toFixed(3)+')';nx.beginPath();nx.arc(w.x,w.y,w.r,0,7);nx.fill()}}
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{nOn=es[0].isIntersecting;if(nOn&&!nW)nSize()},{rootMargin:'100px 0px'}).observe(night);
+addEventListener('resize',()=>{if(nW)nSize()});
+
+/* ---------- FAQ: animate open and close ---------- */
+$$('details').forEach(d=>{const s=d.querySelector('summary'),a=d.querySelector('.ans');s.addEventListener('click',e=>{if(reduce)return;e.preventDefault();if(d.classList.contains('closing'))return;
+ if(d.open){const h=a.offsetHeight;d.classList.add('closing');a.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:420,easing:'cubic-bezier(.45,0,.2,1)'}).onfinish=()=>{d.open=false;d.classList.remove('closing')}}
+ else{d.open=true;const h=a.offsetHeight;a.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:520,easing:'cubic-bezier(.22,1,.36,1)'});SFX.tick()}})});
+
+/* ---------- small things ---------- */
+$('#copyBtn').addEventListener('click',()=>copyText($('#handle').textContent));
+if(!reduce&&matchMedia('(pointer:fine)').matches)$$('.btn.hot').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left-r.width/2)*.12).toFixed(1)+'px');b.style.setProperty('--my',((e.clientY-r.top-r.height/2)*.2).toFixed(1)+'px')});b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','0px');b.style.setProperty('--my','0px')})});
+
+/* ---------- tab icon: light breathes in an open doorway ---------- */
+const fav=document.getElementById('fav'),fcv=document.createElement('canvas');fcv.width=fcv.height=64;let favT=0;
+function drawFav(x,t){x.clearRect(0,0,64,64);x.fillStyle='#0d1222';x.beginPath();x.roundRect?x.roundRect(0,0,64,64,14):x.rect(0,0,64,64);x.fill();
+ const b=.5+.5*Math.sin(t*2.2),w=7+b*3,lv=window.__nwAudio.level||0;
+ const g=x.createLinearGradient(0,54,0,30);g.addColorStop(0,'rgba(255,199,154,'+(.9).toFixed(2)+')');g.addColorStop(1,'rgba(255,148,102,'+(.55+b*.35).toFixed(2)+')');
+ x.fillStyle='rgba(255,148,102,'+(.10+b*.12+lv*.08).toFixed(3)+')';x.beginPath();x.moveTo(32-w,54);x.lineTo(32+w,54);x.lineTo(32+w*2.2,62);x.lineTo(32-w*2.2,62);x.fill();
+ x.fillStyle=g;x.fillRect(32-w/2-1,30,w+2,24);
+ x.strokeStyle='#ff9466';x.lineWidth=4.5;x.lineCap='round';x.beginPath();x.moveTo(18,54);x.lineTo(18,28);x.arc(32,28,14,Math.PI,0);x.lineTo(46,54);x.stroke()}
+function favDraw(){const x=fcv.getContext('2d');if(!x||!fav)return;drawFav(x,performance.now()/1000);try{fav.setAttribute('href',fcv.toDataURL('image/png'))}catch(e){}}
+function favSync(){if(!fav)return;const on=!reduce&&!document.hidden;if(on&&!favT){favT=setInterval(favDraw,180)}else if(!on&&favT){clearInterval(favT);favT=0}}
+window.__nwDrawFav=drawFav;window.__nwSound=TR;window.__nwAU=AU;window.__nwBK=BK;window.__nwP=P;window.__nwCompute=compute;window.__nwPrice=price;window.__nwPreset=preset;window.__nwRender=render;
+requestAnimationFrame(tick);
+if('IntersectionObserver' in window)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$$('#services img').forEach(i=>i.loading='eager');o.disconnect()}},{rootMargin:'150% 0px'}).observe($('#services'));
+})();
+</script>
+</body>
+</html>
