@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tola House · Sample gold shop website by FirstGlance Studio</title>
+<meta name="claude:search" content="A demo storefront for a gold and silver bullion shop with an invented brand, Tola House. Visitors browse bars, coins and jewellery priced from the day's metal rate, change currency, estimate what their gold is worth and build an enquiry list. Deep maroon and orange with drawn gold bars. Also: jewellery website mock-up, bullion dealer site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c070e);--ink:light-dark(#2b0a15,#fbeee6);--soft:light-dark(#6d4a54,#d3b3b4);--tile:light-dark(#f8e9e2,#34111d);--line:light-dark(#e3cbc4,#5a2a38);--wine:#430d1f;--orange:#e4581b;--hot:light-dark(#b23c08,#ff9a63);--gold:#f3cf73}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 clamp(32px,5vw,52px)/1.05 Marcellus,Georgia,serif;margin:0 0 16px;text-wrap:balance}h2{font-size:clamp(30px,4vw,42px)}h3{margin:0;font-size:17px}p{margin:0 0 16px;max-width:62ch}
+.band{padding:clamp(40px,6vw,80px) max(16px,calc((100vw - 1240px)/2),5vw)}
+button,.btn,input,select{font:inherit;min-height:44px;border-radius:6px}
+button,.btn{cursor:pointer;border:1px solid var(--line);background:none;color:inherit;padding:9px 18px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.go{background:#b8430d;border-color:#b8430d;color:#fff}.go:hover{background:#983407}
+input,select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}label{display:block;font-size:14px;font-weight:600}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}.num{font-variant-numeric:tabular-nums}.note{font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.concept{background:#1A33C9;color:#fff;font-size:13px;padding:9px 16px;text-align:center;line-height:1.35}.concept b{color:#FFB81C}
+</style></head><body>
+<div class="concept" role="note"><b>Sample website</b> for a made-up gold shop · built by FirstGlance Studio</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".45" stop-color="#e9b94a"/><stop offset="1" stop-color="#b87a1c"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c3c7cc"/><stop offset="1" stop-color="#868c94"/></linearGradient>
+<symbol id="gbar" viewBox="0 0 116 188"><rect x="5" y="7" width="110" height="180" rx="10" fill="#7d4a0c"/><rect width="111" height="182" rx="10" fill="url(#g)"/><rect x="7" y="7" width="97" height="168" rx="6" fill="none" stroke="#9a6414" stroke-width="2"/><path d="M8 9h96" stroke="#fff6d0" stroke-width="2"/><path d="M0 120 111 28v36L0 156z" fill="#fff" opacity=".2"/><g fill="none" stroke="#85520d" stroke-width="2.5"><path d="M40 30h32v32H40z"/><path d="M56 23.400 78.600 46 56 68.600 33.400 46z"/></g></symbol>
+<symbol id="sbar" viewBox="0 0 116 188"><rect x="5" y="7" width="110" height="180" rx="10" fill="#53585f"/><rect width="111" height="182" rx="10" fill="url(#s)"/><rect x="7" y="7" width="97" height="168" rx="6" fill="none" stroke="#737981" stroke-width="2"/><path d="M0 120 111 28v36L0 156z" fill="#fff" opacity=".35"/><g fill="none" stroke="#5c626a" stroke-width="2.5"><path d="M40 30h32v32H40z"/><path d="M56 23.400 78.600 46 56 68.600 33.400 46z"/></g></symbol>
+<symbol id="gcoin" viewBox="0 0 124 126"><circle cx="63" cy="65" r="60" fill="#7d4a0c"/><circle cx="60" cy="60" r="60" fill="url(#g)"/><circle cx="60" cy="60" r="51" fill="none" stroke="#9a6414" stroke-width="3" stroke-dasharray="2 4"/><g fill="none" stroke="#85520d" stroke-width="3"><path d="M41 41h38v38H41z"/><path d="M60 33 87 60 60 87 33 60z"/></g><path d="M18 34A50 50 0 0 1 60 8" fill="none" stroke="#fff6d0" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="scoin" viewBox="0 0 124 126"><circle cx="63" cy="65" r="60" fill="#53585f"/><circle cx="60" cy="60" r="60" fill="url(#s)"/><circle cx="60" cy="60" r="51" fill="none" stroke="#737981" stroke-width="3" stroke-dasharray="2 4"/><g fill="none" stroke="#5c626a" stroke-width="3"><path d="M41 41h38v38H41z"/><path d="M60 33 87 60 60 87 33 60z"/></g></symbol>
+<symbol id="bangle" viewBox="0 0 180 160"><g fill="none"><ellipse cx="92" cy="88" rx="74" ry="58" stroke="#7d4a0c" stroke-width="17"/><ellipse cx="90" cy="83" rx="74" ry="58" stroke="url(#g)" stroke-width="17"/><ellipse cx="90" cy="83" rx="74" ry="58" stroke="#85520d" stroke-width="5" stroke-dasharray="1 9" stroke-linecap="round"/><path d="M22 58Q42 22 88 19" stroke="#fff6d0" stroke-width="3" stroke-linecap="round"/></g></symbol>
+<symbol id="chain" viewBox="0 0 180 180"><path d="M22 8C22 95 60 128 90 132 120 128 158 95 158 8" fill="none" stroke="#7d4a0c" stroke-width="9" stroke-dasharray="11 4"/><path d="M20 6C20 92 60 125 90 129 120 125 156 92 156 6" fill="none" stroke="url(#g)" stroke-width="7" stroke-dasharray="11 4"/><path d="M90 122 112 148 90 176 68 148z" fill="url(#g)" stroke="#85520d" stroke-width="2"/><path d="M90 134 101 148 90 163 79 148z" fill="#a51d3a"/></symbol>
+</defs></svg>
+
+<style>
+.hero{background:var(--wine);color:#fff3e9;padding-top:0;padding-bottom:0;overflow:hidden}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:14px}.nav b{font:400 26px Marcellus,Georgia,serif;margin-right:auto}.nav a:not(.btn){color:inherit;text-decoration:none;padding:10px 0}.nav a:hover{text-decoration:underline}.hero .btn{border-color:#a9707f}.hero .go{border-color:#b8430d}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}.lead p{font-size:18px;max-width:42ch}.lead svg{display:block;width:100%;height:auto;align-self:end}.act{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:600px){.lead{grid-template-columns:minmax(0,1fr)}.nav a:not(.btn){display:none}.lead>div{padding-top:16px}}
+.rate{background:var(--orange);color:#250610;padding-block:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px;align-items:end}.rate strong{display:block;font:400 28px/1.15 Marcellus,Georgia,serif}.rate select{border-color:#250610;background:#fff3e9;color:#250610}
+</style>
+<header class="hero band"><nav class="nav" aria-label="Main"><b>Tola House</b><a href="#shop">Shop</a><a href="#worth">Gold value</a><a href="#vault">Vaulting</a><a href="#visit">Visit</a><a class="btn" href="#list">My list (<span id="count">0</span>)</a></nav>
+<div class="lead"><div><h1>Gold bars, coins and jewellery at today’s rate</h1><p>Every price here is worked out from the metal rate, the weight and the purity. You see what you pay for the gold and what you pay for the making.</p><div class="act"><a class="btn go" href="#shop">See the bars</a><a class="btn" href="#worth">Value my gold</a></div></div>
+<svg viewBox="0 0 600 520" role="img" aria-label="Three gold bars in orange assay cards, with gold coins in front"><path d="M0 520V430Q300 340 600 430v90z" fill="#5d1730"/><path d="M340 0h120L250 520H40z" fill="#fff" opacity=".04"/>
+<g transform="rotate(-17 300 560)"><rect x="193" y="72" width="224" height="350" rx="16" fill="#25040e" opacity=".5"/><rect x="185" y="62" width="224" height="350" rx="16" fill="#b8400d"/><use href="#gbar" x="227" y="84" width="140" height="227"/><path d="M215 340h164M215 362h110" stroke="#ffd9bd" stroke-width="7"/></g>
+<g transform="rotate(17 300 560)"><rect x="185" y="72" width="224" height="350" rx="16" fill="#25040e" opacity=".5"/><rect x="185" y="62" width="224" height="350" rx="16" fill="#cc4b13"/><use href="#gbar" x="227" y="84" width="140" height="227"/><path d="M215 340h164M215 362h110" stroke="#ffd9bd" stroke-width="7"/></g>
+<rect x="194" y="62" width="224" height="368" rx="16" fill="#25040e" opacity=".5"/><rect x="186" y="50" width="224" height="368" rx="16" fill="#ee6a2c"/><path d="M202 50h192q16 0 16 16v4H186v-4q0-16 16-16z" fill="#ff9159"/><use href="#gbar" x="224" y="82" width="148" height="240"/><g text-anchor="middle" font-family="Marcellus,Georgia,serif" fill="#6b3e06"><text x="295" y="216" font-size="38">10 g</text><text x="295" y="246" font-size="19">Fine gold</text><text x="295" y="276" font-size="24">999.9</text></g><path d="M214 350h168M214 372h112" stroke="#ffe3cf" stroke-width="7"/>
+<ellipse cx="180" cy="488" rx="92" ry="14" fill="#25040e" opacity=".5"/><use href="#gcoin" x="98" y="368" width="122" height="124"/><use href="#gcoin" x="198" y="410" width="92" height="94"/><ellipse cx="455" cy="490" rx="76" ry="12" fill="#25040e" opacity=".5"/><use href="#gcoin" x="396" y="380" width="112" height="114"/></svg></div></header>
+<section class="rate band" aria-label="Rates"><div>Gold 24K, per gram<strong class="num" id="r24"></strong></div><div>Gold 22K, per gram<strong class="num" id="r22"></strong></div><div>Silver 999, per gram<strong class="num" id="rs"></strong></div><label>Show prices in<select id="cur"><option value="OMR">Omani rial</option><option value="AED">UAE dirham</option><option value="INR">Indian rupee</option><option value="USD">US dollar</option></select></label></section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.bar button[aria-pressed=true]{background:var(--wine);color:#fff3e9;border-color:var(--wine)}.bar label{margin-left:auto;width:190px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:28px 18px}
+.pic{background:var(--tile);height:230px;display:grid;place-items:center;border-radius:6px;margin-bottom:12px}.pic svg{height:176px;width:80%}
+.item{display:flex;flex-direction:column}.item .note{margin:2px 0 8px}.item strong{font:400 25px Marcellus,Georgia,serif}.item button{margin-top:auto}
+@media(max-width:600px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.pic{height:170px}.pic svg{height:128px}.item strong{font-size:21px}.item button{padding-inline:6px}.bar label{margin:0;width:100%}}
+</style>
+<main><section class="band" id="shop"><h2>Choose by weight</h2><p class="note">Sample products and sample rates, for demonstration.</p><div class="bar"><span id="tabs" class="act" role="group" aria-label="Filter products"></span><label>Sort by<select id="sort"><option value="0">Featured</option><option value="1">Price, low to high</option><option value="2">Price, high to low</option><option value="3">Heaviest first</option></select></label></div><div id="grid"></div></section>
+
+<style>
+.worth{background:var(--tile);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);align-items:center}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.out strong{display:block;font:400 clamp(38px,6vw,64px)/1.1 Marcellus,Georgia,serif;color:var(--hot);margin:4px 0 16px}
+.split{display:flex;height:34px;border-radius:6px;overflow:hidden;margin-bottom:8px}.split i{background:#e9b94a}.split i+i{background:var(--wine);flex:1}
+@media(max-width:600px){.worth{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="worth band" id="worth"><div><h2>What is your gold worth?</h2><p>Enter the weight and purity stamped on the piece. The final offer is made after testing in the shop.</p><div class="form"><label>Weight<input id="wt" type="number" inputmode="decimal" min="0" step="any" value="25"></label><label>Unit<select id="unit"><option value="1">Grams</option><option value="11.6638">Tola</option><option value="31.1035">Troy ounce</option></select></label><label>Purity<select id="pure"><option value="0.9999">24K (999.9)</option><option value="0.9167" selected>22K (916)</option><option value="0.875">21K (875)</option><option value="0.75">18K (750)</option></select></label><label>Shop deduction, %<input id="ded" type="number" inputmode="decimal" min="0" max="100" step="any" value="2"></label></div></div>
+<div class="out" aria-live="polite">Estimated buy-back<strong class="num" id="val"></strong><div class="split" aria-hidden="true"><i id="fine"></i><i></i></div><p id="why" class="num"></p></div></section>
+
+<style>
+.vault{background:var(--wine);color:#fff3e9}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;margin:28px 0 0;padding:0;list-style:none}.steps svg{width:72px;height:72px;display:block;margin-bottom:12px}.steps p{margin:4px 0 0;color:#e8cbc9}
+</style>
+<section class="vault band" id="vault"><h2>Leave it in the vault, or take it home</h2><p>A sample of how the shop could explain its storage service.</p><ol class="steps" id="steps"></ol></section>
+
+<style>
+.enq{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.qty{display:flex;align-items:center;gap:8px}.qty button{width:44px;padding:0}.total{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:16px 0}.total strong{font:400 32px Marcellus,Georgia,serif}#send{display:grid;gap:14px;align-content:start}#msg{white-space:pre-wrap;background:var(--tile);padding:14px;border-radius:6px;margin:0;overflow-wrap:anywhere}
+@media(max-width:600px){.enq{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto}.row .qty{grid-row:2}}
+</style>
+<section class="enq band" id="list"><div><h2>Your list</h2><div id="cart"></div></div><form id="send"><label>Your name<input id="name" autocomplete="name" required></label><label>Collect or store<select id="how"><option>Collect from the shop</option><option>Store in the vault</option></select></label><button class="go">Prepare my enquiry</button><p id="msg" hidden></p><button type="button" id="copy" hidden>Copy message</button><p class="note" id="stat" role="status">On a finished site this would open WhatsApp with the message filled in. This demo sends nothing and takes no payment.</p></form></section>
+
+<style>
+.own{background:var(--tile)}.own .form{max-width:560px}.foot{background:var(--wine);color:#fff3e9;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}.foot b{font:400 26px Marcellus,Georgia,serif}.foot p{margin:4px 0 0;color:#e8cbc9}
+</style>
+<section class="own band"><h2>For the shop owner: set the rate once</h2><p>Change either number and every price on the page follows. A finished site could take these from a paid rate feed.</p><div class="form"><label>Gold, US$ per troy ounce<input id="gold" type="number" inputmode="decimal" min="0" step="any" value="4200"></label><label>Silver, US$ per troy ounce<input id="silver" type="number" inputmode="decimal" min="0" step="any" value="50"></label></div></section></main>
+<footer class="foot band" id="visit"><div><b>Tola House</b><p>An invented shop, made to show how a bullion and jewellery website could work.</p></div><div><h3>Visit</h3><p>Your shop address goes here</p></div><div><h3>Hours</h3><p>Your opening hours go here</p></div><div><h3>Call or WhatsApp</h3><p>Your number goes here</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),OZ=31.1035,FX={USD:1,OMR:.3845,AED:3.6725,INR:90};
+// id, name, kind, metal, grams, purity, making %, drawing, stamp
+const P=[["b10","10 g gold bar","Gold bars","g",10,.9999,2.5,"gbar","10 g"],["t1","1 tola gold bar","Gold bars","g",11.6638,.9999,2.4,"gbar","1 tola"],["b1","1 g gold bar","Gold bars","g",1,.9999,8,"gbar","1 g"],["t10","10 tola gold bar","Gold bars","g",116.638,.9999,1,"gbar","10 tola"],["b100","100 g gold bar","Gold bars","g",100,.9999,1.1,"gbar","100 g"],["c8","8 g gold coin","Coins","g",8,.9167,4,"gcoin"],["c31","1 oz silver coin","Coins","s",31.1035,.999,18,"scoin"],["s100","100 g silver bar","Silver","s",100,.999,12,"sbar","100 g"],["s1k","1 kg silver bar","Silver","s",1000,.999,7,"sbar","1 kg"],["j1","Plain 22K bangle","Jewellery","g",16,.9167,9,"bangle"],["j2","22K chain with pendant","Jewellery","g",22,.9167,12,"chain"]].map(([id,n,k,m,g,p,f,d,t])=>({id,n,k,m,g,p,f,d,t}));
+let S={kind:"All",cart:{b10:2,j1:1},msg:""};
+const F=["cur","sort","wt","unit","pure","ded","name","how","gold","silver"],num=i=>Math.max(0,+$(i).value||0);
+const money=u=>{const c=$("cur").value,d=c=="OMR"?3:c=="INR"?0:2;return c+" "+(u*FX[c]).toLocaleString(c=="INR"?"en-IN":"en-US",{minimumFractionDigits:d,maximumFractionDigits:d})};
+const gram=m=>num(m=="g"?"gold":"silver")/OZ,price=p=>gram(p.m)*p.g*p.p*(1+p.f/100);
+const art=p=>p.t?`<svg viewBox="0 0 116 188" aria-hidden="true"><use href="#${p.d}"/><g text-anchor="middle" font-family="Marcellus,Georgia,serif" fill="${p.m=="g"?"#6b3e06":"#3d4249"}"><text x="55" y="108" font-size="24">${p.t}</text><text x="55" y="131" font-size="13">${p.m=="g"?"Fine gold":"Fine silver"}</text><text x="55" y="154" font-size="17">${p.m=="g"?"999.9":"999"}</text></g></svg>`:`<svg aria-hidden="true"><use href="#${p.d}" width="100%" height="100%"/></svg>`;
+function draw(){
+ $("r24").textContent=money(gram("g")*.9999);$("r22").textContent=money(gram("g")*.9167);$("rs").textContent=money(gram("s")*.999);
+ $("tabs").innerHTML=["All","Gold bars","Coins","Silver","Jewellery"].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k==S.kind}">${k}</button>`).join("");
+ const L=P.filter(p=>S.kind=="All"||p.k==S.kind||S.kind=="Silver"&&p.m=="s"),o=$("sort").value;
+ if(o!="0")L.sort((a,b)=>o=="1"?price(a)-price(b):o=="2"?price(b)-price(a):b.g-a.g);
+ $("grid").innerHTML=L.map(p=>`<article class="item"><div class="pic">${art(p)}</div><h3>${p.n}</h3><p class="note">${+p.g.toFixed(2)} g, ${p.f}% making</p><strong class="num">${money(price(p))}</strong><button type="button" data-add="${p.id}" aria-label="Add ${p.n} to list">${S.cart[p.id]?"In list ("+S.cart[p.id]+")":"Add to list"}</button></article>`).join("");
+ const g=num("wt")*$("unit").value,pu=+$("pure").value,d=Math.min(100,num("ded"));
+ $("val").textContent=money(g*pu*gram("g")*(1-d/100));$("fine").style.width=pu*100+"%";
+ $("why").textContent=`${(g*pu).toFixed(2)} g of pure gold in a ${g.toFixed(2)} g piece, less ${d}%.`;
+ const C=P.filter(p=>S.cart[p.id]);$("count").textContent=C.reduce((a,p)=>a+S.cart[p.id],0);
+ $("cart").innerHTML=C.length?C.map(p=>`<div class="row"><div><h3>${p.n}</h3></div><div class="qty"><button type="button" data-less="${p.id}" aria-label="One less ${p.n}">−</button><span class="num">${S.cart[p.id]}</span><button type="button" data-add="${p.id}" aria-label="One more ${p.n}">+</button></div><b class="num">${money(price(p)*S.cart[p.id])}</b></div>`).join("")+`<div class="total">Total at this rate<strong class="num">${money(sum())}</strong></div>`:`<p>Nothing here yet. <a href="#shop" style="color:var(--hot)">Pick a bar or a coin</a> to start.</p>`;
+ $("msg").textContent=S.msg;$("msg").hidden=$("copy").hidden=!S.msg;
+}
+const sum=()=>P.reduce((a,p)=>a+(S.cart[p.id]||0)*price(p),0);
+$("steps").innerHTML=[["Buy","Pick a bar and lock the price with the shop.",'<use href="#gbar" x="14" y="2" width="44" height="68"/>'],["Record","The serial number and weight are written on your receipt.",'<path d="M14 4h44v64l-8-6-7 6-7-6-7 6-7-6-8 6z" fill="#fff3e9"/><path d="M23 20h26M23 31h26M23 42h15" stroke="#e4581b" stroke-width="4"/>'],["Store","The bar goes into a sealed, numbered box.",'<rect x="4" y="8" width="64" height="56" rx="6" fill="#ee6a2c"/><circle cx="36" cy="36" r="17" fill="#430d1f"/><path d="M36 23v26M23 36h26" stroke="#f3cf73" stroke-width="5"/>'],["Collect or sell","Bring your receipt to take it home or sell it back.",'<use href="#gcoin" x="4" y="4" width="64" height="64"/>']].map(([h,t,i])=>`<li><svg viewBox="0 0 72 72" aria-hidden="true">${i}</svg><h3>${h}</h3><p>${t}</p></li>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-k],[data-add],[data-less]");if(!b)return;const {k,add,less}=b.dataset,q=k?`[data-k="${k}"]`:add?`[data-add="${add}"]`:`[data-less="${less}"]`,box=b.closest("#grid,#cart,#tabs").id;
+ if(k)S.kind=k;if(add)S.cart[add]=(S.cart[add]||0)+1;if(less&&!--S.cart[less])delete S.cart[less];S.msg="";draw();document.querySelector("#"+box+" "+q)?.focus({preventScroll:true})});
+for(const i of F)$(i).addEventListener("input",()=>{S.msg="";draw()});
+$("send").addEventListener("submit",e=>{e.preventDefault();const C=P.filter(p=>S.cart[p.id]);if(!C.length){$("stat").textContent="Add at least one item to your list first.";return}
+ S.msg=`Hello, this is ${$("name").value.trim()}. I would like:\n${C.map(p=>`${S.cart[p.id]} × ${p.n}`).join("\n")}\nTotal shown: ${money(sum())}\n${$("how").value}`;$("stat").textContent="Your message is ready. This demo has not sent it.";draw()});
+$("copy").addEventListener("click",()=>navigator.clipboard.writeText(S.msg).then(()=>$("stat").textContent="Message copied.",()=>$("stat").textContent="Copying was blocked. Select the message text instead."));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,f:F.map(i=>$(i).value)}));
+const start=d=>{if(d?.S)S=d.S;d?.f?.forEach((v,i)=>$(F[i]).value=v);draw()};
+draw();if(hot?.ready)hot.ready(start);else if(hot?.data)start(hot.data);
+}
+</script></body></html>
