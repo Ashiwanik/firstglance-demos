@@ -53,7 +53,8 @@ nav a:hover{opacity:1}nav a:hover::after{right:0}
 .listbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:44px;padding:0 16px;display:flex;gap:8px;align-items:center}
 .listbtn b{background:var(--vel);color:#fff;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px;transition:transform .3s}
 .listbtn b.pop{transform:scale(1.4)}
-@media(max-width:860px){nav{display:none}.listbtn{margin-inline-start:auto}}
+nav a,.brand span{white-space:nowrap}
+@media(max-width:1100px){nav{display:none}.lang{margin-inline-start:auto}}
 
 /* hero */
 .hero{background:var(--mint);color:var(--mintink);position:relative;overflow:hidden;padding-top:clamp(28px,4vw,56px);padding-bottom:0}
@@ -239,6 +240,7 @@ footer svg{width:54px;height:54px}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
 .lang button{min-height:38px;min-width:44px;padding:0 12px;border-radius:999px;border:0;background:none;color:var(--ink);font-size:15px}
 .lang button[aria-pressed=true]{background:var(--vel);color:#fff6ec}
+.lang button[lang=te]{font-family:"Noto Sans Telugu",Jost,sans-serif}
 html[lang=te] body{font-family:"Noto Sans Telugu",Jost,system-ui,sans-serif;line-height:1.75}
 html[lang=te] .brand span,html[lang=te] h1,html[lang=te] h2,html[lang=te] h3,html[lang=te] .total strong,html[lang=te] .ribbon .track{font-family:"Noto Serif Telugu","Cormorant Garamond",serif;line-height:1.35}
 html[lang=te] h1 em,html[lang=te] h2 em{font-style:normal}
@@ -260,7 +262,7 @@ html[lang=te] .ribbon .track{font-size:20px;font-style:normal}
       <path class="draw" d="M60 14 L106 60 L60 106 L14 60Z" fill="none" stroke="url(#gl)" stroke-width="1.2"/>
       <path class="draw" d="M98 44 L114 60 L98 76" fill="none" stroke="url(#gl)" stroke-width="3"/>
       <path class="draw" d="M22 44 L6 60 L22 76" fill="none" stroke="url(#gl)" stroke-width="3"/>
-      <text x="60" y="71" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="32" fill="currentColor">SRJ</text>
+      <text x="60" y="73" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="38" fill="currentColor">SJ</text>
     </symbol>
     <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></symbol>
@@ -296,7 +298,7 @@ html[lang=te] .ribbon .track{font-size:20px;font-style:normal}
   <canvas class="spark" id="spark" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="txt">
-      <svg class="logo" aria-label="SRJ logo" role="img"><use href="#logo"/></svg>
+      <svg class="logo" aria-label="SJ logo" role="img"><use href="#logo"/></svg>
       <h1 data-t="h1">Gold that shines <em>brighter</em> in person</h1>
       <p data-t="hp">Necklaces, chains, bangles, jhumkas and rings in gold, with silver deepams, kalash and pooja articles. Hand-picked for weddings, festivals and every day, in General Bazaar, Secunderabad.</p>
       <div class="acts">
@@ -311,7 +313,7 @@ html[lang=te] .ribbon .track{font-size:20px;font-style:normal}
     <div class="archwrap">
       <span class="ring"></span>
       <div class="arch loupe-src" data-src="img/hero.jpg">
-        <img src="img/hero.jpg" alt="Shree Jewellers showroom wall with gold chains, necklaces and bangles on maroon velvet stands beside the mint SRJ logo wall" fetchpriority="high">
+        <img src="img/hero.jpg" alt="Shree Jewellers showroom wall with gold chains, necklaces and bangles on maroon velvet stands beside the mint logo wall" fetchpriority="high">
         <span class="hint">Move over the photo to look closer</span>
       </div>
     </div>
@@ -482,7 +484,7 @@ const OCC=[
  {id:'daily',te:{n:'రోజువారీ ధరించడానికి',t:'రోజువారీ కోసం',d:'ప్రతిరోజు ధరించగలిగే తేలికపాటి చైన్లు, స్టడ్స్, ఉంగరాలు.'},n:'Everyday wear',ic:'i-ring',t:'For every day',d:'Light chains, studs and rings you can wear daily.',p:['chains','jhumkas','rings']}
 ];
 const GAL=[
- {cls:'g1 a',te:{n:'మా కౌంటర్',d:'SRJ లోగో, క్రిస్టల్ షాండ్లియర్, తలుపు దగ్గరే స్వాగతం పలికే పుదీనా రంగు ఆర్చ్ గోడ.'},img:'counter.jpg',n:'Our counter',d:'The SRJ logo, a crystal chandelier and the mint arched wall that greets you at the door.'},
+ {cls:'g1 a',te:{n:'మా కౌంటర్',d:'మా లోగో, క్రిస్టల్ షాండ్లియర్, తలుపు దగ్గరే స్వాగతం పలికే పుదీనా రంగు ఆర్చ్ గోడ.'},img:'counter.jpg',n:'Our counter',d:'Our logo, a crystal chandelier and the mint arched wall that greets you at the door.'},
  {cls:'g2 a',te:{n:'నెక్లెస్ ప్రదర్శన',d:'మెరూన్ వెల్వెట్ బస్ట్‌లపై బంగారు నెక్లెస్‌లు, పైనుండి వెలుగుతో.'},img:'necklace-niche.jpg',n:'Necklace display',d:'Gold necklaces on maroon velvet busts, lit from above.',id:'bridal'},
  {cls:'g3',te:{n:'ప్రవేశం',d:'వెలుగుతున్న మా లోగో గోడ ముందు బంగారు రంగు స్క్రీన్.'},img:'screen.jpg',n:'Entrance',d:'The gold screen in front of our backlit logo wall.'},
  {cls:'g4',te:{n:'వెండి విభాగం',d:'వెండి దీపాలు, కలశాలు, పూజా సామాగ్రి షెల్ఫ్‌లు.'},img:'silver.jpg',n:'Silver section',d:'Shelves of silver lamps, kalash and pooja articles.',id:'silver'},
