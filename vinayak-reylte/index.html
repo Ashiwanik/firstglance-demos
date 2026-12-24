@@ -53,6 +53,11 @@ header.solid{background:rgba(7,23,51,.94);backdrop-filter:blur(10px);box-shadow:
 .links a:hover{color:var(--gold2)}
 .links .btn{min-height:44px;padding:0 20px;color:#2a1a00}
 @media(max-width:900px){.links a:not(.btn){display:none}}
+.lang{min-height:44px;min-width:56px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;font:700 15px/1 Poppins,Mukta,sans-serif;letter-spacing:.04em}
+.lang:hover{border-color:var(--gold);color:var(--gold2)}
+html[lang=en] .stat small,html[lang=en] .am small{display:none}
+html[lang=en] .hero h1,html[lang=en] h2{font-family:Poppins,sans-serif;font-weight:700;letter-spacing:-.01em}
+html[lang=en] .hero h1{font-size:clamp(34px,4.4vw,58px)}
 @media(max-width:480px){.links .btn span{display:none}.links .btn{padding:0 14px}}
 
 /* hero */
@@ -233,9 +238,10 @@ footer b{color:#fff}
     </a>
     <nav class="links" aria-label="Main">
       <a href="#scholaria">Scholaria</a>
-      <a href="#calc">किराया कैलकुलेटर</a>
-      <a href="#services">सेवाएँ</a>
-      <a href="#visit">साइट विज़िट</a>
+      <a href="#calc" data-en="Rent Calculator">किराया कैलकुलेटर</a>
+      <a href="#services" data-en="Services">सेवाएँ</a>
+      <a href="#visit" data-en="Site Visit">साइट विज़िट</a>
+      <button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button>
       <a class="btn btn-gold" href="tel:+918955142346"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>8955142346</span></a>
     </nav>
   </div>
@@ -247,11 +253,11 @@ footer b{color:#fff}
   <div class="wrap hero-grid">
     <div>
       <p class="kicker" style="color:var(--gold2)">Your Dream, Our Priority</p>
-      <h1><span>स्मार्ट निवेश,</span><span class="g">हर महीने किराये</span><span>की पक्की कमाई</span></h1>
-      <p class="lead">प्रॉपर्टी ख़रीदनी हो, बेचनी हो, निवेश करना हो या किराये पर लेनी हो: VINAYAK REYLTE आपके साथ हर कदम पर। अभी नया प्रोजेक्ट: <b style="color:var(--gold2)">Scholaria – Serviced Apartments @ TCL</b>।</p>
+      <h1 data-en="&lt;span&gt;Smart investment,&lt;/span&gt;&lt;span class=&quot;g&quot;&gt;steady rental income&lt;/span&gt;&lt;span&gt;every single month&lt;/span&gt;"><span>स्मार्ट निवेश,</span><span class="g">हर महीने किराये</span><span>की पक्की कमाई</span></h1>
+      <p class="lead" data-en="Buying, selling, investing or renting: VINAYAK REYLTE is with you at every step. New project: &lt;b style=&quot;color:var(--gold2)&quot;&gt;Scholaria – Serviced Apartments @ TCL&lt;/b&gt;.">प्रॉपर्टी ख़रीदनी हो, बेचनी हो, निवेश करना हो या किराये पर लेनी हो: VINAYAK REYLTE आपके साथ हर कदम पर। अभी नया प्रोजेक्ट: <b style="color:var(--gold2)">Scholaria – Serviced Apartments @ TCL</b>।</p>
       <div class="ctas">
-        <a class="btn btn-gold" href="#visit">साइट विज़िट बुक करें</a>
-        <a class="btn btn-ghost" href="#calc">अपनी किराया कमाई देखें</a>
+        <a class="btn btn-gold" href="#visit" data-en="Book a Site Visit">साइट विज़िट बुक करें</a>
+        <a class="btn btn-ghost" href="#calc" data-en="See Your Rental Income">अपनी किराया कमाई देखें</a>
       </div>
       <div class="trust en"><span>Buy</span><span>Sell</span><span>Invest</span><span>Rent</span><span>LIC Road, Bareilly</span></div>
     </div>
@@ -261,46 +267,46 @@ footer b{color:#fff}
         <img src="img/tower.webp" alt="Scholaria serviced apartments building at dusk" width="640" height="488">
         <div class="glow" aria-hidden="true"></div>
       </div>
-      <div class="chip c1"><i><svg aria-hidden="true"><use href="#i-rupee"/></svg></i><div><b>₹21,000</b><small>तक मासिक किराया</small></div></div>
+      <div class="chip c1"><i><svg aria-hidden="true"><use href="#i-rupee"/></svg></i><div><b>₹21,000</b><small data-en="monthly rent, up to">तक मासिक किराया</small></div></div>
       <div class="chip c2"><i><svg aria-hidden="true"><use href="#i-chart"/></svg></i><div><b>6%</b><small>Assured Annual Returns</small></div></div>
     </div>
   </div>
 </section>
 
 <div class="ticker" aria-hidden="true"><div>
-<span>₹21,000 तक मासिक किराया</span><span>6% Assured Annual Returns</span><span>9 साल की Guaranteed Rental</span><span>हर 3 साल में 15% Rental Hike</span><span>Gym · Pool · Library · Home Theatre</span>
-<span>₹21,000 तक मासिक किराया</span><span>6% Assured Annual Returns</span><span>9 साल की Guaranteed Rental</span><span>हर 3 साल में 15% Rental Hike</span><span>Gym · Pool · Library · Home Theatre</span>
+<span data-en="Up to ₹21,000 monthly rent">₹21,000 तक मासिक किराया</span><span>6% Assured Annual Returns</span><span data-en="9-Year Guaranteed Rental">9 साल की Guaranteed Rental</span><span data-en="15% Rental Hike Every 3 Years">हर 3 साल में 15% Rental Hike</span><span>Gym · Pool · Library · Home Theatre</span>
+<span data-en="Up to ₹21,000 monthly rent">₹21,000 तक मासिक किराया</span><span>6% Assured Annual Returns</span><span data-en="9-Year Guaranteed Rental">9 साल की Guaranteed Rental</span><span data-en="15% Rental Hike Every 3 Years">हर 3 साल में 15% Rental Hike</span><span>Gym · Pool · Library · Home Theatre</span>
 </div></div>
 
 <section class="band light" id="scholaria">
   <div class="wrap">
     <p class="kicker">Project : Scholaria</p>
     <h2 class="reveal">Serviced Apartments <em>@ TCL</em></h2>
-    <p class="sub reveal">ऐसी प्रॉपर्टी जहाँ आपको हर महीने किराये की कमाई भी मिले और शानदार सुविधाएँ भी। निवेश सुरक्षित, कमाई नियमित।</p>
+    <p class="sub reveal" data-en="A property that gives you rental income every month and premium amenities too. A secure investment with regular income.">ऐसी प्रॉपर्टी जहाँ आपको हर महीने किराये की कमाई भी मिले और शानदार सुविधाएँ भी। निवेश सुरक्षित, कमाई नियमित।</p>
     <div class="stats">
-      <div class="stat reveal"><i><svg aria-hidden="true"><use href="#i-rupee"/></svg></i><b>₹21,000</b><span>तक मासिक किराया</span><small>Monthly rental income</small></div>
-      <div class="stat reveal"><i><svg aria-hidden="true"><use href="#i-chart"/></svg></i><b>6%</b><span>सालाना रिटर्न</span><small>Assured annual returns</small></div>
-      <div class="stat reveal"><i><svg aria-hidden="true"><use href="#i-shield"/></svg></i><b>9 साल</b><span>की गारंटीड रेंटल</span><small>Guaranteed rental period</small></div>
-      <div class="stat reveal"><i><svg aria-hidden="true"><use href="#i-cal"/></svg></i><b>15%</b><span>हर 3 साल में बढ़ोतरी</span><small>Rental hike every 3 years</small></div>
+      <div class="stat reveal"><i><svg aria-hidden="true"><use href="#i-rupee"/></svg></i><b>₹21,000</b><span data-en="Monthly rent, up to">तक मासिक किराया</span><small>Monthly rental income</small></div>
+      <div class="stat reveal"><i><svg aria-hidden="true"><use href="#i-chart"/></svg></i><b>6%</b><span data-en="Assured annual returns">सालाना रिटर्न</span><small>Assured annual returns</small></div>
+      <div class="stat reveal"><i><svg aria-hidden="true"><use href="#i-shield"/></svg></i><b data-en="9 Years">9 साल</b><span data-en="Guaranteed rental period">की गारंटीड रेंटल</span><small>Guaranteed rental period</small></div>
+      <div class="stat reveal"><i><svg aria-hidden="true"><use href="#i-cal"/></svg></i><b>15%</b><span data-en="Rental hike every 3 years">हर 3 साल में बढ़ोतरी</span><small>Rental hike every 3 years</small></div>
     </div>
-    <p class="note">* आँकड़े प्रोजेक्ट ब्रोशर के अनुसार। पूरी शर्तें और एग्रीमेंट साइट विज़िट पर समझाए जाएँगे।</p>
+    <p class="note" data-en="* Figures as per the project brochure. Full terms and the agreement are explained at the site visit.">* आँकड़े प्रोजेक्ट ब्रोशर के अनुसार। पूरी शर्तें और एग्रीमेंट साइट विज़िट पर समझाए जाएँगे।</p>
   </div>
 </section>
 
 <section class="band light" id="calc" style="padding-top:0">
   <div class="wrap">
     <p class="kicker">Rental Calculator</p>
-    <h2 class="reveal">9 साल में आपकी <em>किराया कमाई</em></h2>
-    <p class="sub reveal">मासिक किराया चुनें, देखिए हर 3 साल की 15% बढ़ोतरी के साथ 9 साल में कितनी कमाई बनती है।</p>
+    <h2 class="reveal" data-en="Your &lt;em&gt;rental income&lt;/em&gt; over 9 years">9 साल में आपकी <em>किराया कमाई</em></h2>
+    <p class="sub reveal" data-en="Pick a monthly rent and see what you earn over 9 years with a 15% hike every 3 years.">मासिक किराया चुनें, देखिए हर 3 साल की 15% बढ़ोतरी के साथ 9 साल में कितनी कमाई बनती है।</p>
     <div class="calc reveal">
       <div>
-        <label for="rent">शुरुआती मासिक किराया</label>
+        <label for="rent" data-en="Starting monthly rent">शुरुआती मासिक किराया</label>
         <output id="rentOut" for="rent">₹21,000</output>
         <input id="rent" type="range" min="8000" max="21000" step="500" value="21000" aria-describedby="rentHelp">
         <div class="row en"><span>₹8,000</span><span>₹21,000</span></div>
-        <p id="rentHelp" class="note">Scholaria में किराया ₹21,000 तक।</p>
+        <p id="rentHelp" class="note" data-en="At Scholaria, rent goes up to ₹21,000.">Scholaria में किराया ₹21,000 तक।</p>
         <div class="total">
-          <small>9 साल की कुल अनुमानित किराया कमाई</small>
+          <small data-en="Estimated total rental income over 9 years">9 साल की कुल अनुमानित किराया कमाई</small>
           <b id="totalOut">₹26,12,016</b>
           <small id="lastOut">साल 7 से मासिक किराया: ₹27,773</small>
         </div>
@@ -308,8 +314,8 @@ footer b{color:#fff}
       <div>
         <div class="bars" id="bars" role="img" aria-label="Yearly rental income for 9 years"></div>
         <div class="years en" aria-hidden="true"><span>Y1</span><span>Y2</span><span>Y3</span><span>Y4</span><span>Y5</span><span>Y6</span><span>Y7</span><span>Y8</span><span>Y9</span></div>
-        <div class="phases"><span><i style="background:#d39a1c"></i>साल 1–3: शुरुआती किराया</span><span><i style="background:#e0a32a"></i>साल 4–6: +15%</span><span><i style="background:#f0c45a"></i>साल 7–9: +15% फिर से</span></div>
-        <p class="note">उदाहरण के लिए अनुमान। असली किराया और शर्तें एग्रीमेंट के अनुसार होंगी।</p>
+        <div class="phases"><span data-en="&lt;i style=&quot;background:#d39a1c&quot;&gt;&lt;/i&gt;Years 1–3: starting rent"><i style="background:#d39a1c"></i>साल 1–3: शुरुआती किराया</span><span data-en="&lt;i style=&quot;background:#e0a32a&quot;&gt;&lt;/i&gt;Years 4–6: +15%"><i style="background:#e0a32a"></i>साल 4–6: +15%</span><span data-en="&lt;i style=&quot;background:#f0c45a&quot;&gt;&lt;/i&gt;Years 7–9: +15% again"><i style="background:#f0c45a"></i>साल 7–9: +15% फिर से</span></div>
+        <p class="note" data-en="An illustrative estimate. Actual rent and terms follow the agreement.">उदाहरण के लिए अनुमान। असली किराया और शर्तें एग्रीमेंट के अनुसार होंगी।</p>
       </div>
     </div>
   </div>
@@ -317,46 +323,46 @@ footer b{color:#fff}
 
 <section class="band amen" id="amenities">
   <div class="wrap">
-    <p class="kicker" style="color:var(--gold2)">प्रीमियम सुविधाएँ</p>
-    <h2 class="reveal">रहने वालों के लिए <em>प्रीमियम लाइफ़स्टाइल</em></h2>
-    <p class="sub reveal">अच्छी सुविधाएँ मतलब अच्छे किरायेदार, और अच्छे किरायेदार मतलब नियमित कमाई।</p>
+    <p class="kicker" style="color:var(--gold2)" data-en="Premium Amenities">प्रीमियम सुविधाएँ</p>
+    <h2 class="reveal" data-en="A &lt;em&gt;premium lifestyle&lt;/em&gt; for residents">रहने वालों के लिए <em>प्रीमियम लाइफ़स्टाइल</em></h2>
+    <p class="sub reveal" data-en="Great amenities attract great tenants, and great tenants mean regular income.">अच्छी सुविधाएँ मतलब अच्छे किरायेदार, और अच्छे किरायेदार मतलब नियमित कमाई।</p>
     <div class="am-grid">
-      <div class="am big reveal"><img src="img/pool.webp" alt="Swimming pool with palm trees"><div><b>स्विमिंग पूल</b><small>SWIMMING POOL</small></div></div>
-      <div class="am reveal"><img src="img/gym.webp" alt="Gym with treadmills"><div><b>जिम</b><small>GYM</small></div></div>
-      <div class="am reveal"><img src="img/library.webp" alt="Library shelves"><div><b>लाइब्रेरी</b><small>LIBRARY</small></div></div>
-      <div class="am reveal"><img src="img/theatre.webp" alt="Home theatre"><div><b>होम थिएटर</b><small>HOME THEATRE</small></div></div>
-      <div class="am reveal"><img src="img/jogging.webp" alt="Jogging track"><div><b>जॉगिंग ट्रैक</b><small>JOGGING TRACK</small></div></div>
-      <div class="am reveal"><img src="img/garden.webp" alt="Landscape garden"><div><b>लैंडस्केप गार्डन</b><small>LANDSCAPE GARDEN</small></div></div>
-      <div class="am reveal"><img src="img/security.webp" alt="Security camera"><div><b>24 घंटे सिक्योरिटी</b><small>24/7 SECURITY</small></div></div>
-      <div class="am wide reveal"><img src="img/tower.webp" alt="Scholaria serviced apartments building" style="object-position:50% 45%"><div><b>सर्विस्ड अपार्टमेंट्स</b><small>SCHOLARIA @ TCL</small></div></div>
+      <div class="am big reveal"><img src="img/pool.webp" alt="Swimming pool with palm trees"><div><b data-en="Swimming Pool">स्विमिंग पूल</b><small>SWIMMING POOL</small></div></div>
+      <div class="am reveal"><img src="img/gym.webp" alt="Gym with treadmills"><div><b data-en="Gym">जिम</b><small>GYM</small></div></div>
+      <div class="am reveal"><img src="img/library.webp" alt="Library shelves"><div><b data-en="Library">लाइब्रेरी</b><small>LIBRARY</small></div></div>
+      <div class="am reveal"><img src="img/theatre.webp" alt="Home theatre"><div><b data-en="Home Theatre">होम थिएटर</b><small>HOME THEATRE</small></div></div>
+      <div class="am reveal"><img src="img/jogging.webp" alt="Jogging track"><div><b data-en="Jogging Track">जॉगिंग ट्रैक</b><small>JOGGING TRACK</small></div></div>
+      <div class="am reveal"><img src="img/garden.webp" alt="Landscape garden"><div><b data-en="Landscape Garden">लैंडस्केप गार्डन</b><small>LANDSCAPE GARDEN</small></div></div>
+      <div class="am reveal"><img src="img/security.webp" alt="Security camera"><div><b data-en="24/7 Security">24 घंटे सिक्योरिटी</b><small>24/7 SECURITY</small></div></div>
+      <div class="am wide reveal"><img src="img/tower.webp" alt="Scholaria serviced apartments building" style="object-position:50% 45%"><div><b data-en="Serviced Apartments">सर्विस्ड अपार्टमेंट्स</b><small>SCHOLARIA @ TCL</small></div></div>
     </div>
   </div>
 </section>
 
 <section class="band light" id="services">
   <div class="wrap">
-    <p class="kicker">हमारी सेवाएँ</p>
-    <h2 class="reveal">प्रॉपर्टी का हर काम, <em>एक ही जगह</em></h2>
+    <p class="kicker" data-en="Our Services">हमारी सेवाएँ</p>
+    <h2 class="reveal" data-en="Every property need, &lt;em&gt;in one place&lt;/em&gt;">प्रॉपर्टी का हर काम, <em>एक ही जगह</em></h2>
     <div class="svc">
-      <div class="card reveal"><i><svg aria-hidden="true"><use href="#i-home"/></svg></i><h3>प्रॉपर्टी ख़रीदें<small>BUY</small></h3><p>फ़्लैट, प्लॉट या दुकान: आपके बजट और ज़रूरत के हिसाब से सही प्रॉपर्टी।</p><a href="#" data-wa="नमस्ते! मुझे प्रॉपर्टी ख़रीदनी है।"><svg width="18" height="18" aria-hidden="true" style="stroke:#0c7a3e"><use href="#i-wa"/></svg>WhatsApp पर पूछें</a></div>
-      <div class="card reveal"><i><svg aria-hidden="true"><use href="#i-hand"/></svg></i><h3>प्रॉपर्टी बेचें<small>SELL</small></h3><p>सही ख़रीदार, सही दाम, और काग़ज़ी काम में पूरी मदद।</p><a href="#" data-wa="नमस्ते! मुझे अपनी प्रॉपर्टी बेचनी है।"><svg width="18" height="18" aria-hidden="true" style="stroke:#0c7a3e"><use href="#i-wa"/></svg>WhatsApp पर पूछें</a></div>
-      <div class="card reveal"><i><svg aria-hidden="true"><use href="#i-coins"/></svg></i><h3>निवेश करें<small>INVEST</small></h3><p>Scholaria जैसे प्रोजेक्ट जिनमें हर महीने किराये की कमाई हो।</p><a href="#" data-wa="नमस्ते! मुझे Scholaria में निवेश के बारे में जानना है।"><svg width="18" height="18" aria-hidden="true" style="stroke:#0c7a3e"><use href="#i-wa"/></svg>WhatsApp पर पूछें</a></div>
-      <div class="card reveal"><i><svg aria-hidden="true"><use href="#i-key"/></svg></i><h3>किराये पर लें<small>RENT</small></h3><p>सुरक्षित सोसाइटी और अच्छी सुविधाओं वाले घर, किराये पर।</p><a href="#" data-wa="नमस्ते! मुझे किराये पर घर चाहिए।"><svg width="18" height="18" aria-hidden="true" style="stroke:#0c7a3e"><use href="#i-wa"/></svg>WhatsApp पर पूछें</a></div>
+      <div class="card reveal"><i><svg aria-hidden="true"><use href="#i-home"/></svg></i><h3 data-en="Buy Property">प्रॉपर्टी ख़रीदें<small>BUY</small></h3><p data-en="Flats, plots or shops: the right property for your budget and needs.">फ़्लैट, प्लॉट या दुकान: आपके बजट और ज़रूरत के हिसाब से सही प्रॉपर्टी।</p><a href="#" data-wa="नमस्ते! मुझे प्रॉपर्टी ख़रीदनी है।" data-wa-en="Hello! I want to buy a property."><svg width="18" height="18" aria-hidden="true" style="stroke:#0c7a3e"><use href="#i-wa"/></svg><span data-en="Ask on WhatsApp">WhatsApp पर पूछें</span></a></div>
+      <div class="card reveal"><i><svg aria-hidden="true"><use href="#i-hand"/></svg></i><h3 data-en="Sell Property">प्रॉपर्टी बेचें<small>SELL</small></h3><p data-en="The right buyer, the right price, and full help with the paperwork.">सही ख़रीदार, सही दाम, और काग़ज़ी काम में पूरी मदद।</p><a href="#" data-wa="नमस्ते! मुझे अपनी प्रॉपर्टी बेचनी है।" data-wa-en="Hello! I want to sell my property."><svg width="18" height="18" aria-hidden="true" style="stroke:#0c7a3e"><use href="#i-wa"/></svg><span data-en="Ask on WhatsApp">WhatsApp पर पूछें</span></a></div>
+      <div class="card reveal"><i><svg aria-hidden="true"><use href="#i-coins"/></svg></i><h3 data-en="Invest">निवेश करें<small>INVEST</small></h3><p data-en="Projects like Scholaria that pay you rental income every month.">Scholaria जैसे प्रोजेक्ट जिनमें हर महीने किराये की कमाई हो।</p><a href="#" data-wa="नमस्ते! मुझे Scholaria में निवेश के बारे में जानना है।" data-wa-en="Hello! I want to know about investing in Scholaria."><svg width="18" height="18" aria-hidden="true" style="stroke:#0c7a3e"><use href="#i-wa"/></svg><span data-en="Ask on WhatsApp">WhatsApp पर पूछें</span></a></div>
+      <div class="card reveal"><i><svg aria-hidden="true"><use href="#i-key"/></svg></i><h3 data-en="Rent a Home">किराये पर लें<small>RENT</small></h3><p data-en="Homes for rent in safe societies with great amenities.">सुरक्षित सोसाइटी और अच्छी सुविधाओं वाले घर, किराये पर।</p><a href="#" data-wa="नमस्ते! मुझे किराये पर घर चाहिए।" data-wa-en="Hello! I am looking for a home on rent."><svg width="18" height="18" aria-hidden="true" style="stroke:#0c7a3e"><use href="#i-wa"/></svg><span data-en="Ask on WhatsApp">WhatsApp पर पूछें</span></a></div>
     </div>
   </div>
 </section>
 
 <section class="band light" style="padding-top:0">
   <div class="wrap why">
-    <div class="why-img reveal"><img src="img/couple.webp" alt="Happy couple looking at their new home"><span><b>Your Dream, Our Priority.</b> आपका सपना, हमारी ज़िम्मेदारी।</span></div>
+    <div class="why-img reveal"><img src="img/couple.webp" alt="Happy couple looking at their new home"><span data-en="&lt;b&gt;Your Dream, Our Priority.&lt;/b&gt; Your dream home is our responsibility."><b>Your Dream, Our Priority.</b> आपका सपना, हमारी ज़िम्मेदारी।</span></div>
     <div>
-      <p class="kicker">क्यों VINAYAK REYLTE</p>
-      <h2 class="reveal">भरोसे के साथ <em>सही प्रॉपर्टी</em></h2>
+      <p class="kicker" data-en="Why VINAYAK REYLTE">क्यों VINAYAK REYLTE</p>
+      <h2 class="reveal" data-en="The &lt;em&gt;right property&lt;/em&gt;, with trust">भरोसे के साथ <em>सही प्रॉपर्टी</em></h2>
       <ul class="list">
-        <li class="reveal"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>लोकल जानकारी:</b> LIC Road, Bareilly से, शहर की हर लोकेशन की समझ।</span></li>
-        <li class="reveal"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>साफ़ बात:</b> किराया, रिटर्न और शर्तें, सब पहले से साफ़।</span></li>
-        <li class="reveal"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>साइट विज़िट:</b> आपकी सुविधा के समय पर प्रोजेक्ट दिखाने ले चलेंगे।</span></li>
-        <li class="reveal"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>पूरा साथ:</b> ख़रीद से लेकर किरायेदार और रजिस्ट्री तक मदद।</span></li>
+        <li class="reveal"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-en="&lt;b&gt;Local knowledge:&lt;/b&gt; based on LIC Road, Bareilly, we know every part of the city."><b>लोकल जानकारी:</b> LIC Road, Bareilly से, शहर की हर लोकेशन की समझ।</span></li>
+        <li class="reveal"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-en="&lt;b&gt;Clear terms:&lt;/b&gt; rent, returns and conditions explained upfront."><b>साफ़ बात:</b> किराया, रिटर्न और शर्तें, सब पहले से साफ़।</span></li>
+        <li class="reveal"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-en="&lt;b&gt;Site visits:&lt;/b&gt; we take you to see the project at a time that suits you."><b>साइट विज़िट:</b> आपकी सुविधा के समय पर प्रोजेक्ट दिखाने ले चलेंगे।</span></li>
+        <li class="reveal"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-en="&lt;b&gt;Full support:&lt;/b&gt; help from purchase to tenants and registry."><b>पूरा साथ:</b> ख़रीद से लेकर किरायेदार और रजिस्ट्री तक मदद।</span></li>
       </ul>
     </div>
   </div>
@@ -366,30 +372,30 @@ footer b{color:#fff}
   <div class="wrap">
     <div class="visit">
       <div>
-        <p class="kicker" style="color:var(--gold2)">आज ही संपर्क करें</p>
-        <h2>साइट विज़िट <em>बुक करें</em></h2>
-        <p class="sub">फ़ॉर्म भरें, बुकिंग सीधे WhatsApp पर पहुँच जाएगी। हम आपको कॉल करके समय पक्का कर देंगे।</p>
+        <p class="kicker" style="color:var(--gold2)" data-en="Contact us today">आज ही संपर्क करें</p>
+        <h2 data-en="Book a &lt;em&gt;site visit&lt;/em&gt;">साइट विज़िट <em>बुक करें</em></h2>
+        <p class="sub" data-en="Fill in the form and your booking goes straight to WhatsApp. We will call you to confirm the time.">फ़ॉर्म भरें, बुकिंग सीधे WhatsApp पर पहुँच जाएगी। हम आपको कॉल करके समय पक्का कर देंगे।</p>
         <div class="contact-lines">
           <a href="tel:+918955142346"><i><svg aria-hidden="true"><use href="#i-phone"/></svg></i><span class="en">+91 89551 42346</span></a>
-          <a href="https://wa.me/918955142346" target="_blank" rel="noopener"><i><svg aria-hidden="true"><use href="#i-wa"/></svg></i><span>WhatsApp पर बात करें</span></a>
+          <a href="https://wa.me/918955142346" target="_blank" rel="noopener"><i><svg aria-hidden="true"><use href="#i-wa"/></svg></i><span data-en="Chat on WhatsApp">WhatsApp पर बात करें</span></a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=LIC+Road+Bareilly" target="_blank" rel="noopener"><i><svg aria-hidden="true"><use href="#i-pin"/></svg></i><span>LIC Road, Bareilly, Uttar Pradesh</span></a>
         </div>
       </div>
       <form id="visitForm">
-        <div class="f"><span id="intLbl" style="display:block;font-weight:600;margin-bottom:8px">आप क्या चाहते हैं?</span>
+        <div class="f"><span id="intLbl" style="display:block;font-weight:600;margin-bottom:8px" data-en="What are you looking for?">आप क्या चाहते हैं?</span>
           <div class="pills" role="group" aria-labelledby="intLbl">
-            <button type="button" aria-pressed="true" data-v="Scholaria में निवेश">निवेश</button>
-            <button type="button" aria-pressed="false" data-v="प्रॉपर्टी ख़रीदना">ख़रीदना</button>
-            <button type="button" aria-pressed="false" data-v="प्रॉपर्टी बेचना">बेचना</button>
-            <button type="button" aria-pressed="false" data-v="किराये पर लेना">किराया</button>
+            <button type="button" aria-pressed="true" data-v="Scholaria में निवेश" data-v-en="Investing in Scholaria" data-en="Invest">निवेश</button>
+            <button type="button" aria-pressed="false" data-v="प्रॉपर्टी ख़रीदना" data-v-en="Buying a property" data-en="Buy">ख़रीदना</button>
+            <button type="button" aria-pressed="false" data-v="प्रॉपर्टी बेचना" data-v-en="Selling a property" data-en="Sell">बेचना</button>
+            <button type="button" aria-pressed="false" data-v="किराये पर लेना" data-v-en="Renting a home" data-en="Rent">किराया</button>
           </div>
         </div>
-        <div class="f"><label for="nm">आपका नाम</label><input id="nm" required autocomplete="name" placeholder="जैसे: राहुल शर्मा"></div>
+        <div class="f"><label for="nm" data-en="Your name">आपका नाम</label><input id="nm" required autocomplete="name" placeholder="जैसे: राहुल शर्मा" data-ph-en="e.g. Rahul Sharma"></div>
         <div class="two">
-          <div class="f"><label for="dt">तारीख़</label><input id="dt" type="date" required></div>
-          <div class="f"><label for="tm">समय</label><select id="tm"><option>सुबह 10–12</option><option>दोपहर 12–3</option><option selected>शाम 4–7</option></select></div>
+          <div class="f"><label for="dt" data-en="Date">तारीख़</label><input id="dt" type="date" required></div>
+          <div class="f"><label for="tm" data-en="Time">समय</label><select id="tm"><option data-en="Morning 10–12">सुबह 10–12</option><option data-en="Afternoon 12–3">दोपहर 12–3</option><option selected data-en="Evening 4–7">शाम 4–7</option></select></div>
         </div>
-        <button class="btn btn-wa" type="submit" style="margin-top:6px"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp पर बुक करें</button>
+        <button class="btn btn-wa" type="submit" style="margin-top:6px"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Book on WhatsApp">WhatsApp पर बुक करें</span></button>
       </form>
     </div>
   </div>
@@ -397,12 +403,12 @@ footer b{color:#fff}
 
 <section class="band light" style="padding-top:0">
   <div class="wrap" style="max-width:860px">
-    <p class="kicker">सवाल-जवाब</p>
-    <h2>अक्सर पूछे जाने <em>वाले सवाल</em></h2>
-    <details><summary>Scholaria में किराया कैसे मिलेगा?</summary><p>प्रोजेक्ट ब्रोशर के अनुसार ₹21,000 तक मासिक किराया, 9 साल की गारंटीड रेंटल सुविधा और हर 3 साल में 15% बढ़ोतरी। पूरी शर्तें एग्रीमेंट में लिखी होती हैं, जो हम विज़िट पर समझाते हैं।</p></details>
-    <details><summary>क्या साइट विज़िट के पैसे लगते हैं?</summary><p>नहीं, साइट विज़िट बिल्कुल फ्री है। बस फ़ॉर्म भरें या कॉल करें।</p></details>
-    <details><summary>क्या आप लोन में मदद करते हैं?</summary><p>हाँ, लोन और काग़ज़ी काम के लिए सही जानकारी और मदद देते हैं। विज़िट पर विस्तार से बात करें।</p></details>
-    <details><summary>सिर्फ़ Scholaria ही है या और प्रॉपर्टी भी?</summary><p>हम ख़रीद, बिक्री, निवेश और किराया, चारों तरह की प्रॉपर्टी पर काम करते हैं। अपनी ज़रूरत WhatsApp पर बताएँ।</p></details>
+    <p class="kicker" data-en="FAQ">सवाल-जवाब</p>
+    <h2 data-en="Frequently asked &lt;em&gt;questions&lt;/em&gt;">अक्सर पूछे जाने <em>वाले सवाल</em></h2>
+    <details><summary data-en="How does the rent work at Scholaria?">Scholaria में किराया कैसे मिलेगा?</summary><p data-en="As per the project brochure: up to ₹21,000 monthly rent, a 9-year guaranteed rental and a 15% hike every 3 years. Full terms are in the agreement, which we explain at the visit.">प्रोजेक्ट ब्रोशर के अनुसार ₹21,000 तक मासिक किराया, 9 साल की गारंटीड रेंटल सुविधा और हर 3 साल में 15% बढ़ोतरी। पूरी शर्तें एग्रीमेंट में लिखी होती हैं, जो हम विज़िट पर समझाते हैं।</p></details>
+    <details><summary data-en="Is there a charge for a site visit?">क्या साइट विज़िट के पैसे लगते हैं?</summary><p data-en="No, site visits are completely free. Just fill in the form or call us.">नहीं, साइट विज़िट बिल्कुल फ्री है। बस फ़ॉर्म भरें या कॉल करें।</p></details>
+    <details><summary data-en="Do you help with home loans?">क्या आप लोन में मदद करते हैं?</summary><p data-en="Yes, we guide you on loans and paperwork. Let’s discuss the details at your visit.">हाँ, लोन और काग़ज़ी काम के लिए सही जानकारी और मदद देते हैं। विज़िट पर विस्तार से बात करें।</p></details>
+    <details><summary data-en="Is it only Scholaria, or other properties too?">सिर्फ़ Scholaria ही है या और प्रॉपर्टी भी?</summary><p data-en="We handle buying, selling, investing and renting. Tell us what you need on WhatsApp.">हम ख़रीद, बिक्री, निवेश और किराया, चारों तरह की प्रॉपर्टी पर काम करते हैं। अपनी ज़रूरत WhatsApp पर बताएँ।</p></details>
   </div>
 </section>
 </main>
@@ -415,13 +421,14 @@ footer b{color:#fff}
 </footer>
 
 <div class="dock">
-  <a class="btn btn-gold" href="tel:+918955142346"><svg aria-hidden="true"><use href="#i-phone"/></svg>कॉल करें</a>
+  <a class="btn btn-gold" href="tel:+918955142346"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-en="Call">कॉल करें</span></a>
   <a class="btn btn-wa" href="https://wa.me/918955142346" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
 </div>
 
 <script>
 document.documentElement.classList.add('js');
 const WA='918955142346';
+let L='hi';
 const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const hdr=document.getElementById('top');
 addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>40),{passive:true});
@@ -438,22 +445,37 @@ function calc(){
   [...bars.children].forEach((b,i)=>{b.style.height=(yrs[i]/max*100)+'%';b.firstChild.textContent=(yrs[i]/100000).toFixed(1)+'L'});
   document.getElementById('rentOut').textContent=fmt(r);
   document.getElementById('totalOut').textContent=fmt(total);
-  document.getElementById('lastOut').textContent='साल 7 से मासिक किराया: '+fmt(r*1.15*1.15);
+  document.getElementById('lastOut').textContent=(L==='en'?'Monthly rent from year 7: ':'साल 7 से मासिक किराया: ')+fmt(r*1.15*1.15);
 }
 rent.addEventListener('input',calc);calc();
 // whatsapp links
-document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+function waLinks(){document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(L==='en'?a.dataset.waEn:a.dataset.wa);a.target='_blank';a.rel='noopener'})}
+waLinks();
 // booking
 const pills=[...document.querySelectorAll('.pills button')];
 pills.forEach(p=>p.addEventListener('click',()=>pills.forEach(q=>q.setAttribute('aria-pressed',q===p))));
 const dt=document.getElementById('dt');const t=new Date();t.setDate(t.getDate()+1);dt.min=new Date().toISOString().slice(0,10);dt.value=t.toISOString().slice(0,10);
 document.getElementById('visitForm').addEventListener('submit',e=>{
   e.preventDefault();
-  const want=pills.find(p=>p.getAttribute('aria-pressed')==='true').dataset.v;
-  const d=new Date(dt.value).toLocaleDateString('hi-IN',{day:'numeric',month:'long'});
-  const msg=`नमस्ते VINAYAK REYLTE!\nमैं ${document.getElementById('nm').value} हूँ।\nमुझे साइट विज़िट बुक करनी है।\n• विषय: ${want}\n• तारीख़: ${d}\n• समय: ${document.getElementById('tm').value}`;
+  const pk=pills.find(p=>p.getAttribute('aria-pressed')==='true');const want=L==='en'?pk.dataset.vEn:pk.dataset.v;
+  const d=new Date(dt.value).toLocaleDateString(L==='en'?'en-IN':'hi-IN',{day:'numeric',month:'long'});
+  const tm=document.getElementById('tm');const time=tm.options[tm.selectedIndex].textContent;const nm=document.getElementById('nm').value;
+  const msg=L==='en'?`Hello VINAYAK REYLTE!\nI am ${nm}.\nI would like to book a site visit.\n• Interest: ${want}\n• Date: ${d}\n• Time: ${time}`:`नमस्ते VINAYAK REYLTE!\nमैं ${nm} हूँ।\nमुझे साइट विज़िट बुक करनी है।\n• विषय: ${want}\n• तारीख़: ${d}\n• समय: ${time}`;
   window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener');
 });
+// language switch
+const langBtn=document.getElementById('langBtn');
+function setLang(l){
+  L=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.hi===undefined)el.dataset.hi=el.innerHTML;el.innerHTML=l==='en'?el.dataset.en:el.dataset.hi});
+  document.querySelectorAll('[data-ph-en]').forEach(el=>{if(el.dataset.phHi===undefined)el.dataset.phHi=el.placeholder;el.placeholder=l==='en'?el.dataset.phEn:el.dataset.phHi});
+  langBtn.textContent=l==='en'?'हिं':'EN';langBtn.setAttribute('aria-label',l==='en'?'हिंदी में देखें':'Switch to English');
+  calc();waLinks();
+  try{localStorage.setItem('vr-lang',l)}catch(e){}
+}
+langBtn.addEventListener('click',()=>setLang(L==='en'?'hi':'en'));
+let start='hi';try{start=new URLSearchParams(location.search).get('lang')||localStorage.getItem('vr-lang')||'hi'}catch(e){}
+if(start==='en')setLang('en');
 </script>
 </body>
 </html>
