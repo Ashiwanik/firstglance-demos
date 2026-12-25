@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Arthsetu Wealth · Financial Advisor | Sample website</title>
+<meta name="description" content="Sample website for a financial advisor: SIP and mutual funds, insurance, tax saving and retirement planning, with a goal planner and WhatsApp booking.">
+<meta name="theme-color" content="#0e2a20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e2a20'/%3E%3Cpath d='M12 46 L26 32 L36 40 L52 18' stroke='%23d8b25a' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='18' r='5' fill='%23d8b25a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Mukta:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2e9;--paper:#fffdf8;--ink:#10241c;--soft:#4f5f57;--forest:#0e2a20;--forest2:#173d2f;--emerald:#1f7a55;--mint:#d7eadf;--gold:#d8b25a;--gold2:#f1d48a;--line:#e3dccb;--wa:#25d366;
+--disp:Fraunces,"Mukta",Georgia,serif;--body:Inter,Mukta,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+html[lang=hi]{--body:Mukta,Inter,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(64px,9vw,116px)}
+.topbar{background:var(--ink);color:#d9e4dd;text-align:center;font:500 13px/1 Inter,sans-serif;letter-spacing:.06em;padding:9px 12px}
+.topbar b{color:var(--gold2)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:600 12.5px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--emerald)}
+html[lang=hi] .kicker,html[lang=hi] .growth small{font-family:Mukta,sans-serif;letter-spacing:.02em;font-size:15px;text-transform:none}
+.kicker::before{content:"";width:26px;height:2px;background:var(--gold)}
+h1,h2,h3{margin:0;line-height:1.12}
+h2{font-family:var(--disp);font-weight:600;font-size:clamp(32px,4.4vw,54px);letter-spacing:-.01em}
+h2 em,h1 em{font-style:italic;color:var(--emerald)}
+html[lang=hi] h2,html[lang=hi] h1{font-family:Mukta,var(--disp);font-weight:800;letter-spacing:0}
+html[lang=hi] h2 em,html[lang=hi] h1 em{font-style:normal}
+.sub{color:var(--soft);max-width:620px;margin:14px 0 0;font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font:600 16px/1 var(--body);text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;flex:none;stroke:currentColor}
+.btn-dark{background:var(--forest);color:#fff;box-shadow:0 14px 30px -16px rgba(14,42,32,.8)}
+.btn-dark:hover{background:var(--emerald)}
+.btn-line{background:transparent;color:var(--forest);border:1.5px solid var(--forest)}
+.btn-wa{background:var(--wa);color:#063b1e}
+
+header{position:sticky;top:0;z-index:50;background:rgba(246,242,233,.9);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.solid{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{display:block;font:600 21px/1 var(--disp)}
+.brand small{display:block;font:600 10.5px/1.6 Inter,sans-serif;letter-spacing:.22em;color:var(--emerald)}
+.links{display:flex;align-items:center;gap:24px}
+.links a{text-decoration:none;font-weight:500;color:var(--soft)}
+.links a:hover{color:var(--ink)}
+.links .btn{min-height:44px;padding:0 20px;color:#fff}
+.lang{min-height:44px;min-width:56px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px/1 Inter,Mukta,sans-serif}
+.lang:hover{border-color:var(--emerald)}
+@media(max-width:900px){.links a:not(.btn){display:none}}
+@media(max-width:480px){.links .btn span{display:none}.links .btn{padding:0 14px}}
+
+/* hero */
+.hero{padding:56px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-family:var(--disp);font-weight:600;font-size:clamp(42px,6vw,78px);letter-spacing:-.02em}
+html[lang=hi] .hero h1{font-size:clamp(40px,5.6vw,72px);line-height:1.15}
+.hero .lead{font-size:19px;color:var(--soft);margin:20px 0 28px;max-width:540px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.creds{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.creds span{font:500 13.5px/1.2 Inter,Mukta,sans-serif;padding:9px 13px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--soft)}
+.creds b{color:var(--emerald)}
+.visual{position:relative}
+.photo{border-radius:28px;overflow:hidden;aspect-ratio:4/4.6;background:var(--mint);box-shadow:0 40px 80px -40px rgba(14,42,32,.55)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.growth{position:absolute;left:-28px;bottom:-26px;width:min(78%,330px);background:var(--paper);border-radius:22px;padding:16px 18px 14px;box-shadow:0 26px 50px -24px rgba(14,42,32,.55);border:1px solid var(--line)}
+.growth small{display:block;font:600 11.5px/1.2 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.growth b{display:block;font:600 26px/1.2 var(--disp);color:var(--forest)}
+.growth svg{width:100%;height:84px;display:block;margin-top:6px}
+.growth .ln{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.6s 0.4s cubic-bezier(.4,.2,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.badge{position:absolute;right:-14px;top:30px;background:var(--forest);color:#fff;border-radius:18px;padding:12px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 20px 40px -20px #000;animation:bob 5s ease-in-out infinite}
+.badge svg{width:26px;height:26px;stroke:var(--gold2);flex:none}
+.badge b{display:block;font:600 15px/1.2 Inter,Mukta,sans-serif}
+.badge small{display:block;color:#bcd3c6;font-size:13px;line-height:1.2}
+@keyframes bob{50%{transform:translateY(-9px)}}
+@media(max-width:600px){.growth{left:-6px}.badge{right:-6px}}
+
+/* planner */
+.planner{background:var(--forest);color:#fff;border-radius:34px;padding:clamp(24px,4.5vw,56px);margin-top:40px;display:grid;grid-template-columns:.95fr 1.05fr;gap:42px;position:relative;overflow:hidden}
+.planner::before{content:"";position:absolute;right:-160px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(216,178,90,.25),transparent)}
+@media(max-width:900px){.planner{grid-template-columns:1fr}}
+.goals{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.goals button{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;font-weight:600}
+.goals button svg{width:18px;height:18px;stroke:currentColor}
+.goals button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2b2005}
+.ctrl{margin-bottom:20px}
+.ctrl .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ctrl label{font-weight:600;color:#dbe8e0}
+.ctrl output{font:600 22px/1 var(--disp);color:var(--gold2)}
+input[type=range]{width:100%;accent-color:var(--gold);height:32px}
+.toggle{display:flex;align-items:center;gap:12px;color:#dbe8e0;font-weight:600}
+.toggle input{width:22px;height:22px;accent-color:var(--gold)}
+.result{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:24px}
+.result small{color:#bcd3c6;font-size:15px}
+.result .big{display:block;font:600 clamp(40px,5vw,58px)/1.05 var(--disp);color:var(--gold2);margin:4px 0 2px}
+.result .per{color:#dbe8e0}
+.chart{width:100%;height:220px;margin:18px 0 6px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:#bcd3c6}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.delay{margin-top:16px;padding:14px 16px;border-radius:16px;background:rgba(216,178,90,.12);border:1px solid rgba(216,178,90,.35);color:#f3e6c4;font-size:15.5px}
+.delay b{color:var(--gold2)}
+.fine{font-size:13px;color:#9fb8ab;margin-top:14px}
+.plan-cta{margin-top:18px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:26px 24px 20px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 28px 50px -32px rgba(14,42,32,.55);border-color:var(--emerald)}
+.card i{width:54px;height:54px;border-radius:16px;background:var(--mint);display:grid;place-items:center}
+.card i svg{width:28px;height:28px;stroke:var(--emerald)}
+.card h3{font-size:22px;font-weight:700}
+html[lang=en] .card h3{font-family:var(--disp);font-weight:600}
+.card p{margin:0;color:var(--soft);flex:1}
+.card ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.card li{font:500 12.5px/1 Inter,Mukta,sans-serif;padding:7px 10px;border-radius:999px;background:var(--bg);color:var(--soft)}
+.card a{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;font-weight:600;color:#0b7a3f;text-decoration:none;padding:12px 0 2px}
+.card a svg{width:18px;height:18px;stroke:currentColor}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:42px;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.step{position:relative;padding:24px 22px;border-radius:22px;background:var(--paper);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font:600 40px/1 var(--disp);color:var(--gold);margin-bottom:12px}
+.step b{display:block;font-size:19px}
+.step span{color:var(--soft)}
+
+/* about */
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:52px;align-items:center}
+@media(max-width:900px){.about{grid-template-columns:1fr}}
+.portrait{border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:var(--mint);position:relative}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.quote{font:500 clamp(22px,2.6vw,30px)/1.4 var(--disp);font-style:italic;margin:20px 0}
+html[lang=hi] .quote{font-family:Mukta,serif;font-style:normal;font-weight:600}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+@media(max-width:480px){.facts{grid-template-columns:1fr}}
+.facts div{padding:16px 18px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.facts b{display:block;color:var(--emerald)}
+.facts span{color:var(--soft);font-size:15px}
+
+/* book */
+.book{background:var(--paper);border:1px solid var(--line);border-radius:32px;padding:clamp(24px,4.5vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:900px){.book{grid-template-columns:1fr}}
+form{display:grid;gap:16px}
+.f label,.f .lbl{display:block;font-weight:600;margin-bottom:6px}
+.f input,.f select{width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:#fff;padding:0 16px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600}
+.chips button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+
+details{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:4px 22px;margin-top:12px}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font:600 24px/1 Inter;color:var(--emerald)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--soft)}
+
+.disc{background:var(--mint);border-radius:18px;padding:16px 20px;font-size:14.5px;color:#24453a;margin-top:34px}
+footer{background:var(--ink);color:#b7c7be;padding:46px 0 110px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px}
+footer b{color:#fff}
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;gap:10px}
+.dock .btn{flex:1;min-height:54px}
+@media(max-width:760px){.dock{display:flex}}
+
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}.growth .ln{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-grad" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+<symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="4"/><path d="M12 3v2M4.2 7.2l1.4 1.4M19.8 7.2l-1.4 1.4M2 17h20M5 21h14"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V12l2-5h10l2 5v4"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/><path d="M7 12h3l1.5-3 2 6 1.5-3h2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c.3 2 2.5 4.3 5 5l1-1.2 2 .9c-.3 1.3-1.5 2-2.8 1.8-3.2-.5-6-3.3-6.5-6.5-.2-1.3.5-2.5 1.8-2.8l.9 2z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="logo" viewBox="0 0 44 44"><rect width="44" height="44" rx="13" fill="#0e2a20"/><path d="M9 31 C15 31 17 18 22 18 S29 26 35 13" stroke="#d8b25a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M9 34h26" stroke="#5f9c80" stroke-width="2.4" stroke-linecap="round"/><circle cx="35" cy="13" r="3.2" fill="#f1d48a"/></symbol>
+</defs></svg>
+
+<div class="topbar"><b>Sample website</b> · Website concept by FirstGlance Studio</div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#hero" aria-label="Arthsetu Wealth, home"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Arthsetu</b><small>WEALTH · ADVISORY</small></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#planner" data-en="Goal Planner">गोल प्लानर</a>
+      <a href="#services" data-en="Services">सेवाएँ</a>
+      <a href="#about" data-en="About">हमारे बारे में</a>
+      <button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button>
+      <a class="btn btn-dark" href="#book"><svg aria-hidden="true"><use href="#i-cal"/></svg><span data-en="Free consultation">फ्री कंसल्टेशन</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker" data-en="Financial planning for families">परिवार के लिए फ़ाइनेंशियल प्लानिंग</p>
+      <h1 style="margin-top:16px" data-en="Every family dream needs a <em>clear plan.</em>">हर सपने के लिए, एक <em>पक्का प्लान।</em></h1>
+      <p class="lead" data-en="Children’s education, your own home, a stress-free retirement. We turn each goal into a simple monthly plan, explained in plain words.">बच्चों की पढ़ाई, अपना घर, सुकून भरा रिटायरमेंट। हर लक्ष्य को हम एक आसान मासिक प्लान में बदलते हैं, सीधी-सादी भाषा में।</p>
+      <div class="ctas">
+        <a class="btn btn-dark" href="#planner" data-en="Plan my goal">अपना गोल प्लान करें</a>
+        <a class="btn btn-line" href="#book" data-en="Book a free call">फ्री कॉल बुक करें</a>
+      </div>
+      <div class="creds">
+        <span data-en="<b>SIP</b> &amp; Mutual Funds"><b>SIP</b> और म्यूचुअल फ़ंड</span>
+        <span data-en="<b>Term</b> &amp; Health Insurance"><b>टर्म</b> और हेल्थ इंश्योरेंस</span>
+        <span data-en="<b>Tax</b> Saving"><b>टैक्स</b> सेविंग</span>
+        <span data-en="<b>Retirement</b> Planning"><b>रिटायरमेंट</b> प्लानिंग</span>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="photo"><img src="https://images.unsplash.com/photo-1534235187448-833893dfe3e0?w=1100&amp;q=80&amp;auto=format&amp;fit=crop" alt="A happy family relaxing together on the grass" width="1100" height="1265"></div>
+      <div class="badge"><svg aria-hidden="true"><use href="#i-shield"/></svg><div><b data-en="Family first">परिवार पहले</b><small data-en="Protection before returns">पहले सुरक्षा, फिर रिटर्न</small></div></div>
+      <div class="growth">
+        <small data-en="₹5,000/month SIP · 15 years">₹5,000/महीना SIP · 15 साल</small>
+        <b id="heroVal">₹25.2 लाख</b>
+        <svg viewBox="0 0 300 84" aria-hidden="true"><defs><linearGradient id="gf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1f7a55" stop-opacity=".35"/><stop offset="1" stop-color="#1f7a55" stop-opacity="0"/></linearGradient></defs><path d="M0 80 C60 76 110 70 160 58 S250 26 300 6 L300 84 L0 84Z" fill="url(#gf)"/><path class="ln" d="M0 80 C60 76 110 70 160 58 S250 26 300 6" stroke="#1f7a55" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M0 80 L300 52" stroke="#d8b25a" stroke-width="2" stroke-dasharray="5 5" fill="none"/></svg>
+        <small style="text-transform:none;letter-spacing:0;font-weight:500" data-en="Illustrative at 12% a year, not guaranteed">12% सालाना पर अनुमान, गारंटी नहीं</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="planner" style="padding-top:40px">
+  <div class="wrap">
+    <p class="kicker" data-en="Goal planner">गोल प्लानर</p>
+    <h2 class="reveal" data-en="How much should you <em>invest each month?</em>">हर महीने कितना <em>निवेश करें?</em></h2>
+    <p class="sub reveal" data-en="Pick a goal, set the amount and the years. See the monthly SIP you need, and what waiting a few years would cost.">अपना लक्ष्य चुनें, रकम और साल तय करें। देखिए कितनी मासिक SIP चाहिए, और देर करने से कितना फ़र्क पड़ता है।</p>
+    <div class="planner reveal">
+      <div>
+        <div class="goals" role="group" aria-label="Goal">
+          <button type="button" aria-pressed="true" data-goal="edu" data-amt="2500000" data-yrs="15"><svg aria-hidden="true"><use href="#i-grad"/></svg><span data-en="Child’s education">बच्चों की पढ़ाई</span></button>
+          <button type="button" aria-pressed="false" data-goal="home" data-amt="5000000" data-yrs="10"><svg aria-hidden="true"><use href="#i-house"/></svg><span data-en="Own home">अपना घर</span></button>
+          <button type="button" aria-pressed="false" data-goal="ret" data-amt="20000000" data-yrs="25"><svg aria-hidden="true"><use href="#i-sun"/></svg><span data-en="Retirement">रिटायरमेंट</span></button>
+          <button type="button" aria-pressed="false" data-goal="car" data-amt="1000000" data-yrs="5"><svg aria-hidden="true"><use href="#i-car"/></svg><span data-en="New car">नई कार</span></button>
+          <button type="button" aria-pressed="false" data-goal="wed" data-amt="1500000" data-yrs="12"><svg aria-hidden="true"><use href="#i-star"/></svg><span data-en="Wedding">शादी</span></button>
+        </div>
+        <div class="ctrl"><div class="top"><label for="amt" data-en="Goal amount (today’s value)">लक्ष्य की रकम (आज की कीमत)</label><output id="amtOut" for="amt">₹25 लाख</output></div><input id="amt" type="range" min="200000" max="30000000" step="100000" value="2500000"></div>
+        <div class="ctrl"><div class="top"><label for="yrs" data-en="Years to goal">कितने साल में</label><output id="yrsOut" for="yrs">15</output></div><input id="yrs" type="range" min="3" max="30" step="1" value="15"></div>
+        <div class="ctrl"><div class="top"><label for="ret" data-en="Expected return a year">अनुमानित सालाना रिटर्न</label><output id="retOut" for="ret">12%</output></div><input id="ret" type="range" min="6" max="14" step="0.5" value="12"></div>
+        <div class="ctrl"><div class="top"><label for="inf" data-en="Inflation a year">महँगाई (सालाना)</label><output id="infOut" for="inf">6%</output></div><input id="inf" type="range" min="0" max="10" step="0.5" value="6"></div>
+        <label class="toggle"><input type="checkbox" id="step" checked> <span data-en="Increase SIP by 10% every year">हर साल SIP 10% बढ़ाएँ</span></label>
+      </div>
+      <div class="result" aria-live="polite">
+        <small id="needLbl">आपको चाहिए</small>
+        <span class="big" id="sipOut">₹0</span>
+        <span class="per" id="perOut">हर महीने SIP</span>
+        <svg class="chart" id="chart" viewBox="0 0 520 220" preserveAspectRatio="none" role="img" aria-label="Growth of investment over the years"></svg>
+        <div class="legend"><span><i style="background:#d8b25a"></i><span data-en="Value of investment">निवेश की वैल्यू</span></span><span><i style="background:#5f9c80"></i><span data-en="Amount you invest">आपका लगाया पैसा</span></span></div>
+        <div class="delay" id="delay"></div>
+        <a class="btn btn-wa plan-cta" id="planWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Discuss this plan on WhatsApp">ये प्लान WhatsApp पर समझें</span></a>
+        <p class="fine" data-en="Returns are assumed for illustration only and are not guaranteed. The goal amount is grown by inflation to the target year.">रिटर्न सिर्फ़ उदाहरण के लिए माने गए हैं, गारंटी नहीं। लक्ष्य की रकम को महँगाई के हिसाब से बढ़ाकर गिना गया है।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker" data-en="Services">सेवाएँ</p>
+    <h2 class="reveal" data-en="Everything your money needs, <em>in one place</em>">पैसे से जुड़ी हर ज़रूरत, <em>एक ही जगह</em></h2>
+    <div class="svc">
+      <div class="card reveal"><i><svg aria-hidden="true"><use href="#i-chart"/></svg></i><h3 data-en="SIP &amp; Mutual Funds">SIP और म्यूचुअल फ़ंड</h3><p data-en="The right funds for your goal and risk level, with a regular review so you stay on track.">आपके लक्ष्य और जोखिम के हिसाब से सही फ़ंड, और नियमित रिव्यू ताकि प्लान पटरी पर रहे।</p><ul><li>SIP</li><li>Lumpsum</li><li>SWP</li></ul><a href="#" data-wa="नमस्ते! मुझे SIP और म्यूचुअल फ़ंड के बारे में जानना है।" data-wa-en="Hello! I want to know about SIP and mutual funds."><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Ask on WhatsApp">WhatsApp पर पूछें</span></a></div>
+      <div class="card reveal"><i><svg aria-hidden="true"><use href="#i-shield"/></svg></i><h3 data-en="Term Insurance">टर्म इंश्योरेंस</h3><p data-en="Pure protection for your family at a low premium. We help you pick the right cover.">कम प्रीमियम में परिवार की पूरी सुरक्षा। सही कवर चुनने में मदद।</p><ul><li data-en="Cover check">कवर चेक</li><li data-en="Claim help">क्लेम मदद</li></ul><a href="#" data-wa="नमस्ते! मुझे टर्म इंश्योरेंस के बारे में जानना है।" data-wa-en="Hello! I want to know about term insurance."><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Ask on WhatsApp">WhatsApp पर पूछें</span></a></div>
+      <div class="card reveal"><i><svg aria-hidden="true"><use href="#i-heart"/></svg></i><h3 data-en="Health Insurance">हेल्थ इंश्योरेंस</h3><p data-en="Family floater plans so a hospital bill never touches your savings.">फ़ैमिली फ़्लोटर प्लान, ताकि अस्पताल का बिल आपकी बचत न खाए।</p><ul><li data-en="Family floater">फ़ैमिली फ़्लोटर</li><li data-en="Parents">माता-पिता</li></ul><a href="#" data-wa="नमस्ते! मुझे हेल्थ इंश्योरेंस के बारे में जानना है।" data-wa-en="Hello! I want to know about health insurance."><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Ask on WhatsApp">WhatsApp पर पूछें</span></a></div>
+      <div class="card reveal"><i><svg aria-hidden="true"><use href="#i-receipt"/></svg></i><h3 data-en="Tax Saving">टैक्स सेविंग</h3><p data-en="Save tax the smart way under 80C and 80D, without locking money in the wrong place.">80C और 80D में समझदारी से टैक्स बचाइए, पैसा ग़लत जगह फँसाए बिना।</p><ul><li>ELSS</li><li>80C</li><li>80D</li></ul><a href="#" data-wa="नमस्ते! मुझे टैक्स सेविंग के बारे में जानना है।" data-wa-en="Hello! I want to know about tax saving."><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Ask on WhatsApp">WhatsApp पर पूछें</span></a></div>
+      <div class="card reveal"><i><svg aria-hidden="true"><use href="#i-sun"/></svg></i><h3 data-en="Retirement Planning">रिटायरमेंट प्लानिंग</h3><p data-en="How much you need to retire, and a plan for a steady monthly income after.">रिटायरमेंट के लिए कितना चाहिए, और उसके बाद हर महीने की पक्की आमदनी का प्लान।</p><ul><li data-en="Corpus plan">कॉर्पस प्लान</li><li data-en="Monthly income">मासिक आय</li></ul><a href="#" data-wa="नमस्ते! मुझे रिटायरमेंट प्लानिंग के बारे में जानना है।" data-wa-en="Hello! I want to know about retirement planning."><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Ask on WhatsApp">WhatsApp पर पूछें</span></a></div>
+      <div class="card reveal"><i><svg aria-hidden="true"><use href="#i-search"/></svg></i><h3 data-en="Free Portfolio Review">फ्री पोर्टफ़ोलियो रिव्यू</h3><p data-en="Already investing? We check your funds and policies and show you what to keep or fix.">पहले से निवेश है? हम आपके फ़ंड और पॉलिसी देखकर बताएँगे क्या रखें, क्या सुधारें।</p><ul><li data-en="Fund check">फ़ंड चेक</li><li data-en="Policy check">पॉलिसी चेक</li></ul><a href="#" data-wa="नमस्ते! मुझे फ्री पोर्टफ़ोलियो रिव्यू चाहिए।" data-wa-en="Hello! I would like a free portfolio review."><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Ask on WhatsApp">WhatsApp पर पूछें</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker" data-en="How it works">कैसे काम करते हैं</p>
+    <h2 class="reveal" data-en="Four simple <em>steps</em>">चार आसान <em>कदम</em></h2>
+    <div class="steps">
+      <div class="step reveal"><b data-en="Free first call">पहली कॉल फ्री</b><span data-en="We understand your income, family and goals.">आपकी आमदनी, परिवार और लक्ष्य समझते हैं।</span></div>
+      <div class="step reveal"><b data-en="Your written plan">आपका लिखित प्लान</b><span data-en="A clear plan for each goal, with the monthly amount.">हर लक्ष्य का साफ़ प्लान, मासिक रकम के साथ।</span></div>
+      <div class="step reveal"><b data-en="Easy setup">आसान शुरुआत</b><span data-en="KYC, SIP and policies set up with you, step by step.">KYC, SIP और पॉलिसी, सब आपके साथ बैठकर।</span></div>
+      <div class="step reveal"><b data-en="Regular review">नियमित रिव्यू</b><span data-en="We check in every year so the plan keeps up with life.">हर साल रिव्यू, ताकि प्लान ज़िंदगी के साथ चले।</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about" style="padding-top:0">
+  <div class="wrap about">
+    <div class="portrait reveal"><img src="https://images.unsplash.com/photo-1778692258270-bc0e80e975c0?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Portrait of the financial advisor" width="900" height="1125"></div>
+    <div>
+      <p class="kicker" data-en="About">हमारे बारे में</p>
+      <h2 class="reveal" data-en="Rohit Verma, <em>your money partner</em>">रोहित वर्मा, <em>आपके पैसे का साथी</em></h2>
+      <p class="quote reveal" data-en="“I explain every plan the way I would to my own family. No jargon, no pressure.”">“हर प्लान ऐसे समझाता हूँ जैसे अपने परिवार को। न भारी शब्द, न कोई दबाव।”</p>
+      <div class="facts">
+        <div class="reveal"><b data-en="AMFI-registered MFD">AMFI रजिस्टर्ड MFD</b><span>ARN-[XXXXXX]</span></div>
+        <div class="reveal"><b data-en="Insurance advisor">इंश्योरेंस एडवाइज़र</b><span data-en="[Licence details]">[लाइसेंस विवरण]</span></div>
+        <div class="reveal"><b data-en="[XX] years’ experience">[XX] साल का अनुभव</b><span data-en="[Your city]">[आपका शहर]</span></div>
+        <div class="reveal"><b data-en="Meet your way">जैसे आप चाहें</b><span data-en="Office, home visit or video call">ऑफ़िस, घर पर या वीडियो कॉल</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="book" style="padding-top:0">
+  <div class="wrap">
+    <div class="book">
+      <div>
+        <p class="kicker" data-en="Free consultation">फ्री कंसल्टेशन</p>
+        <h2 data-en="Book a <em>30-minute</em> call">30 मिनट की <em>फ्री कॉल</em> बुक करें</h2>
+        <p class="sub" data-en="Choose a topic and a time. Your request goes straight to WhatsApp, and we confirm within a few hours.">विषय और समय चुनें। आपकी रिक्वेस्ट सीधे WhatsApp पर जाएगी, और हम कुछ घंटों में कन्फ़र्म करेंगे।</p>
+        <div class="disc"><b data-en="Our promise:">हमारा वादा:</b> <span data-en="no product is sold on the first call. It is only about understanding your goals.">पहली कॉल पर कोई प्रोडक्ट नहीं बेचा जाता। ये सिर्फ़ आपके लक्ष्य समझने के लिए है।</span></div>
+      </div>
+      <form id="bookForm">
+        <div class="f"><span class="lbl" id="topicLbl" data-en="What would you like to discuss?">किस बारे में बात करनी है?</span>
+          <div class="chips" role="group" aria-labelledby="topicLbl">
+            <button type="button" aria-pressed="true" data-v="SIP / म्यूचुअल फ़ंड" data-v-en="SIP / Mutual funds">SIP</button>
+            <button type="button" aria-pressed="false" data-v="इंश्योरेंस" data-v-en="Insurance" data-en="Insurance">इंश्योरेंस</button>
+            <button type="button" aria-pressed="false" data-v="टैक्स सेविंग" data-v-en="Tax saving" data-en="Tax">टैक्स</button>
+            <button type="button" aria-pressed="false" data-v="रिटायरमेंट" data-v-en="Retirement" data-en="Retirement">रिटायरमेंट</button>
+            <button type="button" aria-pressed="false" data-v="पोर्टफ़ोलियो रिव्यू" data-v-en="Portfolio review" data-en="Review">रिव्यू</button>
+          </div>
+        </div>
+        <div class="f"><label for="nm" data-en="Your name">आपका नाम</label><input id="nm" required autocomplete="name" placeholder="जैसे: अमित सिंह" data-ph-en="e.g. Amit Singh"></div>
+        <div class="two">
+          <div class="f"><label for="dt" data-en="Date">तारीख़</label><input id="dt" type="date" required></div>
+          <div class="f"><label for="tm" data-en="Time">समय</label><select id="tm"><option data-en="Morning 10–12">सुबह 10–12</option><option data-en="Afternoon 2–5">दोपहर 2–5</option><option selected data-en="Evening 6–8">शाम 6–8</option></select></div>
+        </div>
+        <div class="f"><label for="md" data-en="How should we meet?">कैसे मिलें?</label><select id="md"><option data-en="Phone call">फ़ोन कॉल</option><option data-en="Video call">वीडियो कॉल</option><option data-en="At the office">ऑफ़िस में</option></select></div>
+        <button class="btn btn-dark" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Book on WhatsApp">WhatsApp पर बुक करें</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap" style="max-width:860px">
+    <p class="kicker" data-en="FAQ">सवाल-जवाब</p>
+    <h2 data-en="Common <em>questions</em>">अक्सर पूछे जाने वाले <em>सवाल</em></h2>
+    <details><summary data-en="How much do I need to start a SIP?">SIP कितने से शुरू कर सकते हैं?</summary><p data-en="Many funds let you start a SIP with as little as ₹500 a month. We suggest an amount that fits your budget and goal.">कई फ़ंड में SIP ₹500 महीने से भी शुरू हो जाती है। हम आपके बजट और लक्ष्य के हिसाब से रकम सुझाते हैं।</p></details>
+    <details><summary data-en="Are mutual fund returns guaranteed?">क्या म्यूचुअल फ़ंड में रिटर्न पक्का है?</summary><p data-en="No. Mutual funds are linked to the market, so returns go up and down. That is why we match funds to your goal’s time frame and review them regularly.">नहीं। म्यूचुअल फ़ंड बाज़ार से जुड़े होते हैं, इसलिए रिटर्न ऊपर-नीचे होता है। इसीलिए हम लक्ष्य के समय के हिसाब से फ़ंड चुनते हैं और नियमित रिव्यू करते हैं।</p></details>
+    <details><summary data-en="Do I pay you a fee?">क्या आपकी कोई फ़ीस है?</summary><p data-en="[Explain your fee or commission model here in one or two lines.]">[यहाँ अपनी फ़ीस या कमीशन का तरीक़ा एक-दो लाइन में लिखें।]</p></details>
+    <details><summary data-en="Can you check my existing policies?">क्या आप मेरी पुरानी पॉलिसी चेक करेंगे?</summary><p data-en="Yes. Bring your existing policies and fund statements to the free call and we will tell you what is working and what is not.">हाँ। अपनी पुरानी पॉलिसी और फ़ंड स्टेटमेंट फ्री कॉल पर लाइए, हम बताएँगे क्या ठीक है और क्या नहीं।</p></details>
+    <p class="disc" data-en="Mutual fund investments are subject to market risks, read all scheme related documents carefully. Calculator results are illustrative and not guaranteed.">म्यूचुअल फ़ंड निवेश बाज़ार जोखिमों के अधीन हैं, योजना से जुड़े सभी दस्तावेज़ ध्यान से पढ़ें। कैलकुलेटर के नतीजे सिर्फ़ उदाहरण हैं, गारंटी नहीं।</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Arthsetu Wealth</b> · <span data-en="Financial advisory (sample)">फ़ाइनेंशियल एडवाइज़री (सैंपल)</span><br>AMFI-registered MFD · ARN-[XXXXXX] · [Your city]</div>
+    <div style="font-size:13px;color:#8fa499">Sample website by FirstGlance Studio · firstglancestudio.in<br>Photos: Unsplash</div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn btn-dark" href="#book"><svg aria-hidden="true"><use href="#i-cal"/></svg><span data-en="Free call">फ्री कॉल</span></a>
+  <a class="btn btn-wa" href="https://wa.me/?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87!" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+let L='hi';
+const WA='https://wa.me/?text=';
+const $=id=>document.getElementById(id);
+const hdr=$('top');addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>20),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Indian money format
+function inr(n,short){
+  n=Math.round(n);
+  if(short){
+    if(n>=1e7) return '₹'+(n/1e7).toFixed(n>=1e8?1:2).replace(/\.?0+$/,'')+(L==='en'?' Cr':' करोड़');
+    if(n>=1e5) return '₹'+(n/1e5).toFixed(1).replace(/\.0$/,'')+(L==='en'?' lakh':' लाख');
+  }
+  return '₹'+n.toLocaleString('en-IN');
+}
+// simulate monthly SIP of 1 rupee (with optional yearly step-up), contributions at start of month
+function sim(years,rate,step){
+  const i=rate/100/12;let v=0,inv=0,p=1;const pts=[{v:0,inv:0}];
+  for(let m=1;m<=years*12;m++){
+    if(m>1&&(m-1)%12===0&&step)p*=1.10;
+    v=(v+p)*(1+i);inv+=p;
+    if(m%12===0)pts.push({v,inv});
+  }
+  return pts;
+}
+const amt=$('amt'),yrs=$('yrs'),ret=$('ret'),inf=$('inf'),step=$('step');
+let goalKey='edu';
+function plan(){
+  const A=+amt.value,Y=+yrs.value,R=+ret.value,I=+inf.value,S=step.checked;
+  const target=A*Math.pow(1+I/100,Y);
+  const unit=sim(Y,R,S);const sip=target/unit[unit.length-1].v;
+  $('amtOut').textContent=inr(A,true);
+  $('yrsOut').textContent=Y+(L==='en'?(Y===1?' year':' years'):' साल');
+  $('retOut').textContent=R+'%';$('infOut').textContent=I+'%';
+  $('needLbl').textContent=L==='en'?'You need to start with':'आपको शुरुआत करनी है';
+  $('sipOut').textContent=inr(Math.ceil(sip/100)*100);
+  $('perOut').textContent=L==='en'?`a month${S?', rising 10% each year':''}, to reach ${inr(target,true)} in ${Y} years`:`हर महीने${S?' (हर साल 10% बढ़ाकर)':''}, ताकि ${Y} साल में ${inr(target,true)} बन जाएँ`;
+  // chart
+  const pts=unit.map(p=>({v:p.v*sip,inv:p.inv*sip}));const W=520,H=220,pad=8;
+  const mx=pts[pts.length-1].v||1;const x=k=>pad+(W-2*pad)*k/(pts.length-1);const y=v=>H-pad-(H-2*pad-10)*v/mx;
+  const line=key=>pts.map((p,k)=>(k?'L':'M')+x(k).toFixed(1)+' '+y(p[key]).toFixed(1)).join(' ');
+  const area=line('v')+` L${x(pts.length-1)} ${H-pad} L${x(0)} ${H-pad} Z`;
+  $('chart').innerHTML=`<defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d8b25a" stop-opacity=".45"/><stop offset="1" stop-color="#d8b25a" stop-opacity="0"/></linearGradient></defs>
+  <path d="${area}" fill="url(#ga)"/><path d="${line('inv')}" stroke="#5f9c80" stroke-width="3" fill="none" stroke-dasharray="6 6"/><path d="${line('v')}" stroke="#d8b25a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <circle cx="${x(pts.length-1)}" cy="${y(mx)}" r="6" fill="#f1d48a"/>`;
+  // cost of delay
+  const d=5;let msg='';
+  if(Y-d>=2){const u2=sim(Y-d,R,S);const sip2=target/u2[u2.length-1].v;
+    msg=L==='en'?`If you wait <b>${d} years</b> to start, you would need <b>${inr(Math.ceil(sip2/100)*100)}</b> a month instead, about <b>${(sip2/sip).toFixed(1)}×</b> more.`:`अगर <b>${d} साल</b> बाद शुरू करें, तो हर महीने <b>${inr(Math.ceil(sip2/100)*100)}</b> लगाने होंगे, यानी लगभग <b>${(sip2/sip).toFixed(1)} गुना</b>।`;}
+  else msg=L==='en'?'The sooner you start, the smaller the monthly amount.':'जितनी जल्दी शुरू करेंगे, मासिक रकम उतनी कम होगी।';
+  $('delay').innerHTML=msg;
+  const gname=document.querySelector('.goals button[aria-pressed=true] span').textContent;
+  const t=L==='en'?`Hello! I used your goal planner.\n• Goal: ${gname}\n• Amount: ${inr(A,true)} in ${Y} years\n• Suggested SIP: ${inr(Math.ceil(sip/100)*100)}/month\nPlease help me make this plan.`:`नमस्ते! मैंने आपका गोल प्लानर देखा।\n• लक्ष्य: ${gname}\n• रकम: ${inr(A,true)}, ${Y} साल में\n• सुझाई गई SIP: ${inr(Math.ceil(sip/100)*100)}/महीना\nये प्लान बनाने में मदद कीजिए।`;
+  $('planWa').href=WA+encodeURIComponent(t);
+  // hero card
+  const h=sim(15,12,false);$('heroVal').textContent=inr(h[h.length-1].v*5000,true);
+}
+[amt,yrs,ret,inf,step].forEach(e=>e.addEventListener('input',plan));
+const goalBtns=[...document.querySelectorAll('.goals button')];
+goalBtns.forEach(b=>b.addEventListener('click',()=>{goalBtns.forEach(q=>q.setAttribute('aria-pressed',q===b));amt.value=b.dataset.amt;yrs.value=b.dataset.yrs;plan()}));
+
+function waLinks(){document.querySelectorAll('[data-wa]').forEach(a=>{a.href=WA+encodeURIComponent(L==='en'?a.dataset.waEn:a.dataset.wa);a.target='_blank';a.rel='noopener'})}
+const chips=[...document.querySelectorAll('.chips button')];
+chips.forEach(c=>c.addEventListener('click',()=>chips.forEach(q=>q.setAttribute('aria-pressed',q===c))));
+const dt=$('dt');const tm=new Date();tm.setDate(tm.getDate()+1);dt.min=new Date().toISOString().slice(0,10);dt.value=tm.toISOString().slice(0,10);
+$('bookForm').addEventListener('submit',e=>{
+  e.preventDefault();const c=chips.find(q=>q.getAttribute('aria-pressed')==='true');
+  const topic=L==='en'?c.dataset.vEn:c.dataset.v;const d=new Date(dt.value).toLocaleDateString(L==='en'?'en-IN':'hi-IN',{day:'numeric',month:'long'});
+  const sel=s=>s.options[s.selectedIndex].textContent;const nm=$('nm').value;
+  const msg=L==='en'?`Hello Arthsetu Wealth!\nI am ${nm}. I would like a free consultation.\n• Topic: ${topic}\n• Date: ${d}\n• Time: ${sel($('tm'))}\n• Mode: ${sel($('md'))}`:`नमस्ते Arthsetu Wealth!\nमैं ${nm} हूँ। मुझे फ्री कंसल्टेशन चाहिए।\n• विषय: ${topic}\n• तारीख़: ${d}\n• समय: ${sel($('tm'))}\n• कैसे: ${sel($('md'))}`;
+  window.open(WA+encodeURIComponent(msg),'_blank','noopener');
+});
+
+const langBtn=$('langBtn');
+function setLang(l){
+  L=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.hi===undefined)el.dataset.hi=el.innerHTML;el.innerHTML=l==='en'?el.dataset.en:el.dataset.hi});
+  document.querySelectorAll('[data-ph-en]').forEach(el=>{if(el.dataset.phHi===undefined)el.dataset.phHi=el.placeholder;el.placeholder=l==='en'?el.dataset.phEn:el.dataset.phHi});
+  langBtn.textContent=l==='en'?'हिं':'EN';langBtn.setAttribute('aria-label',l==='en'?'हिंदी में देखें':'Switch to English');
+  plan();waLinks();try{localStorage.setItem('aw-lang',l)}catch(e){}
+}
+langBtn.addEventListener('click',()=>setLang(L==='en'?'hi':'en'));
+let start='hi';try{start=new URLSearchParams(location.search).get('lang')||localStorage.getItem('aw-lang')||'hi'}catch(e){}
+plan();waLinks();if(start==='en')setLang('en');
+</script>
+</body>
+</html>
