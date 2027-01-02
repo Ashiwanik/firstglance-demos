@@ -4,14 +4,15 @@
 <script>document.documentElement.classList.add("js");try{if(!sessionStorage.getItem("bw")&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("intro");sessionStorage.setItem("bw","1")}}catch(e){}</script>
 <title>Bakewell by Crumbzy, a home bakery in Chandigarh (sample website)</title>
 <meta name="description" content="A free sample website made for Bakewell by Crumbzy by FirstGlance Studio: the menu, a cake builder, the story behind it and preorders on WhatsApp.">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#FFF3E6">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#FFF5E9">
 <meta property="og:title" content="Bakewell by Crumbzy"><meta property="og:description" content="Soulsome desserts, crafted with care."><meta property="og:image" content="https://ashiwanik.github.io/firstglance-demos/bakewell-by-crumbzy/img/og.jpg">
 <link rel="icon" type="image/webp" href="img/logo.webp">
 <style>
 @font-face{font-family:'Over the Rainbow';src:url(fonts/rainbow.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Calistoga';src:url(fonts/calistoga.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Open Sans';src:url(fonts/opensans.woff2) format('woff2');font-weight:300 800;font-display:swap}
 @font-face{font-family:'Playfair Display';src:url(fonts/playfair.woff2) format('woff2');font-weight:400 900;font-display:swap}
-:root{--cream:#FFF3E6;--rose:#9F6B66;--rose2:#D26B6E;--pink:#E39898;--blush:#EAE0D6;--maroon:#35201B;--mut:#6E4B45;--tan:#EAE0D6;--paper:#FFFAF3;
+:root{--cream:#FFF5E9;--rose:#9F6B66;--rose2:#D36E6E;--pink:#E39898;--blush:#EAE0D6;--maroon:#35201B;--mut:#6E4B45;--tan:#EAE0D6;--paper:#FFFAF3;
 --play:'Playfair Display',Georgia,serif;--sans:'Open Sans',system-ui,sans-serif;--hand:'Over the Rainbow',cursive}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{background:var(--cream);color:var(--maroon);font:400 17px/1.65 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-bottom:0}
@@ -133,7 +134,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(159,107,102,.35)}nav .btn{min-height
 .pane{min-height:236px}.pane[hidden]{display:none}.pane>*{animation:pin .7s var(--ease) both}.pane>*:nth-child(2){animation-delay:.08s}@keyframes pin{from{opacity:0;transform:translateY(16px)}}
 .studio legend{font-weight:600;color:#E3C0B2;font-size:15px}
 .studio .op span{background:none;box-shadow:inset 0 0 0 1px rgba(247,227,214,.32);color:#F7E3D6;min-height:48px;transition:background .3s,color .3s,box-shadow .3s}.studio .op label:hover span{box-shadow:inset 0 0 0 1px #F1C6C0}.studio .op input:checked+span{background:var(--foil);color:#241511;box-shadow:none}.studio .op i{width:26px;height:26px}
-.studio .txt{background:rgba(255,245,231,.07);border:1px solid rgba(247,227,214,.35);color:#FFF3E6;font:400 28px/1.3 var(--hand);padding:14px 22px 8px;border-radius:18px}.studio .txt::placeholder{color:#C99C8F}.studio .txt:focus{border-color:#F1C6C0}
+.studio .txt{background:rgba(255,245,231,.07);border:1px solid rgba(247,227,214,.35);color:#FFF5E9;font:400 28px/1.3 var(--hand);padding:14px 22px 8px;border-radius:18px}.studio .txt::placeholder{color:#C99C8F}.studio .txt:focus{border-color:#F1C6C0}
 .idea{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.idea button{min-height:44px;padding:6px 16px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(247,227,214,.28);font-size:15px}.idea button:hover{box-shadow:inset 0 0 0 1px #F1C6C0}
 .sumr{border-top:1px solid rgba(241,198,192,.28);padding-top:22px;margin-top:22px;display:flex;gap:22px;align-items:center;justify-content:space-between}.sumr p{font:500 20px/1.35 var(--play);max-width:24ch}.sumr .btn{background:var(--foil);background-size:200% 100%;color:#241511;flex:none;transition:background-position .7s var(--ease)}.sumr .btn::before{display:none}.sumr .btn:hover{background:var(--foil);background-size:200% 100%;background-position:100% 0}
 .studio :focus-visible,.studio .op input:focus-visible+span{outline-color:#F1C6C0}
@@ -249,6 +250,8 @@ nav .btn{white-space:nowrap}
 .cele.it{grid-column:auto}.oth.it .ph,.oth.it:nth-child(-n+2) .ph{height:auto}.oth .ph img{max-width:100%}
 .bxw .hint:not(:empty){left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:86%;background:var(--cream);color:var(--maroon);border-radius:16px;padding:7px 16px}
 @media(max-width:860px){.shot{height:min(35vh,320px)}.say{padding-top:26px}.say h1{font-size:clamp(37px,10.4vw,50px)}.badge{top:auto;left:auto;right:16px;bottom:-34px;width:112px}.shot .ph0 img{object-position:12% 86%}.it:nth-child(-n+2) .ph,.it:nth-child(3) .ph{height:160px}.ev .it:last-child{grid-column:span 2}.oth.it .ph,.oth.it:nth-child(-n+2) .ph{height:auto}nav .lg span{font-size:17px;line-height:1.2}}
+#menu h4,.know dt{font-family:'Calistoga',var(--play);font-weight:400;letter-spacing:0}
+@media(max-width:480px){.fin .so a[href^=mailto]{font-size:14.5px;padding-left:14px;padding-right:14px;white-space:nowrap}}
 </style></head><body>
 <div id="veil" aria-hidden="true"><div><svg viewBox="0 0 190 190"><circle cx="95" cy="95" r="93"/></svg><img src="img/logo.webp" alt=""></div></div>
 <div class="note">A free sample website, made for Bakewell by Crumbzy by FirstGlance Studio</div>
@@ -295,7 +298,7 @@ nav .btn{white-space:nowrap}
 <div><dt>Pickup and delivery</dt><dd><p>Pick up by prior arrangement, or have it brought to your door by Rapido, Porter or Uber Parcel.</p><p>Delivery is charged separately, and we'll agree a time with you.</p></dd></div>
 <div><dt>Payment</dt><dd><p><b>50% in advance</b> confirms your order. The rest is due before dispatch or collection.</p><p>All orders depend on availability and our confirmation.</p></dd></div>
 <div><dt>Cancellations</dt><dd><p>If you cancel, 50% of the order value is charged.</p></dd></div>
-<div><dt>Diet and allergies</dt><dd><p>Please tell us about dietary needs or ingredient concerns before you confirm.</p></dd></div>
+<div><dt>Diet and allergies</dt><dd><p>Need it eggless, vegan or gluten-free? Ask us, we bake sponges like that too.</p><p>Please tell us about any allergy, dietary need or ingredient concern before you confirm.</p></dd></div>
 <div><dt>Made by hand</dt><dd><p>Bring your design references. Small variations are part of anything handmade.</p><p>Once an order is dispatched or collected, we can't be responsible for damage from mishandling on the way.</p></dd></div></dl>
 <p class="lit">Every order gets individual attention. Booking early helps us make your dessert as special as the day it's for.</p></div></div></div></section>
 
@@ -305,7 +308,7 @@ nav .btn{white-space:nowrap}
 <div class="msg" id="msg"></div><a class="btn" id="wa" target="_blank" rel="noopener" style="width:100%">Pack my box</a>
 <p class="sm">WhatsApp opens with your order already written, ready to send to Bakewell. You'll get a reply with the price and time.</p></div></div></div></section>
 </main>
-<footer class="fin"><canvas aria-hidden="true"></canvas><div class="wrap"><a class="flg" href="#top" aria-label="Bakewell by Crumbzy, back to the top"><img src="img/badge.webp" alt="Bakewell by Crumbzy logo"></a><h2 aria-label="Opening soon"></h2><button type="button" class="stir" aria-label="Help Crumbzy stir the batter"><img src="img/ghost.png" alt=""><img class="tr" alt=""></button><div class="pips" aria-hidden="true"></div><p class="say2" aria-live="polite">Crumbzy needs a hand. Tap to stir the batter!</p><div class="acts"></div><p style="margin-bottom:14px">Follow along for the first batch, or say hello.</p><div class="so"><a href="https://www.instagram.com/bakewellbycrumbzy/" target="_blank" rel="noopener">@bakewellbycrumbzy</a><a href="https://wa.me/916395847048?text=Hi%20Bakewell!%20I%27d%20love%20to%20place%20an%20order." target="_blank" rel="noopener">WhatsApp 063958 47048</a></div><p style="margin-top:16px;font-size:14px;opacity:.75">Sample website designed by FirstGlance Studio</p></div></footer>
+<footer class="fin"><canvas aria-hidden="true"></canvas><div class="wrap"><a class="flg" href="#top" aria-label="Bakewell by Crumbzy, back to the top"><img src="img/badge.webp" alt="Bakewell by Crumbzy logo"></a><h2 aria-label="Opening soon"></h2><button type="button" class="stir" aria-label="Help Crumbzy stir the batter"><img src="img/ghost.png" alt=""><img class="tr" alt=""></button><div class="pips" aria-hidden="true"></div><p class="say2" aria-live="polite">Crumbzy needs a hand. Tap to stir the batter!</p><div class="acts"></div><p style="margin-bottom:14px">Follow along for the first batch, or say hello.</p><div class="so"><a href="https://www.instagram.com/bakewellbycrumbzy/" target="_blank" rel="noopener">@bakewellbycrumbzy</a><a href="https://wa.me/916395847048?text=Hi%20Bakewell!%20I%27d%20love%20to%20place%20an%20order." target="_blank" rel="noopener">WhatsApp 063958 47048</a><a href="mailto:contact.bakewellbycrumbzy@gmail.com">contact.bakewellbycrumbzy@gmail.com</a></div><p style="margin-top:16px;font-size:14px;opacity:.75">Sample website designed by FirstGlance Studio</p></div></footer>
 <dialog id="cq" aria-labelledby="cqh"><div class="dl"><button class="x" type="button" aria-label="Close">×</button><h2 id="cqh">Dream it up</h2><p>Tell us a little and WhatsApp will open with it written down. You can add your reference pictures there.</p><form class="f" onsubmit="return false">
 <fieldset style="margin:0"><legend>What's the occasion?</legend><div class="op"><label><input type="radio" name="oc" value="Birthday"><span>Birthday</span></label><label><input type="radio" name="oc" value="Anniversary"><span>Anniversary</span></label><label><input type="radio" name="oc" value="Bridal shower"><span>Bridal shower</span></label><label><input type="radio" name="oc" value="Baby shower"><span>Baby shower</span></label><label><input type="radio" name="oc" value="Festival"><span>Festival</span></label><label><input type="radio" name="oc" value="Just because"><span>Just because</span></label></div></fieldset>
 <div class="two"><label>When is it?<input class="txt" type="date" id="cd"></label><label>How many people?<input class="txt" id="cp" inputmode="numeric" maxlength="12"></label></div>
@@ -314,7 +317,7 @@ nav .btn{white-space:nowrap}
 <a class="bag" href="#order"><i><img src="img/ghost.png" alt=""></i><span></span></a>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const M=[['Cakes','heart',['Banana Chocolate','Marble','Pineapple','Vanilla','Chocolate'],'#F9DAD8','#EBA9A9','#D26B6E','cakes'],['Cupcakes','cupcake',['Vanilla','Mocha','Masala Chai'],'#FFF0DA','#E8CDA3','#D9B27C','masala chai'],['Cookies','cookie',['Chocochunk'],'#FFF3E6','#E3C79C','#CFA66C','chocochunk'],['Cheesecakes','cheesecake',['Vanilla','Chocolate'],'#FBE3E1','#EEB3B5','#D98084','chocolate'],['Brownies','brownie',['Biscoff'],'#FFEFE2','#ECB9A6','#C98370','biscoff']];
+const M=[['Cakes','heart',['Banana Chocolate','Marble','Pineapple','Vanilla','Chocolate'],'#F9DAD8','#EBA9A9','#D36E6E','cakes'],['Cupcakes','cupcake',['Vanilla','Mocha','Masala Chai'],'#FFF0DA','#E8CDA3','#D9B27C','masala chai'],['Cookies','cookie',['Chocochunk'],'#FFF5E9','#E3C79C','#CFA66C','chocochunk'],['Cheesecakes','cheesecake',['Vanilla','Chocolate'],'#FBE3E1','#EEB3B5','#D98084','chocolate'],['Brownies','brownie',['Biscoff'],'#FFEFE2','#ECB9A6','#C98370','biscoff']];
 /* order */
 const O=new Map();const TEL='916395847048',isCake=()=>[...O.keys()].some(k=>/ cakes?\b|cake,/.test(k));
 const IM=new Map();let lastBox='';
@@ -384,11 +387,11 @@ function cake(){const k={'500 g':.78,'1 kg':.9,'1.5 kg':1,'2 kg':1.08}[S.sz],[f,
  <path d="${side}" fill="${f}"/><path d="${side}" fill="url(#sd)"/>
  ${hrt?'':`<g><path d="M${290} 254 L${290} 374 A148 66 0 0 0 384 346 L384 226 A148 66 0 0 1 290 254Z" fill="${s1}"/><path d="M290 286 A148 66 0 0 0 384 258 V270 A148 66 0 0 1 290 298Z M290 330 A148 66 0 0 0 384 302 V314 A148 66 0 0 1 290 342Z" fill="${s2}"/></g>`}
  <path d="${top}" fill="${f}"/><defs><linearGradient id="sd"><stop offset="0" stop-color="${fd}" stop-opacity=".75"/><stop offset=".45" stop-color="${fd}" stop-opacity="0"/><stop offset="1" stop-color="${fd}" stop-opacity=".8"/></linearGradient></defs>
- ${P.filter(p=>p[1]<188).map(p=>sw(p[0],p[1],15)).join('')}${t}${tx?`<text x="260" y="${S.tp==='Just frosting'?204:202}" text-anchor="middle" font-family="Over the Rainbow,cursive" font-size="${tx.length>12?25:33}" fill="${dark?'#FFF3E6':'#A8323C'}" stroke="${f}" stroke-width="7" paint-order="stroke">${tx}</text>`:''}${P.filter(p=>p[1]>=188).map(p=>sw(p[0],p[1],15)).join('')}</g>
+ ${P.filter(p=>p[1]<188).map(p=>sw(p[0],p[1],15)).join('')}${t}${tx?`<text x="260" y="${S.tp==='Just frosting'?204:202}" text-anchor="middle" font-family="Over the Rainbow,cursive" font-size="${tx.length>12?25:33}" fill="${dark?'#FFF5E9':'#A8323C'}" stroke="${f}" stroke-width="7" paint-order="stroke">${tx}</text>`:''}${P.filter(p=>p[1]>=188).map(p=>sw(p[0],p[1],15)).join('')}</g>
  `}
 cake();draw();
 /* finale */
-{const F=$('.fin'),cv=$('canvas',F),x=cv.getContext('2d'),st=$('.stir'),h=$('h2',F),N=6;let P=[],n=0,W,H,on=false,mx=-1e3,my=-1e3,side=1,pick,busy=0;const D=Math.min(devicePixelRatio,2),col=['#F3C2C2','#F1C6C0','#FFF3E6','#D26B6E','#BFA2DD','#A9B85C'];
+{const F=$('.fin'),cv=$('canvas',F),x=cv.getContext('2d'),st=$('.stir'),h=$('h2',F),N=6;let P=[],n=0,W,H,on=false,mx=-1e3,my=-1e3,side=1,pick,busy=0;const D=Math.min(devicePixelRatio,2),col=['#F3C2C2','#F1C6C0','#FFF5E9','#D36E6E','#BFA2DD','#A9B85C'];
  h.innerHTML='Opening soon'.split(' ').map(w=>`<span aria-hidden="true">${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join('');$$('i',h).forEach(i=>{const j=()=>{i.classList.add('j');const r=i.getBoundingClientRect(),f=F.getBoundingClientRect();burst(r.left-f.left+r.width/2,r.top-f.top+r.height*.3,3,3);setTimeout(()=>i.classList.remove('j'),190)};i.addEventListener('pointerenter',j)});
  $('.pips').innerHTML='<i></i>'.repeat(N);const size=()=>{W=F.clientWidth;H=F.clientHeight;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0)};new ResizeObserver(size).observe(F);size();
  function burst(a,b,c,v=8){if(calm)return;for(let i=0;i<c;i++){const g=-Math.PI*(.12+Math.random()*.76),s=v*(.5+Math.random());P.push({x:a,y:b,vx:Math.cos(g)*s,vy:Math.sin(g)*s*1.25,r:Math.random()*6,w:(Math.random()-.5)*.4,c:col[Math.random()*col.length|0],l:7+Math.random()*6})}if(P.length>520)P.splice(0,P.length-520)}
