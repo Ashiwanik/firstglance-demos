@@ -3,19 +3,19 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>document.documentElement.classList.add("js");try{if(!sessionStorage.getItem("bw")&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("intro");sessionStorage.setItem("bw","1")}}catch(e){}</script>
 <title>Bakewell by Crumbzy, a home bakery in Chandigarh (sample website)</title>
-<meta name="description" content="A free sample website made for Bakewell by Crumbzy by FirstGlance Studio: the menu, a cake match game, a cake builder and preorders on WhatsApp.">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#FFF5E7">
-<meta property="og:title" content="Bakewell by Crumbzy"><meta property="og:description" content="Soulsome desserts, baked at home in Chandigarh."><meta property="og:image" content="https://ashiwanik.github.io/firstglance-demos/bakewell-by-crumbzy/img/og.jpg">
+<meta name="description" content="A free sample website made for Bakewell by Crumbzy by FirstGlance Studio: the menu, a cake builder, the story behind it and preorders on WhatsApp.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#FFF5E9">
+<meta property="og:title" content="Bakewell by Crumbzy"><meta property="og:description" content="Soulsome desserts, crafted with care."><meta property="og:image" content="https://ashiwanik.github.io/firstglance-demos/bakewell-by-crumbzy/img/og.jpg">
 <link rel="icon" type="image/webp" href="img/logo.webp">
 <style>
-@font-face{font-family:'Anton';src:url(fonts/anton.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Over the Rainbow';src:url(fonts/rainbow.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Calistoga';src:url(fonts/calistoga.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Open Sans';src:url(fonts/opensans.woff2) format('woff2');font-weight:300 800;font-display:swap}
 @font-face{font-family:'Playfair Display';src:url(fonts/playfair.woff2) format('woff2');font-weight:400 900;font-display:swap}
-:root{--cream:#FFF5E7;--rose:#C2555B;--rose2:#D26B6E;--pink:#ECB4B4;--blush:#F6D6D2;--maroon:#3A1614;--mut:#7A4A46;--tan:#E3C79C;
---play:'Playfair Display',Georgia,serif;--sans:'Open Sans',system-ui,sans-serif;--big:'Anton',Impact,sans-serif;--hand:'Over the Rainbow',cursive}
+:root{--cream:#FFF5E9;--rose:#9F6B66;--rose2:#D36E6E;--pink:#E39898;--blush:#EAE0D6;--maroon:#35201B;--mut:#6E4B45;--tan:#EAE0D6;--paper:#FFFAF3;
+--play:'Playfair Display',Georgia,serif;--sans:'Open Sans',system-ui,sans-serif;--hand:'Over the Rainbow',cursive}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--cream) url(img/doodle.png) 0 0/420px;color:var(--maroon);font:400 17px/1.65 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-bottom:0}
+body{background:var(--cream);color:var(--maroon);font:400 17px/1.65 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-bottom:0}
 img,svg{display:block;max-width:100%}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
 a{color:inherit}:focus-visible{outline:3px solid var(--maroon);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
@@ -27,30 +27,12 @@ h2{font-size:clamp(34px,5vw,58px)}
 .btn:hover{background:var(--maroon)}.btn:active{transform:scale(.97)}
 .btn.line{background:none;color:var(--rose);box-shadow:inset 0 0 0 2px var(--rose)}.btn.line:hover{background:var(--rose);color:#fff}
 /* nav */
-nav{position:sticky;top:0;z-index:40;background:rgba(255,245,231,.94);border-bottom:2px solid var(--blush)}
+nav{position:sticky;top:0;z-index:40;background:rgba(255,243,230,.95);border-bottom:2px solid var(--blush)}
 nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
 nav .lg{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;font:700 21px var(--play);color:var(--maroon)}nav .lg img{width:54px;height:54px}
 nav a.t{text-decoration:none;font-weight:600;font-size:15px;color:var(--mut)}nav a.t:hover{color:var(--rose)}
 nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
 @media(max-width:820px){nav a.t{display:none}nav .lg span{font-size:18px}}
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:min(780px,calc(100vh - 108px))}
-.say{align-self:center;padding:34px 48px 34px max(24px,calc((100vw - 1160px)/2 + 24px))}
-.say h1{font-size:clamp(42px,4.6vw,66px)}
-.say p{margin:20px 0 28px;font-size:18px}
-.acts{display:flex;gap:12px;flex-wrap:wrap}
-.pick{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap}
-.pick button{width:66px;height:66px;border-radius:18px;background:#FFFBF4;box-shadow:inset 0 0 0 2px var(--blush);display:grid;place-items:center;transition:box-shadow .2s,transform .2s}
-.pick img{max-width:48px;max-height:46px}.pick button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--rose);transform:translateY(-4px)}
-.wall{position:relative;overflow:hidden;background:var(--cream);transition:background .5s;min-height:500px;display:flex;align-items:center;justify-content:center}
-.rows{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;user-select:none}
-.rows span{font-family:var(--big);line-height:1.06;white-space:nowrap;display:block;transition:color .5s}
-.star{position:relative;z-index:2;width:min(62%,470px);display:grid;place-items:center}
-.star img{width:100%;max-height:440px;object-fit:contain;filter:drop-shadow(0 22px 20px rgba(58,22,20,.32))}
-.star.go img{animation:drop .7s cubic-bezier(.2,1.3,.4,1)}
-@keyframes drop{from{transform:translateY(-60px) rotate(-7deg);opacity:0}to{transform:none;opacity:1}}
-.hl{position:absolute;z-index:3;right:6%;top:9%;font:400 clamp(24px,3vw,40px)/1.25 var(--hand);color:var(--maroon);transform:rotate(-6deg);text-align:center;background:var(--cream);padding:8px 22px 4px;border-radius:40px}
-@media(max-width:860px){.hero{grid-template-columns:1fr}.wall{order:-1;min-height:min(420px,52vh)}.say{padding:34px 24px 46px}.star{width:58%}.star img{max-height:270px}.pick button{width:60px;height:60px}}
 section{padding:92px 0}@media(max-width:700px){section{padding:66px 0}}
 /* menu */
 .mh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:44px}
@@ -58,23 +40,23 @@ section{padding:92px 0}@media(max-width:700px){section{padding:66px 0}}
 .it{grid-column:span 2;border-left:3px solid var(--rose2);padding-left:22px;display:flex;flex-direction:column}
 .it:nth-child(-n+2){grid-column:span 3}
 .it .ph{height:210px;display:flex;align-items:center}.it:nth-child(-n+2) .ph{height:260px}
-.it .ph img{max-height:100%;max-width:min(100%,300px);transition:transform .5s cubic-bezier(.2,1.2,.4,1);filter:drop-shadow(0 10px 10px rgba(58,22,20,.2))}
+.it .ph img{max-height:100%;max-width:min(100%,300px);transition:transform .5s cubic-bezier(.2,1.2,.4,1);filter:drop-shadow(0 10px 10px rgba(53,32,27,.2))}
 .it:hover .ph img{transform:rotate(-4deg) scale(1.05)}
 .it h3{font:700 25px var(--sans);letter-spacing:-.02em;margin:16px 0 10px}
 .fl{display:flex;flex-wrap:wrap;gap:8px}
-.fl button{min-height:44px;padding:8px 16px;border-radius:999px;background:#FFFBF4;box-shadow:inset 0 0 0 2px var(--pink);font-weight:600;font-size:15px;transition:.2s}
+.fl button{min-height:44px;padding:8px 16px;border-radius:999px;background:#FFFAF3;box-shadow:inset 0 0 0 2px var(--pink);font-weight:600;font-size:15px;transition:.2s}
 .fl button:hover{background:var(--blush)}.fl button.in{background:var(--rose);color:#fff;box-shadow:none}
 .fl button::before{content:"+ "}.fl button.in::before{content:"✓ "}
 @media(max-width:860px){.mgrid{grid-template-columns:1fr 1fr;gap:38px 18px}.it,.it:nth-child(-n+2){grid-column:span 1;padding-left:14px}.it:nth-child(3){grid-column:span 2}.it .ph,.it:nth-child(-n+2) .ph{height:150px}.it:nth-child(3) .ph{height:190px}.it h3{font-size:21px}.fl button{padding:8px 12px;font-size:14px}}
 /* match */
-.match{background:var(--blush) url(img/doodle.png) 0 0/420px}
+.match{background:var(--blush) url(img/doodles.png) 0 0/420px}
 .match .top{text-align:center;max-width:620px;margin:0 auto 26px}.match .top p{margin-top:12px;color:var(--mut)}
 .board{position:relative;background:var(--cream);border-radius:34px;padding:8px}
 .board svg{width:100%;height:auto}
 .ln{fill:none;stroke:var(--pink);stroke-width:4;stroke-linecap:round}.hot{fill:none;stroke:var(--rose);stroke-width:7;stroke-linecap:round}
 .em{cursor:pointer}.em circle{fill:#fff;stroke:var(--pink);stroke-width:3;transition:.2s}.em:hover circle,.em.on circle{stroke:var(--rose);stroke-width:6}.em text{text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .ck{transition:filter .6s,opacity .6s;filter:brightness(0) sepia(1);opacity:.13}.ck.on{filter:none;opacity:1}
-.res{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:#FFFBF4;border-radius:26px;margin-top:16px;padding:22px 28px;min-height:160px}
+.res{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:#FFFAF3;border-radius:26px;margin-top:16px;padding:22px 28px;min-height:160px}
 .res img{height:130px;width:150px;object-fit:contain}.res h3{font-size:32px}.res p{color:var(--mut);margin-top:6px;max-width:48ch}
 @media(max-width:760px){.res{grid-template-columns:1fr;text-align:center;justify-items:center;gap:12px}.res img{height:150px;width:190px}.res .btn{width:100%}}
 /* builder */
@@ -83,10 +65,10 @@ section{padding:92px 0}@media(max-width:700px){section{padding:66px 0}}
 .stage svg{width:100%;height:auto}.stage svg *{transition:fill .35s}
 fieldset{border:0;margin-top:20px}legend{font-weight:700;margin-bottom:10px}
 .op{display:flex;flex-wrap:wrap;gap:8px}.op label{position:relative}.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
-.op span{display:flex;align-items:center;gap:9px;min-height:46px;padding:8px 18px;border-radius:999px;background:#FFFBF4;box-shadow:inset 0 0 0 2px var(--pink);font-weight:600;font-size:15px}
+.op span{display:flex;align-items:center;gap:9px;min-height:46px;padding:8px 18px;border-radius:999px;background:#FFFAF3;box-shadow:inset 0 0 0 2px var(--pink);font-weight:600;font-size:15px}
 .op input:checked+span{background:var(--maroon);color:#fff;box-shadow:none}.op input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
-.op i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(58,22,20,.2)}
-.txt{width:100%;min-height:50px;padding:12px 18px;border-radius:16px;border:2px solid var(--pink);background:#FFFBF4}.txt:focus{outline:0;border-color:var(--rose)}
+.op i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(53,32,27,.2)}
+.txt{width:100%;min-height:50px;padding:12px 18px;border-radius:16px;border:2px solid var(--pink);background:#FFFAF3}.txt:focus{outline:0;border-color:var(--rose)}
 @media(max-width:860px){.bld{grid-template-columns:1fr;gap:28px}.stage{position:relative;top:0}}
 /* kitchen */
 .kit{background:var(--rose2);color:#fff}.kit h2{color:#fff}.kit .lead{color:#fff}
@@ -102,7 +84,7 @@ fieldset{border:0;margin-top:20px}legend{font-weight:700;margin-bottom:10px}
 .story p{margin-top:18px}.story .fill{margin-top:26px;border:2px dashed var(--rose2);border-radius:20px;padding:16px 22px;color:var(--mut);font-size:15px}
 @media(max-width:800px){.story{grid-template-columns:1fr;gap:30px}.gh{max-width:220px}}
 /* order */
-.ord{background:var(--blush) url(img/doodle.png) 0 0/420px}
+.ord{background:var(--blush) url(img/doodles.png) 0 0/420px}
 .og{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:36px;align-items:start}
 .card{background:var(--cream);border-radius:28px;padding:30px}
 .card h3{font-size:25px;margin-bottom:14px}
@@ -114,81 +96,75 @@ fieldset{border:0;margin-top:20px}legend{font-weight:700;margin-bottom:10px}
 .sm{font-size:14px;color:var(--mut);margin-top:12px}
 @media(max-width:820px){.og{grid-template-columns:1fr}.card{padding:22px}}
 footer{background:var(--maroon);color:#FBE3DA;padding:60px 0 100px;text-align:center}footer img{width:150px;margin:0 auto 18px}footer h2{color:var(--pink);font-size:36px}footer a{color:#fff}
-.bag{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--maroon);color:#fff;border-radius:999px;padding:10px 22px 10px 12px;font-weight:700;display:flex;align-items:center;gap:10px;text-decoration:none;box-shadow:0 10px 26px rgba(58,22,20,.35);transform:translateY(140%);transition:transform .4s cubic-bezier(.2,1.2,.4,1)}
+.bag{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--maroon);color:#fff;border-radius:999px;padding:10px 22px 10px 12px;font-weight:700;display:flex;align-items:center;gap:10px;text-decoration:none;box-shadow:0 10px 26px rgba(53,32,27,.35);transform:translateY(140%);transition:transform .4s cubic-bezier(.2,1.2,.4,1)}
 .bag.up{transform:none}.bag i{width:38px;height:38px;border-radius:50%;background:var(--cream);display:grid;place-items:center;overflow:hidden}.bag i img{width:26px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 /* ---- finish ---- */
-:root{--gold:#B88A45;--foil:linear-gradient(100deg,#A9793A,#E9CB8B 32%,#B88A45 55%,#F1DBA6 78%,#A9793A);--ease:cubic-bezier(.2,.75,.15,1)}
+:root{--gold:#9F6B66;--foil:linear-gradient(100deg,#D98B8A,#F1C6C0 32%,#E39898 55%,#F6DAD3 78%,#D98B8A);--ease:cubic-bezier(.2,.75,.15,1)}
 h1,h2,h3{font-weight:500;letter-spacing:-.018em}h2{font-size:clamp(38px,5.6vw,72px);line-height:1.04}
 section{padding:130px 0}@media(max-width:700px){section{padding:84px 0}}
 .btn{background:var(--maroon);position:relative;overflow:hidden;isolation:isolate;min-height:54px;padding:14px 30px;font-weight:600}
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--foil);transform:translateX(-101%);transition:transform .6s var(--ease)}
 .btn:hover{background:var(--maroon);color:var(--maroon)}.btn:hover::before{transform:none}
 .btn.line{color:var(--maroon);box-shadow:inset 0 0 0 1.5px var(--maroon);background:none}.btn.line:hover{background:none;color:var(--maroon);box-shadow:none}
-nav{border-bottom:0;box-shadow:0 1px 0 rgba(184,138,69,.35)}nav .btn{min-height:46px;padding:9px 24px}nav a.t{position:relative;padding:12px 0}nav a.t::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1.5px;background:var(--foil);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}nav a.t:hover::after{transform:none}nav a.t:hover{color:var(--maroon)}
+nav{border-bottom:0;box-shadow:0 1px 0 rgba(159,107,102,.35)}nav .btn{min-height:46px;padding:9px 24px}nav a.t{position:relative;padding:12px 0}nav a.t::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1.5px;background:var(--foil);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}nav a.t:hover::after{transform:none}nav a.t:hover{color:var(--maroon)}
 /* opening */
 #veil{display:none}html.intro #veil{display:grid;place-items:center;position:fixed;inset:0;z-index:200;background:var(--maroon);animation:veil 1s cubic-bezier(.75,0,.15,1) 1.75s forwards}
 #veil div{position:relative;width:190px;height:190px;animation:vout .5s ease 1.6s forwards}#veil img{width:170px;margin:10px;border-radius:50%;opacity:0;transform:scale(.86);animation:vin 1s var(--ease) .25s forwards}
-#veil svg{position:absolute;inset:0;transform:rotate(-90deg)}#veil circle{fill:none;stroke:#E2BE79;stroke-width:1.6;stroke-dasharray:590;stroke-dashoffset:590;animation:ring 1.5s cubic-bezier(.6,0,.2,1) forwards}
+#veil svg{position:absolute;inset:0;transform:rotate(-90deg)}#veil circle{fill:none;stroke:#E39898;stroke-width:1.6;stroke-dasharray:590;stroke-dashoffset:590;animation:ring 1.5s cubic-bezier(.6,0,.2,1) forwards}
 @keyframes ring{to{stroke-dashoffset:0}}@keyframes vin{to{opacity:1;transform:none}}@keyframes vout{to{opacity:0;transform:scale(1.08)}}@keyframes veil{to{clip-path:inset(0 0 100% 0);visibility:hidden}}#veil{clip-path:inset(0)}
 /* reveals */
 .js .ln-m{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}.js .ln-m>span{display:block;transform:translateY(112%);transition:transform 1.15s var(--ease)}.js .seen .ln-m>span,.js .ln-m.seen>span{transform:none}
 .js .up{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}.js .up.seen{opacity:1;transform:none}
 .js .kg figure{clip-path:inset(100% 0 0 0 round 24px);transition:clip-path 1.3s var(--ease)}.js .kg figure.seen{clip-path:inset(0 round 24px)}
-/* hero */
-.wall{perspective:1100px}.rows span{will-change:transform}.star{transition:transform .5s ease-out;transform-style:preserve-3d}
-.star img{position:relative;transition:none}.star.go img{animation:drop 1.15s var(--ease)}
-@keyframes drop{0%{transform:translateY(-16%) rotate(-16deg) scale(.72);opacity:0}55%{opacity:1}100%{transform:none;opacity:1}}
-.rows.sw span{animation:rise .95s var(--ease) both}@keyframes rise{from{opacity:0}}
-.hl{background:none;padding:0}.hl span{display:block;background:var(--cream);padding:8px 24px 4px;border-radius:40px}.hl.go span{animation:hw 1s var(--ease)}@keyframes hw{from{clip-path:inset(0 100% 0 0 round 40px)}to{clip-path:inset(0 round 40px)}}
-.pick button{box-shadow:inset 0 0 0 1.5px rgba(184,138,69,.35)}.pick button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--gold),0 10px 20px rgba(58,22,20,.12)}
 /* menu */
-.it{border-left:0;padding-left:0;border-top:1px solid rgba(184,138,69,.5);padding-top:26px}.it .ph{height:250px;justify-content:center}.it:nth-child(-n+2) .ph{height:320px}.it .ph img{max-width:min(100%,360px)}
+.it{border-left:0;padding-left:0;border-top:1px solid rgba(159,107,102,.5);padding-top:26px}.it .ph{height:250px;justify-content:center}.it:nth-child(-n+2) .ph{height:320px}.it .ph img{max-width:min(100%,360px)}
 .it h3{font:500 32px var(--play);color:var(--maroon);letter-spacing:-.015em}.it .ph img{transition:transform .9s var(--ease)}.it:hover .ph img{transform:translateY(-10px) rotate(-3deg) scale(1.04)}
 .fl button{box-shadow:inset 0 0 0 1.5px rgba(194,85,91,.4)}.fl button.in{background:var(--maroon)}
 @media(max-width:860px){.it .ph,.it:nth-child(-n+2) .ph{height:160px}.it:nth-child(3) .ph{height:210px}.it h3{font-size:25px}.it{padding-top:16px}}
-.board{box-shadow:0 30px 60px -30px rgba(58,22,20,.25)}.board svg{overflow:visible}.res{box-shadow:0 20px 40px -26px rgba(58,22,20,.3)}.res.pop img{animation:drop 1s var(--ease)}.res.pop h3{animation:hw 1s var(--ease)}
+.board{box-shadow:0 30px 60px -30px rgba(53,32,27,.25)}.board svg{overflow:visible}.res{box-shadow:0 20px 40px -26px rgba(53,32,27,.3)}.res.pop img{animation:drop 1s var(--ease)}.res.pop h3{animation:hw 1s var(--ease)}
 /* cake studio */
-.studio{background:radial-gradient(60% 70% at 34% 42%,#6B2B2A 0,#451A18 48%,#2A0E0D 100%);color:#F7E3D6;padding:0;overflow:clip}
+.studio{background:radial-gradient(60% 70% at 34% 42%,#76504A 0,#4A2F29 48%,#241511 100%);color:#F7E3D6;padding:0;overflow:clip}
 .studio h2{color:#FBE6D8;font-size:clamp(38px,4.6vw,64px)}.studio .lead{color:#E3C0B2}
 .bld{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:0;max-width:none;padding:0;align-items:stretch;min-height:min(860px,calc(100vh - 72px))}
 .stage{position:relative;top:0;background:none;border-radius:0;min-height:560px;overflow:visible}.stage .view{position:absolute;inset:0;-webkit-mask:linear-gradient(90deg,#000 80%,transparent);mask:linear-gradient(90deg,#000 80%,transparent)}.stage .flat{width:min(520px,90%);margin:12% auto 0}.live .flat{display:none}
-.tools{position:absolute;left:0;right:0;bottom:30px;display:flex;justify-content:center;gap:10px;z-index:2}.tools button{min-height:48px;min-width:48px;padding:0 20px;border-radius:999px;background:rgba(42,14,13,.55);box-shadow:inset 0 0 0 1px rgba(233,203,139,.5);color:#FBE6D8;font-weight:600;font-size:15px;backdrop-filter:blur(8px);transition:background .3s}.tools button:hover{background:rgba(233,203,139,.22)}
+.tools{position:absolute;left:0;right:0;bottom:30px;display:flex;justify-content:center;gap:10px;z-index:2}.tools button{min-height:48px;min-width:48px;padding:0 20px;border-radius:999px;background:rgba(36,21,17,.55);box-shadow:inset 0 0 0 1px rgba(241,198,192,.5);color:#FBE6D8;font-weight:600;font-size:15px;backdrop-filter:blur(8px);transition:background .3s}.tools button:hover{background:rgba(241,198,192,.22)}
 .panel{padding:44px max(28px,calc((100vw - 1240px)/2)) 40px 20px;display:flex;flex-direction:column;justify-content:center}
-.tabs{display:flex;gap:26px;margin:24px 0 0;border-bottom:1px solid rgba(233,203,139,.28)}.tabs button{min-height:48px;font:500 20px var(--play);color:#D3A799;position:relative;padding:0 0 8px}.tabs button[aria-selected=true]{color:#FBE6D8}.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--foil);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}.tabs button[aria-selected=true]::after{transform:none}
+.tabs{display:flex;gap:26px;margin:24px 0 0;border-bottom:1px solid rgba(241,198,192,.28)}.tabs button{min-height:48px;font:500 20px var(--play);color:#D3A799;position:relative;padding:0 0 8px}.tabs button[aria-selected=true]{color:#FBE6D8}.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--foil);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}.tabs button[aria-selected=true]::after{transform:none}
 .pane{min-height:236px}.pane[hidden]{display:none}.pane>*{animation:pin .7s var(--ease) both}.pane>*:nth-child(2){animation-delay:.08s}@keyframes pin{from{opacity:0;transform:translateY(16px)}}
 .studio legend{font-weight:600;color:#E3C0B2;font-size:15px}
-.studio .op span{background:none;box-shadow:inset 0 0 0 1px rgba(247,227,214,.32);color:#F7E3D6;min-height:48px;transition:background .3s,color .3s,box-shadow .3s}.studio .op label:hover span{box-shadow:inset 0 0 0 1px #E9CB8B}.studio .op input:checked+span{background:var(--foil);color:#2A0E0D;box-shadow:none}.studio .op i{width:26px;height:26px}
-.studio .txt{background:rgba(255,245,231,.07);border:1px solid rgba(247,227,214,.35);color:#FFF5E7;font:400 28px/1.3 var(--hand);padding:14px 22px 8px;border-radius:18px}.studio .txt::placeholder{color:#C99C8F}.studio .txt:focus{border-color:#E9CB8B}
-.idea{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.idea button{min-height:44px;padding:6px 16px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(247,227,214,.28);font-size:15px}.idea button:hover{box-shadow:inset 0 0 0 1px #E9CB8B}
-.sumr{border-top:1px solid rgba(233,203,139,.28);padding-top:22px;margin-top:22px;display:flex;gap:22px;align-items:center;justify-content:space-between}.sumr p{font:500 20px/1.35 var(--play);max-width:24ch}.sumr .btn{background:var(--foil);background-size:200% 100%;color:#2A0E0D;flex:none;transition:background-position .7s var(--ease)}.sumr .btn::before{display:none}.sumr .btn:hover{background:var(--foil);background-size:200% 100%;background-position:100% 0}
-.studio :focus-visible,.studio .op input:focus-visible+span{outline-color:#E9CB8B}
-@media(max-width:900px){.stage .view{-webkit-mask:none;mask:none}.bld{grid-template-columns:1fr}.stage{min-height:0;height:min(370px,43vh);position:sticky;top:72px;z-index:5;box-shadow:0 18px 24px -14px rgba(30,8,8,.6);background:radial-gradient(80% 90% at 50% 45%,#6B2B2A 0,#451A18 60%,#3A1614 100%)}.panel{padding:30px 24px 60px;background:#3A1614;position:relative;z-index:4}.studio .intro-t{padding:66px 24px 10px}.tools{bottom:14px}.tools button{min-height:44px;font-size:14px;padding:0 15px}.tabs{gap:0;justify-content:space-between;margin-top:0}.tabs button{font-size:18px}.studio{overflow:visible}.sumr p{font-size:17px}.sumr .btn{padding:14px 20px}}
+.studio .op span{background:none;box-shadow:inset 0 0 0 1px rgba(247,227,214,.32);color:#F7E3D6;min-height:48px;transition:background .3s,color .3s,box-shadow .3s}.studio .op label:hover span{box-shadow:inset 0 0 0 1px #F1C6C0}.studio .op input:checked+span{background:var(--foil);color:#241511;box-shadow:none}.studio .op i{width:26px;height:26px}
+.studio .txt{background:rgba(255,245,231,.07);border:1px solid rgba(247,227,214,.35);color:#FFF5E9;font:400 28px/1.3 var(--hand);padding:14px 22px 8px;border-radius:18px}.studio .txt::placeholder{color:#C99C8F}.studio .txt:focus{border-color:#F1C6C0}
+.idea{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.idea button{min-height:44px;padding:6px 16px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(247,227,214,.28);font-size:15px}.idea button:hover{box-shadow:inset 0 0 0 1px #F1C6C0}
+.sumr{border-top:1px solid rgba(241,198,192,.28);padding-top:22px;margin-top:22px;display:flex;gap:22px;align-items:center;justify-content:space-between}.sumr p{font:500 20px/1.35 var(--play);max-width:24ch}.sumr .btn{background:var(--foil);background-size:200% 100%;color:#241511;flex:none;transition:background-position .7s var(--ease)}.sumr .btn::before{display:none}.sumr .btn:hover{background:var(--foil);background-size:200% 100%;background-position:100% 0}
+.studio :focus-visible,.studio .op input:focus-visible+span{outline-color:#F1C6C0}
+@media(max-width:900px){.stage .view{-webkit-mask:none;mask:none}.bld{grid-template-columns:1fr}.stage{min-height:0;height:min(370px,43vh);position:sticky;top:72px;z-index:5;box-shadow:0 18px 24px -14px rgba(30,8,8,.6);background:radial-gradient(80% 90% at 50% 45%,#76504A 0,#4A2F29 60%,#35201B 100%)}.panel{padding:30px 24px 60px;background:#35201B;position:relative;z-index:4}.studio .intro-t{padding:66px 24px 10px}.tools{bottom:14px}.tools button{min-height:44px;font-size:14px;padding:0 15px}.tabs{gap:0;justify-content:space-between;margin-top:0}.tabs button{font-size:18px}.studio{overflow:visible}.sumr p{font-size:17px}.sumr .btn{padding:14px 20px}}
 @media(min-width:901px){.studio .intro-t.sm{display:none}}@media(max-width:900px){.studio .panel .intro-t{display:none}}
 /* kitchen, story */
 .kit{background:#F9E7DF;color:var(--maroon)}.kit h2{color:var(--rose)}.kit .lead{color:var(--mut)}.kg figure img{transition:transform 1.6s var(--ease)}.kg figcaption{font:500 18px/1.35 var(--play);padding:10px 20px 11px}
 .gh{animation:none}.gh.draw{animation:bob 5s ease-in-out infinite}
-.story .fill{border:1px solid rgba(184,138,69,.55)}
-.card{box-shadow:0 30px 60px -34px rgba(58,22,20,.3)}.li{border-color:rgba(184,138,69,.3)}
-footer{background:#2A0E0D}footer h2{color:#FBE6D8;font-size:clamp(40px,6vw,72px)}
+.story .fill{border:1px solid rgba(159,107,102,.55)}
+.card{box-shadow:0 30px 60px -34px rgba(53,32,27,.3)}.li{border-color:rgba(159,107,102,.3)}
+footer{background:#241511}footer h2{color:#FBE6D8;font-size:clamp(40px,6vw,72px)}
 @media(prefers-reduced-motion:reduce){.js .up,.js .ln-m>span{opacity:1;transform:none}.js .kg figure{clip-path:none}html.intro #veil{display:none}}
+@keyframes drop{0%{transform:translateY(-16%) rotate(-16deg) scale(.72);opacity:0}55%{opacity:1}100%{transform:none;opacity:1}}@keyframes hw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 /* bakery box */
 .bxw{position:relative;height:330px;margin:6px 0 22px;display:grid;place-items:end center;perspective:900px;user-select:none}
 .bx{position:relative;width:min(100%,430px);height:270px}
-.bx .lid{position:absolute;left:5%;right:5%;bottom:128px;height:140px;background:#E8A9AB url(img/doodle.png) 0 0/260px;border-radius:12px 12px 0 0;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.6,0,.2,1);box-shadow:inset 0 -26px 30px -18px rgba(58,22,20,.45)}
+.bx .lid{position:absolute;left:5%;right:5%;bottom:128px;height:140px;background:#E8A9AB url(img/doodles.png) 0 0/260px;border-radius:12px 12px 0 0;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.6,0,.2,1);box-shadow:inset 0 -26px 30px -18px rgba(53,32,27,.45)}
 .bx .in{position:absolute;left:3%;right:3%;bottom:60px;height:72px;background:#8E4A4B;border-radius:8px 8px 0 0}
 .bx .treats{position:absolute;left:7%;right:7%;bottom:84px;height:170px;display:flex;align-items:flex-end;justify-content:center;transition:transform .7s cubic-bezier(.6,0,.4,1)}
 .bx .treats button{flex:0 1 auto;min-width:0;margin:0 -10px;padding:0;animation:fall .85s cubic-bezier(.3,1.35,.5,1) both;transition:transform .35s var(--ease)}.bx .treats button:hover{transform:translateY(-14px) rotate(-3deg);z-index:3}
-.bx .treats img{max-height:var(--h,130px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 7px rgba(58,22,20,.35))}
+.bx .treats img{max-height:var(--h,130px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 7px rgba(53,32,27,.35))}
 @keyframes fall{from{transform:translateY(-240px) rotate(14deg);opacity:0}60%{opacity:1}}
-.bx .fr{position:absolute;left:0;right:0;bottom:0;height:128px;background:linear-gradient(#F3C2C2,#E5A3A6);border-radius:6px 6px 16px 16px;box-shadow:0 26px 34px -18px rgba(58,22,20,.45),inset 0 2px 0 rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;gap:16px;overflow:hidden}
-.bx .fr>img{width:92px}.bx .tag{background:var(--cream);border-radius:10px;padding:8px 16px 6px;font:400 21px/1.3 var(--hand);max-width:200px;transform:rotate(-3deg);box-shadow:0 5px 10px rgba(58,22,20,.18);overflow-wrap:anywhere}
+.bx .fr{position:absolute;left:0;right:0;bottom:0;height:128px;background:linear-gradient(#F3C2C2,#E5A3A6);border-radius:6px 6px 16px 16px;box-shadow:0 26px 34px -18px rgba(53,32,27,.45),inset 0 2px 0 rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;gap:16px;overflow:hidden}
+.bx .fr>img{width:92px}.bx .tag{background:var(--cream);border-radius:10px;padding:8px 16px 6px;font:400 21px/1.3 var(--hand);max-width:200px;transform:rotate(-3deg);box-shadow:0 5px 10px rgba(53,32,27,.18);overflow-wrap:anywhere}
 .bx .rb{position:absolute;background:var(--foil);opacity:.96;transition:transform .55s cubic-bezier(.6,0,.2,1)}.bx .rv{left:24px;width:22px;top:0;bottom:0;transform:scaleY(0);transform-origin:50% 0}.bx .rh{left:0;right:0;height:16px;bottom:20px;transform:scaleX(0);transform-origin:0 50%;transition-delay:.1s}
 .bx .bow{position:absolute;left:-19px;bottom:112px;width:108px;transform:scale(0) rotate(-30deg);transition:transform .7s cubic-bezier(.2,1.6,.4,1)}
 .bxw.shut .lid{transform:scaleY(.12)}.bxw.shut .treats{transform:translateY(130px)}.bxw.shut .rv{transform:none;transition-delay:.85s}.bxw.shut .rh{transform:none;transition-delay:.95s}.bxw.shut .bow{transform:none;transition-delay:1.25s}
 .bxw.shut .bx{animation:hop .6s ease 1.7s}@keyframes hop{40%{transform:translateY(-16px) rotate(-1.4deg)}}
 .bxw .hint{z-index:4;position:absolute;top:22px;left:0;right:0;text-align:center;color:var(--mut)}
-.days{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 8px;scrollbar-width:thin}.days button{flex:none;width:64px;min-height:78px;border-radius:18px;box-shadow:inset 0 0 0 1.5px rgba(194,85,91,.35);background:#FFFBF4;display:grid;align-content:center;font-size:13px;line-height:1.3;color:var(--mut);transition:.3s}.days b{font:500 27px/1.15 var(--play);color:var(--maroon)}.days button[aria-pressed=true]{background:var(--maroon);color:#F1D9CC;transform:translateY(-3px)}.days button[aria-pressed=true] b{color:#fff}
+.days{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 8px;scrollbar-width:thin}.days button{flex:none;width:64px;min-height:78px;border-radius:18px;box-shadow:inset 0 0 0 1.5px rgba(194,85,91,.35);background:#FFFAF3;display:grid;align-content:center;font-size:13px;line-height:1.3;color:var(--mut);transition:.3s}.days b{font:500 27px/1.15 var(--play);color:var(--maroon)}.days button[aria-pressed=true]{background:var(--maroon);color:#F1D9CC;transform:translateY(-3px)}.days button[aria-pressed=true] b{color:#fff}
 .lab{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
 /* fit */
 .og{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.card,.f,.f>*{min-width:0}
@@ -199,71 +175,151 @@ input[type=date].txt::-webkit-date-and-time-value{text-align:left;margin:0;min-h
 .bxw.shut .treats{transform:translateY(96px);opacity:0;transition:transform .7s cubic-bezier(.6,0,.4,1),opacity .12s .58s}
 @media(max-width:820px){.og{grid-template-columns:minmax(0,1fr)}}
 /* finale */
-.fin{position:relative;overflow:hidden;padding:0;min-height:min(860px,100vh);display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 44%,#6B2B2A,#3E1614 55%,#260C0B)}
+.fin{position:relative;overflow:hidden;padding:0;min-height:min(860px,100vh);display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 44%,#76504A,#3B2520 55%,#1E110E)}
 .fin canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}.fin .wrap{position:relative;z-index:2;padding:46px 24px 80px;width:100%}
-.bag{visibility:hidden}.bag.up{visibility:visible}.flg{display:block;width:134px;height:134px;margin:0 auto 14px;padding:2px;border-radius:50%;background:var(--foil);transition:transform .7s cubic-bezier(.2,1.5,.4,1)}.flg img{width:100%;height:100%;margin:0;border-radius:50%;border:6px solid #3E1614}.flg:hover{transform:rotate(-8deg) scale(1.06)}@media(max-width:600px){.flg{width:112px;height:112px}}
-.fin h2{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .26em;font-size:clamp(50px,9vw,118px)}.fin h2 span{display:inline-block}.fin h2 i{display:inline-block;font-style:normal;transition:transform .5s cubic-bezier(.2,1.8,.4,1),color .5s;cursor:default}.fin h2 i.j{transform:translateY(-.2em) rotate(-7deg);color:#EBC98A;transition-duration:.12s}
+.bag{visibility:hidden}.bag.up{visibility:visible}.flg{display:block;width:134px;height:134px;margin:0 auto 14px;padding:2px;border-radius:50%;background:var(--foil);transition:transform .7s cubic-bezier(.2,1.5,.4,1)}.flg img{width:100%;height:100%;margin:0;border-radius:50%;border:6px solid #3B2520}.flg:hover{transform:rotate(-8deg) scale(1.06)}@media(max-width:600px){.flg{width:112px;height:112px}}
+.fin h2{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .26em;font-size:clamp(50px,9vw,118px)}.fin h2 span{display:inline-block}.fin h2 i{display:inline-block;font-style:normal;transition:transform .5s cubic-bezier(.2,1.8,.4,1),color .5s;cursor:default}.fin h2 i.j{transform:translateY(-.2em) rotate(-7deg);color:#E39898;transition-duration:.12s}
 .stir{position:relative;display:block;margin:18px auto 6px;width:250px;height:330px;touch-action:none;-webkit-tap-highlight-color:transparent}
 .stir>img{width:230px;margin:0 auto;filter:invert(1) sepia(.35) saturate(1.2) brightness(1.15);transform-origin:50% 92%;transition:transform .18s}.stir.w1>img{transform:rotate(-7deg) scale(1.03,.98)}.stir.w2>img{transform:rotate(7deg) scale(.98,1.03)}
 .stir .tr{position:absolute;left:50%;top:0;width:172px;height:160px;object-fit:contain;filter:drop-shadow(0 20px 22px rgba(0,0,0,.5));transform:translate(-50%,120px) scale(0);opacity:0}.stir.won .tr{transition:transform 1s cubic-bezier(.2,1.4,.35,1),opacity .2s;transform:translate(-50%,-6px) scale(1);opacity:1}.stir.won>img:first-child{transform:scale(.58);transition:transform .8s var(--ease)}
 .pips{display:flex;justify-content:center;gap:9px;margin:6px 0 16px}.pips i{width:34px;height:4px;border-radius:4px;background:rgba(247,227,214,.22);position:relative;overflow:hidden}.pips i::after{content:"";position:absolute;inset:0;background:var(--foil);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--ease)}.pips i.on::after{transform:none}
-.fin .say2{font:500 clamp(21px,2.6vw,28px)/1.35 var(--play);color:#FBE6D8;min-height:2.7em;max-width:24em;margin:0 auto}.fin .acts{justify-content:center;min-height:56px;margin:10px 0 30px}.fin .acts .btn{background:var(--foil);color:#2A0E0D}.fin .acts .btn.line{background:none;color:#FBE6D8;box-shadow:inset 0 0 0 1px rgba(233,203,139,.6)}
+.fin .say2{font:500 clamp(21px,2.6vw,28px)/1.35 var(--play);color:#FBE6D8;min-height:2.7em;max-width:24em;margin:0 auto}.fin .acts{justify-content:center;min-height:56px;margin:10px 0 30px}.fin .acts .btn{background:var(--foil);color:#241511}.fin .acts .btn.line{background:none;color:#FBE6D8;box-shadow:inset 0 0 0 1px rgba(241,198,192,.6)}
 @media(max-width:600px){.stir{height:290px;width:220px}.stir>img{width:200px}.bxw{height:300px}.card{padding:22px 18px}}
+/* ---- brand pass: logo curve, blush palette, doodles ---- */
+h1,h2,h3{font-weight:600}
+.dd{position:relative;isolation:isolate}.dd::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/doodles.png) 0 0/400px;opacity:.2;pointer-events:none}
+.match,.ord{background:var(--blush)}
+.btn.wa{background:var(--rose);color:#fff}.btn.wa:hover{color:var(--maroon)}.btn svg{width:21px;height:21px;margin-right:10px;flex:none}
+nav a.t{color:var(--maroon)}nav .btn svg{width:18px;height:18px;margin-right:8px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);min-height:min(800px,calc(100vh - 106px));background:var(--blush);overflow:hidden}
+.say{align-self:center;padding:46px 30px 60px max(24px,calc((100vw - 1160px)/2 + 24px))}
+.say h1{font-size:clamp(44px,5.1vw,78px);line-height:1.03;color:var(--maroon)}
+.say .lead{font-size:19px;margin:22px 0 30px;max-width:33ch;color:var(--mut)}.acts{display:flex;gap:12px;flex-wrap:wrap}
+.say .when{margin-top:24px;font-size:15px;color:var(--mut);max-width:40ch}
+.shot{position:relative;min-height:420px}.shot .pk,.shot .ph0{position:absolute;inset:0;clip-path:url(#sw)}.shot .pk{background:#CFA09B;transform:translateX(-30px)}
+.shot .ph0{overflow:hidden}.shot .ph0 img{width:100%;height:100%;object-fit:cover;object-position:34% 60%}
+.badge{position:absolute;left:-4px;bottom:44px;width:clamp(150px,15vw,216px);filter:drop-shadow(0 14px 18px rgba(53,32,27,.32));transform:rotate(-7deg);transition:transform .8s cubic-bezier(.2,1.6,.4,1)}.badge:hover{transform:rotate(6deg) scale(1.05)}
+.js .badge{animation:bdg 1.1s cubic-bezier(.2,1.5,.4,1) .5s both}html.intro .badge{animation-delay:2.2s}@keyframes bdg{from{transform:rotate(-60deg) scale(0)}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.shot{order:-1;min-height:0;height:min(44vh,400px)}.shot .pk,.shot .ph0{clip-path:url(#swm)}.shot .pk{transform:translateY(12px)}.shot .ph0 img{object-position:30% 78%}.badge{left:auto;right:18px;bottom:-26px;width:124px}.say{padding:34px 24px 52px}.say h1{font-size:clamp(39px,11vw,54px);padding-right:0}.say .lead{margin:14px 0 22px;font-size:17px}.say .btn{flex:1 1 100%}}
+/* menu */
+.sec{margin-top:88px}.sec:first-of-type{margin-top:56px}.sec>h3,.cele h3{font:600 clamp(28px,3.4vw,42px)/1.1 var(--play);color:var(--maroon)}
+.sec>p{color:var(--mut);margin-top:8px;max-width:56ch}
+.ev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:34px}
+.it .ph{height:230px;display:grid;place-items:center;background:var(--blush);border-radius:120px 120px 24px 24px;margin-bottom:20px}.it .ph img{max-height:180px;max-width:78%;filter:drop-shadow(0 12px 10px rgba(53,32,27,.25));transition:transform .9s var(--ease)}.it:hover .ph img{transform:translateY(-8px) rotate(-3deg) scale(1.04)}
+.it h4{font:600 27px var(--play);margin-bottom:12px}
+.fl button{box-shadow:inset 0 0 0 1.5px rgba(159,107,102,.5)}.fl button.in{background:var(--maroon)}
+.cele{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:#CFA09B;border-radius:34px;overflow:hidden;margin-top:88px}
+.cele .im{min-height:460px;position:relative}.cele .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cele .tx{padding:54px 50px;align-self:center}.cele p{margin:14px 0 22px;max-width:44ch}.cele .acts{margin-top:30px}.cele .fl button{box-shadow:none}.cele .price{font-size:16px;margin:26px 0 0}
+.cele .btn.line{box-shadow:inset 0 0 0 1.5px var(--maroon)}
+.oth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:60px;align-items:center;margin-top:30px}.oth .ph{height:auto;background:none;border-radius:0;margin:0}.oth .ph img{max-width:100%;max-height:340px}.oth .rq{border-top:1px solid rgba(159,107,102,.45);margin-top:28px;padding-top:22px}.oth .rq p{color:var(--mut);margin-bottom:12px}
+@media(max-width:860px){.ev{grid-template-columns:1fr 1fr;gap:28px 16px}.ev .it:last-child{grid-column:span 2}.it .ph{height:160px;border-radius:90px 90px 20px 20px}.it .ph img{max-height:124px}.it h4{font-size:23px}.cele{grid-template-columns:1fr;border-radius:26px;margin-top:64px}.cele .im{min-height:300px}.cele .tx{padding:32px 24px 34px}.cele .acts .btn{flex:1 1 100%}.oth{grid-template-columns:1fr;gap:20px}.oth .ph{height:auto}.oth .ph img{max-height:230px}.sec{margin-top:64px}}
+/* custom cake */
+.ask{display:block;margin-top:18px;min-height:44px;text-align:left;color:#F1C6C0;text-decoration:underline;text-underline-offset:5px;font-weight:600}.ask:hover{color:#fff}
+dialog{border:0;padding:0;margin:auto;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:28px;background:var(--cream);color:var(--maroon);box-shadow:0 40px 90px rgba(36,21,17,.5)}dialog::backdrop{background:rgba(53,32,27,.62)}dialog[open]{animation:pin .45s var(--ease)}
+.dl{padding:34px 34px 30px;position:relative}.dl h2{font-size:clamp(30px,5vw,42px);color:var(--maroon);padding-right:50px}.dl>p{color:var(--mut);margin:10px 0 20px}.dl .x{position:absolute;right:18px;top:18px;width:48px;height:48px;border-radius:50%;background:var(--blush);font-size:24px;line-height:1}
+.dl .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.dl .op span{min-height:44px}.dl .f{margin-bottom:20px}@media(max-width:560px){.dl{padding:26px 20px 22px}.dl .two{grid-template-columns:1fr}}
+/* kitchen, story */
+.kit{background:var(--cream)}.kit h2{color:var(--maroon)}
+.tale{background:var(--blush);overflow:hidden}.story{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:80px}.story h2{color:var(--maroon)}.story p{font-size:18px;max-width:54ch}.story p.first{font:500 clamp(22px,2.3vw,28px)/1.42 var(--play);margin-top:26px}
+.mk{position:relative;display:grid;place-items:center}.mk::before{content:"";position:absolute;width:min(430px,90%);aspect-ratio:1;border-radius:50%;background:linear-gradient(162deg,#CFA09B 46%,var(--cream) 46.4%);box-shadow:inset 0 0 0 2px var(--maroon),inset 0 0 0 9px transparent}.mk .gh{position:relative;max-width:270px;width:62%}
+.sis{margin-top:86px;border-top:1.5px solid rgba(53,32,27,.25);padding-top:40px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 44px;align-items:center}.sis h3{font:italic 500 clamp(30px,3.6vw,44px)/1 var(--play);color:var(--maroon)}.sis p{color:var(--mut);max-width:56ch}
+@media(max-width:860px){.story{grid-template-columns:1fr;gap:46px}.mk{order:-1}.mk::before{width:270px}.mk .gh{width:176px}.sis{grid-template-columns:1fr;gap:14px;margin-top:56px}}
+/* kind words */
+.love h2{color:var(--maroon)}.wrd{columns:3;column-gap:22px;margin-top:44px}.wrd figure{break-inside:avoid;margin:0 0 22px;border-radius:24px;padding:26px 26px 22px;background:var(--blush)}.wrd figure.p{background:#CFA09B}.wrd figure.d{background:var(--maroon);color:#FBE9DF}.wrd figure.i{padding:0;overflow:hidden;background:var(--maroon);color:#FBE9DF}.wrd figure.i img{width:100%}.wrd figure.i figcaption,.wrd figure.i blockquote{padding:0 24px}.wrd figure.i blockquote{padding-top:18px}.wrd figure.i figcaption{padding-bottom:20px}
+.wrd blockquote{font:500 21px/1.42 var(--play)}.wrd .s blockquote{font-size:30px;line-height:1.2}.wrd figcaption{margin-top:12px;font-size:15px;opacity:.86}.love .src{color:var(--mut);margin-top:14px}
+@media(max-width:900px){.wrd{columns:2}}@media(max-width:620px){.wrd{columns:1}}
+/* good to know */
+.know{padding-top:0}.know .g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:70px}.know h2{color:var(--maroon);position:sticky;top:110px}.know dl>div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:26px;padding:26px 0;border-top:1px solid rgba(159,107,102,.45)}.know dl>div:last-child{border-bottom:1px solid rgba(159,107,102,.45)}.know dt{font:600 21px/1.3 var(--play)}.know dd p+p{margin-top:8px}.know dd{color:var(--mut)}.know dd b{color:var(--maroon)}
+.lit{margin-top:34px;font:500 22px/1.45 var(--play);max-width:38em}
+@media(max-width:860px){.know .g{grid-template-columns:1fr;gap:26px}.know h2{position:static}.know dl>div{grid-template-columns:1fr;gap:8px;padding:20px 0}}
+.days button:disabled{opacity:.38;cursor:not-allowed}.rule{font-size:15px;color:var(--mut);margin-top:10px;min-height:1.6em}
+.msg{background:#F3DAD4;color:var(--maroon)}
+.bx .lid{background:#CFA09B url(img/doodles.png) 0 0/260px}.bx .in{background:#6E4B45}.bx .fr{background:linear-gradient(#E8B9B4,#D79C97)}
+.fin .so{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:6px 0 22px}.fin .so a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(241,198,192,.45);text-decoration:none;font-weight:600}.fin .so a:hover{background:rgba(241,198,192,.16)}
+.bag{padding-right:24px;min-height:58px}
+.js .sis,.js .cele{transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+@media(max-width:860px){.bag{left:14px;right:14px;bottom:12px;justify-content:center}footer.fin .wrap{padding-bottom:120px}}
+@media(prefers-reduced-motion:reduce){.js .badge{animation:none}}
+/* fit */
+h2,.card h3{color:var(--maroon)}.studio h2,.fin h2{color:#FBE6D8}
+.badge{height:auto;left:9%;bottom:auto;top:44px;width:clamp(140px,12.5vw,184px)}.shot .ph0 img{object-position:4% 60%}
+nav .btn{white-space:nowrap}
+.it,.it:nth-child(-n+2),.it:nth-child(3){grid-column:auto;border:0;padding:0}.it:nth-child(-n+2) .ph,.it:nth-child(3) .ph{height:230px}.it .ph img{max-width:78%}
+.cele.it{grid-column:auto}.oth.it .ph,.oth.it:nth-child(-n+2) .ph{height:auto}.oth .ph img{max-width:100%}
+.bxw .hint:not(:empty){left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:86%;background:var(--cream);color:var(--maroon);border-radius:16px;padding:7px 16px}
+@media(max-width:860px){.shot{height:min(35vh,320px)}.say{padding-top:26px}.say h1{font-size:clamp(37px,10.4vw,50px)}.badge{top:auto;left:auto;right:16px;bottom:-34px;width:112px}.shot .ph0 img{object-position:12% 86%}.it:nth-child(-n+2) .ph,.it:nth-child(3) .ph{height:160px}.ev .it:last-child{grid-column:span 2}.oth.it .ph,.oth.it:nth-child(-n+2) .ph{height:auto}nav .lg span{font-size:17px;line-height:1.2}}
+#menu h4,.know dt{font-family:'Calistoga',var(--play);font-weight:400;letter-spacing:0}
+@media(max-width:480px){.fin .so a[href^=mailto]{font-size:14.5px;padding-left:14px;padding-right:14px;white-space:nowrap}}
 </style></head><body>
 <div id="veil" aria-hidden="true"><div><svg viewBox="0 0 190 190"><circle cx="95" cy="95" r="93"/></svg><img src="img/logo.webp" alt=""></div></div>
 <div class="note">A free sample website, made for Bakewell by Crumbzy by FirstGlance Studio</div>
 <nav><div class="wrap"><a class="lg" href="#top"><img src="img/logo.webp" alt=""><span>Bakewell by Crumbzy</span></a>
-<a class="t" href="#menu">Menu</a><a class="t" href="#match">Cake match</a><a class="t" href="#build">Build a cake</a><a class="btn" href="#order">Preorder</a></div></nav>
+<a class="t" href="#menu">Menu</a><a class="t" href="#build">Build a cake</a><a class="t" href="#story">Our story</a><a class="t" href="#know">Ordering</a><a class="btn wa" href="#order">Order now</a></div></nav>
 <main id="top">
-<div class="hero">
- <div class="say"><h1>Soulsome desserts, baked at home in Chandigarh</h1>
- <p class="lead">Crafted with love, legacy and hygiene. Everything is made to preorder, so it's baked just for you.</p>
- <div class="acts"><a class="btn" href="#menu">See the menu</a><a class="btn line" href="#match">Find my cake match</a></div>
- <div class="pick" role="group" aria-label="Look at a bake"></div></div>
- <div class="wall"><div class="rows" aria-hidden="true"></div><div class="star"><img alt=""></div><div class="hl"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="sw" clipPathUnits="objectBoundingBox"><path d="M.2 0H1V1H.1C.02 .84 .03 .7 .11 .52C.18 .35 .24 .2 .2 0Z"/></clipPath><clipPath id="swm" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.8C.82 .8 .66 .84 .46 .92C.28 .985 .12 1 0 .93Z"/></clipPath></defs></svg>
+<div class="hero dd">
+ <div class="say"><h1>Soulsome desserts, crafted with care</h1>
+ <p class="lead">A home bakery in Chandigarh, keeping Nani Ma's legacy alive one small batch at a time.</p>
+ <div class="acts"><a class="btn wa" href="https://wa.me/916395847048?text=Hi%20Bakewell!%20I%27d%20love%20to%20place%20an%20order." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1.100 2.700.1.2 1.800 2.800 4.500 3.900 1.600.7 2.300.8 3.100.6.5 0 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.2-.3-.2-.6-.3Z"/></svg>Order on WhatsApp</a><a class="btn line" href="#menu">See the menu</a></div>
+ <p class="when">Everything is baked to order. Most bakes need 24 to 48 hours, custom cakes 3 to 5 days.</p></div>
+ <div class="shot"><div class="pk"></div><div class="ph0"><img src="img/table.webp" width="1600" height="1047" fetchpriority="high" alt="Three Bakewell cakes and a tray of Biscoff brownies on a table by a sunny window"></div><img class="badge" src="img/badge.webp" width="560" height="560" alt="Bakewell by Crumbzy, a home bakery"></div>
 </div>
 
-<section id="menu"><div class="wrap"><div class="mh"><h2>The menu</h2><p class="lead">Tap a flavour to add it to your order. All items are available on preorder only.</p></div><div class="mgrid"></div></div></section>
+<section id="menu"><div class="wrap"><div class="mh"><h2>The menu</h2><p class="lead">Tap a flavour to add it to your order. Everything is made fresh, on preorder only.</p></div>
+<div class="sec"><h3>Everyday bakes</h3><p>For tea time, tiffins and no occasion at all.</p><div class="ev"></div></div>
+<div class="cele it" data-n="Cakes"><div class="im"><img loading="lazy" src="img/vintage.webp" alt="A cream heart-shaped cake with vintage piping and a satin bow"></div><div class="tx"><h3>Celebration cakes</h3><p>Birthdays, bridal showers, rakhi, a Tuesday that deserves it. Start with a flavour.</p><div class="fl"></div><p class="price">There is no fixed price. Cakes start at 500 g and go up to 2 kg. Tell us the size and the look you have in mind, and we'll share a quote.</p><div class="acts"><a class="btn" href="#build">Build your cake</a><button class="btn line cqo" type="button">Ask for a custom design</button></div></div></div>
+<div class="sec"><h3>Other desserts</h3><div class="oth it" data-n="Cheesecakes"><div class="ph"><img loading="lazy" src="img/blueberry.webp" alt="A whole cheesecake with a glossy blueberry top"></div><div><h4>Cheesecakes</h4><div class="fl"></div><div class="rq"><p>Bakewell has made these for special days too. Add one and we'll tell you if it's available.</p><div class="fl sp"></div></div></div></div></div></div></section>
 
-<section id="match" class="match"><div class="wrap"><div class="top"><h2>Which cake finds you?</h2><p>Pick an emoji, follow the line, and meet your match.</p></div>
+<section id="match" class="match dd"><div class="wrap"><div class="top"><h2>Which cake finds you?</h2><p>Pick an emoji, follow the line, and meet one of Bakewell's signature cakes.</p></div>
 <div class="board"></div><div class="res" aria-live="polite"><img src="img/ghost.png" alt=""><div><h3>Go on, pick one</h3><p>Five emojis, five cakes. No peeking.</p></div><span></span></div></div></section>
 
 <section id="build" class="studio"><div class="intro-t sm"><h2>Build your cake</h2><p class="lead" style="margin-top:14px">Choose, and watch it being baked. Drag to turn it around.</p></div><div class="bld"><div class="stage"><div class="view" role="img" aria-label="Your cake, in 3D"></div><svg class="flat" viewBox="0 0 520 480" aria-hidden="true"></svg><div class="tools"><button type="button" id="in">See inside</button><button type="button" id="sup">Surprise me</button></div></div>
-<div class="panel"><div class="intro-t"><h2>Build your cake</h2><p class="lead" style="margin-top:14px">Choose, and watch it being baked. Drag the cake to turn it around.</p></div><form id="bf" onsubmit="return false"></form><div class="sumr"><p id="sm" aria-live="polite"></p><button class="btn" type="button" id="ab">Add to order</button></div></div></div></section>
+<div class="panel"><div class="intro-t"><h2>Build your cake</h2><p class="lead" style="margin-top:14px">Choose, and watch it being baked. Drag the cake to turn it around.</p></div><form id="bf" onsubmit="return false"></form><div class="sumr"><p id="sm" aria-live="polite"></p><button class="btn" type="button" id="ab">Add to order</button></div><button class="ask cqo" type="button">Have something else in mind? Ask for a fully custom cake</button></div></div></section>
 
 <section class="kit"><div class="wrap"><h2>Straight from the kitchen</h2><p class="lead" style="margin-top:12px">Real bakes from Bakewell's own page.</p>
-<div class="kg"><figure><img loading="lazy" src="img/marble.webp" alt="Marbled choco vanilla cake on a white plate"><figcaption>Choco vanilla: a tender crumb and a perfect swirl</figcaption></figure>
-<figure><img loading="lazy" src="img/tray.webp" alt="Chocolate chunk cookies cooling on baking trays"><figcaption>Golden edges, melty middles</figcaption></figure>
+<div class="kg"><figure><img loading="lazy" src="img/cups.webp" alt="Three frosted cupcakes topped with pistachio"><figcaption>Cupcakes, piped by hand</figcaption></figure>
 <figure><img loading="lazy" src="img/slice.webp" alt="Chocolate cake slices topped with chopped nuts"><figcaption>Indulgence is bliss</figcaption></figure>
-<figure><img loading="lazy" src="img/mango.webp" alt="A spoon going into a glass of mango cheesecake"><figcaption>Mango cheesecake, eaten the only correct way</figcaption></figure></div></div></section>
+<figure><img loading="lazy" src="img/mango.webp" alt="A spoon going into a glass of mango cheesecake"><figcaption>Mango cheesecake, eaten the only correct way</figcaption></figure>
+<figure><img loading="lazy" src="img/marble.webp" alt="Marbled choco vanilla cake on a white plate"><figcaption>Choco vanilla: a tender crumb and a perfect swirl</figcaption></figure></div></div></section>
 
-<section><div class="wrap story"><img class="gh" src="img/ghost.png" alt="The Bakewell ghost, in a chef's hat, mixing batter"><div><h2>Crumbzy's in the kitchen. Let's bake a bond!</h2>
-<p class="lead">Bakewell is a home bakery with new recipes, new rhythms and a whole lot of heart. Every order starts from scratch, in small batches.</p>
-<div class="fill">Your story goes here: how you started, who taught you, and why baking matters to you. Send us a few lines and we'll add them, with your photo if you'd like.</div></div></div></section>
+<section id="story" class="tale dd"><div class="wrap"><div class="story"><div><h2>From an MBA to a mixing bowl</h2>
+<p class="first">I'm an MBA graduate who stepped away from the usual corporate path to build a career around something I genuinely love: baking.</p>
+<p>Bakewell is my passion turned profession. It's also my way of keeping my Nani Ma's legacy alive through desserts.</p>
+<p>Everything is made at home, by hand, in small batches, with quality ingredients, a spotless kitchen and an eye on every little detail. Crumbzy, our resident ghost, supervises.</p></div>
+<div class="mk"><img class="gh" src="img/ghost.png" alt="Crumbzy the ghost, in a chef's hat, mixing batter"></div></div>
+<div class="sis"><h3>Soulsome</h3><p>Our sister concern, and a mother-daughter venture. Soulsome is a home kitchen that carries forward Nani Ma's way of feeding people: with love, generosity and togetherness.</p><a class="btn line" href="https://www.instagram.com/soulsome.chd/" target="_blank" rel="noopener">Visit Soulsome</a></div></div></section>
 
-<section id="order" class="ord"><div class="wrap"><h2>Your preorder</h2>
-<div class="og"><div class="card"><h3>Your box</h3><div class="bxw"><p class="hint" id="hint"></p><div class="bx"><div class="lid"></div><div class="in"></div><div class="treats"></div><div class="fr"><img src="img/logo.webp" alt=""><div class="tag" id="tag"></div><div class="rb rh"></div><div class="rb rv"></div></div><svg class="bow" viewBox="0 0 120 70" aria-hidden="true"><defs><linearGradient id="gb" x2="1" y2="1"><stop stop-color="#F1DBA6"/><stop offset=".5" stop-color="#C2924A"/><stop offset="1" stop-color="#E9CB8B"/></linearGradient></defs><path d="M58 34C30 0 4 4 6 24s30 22 52 14ZM62 34C90 0 116 4 114 24s-30 22-52 14Z" fill="url(#gb)" stroke="#A9793A"/><path d="M56 38 34 66l14-3 6 6 8-28ZM64 38l22 28-14-3-6 6-8-28Z" fill="#C2924A"/><rect x="51" y="25" width="18" height="18" rx="7" fill="#E9CB8B" stroke="#A9793A"/></svg></div></div><div id="list"></div></div>
-<div class="card"><h3>When and who</h3><div class="f"><label>Your name<input class="txt" id="nm" autocomplete="name" maxlength="40"></label><div><span class="lab">Day you need it</span><div class="days"></div><label style="margin-top:8px;display:block"><span class="lab">Or another date</span><input class="txt" id="dt" type="date"></label></div><label>Anything else?<textarea class="txt" id="nt" rows="2" maxlength="200" placeholder="Allergies, pickup time, a special request"></textarea></label></div>
+<section id="love" class="love"><div class="wrap"><h2>Kind words, crumbs included</h2><p class="src">Real messages from people who ate the evidence. See them in <a href="https://www.instagram.com/stories/highlights/17878122870372717/" target="_blank" rel="noopener">our Instagram highlights</a>.</p><div class="wrd"><figure class="p"><blockquote>The buttercream was top notch, like I usually don't like the cream but this was heavenly.</blockquote><figcaption>About a chocolate truffle cake</figcaption></figure><figure class=""><blockquote>I can't believe you made these with your own two hands, it's so yummy I want to cry.</blockquote><figcaption>About cheesecake slices</figcaption></figure><figure class="d s"><blockquote>We had fights over Biscoff ghar pe 😂</blockquote><figcaption>About Biscoff brownies</figcaption></figure><figure class="i"><img loading="lazy" src="img/bag.webp" alt="A Bakewell paper bag with the Crumbzy sticker, beside a chocolate dessert"><blockquote>Day made rahega</blockquote><figcaption>About a chocolate treat</figcaption></figure><figure class=""><blockquote>Everything tastes so comforting, like proper homemade treats made with so much love.</blockquote><figcaption>About mocha cupcakes and brownies</figcaption></figure><figure class="p s"><blockquote>Kya cookies hain! Maza aagaya!</blockquote><figcaption>About cookies</figcaption></figure><figure class=""><blockquote>The mango cheesecake was delicious. Everyone enjoyed it tremendously.</blockquote><figcaption>About a mango cheesecake</figcaption></figure><figure class="p"><blockquote>The chai cupcakes were really interesting, I've never had anything like it.</blockquote><figcaption>About masala chai cupcakes</figcaption></figure><figure class="d"><blockquote>Her attention to detail is unmatched! She baked the best bridal shower (gluten-free) cake.</blockquote><figcaption>About a bridal shower cake</figcaption></figure></div></div></section>
+
+<section id="know" class="know"><div class="wrap"><div class="g"><h2>Good to know before you order</h2><div><dl>
+<div><dt>How far ahead</dt><dd><p><b>Everyday desserts:</b> at least 24 to 48 hours.</p><p><b>Custom cakes:</b> 3 to 5 days, depending on the design.</p><p>Last-minute plans? Ask us. We'll fit you in if the schedule allows.</p></dd></div>
+<div><dt>Pickup and delivery</dt><dd><p>Pick up by prior arrangement, or have it brought to your door by Rapido, Porter or Uber Parcel.</p><p>Delivery is charged separately, and we'll agree a time with you.</p></dd></div>
+<div><dt>Payment</dt><dd><p><b>50% in advance</b> confirms your order. The rest is due before dispatch or collection.</p><p>All orders depend on availability and our confirmation.</p></dd></div>
+<div><dt>Cancellations</dt><dd><p>If you cancel, 50% of the order value is charged.</p></dd></div>
+<div><dt>Diet and allergies</dt><dd><p>Need it eggless, vegan or gluten-free? Ask us, we bake sponges like that too.</p><p>Please tell us about any allergy, dietary need or ingredient concern before you confirm.</p></dd></div>
+<div><dt>Made by hand</dt><dd><p>Bring your design references. Small variations are part of anything handmade.</p><p>Once an order is dispatched or collected, we can't be responsible for damage from mishandling on the way.</p></dd></div></dl>
+<p class="lit">Every order gets individual attention. Booking early helps us make your dessert as special as the day it's for.</p></div></div></div></section>
+
+<section id="order" class="ord dd"><div class="wrap"><h2>Your preorder</h2>
+<div class="og"><div class="card"><h3>Your box</h3><div class="bxw"><p class="hint" id="hint"></p><div class="bx"><div class="lid"></div><div class="in"></div><div class="treats"></div><div class="fr"><img src="img/logo.webp" alt=""><div class="tag" id="tag"></div><div class="rb rh"></div><div class="rb rv"></div></div><svg class="bow" viewBox="0 0 120 70" aria-hidden="true"><defs><linearGradient id="gb" x2="1" y2="1"><stop stop-color="#F1DBA6"/><stop offset=".5" stop-color="#C2924A"/><stop offset="1" stop-color="#F1C6C0"/></linearGradient></defs><path d="M58 34C30 0 4 4 6 24s30 22 52 14ZM62 34C90 0 116 4 114 24s-30 22-52 14Z" fill="url(#gb)" stroke="#A9793A"/><path d="M56 38 34 66l14-3 6 6 8-28ZM64 38l22 28-14-3-6 6-8-28Z" fill="#C2924A"/><rect x="51" y="25" width="18" height="18" rx="7" fill="#F1C6C0" stroke="#A9793A"/></svg></div></div><div id="list"></div></div>
+<div class="card"><h3>When and who</h3><div class="f"><label>Your name<input class="txt" id="nm" autocomplete="name" maxlength="40"></label><div><span class="lab">Day you need it</span><div class="days"></div><p class="rule" id="rule" aria-live="polite"></p><label style="margin-top:8px;display:block"><span class="lab">Or another date</span><input class="txt" id="dt" type="date"></label></div><label>Anything else?<textarea class="txt" id="nt" rows="2" maxlength="200" placeholder="Allergies, pickup time, a special request"></textarea></label></div>
 <div class="msg" id="msg"></div><a class="btn" id="wa" target="_blank" rel="noopener" style="width:100%">Pack my box</a>
-<p class="sm">Next, WhatsApp opens with the order already written. In this sample you choose who to send it to, so you can try it with a friend. On the live website it goes straight to Bakewell.</p></div></div></div></section>
+<p class="sm">WhatsApp opens with your order already written, ready to send to Bakewell. You'll get a reply with the price and time.</p></div></div></div></section>
 </main>
-<footer class="fin"><canvas aria-hidden="true"></canvas><div class="wrap"><a class="flg" href="#top" aria-label="Bakewell by Crumbzy, back to the top"><img src="img/logo.webp" alt="Bakewell by Crumbzy logo"></a><h2 aria-label="Opening soon"></h2><button type="button" class="stir" aria-label="Help Crumbzy stir the batter"><img src="img/ghost.png" alt=""><img class="tr" alt=""></button><div class="pips" aria-hidden="true"></div><p class="say2" aria-live="polite">Crumbzy needs a hand. Tap to stir the batter!</p><div class="acts"></div><p>Follow <a href="https://www.instagram.com/bakewellbycrumbzy/" target="_blank" rel="noopener">@bakewellbycrumbzy</a> for the first batch.</p><p style="margin-top:16px;font-size:14px;opacity:.75">Sample website designed by FirstGlance Studio</p></div></footer>
+<footer class="fin"><canvas aria-hidden="true"></canvas><div class="wrap"><a class="flg" href="#top" aria-label="Bakewell by Crumbzy, back to the top"><img src="img/badge.webp" alt="Bakewell by Crumbzy logo"></a><h2 aria-label="Opening soon"></h2><button type="button" class="stir" aria-label="Help Crumbzy stir the batter"><img src="img/ghost.png" alt=""><img class="tr" alt=""></button><div class="pips" aria-hidden="true"></div><p class="say2" aria-live="polite">Crumbzy needs a hand. Tap to stir the batter!</p><div class="acts"></div><p style="margin-bottom:14px">Follow along for the first batch, or say hello.</p><div class="so"><a href="https://www.instagram.com/bakewellbycrumbzy/" target="_blank" rel="noopener">@bakewellbycrumbzy</a><a href="https://wa.me/916395847048?text=Hi%20Bakewell!%20I%27d%20love%20to%20place%20an%20order." target="_blank" rel="noopener">WhatsApp 063958 47048</a><a href="mailto:contact.bakewellbycrumbzy@gmail.com">contact.bakewellbycrumbzy@gmail.com</a></div><p style="margin-top:16px;font-size:14px;opacity:.75">Sample website designed by FirstGlance Studio</p></div></footer>
+<dialog id="cq" aria-labelledby="cqh"><div class="dl"><button class="x" type="button" aria-label="Close">×</button><h2 id="cqh">Dream it up</h2><p>Tell us a little and WhatsApp will open with it written down. You can add your reference pictures there.</p><form class="f" onsubmit="return false">
+<fieldset style="margin:0"><legend>What's the occasion?</legend><div class="op"><label><input type="radio" name="oc" value="Birthday"><span>Birthday</span></label><label><input type="radio" name="oc" value="Anniversary"><span>Anniversary</span></label><label><input type="radio" name="oc" value="Bridal shower"><span>Bridal shower</span></label><label><input type="radio" name="oc" value="Baby shower"><span>Baby shower</span></label><label><input type="radio" name="oc" value="Festival"><span>Festival</span></label><label><input type="radio" name="oc" value="Just because"><span>Just because</span></label></div></fieldset>
+<div class="two"><label>When is it?<input class="txt" type="date" id="cd"></label><label>How many people?<input class="txt" id="cp" inputmode="numeric" maxlength="12"></label></div>
+<label>What do you have in mind?<textarea class="txt" id="ci" rows="3" maxlength="400" placeholder="Colours, a theme, flavours, anything it must have"></textarea></label></form>
+<a class="btn wa" id="cw" target="_blank" rel="noopener" style="width:100%"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1.100 2.700.1.2 1.800 2.800 4.500 3.900 1.600.7 2.300.8 3.100.6.5 0 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.2-.3-.2-.6-.3Z"/></svg>Send it to Bakewell</a><p class="sm">Custom cakes need 3 to 5 days, depending on the design.</p></div></dialog>
 <a class="bag" href="#order"><i><img src="img/ghost.png" alt=""></i><span></span></a>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const M=[['Cakes','heart',['Banana Chocolate','Marble','Pineapple'],'#F9DAD8','#EBA9A9','#D26B6E','cakes'],['Cupcakes','cupcake',['Vanilla','Mocha','Masala Chai'],'#FFF0DA','#E8CDA3','#D9B27C','masala chai'],['Cookies','cookie',['Chocochunk'],'#FFF5E7','#E3C79C','#CFA66C','chocochunk'],['Cheesecakes','cheesecake',['Vanilla','Chocolate'],'#FBE3E1','#EEB3B5','#D98084','chocolate'],['Brownies','brownie',['Biscoff'],'#FFEFE2','#ECB9A6','#C98370','biscoff']];
-/* hero wall */
-const rows=$('.rows'),wall=$('.wall'),star=$('.star');let cur=0,tm;
-function show(i,quiet){cur=i;const m=M[i],w=m[0].toUpperCase();rows.innerHTML='<span>'+w+'</span>';const s=rows.firstChild;s.style.fontSize='100px';const fs=100*wall.clientWidth*1.02/s.offsetWidth;const n=Math.ceil(wall.clientHeight/(fs*1.06))+1;
- rows.innerHTML=Array.from({length:n},(_,k)=>`<span style="font-size:${fs}px;color:${k%2?m[4]:m[5]};opacity:${k%2?.75:.62}">${w}</span>`).join('');wall.style.background=m[3];
- const im=$('img',star);im.src='img/'+m[1]+'.webp';im.alt=m[0];$('.hl').innerHTML='<span>'+m[6]+'</span>';rows.classList.toggle('sw',!quiet);$('.hl').classList.toggle('go',!quiet);if(!quiet){star.classList.remove('go');void star.offsetWidth;star.classList.add('go')}
- $$('.pick button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
-$('.pick').innerHTML=M.map(m=>`<button type="button" aria-label="${m[0]}"><img src="img/${m[1]}.webp" alt=""></button>`).join('');
-$$('.pick button').forEach((b,i)=>b.onclick=()=>{clearInterval(tm);show(i)});
-const start=()=>{show(0,true)};start();document.fonts&&document.fonts.load('100px Anton').then(()=>show(cur,true));let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;show(cur,true);board()}});
-if(!calm)tm=setInterval(()=>show((cur+1)%M.length),4200);
+const M=[['Cakes','heart',['Banana Chocolate','Marble','Pineapple','Vanilla','Chocolate'],'#F9DAD8','#EBA9A9','#D36E6E','cakes'],['Cupcakes','cupcake',['Vanilla','Mocha','Masala Chai'],'#FFF0DA','#E8CDA3','#D9B27C','masala chai'],['Cookies','cookie',['Chocochunk'],'#FFF5E9','#E3C79C','#CFA66C','chocochunk'],['Cheesecakes','cheesecake',['Vanilla','Chocolate'],'#FBE3E1','#EEB3B5','#D98084','chocolate'],['Brownies','brownie',['Biscoff'],'#FFEFE2','#ECB9A6','#C98370','biscoff']];
 /* order */
-const O=new Map();
+const O=new Map();const TEL='916395847048',isCake=()=>[...O.keys()].some(k=>/ cakes?\b|cake,/.test(k));
 const IM=new Map();let lastBox='';
 function add(k,n=1,im){if(im)IM.set(k,im);const v=(O.get(k)||0)+n;v>0?O.set(k,v):O.delete(k);draw()}
 function draw(){$('#wa').textContent='Pack my box';const c=[...O.values()].reduce((a,b)=>a+b,0);$('.bag span').textContent=c+(c===1?' item':' items')+' in your order';$('.bag').classList.toggle('up',c>0);
@@ -273,14 +329,16 @@ function draw(){$('#wa').textContent='Pack my box';const c=[...O.values()].reduc
  $$('.fl button').forEach(b=>b.classList.toggle('in',O.has(b.dataset.k)));msg()}
 function msg(){const n=$('#nm').value.trim(),d=$('#dt').value,t=$('#nt').value.trim();const ds=d?new Date(d+'T00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}):'';
  const m='Hi Bakewell!'+(n?' This is '+n+'.':'')+"\nI'd like to preorder:\n"+(O.size?[...O].map(([k,v])=>'• '+v+' × '+k).join('\n'):'• (add something from the menu)')+(ds?'\nFor: '+ds:'')+(t?'\nNote: '+t:'')+'\n\nCould you confirm the price and time? Thank you!';
- box();$('#tag').textContent=n||ds?`For ${n||'you'}${ds?', '+new Date(d+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}):''}`:'Baked for you';$$('.days button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d));$('#msg').textContent=m;$('#wa').href='https://wa.me/?text='+encodeURIComponent(m);const hl=$('#hint a');if(hl)hl.href=$('#wa').href}
+ box();$('#tag').textContent=n||ds?`For ${n||'you'}${ds?', '+new Date(d+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}):''}`:'Baked for you';{const ck=isCake(),mn=new Date(Date.now()+864e5*(ck?3:1));mn.setMinutes(mn.getMinutes()-mn.getTimezoneOffset());$('#dt').min=mn.toISOString().slice(0,10);$$('.days button').forEach((b,i)=>{b.setAttribute('aria-pressed',b.dataset.d===d);b.disabled=ck&&i<1});$('#rule').textContent=ck?(d&&d<$('#dt').min?'That is a little soon for a cake. Please pick a later day, or send it and ask us.':'Cakes need 3 to 5 days, depending on the design.'):'Most bakes need 24 to 48 hours.'}$('#msg').textContent=m;$('#wa').href='https://wa.me/'+TEL+'?text='+encodeURIComponent(m);const hl=$('#hint a');if(hl)hl.href=$('#wa').href}
 function box(){const T=[];O.forEach((v,k)=>{for(let i=0;i<Math.min(v,3);i++)T.push(k)});const l=T.slice(0,7),sig=l.join('|');if(!O.size||sig!==lastBox)$('#hint').textContent=O.size?'':'Your box is empty. Add something sweet!';if(sig===lastBox)return;const old=lastBox.split('|');lastBox=sig;$('.bxw').classList.remove('shut');
  const w=$('.treats');w.innerHTML='';w.style.setProperty('--h',(l.length<2?160:l.length<4?128:l.length<6?100:86)+'px');l.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Take out one '+k);b.innerHTML='<img alt="">';b.firstChild.src=IM.get(k)||'img/heart.webp';if(old[i]===k)b.style.animation='none';b.onclick=()=>add(k,-1);w.append(b)})}
 {const f=d=>{const t=new Date(d-d.getTimezoneOffset()*6e4);return t.toISOString().slice(0,10)};$('.days').innerHTML=Array.from({length:8},(_,i)=>{const d=new Date(Date.now()+864e5*(i+2));return `<button type="button" data-d="${f(d)}" aria-pressed="false">${d.toLocaleDateString('en-IN',{weekday:'short'})}<b>${d.getDate()}</b>${d.toLocaleDateString('en-IN',{month:'short'})}</button>`}).join('');$$('.days button').forEach(b=>b.onclick=()=>{$('#dt').value=$('#dt').value===b.dataset.d?'':b.dataset.d;msg()})}
 $('#wa').addEventListener('click',e=>{const w=$('.bxw');if(!O.size){e.preventDefault();$('#hint').textContent='Pop something in the box first!';w.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});return}if(calm||w.classList.contains('shut'))return;e.preventDefault();const u=e.currentTarget.href;w.classList.add('shut');w.scrollIntoView({behavior:'smooth',block:'center'});$('#wa').textContent='Your box is ready. Open WhatsApp';setTimeout(()=>{if(w.classList.contains('shut'))$('#hint').innerHTML=`<b style="display:block;font:500 24px var(--play);color:var(--maroon);margin-bottom:12px">All packed!</b><a class="btn" target="_blank" rel="noopener" href="${$('#wa').href}">Open WhatsApp</a>`},1700)});
 ['nm','dt','nt'].forEach(i=>$('#'+i).addEventListener('input',msg));{const t=new Date(Date.now()+864e5);t.setMinutes(t.getMinutes()-t.getTimezoneOffset());$('#dt').min=t.toISOString().slice(0,10)}
-$('.mgrid').innerHTML=M.map(m=>`<div class="it"><div class="ph"><img src="img/${m[1]}.webp" alt="${m[0]}"></div><h3>${m[0]}</h3><div class="fl">${m[2].map(f=>`<button type="button" data-k="${f} ${m[0].toLowerCase().replace(/ies$/,m[0]==='Brownies'||m[0]==='Cookies'?'ie':'y').replace(/s$/,'')}">${f}</button>`).join('')}</div></div>`).join('');
-$$('.fl button').forEach(b=>b.onclick=()=>O.has(b.dataset.k)?(O.delete(b.dataset.k),draw()):add(b.dataset.k,1,'img/'+b.closest('.it').querySelector('img').src.split('/').pop()));
+const nm=(f,n)=>f+' '+{Cakes:'cake',Cupcakes:'cupcake',Cookies:'cookie',Cheesecakes:'cheesecake',Brownies:'brownie'}[n],FL=m=>m[2].map(f=>`<button type="button" data-k="${nm(f,m[0])}" data-g="${m[0]}" data-im="img/${m[1]}.webp">${f}</button>`).join('');
+$('.ev').innerHTML=[1,2,4].map(i=>M[i]).map(m=>`<div class="it" data-n="${m[0]}"><div class="ph"><img src="img/${m[1]}.webp" alt="${m[0]}"></div><h4>${m[0]}</h4><div class="fl">${FL(m)}</div></div>`).join('');
+$('.cele .fl').innerHTML=FL(M[0]);$('.oth .fl').innerHTML=FL(M[3]);$('.sp').innerHTML=[['Tiramisu','slice'],['Rasmalai tres leches','mango'],['Mango cheesecake','mango'],['Blueberry cheesecake','blueberry']].map(x=>`<button type="button" data-k="${x[0]} (if available)" data-im="img/${x[1]==='blueberry'?'blueberry':'cheesecake'}.webp">${x[0]}</button>`).join('');
+$$('.fl button').forEach(b=>b.onclick=()=>O.has(b.dataset.k)?(O.delete(b.dataset.k),draw()):add(b.dataset.k,1,b.dataset.im));
 /* cake match */
 const C=[['🪻','Lilac Bloom','lilac','A decadent chocolate truffle cake adorned with delicate white chocolate floral frosting.'],['🍫','Chocolate Noir','noir','A rich chocolate sponge layered with silky milk and dark chocolate ganache swirls.'],['💚','Pistachio Étoile','pistachio','Light vanilla sponge with Russian buttercream, ground pistachios and simple hand-piped details.'],['⚜️','Yellow Velvet','yellow','A moist banana-cinnamon sponge with a luscious Nutella centre, finished with light Chantilly cream.'],['🎈','Blush Celebration','blush','A light vanilla sponge layered with vibrant berry filling, smooth buttercream and hand-piped details.']];
 const SL=[3,0,4,1,2];const seen=new Set();
@@ -298,23 +356,23 @@ function go(i){const id=++run;$$('.em').forEach(e=>e.classList.toggle('on',+e.da
  if(calm){p.style.strokeDashoffset=0;return end()}const t0=performance.now(),D=1900;(function f(t){if(id!==run)return;const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;p.style.strokeDashoffset=l*(1-e);k<1?requestAnimationFrame(f):end()})(t0)}
 board();
 /* builder */
-const S={fl:'Banana Chocolate',sz:'1 kg',sh:'Round',fr:'Blush',pp:'Vintage',tp:'Fresh flowers',tx:''};
-const FR={Cream:['#FFF8EA','#EFDFC4'],Blush:['#F3C3C3','#DE9C9E'],Lilac:['#CDB8E2','#A88FC4'],Yellow:['#F8E36B','#DDBF3E'],Chocolate:['#7A4B38','#56301F']},SP={'Banana Chocolate':['#C89B62','#5A3322'],Marble:['#E2B878','#6A3E2A'],Pineapple:['#F3D27B','#FFF4D8']};
-const G=[['Cake',[['fl','Flavour',Object.keys(SP)],['sz','Size',['½ kg','1 kg','2 kg']],['sh','Shape',['Round','Heart']]]],['Frosting',[['fr','Colour',Object.keys(FR)],['pp','Piping',['Classic','Vintage','Pearls','Chocolate drip']]]],['On top',[['tp','Finish it with',['Fresh flowers','Hearts','Pistachio','Gold leaf','Just frosting']]]],['Message',[]]];
+const S={fl:'Banana Chocolate',sz:'1 kg',sh:'Round',ft:'Buttercream',fr:'Blush',pp:'Vintage',tp:'Fresh flowers',tx:''};
+const FR={Cream:['#FFF8EA','#EFDFC4'],Blush:['#F3C3C3','#DE9C9E'],Lilac:['#CDB8E2','#A88FC4'],Yellow:['#F8E36B','#DDBF3E'],Chocolate:['#7A4B38','#56301F']},SP={'Banana Chocolate':['#C89B62','#5A3322'],Marble:['#E2B878','#6A3E2A'],Pineapple:['#F3D27B','#FFF4D8'],Vanilla:['#EFCB86','#FFF6E0'],Chocolate:['#6A3E2A','#3A1D13']};
+const G=[['Cake',[['fl','Flavour',Object.keys(SP)],['sz','Size',['500 g','1 kg','1.5 kg','2 kg']],['sh','Shape',['Round','Heart']]]],['Frosting',[['ft','Frosting',['Buttercream','Chantilly','Ganache']],['fr','Colour',Object.keys(FR)],['pp','Piping',['Classic','Vintage','Pearls','Chocolate drip']]]],['On top',[['tp','Finish it with',['Fresh flowers','Hearts','Pistachio','Gold leaf','Just frosting']]]],['Message',[]]];
 $('#bf').innerHTML=`<div class="tabs" role="tablist">${G.map((g,i)=>`<button type="button" role="tab" id="t${i}" aria-controls="p${i}" aria-selected="${!i}">${g[0]}</button>`).join('')}</div>`+G.map((g,i)=>`<div class="pane" role="tabpanel" id="p${i}" aria-labelledby="t${i}"${i?' hidden':''}>${g[1].map(f=>`<fieldset><legend>${f[1]}</legend><div class="op">${f[2].map(o=>`<label><input type="radio" name="${f[0]}" value="${o}"${S[f[0]]===o?' checked':''}><span>${f[0]==='fr'?`<i style="background:${FR[o][0]}"></i>`:''}${o}</span></label>`).join('')}</div></fieldset>`).join('')}${i===3?`<fieldset><legend><label for="tx">Piped by hand on the cake</label></legend><input class="txt" id="tx" maxlength="22" autocomplete="off" placeholder="Happy birthday"><div class="idea">${['Happy birthday','Be mine','Just because','Congratulations'].map(t=>`<button type="button">${t}</button>`).join('')}</div></fieldset>`:''}</div>`).join('');
 let C3=null,tt;const tabs=$$('.tabs button');const tab=i=>{tabs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1;$('#p'+k).hidden=k!==i})};tabs.forEach((b,i)=>{b.onclick=()=>tab(i);b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=(i+d+4)%4;tab(n);tabs[n].focus()}}});tab(0);
-const word=()=>`${S.sz} ${S.sh==='Heart'?'heart ':''}cake, ${S.fl.toLowerCase()}, ${S.fr.toLowerCase()} frosting`;
+const word=()=>`${S.sz} ${S.sh==='Heart'?'heart ':''}cake, ${S.fl.toLowerCase()}, ${S.fr.toLowerCase()} ${S.ft.toLowerCase()}`;
 function chg(k){$('#ab').textContent='Add to order';$('#sm').textContent=word();cake();if(C3){C3.set(k);$('#in').textContent=C3.isOpen()?'Close the cake':'See inside'}}
 $('#bf').addEventListener('input',e=>{const t=e.target;if(t.name){S[t.name]=t.value;chg(t.name)}else if(t.id==='tx'){S.tx=t.value;clearTimeout(tt);tt=setTimeout(()=>chg('tx'),120)}});
 $$('.idea button').forEach(b=>b.onclick=()=>{$('#tx').value=S.tx=b.textContent;chg('tx')});
 $('#in').onclick=()=>{if(C3)$('#in').textContent=C3.toggle()?'Close the cake':'See inside'};
 $('#sup').onclick=()=>{G.forEach(g=>g[1].forEach(f=>{const o=f[2].filter(x=>x!==S[f[0]]&&x!=='Just frosting');S[f[0]]=o[Math.random()*o.length|0];const r=$$(`input[name=${f[0]}]`).find(r=>r.value===S[f[0]]);r.checked=true}));chg('all')};
-$('#ab').onclick=()=>{add(`${S.fl} cake, ${S.sz}, ${S.sh.toLowerCase()}, ${S.fr.toLowerCase()} frosting, ${S.pp.toLowerCase()} piping, ${S.tp.toLowerCase()}`+(S.tx.trim()?`, "${S.tx.trim()}"`:''),1,snap());$('#ab').textContent='Added to your box'};
+$('#ab').onclick=()=>{add(`${S.fl} cake, ${S.sz}, ${S.sh.toLowerCase()}, ${S.fr.toLowerCase()} ${S.ft.toLowerCase()}, ${S.pp.toLowerCase()} piping, ${S.tp.toLowerCase()}`+(S.tx.trim()?`, "${S.tx.trim()}"`:''),1,snap());$('#ab').textContent='Added to your box'};
 function snap(){try{if(C3)return C3.snap()}catch(e){}return S.sh==='Heart'?'img/heart.webp':'img/noir.webp'}
 $('#sm').textContent=word();
-{const st=$('.stage');let ld=0;const go=async()=>{if(ld)return;ld=1;try{const m=await import('./cake3d.js?v=7');await document.fonts.load('80px "Over the Rainbow"','Happy');C3=m.mount($('.view'),S,calm);st.classList.add('live');vis.observe(st)}catch(e){console.warn('3D cake not available',e);$('.tools').hidden=true}};
+{const st=$('.stage');let ld=0;const go=async()=>{if(ld)return;ld=1;try{const m=await import('./cake3d.js?v=9');await document.fonts.load('80px "Over the Rainbow"','Happy');C3=m.mount($('.view'),S,calm);st.classList.add('live');vis.observe(st)}catch(e){console.warn('3D cake not available',e);$('.tools').hidden=true}};
  const vis=new IntersectionObserver(e=>{const v=e[e.length-1];C3.on(v.isIntersecting);if(v.intersectionRatio>.35)C3.play()},{threshold:[0,.36,.6]});new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();go()}},{rootMargin:'900px'}).observe(st)}
-function cake(){const k={'½ kg':.8,'1 kg':.94,'2 kg':1.08}[S.sz],[f,fd]=FR[S.fr],[s1,s2]=SP[S.fl],hrt=S.sh==='Heart',dark=S.fr==='Chocolate';
+function cake(){const k={'500 g':.78,'1 kg':.9,'1.5 kg':1,'2 kg':1.08}[S.sz],[f,fd]=FR[S.fr],[s1,s2]=SP[S.fl],hrt=S.sh==='Heart',dark=S.fr==='Chocolate';
  const top=hrt?'M260 262 C190 236 118 214 118 172 C118 132 196 118 260 152 C324 118 402 132 402 172 C402 214 330 236 260 262Z':'M112 190 a148 66 0 1 0 296 0 a148 66 0 1 0 -296 0Z';
  const side=hrt?'M118 172 V292 C118 336 190 358 260 384 C330 358 402 336 402 292 V172 C402 214 330 236 260 262 C190 236 118 214 118 172Z':'M112 190 V310 a148 66 0 0 0 296 0 V190 a148 66 0 0 1 -296 0Z';
  const P=[];const N=hrt?26:24;const tmp=document.createElementNS('http://www.w3.org/2000/svg','path');tmp.setAttribute('d',top);const L=tmp.getTotalLength();for(let i=0;i<N;i++){const p=tmp.getPointAtLength(L*i/N);P.push([p.x,p.y])}P.sort((a,b)=>a[1]-b[1]);
@@ -325,15 +383,15 @@ function cake(){const k={'½ kg':.8,'1 kg':.94,'2 kg':1.08}[S.sz],[f,fd]=FR[S.fr
  if(S.tp==='Fresh flowers')spots.slice(0,4).forEach(([x,y],i)=>{for(let j=0;j<6;j++)t+=`<ellipse cx="${x+Math.cos(j*1.05)*13}" cy="${y-8+Math.sin(j*1.05)*9}" rx="11" ry="8" fill="${['#B79AD6','#E88DA6'][i%2]}"/>`;t+=`<circle cx="${x}" cy="${y-8}" r="5" fill="#F8E36B"/>`});
  if(S.tp==='Just frosting'&&!S.tx.trim())t=sw(232,196,20)+sw(288,196,20)+sw(260,176,20);
  const tx=S.tx.trim().replace(/[<&]/g,'');
- $('.stage .flat').innerHTML=`<path d="M0 0H520V200C360 210 180 250 0 330Z" fill="#F6D6D2"/><ellipse cx="260" cy="392" rx="${205*k}" ry="${62*k}" fill="#3A1614" opacity=".16"/><g transform="translate(260 330) scale(${k}) translate(-260 -330)"><ellipse cx="260" cy="330" rx="212" ry="82" fill="#D9B65C"/><ellipse cx="260" cy="325" rx="212" ry="82" fill="#F0D788"/>
+ $('.stage .flat').innerHTML=`<path d="M0 0H520V200C360 210 180 250 0 330Z" fill="#F6D6D2"/><ellipse cx="260" cy="392" rx="${205*k}" ry="${62*k}" fill="#35201B" opacity=".16"/><g transform="translate(260 330) scale(${k}) translate(-260 -330)"><ellipse cx="260" cy="330" rx="212" ry="82" fill="#D9B65C"/><ellipse cx="260" cy="325" rx="212" ry="82" fill="#F0D788"/>
  <path d="${side}" fill="${f}"/><path d="${side}" fill="url(#sd)"/>
  ${hrt?'':`<g><path d="M${290} 254 L${290} 374 A148 66 0 0 0 384 346 L384 226 A148 66 0 0 1 290 254Z" fill="${s1}"/><path d="M290 286 A148 66 0 0 0 384 258 V270 A148 66 0 0 1 290 298Z M290 330 A148 66 0 0 0 384 302 V314 A148 66 0 0 1 290 342Z" fill="${s2}"/></g>`}
  <path d="${top}" fill="${f}"/><defs><linearGradient id="sd"><stop offset="0" stop-color="${fd}" stop-opacity=".75"/><stop offset=".45" stop-color="${fd}" stop-opacity="0"/><stop offset="1" stop-color="${fd}" stop-opacity=".8"/></linearGradient></defs>
- ${P.filter(p=>p[1]<188).map(p=>sw(p[0],p[1],15)).join('')}${t}${tx?`<text x="260" y="${S.tp==='Just frosting'?204:202}" text-anchor="middle" font-family="Over the Rainbow,cursive" font-size="${tx.length>12?25:33}" fill="${dark?'#FFF5E7':'#A8323C'}" stroke="${f}" stroke-width="7" paint-order="stroke">${tx}</text>`:''}${P.filter(p=>p[1]>=188).map(p=>sw(p[0],p[1],15)).join('')}</g>
+ ${P.filter(p=>p[1]<188).map(p=>sw(p[0],p[1],15)).join('')}${t}${tx?`<text x="260" y="${S.tp==='Just frosting'?204:202}" text-anchor="middle" font-family="Over the Rainbow,cursive" font-size="${tx.length>12?25:33}" fill="${dark?'#FFF5E9':'#A8323C'}" stroke="${f}" stroke-width="7" paint-order="stroke">${tx}</text>`:''}${P.filter(p=>p[1]>=188).map(p=>sw(p[0],p[1],15)).join('')}</g>
  `}
 cake();draw();
 /* finale */
-{const F=$('.fin'),cv=$('canvas',F),x=cv.getContext('2d'),st=$('.stir'),h=$('h2',F),N=6;let P=[],n=0,W,H,on=false,mx=-1e3,my=-1e3,side=1,pick,busy=0;const D=Math.min(devicePixelRatio,2),col=['#F3C2C2','#E9CB8B','#FFF5E7','#D26B6E','#BFA2DD','#A9B85C'];
+{const F=$('.fin'),cv=$('canvas',F),x=cv.getContext('2d'),st=$('.stir'),h=$('h2',F),N=6;let P=[],n=0,W,H,on=false,mx=-1e3,my=-1e3,side=1,pick,busy=0;const D=Math.min(devicePixelRatio,2),col=['#F3C2C2','#F1C6C0','#FFF5E9','#D36E6E','#BFA2DD','#A9B85C'];
  h.innerHTML='Opening soon'.split(' ').map(w=>`<span aria-hidden="true">${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join('');$$('i',h).forEach(i=>{const j=()=>{i.classList.add('j');const r=i.getBoundingClientRect(),f=F.getBoundingClientRect();burst(r.left-f.left+r.width/2,r.top-f.top+r.height*.3,3,3);setTimeout(()=>i.classList.remove('j'),190)};i.addEventListener('pointerenter',j)});
  $('.pips').innerHTML='<i></i>'.repeat(N);const size=()=>{W=F.clientWidth;H=F.clientHeight;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0)};new ResizeObserver(size).observe(F);size();
  function burst(a,b,c,v=8){if(calm)return;for(let i=0;i<c;i++){const g=-Math.PI*(.12+Math.random()*.76),s=v*(.5+Math.random());P.push({x:a,y:b,vx:Math.cos(g)*s,vy:Math.sin(g)*s*1.25,r:Math.random()*6,w:(Math.random()-.5)*.4,c:col[Math.random()*col.length|0],l:7+Math.random()*6})}if(P.length>520)P.splice(0,P.length-520)}
@@ -342,14 +400,15 @@ cake();draw();
  new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(loop)}else if(!v)on=false}).observe(F);
  const say=['Lovely! Keep going.','Round and round it goes.','It smells like vanilla in here.','Nearly smooth.','One more!'],act=$('.acts',F),tx=$('.say2');
  function stir(){if(busy)return;n++;side*=-1;st.classList.remove('w1','w2');st.classList.add(side>0?'w1':'w2');clearTimeout(stir.t);stir.t=setTimeout(()=>st.classList.remove('w1','w2'),260);const r=st.getBoundingClientRect(),f=F.getBoundingClientRect();burst(r.left-f.left+r.width*.4,r.top-f.top+r.height*.52,16);$$('.pips i').forEach((p,i)=>p.classList.toggle('on',i<n));if(n<N){tx.textContent=say[n-1];return}
-  busy=1;const L=[];M.forEach((m,i)=>L.push([m,['Pineapple','Vanilla','Chocochunk','Chocolate','Biscoff'][i]]));let q;do q=L[Math.random()*L.length|0];while(pick&&q[1]===pick[1]&&q[0]===pick[0]);pick=q;const b=$$('.fl button').find(b=>b.textContent===q[1]&&b.closest('.it').querySelector('h3').textContent===q[0][0]),key=b.dataset.k;$('.tr',st).src='img/'+q[0][1]+'.webp';
+  busy=1;const L=[];M.forEach((m,i)=>L.push([m,['Pineapple','Vanilla','Chocochunk','Chocolate','Biscoff'][i]]));let q;do q=L[Math.random()*L.length|0];while(pick&&q[1]===pick[1]&&q[0]===pick[0]);pick=q;const b=$$('.fl button').find(b=>b.textContent===q[1]&&b.dataset.g===q[0][0]),key=b.dataset.k;$('.tr',st).src='img/'+q[0][1]+'.webp';
   setTimeout(()=>{st.classList.remove('w1','w2');st.classList.add('won');for(let i=0;i<4;i++)setTimeout(()=>burst(W/2+(i%2?1:-1)*W*.16*i/2,H*.42,46,13),i*150);tx.textContent=`Ding! Crumbzy baked you a ${key}.`;act.innerHTML='<button class="btn" type="button">Pop it in my box</button><button class="btn line" type="button">Stir again</button>';const [p,a]=$$('button',act);p.onclick=()=>{add(key,1,'img/'+q[0][1]+'.webp');p.textContent='In your box';p.disabled=true;tx.innerHTML='It\u2019s in there, waiting for you.';$('#order .bxw').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})};a.onclick=()=>{n=0;busy=0;st.classList.remove('won');act.innerHTML='';$$('.pips i').forEach(i=>i.classList.remove('on'));tx.textContent='Another batch? Tap to stir!';st.focus({preventScroll:true})}},340)}
  st.addEventListener('click',stir)}
 /* motion */
-if(!calm){const st=$('.star');wall.addEventListener('pointermove',e=>{const r=wall.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;st.style.transform=`rotateY(${x*26}deg) rotateX(${-y*20}deg) translate(${x*26}px,${y*20}px)`});wall.addEventListener('pointerleave',()=>st.style.transform='');
- let on=true;new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)requestAnimationFrame(f)}).observe(wall);const f=t=>{if(!on)return;const k=rows.children;for(let i=0;i<k.length;i++)k[i].style.transform=`translateX(${Math.sin(t/3800+i*.9)*(i%2?3.2:-3.2)}%)`;requestAnimationFrame(f)};requestAnimationFrame(f)}
+/* custom cake */
+{const d=$('#cq'),u=()=>{const o=d.querySelector('[name=oc]:checked'),w=$('#cd').value,p=$('#cp').value.trim(),i=$('#ci').value.trim();$('#cw').href='https://wa.me/'+TEL+'?text='+encodeURIComponent("Hi Bakewell! I'd love a custom cake."+(o?'\nOccasion: '+o.value:'')+(w?'\nDate: '+new Date(w+'T00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}):'')+(p?'\nPeople: '+p:'')+(i?'\nIdea: '+i:'')+'\n\nCould you share a quote? I can send reference pictures here.')};
+ const t=new Date(Date.now()+864e5*3);t.setMinutes(t.getMinutes()-t.getTimezoneOffset());$('#cd').min=t.toISOString().slice(0,10);d.addEventListener('input',u);u();$$('.cqo').forEach(b=>b.onclick=()=>d.showModal());$('.x',d).onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}}
 const heads=$$('section h2,.hero h1');Promise.race([document.fonts.load('500 60px "Playfair Display"'),new Promise(r=>setTimeout(r,1500))]).then(()=>{heads.forEach(h=>{h.dataset.t=h.textContent;const w=h.textContent.split(' ');h.setAttribute('aria-label',h.textContent);h.innerHTML=w.map(x=>`<i style="font-style:normal">${x}</i>`).join(' ');const L=[];[...h.children].forEach(c=>{const y=c.offsetTop;(L.length&&Math.abs(L[L.length-1].y-y)<8)?L[L.length-1].t.push(c.textContent):L.push({y,t:[c.textContent]})});h.innerHTML=L.map((l,i)=>`<span class="ln-m" aria-hidden="true"><span style="transition-delay:${i*.09}s">${l.t.join(' ')}</span></span>`).join('')});
-$$('.mh .lead,.it,.match .top p,.board,.res,.kit .lead,.story .lead,.fill,.card,.hero .say p,.hero .acts,.pick').forEach(e=>e.classList.add('up'));$$('.it').forEach((e,i)=>e.style.transitionDelay=(i%3)*.1+'s');
+$$('.mh .lead,.it,.match .top p,.board,.res,.kit .lead,.story .lead,.story p,.sis,.wrd figure,.know dl>div,.sec>p,.card,.hero .say p,.hero .acts').forEach(e=>e.classList.add('up'));$$('.it').forEach((e,i)=>e.style.transitionDelay=(i%3)*.1+'s');
 {const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');o.unobserve(e.target)}}),{threshold:.14,rootMargin:'0px 0px -6% 0px'});const go=()=>{$$('.up,h1,h2').forEach(e=>o.observe(e));const k=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.kg figure').forEach((f,i)=>{f.style.transitionDelay=i*.14+'s';f.classList.add('seen')});k.disconnect()}}),{threshold:.12});k.observe($('.kg'))};document.documentElement.classList.contains('intro')?setTimeout(go,1900):go();$('.gh').classList.add('draw')}});
 {let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;heads.forEach(h=>{if(h.dataset.t)h.textContent=h.dataset.t})}})}
 </script></body></html>
